@@ -354,7 +354,17 @@ class BuildArt {
         );
       }
       if (lot.place == Place.mineralWorks) {
-        frame(canvas, 'boulder', c, const Color(0xffa1b6c2), opacity: opacity);
+        art['boulder']?.render(
+          canvas,
+          position: Vector2(x + 6, y + 6),
+          size: Vector2.all(6),
+          overridePaint: Paint()
+            ..filterQuality = FilterQuality.none
+            ..colorFilter = ColorFilter.mode(
+              const Color(0xffa1b6c2).withValues(alpha: opacity),
+              BlendMode.srcIn,
+            ),
+        );
       }
       if (lot.place == Place.commons) {
         art['visitor-torch']?.render(

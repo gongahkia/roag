@@ -6,8 +6,13 @@ extension SeasonalDiscoveries on SettlementRegion {
       !Discovery.values.any((d) => d.tool == tool) ||
       discoveries.any((d) => d.tool == tool);
 
-  bool eligibleDiscovery(Discovery d) {
+  bool eligibleDiscovery(Discovery d, {bool existingOffer = false}) {
     if (discoveries.contains(d)) return false;
+    if (!existingOffer && !freeBuild && d.environment != null) {
+      final id =
+          'site-${d.environment!.index - EnvironmentPreset.tundra.index + 10}';
+      if (discovered.contains(id)) return false;
+    }
     if ([
       Discovery.mineralWorks,
       Discovery.mushroomFarm,
@@ -84,7 +89,8 @@ extension SeasonalDiscoveries on SettlementRegion {
     final offer = pendingDiscovery;
     if (offer == null || offer.milestone != milestone) return false;
     final choice = offer.choices.where((d) => d.id == id).firstOrNull;
-    if (choice == null || !eligibleDiscovery(choice)) return false;
+    if (choice == null || !eligibleDiscovery(choice, existingOffer: true))
+      return false;
     discoveries.add(choice);
     if (choice.environment != null) _revealEnvironment(choice.environment!);
     pendingDiscovery = null;
@@ -201,7 +207,7 @@ extension SeasonalDiscoveries on SettlementRegion {
       if (choices.isEmpty ||
           choices.length > 3 ||
           choices.toSet().length != choices.length ||
-          choices.any((d) => !eligibleDiscovery(d))) {
+          choices.any((d) => !eligibleDiscovery(d, existingOffer: true))) {
         bad();
       }
       pendingDiscovery = DiscoveryOffer(
@@ -215,9 +221,8 @@ extension SeasonalDiscoveries on SettlementRegion {
     earlyDiscovery = raw['early'];
     // Concrete expansion geography is authoritative; never regenerate a save.
     for (final d in discoveries.where((d) => d.environment != null)) {
-      if (!discovered.any(
-        (id) => geography.site(id).environment == d.environment,
-      )) {
+      final id = 'site-${d.environment!.index - EnvironmentPreset.tundra.index + 10}';
+      if (!discovered.contains(id) || geography.site(id).environment != d.environment) {
         bad();
       }
     }

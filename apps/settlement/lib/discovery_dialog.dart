@@ -19,12 +19,12 @@ class DiscoveryDialog extends StatelessWidget {
             children: [
               if (offer != null) ...[
                 const Text(
-                  'Choose one lasting opportunity for this region. Take your time; these choices stay the same when you return.',
+                  'Choose one lasting opportunity, shared by all settlements and selected once. Take your time; these choices stay the same when you return.',
                 ),
                 for (final d in offer.choices)
                   Card(
                     child: Padding(
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(10),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -41,18 +41,14 @@ class DiscoveryDialog extends StatelessWidget {
                               Expanded(
                                 child: Text(
                                   d.label,
-                                  style: const TextStyle(fontSize: 16),
+                                  style: const TextStyle(fontSize: 15),
                                 ),
                               ),
                             ],
                           ),
-                          const SizedBox(height: 8),
+                          const SizedBox(height: 4),
                           Text(d.description),
-                          const SizedBox(height: 8),
-                          Text(
-                            '${d.category.name} · ${d.scope}',
-                            style: const TextStyle(fontSize: 10),
-                          ),
+                          const SizedBox(height: 4),
                           Align(
                             alignment: Alignment.centerRight,
                             child: FilledButton(

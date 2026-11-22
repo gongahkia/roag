@@ -35,6 +35,64 @@ SettlementRegion biomeTown(EnvironmentPreset preset, {bool free = true}) {
 }
 
 void main() {
+  test('new concerns, people and spatial incidents remain identical at 30 and 120 Hz', () {
+    final a = biomeTown(EnvironmentPreset.caverns);
+    a.setFreeBuild(false);
+    a.progression = ProgressionMode.discovery;
+    a.capital.colony.incidentMode = IncidentMode.standard;
+    expect(
+      a.capital.colony.startIncident(IncidentKind.caveBats, fixture: true),
+      isTrue,
+    );
+    final b = SettlementRegion.decode(a.encode());
+    a.setSpeed(1);
+    b.setSpeed(1);
+    for (var i = 0; i < 600; i++) {
+      a.update(1 / 30);
+    }
+    for (var i = 0; i < 2400; i++) {
+      b.update(1 / 120);
+    }
+    expect(a.encode(), b.encode());
+  });
+  test('community fairness follows actual job access and recovers when construction removes competition', () {
+    SettlementRegion fixture(bool unequal) {
+      final r = discoveryRegion(), c = r.capital.colony;
+      paint(c, Tool.cottage, const Cell(2, 14), const Cell(5, 14));
+      paint(c, Tool.garden, const Cell(2, 16));
+      runRegion(r, 30);
+      final workers = c.people.values.where((p) => p.workId != null).toList();
+      final waiting = c.people.values.where((p) => p.workId == null).toList();
+      expect(workers.length, 2);
+      expect(waiting.length, 2);
+      // Explicit community-composition fixture; housing/jobs stay concrete and unchanged.
+      for (final (p, kind) in [
+        (workers[0], PeopleKind.human),
+        (workers[1], unequal ? PeopleKind.human : PeopleKind.imp),
+        (waiting[0], PeopleKind.imp),
+        (waiting[1], unequal ? PeopleKind.imp : PeopleKind.human),
+      ]) {
+        p.peopleKind = kind;
+        p.bodyId = kind.body(p.homeId);
+      }
+      return r;
+    }
+
+    final unequal = fixture(true), shared = fixture(false);
+    runRegion(unequal, 900);
+    runRegion(shared, 900);
+    final c = unequal.capital.colony, strained = c.society.relations;
+    expect(strained, lessThan(shared.capital.colony.society.relations - 3));
+    paint(c, Tool.garden, const Cell(4, 16));
+    paint(c, Tool.hall, const Cell(3, 16));
+    runRegion(unequal, 900);
+    expect(c.society.employed, c.society.labour);
+    expect(c.society.relations, greaterThan(strained));
+    expect(
+      SettlementRegion.decode(unequal.encode()).encode(),
+      unequal.encode(),
+    );
+  });
   test('600 seeds of each exotic biome have reproducible viable, genuinely varied topology', () {
     for (final p in [
       EnvironmentPreset.tundra,
@@ -164,6 +222,9 @@ void main() {
       () => SettlementRegion.decode(jsonEncode(raw)),
       throwsFormatException,
     );
+    final disguised = jsonDecode(r.encode());
+    (disguised['geography']['connections'] as List).firstWhere((e) => e['terrain'] == 'shaft')['anchors'] = ['[1, 15]', '[1, 15]'];
+    expect(() => SettlementRegion.decode(jsonEncode(disguised)), throwsFormatException);
   });
   test(
     'a cavern starting region has a genuine connected surface expedition site',

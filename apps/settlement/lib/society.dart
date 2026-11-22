@@ -122,8 +122,16 @@ class Society {
         (state.services + state.employed / math.max(1, state.labour)) / 2,
       );
     }
-    for (final entry in communities.entries.where((e) => !groups.containsKey(e.key))) {
-      entry.value..population = 0..labour = 0..employed = 0..productive = 0..housing = 1..services = 0;
+    for (final entry in communities.entries.where(
+      (e) => !groups.containsKey(e.key),
+    )) {
+      entry.value
+        ..population = 0
+        ..labour = 0
+        ..employed = 0
+        ..productive = 0
+        ..housing = 1
+        ..services = 0;
     }
     housing = population == 0 ? 1 : housed / population;
     serviceAccess = population == 0

@@ -38,6 +38,46 @@ void choose(SettlementRegion r, Discovery d) {
 }
 
 void main() {
+  test('exhaustion gracefully offers two, then one, then no choices without blocking core construction', () {
+    final r = discoveryRegion();
+    choose(r, Discovery.caverns);
+    for (final d in Discovery.values.where(
+      (d) =>
+          ![Discovery.caverns, Discovery.commons, Discovery.craft].contains(d),
+    )) {
+      choose(r, d);
+    }
+    runRegion(r, 1801);
+    expect(r.pendingDiscovery!.choices.toSet(), {
+      Discovery.commons,
+      Discovery.craft,
+    });
+    r.chooseDiscovery(r.pendingDiscovery!.milestone, Discovery.commons.id);
+    runRegion(r, 1801);
+    expect(r.pendingDiscovery!.choices, [Discovery.craft]);
+    r.chooseDiscovery(r.pendingDiscovery!.milestone, Discovery.craft.id);
+    final rng = r.discoveryRng;
+    runRegion(r, 1801);
+    expect(r.pendingDiscovery, isNull);
+    expect(r.discoveryRng, rng);
+    expect(Tool.values.take(Tool.commons.index).every(r.toolAvailable), isTrue);
+    expect(SettlementRegion.decode(r.encode()).encode(), r.encode());
+  });
+  test('creative access never creates redundant future biome offers or invalidates a saved pending offer', () {
+    final r = discoveryRegion('10');
+    runRegion(r, 451);
+    expect(r.pendingDiscovery!.choices, contains(Discovery.tundra));
+    r.setFreeBuild(true);
+    r.setFreeBuild(false);
+    expect(SettlementRegion.decode(r.encode()).encode(), r.encode());
+    expect(
+      r.chooseDiscovery(r.pendingDiscovery!.milestone, Discovery.commons.id),
+      isTrue,
+    );
+    expect(r.eligibleDiscovery(Discovery.tundra), isFalse);
+    expect(r.eligibleDiscovery(Discovery.deepForest), isFalse);
+    expect(r.eligibleDiscovery(Discovery.caverns), isFalse);
+  });
   test(
     'first natural offer is seeded, distinct, persisted and inspection-neutral',
     () {
