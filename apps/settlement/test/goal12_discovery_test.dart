@@ -6,6 +6,7 @@ import 'package:roag_settlement/colony.dart';
 import 'package:roag_settlement/model.dart';
 import 'package:roag_settlement/region.dart';
 import 'package:roag_settlement/rules.dart';
+import 'package:roag_settlement/settlement_game.dart';
 import 'package:roag_settlement/world_generation.dart';
 
 import 'colony_test.dart' show paint;
@@ -278,6 +279,9 @@ void main() {
       expect(c.grantEarned, other.grantEarned);
       expect(c.productionBonus!(Place.garden), 1.15);
       expect(c.productionBonus!(Place.workshop), 1);
+      final game = SettlementGame(c, (_) {})
+        ..inspectedCell = c.places(Place.garden).first.value;
+      expect(game.inspection, contains('0.230 coin/second per actual worker'));
     },
   );
   test(

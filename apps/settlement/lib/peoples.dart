@@ -71,8 +71,9 @@ enum PeopleKind {
     n ^= n >> 16;
     final roll = n % 100;
     if (unlocked.contains(stonefolk.id) &&
-        roll < (environment == EnvironmentPreset.caverns ? 35 : 20))
+        roll < (environment == EnvironmentPreset.caverns ? 35 : 20)) {
       return stonefolk;
+    }
     if (unlocked.contains(rootkin.id) &&
         roll >= 20 &&
         roll < (environment == EnvironmentPreset.deepForest ? 55 : 40)) {

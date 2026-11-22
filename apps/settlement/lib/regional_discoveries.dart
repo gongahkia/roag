@@ -89,8 +89,9 @@ extension SeasonalDiscoveries on SettlementRegion {
     final offer = pendingDiscovery;
     if (offer == null || offer.milestone != milestone) return false;
     final choice = offer.choices.where((d) => d.id == id).firstOrNull;
-    if (choice == null || !eligibleDiscovery(choice, existingOffer: true))
+    if (choice == null || !eligibleDiscovery(choice, existingOffer: true)) {
       return false;
+    }
     discoveries.add(choice);
     if (choice.environment != null) _revealEnvironment(choice.environment!);
     pendingDiscovery = null;
@@ -221,8 +222,10 @@ extension SeasonalDiscoveries on SettlementRegion {
     earlyDiscovery = raw['early'];
     // Concrete expansion geography is authoritative; never regenerate a save.
     for (final d in discoveries.where((d) => d.environment != null)) {
-      final id = 'site-${d.environment!.index - EnvironmentPreset.tundra.index + 10}';
-      if (!discovered.contains(id) || geography.site(id).environment != d.environment) {
+      final id =
+          'site-${d.environment!.index - EnvironmentPreset.tundra.index + 10}';
+      if (!discovered.contains(id) ||
+          geography.site(id).environment != d.environment) {
         bad();
       }
     }

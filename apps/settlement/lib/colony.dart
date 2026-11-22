@@ -1426,7 +1426,9 @@ class Colony extends Residents {
   }
 
   bool eligibleSpecial(SpecialKind kind) => switch (kind) {
-    SpecialKind.rain => people.isNotEmpty && world.generation?.preset != EnvironmentPreset.caverns,
+    SpecialKind.rain =>
+      people.isNotEmpty &&
+          world.generation?.preset != EnvironmentPreset.caverns,
     SpecialKind.harvest => places(
       Place.garden,
     ).any((p) => world.access(p.value) != null),

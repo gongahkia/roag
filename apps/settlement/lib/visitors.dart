@@ -666,8 +666,9 @@ extension LivingVisitors on Colony {
       if (v.entry != world.arrival &&
           (v.entry != const Cell(1, 15) ||
               freight == null &&
-                  world.generation?.preset != EnvironmentPreset.caverns))
+                  world.generation?.preset != EnvironmentPreset.caverns)) {
         bad();
+      }
       v
         ..freight = freight
         ..exporting = freight == null ? false : flag(row, 'exporting')

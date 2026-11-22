@@ -159,8 +159,9 @@ void policy(SettlementRegion r, String strategy) {
         in c.world.cottages.entries
             .followedBy(c.world.places.entries)
             .toList()) {
-      if ((c.status(entry.key)?.health ?? 100) < 100)
+      if ((c.status(entry.key)?.health ?? 100) < 100) {
         build(c, Tool.repair, entry.value);
+      }
     }
     if (c.world.generation?.preset == EnvironmentPreset.caverns) {
       if (r.toolAvailable(Tool.mineralWorks) &&
@@ -170,8 +171,9 @@ void policy(SettlementRegion r, String strategy) {
         }
         build(c, Tool.mineralWorks, const Cell(2, 10));
       }
-      if (r.toolAvailable(Tool.mushroomFarm))
+      if (r.toolAvailable(Tool.mushroomFarm)) {
         build(c, Tool.mushroomFarm, const Cell(2, 16));
+      }
       if (r.toolAvailable(Tool.lanternRoad)) {
         for (var x = 1; x <= 7; x++) {
           build(c, Tool.lanternRoad, Cell(x, 15));
@@ -187,10 +189,11 @@ void policy(SettlementRegion r, String strategy) {
       build(c, Tool.firehouse, const Cell(9, 14));
       build(c, Tool.cottage, const Cell(10, 14));
     }
-    if (r.toolAvailable(Tool.commons))
+    if (r.toolAvailable(Tool.commons)) {
       build(c, Tool.commons, const Cell(3, 16));
-    else
+    } else {
       build(c, Tool.hall, const Cell(3, 16));
+    }
   }
   final capital = r.capital.colony;
   if (capital.clock >= 3 * Rules.day && capital.people.length < 7) {
@@ -205,8 +208,9 @@ void policy(SettlementRegion r, String strategy) {
   for (final id in ['site-01', 'site-10', 'site-11', 'site-12']) {
     if (r.towns.length >= 4 ||
         r.towns.containsKey(id) ||
-        capital.session.money < 100000)
+        capital.session.money < 100000) {
       continue;
+    }
     if (!r.discovered.contains(id)) r.discover(id);
     if (r.foundingIssue(id) != null || !r.found(id)) continue;
     final c = r.towns[id]!.colony;
@@ -257,8 +261,9 @@ void main(List<String> args) {
         r.update(.05);
         samples.add(watch.elapsedMicroseconds);
         for (final t in r.towns.values) {
-          if (before[t.siteId] != t.colony.society.nextAt)
+          if (before[t.siteId] != t.colony.society.nextAt) {
             concerns.add(t.colony.society.updateUs);
+          }
         }
       }
       final save = <int>[], loadTimes = <int>[];
@@ -333,7 +338,10 @@ void main(List<String> args) {
           identities = <String, List<Object?>>{},
           checkpoints = <Object>[],
           tickWindows = <Object>[];
-      var ledgerCash = cash(r), ledgerMinted = minted(r), conservationChecks = 0, authoredCashDelta = 0;
+      var ledgerCash = cash(r),
+          ledgerMinted = minted(r),
+          conservationChecks = 0,
+          authoredCashDelta = 0;
       audit(r, identities);
       final watch = Stopwatch()..start();
       r.setSpeed(20);
@@ -342,15 +350,27 @@ void main(List<String> args) {
         r.update(.05);
         final stepUs = step.elapsedMicroseconds;
         if (second % 150 == 0) {
-          require(cash(r) - ledgerCash == minted(r) - ledgerMinted, 'non-conserved work/trade accounting in $name at $second');
-          final population = r.towns.values.fold<int>(0, (n, t) => n + t.colony.people.length);
-          require(minted(r) - ledgerMinted <= population * 800 * 150 + r.towns.length * 50000, 'income exceeds bounded real-work ceiling');
+          require(
+            cash(r) - ledgerCash == minted(r) - ledgerMinted,
+            'non-conserved work/trade accounting in $name at $second',
+          );
+          final population = r.towns.values.fold<int>(
+            0,
+            (n, t) => n + t.colony.people.length,
+          );
+          require(
+            minted(r) - ledgerMinted <=
+                population * 800 * 150 + r.towns.length * 50000,
+            'income exceeds bounded real-work ceiling',
+          );
           conservationChecks++;
           final beforePolicy = cash(r);
-          if (name != 'large-761')
+          if (name != 'large-761') {
             policy(r, name == 'exposed-four-biome' ? 'exploration' : name);
+          }
           authoredCashDelta += cash(r) - beforePolicy;
-          ledgerCash = cash(r); ledgerMinted = minted(r);
+          ledgerCash = cash(r);
+          ledgerMinted = minted(r);
           if (second % 900 == 0) {
             audit(r, identities);
             final m = metrics(r);

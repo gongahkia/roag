@@ -27,15 +27,17 @@ void until(SettlementRegion r, bool Function() done, [double limit = 800]) {
 }
 
 void selectFixture(SettlementRegion r, Discovery choice) {
-  if (!r.eligibleDiscovery(choice))
+  if (!r.eligibleDiscovery(choice)) {
     throw StateError('Ineligible fixture ${choice.name}');
+  }
   final milestone = r.discoveryMilestones.contains('first')
       ? 'fixture-${r.discoveryMilestones.length + 1}'
       : 'first';
   r.discoveryMilestones.add(milestone);
   r.pendingDiscovery = DiscoveryOffer(milestone, r.clock, [choice]);
-  if (!r.chooseDiscovery(milestone, choice.id))
+  if (!r.chooseDiscovery(milestone, choice.id)) {
     throw StateError('Fixture transaction failed');
+  }
   r.remember(
     'debug',
     r.activeId,
@@ -128,8 +130,9 @@ void main(List<String> args) {
   void save(String name, SettlementRegion r) {
     r.setSpeed(0);
     final text = r.encode();
-    if (SettlementRegion.decode(text).encode() != text)
+    if (SettlementRegion.decode(text).encode() != text) {
       throw StateError('Inexact $name checkpoint');
+    }
     File('${out.path}/$name.json').writeAsStringSync(text);
     stdout.writeln(
       '$name: ${r.towns.length} towns; ${r.towns.values.fold<int>(0, (n, t) => n + t.colony.people.length)} residents; ${text.length} characters',
@@ -168,15 +171,17 @@ void main(List<String> args) {
     c.incidentMode = kind == IncidentKind.groveCat
         ? IncidentMode.peaceful
         : IncidentMode.standard;
-    if (kind == IncidentKind.coldSnap)
+    if (kind == IncidentKind.coldSnap) {
       c.climate = Climate(
         c.world.seed,
         environment: EnvironmentPreset.tundra,
         fixedWeather: WeatherKind.snow,
       );
+    }
     if (kind == IncidentKind.groveCat) add(c, Tool.plant, const Cell(4, 18));
-    if (!c.startIncident(kind, fixture: true))
+    if (!c.startIncident(kind, fixture: true)) {
       throw StateError('No real target for $kind');
+    }
     save('warning-${kind.name}', r);
   }
   for (final population in [4, 85, 250, 500]) {

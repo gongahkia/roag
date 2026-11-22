@@ -302,12 +302,14 @@ class Landscape {
   }
 
   Set<Cell>? _activePaths;
+  final Map<Cell, Cell?> _access = {};
   Set<Cell> get activePaths => _activePaths ??= _connected();
   // temporary hazards never enter concrete terrain saves or construction history.
   Set<Cell> closures = const {};
   void closeRoads(Set<Cell> cells) {
     closures = Set.unmodifiable(cells);
     _activePaths = null;
+    _access.clear();
   }
 
   late final Set<Cell> completeBridgeCells = _completeBridges();
@@ -438,6 +440,14 @@ class Landscape {
   }
 
   Cell? access(Cell c) {
+    // immutable terrain and shared closures determine access for every actor.
+    // outside approach queries remain uncached, bounding this map by lot count.
+    return contains(c)
+        ? _access.putIfAbsent(c, () => _findAccess(c))
+        : _findAccess(c);
+  }
+
+  Cell? _findAccess(Cell c) {
     for (final n in pathNeighbours(c)) {
       if (activePaths.contains(n)) return n;
     }

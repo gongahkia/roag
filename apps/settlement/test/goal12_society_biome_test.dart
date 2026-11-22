@@ -223,8 +223,16 @@ void main() {
       throwsFormatException,
     );
     final disguised = jsonDecode(r.encode());
-    (disguised['geography']['connections'] as List).firstWhere((e) => e['terrain'] == 'shaft')['anchors'] = ['[1, 15]', '[1, 15]'];
-    expect(() => SettlementRegion.decode(jsonEncode(disguised)), throwsFormatException);
+    (disguised['geography']['connections'] as List).firstWhere(
+      (e) => e['terrain'] == 'shaft',
+    )['anchors'] = [
+      '[1, 15]',
+      '[1, 15]',
+    ];
+    expect(
+      () => SettlementRegion.decode(jsonEncode(disguised)),
+      throwsFormatException,
+    );
   });
   test(
     'a cavern starting region has a genuine connected surface expedition site',

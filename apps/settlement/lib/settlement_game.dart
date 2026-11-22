@@ -451,8 +451,8 @@ class SettlementGame extends FlameGame {
       final work = place.workCapacity > 0
           ? '${place.workCapacity} work positions\n${colony.workers(id)} working · ${colony.jobs(id)} assigned. Base income: ${Rules.coins(place.income)} coin/second per actual worker.${place == Place.garden && colony.special?.kind == SpecialKind.harvest && colony.special!.active(colony.clock) ? ' Good harvest: ${Rules.exactCoins((place.income * 1.25).round())}/second.' : ''}\n'
           : '';
-      final farm = place == Place.garden
-          ? 'Current Farm rate: ${(place.income * (colony.usable(id) ? colony.status(id)?.output ?? 1 : 0) * colony.climate.farmMultiplier(colony.clock, harvest: colony.special?.kind == SpecialKind.harvest && colony.special!.active(colony.clock)) / 1000).toStringAsFixed(3)} coin/second; ${colony.season.label}, ${colony.weather.label}.\n'
+      final farm = [Place.garden, Place.mushroomFarm].contains(place)
+          ? 'Current ${place.label} rate: ${(place.income * (colony.usable(id) ? colony.status(id)?.output ?? 1 : 0) * (place == Place.garden ? colony.climate.farmMultiplier(colony.clock, harvest: colony.special?.kind == SpecialKind.harvest && colony.special!.active(colony.clock)) : 1) * (colony.productionBonus?.call(place) ?? 1) * colony.societyOutput / 1000).toStringAsFixed(3)} coin/second per actual worker; ${place == Place.garden ? '${colony.season.label}, ${colony.weather.label}' : 'sheltered underground growing'}.\n'
           : '';
       final visits = place.visitorCapacity > 0
           ? '${colony.capacity(id)} current visitor spaces · ${colony.occupancy(id)} visiting. ${Rules.socialDuration.toInt()} seconds of actual leisure improves mood.\n'
@@ -460,14 +460,16 @@ class SettlementGame extends FlameGame {
       final trade = place == Place.market
           ? '${colony.staffed(id) ? 'Vendor present' : 'Waiting for a working vendor'}. Completed service earns ${Rules.exactCoins(Rules.tradeCredit)} coin once per resident/day across all Markets${colony.marketDay ? ' + ${Rules.exactCoins(Rules.marketDayBonus)} Market-day bonus' : ''}. Vendor work pays separately.\n'
           : '';
-      final regional = place == Place.lumberCamp
+      final regional = place == Place.mineralWorks
+          ? 'Actual mineral work beside rock produces regional Materials.\n'
+          : place == Place.lumberCamp
           ? '${colony.timberCount(id)} standing woodland cells within 3 steps. Actual forestry produces Materials; without woodland or access it stops.\n'
-          : place == Place.garden
+          : [Place.garden, Place.mushroomFarm].contains(place)
           ? 'Real work also produces regional Provisions.\n'
           : place == Place.workshop
           ? 'Real work also produces regional Crafted Wares.\n'
           : '';
-      return '${place.label} · $condition\n${preparednessInfo(id)}$work$farm$visits$trade$regional${place == Place.hall ? 'Covered; preferred in rain.\n' : ''}${place.workCapacity > 0 ? '${colony.people.values.where((r) => r.workIssue != Reason.none).length} residents seeking reachable work.\n' : ''}${access == null ? 'Restore a path to the arrival lane.' : 'Residents follow their routines automatically.'}';
+      return '${place.label} · $condition\n${preparednessInfo(id)}$work$farm$visits$trade$regional${[Place.hall, Place.commons].contains(place) ? 'Covered; preferred in rain.\n' : ''}${place.workCapacity > 0 ? '${colony.people.values.where((r) => r.workIssue != Reason.none).length} residents seeking reachable work.\n' : ''}${access == null ? 'Restore a path to the arrival lane.' : 'Residents follow their routines automatically.'}';
     }
     if (lot.cottage != null) {
       return 'Cottage · one resident\n${conditionInfo(lot.cottageId!)}\n${access == null ? 'Disconnected. Restore a path to the arrival lane.' : 'Connected. Inspect its resident for work and leisure needs.'}';
@@ -477,7 +479,7 @@ class SettlementGame extends FlameGame {
     }
     if (lot.path) {
       if (session.world.closures.contains(c)) {
-        return 'Flooded road · temporarily closed\nResidents reroute or wait. Upgrade to Stone Road for a resilient approach, or wait for recession. Underlying terrain is preserved.';
+        return '${colony.incident?.title ?? 'Obstruction'} · road temporarily closed\nResidents reroute or wait. Stone Roads and Causeways keep this approach open${colony.incident?.kind == IncidentKind.caveObstruction ? '; Lantern Roads also support cavern passages' : ''}. Restore infrastructure or wait for reopening. Underlying terrain is preserved.';
       }
       final title = lot.road == RoadKind.dirt
           ? 'Dirt path'
@@ -511,7 +513,7 @@ class SettlementGame extends FlameGame {
     final type = colony.kind(id);
     if (type?.protective == true) {
       final staff = colony.people.values.where((r) => r.workId == id);
-      return '${staff.where(colony.ready).length}/${type!.workCapacity} trained on-call · ${staff.where((r) => r.safetyRole != null).length} responding.\n${type == Place.firehouse ? 'Two employees; at most four town-wide. Suppression only after actual arrival.' : 'One guard; at most one per disturbance. Farm must be within 10 weighted road steps.'}\n';
+      return '${staff.where(colony.ready).length}/${type!.workCapacity} trained on-call · ${staff.where((r) => r.safetyRole != null).length} responding.\n${type == Place.firehouse ? 'Two employees; at most four town-wide. Suppression only after actual arrival.' : 'One guard; at most one per disturbance. The threatened workplace must be within 10 weighted road steps.'}\n';
     }
     if (type == Place.refuge) {
       return '${colony.shelterCapacity(id)} temporary shelter spaces · ${colony.people.values.where((r) => r.safetyTarget == id && r.safetyRole == 'evacuating').length} reserved. Residents must reach shelter.\n';

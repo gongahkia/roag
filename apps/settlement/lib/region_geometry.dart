@@ -298,9 +298,26 @@ class RegionalGeography {
       final pair = [raw['a'] as String, raw['b'] as String]..sort();
       if (raw['terrain'] == 'shaft') {
         final anchors = raw['anchors'];
-        if (raw['seconds'] != 35 || anchors is! List || anchors.length != 2 || anchors.any((a) => a is! List || a.length != 2 || a[0] is! int || a[1] is! int || a[0] != 1 || a[1] != 15)) bad();
-        final undergroundA = sites.firstWhere((s) => s.id == raw['a']).environment == EnvironmentPreset.caverns;
-        final undergroundB = sites.firstWhere((s) => s.id == raw['b']).environment == EnvironmentPreset.caverns;
+        if (raw['seconds'] != 35 ||
+            anchors is! List ||
+            anchors.length != 2 ||
+            anchors.any(
+              (a) =>
+                  a is! List ||
+                  a.length != 2 ||
+                  a[0] is! int ||
+                  a[1] is! int ||
+                  a[0] != 1 ||
+                  a[1] != 15,
+            )) {
+          bad();
+        }
+        final undergroundA =
+            sites.firstWhere((s) => s.id == raw['a']).environment ==
+            EnvironmentPreset.caverns;
+        final undergroundB =
+            sites.firstWhere((s) => s.id == raw['b']).environment ==
+            EnvironmentPreset.caverns;
         if (undergroundA == undergroundB) bad();
       }
       if (!pairs.add(pair.join(':'))) bad();

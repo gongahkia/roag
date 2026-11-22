@@ -314,7 +314,7 @@ class _RegionMapDialogState extends State<RegionMapDialog> {
                     'Work income: ${Rules.coins(town.colony.workEarned)} coins. Imports paid: ${Rules.coins(town.importsSpent)}; exports received: ${Rules.coins(town.exportsEarned)}. These trade payments transfer existing coins.',
                   ),
                   small(
-                    'Farms supply Provisions. Workshops make Wares. Lumber Camps need standing woodland and real staff. Imported goods are consumed locally, not sold in a loop.',
+                    'Farms and underground Mushroom Farms supply Provisions. Workshops make Wares. Lumber Camps need woodland; cavern Mineral Works need rock. All require actual workers. Imported goods are consumed locally, not sold in a loop.',
                   ),
                 ],
               ),

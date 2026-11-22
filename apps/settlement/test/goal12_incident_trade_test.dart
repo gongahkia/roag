@@ -6,7 +6,6 @@ import 'package:roag_settlement/colony.dart';
 import 'package:roag_settlement/debug_session.dart';
 import 'package:roag_settlement/model.dart';
 import 'package:roag_settlement/region.dart';
-import 'package:roag_settlement/residents.dart';
 
 import 'colony_test.dart' show paint;
 import 'goal11_trade_test.dart' show cash, minted, runUntil;

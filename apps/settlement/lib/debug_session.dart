@@ -169,7 +169,11 @@ class SettlementDebugSession {
         }
         result = 'Test ${kind.name} started through the incident director';
       case 'rain':
-        if (c.world.generation?.preset == EnvironmentPreset.caverns) throw StateError('Surface rain does not fall inside a cavern. Inspect its connected surface settlement.');
+        if (c.world.generation?.preset == EnvironmentPreset.caverns) {
+          throw StateError(
+            'Surface rain does not fall inside a cavern. Inspect its connected surface settlement.',
+          );
+        }
         if (!c.beginSpecial(SpecialKind.rain, fixture: true)) {
           throw StateError(
             'Finish the current special event before starting a test shower.',

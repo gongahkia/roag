@@ -164,6 +164,7 @@ class Navigation {
       return double.infinity;
     }
     if (!valid(start) || !valid(goal)) return double.infinity;
+    if (start == goal) return 0;
     return _field(goal).distance[start.y * world.width + start.x];
   }
 
@@ -174,6 +175,8 @@ class Navigation {
       return null;
     }
     if (!valid(start) || !valid(goal)) return null;
+    // an actor already at its destination needs no reverse field or LRU eviction.
+    if (start == goal) return [start];
     final f = _field(goal);
     var i = start.y * world.width + start.x;
     if (!f.distance[i].isFinite) return null;
