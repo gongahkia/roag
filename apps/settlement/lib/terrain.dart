@@ -87,6 +87,27 @@ enum EnvironmentPreset {
     22,
     45,
     14,
+  ),
+  tundra(
+    'Tundra',
+    'Cold frontier · a frozen northern shelf, sheltered southern farming and snowbound transport. Stone roads and shared covered spaces support expansion.',
+    8,
+    18,
+    26,
+  ),
+  deepForest(
+    'Deep Forest',
+    'Old growth · dense continuous woodland around winding clearings. Forestry thrives; clear a corridor with one drag before extending roads.',
+    82,
+    15,
+    12,
+  ),
+  caverns(
+    'Underground Caverns',
+    'Subterranean · connected chambers and narrow passages through impassable rock. Enter by the surface shaft; mineral work, fungi and trade support settlement.',
+    0,
+    0,
+    0,
   );
 
   final String label, description;
@@ -129,7 +150,7 @@ int seedNumber(String input) {
 }
 
 class GenerationInfo {
-  static const currentVersion = 4;
+  static const currentVersion = 5;
   final String seedText;
   final EnvironmentPreset preset;
   final int version, environmentVariant;

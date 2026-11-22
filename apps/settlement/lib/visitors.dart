@@ -12,6 +12,7 @@ class Visit {
   final String id;
   final VisitorRole role;
   final Resident actor;
+  final Cell entry;
   final double starts;
   String venue;
   bool leaving = false, completed = false, encore = false;
@@ -22,7 +23,7 @@ class Visit {
   bool exporting = false;
   final Map<String, double> attendees = {};
   final Set<String> awarded = {};
-  Visit(this.id, this.role, this.venue, this.starts, Cell entry)
+  Visit(this.id, this.role, this.venue, this.starts, this.entry)
     : actor = Resident(id, entry, Activity.waiting) {
     actor
       ..bodyId = role.body
@@ -86,6 +87,7 @@ extension LivingVisitors on Colony {
     String shipment,
     String venue, {
     required bool exporting,
+    Cell? entry,
   }) {
     if (visits.length >= 4 ||
         kind(venue) != Place.market ||
@@ -98,7 +100,7 @@ extension LivingVisitors on Colony {
             VisitorRole.merchant,
             venue,
             clock,
-            world.arrival,
+            entry ?? world.arrival,
           )
           ..freight = shipment
           ..exporting = exporting;
@@ -132,12 +134,13 @@ extension LivingVisitors on Colony {
     if (!_visitorVenue(v)) v.leaving = true;
     if (v.leaving) {
       r.destination = null;
-      if (r.cell == world.arrival &&
+      if (r.cell == v.entry &&
+          world.roadCell(v.entry) &&
           (r.x - r.cell.x - .5).abs() + (r.y - r.cell.y - .5).abs() < .01) {
         _freightExit(v);
         return;
       }
-      if (go(r, world.arrival, Activity.returning)) return;
+      if (go(r, v.entry, Activity.returning)) return;
     } else {
       r.destination = v.venue;
       final access = placeAccess(v.venue);
@@ -150,10 +153,11 @@ extension LivingVisitors on Colony {
 
   bool _visitorVenue(Visit v) => v.role == VisitorRole.merchant
       ? kind(v.venue) == Place.market
-      : [Place.green, Place.hall].contains(kind(v.venue));
+      : [Place.green, Place.hall, Place.commons].contains(kind(v.venue));
   void _visitorBoundary() {
     if (clock + 1e-9 < nextVisitorAt) return;
     nextVisitorAt = clock + 15;
+    if (!(arrivalAvailable?.call() ?? true)) return;
     if (visits.length >= 4 ||
         visits.values.where((v) => v.freight == null).length >= 2 ||
         phase == 'Night') {
@@ -168,12 +172,12 @@ extension LivingVisitors on Colony {
       for (final p in venues) {
         final suitable = role == VisitorRole.merchant
             ? kind(p.key) == Place.market && staffed(p.key)
-            : [Place.green, Place.hall].contains(kind(p.key));
+            : [Place.green, Place.hall, Place.commons].contains(kind(p.key));
         final access = placeAccess(p.key);
         if (!suitable || access == null) {
           continue;
         }
-        if (route(world.arrival, access) == null) continue;
+        if (route(visitorEntry, access) == null) continue;
         // Covered storytelling and summer Parks receive one extra eligible ticket.
         options.add((role, p.key));
         if (role == VisitorRole.storyteller &&
@@ -194,10 +198,19 @@ extension LivingVisitors on Colony {
       chosen.$1,
       chosen.$2,
       clock,
-      world.arrival,
+      visitorEntry,
     );
     visits[v.id] = v;
-    visitorCooldown[v.role] = clock + Rules.day;
+    visitorCooldown[v.role] =
+        clock +
+        Rules.day *
+            (visitorInterval?.call() ?? 1) *
+            ((societyMechanics?.call() ?? false) && society.initialised
+                ? (1 +
+                          (50 - society.satisfaction) / 500 +
+                          society.anxiety / 1000)
+                      .clamp(.9, 1.15)
+                : 1);
     plan(v.actor);
   }
 
@@ -243,12 +256,13 @@ extension LivingVisitors on Colony {
     }
     if (v.leaving) {
       r.destination = null;
-      if (r.cell == world.arrival &&
+      if (r.cell == v.entry &&
+          world.roadCell(v.entry) &&
           (r.x - r.cell.x - .5).abs() + (r.y - r.cell.y - .5).abs() < .01) {
         visits.remove(v.id);
         return;
       }
-      if (go(r, world.arrival, Activity.returning)) return;
+      if (go(r, v.entry, Activity.returning)) return;
     } else {
       final access = placeAccess(v.venue);
       r.destination = v.venue;
@@ -261,7 +275,10 @@ extension LivingVisitors on Colony {
 
   void _visitorReached(Visit v) {
     final r = v.actor;
-    if (v.freight != null && v.leaving && r.cell == world.arrival) {
+    if (v.freight != null &&
+        v.leaving &&
+        r.cell == v.entry &&
+        world.roadCell(v.entry)) {
       _freightExit(v);
       return;
     }
@@ -278,7 +295,7 @@ extension LivingVisitors on Colony {
       }
       return;
     }
-    if (v.leaving && r.cell == world.arrival) {
+    if (v.leaving && r.cell == v.entry && world.roadCell(v.entry)) {
       visits.remove(v.id);
       return;
     }
@@ -524,6 +541,7 @@ extension LivingVisitors on Colony {
           'role': v.role.name,
           'venue': v.venue,
           'starts': v.starts,
+          if (v.entry != world.arrival) 'entry': [v.entry.x, v.entry.y],
           'leaving': v.leaving,
           'completed': v.completed,
           'encore': v.encore,
@@ -643,8 +661,13 @@ extension LivingVisitors on Colony {
         type,
         id(row['venue']),
         numAt(row, 'starts', 0, clock),
-        world.arrival,
+        row['entry'] == null ? world.arrival : cell(row['entry']),
       );
+      if (v.entry != world.arrival &&
+          (v.entry != const Cell(1, 15) ||
+              freight == null &&
+                  world.generation?.preset != EnvironmentPreset.caverns))
+        bad();
       v
         ..freight = freight
         ..exporting = freight == null ? false : flag(row, 'exporting')

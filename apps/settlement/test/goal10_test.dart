@@ -95,7 +95,7 @@ void main() {
     advance(c, 429);
     expect(c.incident, isNull);
     c.nextIncidentAt = 450;
-    c.incidentRng = 5; // test-only ticket injection; no playable forcing.
+    c.incidentRng = 4; // test-only flood ticket under the development-aware director.
     advance(c, 31.1);
     expect(c.incident?.kind, IncidentKind.flood);
     expect(c.incident!.origin, 'scheduled');

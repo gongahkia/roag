@@ -144,6 +144,8 @@ extension PreparednessCodec on Colony {
             'retreated',
             'site removed',
             'water receded',
+            'infrastructure held; route reopened',
+            'route reopened; repair remaining damage',
             'Market disrupted',
             'retreated without reaching Market',
             'assisted and departed',
@@ -203,7 +205,7 @@ extension PreparednessCodec on Colony {
         a,
         'animalProgress',
         0,
-        kind == IncidentKind.flood ? 45 : 10.01,
+        kind == IncidentKind.flood || contextualRoadIncident(kind) ? 45 : 10.01,
       )
       ..shoo = r.number(a, 'shoo', 0, 2.1)
       ..damage = r.integer(a, 'damage', 0, 210)
@@ -269,6 +271,31 @@ extension PreparednessCodec on Colony {
           a['animal'] != null) {
         r.bad();
       }
+    } else if (contextualRoadIncident(kind)) {
+      if (!['warning', 'disrupted'].contains(e.state) ||
+          e.flood.isEmpty ||
+          e.flood.length > 5 ||
+          e.floodSource == null ||
+          !e.flood.contains(e.floodSource) ||
+          a['animal'] != null ||
+          e.fires.isNotEmpty ||
+          e.damage > 8 ||
+          e.losses.values.fold<int>(0, (n, d) => n + d) != e.damage ||
+          e.flood.any(
+            (c) =>
+                (c.x - e.floodSource!.x).abs() +
+                    (c.y - e.floodSource!.y).abs() >
+                1,
+          )) {
+        r.bad();
+      }
+      if (kind == IncidentKind.coldSnap &&
+              world.generation?.preset != EnvironmentPreset.tundra ||
+          kind == IncidentKind.caveObstruction &&
+              world.generation?.preset != EnvironmentPreset.caverns) {
+        r.bad();
+      }
+      if (e.state == 'disrupted') world.closeRoads(incidentClosures(e, world));
     } else if (kind == IncidentKind.flood) {
       if (!['warning', 'flooding'].contains(e.state) ||
           e.flood.isEmpty ||
@@ -302,7 +329,10 @@ extension PreparednessCodec on Colony {
                 (c) =>
                     world.at(c).path &&
                     world.at(c).bridge == null &&
-                    world.at(c).road != RoadKind.stone,
+                    ![
+                      RoadKind.stone,
+                      RoadKind.causeway,
+                    ].contains(world.at(c).road),
               )
               .toSet(),
         );
@@ -320,12 +350,20 @@ extension PreparednessCodec on Colony {
         r.bad();
       }
       final v = r.map(a['animal']), key = r.id(v['id']);
-      final body = kind == IncidentKind.wildlife
+      final body = kind == IncidentKind.groveCat
+          ? 'cat-body-v1'
+          : kind == IncidentKind.caveBats
+          ? 'bat-body-v1'
+          : kind == IncidentKind.wildlife
           ? 'rabbit-body-v1'
           : kind == IncidentKind.raiders
           ? 'hood-v1'
           : 'merchant-body-v1';
-      final name = kind == IncidentKind.wildlife
+      final name = kind == IncidentKind.groveCat
+          ? 'Grove cat'
+          : kind == IncidentKind.caveBats
+          ? 'Cavern bats'
+          : kind == IncidentKind.wildlife
           ? 'Wild rabbit'
           : kind == IncidentKind.raiders
           ? 'Road brigand'

@@ -89,6 +89,20 @@ class RegionalShipment {
 }
 
 extension RegionalCommerce on SettlementRegion {
+  Cell _freightEntry(
+    RegionalTown town,
+    List<String> path, {
+    bool departing = false,
+  }) {
+    if (path.isNotEmpty) {
+      final edge = geography.connections.firstWhere(
+        (e) => e.id == (departing ? path.first : path.last),
+      );
+      if (edge.terrain == 'shaft') return const Cell(1, 15);
+    }
+    return town.colony.world.arrival;
+  }
+
   String? market(RegionalTown town) {
     final c = town.colony;
     return c
@@ -114,6 +128,14 @@ extension RegionalCommerce on SettlementRegion {
     if (!discovered.contains(edge.a) || !discovered.contains(edge.b)) {
       return null;
     }
+    if (edge.terrain == 'shaft') {
+      for (final site in [edge.a, edge.b]) {
+        final c = towns[site]?.colony;
+        if (c != null && !c.world.activePaths.contains(const Cell(1, 15))) {
+          return 'The shaft approach in ${towns[site]!.name} is blocked. Reconnect the marked entrance road at (2, 16).';
+        }
+      }
+    }
     if (edge.terrain == 'pass' &&
         weatherAt(edge.a) == WeatherKind.snow &&
         weatherAt(edge.b) == WeatherKind.snow) {
@@ -134,6 +156,11 @@ extension RegionalCommerce on SettlementRegion {
       if (incident.kind == IncidentKind.flood && market(town) == null) {
         return 'Storm surge cut ${town.name}’s Market connection. Restore Stone/bridge approaches or wait for recession.';
       }
+      if (town.colony.contextualRoadIncident(incident.kind) &&
+          town.colony.world.closures.isNotEmpty &&
+          market(town) == null) {
+        return '${incident.title} cut ${town.name}’s Market approach. Improve the marked roads or wait for reopening.';
+      }
     }
     return null;
   }
@@ -144,7 +171,8 @@ extension RegionalCommerce on SettlementRegion {
   };
 
   double edgeWeather(RegionalConnection edge) =>
-      math.max(weatherAt(edge.a).travel, weatherAt(edge.b).travel);
+      math.max(weatherAt(edge.a).travel, weatherAt(edge.b).travel) *
+      (discoveries.contains(Discovery.routes) ? .8 : 1);
   double? journey(String a, String b) {
     final route = geography.path(
       a,
@@ -294,7 +322,18 @@ extension RegionalCommerce on SettlementRegion {
         originMarket,
         destinationMarket,
       );
-      if (source.colony.startFreight(id, originMarket, exporting: true) ==
+      final localPath = geography.path(
+        from,
+        to,
+        known: discovered,
+        closed: closedConnections,
+      )!;
+      if (source.colony.startFreight(
+            id,
+            originMarket,
+            exporting: true,
+            entry: _freightEntry(source, localPath, departing: true),
+          ) ==
           null) {
         continue;
       }
@@ -473,7 +512,13 @@ extension RegionalCommerce on SettlementRegion {
         );
         return;
       }
-      if (town.colony.startFreight(s.id, venue, exporting: false) != null) {
+      if (town.colony.startFreight(
+            s.id,
+            venue,
+            exporting: false,
+            entry: _freightEntry(town, s.path),
+          ) !=
+          null) {
         if (!s.returning) s.destinationMarket = venue;
         s.state = ShipmentState.unloading;
         s.reason = 'Arrived at the entry road · walking to the Market';

@@ -97,6 +97,7 @@ class _Departure {
 }
 
 class Residents {
+  bool Function()? arrivalAvailable;
   Landscape world;
   final Map<String, Resident> people = {};
   final Map<String, Resident> inactive = {};
@@ -308,7 +309,9 @@ class Residents {
         r.timer -= dt;
         final home = world.cottages[r.homeId];
         final target = home == null ? null : world.access(home);
-        if (r.timer <= 0 && target != null) {
+        if (r.timer <= 0 &&
+            target != null &&
+            (arrivalAvailable?.call() ?? true)) {
           r.cell = world.arrival;
           r.x = r.cell.x + .5;
           r.y = r.cell.y + .5;

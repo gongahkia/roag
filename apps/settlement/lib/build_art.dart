@@ -46,6 +46,51 @@ class BuildArt {
 
   void ground(Canvas canvas, Landscape scene, Cell c) {
     final lot = scene.at(c), x = c.x * 12.0, y = c.y * 12.0;
+    final environment = scene.generation?.preset;
+    if (environment == EnvironmentPreset.caverns) {
+      final rock = lot.terrain == Terrain.rock;
+      canvas.drawRect(
+        Rect.fromLTWH(x, y, 12, 12),
+        Paint()
+          ..color = rock ? const Color(0xff20232d) : const Color(0xff444553),
+      );
+      frame(
+        canvas,
+        rock ? 'boulder' : 'dirt',
+        c,
+        rock ? const Color(0xff545267) : const Color(0xff616071),
+      );
+      if (rock) {
+        for (final n in c.neighbours.where(scene.contains)) {
+          if (scene.at(n).terrain == Terrain.rock) continue;
+          canvas.drawRect(
+            n.x != c.x
+                ? Rect.fromLTWH(x + (n.x > c.x ? 11 : 0), y, 1, 12)
+                : Rect.fromLTWH(x, y + (n.y > c.y ? 11 : 0), 12, 1),
+            Paint()..color = const Color(0xff8c8399),
+          );
+        }
+      } else if (!lot.path &&
+          !scene.occupied(c) &&
+          variation(scene.seed, c, 700) % 29 == 0) {
+        frame(canvas, 'mushroom', c, const Color(0xff829f9d));
+      }
+      return;
+    }
+    if (environment == EnvironmentPreset.tundra) {
+      canvas.drawRect(
+        Rect.fromLTWH(x, y, 12, 12),
+        Paint()
+          ..color = lot.terrain == Terrain.marsh
+              ? const Color(0xff77969c)
+              : const Color(0xff82928f),
+      );
+      frame(canvas, 'grass${lot.grass}', c, const Color(0xffc2d0c9));
+      if (lot.terrain == Terrain.rock) {
+        frame(canvas, 'boulder', c, const Color(0xffd1d7cf));
+      }
+      return;
+    }
     if (lot.terrain == Terrain.water) {
       canvas.drawRect(
         Rect.fromLTWH(x, y, 12, 12),
@@ -134,7 +179,11 @@ class BuildArt {
     final road = scene.at(c).road;
     final color = Color.lerp(
       const Color(0xff7b7660),
-      road == RoadKind.stone
+      road == RoadKind.lantern
+          ? const Color(0xffb5a08c)
+          : road == RoadKind.causeway
+          ? const Color(0xffb9c1b6)
+          : road == RoadKind.stone
           ? const Color(0xffa3b2ad)
           : road == RoadKind.gardenPath
           ? const Color(0xff8f9f65)
@@ -178,6 +227,12 @@ class BuildArt {
       canvas.drawRect(Rect.fromLTWH(x, y, 12, 12), Paint()..color = color);
       frame(canvas, 'dirt', c, const Color(0xff777058), opacity: opacity);
       canvas.restore();
+    }
+    if (road == RoadKind.lantern) {
+      canvas.drawRect(
+        Rect.fromLTWH(c.x * 12 + 1, c.y * 12 + 2, 2, 2),
+        Paint()..color = const Color(0xffe1c67b).withValues(alpha: opacity),
+      );
     }
   }
 
@@ -261,10 +316,16 @@ class BuildArt {
       Place.firehouse,
       Place.watchpost,
       Place.inn,
+      Place.commons,
+      Place.mineralWorks,
     ].contains(lot.place)) {
       frame(
         canvas,
-        lot.place == Place.lumberCamp ? 'workshop' : lot.place!.name,
+        [Place.lumberCamp, Place.mineralWorks].contains(lot.place)
+            ? 'workshop'
+            : lot.place == Place.commons
+            ? 'hall'
+            : lot.place!.name,
         c,
         lot.place == Place.firehouse
             ? const Color(0xffd49d82)
@@ -292,6 +353,22 @@ class BuildArt {
             ),
         );
       }
+      if (lot.place == Place.mineralWorks) {
+        frame(canvas, 'boulder', c, const Color(0xffa1b6c2), opacity: opacity);
+      }
+      if (lot.place == Place.commons) {
+        art['visitor-torch']?.render(
+          canvas,
+          position: Vector2(x + 7, y + 5),
+          size: Vector2.all(6),
+          overridePaint: Paint()
+            ..filterQuality = FilterQuality.none
+            ..colorFilter = ColorFilter.mode(
+              const Color(0xffe2c18b).withValues(alpha: opacity),
+              BlendMode.srcIn,
+            ),
+        );
+      }
       if (lot.place == Place.market) {
         for (var i = 0; i < 4; i++) {
           canvas.drawRect(
@@ -312,14 +389,22 @@ class BuildArt {
         const Color(0xffd4c39a),
         opacity: opacity,
       );
-    } else if (lot.place == Place.garden) {
+    } else if ([Place.garden, Place.mushroomFarm].contains(lot.place)) {
       for (final row in [3.0, 7.0]) {
         canvas.drawRect(
           Rect.fromLTWH(x + 1, y + row, 10, 2),
           Paint()..color = const Color(0xff493e2e).withValues(alpha: opacity),
         );
       }
-      frame(canvas, 'vegetables', c, const Color(0xffb8c578), opacity: opacity);
+      frame(
+        canvas,
+        lot.place == Place.mushroomFarm ? 'mushroom' : 'vegetables',
+        c,
+        lot.place == Place.mushroomFarm
+            ? const Color(0xffbaa3be)
+            : const Color(0xffb8c578),
+        opacity: opacity,
+      );
       final age = harvestAge;
       if (age != null && age < 1) {
         canvas.drawCircle(
@@ -382,6 +467,9 @@ class BuildArt {
     Tool.lumberCamp => 'workshop',
     Tool.market => 'market',
     Tool.hall => 'hall',
+    Tool.commons => 'hall',
+    Tool.mineralWorks => 'workshop',
+    Tool.mushroomFarm => 'mushroom',
     Tool.firehouse => 'firehouse',
     Tool.watchpost => 'watchpost',
     Tool.refuge => 'refuge-gate',

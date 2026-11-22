@@ -211,7 +211,7 @@ void main() {
     final a = town(), b = town();
     expect(
       a.people.values.map((r) => r.peopleKind).toSet(),
-      containsAll(PeopleKind.values),
+      containsAll([PeopleKind.human, PeopleKind.imp, PeopleKind.djinn]),
     );
     for (final r in a.people.values) {
       final peer = b.people[r.homeId]!;

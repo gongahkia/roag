@@ -25,7 +25,12 @@ enum Tool {
   refuge,
   inn,
   repair,
-  lumberCamp;
+  lumberCamp,
+  commons,
+  mineralWorks,
+  mushroomFarm,
+  causeway,
+  lanternRoad;
 
   String get label => switch (this) {
     cottage => 'Cottage',
@@ -47,13 +52,23 @@ enum Tool {
     inn => 'Inn',
     repair => 'Repair',
     lumberCamp => 'Lumber Camp',
+    commons => 'Commons',
+    mineralWorks => 'Mineral Works',
+    mushroomFarm => 'Mushroom Farm',
+    causeway => 'Causeway',
+    lanternRoad => 'Lantern Road',
   };
   bool get isLandscape => this == clear || this == plant || this == bridge;
-  bool get isRoad => this == path || this == stoneRoad || this == gardenPath;
+  bool get isRoad =>
+      [path, stoneRoad, gardenPath, causeway, lanternRoad].contains(this);
   RoadKind get roadKind => this == stoneRoad
       ? RoadKind.stone
       : this == gardenPath
       ? RoadKind.gardenPath
+      : this == causeway
+      ? RoadKind.causeway
+      : this == lanternRoad
+      ? RoadKind.lantern
       : RoadKind.dirt;
   Place? get place => switch (this) {
     garden => Place.garden,
@@ -66,6 +81,9 @@ enum Tool {
     refuge => Place.refuge,
     inn => Place.inn,
     lumberCamp => Place.lumberCamp,
+    commons => Place.commons,
+    mineralWorks => Place.mineralWorks,
+    mushroomFarm => Place.mushroomFarm,
     _ => null,
   };
   String get purpose => switch (this) {
@@ -93,10 +111,15 @@ enum Tool {
     inn => '1 innkeeper + 4 covered social places · visitors can rest here · 16 coins.',
     repair => 'Repair damaged, safe buildings · 1–5 coins each · drag for one transaction.',
     lumberCamp => '1 forestry job · needs woodland within 3 cells · produces regional Materials through actual work.',
+    commons => '12 covered social places · shared access supports community cooperation · 18 coins.',
+    mineralWorks => '2 jobs beside cavern rock · produces regional Materials through actual work · 16 coins.',
+    mushroomFarm => '2 underground jobs · produces Provisions without surface seasons · 8 coins.',
+    causeway => 'Raised road · ignores wet ground and weather · remains open in floods · 3 coins/cell.',
+    lanternRoad => 'Cavern road · 35% quicker travel · 2 coins/cell.',
   };
 }
 
-enum RoadKind { dirt, stone, gardenPath }
+enum RoadKind { dirt, stone, gardenPath, causeway, lantern }
 
 enum Place {
   garden,
@@ -108,7 +131,10 @@ enum Place {
   watchpost,
   refuge,
   inn,
-  lumberCamp;
+  lumberCamp,
+  commons,
+  mineralWorks,
+  mushroomFarm;
 
   String get label => switch (this) {
     garden => 'Farm',
@@ -121,9 +147,12 @@ enum Place {
     refuge => 'Refuge',
     inn => 'Inn',
     lumberCamp => 'Lumber Camp',
+    commons => 'Commons',
+    mineralWorks => 'Mineral Works',
+    mushroomFarm => 'Mushroom Farm',
   };
   int get workCapacity => switch (this) {
-    garden => Rules.gardenCapacity,
+    garden || mushroomFarm || mineralWorks => Rules.gardenCapacity,
     workshop || lumberCamp => 1,
     market || watchpost || inn => 1,
     firehouse => 2,
@@ -132,12 +161,14 @@ enum Place {
   int get visitorCapacity => switch (this) {
     green => Rules.greenCapacity,
     hall => 8,
+    commons => 12,
     market => 3,
     inn => 4,
     _ => 0,
   };
   int get income => switch (this) {
-    garden => Rules.workIncomePerSecond,
+    garden || mushroomFarm => Rules.workIncomePerSecond,
+    mineralWorks => 300,
     workshop => 400,
     market || firehouse || watchpost => 100,
     inn => 150,
@@ -756,9 +787,15 @@ Placement evaluate(
   Cell c, {
   Map<String, BuildingCondition>? conditions,
   bool Function(String)? unsafe,
+  bool Function(Tool)? available,
 }) {
   Placement no(String why) => Placement(world, null, c, why);
   if (!world.contains(c)) return no('Stay within the landscape.');
+  if (available != null && !available(tool)) {
+    return no(
+      'Choose the matching Seasonal Discovery to unlock ${tool.label}.',
+    );
+  }
   final old = world.at(c);
   if (tool == Tool.bridge) {
     return no('Drag from a land bank across water to the opposite bank.');
@@ -871,6 +908,10 @@ Placement evaluate(
       !tool.isRoad && !old.terrain.buildable) {
     return no(old.terrain.instruction);
   }
+  if (tool == Tool.lanternRoad &&
+      world.generation?.preset != EnvironmentPreset.caverns) {
+    return no('Lantern Roads belong in Underground Caverns.');
+  }
   if (tool.isRoad && old.path) {
     if (old.road == tool.roadKind) {
       return no('This road already has that surface.');
@@ -894,6 +935,29 @@ Placement evaluate(
   if (old.scenery == Scenery.oak) return no('A tree occupies this ground.');
   if (tool == Tool.lumberCamp && nearbyTimber(world, c) == 0) {
     return no('A Lumber Camp needs standing woodland within 3 cells.');
+  }
+  final environment = world.generation?.preset;
+  if ([Tool.mineralWorks, Tool.mushroomFarm, Tool.lanternRoad].contains(tool) &&
+      environment != EnvironmentPreset.caverns) {
+    return no('${tool.label} belongs in Underground Caverns.');
+  }
+  if (tool == Tool.mineralWorks &&
+      !c.neighbours.any(
+        (n) => world.contains(n) && world.at(n).terrain == Terrain.rock,
+      )) {
+    return no('Mineral Works need adjoining cavern rock.');
+  }
+  if (tool == Tool.garden && environment == EnvironmentPreset.caverns) {
+    return no(
+      'Underground farming needs Mushroom Farms; Workshops and trade also support a town.',
+    );
+  }
+  if (tool == Tool.garden &&
+      environment == EnvironmentPreset.tundra &&
+      c.y < 11) {
+    return no(
+      'The northern frost shelf cannot support a Farm. Use the sheltered southern ground.',
+    );
   }
   final access = world.access(c);
   if (access == null) {
@@ -947,12 +1011,19 @@ class LandscapeSession {
   Landscape world;
   final Map<String, BuildingCondition> conditions = {};
   bool Function(String)? unsafeBuilding;
+  bool Function(Tool)? available;
   double Function()? clock;
   BrushStroke? stroke;
   BuildingCondition condition(String id) =>
       conditions.putIfAbsent(id, () => BuildingCondition());
-  Placement preview(Tool tool, Cell c) =>
-      evaluate(world, tool, c, conditions: conditions, unsafe: unsafeBuilding);
+  Placement preview(Tool tool, Cell c) => evaluate(
+    world,
+    tool,
+    c,
+    conditions: conditions,
+    unsafe: unsafeBuilding,
+    available: unlimited ? null : available,
+  );
   int revision = 0;
   int money;
   bool unlimited;
@@ -972,6 +1043,17 @@ class LandscapeSession {
         plan.movingFrom != null ||
         !identical(plan.before, world) ||
         !plan.valid) {
+      return false;
+    }
+    final lot = plan.after!.at(plan.cell);
+    final builtTool =
+        buildingTool(lot) ??
+        (lot.path
+            ? Tool.values.firstWhere((t) => t.isRoad && t.roadKind == lot.road)
+            : null);
+    if (!unlimited &&
+        builtTool != null &&
+        !(available?.call(builtTool) ?? true)) {
       return false;
     }
     if (identical(plan.before, plan.after)) {
@@ -1108,6 +1190,7 @@ class LandscapeSession {
       free: unlimited,
       conditions: conditions,
       unsafe: unsafeBuilding,
+      available: unlimited ? null : available,
     )..paintTo(start);
   }
 
@@ -1115,6 +1198,7 @@ class LandscapeSession {
     final edit = stroke;
     stroke = null;
     if (edit == null ||
+        !unlimited && !(available?.call(edit.tool) ?? true) ||
         edit.changed.isEmpty ||
         !identical(edit.before, world) ||
         edit.price > money) {
@@ -1205,6 +1289,7 @@ class BrushStroke {
   final bool free;
   final Map<String, BuildingCondition>? conditions;
   final bool Function(String)? unsafe;
+  final bool Function(Tool)? available;
   final List<RepairChange> repairChanges = [];
   int price = 0;
   BrushStroke(
@@ -1214,6 +1299,7 @@ class BrushStroke {
     this.free = false,
     this.conditions,
     this.unsafe,
+    this.available,
   }) : staged = before;
   void paintTo(Cell target) {
     if (tool == Tool.bridge) {
@@ -1255,6 +1341,7 @@ class BrushStroke {
         c,
         conditions: conditions,
         unsafe: unsafe,
+        available: available,
       );
       final cost = free ? 0 : plan.cost;
       if (plan.valid && price + cost > budget) {

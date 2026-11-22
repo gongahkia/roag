@@ -2,7 +2,24 @@ part of 'colony.dart';
 
 enum IncidentMode { peaceful, standard }
 
-enum IncidentKind { fire, wildlife, flood, raiders, caravan }
+enum IncidentKind {
+  fire,
+  wildlife,
+  flood,
+  raiders,
+  caravan,
+  coldSnap,
+  caveObstruction,
+  groveCat,
+  caveBats,
+}
+
+enum ChallengeBand {
+  establishment,
+  growingSettlement,
+  regionalDevelopment,
+  matureCivilisation,
+}
 
 class FireSite {
   final String building;
@@ -58,15 +75,29 @@ class Incident {
     IncidentKind.flood => 'Storm surge',
     IncidentKind.raiders => 'Road brigand',
     IncidentKind.caravan => 'Stranded caravan',
+    IncidentKind.coldSnap => 'Cold front',
+    IncidentKind.caveObstruction => 'Loose cavern stone',
+    IncidentKind.groveCat => 'Grove cat',
+    IncidentKind.caveBats => 'Cavern bats',
   };
   String get phaseLabel => state != 'grazing'
       ? state
       : switch (kind) {
           IncidentKind.raiders => 'Market disruption',
           IncidentKind.caravan => 'shelter stop',
+          IncidentKind.groveCat => 'resting by the shared space',
+          IncidentKind.caveBats => 'workplace disturbance',
           _ => state,
         };
-  String get description => kind == IncidentKind.flood
+  String get description => kind == IncidentKind.coldSnap
+      ? 'A warned cold front disrupts this outdoor district for 45 seconds. Marked ordinary roads close; Stone Roads and Causeways stay open. Exposed buildings can take up to 8 damage. Reachable Refuges shelter residents; reconnect and repair after the front passes.'
+      : kind == IncidentKind.caveObstruction
+      ? 'Loose stone obstructs a real Mineral Works approach for 45 seconds. Stone, Causeway and Lantern Roads keep the supported passage open. Ordinary routes close temporarily; exposed structures can take up to 8 damage. Alternative roads and repair support recovery.'
+      : kind == IncidentKind.groveCat
+      ? 'A peaceful cat walks to a shared woodland Park. Residents actually socialising beside it can receive a small temporary visitor benefit. It returns along the roads; it creates no population, labour or income.'
+      : kind == IncidentKind.caveBats
+      ? 'Bats follow an underground route to a resource workplace. Damage occurs only after arrival, up to 8 points. A trained reachable Watchpost guard or nearby Lantern Road drives them away. Repair after they leave.'
+      : kind == IncidentKind.flood
       ? 'Rising water from the marked bank: ordinary roads close for 45 seconds; Stone Roads and complete bridges remain passable. Exposed buildings can take up to 18 damage. Refuges shelter reachable residents. Water recedes; damage needs Repair.'
       : kind == IncidentKind.raiders
       ? 'A warned road brigand approaches the Market. A trained Watchpost guard must physically reach it. Only actual arrival can cost up to 4 coins and 12 building damage; then the brigand retreats.'
@@ -138,6 +169,32 @@ class IncidentMemory {
 }
 
 extension Preparedness on Colony {
+  ChallengeBand get challengeBand {
+    if (people.length < 6 || workEarned < 3000) {
+      return ChallengeBand.establishment;
+    }
+    if (people.length >= 24 &&
+        workEarned >= 150000 &&
+        ((regionalExposure?.call() ?? 0) >= 2 || people.length >= 85)) {
+      return ChallengeBand.matureCivilisation;
+    }
+    if (people.length >= 12 &&
+        ((regionalExposure?.call() ?? 0) > 0 || world.places.length >= 12)) {
+      return ChallengeBand.regionalDevelopment;
+    }
+    return ChallengeBand.growingSettlement;
+  }
+
+  bool contextualRoadIncident(IncidentKind kind) =>
+      [IncidentKind.coldSnap, IncidentKind.caveObstruction].contains(kind);
+  Set<Cell> incidentClosures(Incident e, Landscape scene) => e.flood.where((c) {
+    final lot = scene.at(c);
+    return lot.path &&
+        lot.bridge == null &&
+        ![RoadKind.stone, RoadKind.causeway].contains(lot.road) &&
+        !(e.kind == IncidentKind.caveObstruction &&
+            lot.road == RoadKind.lantern);
+  }).toSet();
   String? buildingAt(Cell c) =>
       world.contains(c) ? world.at(c).buildingId : null;
   Cell? buildingCell(String? id) => world.cottages[id] ?? world.places[id];
@@ -153,6 +210,7 @@ extension Preparedness on Colony {
       !([
             IncidentKind.wildlife,
             IncidentKind.raiders,
+            IncidentKind.caveBats,
           ].contains(incident?.kind) &&
           incident!.target == id &&
           incident!.state == 'grazing');
@@ -195,8 +253,12 @@ extension Preparedness on Colony {
     }
   }
 
-  void damageBuilding(String id, int amount, {bool scorch = false}) {
-    if (buildingCell(id) == null || amount <= 0) return;
+  int damageBuilding(String id, int amount, {bool scorch = false}) {
+    if (buildingCell(id) == null || amount <= 0) return 0;
+    final scaled =
+        amount * (damageMultiplier?.call() ?? 1) + mitigationFraction;
+    amount = (scaled + 1e-9).floor();
+    mitigationFraction = math.max(0, scaled - amount);
     final record = session.condition(id), before = record.health;
     record.health = math.max(0, record.health - amount);
     if (record.health != before) record.damageRevision++;
@@ -206,6 +268,7 @@ extension Preparedness on Colony {
     _tickEvent();
     _problems();
     _countsDirty = true;
+    return before - record.health;
   }
 
   void _invalidateBuildingUse(String id) {
@@ -236,9 +299,17 @@ extension Preparedness on Colony {
   bool threatened(Cell c) {
     final e = incident;
     if (e == null) return false;
-    if (e.kind == IncidentKind.caravan) return false;
-    if (e.kind == IncidentKind.flood) return e.flood.contains(c);
-    if (e.kind == IncidentKind.wildlife || e.kind == IncidentKind.raiders) {
+    if (e.kind == IncidentKind.caravan || e.kind == IncidentKind.groveCat) {
+      return false;
+    }
+    if (e.kind == IncidentKind.flood || contextualRoadIncident(e.kind)) {
+      return e.flood.contains(c);
+    }
+    if ([
+      IncidentKind.wildlife,
+      IncidentKind.raiders,
+      IncidentKind.caveBats,
+    ].contains(e.kind)) {
       final farm = buildingCell(e.target), animal = e.animal;
       if (farm == null ||
           animal == null ||
@@ -430,13 +501,27 @@ extension Preparedness on Colony {
             6) {
       return;
     }
+    if (society.initialised && society.anxiety >= 60) return;
     final choices = <IncidentKind>[];
+    if (_groveTargets().isNotEmpty) choices.add(IncidentKind.groveCat);
+    if (incidentMode == IncidentMode.standard &&
+        challengeBand != ChallengeBand.establishment) {
+      for (final k in [
+        IncidentKind.coldSnap,
+        IncidentKind.caveObstruction,
+        IncidentKind.caveBats,
+      ]) {
+        if (_incidentTargets(k).isNotEmpty) choices.add(k);
+      }
+    }
     if (_caravanTargets().isNotEmpty &&
         (climate.covered(clock) ||
             incidentHistory.any((h) => h.kind == 'caravan'))) {
       choices.add(IncidentKind.caravan);
     }
-    if (incidentMode == IncidentMode.standard && _fireTargets().isNotEmpty) {
+    if (incidentMode == IncidentMode.standard &&
+        challengeBand != ChallengeBand.establishment &&
+        _fireTargets().isNotEmpty) {
       choices.addAll(
         List.filled(
           weather == WeatherKind.rain || weather == WeatherKind.snow
@@ -460,10 +545,21 @@ extension Preparedness on Colony {
       if (rainExposure >= 20 && _floodTargets().isNotEmpty) {
         choices.addAll(List.filled(4, IncidentKind.flood));
       }
-      if (_raidTargets().isNotEmpty) {
+      if (_raidTargets().isNotEmpty &&
+          (challengeBand.index >= ChallengeBand.regionalDevelopment.index ||
+              world.generation?.preset == EnvironmentPreset.frontier &&
+                  challengeBand != ChallengeBand.establishment)) {
         choices.addAll(
           List.filled(
-            world.generation?.preset == EnvironmentPreset.frontier ? 3 : 1,
+            (1 +
+                    (world.generation?.preset == EnvironmentPreset.frontier
+                        ? 1
+                        : 0) +
+                    (challengeBand == ChallengeBand.matureCivilisation
+                        ? 1
+                        : 0) +
+                    ((discoveryExposure?.call() ?? 0) >= 8 ? 1 : 0))
+                .clamp(1, 3),
             IncidentKind.raiders,
           ),
         );
@@ -500,7 +596,8 @@ extension Preparedness on Colony {
     String? target,
     bool fixture = false,
   }) {
-    if (incidentMode != IncidentMode.standard && kind != IncidentKind.caravan ||
+    if (incidentMode != IncidentMode.standard &&
+            ![IncidentKind.caravan, IncidentKind.groveCat].contains(kind) ||
         incident != null ||
         !fixture && (clock < 450 || clock < incidentCooldown)) {
       return false;
@@ -572,6 +669,8 @@ extension Preparedness on Colony {
     final e = incident;
     if (e == null) return;
     if (e.kind == IncidentKind.flood ||
+        contextualRoadIncident(e.kind) ||
+        e.kind == IncidentKind.groveCat ||
         e.kind == IncidentKind.caravan ||
         e.state == 'retreating') {
       return;
@@ -699,7 +798,8 @@ extension Preparedness on Colony {
     e.lastTick = clock;
     if (clock >= e.activeAt &&
         e.state == 'warning' &&
-        e.kind != IncidentKind.flood) {
+        e.kind != IncidentKind.flood &&
+        !contextualRoadIncident(e.kind)) {
       e.state = e.kind == IncidentKind.fire ? 'burning' : 'approaching';
     }
     if (buildingCell(e.target) == null && e.animal != null) {
@@ -719,6 +819,9 @@ extension Preparedness on Colony {
       IncidentKind.flood,
       IncidentKind.raiders,
       IncidentKind.caravan,
+      IncidentKind.coldSnap,
+      IncidentKind.caveObstruction,
+      IncidentKind.groveCat,
     ].contains(e.kind)) {
       _encounterTick(e, dt);
     } else if (e.kind == IncidentKind.fire && clock >= e.activeAt) {
@@ -745,9 +848,9 @@ extension Preparedness on Colony {
             70 - f.damage,
             weather == WeatherKind.rain || weather == WeatherKind.snow ? 4 : 6,
           );
-          damageBuilding(f.building, damage, scorch: true);
-          f.damage += damage;
-          e.damage += damage;
+          final actual = damageBuilding(f.building, damage, scorch: true);
+          f.damage += actual;
+          e.damage += actual;
         }
         if (!f.spread &&
             f.elapsed >=
@@ -780,7 +883,11 @@ extension Preparedness on Colony {
       if (e.fires.every((f) => f.heat <= 0)) {
         _finishIncident(e.responders.isEmpty ? 'burned out' : 'contained');
       }
-    } else if (e.kind == IncidentKind.wildlife && e.state == 'grazing') {
+    } else if ([
+          IncidentKind.wildlife,
+          IncidentKind.caveBats,
+        ].contains(e.kind) &&
+        e.state == 'grazing') {
       if (e.animal!.moving ||
           incidentAccess(e.target, e.animal!.cell) != e.animal!.cell) {
         e.state = 'approaching';
@@ -788,13 +895,29 @@ extension Preparedness on Colony {
         return;
       }
       dt = math.min(dt, math.max(0, clock - e.grazingAt));
+      if (e.kind == IncidentKind.caveBats &&
+          [e.animal!.cell, ...e.animal!.cell.neighbours].any(
+            (c) =>
+                world.contains(c) &&
+                world.roadCell(c) &&
+                world.at(c).road == RoadKind.lantern,
+          )) {
+        e.shoo += dt;
+        if (e.shoo >= 2) {
+          e.driven = true;
+          _retreatAnimal(e);
+          return;
+        }
+      }
       e.animalProgress = math.min(10, e.animalProgress + dt);
       if (e.animalProgress >= 10) {
         _retreatAnimal(e);
       } else if ((e.animalProgress / 2).floor() >
           (math.max(0, e.animalProgress - dt) / 2).floor()) {
-        damageBuilding(e.target, 4);
-        e.damage += 4;
+        e.damage += damageBuilding(
+          e.target,
+          e.kind == IncidentKind.caveBats ? 2 : 4,
+        );
       }
     }
   }
@@ -837,7 +960,9 @@ extension Preparedness on Colony {
       e.state = 'grazing';
       r.activity = Activity.disturbing;
       e.grazingAt = clock;
-      if (e.kind != IncidentKind.caravan) _invalidateBuildingUse(e.target);
+      if (![IncidentKind.caravan, IncidentKind.groveCat].contains(e.kind)) {
+        _invalidateBuildingUse(e.target);
+      }
     } else {
       r.activity = Activity.emergencyWaiting;
       r.timer = 3;

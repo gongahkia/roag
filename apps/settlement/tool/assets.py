@@ -16,6 +16,7 @@ FRAMES = {
     'grass0': (5, 15), 'grass1': (5, 16), 'dirt': (5, 1),
     'oak': (8, 1), 'vegetables': (24, 5),
     'spruce': (8, 3), 'regional-monument': (25, 35),
+    'stonefolk': (13,104), 'rootkin': (27,104), 'cat': (14,1), 'bat': (14,8), 'mushroom': (10,2),
     'cottage0': (33, 0), 'cottage1': (33, 1),
     'resident': (0, 104),
     'imp': (20, 104), 'djinn': (18, 104),
@@ -82,12 +83,15 @@ LIVING_COLORS = {
 INCIDENT_BODIES = {'rabbit-body-v1': (16,3)}
 INCIDENT_COLORS = {'rabbit-body-v1': ('bbb59b','a8b9a0','c8b38c','b3b3ad')}
 
+ECOLOGY_BODIES = {'stonefolk-body-v1': (13,104), 'rootkin-body-v1': (27,104), 'cat-body-v1': (14,1), 'bat-body-v1': (14,8)}
+ECOLOGY_COLORS = {'stonefolk-body-v1': ('a3b6bf','b3bab1','c1afa1','b2a7c3'), 'rootkin-body-v1': ('9fb77d','8fb19c','b3ad70','9baf84'), 'cat-body-v1': ('c6b49b','b3c0a4','c69c82','b9b4ad'), 'bat-body-v1': ('9ca5ba','90aaa9','b19b94','a99bb5')}
+
 def living_crop(png, body, palette):
-    row, col = {**LIVING_BODIES,**INCIDENT_BODIES}[body]
+    row, col = {**LIVING_BODIES,**INCIDENT_BODIES,**ECOLOGY_BODIES}[body]
     rect = [1+col*13, 1+row*13, 12, 12]
     rgba = bytearray(png.crop(rect))
     peak = max(max(rgba[i:i+3]) for i in range(0,len(rgba),4))
-    color = bytes.fromhex({**LIVING_COLORS,**INCIDENT_COLORS}[body][list(PALETTES).index(palette)])
+    color = bytes.fromhex({**LIVING_COLORS,**INCIDENT_COLORS,**ECOLOGY_COLORS}[body][list(PALETTES).index(palette)])
     for i in range(0,len(rgba),4):
         value=max(rgba[i:i+3])
         if value<=8: rgba[i+3]=0
@@ -95,14 +99,14 @@ def living_crop(png, body, palette):
     return rect, rgba
 
 
-def resident_atlas(png, living=False, incidents=False):
+def resident_atlas(png, living=False, incidents=False, ecology=False):
     # bake the existing four-direction outline at 4x; original colour pixels stay intact.
-    cell, width, height = 52, 416, 520 if incidents else 468 if living else 260
+    cell, width, height = 52, 416, 728 if ecology else 520 if incidents else 468 if living else 260
     atlas = bytearray(width * height * 4)
     frames = []
-    for body in [*BODIES, *(LIVING_BODIES if living else {}), *(INCIDENT_BODIES if incidents else {})]:
+    for body in [*BODIES, *(LIVING_BODIES if living else {}), *(INCIDENT_BODIES if incidents else {}), *(ECOLOGY_BODIES if ecology else {})]:
         for palette in PALETTES:
-            _, rgba = living_crop(png, body, palette) if body in LIVING_BODIES or body in INCIDENT_BODIES else resident_crop(png, body, palette)
+            _, rgba = living_crop(png, body, palette) if body in LIVING_BODIES or body in INCIDENT_BODIES or body in ECOLOGY_BODIES else resident_crop(png, body, palette)
             for mirrored in [False, True]:
                 index = len(frames)
                 ox, oy = index % 8 * cell, (index // 8 + (1 if index >= 32 else 0)) * cell
@@ -129,7 +133,7 @@ def resident_atlas(png, living=False, incidents=False):
                 at=((208+y)*width+x)*4
                 atlas[at:at+4]=bytes.fromhex('17291fbf')
     data=encode_rgba_png(width,height,atlas)
-    return data, {'file':'images/incident-actors-atlas.png' if incidents else 'images/world-actors-atlas.png' if living else 'images/resident-atlas.png','sha256':hashlib.sha256(data).hexdigest(),
+    return data, {'file':'images/ecology-actors-atlas.png' if ecology else 'images/incident-actors-atlas.png' if incidents else 'images/world-actors-atlas.png' if living else 'images/resident-atlas.png','sha256':hashlib.sha256(data).hexdigest(),
                   'cell':[52,52],'feet':[26,50],'world_scale':9/48,
                   'frames':frames,'shadow':[0,208,26,7],
                   'treatment':'4x nearest-neighbour copies of the same source/palette; two-pixel outline; explicit mirrored copies; procedural shadow'}
@@ -170,13 +174,17 @@ def products():
                 mask = bytes(rgba[3::4])
                 assert mask not in masks, 'cast contains duplicate silhouettes'
                 masks.add(mask)
-    for body in {**LIVING_BODIES,**INCIDENT_BODIES}:
+    for body in {**LIVING_BODIES,**INCIDENT_BODIES,**ECOLOGY_BODIES}:
         for palette in PALETTES:
             rect, rgba = living_crop(png, body, palette)
+            if palette == 'cream':
+                mask = bytes(rgba[3::4])
+                assert mask not in masks, 'living cast contains duplicate silhouettes'
+                masks.add(mask)
             name=f'person-{body}-{palette}'
             data=encode_rgba_png(12,12,rgba)
             output[f'assets/images/{name}.png']=data
-            row,col={**LIVING_BODIES,**INCIDENT_BODIES}[body]
+            row,col={**LIVING_BODIES,**INCIDENT_BODIES,**ECOLOGY_BODIES}[body]
             frames[name]={'id':f'urizen-onebit-r{row:02d}-c{col:03d}', 'source':SOURCE,
                           'rect':rect,'file':f'images/{name}.png','body':body,'palette':palette,
                           'treatment':'source silhouette and luminance retained; semantic living-world palette; static source drawing',
@@ -204,6 +212,10 @@ def products():
     atlas, definition=resident_atlas(png,living=True,incidents=True)
     output['assets/images/incident-actors-atlas.png']=atlas
     manifest['incident_atlas']=definition
+    atlas, definition=resident_atlas(png,living=True,incidents=True,ecology=True)
+    output['assets/images/ecology-actors-atlas.png']=atlas
+    manifest['ecology_atlas']=definition
+    manifest['ecology']={'version':1, 'peoples':{'stonefolk-v1':['stonefolk-body-v1'],'rootkin-v1':['rootkin-body-v1']}, 'casting':{'stonefolk':'r13-c104 angular grey figure; authored stone people, no publisher species assertion','rootkin':'r27-c104 branch-crowned green figure; authored plant people, no publisher species assertion','cat':'publisher-labelled cat','bat':'publisher-labelled bat','mushroom':'publisher-labelled toadstool'},'source_animation':'none; existing procedural travel only'}
     manifest['preparedness']={'version':1,'casts':{'firehouse':'factory pictogram, game casting','watchpost':'stockade tower','refuge':'granary canopy plus stockade gate composition','inn':'household miniature, game casting','wildlife':'publisher-labelled rabbit','fire':'static bonfire drawing; procedural intensity, no claimed source animation'},'footprints':{'firehouse':[1,1],'watchpost':[1,1],'refuge':[1,1],'inn':[1,1]}}
     manifest['living_world']={
         'version':1,
@@ -231,4 +243,4 @@ if __name__ == '__main__':
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
-    print(f'Verified {len(FRAMES)+len(ICONS)} source crops and {len(BODIES) + len(LIVING_BODIES) + len(INCIDENT_BODIES)} actor bodies × {len(PALETTES)} palettes, manifest and unmodified font.' if check else 'Exported small settlement asset set.')
+    print(f'Verified {len(FRAMES)+len(ICONS)} source crops and {len(BODIES) + len(LIVING_BODIES) + len(INCIDENT_BODIES) + len(ECOLOGY_BODIES)} actor bodies × {len(PALETTES)} palettes, manifest and unmodified font.' if check else 'Exported small settlement asset set.')

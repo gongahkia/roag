@@ -19,6 +19,7 @@ class SettlementDebugSession {
     'clock': region.clock,
     'active': region.activeId,
     'speed': region.speed,
+    'discoveries': region.discoveriesJson(),
     'towns': [
       for (final t in region.towns.values)
         {
@@ -33,6 +34,8 @@ class SettlementDebugSession {
           'cacheHits': t.colony.navigation.hits,
           'expansions': t.colony.navigation.expansions,
           'incident': t.colony.incident?.toJson(),
+          'society': t.colony.society.toJson(),
+          'societyUpdateUs': t.colony.society.updateUs,
         },
     ],
   };
@@ -76,6 +79,51 @@ class SettlementDebugSession {
         }
         region.setFreeBuild(command['value']);
         result = 'Free building ${region.freeBuild ? 'on' : 'off'}';
+      case 'advanceDay':
+        region.setSpeed(1);
+        for (var i = 0; i < 3000; i++) {
+          region.update(.05);
+        }
+        region.setSpeed(0);
+        result = 'Advanced one exact simulated day; paused';
+      case 'discoveryFixture':
+        final raw = command['choices'];
+        if (raw is! List || raw.isEmpty || raw.length > 3) {
+          throw const FormatException(
+            'Supply one to three eligible discovery IDs.',
+          );
+        }
+        final choices = raw.map(Discovery.decode).toList();
+        if (choices.toSet().length != choices.length ||
+            !choices.every(region.eligibleDiscovery)) {
+          throw const FormatException(
+            'Fixture choices must be distinct, eligible and unselected.',
+          );
+        }
+        if (region.discoveryMilestones.length >= 32) {
+          throw StateError('Discovery milestone limit reached.');
+        }
+        final milestone = 'fixture-${region.discoveryMilestones.length + 1}';
+        region.discoveryMilestones.add(milestone);
+        region.pendingDiscovery = DiscoveryOffer(
+          milestone,
+          region.clock,
+          choices,
+        );
+        region.remember(
+          'debug',
+          region.activeId,
+          'Sudo discovery fixture; explicit choices, no RNG draw.',
+        );
+        result =
+            'Deterministic discovery fixture ready; open Discoveries to choose';
+      case 'chooseDiscovery':
+        if (command['milestone'] is! String ||
+            command['id'] is! String ||
+            !region.chooseDiscovery(command['milestone'], command['id'])) {
+          throw const FormatException('No matching eligible pending choice.');
+        }
+        result = 'Discovery selected through the regional transaction';
       case 'coins':
         final amount = integer('amount', 1, 1000);
         c.session.money += amount * 1000;

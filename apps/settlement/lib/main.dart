@@ -20,6 +20,9 @@ import 'region.dart';
 import 'region_map.dart';
 import 'debug_session.dart';
 import 'debug_panel.dart';
+import 'discovery_dialog.dart';
+
+const sudoEnabled = bool.fromEnvironment('SETTLEMENT_SUDO');
 
 void main() => runApp(const SettlementApp());
 
@@ -95,12 +98,22 @@ class _LandscapePageState extends State<LandscapePage> {
           WorldGeneration.create('202', EnvironmentPreset.plains),
         ),
       ),
+      progression: ProgressionMode.discovery,
     );
     try {
       final saved = browser.loadLocal();
       introduction = saved.isEmpty;
       if (saved.isNotEmpty) {
         region = SettlementRegion.decode(saved);
+        if (jsonDecode(saved)['discoveries'] == null) {
+          try {
+            browser.backupDiscoveries(saved);
+            needsMigrationSave = true;
+          } catch (_) {
+            migrationSafe = false;
+            notice = 'Could not preserve the pre-discovery save. Export a copy; autosave is paused.';
+          }
+        }
         if (jsonDecode(saved)['schema'] != SettlementRegion.schema) {
           try {
             final schema = jsonDecode(saved)['schema'] as int;
@@ -192,6 +205,10 @@ class _LandscapePageState extends State<LandscapePage> {
   }
 
   void select(Tool next) {
+    if (!region.toolAvailable(next)) {
+      tell('Choose the matching Seasonal Discovery to unlock ${next.label}.');
+      return;
+    }
     cancelGesture();
     setState(() {
       tool = next;
@@ -506,7 +523,29 @@ class _LandscapePageState extends State<LandscapePage> {
     game.clearPreview();
     game.menuVisible = true;
     try {
-      if (action == 'sudo') {
+      if (action == 'discoveries') {
+        final milestone = region.pendingDiscovery?.milestone;
+        final choice = await showDialog<String>(
+          context: context,
+          builder: (_) => DiscoveryDialog(region),
+        );
+        if (choice == 'enable') {
+          region.enableDiscoveries();
+          save();
+        } else if (choice != null &&
+            milestone != null &&
+            region.chooseDiscovery(milestone, choice)) {
+          save();
+          tell(
+            'Discovery chosen. ${Discovery.decode(choice).label} is active across this region.',
+          );
+        }
+      } else if (action == 'society') {
+        await showDialog<void>(
+          context: context,
+          builder: (_) => SocietyDialog(region.active),
+        );
+      } else if (action == 'sudo' && sudoEnabled) {
         enterDebug();
       } else if (action == 'region') {
         await showDialog<void>(
@@ -588,10 +627,13 @@ class _LandscapePageState extends State<LandscapePage> {
         );
         if (draft != null && mounted) {
           final world = WorldGeneration.create(draft.seed, draft.preset);
-          replaceColony(
-            Colony(LandscapeSession(world))
-              ..incidentMode = draft.incidents
-              ..configureScenario(draft.scenario),
+          replaceRegion(
+            SettlementRegion.fromColony(
+              Colony(LandscapeSession(world))
+                ..incidentMode = draft.incidents
+                ..configureScenario(draft.scenario),
+              progression: draft.progression,
+            ),
           );
           migrationSafe = true;
           introduction = true;
@@ -835,6 +877,7 @@ class _LandscapePageState extends State<LandscapePage> {
   }
 
   void enterDebug() {
+    if (!sudoEnabled) return;
     if (debugSession != null) return;
     save();
     final debug = SettlementDebugSession(region);
@@ -1356,6 +1399,29 @@ class _LandscapePageState extends State<LandscapePage> {
                   ),
                 ],
               ),
+              Wrap(
+                spacing: 4,
+                children: [
+                  TextButton.icon(
+                    onPressed: () => menu('discoveries'),
+                    icon: const Icon(Icons.auto_awesome, size: 14),
+                    label: Text(
+                      region.pendingDiscovery == null
+                          ? 'Discoveries'
+                          : 'New discovery · choose when ready',
+                      style: const TextStyle(fontSize: 10),
+                    ),
+                  ),
+                  TextButton.icon(
+                    onPressed: () => menu('society'),
+                    icon: const Icon(Icons.groups, size: 14),
+                    label: const Text(
+                      'Community',
+                      style: TextStyle(fontSize: 10),
+                    ),
+                  ),
+                ],
+              ),
               Row(
                 children: [
                   Tooltip(
@@ -1502,11 +1568,12 @@ class _LandscapePageState extends State<LandscapePage> {
                         value: 'world',
                         child: Text('World information & seed'),
                       ),
-                      PopupMenuItem(
-                        value: 'sudo',
-                        enabled: debugSession == null,
-                        child: const Text('Sudo / Debug view'),
-                      ),
+                      if (sudoEnabled)
+                        PopupMenuItem(
+                          value: 'sudo',
+                          enabled: debugSession == null,
+                          child: const Text('Sudo / Debug view'),
+                        ),
                       PopupMenuItem(
                         value: 'unlimited',
                         child: Text(
@@ -1693,6 +1760,14 @@ class _LandscapePageState extends State<LandscapePage> {
                     'Roads': [Tool.path, Tool.stoneRoad, Tool.gardenPath],
                     'Landscape': [Tool.clear, Tool.plant, Tool.bridge],
                     'Manage': [Tool.remove],
+                    if (Discovery.values.any(
+                      (d) => d.tool != null && region.toolAvailable(d.tool!),
+                    ))
+                      'Discovered capabilities': [
+                        for (final d in Discovery.values)
+                          if (d.tool != null && region.toolAvailable(d.tool!))
+                            d.tool!,
+                      ],
                   }.entries) ...[
                     Padding(
                       padding: const EdgeInsets.fromLTRB(8, 18, 8, 6),

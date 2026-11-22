@@ -12,10 +12,90 @@ class _Stream {
 
 abstract final class WorldGeneration {
   static Landscape create(String input, EnvironmentPreset preset) {
+    if (preset.index >= EnvironmentPreset.tundra.index) {
+      return _exotic(input, preset);
+    }
     if (preset.index >= EnvironmentPreset.wetlands.index) {
       return _challenging(input, preset);
     }
     return _base(input, preset);
+  }
+
+  static Landscape _exotic(String input, EnvironmentPreset preset) {
+    final base = _base(input, preset),
+        random = _Stream(seedNumber(input), 982451653);
+    final lots = base.lots.toList();
+    if (preset == EnvironmentPreset.caverns) {
+      final centers = <Cell>[
+        const Cell(5, 15),
+        Cell(18 + random.next(3), 6 + random.next(3)),
+        Cell(30 + random.next(3), 20 + random.next(3)),
+        Cell(32 + random.next(3), 6 + random.next(3)),
+      ];
+      final floors = <Cell>{};
+      for (var i = 0; i < centers.length; i++) {
+        final center = centers[i];
+        for (final c in base.cells) {
+          final dx = c.x - center.x, dy = c.y - center.y;
+          if (dx * dx * 36 + dy * dy * 64 <= 64 * 36) floors.add(c);
+        }
+        if (i > 0) {
+          var at = centers[i - 1];
+          final goal = centers[i];
+          while (at != goal) {
+            floors.add(at);
+            floors.add(Cell(at.x, at.y + 1));
+            at = at.x != goal.x && (at.y == goal.y || random.next(2) == 0)
+                ? Cell(at.x + (goal.x - at.x).sign, at.y)
+                : Cell(at.x, at.y + (goal.y - at.y).sign);
+          }
+        }
+      }
+      for (final c in base.cells) {
+        final starter = c.x <= 10 && c.y >= 11 && c.y <= 19;
+        final open = starter || floors.contains(c);
+        lots[c.y * base.width + c.x] = Lot(
+          grass: base.at(c).grass,
+          terrain: open ? Terrain.ground : Terrain.rock,
+          path: c.x <= 7 && c.y == 15,
+        );
+      }
+    } else if (preset == EnvironmentPreset.tundra) {
+      for (final c in base.cells) {
+        if (c.y < 8 && c.x > 10) {
+          final ridge =
+              variation(base.seed, Cell(c.x ~/ 3, c.y ~/ 3), 113) % 5 == 0;
+          lots[c.y * base.width + c.x] = Lot(
+            grass: base.at(c).grass,
+            terrain: ridge ? Terrain.rock : Terrain.marsh,
+          );
+        }
+      }
+    } else {
+      // A winding forest trail is clearable in broad strokes; existing starter
+      // lots remain open. Standing growth is a genuine forestry catchment.
+      var y = 15;
+      for (var x = 11; x < 40; x++) {
+        if (x % 3 == 0) y = (y + random.next(3) - 1).clamp(12, 19);
+        for (var dy = -1; dy <= 1; dy++) {
+          lots[(y + dy) * base.width + x] = Lot(
+            grass: base.at(Cell(x, y + dy)).grass,
+          );
+        }
+      }
+    }
+    return Landscape(
+      base.seed,
+      base.width,
+      base.height,
+      lots,
+      generation: GenerationInfo(
+        canonicalSeed(input),
+        preset,
+        base.generation!.environmentVariant,
+        version: 5,
+      ),
+    );
   }
 
   static Landscape _base(String input, EnvironmentPreset preset) {

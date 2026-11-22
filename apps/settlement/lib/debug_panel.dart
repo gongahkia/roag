@@ -64,6 +64,7 @@ class SettlementDebugPanel extends StatelessWidget {
                 action('Step 0.05s', {'action': 'step', 'ticks': 1}),
                 action('Step 1s', {'action': 'step', 'ticks': 20}),
                 action('Step 10s', {'action': 'step', 'ticks': 200}),
+                action('Advance one day', {'action': 'advanceDay'}),
               ],
             ),
             TextButton(
@@ -80,6 +81,22 @@ class SettlementDebugPanel extends StatelessWidget {
               style: const TextStyle(fontSize: 11),
             ),
             const SizedBox(height: 8),
+            Text(
+              'Population ${c.people.length} · labour ${c.society.labour} · employed ${c.society.employed} · productive ${c.society.productive}\nConfidence ${c.society.satisfaction.toStringAsFixed(1)} · anxiety ${c.society.anxiety.toStringAsFixed(1)} · relations ${c.society.relations.toStringAsFixed(1)}\nConcern pass ${c.society.updateUs}µs',
+              style: const TextStyle(fontSize: 10),
+            ),
+            Text(
+              'Discovery: ${r.pendingDiscovery?.milestone ?? 'none pending'} · ${r.discoveries.length} selected',
+              style: const TextStyle(fontSize: 10),
+            ),
+            action('Prepare discovery fixture', {
+              'action': 'discoveryFixture',
+              'choices': Discovery.values
+                  .where(r.eligibleDiscovery)
+                  .take(3)
+                  .map((d) => d.id)
+                  .toList(),
+            }),
             Text(
               activity.entries.map((e) => '${e.key}: ${e.value}').join(' · '),
               style: const TextStyle(fontSize: 10),
@@ -133,6 +150,10 @@ class SettlementDebugPanel extends StatelessWidget {
                       IncidentKind.flood => 'Flood',
                       IncidentKind.raiders => 'Brigands',
                       IncidentKind.caravan => 'Caravan',
+                      IncidentKind.coldSnap => 'Cold front',
+                      IncidentKind.caveObstruction => 'Loose stone',
+                      IncidentKind.groveCat => 'Grove cat',
+                      IncidentKind.caveBats => 'Cavern bats',
                     }}',
                     {'action': 'incident', 'kind': kind.name},
                   ),

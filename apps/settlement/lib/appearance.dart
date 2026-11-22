@@ -17,7 +17,14 @@ abstract final class Appearance {
     2 => 'hood-v1',
     _ => 'cap-v1',
   };
-  static const renderBodies = [...worldBodies, 'rabbit-body-v1'];
+  static const renderBodies = [
+    ...worldBodies,
+    'rabbit-body-v1',
+    'stonefolk-body-v1',
+    'rootkin-body-v1',
+    'cat-body-v1',
+    'bat-body-v1',
+  ];
   static String resolveBody(String id) =>
       renderBodies.contains(id) ? id : 'plain-v1';
   static String sprite(String body, int palette) =>
@@ -28,6 +35,10 @@ abstract final class Appearance {
         'djinn-body-v1' => 'Crest and curled lower silhouette',
         'merchant-body-v1' => 'Travelling pack',
         'storyteller-body-v1' => 'Hood and walking staff',
+        'stonefolk-body-v1' => 'Angular stone-shaped silhouette',
+        'rootkin-body-v1' => 'Branch crown and rooted feet',
+        'cat-body-v1' => 'Pointed ears and curled tail',
+        'bat-body-v1' => 'Broad bat wings',
         'longhair-v1' => 'Long hair',
         'hood-v1' => 'Hood',
         'cap-v1' => 'Cap',

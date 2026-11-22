@@ -2,8 +2,8 @@ part of 'colony.dart';
 
 enum ScenarioKind {
   free(
-    'Free Build',
-    'Ordinary 200 coins; no objectives. Every tool remains available.',
+    'Open Settlement',
+    'Ordinary 200 coins; no objectives. Progression controls discoverable additions; all core tools remain available.',
   ),
   trade(
     'Riverside Trade',
@@ -207,12 +207,55 @@ extension Emergence on Colony {
       .map((p) => p.key)
       .toList();
 
+  List<String> _groveTargets() =>
+      ![
+        EnvironmentPreset.deepForest,
+        EnvironmentPreset.woodlands,
+      ].contains(world.generation?.preset)
+      ? []
+      : places(Place.green)
+            .where(
+              (p) =>
+                  nearbyTimber(world, p.value) > 0 &&
+                  placeAccess(p.key) != null,
+            )
+            .map((p) => p.key)
+            .toList();
+  List<String> _contextTargets(IncidentKind kind) {
+    final environment = world.generation?.preset;
+    if (kind == IncidentKind.coldSnap &&
+        (environment != EnvironmentPreset.tundra ||
+            weather != WeatherKind.snow && season != Season.winter)) {
+      return [];
+    }
+    if ([IncidentKind.caveObstruction, IncidentKind.caveBats].contains(kind) &&
+        environment != EnvironmentPreset.caverns) {
+      return [];
+    }
+    return world.places.entries
+        .where((p) {
+          final type = this.kind(p.key);
+          final suitable = kind == IncidentKind.coldSnap
+              ? [Place.garden, Place.market].contains(type)
+              : kind == IncidentKind.caveObstruction
+              ? type == Place.mineralWorks
+              : [Place.mineralWorks, Place.mushroomFarm].contains(type);
+          return suitable && usable(p.key) && world.access(p.value) != null;
+        })
+        .map((p) => p.key)
+        .toList();
+  }
+
   List<String> _incidentTargets(IncidentKind kind) => switch (kind) {
     IncidentKind.fire => _fireTargets(),
     IncidentKind.wildlife => _wildTargets(),
     IncidentKind.flood => _floodTargets(),
     IncidentKind.raiders => _raidTargets(),
     IncidentKind.caravan => _caravanTargets(),
+    IncidentKind.groveCat => _groveTargets(),
+    IncidentKind.coldSnap ||
+    IncidentKind.caveObstruction ||
+    IncidentKind.caveBats => _contextTargets(kind),
   };
 
   bool get farSideWorking => people.values.any(
@@ -225,7 +268,11 @@ extension Emergence on Colony {
   );
 
   void _prepareEncounter(Incident e) {
-    if (e.kind == IncidentKind.flood) {
+    if (contextualRoadIncident(e.kind)) {
+      final center = buildingCell(e.target)!;
+      e.floodSource = center;
+      e.flood.addAll([center, ...center.neighbours.where(world.contains)]);
+    } else if (e.kind == IncidentKind.flood) {
       final target = buildingCell(e.target)!;
       final waters =
           world.cells
@@ -257,10 +304,18 @@ extension Emergence on Colony {
               world.arrival,
               Activity.emergencyWaiting,
             )
-            ..bodyId = e.kind == IncidentKind.raiders
+            ..bodyId = e.kind == IncidentKind.groveCat
+                ? 'cat-body-v1'
+                : e.kind == IncidentKind.caveBats
+                ? 'bat-body-v1'
+                : e.kind == IncidentKind.raiders
                 ? 'hood-v1'
                 : 'merchant-body-v1'
-            ..name = e.kind == IncidentKind.raiders
+            ..name = e.kind == IncidentKind.groveCat
+                ? 'Grove cat'
+                : e.kind == IncidentKind.caveBats
+                ? 'Cavern bats'
+                : e.kind == IncidentKind.raiders
                 ? 'Road brigand'
                 : 'Caravan traveller'
             ..trait = Trait.sociable
@@ -269,12 +324,7 @@ extension Emergence on Colony {
   }
 
   void _applyFlood(Incident e, {bool ending = false}) {
-    final closed = ending
-        ? <Cell>{}
-        : e.flood.where((c) {
-            final lot = world.at(c);
-            return lot.path && lot.bridge == null && lot.road != RoadKind.stone;
-          }).toSet();
+    final closed = ending ? <Cell>{} : incidentClosures(e, world);
     if (world.closures.length == closed.length &&
         world.closures.containsAll(closed)) {
       return;
@@ -308,6 +358,56 @@ extension Emergence on Colony {
   }
 
   void _encounterTick(Incident e, double dt) {
+    if (contextualRoadIncident(e.kind)) {
+      if (clock < e.activeAt) return;
+      e.state = 'disrupted';
+      _applyFlood(e);
+      e.animalProgress = math.min(45, e.animalProgress + dt);
+      if ((e.animalProgress / 10).floor() >
+          (math.max(0, e.animalProgress - dt) / 10).floor()) {
+        final target = buildingCell(e.target);
+        final vulnerable =
+            target != null &&
+            target.neighbours.any(
+              (c) => world.contains(c) && world.closures.contains(c),
+            );
+        if (vulnerable) {
+          final actual = damageBuilding(e.target, 2);
+          e.losses[e.target] = (e.losses[e.target] ?? 0) + actual;
+          e.damage += actual;
+        }
+      }
+      if (e.animalProgress >= 45) {
+        _applyFlood(e, ending: true);
+        _finishIncident(
+          e.damage == 0
+              ? 'infrastructure held; route reopened'
+              : 'route reopened; repair remaining damage',
+        );
+      }
+      return;
+    }
+    if (e.kind == IncidentKind.groveCat) {
+      if (e.state == 'grazing' &&
+          e.animal != null &&
+          !e.animal!.moving &&
+          incidentAccess(e.target, e.animal!.cell) == e.animal!.cell) {
+        e.animalProgress = math.min(10, e.animalProgress + dt);
+        for (final resident in people.values.where(
+          (r) =>
+              r.cell == e.animal!.cell &&
+              r.destination == e.target &&
+              [Activity.socialising, Activity.gathering].contains(r.activity),
+        )) {
+          if (e.animalProgress >= 3 && e.experienced.add(resident.homeId)) {
+            resident.visitorBenefitUntil = clock + 30;
+          }
+        }
+        if (e.animalProgress >= 10) _retreatAnimal(e);
+      }
+      if (clock - e.starts > 100 && e.state != 'retreating') _retreatAnimal(e);
+      return;
+    }
     if (e.kind == IncidentKind.flood) {
       if (clock < e.activeAt) return;
       if (e.state == 'warning') e.state = 'flooding';
@@ -322,9 +422,9 @@ extension Emergence on Colony {
           }
           final loss = math.min(3, 18 - (e.losses[id] ?? 0));
           if (loss <= 0) continue;
-          damageBuilding(id, loss);
-          e.losses[id] = (e.losses[id] ?? 0) + loss;
-          e.damage += loss;
+          final actual = damageBuilding(id, loss);
+          e.losses[id] = (e.losses[id] ?? 0) + actual;
+          e.damage += actual;
         }
       }
       if (e.animalProgress >= 45) {
@@ -359,8 +459,7 @@ extension Emergence on Colony {
       if (e.animalProgress < 10 &&
           (e.animalProgress / 2).floor() >
               (math.max(0, e.animalProgress - dt) / 2).floor()) {
-        damageBuilding(e.target, 3);
-        e.damage += 3;
+        e.damage += damageBuilding(e.target, 3);
       }
       if (e.animalProgress >= 10) _retreatAnimal(e);
     } else if (e.kind == IncidentKind.caravan) {

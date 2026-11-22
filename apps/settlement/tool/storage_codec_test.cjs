@@ -13,4 +13,7 @@ assert(values.get(key).length<text.length);const saved=values.get(key);fail=true
 assert.throws(()=>p.save(JSON.stringify({...payload,unicode:'new'})),/Quota denied/);assert.equal(values.get(key),saved);fail=false;
 const packed=JSON.parse(saved);packed.value.$[0]=999999;values.set(key,JSON.stringify(packed));assert.throws(()=>p.load(),/Invalid packed region field/);
 values.set(key,saved);assert.deepEqual(JSON.parse(p.load()),payload);
-console.log(JSON.stringify({checks:6,originalCharacters:text.length,packedCharacters:saved.length,ratio:saved.length/text.length,legacyBytesPreserved:true,quotaFailurePreservedPriorSave:true}));
+p.backupDiscoveries(text);assert.equal(values.get(key+'.before-discoveries-v1'),saved);
+p.save(JSON.stringify({...payload,newDiscovery:true}));p.backupDiscoveries('replacement');assert.equal(values.get(key+'.before-discoveries-v1'),saved);
+values.delete(key+'.before-discoveries-v1');fail=true;assert.throws(()=>p.backupDiscoveries(text),/Quota denied/);assert.equal(values.has(key+'.before-discoveries-v1'),false);fail=false;
+console.log(JSON.stringify({checks:9,originalCharacters:text.length,packedCharacters:saved.length,ratio:saved.length/text.length,legacyBytesPreserved:true,quotaFailurePreservedPriorSave:true,discoveryBackupPreservesExactPackedBytes:true}));

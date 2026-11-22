@@ -62,6 +62,11 @@ class RegionalConnection {
     'b': b,
     'seconds': seconds,
     'terrain': terrain,
+    if (terrain == 'shaft')
+      'anchors': [
+        [1, 15],
+        [1, 15],
+      ],
   };
 }
 
@@ -203,14 +208,15 @@ class RegionalGeography {
     for (final (a, b) in links) {
       final first = sites[a], second = sites[b];
       final kinds = [first.environment, second.environment];
-      final terrain =
-          kinds.any(
-            (p) => [
-              EnvironmentPreset.highlands,
-              EnvironmentPreset.pineUplands,
-              EnvironmentPreset.frontier,
-            ].contains(p),
-          )
+      final terrain = capital == EnvironmentPreset.caverns && a == 0
+          ? 'shaft'
+          : kinds.any(
+              (p) => [
+                EnvironmentPreset.highlands,
+                EnvironmentPreset.pineUplands,
+                EnvironmentPreset.frontier,
+              ].contains(p),
+            )
           ? 'pass'
           : kinds.any((p) => p.hasRiver || p == EnvironmentPreset.saltCoast)
           ? 'crossing'
@@ -218,16 +224,17 @@ class RegionalGeography {
           ? 'forest'
           : 'road';
       final distance = (first.x - second.x).abs() + (first.y - second.y).abs();
-      final cost =
-          20 +
-          distance ~/ 12 +
-          (terrain == 'pass'
-              ? 16
-              : terrain == 'crossing'
-              ? 10
-              : terrain == 'forest'
-              ? 6
-              : 0);
+      final cost = terrain == 'shaft'
+          ? 35
+          : 20 +
+                distance ~/ 12 +
+                (terrain == 'pass'
+                    ? 16
+                    : terrain == 'crossing'
+                    ? 10
+                    : terrain == 'forest'
+                    ? 6
+                    : 0);
       edges.add(
         RegionalConnection('link-$a-$b', first.id, second.id, cost, terrain),
       );
@@ -279,10 +286,21 @@ class RegionalGeography {
           raw['seconds'] is! int ||
           raw['seconds'] < 1 ||
           raw['seconds'] > 600 ||
-          !['road', 'forest', 'crossing', 'pass'].contains(raw['terrain'])) {
+          ![
+            'road',
+            'forest',
+            'crossing',
+            'pass',
+            'shaft',
+          ].contains(raw['terrain'])) {
         bad();
       }
       final pair = [raw['a'] as String, raw['b'] as String]..sort();
+      if (raw['terrain'] == 'shaft' &&
+          (raw['anchors'] is! List ||
+              raw['anchors'].toString() != '[[1, 15], [1, 15]]')) {
+        bad();
+      }
       if (!pairs.add(pair.join(':'))) bad();
       edges.add(
         RegionalConnection(

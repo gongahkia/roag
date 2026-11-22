@@ -2,17 +2,20 @@ import 'package:material_ui/material_ui.dart';
 
 import 'model.dart';
 import 'colony.dart';
+import 'discoveries.dart';
 
 class WorldDraft {
   final String seed;
   final EnvironmentPreset preset;
   final IncidentMode incidents;
   final ScenarioKind scenario;
+  final ProgressionMode progression;
   const WorldDraft(
     this.seed,
     this.preset, [
     this.incidents = IncidentMode.standard,
     this.scenario = ScenarioKind.free,
+    this.progression = ProgressionMode.discovery,
   ]);
 }
 
@@ -35,6 +38,7 @@ class _WorldCreationDialogState extends State<WorldCreationDialog> {
   String? error;
   IncidentMode incidents = IncidentMode.standard;
   ScenarioKind scenario = ScenarioKind.free;
+  ProgressionMode progression = ProgressionMode.discovery;
   @override
   void dispose() {
     seed.dispose();
@@ -51,6 +55,30 @@ class _WorldCreationDialogState extends State<WorldCreationDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            DropdownButtonFormField<ProgressionMode>(
+              initialValue: progression,
+              decoration: const InputDecoration(labelText: 'Progression'),
+              items: const [
+                DropdownMenuItem(
+                  value: ProgressionMode.discovery,
+                  child: Text('Seasonal Discoveries'),
+                ),
+                DropdownMenuItem(
+                  value: ProgressionMode.freeBuild,
+                  child: Text('Free Build · all capabilities'),
+                ),
+              ],
+              onChanged: (value) => setState(() {
+                progression = value!;
+                if (progression != ProgressionMode.freeBuild &&
+                    !(widget.available ??
+                            EnvironmentPreset.values.take(6).toList())
+                        .contains(preset)) {
+                  preset = EnvironmentPreset.plains;
+                }
+              }),
+            ),
+            const SizedBox(height: 8),
             DropdownButtonFormField<ScenarioKind>(
               initialValue: scenario,
               decoration: const InputDecoration(labelText: 'Scenario'),
@@ -72,10 +100,14 @@ class _WorldCreationDialogState extends State<WorldCreationDialog> {
               decoration: const InputDecoration(labelText: 'Environment'),
               items: [
                 for (final p
-                    in widget.available ??
-                        EnvironmentPreset.values.where(
-                          (p) => p.index < EnvironmentPreset.pineUplands.index,
-                        ))
+                    in (progression == ProgressionMode.freeBuild
+                        ? EnvironmentPreset.values
+                        : widget.available ??
+                              EnvironmentPreset.values.where(
+                                (p) =>
+                                    p.index <
+                                    EnvironmentPreset.pineUplands.index,
+                              )))
                   DropdownMenuItem(value: p, child: Text(p.label)),
               ],
               onChanged: (p) => setState(() => preset = p!),
@@ -142,7 +174,7 @@ class _WorldCreationDialogState extends State<WorldCreationDialog> {
             final text = canonicalSeed(seed.text);
             Navigator.pop(
               context,
-              WorldDraft(text, preset, incidents, scenario),
+              WorldDraft(text, preset, incidents, scenario, progression),
             );
           } on FormatException catch (e) {
             setState(() => error = e.message);

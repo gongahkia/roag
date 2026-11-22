@@ -693,12 +693,14 @@ class _RegionalPainter extends CustomPainter {
     )) {
       final centre = at(site, size);
       final frame = switch (site.environment) {
-        EnvironmentPreset.pineUplands => 'spruce',
-        EnvironmentPreset.woodlands => 'oak',
+        EnvironmentPreset.pineUplands || EnvironmentPreset.tundra => 'spruce',
+        EnvironmentPreset.woodlands || EnvironmentPreset.deepForest => 'oak',
         EnvironmentPreset.river ||
         EnvironmentPreset.wetlands ||
         EnvironmentPreset.saltCoast => 'water',
-        EnvironmentPreset.highlands || EnvironmentPreset.frontier => 'boulder',
+        EnvironmentPreset.caverns ||
+        EnvironmentPreset.highlands ||
+        EnvironmentPreset.frontier => 'boulder',
         _ => 'vegetables',
       };
       for (var dy = -2; dy <= 2; dy++) {
@@ -810,8 +812,11 @@ class _RegionalPainter extends CustomPainter {
           : !known
           ? null
           : switch (site.environment) {
-              EnvironmentPreset.pineUplands => 'spruce',
-              EnvironmentPreset.woodlands => 'oak',
+              EnvironmentPreset.pineUplands ||
+              EnvironmentPreset.tundra => 'spruce',
+              EnvironmentPreset.woodlands ||
+              EnvironmentPreset.deepForest => 'oak',
+              EnvironmentPreset.caverns ||
               EnvironmentPreset.highlands ||
               EnvironmentPreset.frontier => 'boulder',
               EnvironmentPreset.saltCoast ||

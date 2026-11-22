@@ -85,6 +85,10 @@
       const backup = key + '.before-region-v7';
       if (localStorage.getItem(backup) === null) localStorage.setItem(backup, text);
     },
+    backupDiscoveries(text) {
+      const backup = key + '.before-discoveries-v1';
+      if (localStorage.getItem(backup) === null) localStorage.setItem(backup, localStorage.getItem(key) ?? text);
+    },
     backupLiving(text) {
       const backup = key + '.before-living-v4';
       if (localStorage.getItem(backup) === null) localStorage.setItem(backup, text);

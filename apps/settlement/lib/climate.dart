@@ -107,10 +107,15 @@ class Climate {
               : 0) +
           (environment == EnvironmentPreset.saltCoast && (i == 1 || i == 2)
               ? 15
-              : 0),
+              : 0) +
+          (environment == EnvironmentPreset.tundra && i == 3
+              ? (season == Season.winter ? 60 : 20)
+              : 0) +
+          (environment == EnvironmentPreset.deepForest && i == 1 ? 20 : 0),
   ];
   WeatherKind scheduled(int absoluteDay) {
     if (fixedWeather != null) return fixedWeather!;
+    if (environment == EnvironmentPreset.caverns) return WeatherKind.clear;
     final season = calendar.season(absoluteDay * Rules.day);
     final options = weightsFor(season),
         total = options.fold<int>(0, (a, b) => a + b);
@@ -125,8 +130,9 @@ class Climate {
     return WeatherKind.clear;
   }
 
-  WeatherKind at(double clock) =>
-      temporary != null && clock >= temporaryStarts && clock < temporaryEnds
+  WeatherKind at(double clock) => environment == EnvironmentPreset.caverns
+      ? WeatherKind.clear
+      : temporary != null && clock >= temporaryStarts && clock < temporaryEnds
       ? temporary!
       : scheduled((clock / Rules.day).floor());
   WeatherKind tomorrow(double clock) =>
@@ -134,7 +140,10 @@ class Climate {
   bool covered(double clock) =>
       at(clock).covered || calendar.season(clock) == Season.winter;
   double farmMultiplier(double clock, {bool harvest = false}) =>
-      (calendar.season(clock).farm * at(clock).farm * (harvest ? 1.25 : 1))
+      (calendar.season(clock).farm *
+              at(clock).farm *
+              (harvest ? 1.25 : 1) *
+              (environment == EnvironmentPreset.tundra ? .85 : 1))
           .clamp(.65, 1.50);
   double socialRepeat(double clock) =>
       Rules.leisureRepeatAfter *

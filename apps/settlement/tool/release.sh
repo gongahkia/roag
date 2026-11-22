@@ -13,7 +13,7 @@ v=json.load(sys.stdin)
 if v["frameworkVersion"] != "3.50.0" or not v["dartSdkVersion"].startswith("3.14."):
  raise SystemExit("This release requires Flutter 3.50.0 / Dart 3.14.x.")
 '
-"$settlement_flutter" build web --release --base-href "$settlement_base" --no-web-resources-cdn --output build/release-web
+"$settlement_flutter" build web --release --base-href "$settlement_base" --dart-define="SETTLEMENT_SUDO=${SETTLEMENT_SUDO:-false}" --no-web-resources-cdn --output build/release-web
 rm -rf build/site
 mkdir -p build/site/settlement
 cp -a build/release-web/. build/site/settlement/

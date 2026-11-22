@@ -2,6 +2,21 @@ import 'rules.dart';
 
 enum Reason {
   none('', '', false),
+  communityAnxiety(
+    'We are still uneasy after the disruption.',
+    'The community anxiety calculation reflects damaged buildings, broken access or a recent serious incident. Repair and connected protection support gradual recovery.',
+    true,
+  ),
+  communityServices(
+    'More shared places would help us settle in.',
+    'Actual social participation and shared service capacity are low for the population. Connected Parks, Halls and Commons provide more opportunities.',
+    true,
+  ),
+  communityCooperation(
+    'It is good to share this place.',
+    'Real shared service use supports strong community relations; no species hostility is assumed.',
+    false,
+  ),
   incidentWarning(
     'There is trouble nearby.',
     'An active incident threatens this area. Residents seek safe roads or a reachable Refuge automatically.',

@@ -8,10 +8,13 @@ import 'region_geometry.dart';
 import 'residents.dart';
 import 'rules.dart';
 import 'world_generation.dart';
+import 'discoveries.dart';
+export 'discoveries.dart';
 
 export 'region_geometry.dart';
 part 'regional_trade.dart';
 part 'regional_progression.dart';
+part 'regional_discoveries.dart';
 
 enum TradeGood {
   provisions('Provisions'),
@@ -112,7 +115,7 @@ class RegionalTown {
 // One capital clock orders every town. Only the selected town owns a Flame renderer.
 class SettlementRegion {
   static const schema = 7, foundingCost = 60000, foundingAllocation = 50000;
-  final RegionalGeography geography;
+  RegionalGeography geography;
   final Map<String, RegionalTown> towns;
   final Set<String> discovered;
   final Set<String> projects = {};
@@ -127,6 +130,13 @@ class SettlementRegion {
   double nextRegionalAt = 0;
   bool profile = false;
   int activeModelUs = 0, backgroundModelUs = 0, tradeUs = 0, schedulingUs = 0;
+  ProgressionMode progression = ProgressionMode.legacy;
+  final Set<Discovery> discoveries = {};
+  final Set<String> discoveryMilestones = {};
+  DiscoveryOffer? pendingDiscovery;
+  int discoveryRng = 1;
+  double nextDiscoveryAt = 0;
+  bool earlyDiscovery = false;
   SettlementRegion._(
     this.geography,
     this.towns,
@@ -147,6 +157,7 @@ class SettlementRegion {
   factory SettlementRegion.fromColony(
     Colony colony, {
     String name = 'First Hearth',
+    ProgressionMode progression = ProgressionMode.legacy,
   }) {
     if (colony.visits.values.any((v) => v.freight != null)) {
       throw const FormatException(
@@ -162,21 +173,78 @@ class SettlementRegion {
       colony.world.generation?.preset ?? EnvironmentPreset.plains,
     );
     final town = RegionalTown('site-00', _name(name), colony)..recognise();
-    return SettlementRegion._(g, {'site-00': town}, {'site-00'}, 'site-00');
+    final region = SettlementRegion._(
+      g,
+      {'site-00': town},
+      {'site-00'},
+      'site-00',
+    );
+    if (colony.world.generation?.preset == EnvironmentPreset.caverns) {
+      region.discovered.add('site-01');
+    }
+    region.progression = progression;
+    region.discoveryRng = 1 + (colony.world.seed + 67867967) % 2147483646;
+    region.nextDiscoveryAt = colony.clock + 3 * Rules.day;
+    region.earlyDiscovery =
+        progression == ProgressionMode.discovery && colony.clock < 1;
+    if (progression == ProgressionMode.freeBuild) {
+      region.setFreeBuild(true);
+      for (final p in [
+        EnvironmentPreset.tundra,
+        EnvironmentPreset.deepForest,
+        EnvironmentPreset.caverns,
+      ]) {
+        region._revealEnvironment(p);
+      }
+    }
+    return region;
   }
   void _wireTown(RegionalTown town) {
+    town.colony.arrivalAvailable = () =>
+        town.colony.world.generation?.preset != EnvironmentPreset.caverns ||
+        geography
+            .neighbours(town.siteId)
+            .where(
+              (e) =>
+                  e.terrain == 'shaft' &&
+                  discovered.contains(e.a) &&
+                  discovered.contains(e.b),
+            )
+            .any((e) => connectionReason(e) == null);
+    town.colony.discoveryExposure = () => discoveries.length;
+    town.colony.regionalExposure = () => reliablePartners(town.siteId);
+    town.colony.societyMechanics = () =>
+        progression == ProgressionMode.discovery;
+    town.colony.session.available = toolAvailable;
+    town.colony.productionBonus = (place) =>
+        1 +
+        (place == Place.garden && discoveries.contains(Discovery.harvest) ||
+                place == Place.workshop && discoveries.contains(Discovery.craft)
+            ? .15
+            : 0);
+    town.colony.damageMultiplier = () =>
+        discoveries.contains(Discovery.preparedness) ? .8 : 1;
+    town.colony.visitorInterval = () =>
+        discoveries.contains(Discovery.hospitality) ? .8 : 1;
+    town.colony.communityStewardship = () =>
+        discoveries.contains(Discovery.stewardship) ? 6 : 0;
+    town.colony.newPeople = () => {
+      if (discoveries.contains(Discovery.stonefolk) || freeBuild)
+        'stonefolk-v1',
+      if (discoveries.contains(Discovery.rootkin) || freeBuild) 'rootkin-v1',
+    };
     town.colony.onFreightServed = _freightServed;
     town.colony.onFreightExit = _freightExit;
     town.colony.onProductiveWork = (id, kind, seconds) {
       final good = switch (kind) {
-        Place.garden => TradeGood.provisions,
+        Place.garden || Place.mushroomFarm => TradeGood.provisions,
         Place.workshop => TradeGood.wares,
-        Place.lumberCamp => TradeGood.materials,
+        Place.lumberCamp || Place.mineralWorks => TradeGood.materials,
         _ => null,
       };
       if (good == null || seconds <= 0 || town.stock[good]! >= 24) return;
       final duration = good == TradeGood.provisions ? 8 : 12;
-      final abundance = good == TradeGood.materials
+      final abundance = kind == Place.lumberCamp
           ? 1 + math.min(12, town.colony.timberCount(id)) / 24
           : 1.0;
       var progress = town.productionProgress[good]! + seconds * abundance;
@@ -205,6 +273,15 @@ class SettlementRegion {
     for (final town in towns.values) {
       town.colony.session.unlimited = enabled;
     }
+    if (enabled) {
+      for (final p in [
+        EnvironmentPreset.tundra,
+        EnvironmentPreset.deepForest,
+        EnvironmentPreset.caverns,
+      ]) {
+        _revealEnvironment(p);
+      }
+    }
   }
 
   void update(double elapsed) {
@@ -232,6 +309,7 @@ class SettlementRegion {
       if (clock + 1e-9 >= nextRegionalAt) {
         nextRegionalAt = clock + 1;
         _progress();
+        _discoveryTick();
       }
       if (watch != null) schedulingUs += watch.elapsedMicroseconds;
     }
@@ -298,6 +376,13 @@ class SettlementRegion {
   String? foundingIssue(String id) {
     if (towns.containsKey(id)) return 'This settlement is already founded.';
     if (!discovered.contains(id)) return 'Discover this site first.';
+    final shaft = geography
+        .neighbours(id)
+        .where((e) => e.terrain == 'shaft')
+        .firstOrNull;
+    if (shaft != null && connectionReason(shaft) != null) {
+      return connectionReason(shaft);
+    }
     if (geography.path('site-00', id, known: discovered) == null) {
       return 'A discovered travel connection is required.';
     }
@@ -406,6 +491,7 @@ class SettlementRegion {
     'history': history,
     'projects': projects.toList(),
     'trade': tradeJson(),
+    'discoveries': discoveriesJson(),
   });
   factory SettlementRegion.decode(String text) {
     final raw = jsonDecode(text);
@@ -576,6 +662,13 @@ class SettlementRegion {
       }
     }
     region.restoreTrade(raw['trade']);
+    if (raw['discoveries'] != null) {
+      region.restoreDiscoveries(raw['discoveries']);
+    } else {
+      region.discoveryRng =
+          1 + (region.capital.colony.world.seed + 67867967) % 2147483646;
+      region.nextDiscoveryAt = region.clock + 3 * Rules.day;
+    }
     return region;
   }
 }

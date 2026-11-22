@@ -99,6 +99,11 @@ class SettlementGame extends FlameGame {
       'inn',
       'flame',
       'rabbit',
+      'cat',
+      'bat',
+      'stonefolk',
+      'rootkin',
+      'mushroom',
       'season-flowers',
       'autumn-leaf',
       'oak-winter',
@@ -128,7 +133,7 @@ class SettlementGame extends FlameGame {
     for (final name in names) {
       art[name] = Sprite(await images.load('$name.png'));
     }
-    residentAtlas = await images.load('incident-actors-atlas.png');
+    residentAtlas = await images.load('ecology-actors-atlas.png');
     await world.add(_LandscapeLayer(this));
     camera.viewfinder.zoom = 4;
     home();
@@ -312,12 +317,28 @@ class SettlementGame extends FlameGame {
   );
   Offset actorPosition(Resident r) => pose(r).feet;
 
-  Reason speechReason(Resident r) =>
-      r.feedback == Reason.noWork &&
-          colony.workplaces.isNotEmpty &&
-          colony.workplaces.every((p) => colony.world.access(p.value) == null)
-      ? Reason.farmsCut
-      : r.feedback;
+  Reason speechReason(Resident r) {
+    if (colony.people.containsKey(r.homeId) &&
+        colony.society.initialised &&
+        r.arrived &&
+        r.safetyRole == null &&
+        !r.feedback.problem) {
+      if (colony.society.anxiety >= 35) return Reason.communityAnxiety;
+      if (colony.society.serviceAccess < .4 &&
+          colony.clock - r.bornAt > Rules.grace) {
+        return Reason.communityServices;
+      }
+      if (colony.society.relations >= 75 &&
+          [Activity.socialising, Activity.gathering].contains(r.activity)) {
+        return Reason.communityCooperation;
+      }
+    }
+    return r.feedback == Reason.noWork &&
+            colony.workplaces.isNotEmpty &&
+            colony.workplaces.every((p) => colony.world.access(p.value) == null)
+        ? Reason.farmsCut
+        : r.feedback;
+  }
 
   Offset? _inspectionPoint;
   int nearbyPeople = 0;
@@ -411,10 +432,17 @@ class SettlementGame extends FlameGame {
           ? 'none'
           : colony.usable(r.workId)
           ? colony.status(r.workId)?.label ?? 'Operational'
-          : 'Unavailable'}\n${r.safetyRole == null ? '' : 'Safety: ${r.safetyRole} · destination ${r.destination ?? 'safe road'}.\n'}$detail\nHappiness ${colony.happiness(r)} · base 50${mood.isEmpty ? '' : '\n$mood'}${requests.isEmpty ? '' : '\n$requests'}${nearbyPeople > 1 ? '\nClick again to cycle $nearbyPeople nearby people.' : ''}';
+          : 'Unavailable'}\n${r.safetyRole == null ? '' : 'Safety: ${r.safetyRole} · destination ${r.destination ?? 'safe road'}.\n'}$detail\nHappiness ${colony.happiness(r)} · base 50\nCommunity confidence ${colony.society.satisfaction.round()} · anxiety ${colony.society.anxiety.round()}\n${colony.society.concern}${mood.isEmpty ? '' : '\n$mood'}${requests.isEmpty ? '' : '\n$requests'}${nearbyPeople > 1 ? '\nClick again to cycle $nearbyPeople nearby people.' : ''}';
     }
     final c = inspectedCell;
     if (c == null || !session.world.contains(c)) return null;
+    if (c == const Cell(1, 15) &&
+        region != null &&
+        region!.geography
+            .neighbours(region!.activeId)
+            .any((e) => e.terrain == 'shaft')) {
+      return 'Surface shaft · ${session.world.activePaths.contains(c) ? 'connected' : 'blocked'}\nSurface and cavern anchors: (2, 16). Crossing takes 35 regional seconds before weather and route agreements. Real freight walks both local approaches. Removing this road blocks the connection; restore it to reopen transport.';
+    }
     final lot = session.world.at(c), access = session.world.access(c);
     final place = lot.place;
     if (place != null) {
@@ -455,8 +483,16 @@ class SettlementGame extends FlameGame {
           ? 'Dirt path'
           : lot.road == RoadKind.stone
           ? 'Stone Road'
+          : lot.road == RoadKind.causeway
+          ? 'Causeway'
+          : lot.road == RoadKind.lantern
+          ? 'Lantern Road'
           : 'Garden Path';
-      final speed = lot.road == RoadKind.stone
+      final speed = lot.road == RoadKind.causeway
+          ? 'Raised approach: ordinary pace in all weather and on wet ground; remains open in floods.'
+          : lot.road == RoadKind.lantern
+          ? '35% quicker cavern travel; supports loose-stone passages and discourages bats.'
+          : lot.road == RoadKind.stone
           ? '18% quicker travel; unaffected by wet ground or weather.'
           : lot.terrain == Terrain.marsh
           ? 'Wet ground: ${colony.marshTravel}× travel time; weather uses the larger penalty once. Wetlands reach 2× after prolonged rain.'
@@ -816,6 +852,23 @@ class _LandscapeLayer extends Component {
         ..isAntiAlias = false,
     );
     final visible = game.camera.visibleWorldRect.inflate(14);
+    if (game.region != null &&
+        game.region!.geography
+            .neighbours(game.region!.activeId)
+            .any((e) => e.terrain == 'shaft')) {
+      canvas.drawRect(
+        const Rect.fromLTWH(13, 181, 10, 10),
+        Paint()..color = const Color(0xff242332),
+      );
+      frame(
+        canvas,
+        'refuge-gate',
+        const Cell(1, 15),
+        scene.activePaths.contains(const Cell(1, 15))
+            ? const Color(0xffd2bb86)
+            : const Color(0xff92756d),
+      );
+    }
     if (game.debugOverlay) {
       final grid = Paint()
         ..color = const Color(0x407f9176)
@@ -862,20 +915,33 @@ class _LandscapeLayer extends Component {
       }
     }
     final hazard = game.colony.incident;
-    if (hazard?.kind == IncidentKind.flood) {
-      for (final c in hazard!.flood) {
+    if (hazard != null &&
+        [
+          IncidentKind.flood,
+          IncidentKind.coldSnap,
+          IncidentKind.caveObstruction,
+        ].contains(hazard.kind)) {
+      for (final c in hazard.flood) {
         final rect = Rect.fromLTWH(c.x * 12.0 + .5, c.y * 12.0 + .5, 11, 11);
         if (!visible.overlaps(rect)) continue;
         final lot = scene.at(c),
             elevated =
-                lot.path && (lot.bridge != null || lot.road == RoadKind.stone);
+                lot.path &&
+                (lot.bridge != null ||
+                    [RoadKind.stone, RoadKind.causeway].contains(lot.road) ||
+                    hazard.kind == IncidentKind.caveObstruction &&
+                        lot.road == RoadKind.lantern);
         canvas.drawRect(
           rect,
           Paint()
             ..style = elevated ? PaintingStyle.stroke : PaintingStyle.fill
             ..strokeWidth = .5
             ..color = Color(
-              hazard.state == 'warning' ? 0x2456b9cf : 0x7756a7c6,
+              hazard.kind == IncidentKind.caveObstruction
+                  ? (hazard.state == 'warning' ? 0x24c6a481 : 0x77b99d87)
+                  : hazard.state == 'warning'
+                  ? 0x2456b9cf
+                  : 0x7756a7c6,
             ),
         );
         canvas.drawLine(
@@ -920,7 +986,10 @@ class _LandscapeLayer extends Component {
       } else {
         frame(
           canvas,
-          scene.generation?.preset == EnvironmentPreset.pineUplands
+          [
+                EnvironmentPreset.pineUplands,
+                EnvironmentPreset.tundra,
+              ].contains(scene.generation?.preset)
               ? 'spruce'
               : game.colony.season == Season.winter
               ? 'oak-winter'
@@ -1211,7 +1280,7 @@ class _LandscapeLayer extends Component {
   }
 
   final _atlasRects = List<Rect>.generate(
-    72,
+    Appearance.renderBodies.length * 8,
     (i) => Rect.fromLTWH(
       i % 8 * 52.0,
       (i ~/ 8 + (i >= 32 ? 1 : 0)) * 52.0,
