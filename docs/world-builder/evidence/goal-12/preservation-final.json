@@ -1,7 +1,7 @@
 {
-  "checkedAtUtc": "2026-11-22T04:05:20.935496+00:00",
+  "checkedAtUtc": "2026-11-22T04:19:12.697744+00:00",
   "baseline": "preservation-initial.json",
-  "headAtAudit": "15be2d559fe67807e263fb5c4a7054d2ac47028b",
+  "headAtAudit": "663dd734c6cd412efbceef7ca729ca2f8d314271",
   "groups": {
     "readmes": {
       "checked": 6,

@@ -18,13 +18,14 @@ product intent. [PROJECT_VISION.md](PROJECT_VISION.md) holds that intent and
 | 10 | Wetlands/Highlands/Frontier, flood/brigands/caravan incidents, histories/scenarios | [Goal 10](GOAL_10.md) |
 | 11 | Ten original regional sites, multiple towns, production, autonomous freight, development/projects | [Goal 11](GOAL_11.md); last pre-Goal-12 Pages workflow verified successful at `1fbcf9f2` |
 | Sudo follow-up | Disposable regional copies, diagnostics, deterministic steps and 20× controls | [SUDO_DEBUG.md](SUDO_DEBUG.md); separate from the original Goal 11 release |
-| 12 | Seasonal discoveries, societal concerns, Tundra/Deep Forest/Caverns, new ecology and contextual challenges | Implemented; final verification and publication in progress. [Goal 12](GOAL_12.md) owns current results and release evidence. |
+| 12 | Seasonal discoveries, societal concerns, Tundra/Deep Forest/Caverns, new ecology and contextual challenges | **Implemented and publicly verified.** [Goal 12](GOAL_12.md) records 281 Flutter tests, 18 hosted checks, migration, stress and release evidence. |
 
 Older reports' counts describe their historical checkpoints, not independently
 rerun historical branches. The current expanded suite passes **281 tests**, including
 a new regression for the paused project-inspection side effect found during the
-native-browser audit. Final production/native browser checks and publication are
-still being completed. No Goal 13 work has started.
+native-browser audit. Production/native browser checks and Pages publication pass
+for source `663dd734`; the hosted bundle matches local and CI artifacts. The separate
+classic workflow remains red on its known catalogue assertion. No Goal 13 work has started.
 
 ## Goal 12 acceptance and limitations
 
@@ -38,9 +39,9 @@ cats/cavern bats use verified distinct drawings and existing actor pipelines.
 
 Recorded verification includes a paid natural five-town browser journey, 1,800
 new-biome seeds, active-event save continuation, financial conservation and five
-four-year simulation cases including 761 residents. Final production/native
-browser checks, measured browser performance and publication remain release gates.
-Consult Goal 12 rather than treating this summary as a completion certificate.
+four-year simulation cases including 761 residents. Production/native browser
+checks, measured performance and hosted verification are complete. Goal 12 retains
+the precise testing boundaries, source hashes, limitations and release records.
 
 The population model is incrementally aggregated, not a complete cohort replacement.
 Underground is a connected regional site with chambers and shafts, not excavatable
@@ -77,10 +78,13 @@ Planned workstreams:
 ## Known debt and deferred work
 
 - The historical catalogue suite still fails its media-ownership assertion while
-  its other 47 tests pass. Settlement's separate asset exporter check passes.
+  its other 47 tests pass. The classic CI workflow therefore skips later Lua checks;
+  local preservation and Settlement's separate asset exporter check pass.
 - Fully detailed towns continue to consume model time in the background. Browser
   fast-forward must be measured; neither a 20× selector nor VM throughput proves
-  sustained rendered 20× performance.
+  sustained rendered 20× performance. In the matched 755-person Sudo sample, achieved
+  speed is 4.25× before versus 4.81× after; the 761-person case reaches 5.67× on
+  the shared software-rendered host. These are not universal hardware results.
 - Safari, Firefox, mobile/touch ergonomics, assistive-technology quality and audible
   playback need their own verification; Chromium automation is not those tests.
 - Cohort labour allocation, independent community relationships and inter-town

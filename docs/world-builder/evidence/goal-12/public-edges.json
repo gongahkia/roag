@@ -1,0 +1,139 @@
+{
+  "url": "https://gabrielongzm.com/roag/settlement/",
+  "bundleHash": "6621c16e47f20c1e3ab4ae37e29b4d8789218178b4fb5d78d2290cab2ef30339",
+  "input": "Actual Playwright mouse/keyboard/wheel/file controls in a fresh context. Paid normal export plus explicitly authored warning and population fixtures; no private saves.",
+  "checks": [
+    "Final release imports the paid five-town journey, renders all three environments, and physical shaft-road removal/Undo preserves discoveries",
+    "Real file export and reload preserve the five-town region on the final release",
+    "Real groveCat actor/closure, bounded outcome, Community inspection, physical repair and exact reload (explicit warning fixture)",
+    "Real caveBats actor/closure, bounded outcome, Community inspection, physical repair and exact reload (explicit warning fixture)",
+    "Real coldSnap actor/closure, bounded outcome, Community inspection, physical repair and exact reload (explicit warning fixture)",
+    "Real caveObstruction actor/closure, bounded outcome, Community inspection, physical repair and exact reload (explicit warning fixture)",
+    "Paid connected Causeways at both entrances reopen a real snowbound pass and freight completes another delivery (explicit snow fixture)",
+    "A failed pre-display checkpoint preserves the pending offer and withholds unpersisted choices",
+    "Final build defers and reloads the exact pending discovery choices",
+    "Real legacy regional import retains concrete geography, lots, money, resident identities and exact trade state without retrospective discoveries",
+    "Real legacy single-town file import preserves existing construction access without retroactive discoveries"
+  ],
+  "shots": [
+    {
+      "name": "normal-paid-region-final-build",
+      "seconds": 26.071
+    },
+    {
+      "name": "tundra-final-build",
+      "seconds": 31.514
+    },
+    {
+      "name": "deep-forest-final-build",
+      "seconds": 36.631
+    },
+    {
+      "name": "underground-final-build",
+      "seconds": 41.772
+    },
+    {
+      "name": "shaft-road-blocked",
+      "seconds": 46.875
+    },
+    {
+      "name": "shaft-road-restored",
+      "seconds": 51.434
+    },
+    {
+      "name": "groveCat-warning",
+      "seconds": 65.132
+    },
+    {
+      "name": "groveCat-active",
+      "seconds": 76.754
+    },
+    {
+      "name": "groveCat-concern",
+      "seconds": 84.798
+    },
+    {
+      "name": "groveCat-recovered",
+      "seconds": 86.159
+    },
+    {
+      "name": "caveBats-warning",
+      "seconds": 97.087
+    },
+    {
+      "name": "caveBats-active",
+      "seconds": 108.409
+    },
+    {
+      "name": "caveBats-concern",
+      "seconds": 116.101
+    },
+    {
+      "name": "caveBats-recovered",
+      "seconds": 123.359
+    },
+    {
+      "name": "coldSnap-warning",
+      "seconds": 133.269
+    },
+    {
+      "name": "coldSnap-active",
+      "seconds": 144.442
+    },
+    {
+      "name": "coldSnap-concern",
+      "seconds": 151.541
+    },
+    {
+      "name": "coldSnap-recovered",
+      "seconds": 157.111
+    },
+    {
+      "name": "caveObstruction-warning",
+      "seconds": 164.784
+    },
+    {
+      "name": "caveObstruction-active",
+      "seconds": 172.468
+    },
+    {
+      "name": "caveObstruction-concern",
+      "seconds": 179.608
+    },
+    {
+      "name": "caveObstruction-recovered",
+      "seconds": 185.138
+    },
+    {
+      "name": "snowbound-regional-pass",
+      "seconds": 195.663
+    },
+    {
+      "name": "causeways-reopen-regional-trade",
+      "seconds": 231.246
+    },
+    {
+      "name": "mixed-community-inspection",
+      "seconds": 236.375
+    },
+    {
+      "name": "new-peoples-in-cavern",
+      "seconds": 237.259
+    },
+    {
+      "name": "final-three-discovery-choices",
+      "seconds": 241.732
+    },
+    {
+      "name": "legacy-regional-migration",
+      "seconds": 248.695
+    },
+    {
+      "name": "legacy-migration",
+      "seconds": 252.083
+    }
+  ],
+  "errors": [],
+  "failedAssets": [],
+  "elapsedSeconds": 252.496
+}

@@ -1,0 +1,22 @@
+{
+  "verifiedAtUtc": "2026-11-22T04:18:01.407483+00:00",
+  "url": "https://gabrielongzm.com/roag/settlement/",
+  "sourceCommit": "663dd734c6cd412efbceef7ca729ca2f8d314271",
+  "workflow": "https://github.com/gongahkia/roag/actions/runs/44983494575",
+  "settlementCi": "success",
+  "publicBundleSha256": "6621c16e47f20c1e3ab4ae37e29b4d8789218178b4fb5d78d2290cab2ef30339",
+  "ciArtifactMatchesPublic": true,
+  "localProductionMatchesPublic": true,
+  "normalPublicChecks": 7,
+  "importAndBiomePublicChecks": 11,
+  "publicErrors": [],
+  "failedAssets": [],
+  "publicSudoMenuAbsent": true,
+  "publicDebugApiAbsent": true,
+  "classicCi": {
+    "url": "https://github.com/gongahkia/roag/actions/runs/44983494642",
+    "conclusion": "failure",
+    "knownCatalogueResult": "47 passed / 1 historical media-ownership assertion failed",
+    "laterLuaChecks": "skipped after catalogue failure; original Lua files/storage remain hash-identical; local preservation verified separately"
+  }
+}

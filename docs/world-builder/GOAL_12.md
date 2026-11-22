@@ -1,6 +1,6 @@
 # Goal 12 · Seasonal Discoveries and a deeper fantasy society
 
-Local implementation and verification are complete. Publication and hosted verification remain pending; this is not yet a public-release completion claim. Goal 13 has not started.
+**Implemented, tested and publicly verified on 22 November 2026 (Singapore time).** Goal 13 has not started. Human preference testing remains distinct from automated acceptance.
 
 ## Launch and modes
 
@@ -14,7 +14,7 @@ SETTLEMENT_SUDO=true make settlement FLUTTER_BIN=/var/tmp/roag-goal09-tools/sdk/
 make settlement-serve
 ```
 
-The server prints its localhost URL and chooses an available port. Existing deployment remains at <https://gabrielongzm.com/roag/settlement/>; Goal 12 has not yet been deployed or verified there.
+The server prints its localhost URL and chooses an available port. [Play the verified Goal 12 release](https://gabrielongzm.com/roag/settlement/). Its hosted bundle matches the tested local build and CI artifact; publication evidence is below.
 
 New worlds default to **Seasonal Discoveries**, with all pre-existing construction tools available. The new progression selector also offers **Free Build**, which provides free construction and all discoverable buildings, peoples and expansion environments. Existing saves keep **legacy** progression until the player explicitly enables discoveries. Its first offer then waits three days; historical second-town/network milestones do not queue rewards. Progression is regional and persists, with no account-wide requirements. The old `free` scenario ID remains compatible; its display name is now Open Settlement, separating optional scenario objectives from progression.
 
@@ -218,7 +218,7 @@ and Undo; pending choice persistence; and legacy single-town migration without
 retroactive rewards. [Browser checks](evidence/goal-12/browser-edges.json). These use
 the paid natural export and labelled authored warning/population fixtures, not a
 private player's saves. No page errors or failed assets were observed. Final
-rebuilt-release native checks and public verification are recorded below when complete.
+rebuilt-release native checks and public verification passed, as recorded below.
 
 Sudo's browser journey enters/exits through real UI, steps one exact day across
 all copied towns, prepares a labelled deterministic draft, selects through the
@@ -375,10 +375,44 @@ All **1,089 baseline files** retain their hashes: six READMEs, 238 Lua files, 75
 
 The existing Pages environment enumerated releases 07–11. The approved exact branch `release/settlement-goal-12` was added to that allow-list, retaining the existing policy and workflow. [Policy record](evidence/goal-12/release-policy.json).
 
-## Remaining release checks and limitations
+## Verified publication and known limitations
 
-Final publication and hosted verification remain pending. The local release gate confirms default Discovery mode, no Sudo menu and no active debug API on bundle `6621c16e47f20c1e3ab4ae37e29b4d8789218178b4fb5d78d2290cab2ef30339`. [Production gate](evidence/goal-12/release-gate.json). The existing Goal 11
-public deployment is preserved until the tested Goal 12 workflow publishes.
+[Settlement CI and Pages publication](https://github.com/gongahkia/roag/actions/runs/44983494575)
+pass for source commit `663dd734c6cd412efbceef7ca729ca2f8d314271` on
+`release/settlement-goal-12`. The actual [public game](https://gabrielongzm.com/roag/settlement/),
+CI artifact and local production build all have JavaScript SHA-256
+`6621c16e47f20c1e3ab4ae37e29b4d8789218178b4fb5d78d2290cab2ef30339`.
+[Deployment record](evidence/goal-12/deployment.json),
+[CI steps](evidence/goal-12/ci-result.json),
+[artifact verification](evidence/goal-12/ci-artifact.json).
+
+Fresh disposable public contexts pass **18 gameplay checks**: seven ordinary paid
+opening/discovery/second-town/trade/construction/reload checks, plus eleven checks
+using the earned five-town export and labelled encounter/weather fixtures. The
+latter exercise all new biomes, physical shaft blocking/Undo, incidents and repair,
+Causeway-supported winter freight, quota-safe offers, pending choices and both
+legacy regional and single-town imports. The regional import retains concrete
+geography/lots, money, every tested identity field and exact trade state. No page
+errors or failed assets were observed. [Public ordinary run](evidence/goal-12/public-normal.json),
+[public expanded cases](evidence/goal-12/public-edges.json). This complements the
+longer natural paid run above; it does not claim every hosted case was naturally
+reached without fixture setup.
+
+The production smoke confirms default Discovery mode, no Sudo entry and no active
+debug API. [Public gate](evidence/goal-12/public-gate.json),
+[local gate](evidence/goal-12/release-gate.json). Local Sudo remains explicit and
+disposable. Seven native XTest checks pass at genuine 110% zoom (931×582 CSS
+viewport), including Community/discovery inspection, regional switching, camera
+controls and exact paused Colony state. [Native result](evidence/goal-12/native-results.json).
+
+The separate [classic workflow](https://github.com/gongahkia/roag/actions/runs/44983494642)
+remains red on the same historical media-ownership assertion: **47/48 catalogue
+tests pass**. Its subsequent Lua gameplay/GUI/package steps are skipped after that
+failure; no claim is made that those CI steps passed. [Classic CI record](evidence/goal-12/classic-ci.json).
+The original binding and preservation checks pass locally, including **1,163
+classic-preservation checks**. [Preservation result](evidence/goal-12/classic-preservation.json).
+The assertion is unchanged and reconciliation remains Goal 13 work.
+
 No Goal 13 cleanup or additional roadmap goal has begun.
 
 Known fidelity/platform limits: individual residents still own concrete work and
@@ -393,7 +427,7 @@ not established by these Chromium/headless tests.
 For continuity, read [PROJECT_VISION.md](PROJECT_VISION.md),
 [ROADMAP.md](ROADMAP.md) and [ENGINEERING_GUIDE.md](ENGINEERING_GUIDE.md). They separate
 owner direction, implemented systems, verified evidence and unapproved backlog.
-The next sensible design step after release gates is an owner playthrough, then
+The next sensible design step is an owner playthrough, then
 a bounded Goal 13 dependency/maintenance proposal, not automatic deletion.
 
 ## Human playtest questions · unanswered by automation

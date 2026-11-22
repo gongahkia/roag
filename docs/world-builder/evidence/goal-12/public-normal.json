@@ -1,0 +1,52 @@
+{
+  "url": "https://gabrielongzm.com/roag/settlement/",
+  "bundleHash": "6621c16e47f20c1e3ab4ae37e29b4d8789218178b4fb5d78d2290cab2ef30339",
+  "input": "Playwright mouse, wheel and keyboard against actual release; no injected saves, developer grants, forced incidents or Free Build. Seed 5 is a reproducible chosen starting seed. State access is read-only.",
+  "earlyOnly": true,
+  "checks": [
+    "New Standard discovery region: paid drag construction, core jobs, Park and normal controls",
+    "Natural first milestone, three choices, safe deferral, pending-offer reload without reroll",
+    "Selected commons from persisted first through normal UI",
+    "A selected building becomes usable in the real construction catalogue and settlement",
+    "Actual newcomers outgrow employment; Community diagnosis leads to a real Farm and connected expansion",
+    "Paid second settlement produces actual forestry goods, collects freight and completes regional delivery",
+    "Paused multi-settlement reload and continued normal drag construction/Undo/Redo"
+  ],
+  "shots": [
+    {
+      "name": "peaceful-early-building",
+      "seconds": 34.182
+    },
+    {
+      "name": "three-discovery-choices",
+      "seconds": 40.466
+    },
+    {
+      "name": "offer-first",
+      "seconds": 46.846
+    },
+    {
+      "name": "commons-unlocked-and-built",
+      "seconds": 58.844
+    },
+    {
+      "name": "real-labour-pressure",
+      "seconds": 70.099
+    },
+    {
+      "name": "construction-addresses-work-pressure",
+      "seconds": 75.903
+    },
+    {
+      "name": "second-town-real-trade",
+      "seconds": 120.265
+    },
+    {
+      "name": "normal-construction-continues",
+      "seconds": 134.238
+    }
+  ],
+  "errors": [],
+  "failedAssets": [],
+  "elapsedSeconds": 135.718
+}
