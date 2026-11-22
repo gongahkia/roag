@@ -1,0 +1,364 @@
+{
+  "url": "http://127.0.0.1:37541/roag/settlement/?profile=1",
+  "browser": "Chromium 155 / SwiftShader, shared Linux host",
+  "sampling": "10 wall-seconds at 1\u00d7, no concurrent owned builds/browsers; internal timings are not physical input/display latency",
+  "results": [
+    {
+      "name": "society-scale-4",
+      "switchObservedMs": null,
+      "reloadUsableMs": 2365,
+      "frameMs": {
+        "mean": 25.071428571436037,
+        "p95": 50,
+        "max": 116.60000000000036
+      },
+      "modelUs": {
+        "mean": 163.17633928571428,
+        "p95": 400,
+        "max": 7500
+      },
+      "presentationUs": {
+        "mean": 114.52232142857143,
+        "p95": 201,
+        "max": 1900
+      },
+      "advanced": 10.00000000000003,
+      "activeModelUsPerFrame": 141.07142857142858,
+      "backgroundModelUsPerFrame": 0,
+      "tradeUsPerFrame": 8.705357142857142,
+      "regionalSchedulingUsPerFrame": 1.7857142857142858,
+      "storage": {
+        "codecSaveMs": 1.0999999940395355,
+        "storedCharacters": 68821,
+        "exportCharacters": 70059,
+        "loadMs": 3.4000000059604645,
+        "clocks": [
+          12.050000000000036
+        ]
+      },
+      "metrics": {
+        "modelCalls": 546,
+        "hazardTicks": 0,
+        "fireSitesVisited": 0,
+        "hazardUsLast": 0,
+        "hazardUsMax": 699,
+        "incidentActors": 0,
+        "routeSearches": 37,
+        "population": 4,
+        "clock": 11.700000000000031,
+        "cacheHits": 23,
+        "expansions": 8610,
+        "fieldsBuilt": 14,
+        "planningBacklog": 0,
+        "planned": 7,
+        "discardedPlans": 0,
+        "navigationRevision": 19,
+        "towns": 1,
+        "backgroundPopulation": 0,
+        "activeModelUs": 100505,
+        "backgroundModelUs": 0,
+        "tradeUs": 5502,
+        "regionalSchedulingUs": 1799
+      }
+    },
+    {
+      "name": "society-developed-85",
+      "switchObservedMs": null,
+      "reloadUsableMs": 3039,
+      "frameMs": {
+        "mean": 28.502564102568346,
+        "p95": 50,
+        "max": 100
+      },
+      "modelUs": {
+        "mean": 471.0358974358974,
+        "p95": 1600,
+        "max": 8801
+      },
+      "presentationUs": {
+        "mean": 294.64871794871794,
+        "p95": 500,
+        "max": 2801
+      },
+      "advanced": 9.700000000002206,
+      "activeModelUsPerFrame": 446.92051282051284,
+      "backgroundModelUsPerFrame": 0,
+      "tradeUsPerFrame": 9.243589743589743,
+      "regionalSchedulingUsPerFrame": 1.0205128205128204,
+      "storage": {
+        "codecSaveMs": 2.100000001490116,
+        "storedCharacters": 114743,
+        "exportCharacters": 149032,
+        "loadMs": 5.600000001490116,
+        "clocks": [
+          161.85000000000255
+        ]
+      },
+      "metrics": {
+        "modelCalls": 477,
+        "hazardTicks": 0,
+        "fireSitesVisited": 0,
+        "hazardUsLast": 0,
+        "hazardUsMax": 500,
+        "incidentActors": 0,
+        "routeSearches": 3963,
+        "population": 85,
+        "clock": 161.45000000000246,
+        "cacheHits": 3495,
+        "expansions": 9840,
+        "fieldsBuilt": 16,
+        "planningBacklog": 0,
+        "planned": 474,
+        "discardedPlans": 0,
+        "navigationRevision": 100,
+        "towns": 1,
+        "backgroundPopulation": 0,
+        "activeModelUs": 239497,
+        "backgroundModelUs": 0,
+        "tradeUs": 5405,
+        "regionalSchedulingUs": 699
+      }
+    },
+    {
+      "name": "society-developed-250",
+      "switchObservedMs": null,
+      "reloadUsableMs": 2469,
+      "frameMs": {
+        "mean": 33.777104377104365,
+        "p95": 66.60000000000036,
+        "max": 100.10000000000036
+      },
+      "modelUs": {
+        "mean": 1061.5885885885887,
+        "p95": 3199,
+        "max": 9701
+      },
+      "presentationUs": {
+        "mean": 677.984984984985,
+        "p95": 1200,
+        "max": 4599
+      },
+      "advanced": 9.650000000002194,
+      "activeModelUsPerFrame": 1034.2402402402402,
+      "backgroundModelUsPerFrame": 0,
+      "tradeUsPerFrame": 10.822822822822824,
+      "regionalSchedulingUsPerFrame": 1.2012012012012012,
+      "storage": {
+        "codecSaveMs": 4.899999998509884,
+        "storedCharacters": 215752,
+        "exportCharacters": 316090,
+        "loadMs": 10.399999998509884,
+        "clocks": [
+          161.80000000000254
+        ]
+      },
+      "metrics": {
+        "modelCalls": 408,
+        "hazardTicks": 0,
+        "fireSitesVisited": 0,
+        "hazardUsLast": 0,
+        "hazardUsMax": 500,
+        "incidentActors": 0,
+        "routeSearches": 11398,
+        "population": 250,
+        "clock": 161.35000000000244,
+        "cacheHits": 10065,
+        "expansions": 13530,
+        "fieldsBuilt": 22,
+        "planningBacklog": 0,
+        "planned": 1384,
+        "discardedPlans": 0,
+        "navigationRevision": 265,
+        "towns": 1,
+        "backgroundPopulation": 0,
+        "activeModelUs": 422505,
+        "backgroundModelUs": 0,
+        "tradeUs": 5701,
+        "regionalSchedulingUs": 800
+      }
+    },
+    {
+      "name": "society-developed-500",
+      "switchObservedMs": null,
+      "reloadUsableMs": 4100,
+      "frameMs": {
+        "mean": 41.24444444446284,
+        "p95": 66.70000000000073,
+        "max": 133.3000000000011
+      },
+      "modelUs": {
+        "mean": 1878.9309090909092,
+        "p95": 4700,
+        "max": 10000
+      },
+      "presentationUs": {
+        "mean": 1243.6363636363637,
+        "p95": 2100,
+        "max": 3900
+      },
+      "advanced": 9.050000000002058,
+      "activeModelUsPerFrame": 1845.08,
+      "backgroundModelUsPerFrame": 0,
+      "tradeUsPerFrame": 11.287272727272727,
+      "regionalSchedulingUsPerFrame": 2.1818181818181817,
+      "storage": {
+        "codecSaveMs": 8.5,
+        "storedCharacters": 379714,
+        "exportCharacters": 580202,
+        "loadMs": 16.799999997019768,
+        "clocks": [
+          161.25000000000242
+        ]
+      },
+      "metrics": {
+        "modelCalls": 342,
+        "hazardTicks": 0,
+        "fireSitesVisited": 0,
+        "hazardUsLast": 0,
+        "hazardUsMax": 500,
+        "incidentActors": 0,
+        "routeSearches": 15081,
+        "population": 500,
+        "clock": 160.65000000000228,
+        "cacheHits": 13577,
+        "expansions": 11685,
+        "fieldsBuilt": 19,
+        "planningBacklog": 30,
+        "planned": 1704,
+        "discardedPlans": 0,
+        "navigationRevision": 515,
+        "towns": 1,
+        "backgroundPopulation": 0,
+        "activeModelUs": 617797,
+        "backgroundModelUs": 0,
+        "tradeUs": 4604,
+        "regionalSchedulingUs": 901
+      }
+    },
+    {
+      "name": "four-biome-trade",
+      "switchObservedMs": 732.6000000014901,
+      "reloadUsableMs": 3113,
+      "frameMs": {
+        "mean": 39.9414342629482,
+        "p95": 100,
+        "max": 150
+      },
+      "modelUs": {
+        "mean": 682.0387323943662,
+        "p95": 1900,
+        "max": 6400
+      },
+      "presentationUs": {
+        "mean": 181.65140845070422,
+        "p95": 301,
+        "max": 3699
+      },
+      "advanced": 8.500000000001933,
+      "activeModelUsPerFrame": 233.79929577464787,
+      "backgroundModelUsPerFrame": 400.34507042253523,
+      "tradeUsPerFrame": 24.320422535211268,
+      "regionalSchedulingUsPerFrame": 4.580985915492958,
+      "storage": {
+        "codecSaveMs": 12.399999998509884,
+        "storedCharacters": 323184,
+        "exportCharacters": 341265,
+        "loadMs": 18.899999998509884,
+        "clocks": [
+          174.45000000000542,
+          174.45000000000542,
+          174.45000000000542,
+          174.45000000000542
+        ]
+      },
+      "metrics": {
+        "modelCalls": 353,
+        "hazardTicks": 0,
+        "fireSitesVisited": 0,
+        "hazardUsLast": 0,
+        "hazardUsMax": 900,
+        "incidentActors": 0,
+        "routeSearches": 11,
+        "population": 7,
+        "clock": 173.85000000000528,
+        "cacheHits": 8,
+        "expansions": 33,
+        "fieldsBuilt": 3,
+        "planningBacklog": 0,
+        "planned": 1,
+        "discardedPlans": 0,
+        "navigationRevision": 16,
+        "towns": 4,
+        "backgroundPopulation": 20,
+        "activeModelUs": 95301,
+        "backgroundModelUs": 155790,
+        "tradeUs": 11014,
+        "regionalSchedulingUs": 3402
+      }
+    },
+    {
+      "name": "society-region-761",
+      "switchObservedMs": 1007.3999999985099,
+      "reloadUsableMs": 3057,
+      "frameMs": {
+        "mean": 72.03884892090619,
+        "p95": 150,
+        "max": 349.90000000000146
+      },
+      "modelUs": {
+        "mean": 5012.622754491018,
+        "p95": 11500,
+        "max": 18200
+      },
+      "presentationUs": {
+        "mean": 1886.1676646706587,
+        "p95": 3300,
+        "max": 7500
+      },
+      "advanced": 6.199999999999648,
+      "activeModelUsPerFrame": 3186.8443113772455,
+      "backgroundModelUsPerFrame": 1722.2035928143712,
+      "tradeUsPerFrame": 62.8502994011976,
+      "regionalSchedulingUsPerFrame": 10.197604790419161,
+      "storage": {
+        "codecSaveMs": 36.5,
+        "storedCharacters": 834236,
+        "exportCharacters": 1148228,
+        "loadMs": 49.899999998509884,
+        "clocks": [
+          57.99999999999884,
+          57.99999999999884,
+          57.99999999999884,
+          57.99999999999884,
+          57.99999999999884
+        ]
+      },
+      "metrics": {
+        "modelCalls": 220,
+        "hazardTicks": 0,
+        "fireSitesVisited": 0,
+        "hazardUsLast": 0,
+        "hazardUsMax": 799,
+        "incidentActors": 0,
+        "routeSearches": 3508,
+        "population": 500,
+        "clock": 57.399999999998876,
+        "cacheHits": 3313,
+        "expansions": 63960,
+        "fieldsBuilt": 104,
+        "planningBacklog": 0,
+        "planned": 213,
+        "discardedPlans": 0,
+        "navigationRevision": 518,
+        "towns": 5,
+        "backgroundPopulation": 261,
+        "activeModelUs": 746707,
+        "backgroundModelUs": 395508,
+        "tradeUs": 18498,
+        "regionalSchedulingUs": 3204
+      }
+    }
+  ],
+  "sourceBundleHash": "f18a0a90b37c6c751f2dff942fc55b39fb1f2fe65d85f5dd13a3793bfc447b61",
+  "boundary": "Measured before the later discovery-dialog checkpoint guard; model, renderer and benchmark interactions are unchanged by that guard. Developed 85/250/500 fixtures have every resident arrived before sampling."
+}

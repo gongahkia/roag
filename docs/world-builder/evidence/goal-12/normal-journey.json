@@ -1,0 +1,125 @@
+{
+  "url": "http://127.0.0.1:37542/roag/settlement/",
+  "bundleHash": "e40fbfbbd98e2f7a15e4305fca3fb837b987cec7675bb574c8c2968aace7d397",
+  "input": "Playwright mouse, wheel and keyboard against actual release; no injected saves, developer grants, forced incidents or Free Build. Seed 5 is a reproducible chosen starting seed. State access is read-only.",
+  "earlyOnly": false,
+  "checks": [
+    "New Standard discovery region: paid drag construction, core jobs, Park and normal controls",
+    "Natural first milestone, three choices, safe deferral, pending-offer reload without reroll",
+    "Selected commons from persisted first through normal UI",
+    "A selected building becomes usable in the real construction catalogue and settlement",
+    "Actual newcomers outgrow employment; Community diagnosis leads to a real Farm and connected expansion",
+    "Paid second settlement produces actual forestry goods, collects freight and completes regional delivery",
+    "Selected tundra from persisted second-town through normal UI",
+    "Selected stonefolk from persisted season-1 through normal UI",
+    "Natural serious incident and residual anxiety diagnosed; real repairs, shelter and responder workplaces built",
+    "Selected caverns from persisted season-2 through normal UI",
+    "Selected deepForest from persisted season-3 through normal UI",
+    "Selected harvest from persisted season-4 through normal UI",
+    "Selected mineralWorks from persisted season-5 through normal UI",
+    "Selected mushroomFarm from persisted season-6 through normal UI",
+    "All three exotic biomes, functional underground Materials production, five towns and real regional trade develop through ordinary choices",
+    "Paused multi-settlement reload and continued normal drag construction/Undo/Redo"
+  ],
+  "shots": [
+    {
+      "name": "peaceful-early-building",
+      "seconds": 31.746
+    },
+    {
+      "name": "three-discovery-choices",
+      "seconds": 38.278
+    },
+    {
+      "name": "offer-first",
+      "seconds": 44.512
+    },
+    {
+      "name": "commons-unlocked-and-built",
+      "seconds": 56.227
+    },
+    {
+      "name": "real-labour-pressure",
+      "seconds": 66.802
+    },
+    {
+      "name": "construction-addresses-work-pressure",
+      "seconds": 71.968
+    },
+    {
+      "name": "second-town-real-trade",
+      "seconds": 118.579
+    },
+    {
+      "name": "offer-second-town",
+      "seconds": 121.191
+    },
+    {
+      "name": "developed-site-10",
+      "seconds": 141.706
+    },
+    {
+      "name": "offer-season-1",
+      "seconds": 277.722
+    },
+    {
+      "name": "anxiety-after-real-incident",
+      "seconds": 283.465
+    },
+    {
+      "name": "protection-repair-and-expansion",
+      "seconds": 306.703
+    },
+    {
+      "name": "offer-season-2",
+      "seconds": 436.561
+    },
+    {
+      "name": "developed-site-12",
+      "seconds": 455.206
+    },
+    {
+      "name": "offer-season-3",
+      "seconds": 598.148
+    },
+    {
+      "name": "developed-site-11",
+      "seconds": 628.72
+    },
+    {
+      "name": "offer-season-4",
+      "seconds": 763.88
+    },
+    {
+      "name": "offer-season-5",
+      "seconds": 2398.268
+    },
+    {
+      "name": "functional-cavern-materials",
+      "seconds": 2417.203
+    },
+    {
+      "name": "offer-season-6",
+      "seconds": 2551.785
+    },
+    {
+      "name": "cavern-fungal-work",
+      "seconds": 2567.263
+    },
+    {
+      "name": "community-confidence-after-services",
+      "seconds": 2578.033
+    },
+    {
+      "name": "five-town-fantasy-region",
+      "seconds": 2579.546
+    },
+    {
+      "name": "normal-construction-continues",
+      "seconds": 2598.017
+    }
+  ],
+  "errors": [],
+  "failedAssets": [],
+  "elapsedSeconds": 2610.668
+}

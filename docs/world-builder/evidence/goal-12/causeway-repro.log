@@ -1,0 +1,14 @@
+00:00 +0: loading /home/gongahkia/coding/projects/roag/apps/settlement/test/goal12_incident_trade_test.dart
+00:00 +0: connected Causeways at both entrances keep an actual snowbound regional pass open
+00:00 +0 -1: connected Causeways at both entrances keep an actual snowbound regional pass open [E]
+  Expected: null
+    Actual: 'Winter snow closes this exposed pass. Caravans wait or take an open alternate at a reached site.'
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/goal12_incident_trade_test.dart 38:5           main.<fn>
+
+00:00 +0 -1: Some tests failed.
+
+Failing tests:
+  /home/gongahkia/coding/projects/roag/apps/settlement/test/goal12_incident_trade_test.dart: connected Causeways at both entrances keep an actual snowbound regional pass open

@@ -1,0 +1,9 @@
+{
+  "baselineBundleSha256": "a0d0693121fb913d0ae8a320435a37a84b4faf609ed2ce0c5d8f10b45df94488",
+  "measuredCurrentSudoBundleSha256": "ff553dffd37c948c5e9e79670b56987be8bd1fd8532f0f29a48992b3f9988cc4",
+  "identical755FixtureSha256": "6e5970df91d1e6ab91cf67fc87c5d36c21233ca09d37258889f697d5c8f3c386",
+  "baselineAchieved": 4.253426908724472,
+  "currentAchieved": 4.80986316430143,
+  "percentDifferenceSingleSample": 13.082069294187626,
+  "scope": "Ten wall seconds each, requested 20x, software-rendered Sudo with diagnostics, no concurrent owned builds/browsers; shared host and single samples do not establish a universal improvement. Measured before later nonstandard-height compatibility hardening; the sampled 40x30 geometry is unchanged. All copied clocks agree and normal save bytes stay unchanged."
+}

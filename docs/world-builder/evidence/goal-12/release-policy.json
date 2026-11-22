@@ -1,0 +1,8 @@
+{
+  "environment": "github-pages",
+  "addedExactApprovedBranch": "release/settlement-goal-12",
+  "policyId": 67737955,
+  "existingBranchRulesRetained": true,
+  "manualReviewBypass": false,
+  "reason": "Existing allow-list enumerated releases 07\u201311; Goal 12 publication requires its own approved release branch."
+}

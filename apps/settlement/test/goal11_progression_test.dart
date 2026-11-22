@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:roag_settlement/colony.dart';
 import 'package:roag_settlement/model.dart';
 import 'package:roag_settlement/region.dart';
 
@@ -23,6 +24,29 @@ SettlementRegion threeTowns() {
 }
 
 void main() {
+  test('paused project inspection preserves exact town checkpoints and reads actual damage', () {
+    final r = commerceFixture(connect: false), c = r.towns['site-01']!.colony;
+    add(c, Tool.hall, const Cell(4, 16));
+    add(c, Tool.refuge, const Cell(3, 16));
+    r.setSpeed(0);
+    void inspect() {
+      final before = r.encode();
+      for (final town in r.towns.keys) {
+        for (final project in ['network', 'landmark', 'resilient']) {
+          r.projectConditions(project, town);
+          r.projectIssue(project, town);
+        }
+      }
+      expect(r.encode(), before);
+    }
+
+    inspect();
+    expect(r.projectConditions('landmark', 'site-01')[1], isTrue);
+    c.damageBuilding(c.places(Place.hall).single.key, 8);
+    expect(r.projectConditions('landmark', 'site-01')[1], isFalse);
+    expect(r.projectConditions('resilient', 'site-01')[1], isFalse);
+    inspect();
+  });
   test('genuine three-town trade completes the Network once and Undo leaves its state forward', () {
     final r = threeTowns();
     runUntil(

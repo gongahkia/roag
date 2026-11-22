@@ -1,0 +1,106 @@
+{
+  "url": "http://127.0.0.1:37545/roag/settlement/?profile=1",
+  "sampling": "Ten wall seconds per case, including bounded Sudo command/snapshot overhead; shared Linux host, software-rendered Chromium. No sustained-speed guarantee.",
+  "results": [
+    {
+      "name": "region-scale-500",
+      "fixtureSha256": "6e5970df91d1e6ab91cf67fc87c5d36c21233ca09d37258889f697d5c8f3c386",
+      "requestedSpeed": 20,
+      "elapsedMs": 10344.60000000149,
+      "advanced": 43.999999999997506,
+      "clocks": [
+        93.9999999999968,
+        93.9999999999968,
+        93.9999999999968,
+        93.9999999999968
+      ],
+      "towns": 4,
+      "population": 755,
+      "frameMs": {
+        "samples": 44,
+        "mean": 231.89090909097683,
+        "p95": 383.3000000000011,
+        "max": 400
+      },
+      "diagnostics": {
+        "mode": "disposable-sudo-copy",
+        "clock": 93.9999999999968,
+        "active": "site-00",
+        "speed": 0,
+        "towns": [
+          {
+            "site": "site-00",
+            "name": "First Hearth",
+            "population": 500,
+            "clock": 93.9999999999968,
+            "money": 341131,
+            "stock": {
+              "provisions": 24,
+              "materials": 0,
+              "wares": 2
+            },
+            "planningBacklog": 0,
+            "routeSearches": 20277,
+            "cacheHits": 19583,
+            "expansions": 426810,
+            "incident": null
+          },
+          {
+            "site": "site-01",
+            "name": "Alder 2",
+            "population": 85,
+            "clock": 93.9999999999968,
+            "money": 103497,
+            "stock": {
+              "provisions": 10,
+              "materials": 0,
+              "wares": 3
+            },
+            "planningBacklog": 0,
+            "routeSearches": 2250,
+            "cacheHits": 2160,
+            "expansions": 55350,
+            "incident": null
+          },
+          {
+            "site": "site-02",
+            "name": "River 3",
+            "population": 85,
+            "clock": 93.9999999999968,
+            "money": 103423,
+            "stock": {
+              "provisions": 9,
+              "materials": 0,
+              "wares": 3
+            },
+            "planningBacklog": 0,
+            "routeSearches": 2251,
+            "cacheHits": 2161,
+            "expansions": 55350,
+            "incident": null
+          },
+          {
+            "site": "site-03",
+            "name": "Wayfarer 4",
+            "population": 85,
+            "clock": 93.9999999999968,
+            "money": 103256,
+            "stock": {
+              "provisions": 10,
+              "materials": 0,
+              "wares": 2
+            },
+            "planningBacklog": 0,
+            "routeSearches": 2094,
+            "cacheHits": 2003,
+            "expansions": 55965,
+            "incident": null
+          }
+        ]
+      },
+      "achievedSpeed": 4.253426908724472,
+      "normalSaveUnchanged": true,
+      "errors": []
+    }
+  ]
+}

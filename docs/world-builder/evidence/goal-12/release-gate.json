@@ -1,0 +1,11 @@
+{
+  "url": "http://127.0.0.1:37541/roag/settlement/",
+  "bundleSha256": "6621c16e47f20c1e3ab4ae37e29b4d8789218178b4fb5d78d2290cab2ef30339",
+  "browser": "155.0.8059.84",
+  "mode": "discovery",
+  "sudoMenuAbsent": true,
+  "debugApiAbsent": true,
+  "input": "Fresh disposable context; actual introduction, pause and menu clicks; read-only observation.",
+  "errors": [],
+  "failedAssets": []
+}

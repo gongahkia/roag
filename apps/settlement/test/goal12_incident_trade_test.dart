@@ -8,7 +8,7 @@ import 'package:roag_settlement/model.dart';
 import 'package:roag_settlement/region.dart';
 
 import 'colony_test.dart' show paint;
-import 'goal11_trade_test.dart' show cash, minted, runUntil;
+import 'goal11_trade_test.dart' show cash, minted, runUntil, commerceFixture;
 import 'goal12_discovery_test.dart' show choose, runRegion;
 import 'goal12_society_biome_test.dart' show biomeTown;
 import '../tool/scaling_fixture.dart' show scalingTown;
@@ -19,6 +19,83 @@ void finish(SettlementRegion r, [double limit = 200]) {
 }
 
 void main() {
+  test('nonstandard legacy dimensions retain terrain and receive usable surface and cavern approaches', () {
+    final world = Landscape(202, 40, 26, [
+      for (var y = 0; y < 26; y++)
+        for (var x = 0; x < 40; x++) Lot(path: y == 13 && x <= 7),
+    ]);
+    final original = world.toJson();
+    final r = SettlementRegion.fromColony(
+      Colony(LandscapeSession(world)),
+      progression: ProgressionMode.freeBuild,
+    );
+    expect(r.capital.colony.world.toJson(), original);
+    final shaft = r.geography.neighbours('site-12').single;
+    expect(shaft.other('site-12'), 'site-01');
+    for (final id in ['site-01', 'site-10', 'site-12']) {
+      expect(r.found(id), isTrue);
+    }
+    expect(r.connectionReason(shaft), isNull);
+    final pass = r.geography.neighbours('site-10').single;
+    for (final id in [pass.a, pass.b]) {
+      final c = r.towns[id]!.colony;
+      c.climate = Climate(c.world.seed, fixedWeather: WeatherKind.snow);
+      paint(c, Tool.causeway, Cell(1, c.world.arrival.y));
+    }
+    expect(r.connectionReason(pass), isNull);
+    expect(r.capital.colony.world.height, 26);
+    expect(SettlementRegion.decode(r.encode()).encode(), r.encode());
+  });
+  test('connected Causeways at both entrances keep an actual snowbound regional pass open', () {
+    final r = commerceFixture(connect: false);
+    expect(r.discover('site-03'), isTrue);
+    expect(r.found('site-03'), isTrue);
+    choose(r, Discovery.causeway);
+    final edge = r.geography.connections.firstWhere((e) => e.id == 'link-1-3');
+    for (final id in [edge.a, edge.b]) {
+      final c = r.towns[id]!.colony;
+      c.climate = Climate(c.world.seed, fixedWeather: WeatherKind.snow);
+      paint(c, Tool.stoneRoad, const Cell(1, 15));
+    }
+    expect(r.connectionReason(edge), contains('snow'));
+    paint(r.towns[edge.a]!.colony, Tool.causeway, const Cell(1, 15));
+    expect(r.connectionReason(edge), isNotNull);
+    final c = r.towns[edge.b]!.colony;
+    paint(c, Tool.causeway, const Cell(1, 15));
+    expect(r.connectionReason(edge), isNull);
+    expect(
+      r.geography.path(
+        edge.a,
+        edge.b,
+        known: r.discovered,
+        closed: r.closedConnections,
+      ),
+      [edge.id],
+    );
+    final copy = SettlementRegion.decode(r.encode());
+    expect(copy.encode(), r.encode());
+    expect(
+      copy.connectionReason(
+        copy.geography.connections.firstWhere((e) => e.id == edge.id),
+      ),
+      isNull,
+    );
+    paint(c, Tool.remove, const Cell(1, 15));
+    expect(r.connectionReason(edge), isNotNull);
+    expect(
+      r.geography.path(
+        edge.a,
+        edge.b,
+        known: r.discovered,
+        closed: r.closedConnections,
+      ),
+      isNull,
+    );
+    expect(c.session.undo(), isTrue);
+    c.reconcile(c.session.world, restored: true);
+    expect(r.connectionReason(edge), isNull);
+    expect(r.discoveries, contains(Discovery.causeway));
+  });
   test('cold closes actual ordinary approaches, survives reload and reopens with bounded recovery', () {
     final r = biomeTown(EnvironmentPreset.tundra), c = r.capital.colony;
     c.incidentMode = IncidentMode.standard;

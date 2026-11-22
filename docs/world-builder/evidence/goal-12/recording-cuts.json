@@ -1,0 +1,65 @@
+{
+  "source": "actual-normal-journey.webm",
+  "speed": "original playback speed; selected unaltered actual-game intervals",
+  "clips": [
+    {
+      "label": "early construction",
+      "start": 20,
+      "duration": 12
+    },
+    {
+      "label": "discovery and new Commons",
+      "start": 35,
+      "duration": 22
+    },
+    {
+      "label": "labour diagnosis and Farm",
+      "start": 62,
+      "duration": 11
+    },
+    {
+      "label": "regional trade",
+      "start": 111,
+      "duration": 10
+    },
+    {
+      "label": "Tundra",
+      "start": 135,
+      "duration": 8
+    },
+    {
+      "label": "incident anxiety and protective construction",
+      "start": 279,
+      "duration": 29
+    },
+    {
+      "label": "connected cavern",
+      "start": 448,
+      "duration": 9
+    },
+    {
+      "label": "Deep Forest",
+      "start": 622,
+      "duration": 8
+    },
+    {
+      "label": "mineral work",
+      "start": 2407,
+      "duration": 11
+    },
+    {
+      "label": "real cavern bats, community concern and recovery",
+      "source": "actual-edge-journey.webm",
+      "sourceBundleHash": "ebfd5aa8ef770ff5240b4d723158d7d0765e0a9d59765fd8d8c39a16f81b3ba0",
+      "start": 107,
+      "duration": 18,
+      "setup": "Explicit supported warning fixture; actual simulated actor, UI and repair. Other clips are the paid natural run."
+    },
+    {
+      "label": "confidence, regional network and continued building",
+      "start": 2570,
+      "duration": 10
+    }
+  ],
+  "sourceBundleHash": "e40fbfbbd98e2f7a15e4305fca3fb837b987cec7675bb574c8c2968aace7d397"
+}

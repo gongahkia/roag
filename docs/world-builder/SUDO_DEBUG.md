@@ -1,22 +1,25 @@
 # Sudo / Debug view
 
 Implemented after [Goal 11](GOAL_11.md) was completed, deployed and verified.
-This follow-up is local on `feat/settlement-debug`; the public Pages release
-remains Goal 11. Goal 12 has not started. No README was created or modified.
+Goal 12 extends the same disposable session with discoveries, community diagnostics
+and contextual biome incidents. Current release results are recorded in
+[GOAL_12.md](GOAL_12.md); the historical verification below describes the original
+Sudo follow-up. No README was created or modified.
 
 ## Run and open
 
-From the repository, the already-built local release needs only Python:
+Sudo requires an explicit local development build. It is absent from the ordinary
+release and the public Pages build:
 
 ```sh
-make settlement-serve
+SETTLEMENT_SUDO=true make settlement FLUTTER_BIN=/absolute/path/to/flutter/bin/flutter
 ```
 
 Open the printed localhost URL, then **Landscape menu → Sudo / Debug view**.
-For a source rebuild, use Flutter 3.50.0 / Dart 3.14:
+After building that local variant, serve it again using only Python:
 
 ```sh
-make settlement FLUTTER_BIN=/absolute/path/to/flutter/bin/flutter
+make settlement-serve
 ```
 
 The SDK used in this workspace is
@@ -43,6 +46,9 @@ diagnostics section provides:
   Ordinary I inspection and conversations remain available for other residents.
 - Free building, +100 test coins, +6 test units of each regional good.
 - Test Fire, Wildlife, Flood, Brigands, Caravan and Rain controls.
+- Advance one full day through normal ticks, inspect pending discoveries and
+  aggregate population/labour/concerns, and trigger eligible cold fronts, loose
+  cavern stone, cavern bats or grove-cat visits.
 
 Collapse the diagnostics or use **B** to reach construction. Ordinary building,
 landscaping, relocation, Undo/Redo, region navigation and town switching remain
@@ -83,12 +89,21 @@ debug.command({action: 'coins', amount: 100});
 debug.command({action: 'goods', good: 'materials', amount: 6});
 debug.command({action: 'incident', kind: 'fire'});
 debug.command({action: 'rain'});
+debug.command({action: 'advanceDay'}); // 150 simulated seconds, then paused
+debug.command({action: 'discoveryFixture', choices: [
+  'discovery-causeway-v1', 'discovery-preparedness-v1', 'discovery-craft-v1',
+]}); // explicit eligible fixture, not a natural RNG offer
+debug.command({action: 'chooseDiscovery',
+  milestone: debug.snapshot().state.discoveries.pending.milestone,
+  id: 'discovery-causeway-v1'});
+debug.command({action: 'incident', kind: 'caveBats'});
 ```
 
 Commands return `{ok, message, diagnostics}` or `{ok: false, error}`. Accepted
 speed values are exactly the UI presets. Steps accept 1–200 ticks, coin grants
 1–1000 coins and goods grants 1–24 units; goods are `provisions`, `materials`,
-`wares`. Incident kinds are `fire`, `wildlife`, `flood`, `raiders`, `caravan`.
+`wares`. Incident kinds are `fire`, `wildlife`, `flood`, `raiders`, `caravan`,
+`coldSnap`, `caveObstruction`, `caveBats`, `groveCat`.
 Unknown/out-of-range commands are rejected. Close a menu/modal before issuing
 commands. There is no arbitrary code evaluation or direct state-replacement API.
 

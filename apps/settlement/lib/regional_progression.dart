@@ -61,7 +61,7 @@ extension RegionalProgression on SettlementRegion {
               .any(
                 (p) =>
                     town.colony.placeAccess(p.key) != null &&
-                    town.colony.session.condition(p.key).health == 100,
+                    (town.colony.status(p.key)?.health ?? 100) == 100,
               ),
           goodsAvailable(town, TradeGood.materials) >= 6 &&
               goodsAvailable(town, TradeGood.wares) >= 4,
@@ -82,7 +82,7 @@ extension RegionalProgression on SettlementRegion {
           towns.values.every(
             (t) => t.colony.world.places.keys
                 .followedBy(t.colony.world.cottages.keys)
-                .every((id) => t.colony.session.condition(id).health == 100),
+                .every((id) => (t.colony.status(id)?.health ?? 100) == 100),
           ),
           towns.values.every((t) => t.colony.incident == null),
         ];
@@ -119,7 +119,7 @@ extension RegionalProgression on SettlementRegion {
           .firstWhere(
             (p) =>
                 town.colony.placeAccess(p.key) != null &&
-                town.colony.session.condition(p.key).health == 100,
+                (town.colony.status(p.key)?.health ?? 100) == 100,
           );
       _useGoods(town, TradeGood.materials, 6);
       _useGoods(town, TradeGood.wares, 4);

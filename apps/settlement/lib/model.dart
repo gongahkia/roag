@@ -114,7 +114,7 @@ enum Tool {
     commons => '12 covered social places · shared access supports community cooperation · 18 coins.',
     mineralWorks => '2 jobs beside cavern rock · produces regional Materials through actual work · 16 coins.',
     mushroomFarm => '2 underground jobs · produces Provisions without surface seasons · 8 coins.',
-    causeway => 'Raised road · ignores wet ground and weather · remains open in floods · 3 coins/cell.',
+    causeway => 'Raised road · ignores wet ground/weather/flood closures · Causeways beside both town entrances keep snowbound passes open · 3 coins/cell.',
     lanternRoad => 'Cavern road · 35% quicker travel · 2 coins/cell.',
   };
 }

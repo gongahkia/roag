@@ -1,0 +1,292 @@
+{
+  "url": "http://127.0.0.1:37543/roag/settlement/?profile=1",
+  "sampling": "Ten wall seconds per case, including bounded Sudo command/snapshot overhead; shared Linux host, software-rendered Chromium. No sustained-speed guarantee.",
+  "results": [
+    {
+      "name": "region-scale-500",
+      "fixtureSha256": "6e5970df91d1e6ab91cf67fc87c5d36c21233ca09d37258889f697d5c8f3c386",
+      "requestedSpeed": 20,
+      "elapsedMs": 10187.39999999851,
+      "advanced": 48.99999999999722,
+      "clocks": [
+        98.99999999999652,
+        98.99999999999652,
+        98.99999999999652,
+        98.99999999999652
+      ],
+      "towns": 4,
+      "population": 755,
+      "frameMs": {
+        "samples": 49,
+        "mean": 204.11632653064262,
+        "p95": 433.2999999999993,
+        "max": 616.6999999999989
+      },
+      "diagnostics": {
+        "mode": "disposable-sudo-copy",
+        "clock": 98.99999999999652,
+        "active": "site-00",
+        "speed": 0,
+        "discoveries": {
+          "version": 1,
+          "mode": "legacy",
+          "selected": [],
+          "milestones": [],
+          "pending": null,
+          "rng": 67868170,
+          "nextAt": 499.9999999999993,
+          "early": false
+        },
+        "towns": [
+          {
+            "site": "site-00",
+            "name": "First Hearth",
+            "population": 500,
+            "clock": 98.99999999999652,
+            "money": 349186,
+            "stock": {
+              "provisions": 24,
+              "materials": 0,
+              "wares": 2
+            },
+            "planningBacklog": 0,
+            "routeSearches": 20983,
+            "cacheHits": 19617,
+            "expansions": 436035,
+            "incident": null,
+            "society": {
+              "version": 1,
+              "nextAt": 100.04999999999674,
+              "satisfaction": 49.91857381345112,
+              "anxiety": 11.76756591074082,
+              "relations": 59.51310389218099,
+              "growthPressure": 0.8337477621301497,
+              "housing": 1,
+              "serviceAccess": 0.25229999999999997,
+              "population": 500,
+              "labour": 500,
+              "employed": 22,
+              "productive": 10,
+              "communities": {
+                "human-v1": {
+                  "population": 300,
+                  "labour": 300,
+                  "employed": 14,
+                  "productive": 7,
+                  "housing": 1,
+                  "services": 0.2670333333333333,
+                  "satisfaction": 50.30875440976924
+                },
+                "imp-v1": {
+                  "population": 92,
+                  "labour": 92,
+                  "employed": 4,
+                  "productive": 1,
+                  "housing": 1,
+                  "services": 0.21239565217391304,
+                  "satisfaction": 50.24592318337214
+                },
+                "djinn-v1": {
+                  "population": 108,
+                  "labour": 108,
+                  "employed": 4,
+                  "productive": 2,
+                  "housing": 1,
+                  "services": 0.24536666666666668,
+                  "satisfaction": 50.259664437461886
+                }
+              }
+            },
+            "societyUpdateUs": 1099
+          },
+          {
+            "site": "site-01",
+            "name": "Alder 2",
+            "population": 85,
+            "clock": 98.99999999999652,
+            "money": 106264,
+            "stock": {
+              "provisions": 10,
+              "materials": 0,
+              "wares": 3
+            },
+            "planningBacklog": 0,
+            "routeSearches": 2302,
+            "cacheHits": 1849,
+            "expansions": 55350,
+            "incident": null,
+            "society": {
+              "version": 1,
+              "nextAt": 100.04999999999674,
+              "satisfaction": 50.58435574686776,
+              "anxiety": 11.76756591074082,
+              "relations": 60.12422985178975,
+              "growthPressure": 0.8337477621301497,
+              "housing": 1,
+              "serviceAccess": 0.666470588235294,
+              "population": 85,
+              "labour": 85,
+              "employed": 4,
+              "productive": 2,
+              "communities": {
+                "imp-v1": {
+                  "population": 18,
+                  "labour": 18,
+                  "employed": 0,
+                  "productive": 0,
+                  "housing": 1,
+                  "services": 0.6838888888888889,
+                  "satisfaction": 50.87128994612395
+                },
+                "human-v1": {
+                  "population": 42,
+                  "labour": 42,
+                  "employed": 1,
+                  "productive": 1,
+                  "housing": 1,
+                  "services": 0.6735714285714286,
+                  "satisfaction": 50.91441037451311
+                },
+                "djinn-v1": {
+                  "population": 25,
+                  "labour": 25,
+                  "employed": 3,
+                  "productive": 1,
+                  "housing": 1,
+                  "services": 0.642,
+                  "satisfaction": 51.07452648554417
+                }
+              }
+            },
+            "societyUpdateUs": 299
+          },
+          {
+            "site": "site-02",
+            "name": "River 3",
+            "population": 85,
+            "clock": 98.99999999999652,
+            "money": 105090,
+            "stock": {
+              "provisions": 9,
+              "materials": 0,
+              "wares": 3
+            },
+            "planningBacklog": 0,
+            "routeSearches": 2326,
+            "cacheHits": 1868,
+            "expansions": 55350,
+            "incident": null,
+            "society": {
+              "version": 1,
+              "nextAt": 100.04999999999674,
+              "satisfaction": 50.580057413043264,
+              "anxiety": 11.76756591074082,
+              "relations": 60.12503372930195,
+              "growthPressure": 0.8337477621301497,
+              "housing": 1,
+              "serviceAccess": 0.666470588235294,
+              "population": 85,
+              "labour": 85,
+              "employed": 4,
+              "productive": 1,
+              "communities": {
+                "djinn-v1": {
+                  "population": 22,
+                  "labour": 22,
+                  "employed": 1,
+                  "productive": 1,
+                  "housing": 1,
+                  "services": 0.6609090909090909,
+                  "satisfaction": 50.89561189234734
+                },
+                "human-v1": {
+                  "population": 52,
+                  "labour": 52,
+                  "employed": 3,
+                  "productive": 0,
+                  "housing": 1,
+                  "services": 0.67,
+                  "satisfaction": 50.999777929900965
+                },
+                "imp-v1": {
+                  "population": 11,
+                  "labour": 11,
+                  "employed": 0,
+                  "productive": 0,
+                  "housing": 1,
+                  "services": 0.6609090909090909,
+                  "satisfaction": 50.80857677607388
+                }
+              }
+            },
+            "societyUpdateUs": 201
+          },
+          {
+            "site": "site-03",
+            "name": "Wayfarer 4",
+            "population": 85,
+            "clock": 98.99999999999652,
+            "money": 108023,
+            "stock": {
+              "provisions": 10,
+              "materials": 0,
+              "wares": 2
+            },
+            "planningBacklog": 0,
+            "routeSearches": 2220,
+            "cacheHits": 1712,
+            "expansions": 55965,
+            "incident": null,
+            "society": {
+              "version": 1,
+              "nextAt": 100.04999999999674,
+              "satisfaction": 50.544564847744134,
+              "anxiety": 11.76756591074082,
+              "relations": 60.05951607517263,
+              "growthPressure": 0.8337477621301497,
+              "housing": 1,
+              "serviceAccess": 0.666470588235294,
+              "population": 85,
+              "labour": 85,
+              "employed": 4,
+              "productive": 3,
+              "communities": {
+                "human-v1": {
+                  "population": 47,
+                  "labour": 47,
+                  "employed": 2,
+                  "productive": 1,
+                  "housing": 1,
+                  "services": 0.6508510638297872,
+                  "satisfaction": 50.86068947592799
+                },
+                "djinn-v1": {
+                  "population": 21,
+                  "labour": 21,
+                  "employed": 0,
+                  "productive": 0,
+                  "housing": 1,
+                  "services": 0.689047619047619,
+                  "satisfaction": 50.86915508509941
+                },
+                "imp-v1": {
+                  "population": 17,
+                  "labour": 17,
+                  "employed": 2,
+                  "productive": 2,
+                  "housing": 1,
+                  "services": 0.6817647058823529,
+                  "satisfaction": 51.109689901010285
+                }
+              }
+            },
+            "societyUpdateUs": 101
+          }
+        ]
+      },
+      "achievedSpeed": 4.80986316430143,
+      "normalSaveUnchanged": true,
+      "errors": []
+    }
+  ]
+}

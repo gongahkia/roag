@@ -108,8 +108,11 @@ extension SeasonalDiscoveries on SettlementRegion {
   void _revealEnvironment(EnvironmentPreset environment) {
     final index = environment.index - EnvironmentPreset.tundra.index + 10;
     final id = 'site-$index';
+    // keep shaft anchors on standard surface terrain without reshaping legacy towns.
     final parent =
-        geography.site('site-00').environment == EnvironmentPreset.caverns
+        geography.site('site-00').environment == EnvironmentPreset.caverns ||
+            environment == EnvironmentPreset.caverns &&
+                capital.colony.world.height != 30
         ? 1
         : 0;
     if (parent == 1) discovered.add('site-01');

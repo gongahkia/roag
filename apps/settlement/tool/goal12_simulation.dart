@@ -241,9 +241,9 @@ void main(List<String> args) {
     final results = <String, Object>{};
     for (final name in [
       'society-scale-4',
-      'society-scale-85',
-      'society-scale-250',
-      'society-scale-500',
+      'society-developed-85',
+      'society-developed-250',
+      'society-developed-500',
       'four-biome-trade',
       'society-region-761',
     ]) {

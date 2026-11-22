@@ -524,6 +524,12 @@ class _LandscapePageState extends State<LandscapePage> {
     game.menuVisible = true;
     try {
       if (action == 'discoveries') {
+        // make the exact offer durable before the player can inspect its choices.
+        if (debugSession == null &&
+            region.pendingDiscovery != null &&
+            !save()) {
+          return;
+        }
         final milestone = region.pendingDiscovery?.milestone;
         final choice = await showDialog<String>(
           context: context,

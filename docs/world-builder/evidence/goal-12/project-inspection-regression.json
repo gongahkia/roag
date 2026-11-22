@@ -1,0 +1,9 @@
+{
+  "symptom": "Native 110% paused regional inspection added neutral conditions for previously unused Parks/Refuges.",
+  "cause": "projectConditions queried LandscapeSession.condition, a default-creating write getter.",
+  "reproducer": "paused project inspection preserves exact town checkpoints and reads actual damage",
+  "before": "Failed exact checkpoint equality before implementation change; native screenshot/input path otherwise completed.",
+  "change": "Read status(id)?.health ?? 100 in project predicates and the landmark selector.",
+  "after": "Six project tests pass; final whole suite passes all 281 tests.",
+  "nativeRerun": "Passed genuine 110% zoom, town switching and exact paused Colony equality on production bundle 6621c16e47f20c1e3ab4ae37e29b4d8789218178b4fb5d78d2290cab2ef30339."
+}

@@ -1,0 +1,16 @@
+{
+  "cases": 10,
+  "secondsPerCase": 200,
+  "exactCheckpointEquality": {
+    "four-biome-trade.json": true,
+    "paid-first-discovery.json": true,
+    "society-region-761.json": true,
+    "society-scale-250.json": true,
+    "society-scale-500.json": true,
+    "society-scale-85.json": true,
+    "warning-caveBats.json": true,
+    "warning-caveObstruction.json": true,
+    "warning-coldSnap.json": true,
+    "warning-groveCat.json": true
+  }
+}

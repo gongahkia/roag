@@ -1,0 +1,409 @@
+{
+  "samples": 11203,
+  "samplePeriod": 1000,
+  "inclusive": [
+    {
+      "name": "_handleMessage",
+      "samples": 8989,
+      "fraction": 0.8023743640096402
+    },
+    {
+      "name": "main",
+      "samples": 8987,
+      "fraction": 0.8021958403998929
+    },
+    {
+      "name": "update",
+      "samples": 8605,
+      "fraction": 0.7680978309381415
+    },
+    {
+      "name": "advanceRegionalTick",
+      "samples": 8432,
+      "fraction": 0.7526555386949925
+    },
+    {
+      "name": "_handleMessage",
+      "samples": 7560,
+      "fraction": 0.6748192448451308
+    },
+    {
+      "name": "handleValueCallback",
+      "samples": 7559,
+      "fraction": 0.6747299830402571
+    },
+    {
+      "name": "_runTimers",
+      "samples": 7559,
+      "fraction": 0.6747299830402571
+    },
+    {
+      "name": "<anonymous closure>",
+      "samples": 7559,
+      "fraction": 0.6747299830402571
+    },
+    {
+      "name": "<anonymous closure>",
+      "samples": 7559,
+      "fraction": 0.6747299830402571
+    },
+    {
+      "name": "_complete",
+      "samples": 7559,
+      "fraction": 0.6747299830402571
+    },
+    {
+      "name": "_propagateToListeners",
+      "samples": 7559,
+      "fraction": 0.6747299830402571
+    },
+    {
+      "name": "_step",
+      "samples": 6480,
+      "fraction": 0.5784164955815406
+    },
+    {
+      "name": "_problems",
+      "samples": 2456,
+      "fraction": 0.2192269927697938
+    },
+    {
+      "name": "[Native] /usr/lib/libc.so.6+0xa08f0",
+      "samples": 2137,
+      "fraction": 0.19075247701508524
+    },
+    {
+      "name": "moveNext",
+      "samples": 2093,
+      "fraction": 0.1868249576006427
+    },
+    {
+      "name": "<unknown Dart function>",
+      "samples": 2027,
+      "fraction": 0.18093367847897884
+    },
+    {
+      "name": "access",
+      "samples": 1990,
+      "fraction": 0.17763099169865215
+    },
+    {
+      "name": "connected",
+      "samples": 1945,
+      "fraction": 0.1736142104793359
+    },
+    {
+      "name": "_field",
+      "samples": 1869,
+      "fraction": 0.1668303133089351
+    },
+    {
+      "name": "go",
+      "samples": 1826,
+      "fraction": 0.16299205569936623
+    },
+    {
+      "name": "go",
+      "samples": 1818,
+      "fraction": 0.1622779612603767
+    },
+    {
+      "name": "goHome",
+      "samples": 1812,
+      "fraction": 0.16174239043113453
+    },
+    {
+      "name": "routeBetween",
+      "samples": 1766,
+      "fraction": 0.15763634740694457
+    },
+    {
+      "name": "route",
+      "samples": 1764,
+      "fraction": 0.15745782379719717
+    },
+    {
+      "name": "route",
+      "samples": 1763,
+      "fraction": 0.1573685619923235
+    },
+    {
+      "name": "<anonymous closure>",
+      "samples": 1428,
+      "fraction": 0.1274658573596358
+    },
+    {
+      "name": "update",
+      "samples": 1366,
+      "fraction": 0.12193162545746675
+    },
+    {
+      "name": "_planBatch",
+      "samples": 1350,
+      "fraction": 0.12050343657948764
+    },
+    {
+      "name": "_decideNow",
+      "samples": 1285,
+      "fraction": 0.11470141926269749
+    },
+    {
+      "name": "advanceTravel",
+      "samples": 1187,
+      "fraction": 0.10595376238507542
+    },
+    {
+      "name": "roadCell",
+      "samples": 1045,
+      "fraction": 0.0932785860930108
+    },
+    {
+      "name": "<anonymous closure>",
+      "samples": 979,
+      "fraction": 0.08738730697134696
+    },
+    {
+      "name": "_getValueOrData",
+      "samples": 861,
+      "fraction": 0.07685441399625101
+    },
+    {
+      "name": "[]",
+      "samples": 822,
+      "fraction": 0.07337320360617691
+    },
+    {
+      "name": "contains",
+      "samples": 713,
+      "fraction": 0.06364366687494422
+    },
+    {
+      "name": "_getKeyOrData",
+      "samples": 702,
+      "fraction": 0.06266178702133357
+    },
+    {
+      "name": "neighbours",
+      "samples": 694,
+      "fraction": 0.06194769258234401
+    },
+    {
+      "name": "contains",
+      "samples": 686,
+      "fraction": 0.06123359814335446
+    },
+    {
+      "name": "_counts",
+      "samples": 632,
+      "fraction": 0.05641346068017495
+    },
+    {
+      "name": "moveNext",
+      "samples": 614,
+      "fraction": 0.05480674819244845
+    }
+  ],
+  "exclusive": [
+    {
+      "name": "[Native] /usr/lib/libc.so.6+0xa08f0",
+      "samples": 2137,
+      "fraction": 0.19075247701508524
+    },
+    {
+      "name": "neighbours",
+      "samples": 689,
+      "fraction": 0.06150138355797554
+    },
+    {
+      "name": "roadCell",
+      "samples": 467,
+      "fraction": 0.04168526287601535
+    },
+    {
+      "name": "_getKeyOrData",
+      "samples": 391,
+      "fraction": 0.03490136570561457
+    },
+    {
+      "name": "_getValueOrData",
+      "samples": 372,
+      "fraction": 0.033205391413014373
+    },
+    {
+      "name": "_getHash",
+      "samples": 273,
+      "fraction": 0.02436847273051861
+    },
+    {
+      "name": "_equals",
+      "samples": 262,
+      "fraction": 0.02338659287690797
+    },
+    {
+      "name": "iterator",
+      "samples": 242,
+      "fraction": 0.021601356779434082
+    },
+    {
+      "name": "moveNext",
+      "samples": 231,
+      "fraction": 0.02061947692582344
+    },
+    {
+      "name": "moveNext",
+      "samples": 223,
+      "fraction": 0.019905382486833885
+    },
+    {
+      "name": "contains",
+      "samples": 214,
+      "fraction": 0.019102026242970634
+    },
+    {
+      "name": "hash",
+      "samples": 198,
+      "fraction": 0.01767383736499152
+    },
+    {
+      "name": "moveNext",
+      "samples": 190,
+      "fraction": 0.016959742926001962
+    },
+    {
+      "name": "first",
+      "samples": 187,
+      "fraction": 0.01669195751138088
+    },
+    {
+      "name": "_field",
+      "samples": 177,
+      "fraction": 0.015799339462643936
+    },
+    {
+      "name": "contains",
+      "samples": 160,
+      "fraction": 0.014281888779791127
+    },
+    {
+      "name": "_GrowableList._literal2",
+      "samples": 156,
+      "fraction": 0.01392484156029635
+    },
+    {
+      "name": "isEmpty",
+      "samples": 138,
+      "fraction": 0.012318129072569847
+    },
+    {
+      "name": "pop",
+      "samples": 133,
+      "fraction": 0.011871820048201375
+    },
+    {
+      "name": "==",
+      "samples": 116,
+      "fraction": 0.010354369365348568
+    },
+    {
+      "name": "copy",
+      "samples": 104,
+      "fraction": 0.009283227706864234
+    },
+    {
+      "name": "_hashPattern",
+      "samples": 100,
+      "fraction": 0.008926180487369454
+    },
+    {
+      "name": "_getKeyOrData",
+      "samples": 88,
+      "fraction": 0.00785503882888512
+    },
+    {
+      "name": "_hashCode",
+      "samples": 83,
+      "fraction": 0.007408729804516647
+    },
+    {
+      "name": "<anonymous closure>",
+      "samples": 83,
+      "fraction": 0.007408729804516647
+    },
+    {
+      "name": "_counts",
+      "samples": 81,
+      "fraction": 0.007230206194769258
+    },
+    {
+      "name": "current",
+      "samples": 78,
+      "fraction": 0.006962420780148175
+    },
+    {
+      "name": "at",
+      "samples": 76,
+      "fraction": 0.006783897170400785
+    },
+    {
+      "name": "moveSegment",
+      "samples": 76,
+      "fraction": 0.006783897170400785
+    },
+    {
+      "name": "==",
+      "samples": 74,
+      "fraction": 0.006605373560653396
+    },
+    {
+      "name": "pathNeighbours",
+      "samples": 73,
+      "fraction": 0.006516111755779702
+    },
+    {
+      "name": "terrainRoadCost",
+      "samples": 60,
+      "fraction": 0.005355708292421673
+    },
+    {
+      "name": "scheduled",
+      "samples": 58,
+      "fraction": 0.005177184682674284
+    },
+    {
+      "name": "combine",
+      "samples": 55,
+      "fraction": 0.0049093992680532
+    },
+    {
+      "name": "_step",
+      "samples": 54,
+      "fraction": 0.0048201374631795055
+    },
+    {
+      "name": "<unknown Dart function>",
+      "samples": 52,
+      "fraction": 0.004641613853432117
+    },
+    {
+      "name": "current",
+      "samples": 51,
+      "fraction": 0.004552352048558422
+    },
+    {
+      "name": "Preparedness.usable",
+      "samples": 50,
+      "fraction": 0.004463090243684727
+    },
+    {
+      "name": "_resume",
+      "samples": 48,
+      "fraction": 0.0042845666339373385
+    },
+    {
+      "name": "fold",
+      "samples": 46,
+      "fraction": 0.004106043024189949
+    }
+  ],
+  "note": "761 actual residents, five towns, current full model; CPU stack sampling, not a browser frame benchmark."
+}

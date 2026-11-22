@@ -1,0 +1,317 @@
+{
+  "url": "http://127.0.0.1:37543/roag/settlement/",
+  "bundleHash": "b19fa8983e84f26a05fcadfeff0bc5c4c26cbd726dbf9df38b3a5f35fd72fc8f",
+  "input": "Real UI entry/selection/Exit/import plus the explicitly enabled Sudo command API. Authored four-biome fixture; fresh browser context.",
+  "checks": [
+    "Selected causeway from persisted fixture-11 through normal UI",
+    "Sudo diagnostics, exact day stepping, deterministic discovery selection and real cavern incident affect only the disposable copy; Exit/reload/stale handles protect the normal save"
+  ],
+  "shots": [
+    {
+      "name": "sudo-community-and-regional-diagnostics",
+      "seconds": 14.876
+    },
+    {
+      "name": "offer-fixture-11",
+      "seconds": 18.706
+    },
+    {
+      "name": "sudo-real-cavern-bats",
+      "seconds": 21.459
+    }
+  ],
+  "diagnostics": {
+    "mode": "disposable-sudo-copy",
+    "clock": 163.70000000000297,
+    "active": "site-12",
+    "speed": 0,
+    "discoveries": {
+      "version": 1,
+      "mode": "discovery",
+      "selected": [
+        "discovery-caverns-v1",
+        "discovery-tundra-v1",
+        "discovery-deepForest-v1",
+        "discovery-mushroomFarm-v1",
+        "discovery-mineralWorks-v1",
+        "discovery-lanternRoad-v1",
+        "discovery-commons-v1",
+        "discovery-stonefolk-v1",
+        "discovery-rootkin-v1"
+      ],
+      "milestones": [
+        "first",
+        "fixture-2",
+        "fixture-3",
+        "fixture-4",
+        "fixture-5",
+        "fixture-6",
+        "fixture-7",
+        "fixture-8",
+        "fixture-9"
+      ],
+      "pending": null,
+      "rng": 67868170,
+      "nextAt": 1800,
+      "early": false
+    },
+    "towns": [
+      {
+        "site": "site-00",
+        "name": "First Hearth",
+        "population": 7,
+        "clock": 163.70000000000297,
+        "money": 319938,
+        "stock": {
+          "provisions": 9,
+          "materials": 0,
+          "wares": 4
+        },
+        "planningBacklog": 0,
+        "routeSearches": 0,
+        "cacheHits": 0,
+        "expansions": 0,
+        "incident": null,
+        "society": {
+          "version": 1,
+          "nextAt": 165.05000000000214,
+          "satisfaction": 57.63507285404075,
+          "anxiety": 2.9756075938034425,
+          "relations": 61.78926074077902,
+          "growthPressure": 0.5238831403348924,
+          "housing": 1,
+          "serviceAccess": 1,
+          "population": 7,
+          "labour": 7,
+          "employed": 7,
+          "productive": 0,
+          "communities": {
+            "human-v1": {
+              "population": 4,
+              "labour": 4,
+              "employed": 4,
+              "productive": 0,
+              "housing": 1,
+              "services": 1,
+              "satisfaction": 58.39482305575737
+            },
+            "stonefolk-v1": {
+              "population": 2,
+              "labour": 2,
+              "employed": 2,
+              "productive": 0,
+              "housing": 1,
+              "services": 1,
+              "satisfaction": 58.504684528093215
+            },
+            "imp-v1": {
+              "population": 1,
+              "labour": 1,
+              "employed": 1,
+              "productive": 0,
+              "housing": 1,
+              "services": 1,
+              "satisfaction": 58.953518943907206
+            }
+          }
+        },
+        "societyUpdateUs": 0
+      },
+      {
+        "site": "site-10",
+        "name": "Northlight",
+        "population": 7,
+        "clock": 163.70000000000297,
+        "money": 161543,
+        "stock": {
+          "provisions": 13,
+          "materials": 0,
+          "wares": 4
+        },
+        "planningBacklog": 0,
+        "routeSearches": 0,
+        "cacheHits": 0,
+        "expansions": 0,
+        "incident": null,
+        "society": {
+          "version": 1,
+          "nextAt": 165.05000000000214,
+          "satisfaction": 57.63507285404075,
+          "anxiety": 2.9756075938034425,
+          "relations": 61.70467187921151,
+          "growthPressure": 0.5238831403348924,
+          "housing": 1,
+          "serviceAccess": 1,
+          "population": 7,
+          "labour": 7,
+          "employed": 7,
+          "productive": 3,
+          "communities": {
+            "stonefolk-v1": {
+              "population": 2,
+              "labour": 2,
+              "employed": 2,
+              "productive": 1,
+              "housing": 1,
+              "services": 1,
+              "satisfaction": 58.504684528093215
+            },
+            "djinn-v1": {
+              "population": 3,
+              "labour": 3,
+              "employed": 3,
+              "productive": 1,
+              "housing": 1,
+              "services": 1,
+              "satisfaction": 58.80703698079274
+            },
+            "rootkin-v1": {
+              "population": 1,
+              "labour": 1,
+              "employed": 1,
+              "productive": 1,
+              "housing": 1,
+              "services": 1,
+              "satisfaction": 58.055850112279245
+            },
+            "human-v1": {
+              "population": 1,
+              "labour": 1,
+              "employed": 1,
+              "productive": 0,
+              "housing": 1,
+              "services": 1,
+              "satisfaction": 58.055850112279245
+            }
+          }
+        },
+        "societyUpdateUs": 0
+      },
+      {
+        "site": "site-11",
+        "name": "Elder Grove",
+        "population": 6,
+        "clock": 163.70000000000297,
+        "money": 152861,
+        "stock": {
+          "provisions": 0,
+          "materials": 4,
+          "wares": 5
+        },
+        "planningBacklog": 1,
+        "routeSearches": 0,
+        "cacheHits": 0,
+        "expansions": 0,
+        "incident": null,
+        "society": {
+          "version": 1,
+          "nextAt": 165.05000000000214,
+          "satisfaction": 57.56094410325941,
+          "anxiety": 2.9688112787409566,
+          "relations": 61.75746967358649,
+          "growthPressure": 0.5238831403348924,
+          "housing": 1,
+          "serviceAccess": 1,
+          "population": 6,
+          "labour": 6,
+          "employed": 6,
+          "productive": 3,
+          "communities": {
+            "rootkin-v1": {
+              "population": 4,
+              "labour": 4,
+              "employed": 4,
+              "productive": 2,
+              "housing": 1,
+              "services": 1,
+              "satisfaction": 58.28071886833469
+            },
+            "imp-v1": {
+              "population": 2,
+              "labour": 2,
+              "employed": 2,
+              "productive": 1,
+              "housing": 1,
+              "services": 1,
+              "satisfaction": 58.73424754738396
+            }
+          }
+        },
+        "societyUpdateUs": 0
+      },
+      {
+        "site": "site-12",
+        "name": "Below Hearth",
+        "population": 7,
+        "clock": 163.70000000000297,
+        "money": 164511,
+        "stock": {
+          "provisions": 6,
+          "materials": 4,
+          "wares": 4
+        },
+        "planningBacklog": 0,
+        "routeSearches": 0,
+        "cacheHits": 0,
+        "expansions": 0,
+        "incident": null,
+        "society": {
+          "version": 1,
+          "nextAt": 165.05000000000214,
+          "satisfaction": 57.622726509835275,
+          "anxiety": 2.9756075938034425,
+          "relations": 61.62590446820704,
+          "growthPressure": 0.5238831403348924,
+          "housing": 1,
+          "serviceAccess": 1,
+          "population": 7,
+          "labour": 7,
+          "employed": 7,
+          "productive": 4,
+          "communities": {
+            "human-v1": {
+              "population": 3,
+              "labour": 3,
+              "employed": 3,
+              "productive": 3,
+              "housing": 1,
+              "services": 1,
+              "satisfaction": 58.50781403691674
+            },
+            "djinn-v1": {
+              "population": 2,
+              "labour": 2,
+              "employed": 2,
+              "productive": 1,
+              "housing": 1,
+              "services": 1,
+              "satisfaction": 58.055850112279245
+            },
+            "stonefolk-v1": {
+              "population": 1,
+              "labour": 1,
+              "employed": 1,
+              "productive": 0,
+              "housing": 1,
+              "services": 1,
+              "satisfaction": 58.86709453446881
+            },
+            "imp-v1": {
+              "population": 1,
+              "labour": 1,
+              "employed": 1,
+              "productive": 0,
+              "housing": 1,
+              "services": 1,
+              "satisfaction": 58.953518943907206
+            }
+          }
+        },
+        "societyUpdateUs": 0
+      }
+    ]
+  },
+  "normalBytesUnchanged": true,
+  "errors": [],
+  "failedAssets": []
+}

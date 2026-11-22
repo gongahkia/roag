@@ -156,6 +156,18 @@ void main(List<String> args) {
 
   final region = regionalFixture();
   save('four-biome-trade', region);
+  final snowbound = SettlementRegion.decode(region.encode());
+  selectFixture(snowbound, Discovery.causeway);
+  for (final id in ['site-00', 'site-10']) {
+    final c = snowbound.towns[id]!.colony;
+    c.climate = Climate(
+      c.world.seed,
+      calendar: c.climate.calendar,
+      environment: c.world.generation!.preset,
+      fixedWeather: WeatherKind.snow,
+    );
+  }
+  save('snowbound-pass', snowbound);
   for (final id in ['site-10', 'site-11', 'site-12']) {
     final view = SettlementRegion.decode(region.encode())..visit(id);
     save('view-$id', view);
@@ -190,6 +202,10 @@ void main(List<String> args) {
     r.enableDiscoveries();
     r.setFreeBuild(false);
     save('society-scale-$population', r);
+    if (population > 4) {
+      run(r, 150);
+      save('society-developed-$population', r);
+    }
   }
   final largeFile = File('/tmp/roag-goal12/fixtures/region-scale-500.json');
   if (largeFile.existsSync()) {

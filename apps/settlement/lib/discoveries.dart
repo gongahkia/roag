@@ -30,7 +30,7 @@ enum Discovery {
   ),
   causeway(
     'All-weather Causeways',
-    'Build raised Causeways. Wet ground and weather do not slow these roads; they remain open during floods.',
+    'Build raised Causeways. Ignore wet ground, weather and flood closures. Connect them beside both town entrances to keep snowbound regional passes open.',
     DiscoveryCategory.infrastructure,
     'bridge-h',
     tool: Tool.causeway,

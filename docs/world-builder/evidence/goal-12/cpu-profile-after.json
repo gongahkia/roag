@@ -1,0 +1,409 @@
+{
+  "samples": 8832,
+  "samplePeriod": 1000,
+  "inclusive": [
+    {
+      "name": "_handleMessage",
+      "samples": 8749,
+      "fraction": 0.9906023550724637
+    },
+    {
+      "name": "_handleMessage",
+      "samples": 8749,
+      "fraction": 0.9906023550724637
+    },
+    {
+      "name": "_runTimers",
+      "samples": 8749,
+      "fraction": 0.9906023550724637
+    },
+    {
+      "name": "main",
+      "samples": 8749,
+      "fraction": 0.9906023550724637
+    },
+    {
+      "name": "<anonymous closure>",
+      "samples": 8749,
+      "fraction": 0.9906023550724637
+    },
+    {
+      "name": "<anonymous closure>",
+      "samples": 8749,
+      "fraction": 0.9906023550724637
+    },
+    {
+      "name": "_complete",
+      "samples": 8749,
+      "fraction": 0.9906023550724637
+    },
+    {
+      "name": "_propagateToListeners",
+      "samples": 8749,
+      "fraction": 0.9906023550724637
+    },
+    {
+      "name": "handleValueCallback",
+      "samples": 8749,
+      "fraction": 0.9906023550724637
+    },
+    {
+      "name": "update",
+      "samples": 8737,
+      "fraction": 0.9892436594202898
+    },
+    {
+      "name": "advanceRegionalTick",
+      "samples": 8575,
+      "fraction": 0.970901268115942
+    },
+    {
+      "name": "_step",
+      "samples": 7786,
+      "fraction": 0.8815670289855072
+    },
+    {
+      "name": "go",
+      "samples": 2164,
+      "fraction": 0.245018115942029
+    },
+    {
+      "name": "go",
+      "samples": 2160,
+      "fraction": 0.24456521739130435
+    },
+    {
+      "name": "goHome",
+      "samples": 2145,
+      "fraction": 0.24286684782608695
+    },
+    {
+      "name": "_field",
+      "samples": 2125,
+      "fraction": 0.24060235507246377
+    },
+    {
+      "name": "route",
+      "samples": 2122,
+      "fraction": 0.2402626811594203
+    },
+    {
+      "name": "route",
+      "samples": 2120,
+      "fraction": 0.24003623188405798
+    },
+    {
+      "name": "routeBetween",
+      "samples": 2119,
+      "fraction": 0.2399230072463768
+    },
+    {
+      "name": "_problems",
+      "samples": 1853,
+      "fraction": 0.20980525362318841
+    },
+    {
+      "name": "moveNext",
+      "samples": 1773,
+      "fraction": 0.20074728260869565
+    },
+    {
+      "name": "update",
+      "samples": 1734,
+      "fraction": 0.19633152173913043
+    },
+    {
+      "name": "advanceTravel",
+      "samples": 1600,
+      "fraction": 0.18115942028985507
+    },
+    {
+      "name": "_getValueOrData",
+      "samples": 1192,
+      "fraction": 0.13496376811594202
+    },
+    {
+      "name": "[]",
+      "samples": 1111,
+      "fraction": 0.12579257246376813
+    },
+    {
+      "name": "connected",
+      "samples": 1102,
+      "fraction": 0.12477355072463768
+    },
+    {
+      "name": "_counts",
+      "samples": 905,
+      "fraction": 0.10246829710144928
+    },
+    {
+      "name": "roadCell",
+      "samples": 849,
+      "fraction": 0.09612771739130435
+    },
+    {
+      "name": "<unknown Dart function>",
+      "samples": 811,
+      "fraction": 0.09182518115942029
+    },
+    {
+      "name": "access",
+      "samples": 761,
+      "fraction": 0.08616394927536232
+    },
+    {
+      "name": "_planBatch",
+      "samples": 740,
+      "fraction": 0.08378623188405797
+    },
+    {
+      "name": "_decideNow",
+      "samples": 688,
+      "fraction": 0.07789855072463768
+    },
+    {
+      "name": "putIfAbsent",
+      "samples": 687,
+      "fraction": 0.07778532608695653
+    },
+    {
+      "name": "<anonymous closure>",
+      "samples": 675,
+      "fraction": 0.07642663043478261
+    },
+    {
+      "name": "Preparedness.usable",
+      "samples": 642,
+      "fraction": 0.07269021739130435
+    },
+    {
+      "name": "occupancy",
+      "samples": 614,
+      "fraction": 0.06951992753623189
+    },
+    {
+      "name": "[]",
+      "samples": 599,
+      "fraction": 0.0678215579710145
+    },
+    {
+      "name": "moveSegment",
+      "samples": 564,
+      "fraction": 0.06385869565217392
+    },
+    {
+      "name": "contains",
+      "samples": 526,
+      "fraction": 0.059556159420289856
+    },
+    {
+      "name": "Preparedness.homeUsable",
+      "samples": 518,
+      "fraction": 0.058650362318840576
+    }
+  ],
+  "exclusive": [
+    {
+      "name": "_getValueOrData",
+      "samples": 806,
+      "fraction": 0.0912590579710145
+    },
+    {
+      "name": "neighbours",
+      "samples": 422,
+      "fraction": 0.04778079710144927
+    },
+    {
+      "name": "moveNext",
+      "samples": 333,
+      "fraction": 0.03770380434782609
+    },
+    {
+      "name": "contains",
+      "samples": 298,
+      "fraction": 0.033740942028985504
+    },
+    {
+      "name": "hash",
+      "samples": 284,
+      "fraction": 0.03215579710144927
+    },
+    {
+      "name": "roadCell",
+      "samples": 276,
+      "fraction": 0.03125
+    },
+    {
+      "name": "_GrowableList._literal2",
+      "samples": 254,
+      "fraction": 0.028759057971014492
+    },
+    {
+      "name": "contains",
+      "samples": 253,
+      "fraction": 0.028645833333333332
+    },
+    {
+      "name": "_getHash",
+      "samples": 241,
+      "fraction": 0.02728713768115942
+    },
+    {
+      "name": "moveNext",
+      "samples": 225,
+      "fraction": 0.025475543478260868
+    },
+    {
+      "name": "_findValueOrInsertPoint",
+      "samples": 211,
+      "fraction": 0.023890398550724636
+    },
+    {
+      "name": "first",
+      "samples": 190,
+      "fraction": 0.021512681159420288
+    },
+    {
+      "name": "_field",
+      "samples": 180,
+      "fraction": 0.020380434782608696
+    },
+    {
+      "name": "copy",
+      "samples": 167,
+      "fraction": 0.018908514492753624
+    },
+    {
+      "name": "==",
+      "samples": 155,
+      "fraction": 0.017549818840579712
+    },
+    {
+      "name": "moveNext",
+      "samples": 147,
+      "fraction": 0.016644021739130436
+    },
+    {
+      "name": "_hashPattern",
+      "samples": 129,
+      "fraction": 0.014605978260869566
+    },
+    {
+      "name": "pop",
+      "samples": 123,
+      "fraction": 0.013926630434782608
+    },
+    {
+      "name": "iterator",
+      "samples": 120,
+      "fraction": 0.01358695652173913
+    },
+    {
+      "name": "_counts",
+      "samples": 116,
+      "fraction": 0.013134057971014492
+    },
+    {
+      "name": "scheduled",
+      "samples": 110,
+      "fraction": 0.012454710144927536
+    },
+    {
+      "name": "moveSegment",
+      "samples": 107,
+      "fraction": 0.012115036231884058
+    },
+    {
+      "name": "==",
+      "samples": 94,
+      "fraction": 0.010643115942028986
+    },
+    {
+      "name": "==",
+      "samples": 87,
+      "fraction": 0.00985054347826087
+    },
+    {
+      "name": "isEmpty",
+      "samples": 85,
+      "fraction": 0.00962409420289855
+    },
+    {
+      "name": "_equals",
+      "samples": 84,
+      "fraction": 0.009510869565217392
+    },
+    {
+      "name": "terrainRoadCost",
+      "samples": 81,
+      "fraction": 0.009171195652173914
+    },
+    {
+      "name": "_hashCode",
+      "samples": 78,
+      "fraction": 0.008831521739130434
+    },
+    {
+      "name": "combine",
+      "samples": 77,
+      "fraction": 0.008718297101449276
+    },
+    {
+      "name": "_isModifiedSince",
+      "samples": 75,
+      "fraction": 0.008491847826086956
+    },
+    {
+      "name": "_index",
+      "samples": 72,
+      "fraction": 0.008152173913043478
+    },
+    {
+      "name": "putIfAbsent",
+      "samples": 72,
+      "fraction": 0.008152173913043478
+    },
+    {
+      "name": "_step",
+      "samples": 70,
+      "fraction": 0.00792572463768116
+    },
+    {
+      "name": "_getKeyOrData",
+      "samples": 67,
+      "fraction": 0.007586050724637681
+    },
+    {
+      "name": "contains",
+      "samples": 64,
+      "fraction": 0.007246376811594203
+    },
+    {
+      "name": "_GrowableList._literal3",
+      "samples": 59,
+      "fraction": 0.006680253623188406
+    },
+    {
+      "name": "_hashCode",
+      "samples": 58,
+      "fraction": 0.006567028985507246
+    },
+    {
+      "name": "access",
+      "samples": 57,
+      "fraction": 0.006453804347826087
+    },
+    {
+      "name": "<anonymous closure>",
+      "samples": 55,
+      "fraction": 0.006227355072463768
+    },
+    {
+      "name": "hashCode",
+      "samples": 50,
+      "fraction": 0.005661231884057971
+    }
+  ],
+  "note": "761 actual residents, five towns, current full model; CPU stack sampling, not a browser frame benchmark."
+}

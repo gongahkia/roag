@@ -124,6 +124,14 @@ extension RegionalCommerce on SettlementRegion {
         calendar: capital.colony.climate.calendar,
         environment: geography.site(site).environment,
       ).at(clock);
+  bool causewayApproach(String site) {
+    final c = towns[site]?.colony;
+    if (c == null) return false;
+    final approach = Cell(c.world.arrival.x + 1, c.world.arrival.y);
+    return c.world.activePaths.contains(approach) &&
+        c.world.at(approach).road == RoadKind.causeway;
+  }
+
   String? connectionReason(RegionalConnection edge) {
     if (!discovered.contains(edge.a) || !discovered.contains(edge.b)) {
       return null;
@@ -138,8 +146,9 @@ extension RegionalCommerce on SettlementRegion {
     }
     if (edge.terrain == 'pass' &&
         weatherAt(edge.a) == WeatherKind.snow &&
-        weatherAt(edge.b) == WeatherKind.snow) {
-      return 'Winter snow closes this exposed pass. Caravans wait or take an open alternate at a reached site.';
+        weatherAt(edge.b) == WeatherKind.snow &&
+        !(causewayApproach(edge.a) && causewayApproach(edge.b))) {
+      return 'Winter snow closes this pass. Connect Causeways beside both town entrances, or wait; caravans may take an open alternate.';
     }
     for (final id in [edge.a, edge.b]) {
       final town = towns[id], incident = town?.colony.incident;
