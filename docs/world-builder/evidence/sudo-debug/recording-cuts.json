@@ -1,0 +1,15 @@
+{
+  "source": "Actual running local release; Sudo controls and actual incident pipeline on an isolated paid-play copy",
+  "cutsSeconds": [
+    [
+      18.072,
+      24.12
+    ],
+    [
+      33.629,
+      36.309
+    ]
+  ],
+  "retiming": false,
+  "syntheticFrames": false
+}

@@ -1,0 +1,12 @@
+{
+  "input": "Real mouse selects 20×/Pause/Exit; explicit Sudo API performs the same bounded 10-second step. Isolated authored Goal11 scaling fixture.",
+  "population": 755,
+  "towns": 4,
+  "requestedSpeed": 20,
+  "advancedDuringThreeSecondWait": 28.99999999999836,
+  "stepRoundTripMs": 663,
+  "stepAdvancedSeconds": 9.999999999999432,
+  "normalSaveUnchanged": true,
+  "errors": [],
+  "limitation": "The wait includes browser/driver scheduling. This is a responsiveness/isolation smoke, not achieved physical 20× speed or display latency."
+}

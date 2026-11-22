@@ -853,6 +853,7 @@ class _LandscapePageState extends State<LandscapePage> {
     game.resetPresentation();
     conversation = null;
     saveStatus = 'Sudo copy · normal autosave paused';
+    revealHud();
     browser.registerDebug(
       () {
         try {
@@ -867,8 +868,9 @@ class _LandscapePageState extends State<LandscapePage> {
             throw StateError('Sudo is inactive or a menu is open.');
           }
           final data = jsonDecode(text);
-          if (data is! Map<String, dynamic>)
+          if (data is! Map<String, dynamic>) {
             throw const FormatException('Command must be an object.');
+          }
           final result = runDebug(data);
           return jsonEncode({
             'ok': true,
@@ -920,6 +922,7 @@ class _LandscapePageState extends State<LandscapePage> {
     final camera = normalCamera!;
     game.camera.viewfinder.position.setValues(camera[0], camera[1]);
     game.camera.viewfinder.zoom = camera[2];
+    revealHud();
     tell('Returned to the normal region. Sudo changes were discarded.');
     setState(() {});
     focus.requestFocus();

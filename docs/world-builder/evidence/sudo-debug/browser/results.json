@@ -1,0 +1,49 @@
+{
+  "url": "http://127.0.0.1:34257/roag/settlement/",
+  "mainJsSha256": [
+    "a0d0693121fb913d0ae8a320435a37a84b4faf609ed2ce0c5d8f10b45df94488"
+  ],
+  "input": "Real Playwright mouse/wheel/keyboard/file input plus the explicitly enabled in-game agent API; normal three-town fixture is an unchanged paid-play export in a fresh isolated context.",
+  "checks": [
+    "Explicit Sudo entry forks the full three-town state and exposes diagnostics; inspection/hover leaves the paused copy and normal saved bytes unchanged",
+    "Real mouse selects 20×, all three towns advance coherently, and Pause stops the copy while the normal save remains byte-identical",
+    "Mouse button advances one exact simulated second and remains paused",
+    "Grid/connected-road/actor-route overlay toggles without advancing gameplay or RNG",
+    "Agent commands expose the same bounded controls, grant only test-copy coins/goods, and reject invalid speed",
+    "Actual test-event button starts the existing incident director and advances real warning/response/damage rules",
+    "Real construction and forward Undo/Redo operate on the Sudo copy",
+    "Explicit export can retain the experimental copy without overwriting the saved normal town",
+    "New World inside Sudo changes only the disposable region and agent commands follow that new copy",
+    "Exit restores the exact normal region, camera owner and original Undo history; obsolete agent handles reject commands",
+    "Reload during 20× discards experimental time/state and prioritises the untouched normal save",
+    "Returning to normal preserves original construction history and subsequent ordinary construction charges its real price"
+  ],
+  "shots": [
+    {
+      "name": "sudo-diagnostics",
+      "seconds": 18.572
+    },
+    {
+      "name": "sudo-20x-running",
+      "seconds": 20.733
+    },
+    {
+      "name": "sudo-20x-world",
+      "seconds": 23.62
+    },
+    {
+      "name": "sudo-real-fire-warning",
+      "seconds": 34.629
+    },
+    {
+      "name": "sudo-real-fire-response",
+      "seconds": 35.809
+    },
+    {
+      "name": "normal-paid-building-after-sudo",
+      "seconds": 61.948
+    }
+  ],
+  "errors": [],
+  "failedAssets": []
+}

@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'colony.dart';
 import 'region.dart';
-import 'rules.dart';
 import 'special_event.dart';
 
 // Debug work owns a decoded copy. The original object, histories and clocks stay
@@ -72,8 +71,9 @@ class SettlementDebugSession {
         region.setSpeed(0);
         result = 'Advanced ${(ticks * .05).toStringAsFixed(2)}s; paused';
       case 'freeBuild':
-        if (command['value'] is! bool)
+        if (command['value'] is! bool) {
           throw const FormatException('value must be boolean.');
+        }
         region.setFreeBuild(command['value']);
         result = 'Free building ${region.freeBuild ? 'on' : 'off'}';
       case 'coins':
@@ -102,16 +102,22 @@ class SettlementDebugSession {
             .where((k) => k.name == command['kind'])
             .firstOrNull;
         if (kind == null) throw const FormatException('Unknown incident.');
-        if (c.incident != null)
+        if (c.incident != null) {
           throw StateError('An incident is already active.');
+        }
         final previous = c.incidentMode;
         c.incidentMode = IncidentMode.standard;
-        final started = c.startIncident(kind, fixture: true);
-        c.incidentMode = previous;
-        if (!started)
+        bool started;
+        try {
+          started = c.startIncident(kind, fixture: true);
+        } finally {
+          c.incidentMode = previous;
+        }
+        if (!started) {
           throw StateError(
             'No eligible target. Build the required housing, Farm, Market/Inn or water approach first.',
           );
+        }
         result = 'Test ${kind.name} started through the incident director';
       case 'rain':
         if (!c.beginSpecial(SpecialKind.rain, fixture: true)) {

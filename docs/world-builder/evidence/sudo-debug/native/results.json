@@ -1,0 +1,21 @@
+{
+  "input": "Native XTest pointer and keyboard in isolated headful Chromium at real 110% browser zoom. Raw CDP only initial fixture/navigation/accessibility and read-only observation; no scripted game callbacks.",
+  "original": {
+    "ratio": 1,
+    "width": 1024,
+    "height": 640
+  },
+  "zoomed": {
+    "ratio": 1.100000023841858,
+    "width": 931,
+    "height": 582
+  },
+  "checks": [
+    "Open Sudo from a scrolled normal catalogue",
+    "20× through native mouse and real all-town progression",
+    "Pause and exact one-second step through native buttons",
+    "All copied town clocks coherent",
+    "Normal save bytes unchanged",
+    "Exit restores exact normal region and removes agent API"
+  ]
+}
