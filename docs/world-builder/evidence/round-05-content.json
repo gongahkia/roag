@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-28",
+  "accepted": 91,
+  "implemented": 91,
+  "pending": 0,
+  "priorApprovedRetained": 347,
+  "approvedTotal": 438,
+  "contentCounts": {
+    "food": 60,
+    "specialist": 17,
+    "frontier": 14
+  },
+  "tests": {
+    "lastFullBeforeFinalTranches": 454,
+    "currentFocused": {
+      "food": 9,
+      "specialist": 14,
+      "frontier": 10,
+      "livePixelRepaints": 3
+    },
+    "analysis": "clean",
+    "assets": "420 source crops; 29 actor bodies and 65 work stances x 4 palettes",
+    "legacyReplay": "four states byte-identical from before all 91 crops",
+    "newReplayCheckpoints": {
+      "food-Survival-400.json": "1fbefb3e0b2d0b8090e5d2b0309c3732dd57eeef40d07967b2199df33818580a",
+      "food-Survival-1200.json": "9dd5bc5d3cbd598bfe1b335aff3c301db54a72f8ef3204e98689d97268238435",
+      "food-Creative-400.json": "5d5b866619407eba6ebebc566ac389a67be6e7ba73b0bd103c9497385370d279",
+      "food-Creative-1200.json": "1da93c5e93de5d90d9c28493761c853a1f0cc7f06f5bdd780e5e9c63c71ec580",
+      "specialists-Survival-400.json": "2a58995168ae2764ed1cdc6e3e0a77041b5c16d2d7b73d4ee11df2a949421688",
+      "specialists-Survival-1200.json": "e249a86b4a3663782edcc1604bf69a0b33ecc34a0fb247df6c09f31eed6fda6a",
+      "specialists-Creative-400.json": "d7bb4c60c868d4e5ab118fe03158aa4778ee849c355d273cef5f92230da158b8",
+      "specialists-Creative-1200.json": "278bb1d00171a9c47b75a0b310c1e3487f5bfe48932dfe898619b606e855b9aa",
+      "frontier-Survival-400.json": "fac2415d86b3d9807c8be582d3475f216b7443f80bb5d674273d7952d5f9fa7b",
+      "frontier-Survival-1200.json": "48a9373a83de0088c8b88e9b7a89cfd239fa5c88975583eb1ca340d08549e18e",
+      "frontier-Creative-400.json": "ba792279d84191f820b827ff545cf0a32c705cafbd0b6630bd4ad6ef767b71f7",
+      "frontier-Creative-1200.json": "2e1b9f6d9a38e8c8abbd1a3b78daafd2821e7c9d3746bb4ea2ae1efd0c4f28c4"
+    }
+  },
+  "browser": {
+    "Survival": {
+      "mode": "Survival",
+      "passed": true,
+      "releaseSha256": "3307ee09818d26ae43d332d0e96d05fb182288fc640d08b558685ee01543b44d",
+      "provisions": 2,
+      "materials": 1,
+      "errors": []
+    },
+    "Creative": {
+      "mode": "Creative",
+      "passed": true,
+      "releaseSha256": "3307ee09818d26ae43d332d0e96d05fb182288fc640d08b558685ee01543b44d",
+      "provisions": 2,
+      "materials": 1,
+      "errors": []
+    }
+  },
+  "release": {
+    "sha256": "3307ee09818d26ae43d332d0e96d05fb182288fc640d08b558685ee01543b44d",
+    "servedBytesMatch": true,
+    "sudo": false,
+    "localOnly": true
+  },
+  "corrections": [
+    "Visual review found two missing runtime exterior registrations; added them, strengthened actual load-category tests and reran both modes against the rebuilt release.",
+    "Three pixel tests cover stock/season/festival repaint invalidation in already open rooms.",
+    "Actual wildlife observation overlap requires a longer bounded fixture window; all attendance, persistence and deterministic assertions retained.",
+    "Shared preview twice stopped producing frames; remaining visual inspection used isolated Chromium screenshots.",
+    "Loopback server stopped between commands; confirmed absence, restarted and verified exact served bytes. Cause unverified."
+  ],
+  "scopeNotes": [
+    "Outposts are local workplaces, using the existing shared-clock town simulation.",
+    "Fauna are bounded habitat visitors with neutral identities; no new saved population or source animation sequence.",
+    "No README, private save, prior selection export, old frame record or actor atlas changed.",
+    "Performance optimisation, final broad verification and remaining-art proposal follow this commit."
+  ],
+  "artifacts": "/var/tmp/roag-round5"
+}

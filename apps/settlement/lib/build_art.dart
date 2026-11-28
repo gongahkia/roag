@@ -130,6 +130,8 @@ class BuildArt {
     'ruin-column',
   ];
   static final habitatSprites = [
+    'frontier-r33-c016',
+    'frontier-r33-c017',
     ...HabitatPlant.sprites,
     ...OutdoorAnimal.habitatSprites,
   ];
@@ -546,6 +548,8 @@ class BuildArt {
   };
 
   static const exteriors = <Place, (String, Color)>{
+    Place.foragingCamp: ('frontier-r33-c016', Color(0xffb4c68b)),
+    Place.rangerLodge: ('frontier-r33-c017', Color(0xffa0b9af)),
     Place.apothecary: ('weaver-house', Color(0xffa6c6a3)),
     Place.alchemist: ('civic-archive', Color(0xffb6a2d0)),
     Place.jeweller: ('stall-tools', Color(0xffdfc18c)),

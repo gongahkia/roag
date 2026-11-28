@@ -81,7 +81,27 @@ class OutdoorAnimal {
     butterflyRose,
     butterflyBlue,
   ];
+  static const frontier = [
+    OutdoorAnimal('frontier-r14-c012', Color(0xffc1be9e), 0),
+    OutdoorAnimal('frontier-r14-c014', Color(0xffc1be9e), 1),
+    OutdoorAnimal('frontier-r14-c024', Color(0xffc1be9e), 2),
+    OutdoorAnimal('frontier-r15-c000', Color(0xffc1be9e), 3),
+    OutdoorAnimal('frontier-r15-c005', Color(0xffc1be9e), 4),
+    OutdoorAnimal('frontier-r15-c009', Color(0xffc1be9e), 5),
+    OutdoorAnimal('frontier-r15-c010', Color(0xffc1be9e), 6),
+    OutdoorAnimal('frontier-r15-c011', Color(0xffc1be9e), 7),
+  ];
+  static List<OutdoorAnimal> forOutpost(Place kind, int seed, String id) {
+    if (kind != Place.foragingCamp && kind != Place.rangerLodge) {
+      return const [];
+    }
+    final offset = kind == Place.foragingCamp ? 0 : 4;
+    final first = Appearance.identityHash('$seed:$id:fauna') % 4;
+    return [frontier[offset + first], frontier[offset + (first + 1) % 4]];
+  }
+
   static const habitat = [
+    ...frontier,
     ...round3,
     duck,
     rooster,
@@ -96,6 +116,15 @@ class OutdoorAnimal {
   static Iterable<String> get habitatSprites => habitat.map((a) => a.sprite);
   String get species => sprite.replaceFirst('habitat-', '');
   String get label => switch (species) {
+    'frontier-r14-c012' => 'Woodland visitor 1',
+    'frontier-r14-c014' => 'Woodland visitor 2',
+    'frontier-r14-c024' => 'Woodland visitor 3',
+    'frontier-r15-c000' => 'Woodland visitor 4',
+    'frontier-r15-c005' => 'Woodland visitor 5',
+    'frontier-r15-c009' => 'Woodland visitor 6',
+    'frontier-r15-c010' => 'Woodland visitor 7',
+    'frontier-r15-c011' => 'Woodland visitor 8',
+
     'mouse' => 'Mouse',
     'dolphin-fish' => 'Dolphin / fish',
     'turkey' => 'Turkey',

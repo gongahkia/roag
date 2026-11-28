@@ -125,6 +125,15 @@ extension LivingHabitats on Colony {
             ]
           : const [];
     }
+    if ([Place.foragingCamp, Place.rangerLodge].contains(type)) {
+      if (workers(id) == 0 ||
+          !workSourceAvailable(id) ||
+          season == Season.winter ||
+          climate.covered(clock)) {
+        return const [];
+      }
+      return OutdoorAnimal.forOutpost(type, world.seed, id);
+    }
     if (!type.habitatPlant) return const [];
     final patch = habitatPatch(cell);
     return [
@@ -234,6 +243,8 @@ extension LivingHabitats on Colony {
         final other = world.at(c).placeId;
         if (other != null &&
             [
+              Place.foragingCamp,
+              Place.rangerLodge,
               Place.pasture,
               Place.chickenCoop,
               Place.duckPond,
@@ -253,6 +264,13 @@ extension LivingHabitats on Colony {
     final cell = world.places[id];
     if (cell == null) return '';
     final type = kind(id)!, patch = habitatPatch(cell);
+    if ([Place.foragingCamp, Place.rangerLodge].contains(type)) {
+      final fauna = habitatFauna(id);
+      return 'Woodland cells within three steps: ${timberCount(id)}. '
+          '${workSourceAvailable(id) ? 'Woodland supports work.' : 'Woodland is insufficient; work is held.'}\n'
+          '${fauna.isEmpty ? 'No wildlife visits active now.' : 'Supported visits: ${fauna.map((a) => a.label).join(', ')}.'} '
+          'Working outposts support up to two woodland visitors during daylight outside winter, rain and snow.\n';
+    }
     final relevant =
         type.natureVenue ||
         [Place.garden, Place.pasture, Place.chickenCoop].contains(type);
@@ -272,7 +290,7 @@ extension LivingHabitats on Colony {
     final connected = _plantSites
         .where((p) => placeAccess(p.key) != null)
         .length;
-    return '$connected connected planting plots · $natureVisits completed nature visits · ${natureObserved.length}/9 animal forms observed.';
+    return '$connected connected planting plots · $natureVisits completed nature visits · ${natureObserved.length}/${OutdoorAnimal.habitat.length} animal forms observed.';
   }
 
   Map<String, Object> habitatsJson() => {

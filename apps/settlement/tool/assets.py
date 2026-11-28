@@ -12,6 +12,21 @@ from asset_catalog import Png, encode_rgba_png
 APP = ROOT / 'apps/settlement'
 SOURCE = 'assets/urizen/urizen_onebit_tileset__v2d0.png'
 FRAMES = {
+    'frontier-r09-c009': (9, 9),
+    'frontier-r09-c013': (9, 13),
+    'frontier-r09-c020': (9, 20),
+    'frontier-r10-c000': (10, 0),
+    'frontier-r14-c012': (14, 12),
+    'frontier-r14-c014': (14, 14),
+    'frontier-r14-c024': (14, 24),
+    'frontier-r15-c000': (15, 0),
+    'frontier-r15-c005': (15, 5),
+    'frontier-r15-c009': (15, 9),
+    'frontier-r15-c010': (15, 10),
+    'frontier-r15-c011': (15, 11),
+    'frontier-r33-c016': (33, 16),
+    'frontier-r33-c017': (33, 17),
+
     'specialist-r04-c026': (4, 26),
     'specialist-r04-c027': (4, 27),
     'specialist-r04-c028': (4, 28),

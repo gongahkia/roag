@@ -91,7 +91,9 @@ enum Tool {
   foodStall,
   apothecary,
   alchemist,
-  jeweller;
+  jeweller,
+  foragingCamp,
+  rangerLodge;
 
   String get label => switch (this) {
     cottage => 'Cottage',
@@ -176,6 +178,8 @@ enum Tool {
     communityKitchen => 'Community Kitchen',
     apothecary => 'Apothecary',
     alchemist => 'Alchemy Workshop',
+    foragingCamp => 'Foraging Camp',
+    rangerLodge => 'Ranger Lodge',
     jeweller => 'Jeweller',
     foodStall => 'Food Stall',
     festivalGarden => 'Festival Garden',
@@ -276,6 +280,8 @@ enum Tool {
     communityKitchen => Place.communityKitchen,
     apothecary => Place.apothecary,
     alchemist => Place.alchemist,
+    foragingCamp => Place.foragingCamp,
+    rangerLodge => Place.rangerLodge,
     jeweller => Place.jeweller,
     foodStall => Place.foodStall,
     festivalGarden => Place.festivalGarden,
@@ -351,6 +357,8 @@ enum Tool {
     communityKitchen => '1 cook · uses Provisions through actual work · meals require staff and arrived diners · click to enter.',
     apothecary => '1 apothecary · Provisions become care servings through work · arrived visits grant brief comfort · click to enter.',
     alchemist => '1 alchemist · consumes Materials to craft Wares through actual work · click to enter.',
+    foragingCamp => '1 forager · nearby woodland supports actual Provisions work · click to enter.',
+    rangerLodge => '1 ranger · three nearby woodland cells support Materials work and bounded wildlife visits · click to enter.',
     jeweller => '1 jeweller · consumes Materials to craft Wares through actual work · click to enter.',
     foodStall => '1 cook · uses Provisions through actual work · meals require staff and arrived diners · click to enter.',
     festivalGarden => '8 outdoor visitor spaces · seasonal planting and evening gatherings · click to enter.',
@@ -458,7 +466,9 @@ enum Place {
   foodStall,
   apothecary,
   alchemist,
-  jeweller;
+  jeweller,
+  foragingCamp,
+  rangerLodge;
 
   String get label => switch (this) {
     garden => 'Farm',
@@ -527,6 +537,8 @@ enum Place {
     communityKitchen => 'Community Kitchen',
     apothecary => 'Apothecary',
     alchemist => 'Alchemy Workshop',
+    foragingCamp => 'Foraging Camp',
+    rangerLodge => 'Ranger Lodge',
     jeweller => 'Jeweller',
     foodStall => 'Food Stall',
     festivalGarden => 'Festival Garden',
@@ -558,7 +570,9 @@ enum Place {
     foodStall ||
     apothecary ||
     alchemist ||
-    jeweller => 1,
+    jeweller ||
+    foragingCamp ||
+    rangerLodge => 1,
     market || watchpost || inn || cargoWharf => 1,
     firehouse || forge => 2,
     _ => 0,
@@ -612,6 +626,8 @@ enum Place {
     apothecary => 175,
     alchemist => 300,
     jeweller => 350,
+    foragingCamp => 125,
+    rangerLodge => 200,
     windmill => 250,
     mineralWorks => 300,
     workshop || carpenter => 400,
@@ -703,7 +719,7 @@ enum Place {
     toolStall,
   ].contains(this);
   bool get producesProvisions => switch (this) {
-    windmill => true,
+    windmill || foragingCamp => true,
     garden ||
     mushroomFarm ||
     pasture ||

@@ -3,6 +3,230 @@
   "source_sha256": "f5d927e5e9877a3c088bc488aa64d50f85ce09fd73ded3c1fd25ad715b3ac617",
   "extraction": "RGB <= 8 keyed transparent; source pixels otherwise retained. Renderer applies semantic tint.",
   "frames": {
+    "frontier-r09-c009": {
+      "id": "urizen-onebit-r09-c009",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        118,
+        118,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/frontier-r09-c009.png",
+      "sha256": "6b0d17f728bf4863ec7f14904b7d7d3d37267cf1d3aca9a39e4f23b3e9a0252b"
+    },
+    "frontier-r09-c013": {
+      "id": "urizen-onebit-r09-c013",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        170,
+        118,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/frontier-r09-c013.png",
+      "sha256": "d0b9c92b57c72142b1d295c81cf61a735fb238adf00d4f4b1c9a901a3a31994f"
+    },
+    "frontier-r09-c020": {
+      "id": "urizen-onebit-r09-c020",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        261,
+        118,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/frontier-r09-c020.png",
+      "sha256": "7d77b964b35784f9b0ae4343235642e5e2c631eef6c7f8c5edb4ff3ae4d06864"
+    },
+    "frontier-r10-c000": {
+      "id": "urizen-onebit-r10-c000",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        131,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/frontier-r10-c000.png",
+      "sha256": "56cb45add211bcb73e102b0a8ac5c4c8817cb9e9f89e89ae4d67d1faa5a9efff"
+    },
+    "frontier-r14-c012": {
+      "id": "urizen-onebit-r14-c012",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        157,
+        183,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/frontier-r14-c012.png",
+      "sha256": "9f9396a417a7c754985da7fd45128df92286bf1a7f324953984cd4a2f0236337"
+    },
+    "frontier-r14-c014": {
+      "id": "urizen-onebit-r14-c014",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        183,
+        183,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/frontier-r14-c014.png",
+      "sha256": "2c5e9d96fa67ea8404113c4bea32e4bf90b73910cf89f7af53d5385517144968"
+    },
+    "frontier-r14-c024": {
+      "id": "urizen-onebit-r14-c024",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        313,
+        183,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/frontier-r14-c024.png",
+      "sha256": "72b0e30bf323012e7ec7bbf76d2d905f42d64ed78876f3f7d0cc8386cfcc18b7"
+    },
+    "frontier-r15-c000": {
+      "id": "urizen-onebit-r15-c000",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        196,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/frontier-r15-c000.png",
+      "sha256": "a9f52b0d4ce352ba0821eedfc98c96614b3a370e9eaa0bd4d03f1f52f5c4d9fa"
+    },
+    "frontier-r15-c005": {
+      "id": "urizen-onebit-r15-c005",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        196,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/frontier-r15-c005.png",
+      "sha256": "533e3ef6cffeed665ddfc181aaa3eb274774adeb191c9c4e57f217946c681084"
+    },
+    "frontier-r15-c009": {
+      "id": "urizen-onebit-r15-c009",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        118,
+        196,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/frontier-r15-c009.png",
+      "sha256": "9629021eedc557075b49f23f4cc091e35833715e8b205928e1016f07de5600bc"
+    },
+    "frontier-r15-c010": {
+      "id": "urizen-onebit-r15-c010",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        131,
+        196,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/frontier-r15-c010.png",
+      "sha256": "830f2b76d411490cc7972243e5daaee7a7570cf6d808ac29d1e8d294a6e6f064"
+    },
+    "frontier-r15-c011": {
+      "id": "urizen-onebit-r15-c011",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        144,
+        196,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/frontier-r15-c011.png",
+      "sha256": "85b7289c4095ce573405f85a3659841d22aab110b496afcf3774006fb3aaaad9"
+    },
+    "frontier-r33-c016": {
+      "id": "urizen-onebit-r33-c016",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        209,
+        430,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/frontier-r33-c016.png",
+      "sha256": "e54272edfb0684b132a9f5884789e3215cd62428b8d779aa7e12c7425633165a"
+    },
+    "frontier-r33-c017": {
+      "id": "urizen-onebit-r33-c017",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        222,
+        430,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/frontier-r33-c017.png",
+      "sha256": "e023bae5b1a2644e74ec89ebcd493c9f4573a7a242a72ee6365bc47798c07f83"
+    },
     "specialist-r04-c026": {
       "id": "urizen-onebit-r04-c026",
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",

@@ -9,8 +9,9 @@ The owner has subsequently approved **Round 5: 91 crops** from the three-major-
 tranche proposal and requested all three tranches, browser/visual verification,
 then a measured performance improvement and a fresh unused-art proposal. This
 new instruction supersedes the earlier Round 4 cap and performance-first ordering
-below. Food/hospitality (60 crops) and specialist work (17) are implemented;
-frontier ecology (14) remains in progress. Follow `ROUND_5_CONTENT.md` and
+below. All **91/91** approved Round 5 crops are implemented: food/hospitality (60),
+specialist work (17) and frontier ecology (14). Content E2E/visual checks pass;
+measured optimisation and final broad verification are next. Follow `ROUND_5_CONTENT.md` and
 `sprite-selections/round-05-plan.json` for current scope. Atomic local commits
 are authorised; no push/deploy, README edits or private-save testing.
 

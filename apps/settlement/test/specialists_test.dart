@@ -263,6 +263,44 @@ void main() {
       );
     }
   });
+  for (final tool in [Tool.apothecary, Tool.alchemist]) {
+    test(
+      '${tool.label} removed reservations survive history without funding a new site',
+      () {
+        final r = habitatTown(PlayMode.survival, populated: false),
+            t = r.capital,
+            c = t.colony,
+            good = TownIndustry.input(tool.place!);
+        paint(c, tool, const Cell(2, 16));
+        paint(c, Tool.cottage, const Cell(2, 14), const Cell(7, 14));
+        final id = c.world.at(const Cell(2, 16)).placeId!;
+        t.stock[good] = 1;
+        t.produced[good] = 1;
+        until(r, () => (t.industry.batches[id]?.progress ?? 0) > 0);
+        final ledger = jsonEncode(t.industry.toJson()),
+            clock = c.clock,
+            earned = c.workEarned;
+        expect(t.stock[good], 0);
+        paint(c, Tool.remove, const Cell(2, 16));
+        expect(c.session.undo(), isTrue);
+        c.reconcile(c.session.world);
+        expect(c.world.at(const Cell(2, 16)).placeId, id);
+        expect(c.session.redo(), isTrue);
+        c.reconcile(c.session.world);
+        expect(c.clock, clock);
+        expect(jsonEncode(t.industry.toJson()), ledger);
+        expect(SettlementRegion.decode(r.encode()).encode(), r.encode());
+        paint(c, tool, const Cell(2, 16));
+        expect(c.world.at(const Cell(2, 16)).placeId, isNot(id));
+        advanceRegion(r, 20);
+        expect(jsonEncode(t.industry.toJson()), ledger);
+        expect(t.stock[good], 0);
+        expect(t.stock[TradeGood.wares], 0);
+        expect(c.workEarned, earned);
+        expect(SettlementRegion.decode(r.encode()).encode(), r.encode());
+      },
+    );
+  }
   tearDownAll(() {
     final out = Platform.environment['ROUND5_SPECIALIST_OUT'];
     if (out != null) {

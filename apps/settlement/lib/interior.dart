@@ -12,6 +12,8 @@ class InteriorTarget {
   final String id;
   const InteriorTarget(this.kind, this.id);
   static const buildings = {
+    Place.foragingCamp,
+    Place.rangerLodge,
     Place.apothecary,
     Place.alchemist,
     Place.jeweller,
@@ -288,6 +290,26 @@ class InteriorPlan {
     ],
   ];
   static const buildingObjects = {
+    Place.foragingCamp: [
+      InteriorObject(
+        'frontier-r09-c009',
+        'Collected woodland plant A',
+        Cell(2, 2),
+      ),
+      InteriorObject(
+        'frontier-r09-c013',
+        'Collected woodland plant B',
+        Cell(8, 2),
+      ),
+      InteriorObject('room-basket', 'Foraging basket', Cell(2, 4)),
+      InteriorObject('court-table', 'Sorting table', Cell(8, 4)),
+    ],
+    Place.rangerLodge: [
+      InteriorObject('frontier-r09-c020', 'Woodland specimen C', Cell(2, 2)),
+      InteriorObject('frontier-r10-c000', 'Woodland specimen D', Cell(8, 2)),
+      InteriorObject('reading-bookcase', 'Field notes', Cell(2, 4)),
+      InteriorObject('court-table', 'Ranger desk', Cell(8, 4)),
+    ],
     Place.apothecary: [
       InteriorObject(
         'specialist-r04-c026',

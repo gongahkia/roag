@@ -291,7 +291,9 @@ class SettlementRegion {
       final good = switch (kind) {
         final place when place.producesProvisions => TradeGood.provisions,
         final place when place.craftsWares => TradeGood.wares,
-        Place.lumberCamp || Place.mineralWorks => TradeGood.materials,
+        Place.lumberCamp ||
+        Place.mineralWorks ||
+        Place.rangerLodge => TradeGood.materials,
         _ => null,
       };
       if (good == null || seconds <= 0 || town.stock[good]! >= 24) return;

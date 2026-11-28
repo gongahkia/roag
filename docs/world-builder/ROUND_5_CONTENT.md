@@ -89,3 +89,55 @@ active until the final workshop's first output. The harness now records the live
 care benefit at arrival, then checks crafting separately. No gameplay change or
 weakened save validation was needed. The final complete runs pass; prior failed
 logs remain in `/var/tmp/roag-round5`. See `evidence/round-05-specialists.json`.
+
+## Frontier outposts and ecology · 14/14
+
+Foraging Camp (12 coins) and Ranger Lodge (18) each employ one resident on the
+current town map. The camp needs at least one nearby woodland cell and produces
+Provisions; the lodge needs three and produces Materials through the existing
+actual-work economy. Their two approved native village miniatures are the local
+outpost exteriors. Four approved plants are collected specimens on separate
+interior cells. Existing regional founding and discovered-village rules remain.
+
+Eight approved creature drawings are identity-stable woodland visitors, with
+neutral authored labels pending species confirmation. Each staffed, connected,
+resource-supported outpost supports at most two, outside winter/rain/snow/night.
+They follow existing bounded native path/retreat presentation without extra saved
+actors or RNG. Actual nearby nature visits can record them in existing persistent
+observations. Resource conditions hold work when woodland is lost; this pass does
+not add forest depletion or an independent wildlife population simulation.
+
+Ten outpost tests cover all fourteen loaded bindings, all eight reachable forms,
+separate prop/actor cells, both modes' actual production, weather/time/access
+requirements, relocation/history, exact continuation and genuine saved nature
+observations. Four pre-Round-5 authoritative states remain byte-identical. Twelve
+new service/outpost checkpoint files preserve complete states and exact resumed
+continuation for the later optimisation comparison. The two additional supplied-
+work history tests retain partial reservations through removal/Undo/Redo and prove
+that a newly built identity cannot reuse an old site's reserved input.
+
+Visual review caught a missing runtime-load registration for the two new outpost
+exteriors: native source bindings alone had not proved they were loaded. Both are
+now in the actual startup category, the source test checks that category, and the
+rebuilt map/tool screenshots show both correctly. Both modes pass the corrected
+release browser's construction, native rooms, actual woodland work/wildlife
+support, exact reload and access-loss checks. Shared preview later failed twice
+with “The browser is not producing screenshot frames”; the owned tab was closed
+and isolated Chromium release screenshots supplied the remaining visual review.
+A stopped loopback server was confirmed absent and restarted before served-byte
+verification; its termination cause is unverified.
+
+Three real-pixel repaint tests also exposed and verify live room invalidation for
+serving-stock bottles, seasonal planting and attended festival lights. The painter
+now repaints those actual visual changes while retaining unchanged-room caching.
+The nature-observation fixture uses a bounded 700-second window for actual daytime
+staff/visit overlap; its original 175-second assumption was too short. No save,
+attendance or production assertion was weakened.
+
+All **91/91** accepted crops are now integrated: 60 food, 17 specialist and 14
+frontier. The latest full suite before the final two tranches was 454 passing;
+the current focused content checks total 36 passing (9 food, 14 specialist,
+10 frontier, 3 pixel checks). The final complete suite follows the optimisation.
+Analysis, formatting, deterministic assets and preservation checks pass.
+See `evidence/round-05-content.json`. There are now 438 approved selections across
+Rounds 1–5. Remaining catalogue art is for a future reviewed proposal.

@@ -1,6 +1,6 @@
 {
   "date": "2026-11-28",
-  "status": "accepted",
+  "status": "complete",
   "audit": {
     "catalogue_records": 11887,
     "catalogue_schema": 5,
@@ -1281,7 +1281,9 @@
       ],
       "rgbaSha256": "10befb203b65d4123c291c8ad82f520f64cc1ecfb5a225e2beed255dfbda8013",
       "tranche": "Frontier outposts and ecology",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "frontier-r09-c009",
+      "use": "Native collected plant on separate interior cell"
     },
     {
       "id": "urizen-onebit-r09-c013",
@@ -1295,7 +1297,9 @@
       ],
       "rgbaSha256": "7e9307b71b7f944bc94b614240fb058f46a394b874cd95aa939134ea34219d41",
       "tranche": "Frontier outposts and ecology",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "frontier-r09-c013",
+      "use": "Native collected plant on separate interior cell"
     },
     {
       "id": "urizen-onebit-r09-c020",
@@ -1309,7 +1313,9 @@
       ],
       "rgbaSha256": "ade7faf125b764ed7f8fffde4a72646b71021ab8d3ff8e50c1d9a7409cc301ad",
       "tranche": "Frontier outposts and ecology",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "frontier-r09-c020",
+      "use": "Native collected plant on separate interior cell"
     },
     {
       "id": "urizen-onebit-r10-c000",
@@ -1323,7 +1329,9 @@
       ],
       "rgbaSha256": "1b5a096ad9781ea7ad3637f015401d488a3639450a53e7e2437a83287ee722f1",
       "tranche": "Frontier outposts and ecology",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "frontier-r10-c000",
+      "use": "Native collected plant on separate interior cell"
     },
     {
       "id": "urizen-onebit-r14-c012",
@@ -1337,7 +1345,9 @@
       ],
       "rgbaSha256": "4774b9768d457d2c374f145c8703fe8152b6076a32d64ecb33b063c16c1de258",
       "tranche": "Frontier outposts and ecology",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "frontier-r14-c012",
+      "use": "Identity-stable bounded staffed woodland visitor; neutral identity pending owner species confirmation"
     },
     {
       "id": "urizen-onebit-r14-c014",
@@ -1351,7 +1361,9 @@
       ],
       "rgbaSha256": "5a934878598d3c1d28627d8431131e93e25662b61e086eed196d36d3b3edd3df",
       "tranche": "Frontier outposts and ecology",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "frontier-r14-c014",
+      "use": "Identity-stable bounded staffed woodland visitor; neutral identity pending owner species confirmation"
     },
     {
       "id": "urizen-onebit-r14-c024",
@@ -1365,7 +1377,9 @@
       ],
       "rgbaSha256": "cc42c9fee5d3328ab4be866621270f991b66a2a7d76162fdebdccd8bbdf1f6aa",
       "tranche": "Frontier outposts and ecology",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "frontier-r14-c024",
+      "use": "Identity-stable bounded staffed woodland visitor; neutral identity pending owner species confirmation"
     },
     {
       "id": "urizen-onebit-r15-c000",
@@ -1379,7 +1393,9 @@
       ],
       "rgbaSha256": "b7a1e935eab5b1a02fafa3de7821eff974881a406c7a3f553eeded16278f1c26",
       "tranche": "Frontier outposts and ecology",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "frontier-r15-c000",
+      "use": "Identity-stable bounded staffed woodland visitor; neutral identity pending owner species confirmation"
     },
     {
       "id": "urizen-onebit-r15-c005",
@@ -1393,7 +1409,9 @@
       ],
       "rgbaSha256": "9b5e519cbc0aac4bb03ece340bebd53adc3278aab8ed25b95ee829f88b782199",
       "tranche": "Frontier outposts and ecology",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "frontier-r15-c005",
+      "use": "Identity-stable bounded staffed woodland visitor; neutral identity pending owner species confirmation"
     },
     {
       "id": "urizen-onebit-r15-c009",
@@ -1407,7 +1425,9 @@
       ],
       "rgbaSha256": "361037501b920b0db5a734b8ff0063ee104768b46c870337a797871a508daf58",
       "tranche": "Frontier outposts and ecology",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "frontier-r15-c009",
+      "use": "Identity-stable bounded staffed woodland visitor; neutral identity pending owner species confirmation"
     },
     {
       "id": "urizen-onebit-r15-c010",
@@ -1421,7 +1441,9 @@
       ],
       "rgbaSha256": "85ffcbc69f81302e2d32495885e5239f86cceb9547735e61c2c79c859c0f4b65",
       "tranche": "Frontier outposts and ecology",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "frontier-r15-c010",
+      "use": "Identity-stable bounded staffed woodland visitor; neutral identity pending owner species confirmation"
     },
     {
       "id": "urizen-onebit-r15-c011",
@@ -1435,7 +1457,9 @@
       ],
       "rgbaSha256": "a60bdb58f9982d6d5fc05064786e92e2d55c28cd991ee74be493d1400f8987b8",
       "tranche": "Frontier outposts and ecology",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "frontier-r15-c011",
+      "use": "Identity-stable bounded staffed woodland visitor; neutral identity pending owner species confirmation"
     },
     {
       "id": "urizen-onebit-r33-c016",
@@ -1449,7 +1473,9 @@
       ],
       "rgbaSha256": "23e52935eb4f1e6bb335e3621141ef44a364c5532bfe3f06a644edfa200a7a08",
       "tranche": "Frontier outposts and ecology",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "frontier-r33-c016",
+      "use": "Native outpost exterior"
     },
     {
       "id": "urizen-onebit-r33-c017",
@@ -1463,7 +1489,9 @@
       ],
       "rgbaSha256": "34695164b0322d69ed20c56bafd773c1dd704d33b97960945330f5c88339506a",
       "tranche": "Frontier outposts and ecology",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "frontier-r33-c017",
+      "use": "Native outpost exterior"
     }
   ],
   "heldForReview": [

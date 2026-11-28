@@ -1766,6 +1766,7 @@ class _LandscapePageState extends State<LandscapePage> {
               Tool.communityKitchen,
               Tool.foodStall,
             ],
+            'Frontier outposts': [Tool.foragingCamp, Tool.rangerLodge],
             'Specialist workshops': [
               Tool.apothecary,
               Tool.alchemist,

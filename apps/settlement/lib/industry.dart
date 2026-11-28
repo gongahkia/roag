@@ -111,6 +111,9 @@ class TownIndustry {
 
   String describe(RegionalTown town, String id) {
     final kind = town.colony.kind(id);
+    if ([Place.foragingCamp, Place.rangerLodge].contains(kind)) {
+      return 'Town Provisions: ${town.stock[TradeGood.provisions]}/24 · Town Materials: ${town.stock[TradeGood.materials]}/24. Goods and income require actual work.\n';
+    }
     if (!processor(kind)) return '';
     final b = batches[id];
     if (crafts.contains(kind)) {

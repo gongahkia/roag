@@ -29,6 +29,8 @@ abstract final class Rules {
     'apothecary': 18000,
     'alchemist': 22000,
     'jeweller': 20000,
+    'foragingCamp': 12000,
+    'rangerLodge': 18000,
     'festivalGarden': 9000,
     'windmill': 15000,
     'pyramidalHall': 12000,

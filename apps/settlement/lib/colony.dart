@@ -811,7 +811,8 @@ class Colony extends Residents {
           world.places[id]!.neighbours.any(
             (c) => world.contains(c) && world.at(c).terrain == Terrain.rock,
           ),
-    Place.lumberCamp => timberCount(id!) > 0,
+    Place.lumberCamp || Place.foragingCamp => timberCount(id!) > 0,
+    Place.rangerLodge => timberCount(id!) >= 3,
     Place.duckPond => world.places[id]!.neighbours.any(
       (c) =>
           world.contains(c) &&

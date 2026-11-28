@@ -1,0 +1,32 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const {chromium}=require('playwright');
+const out=process.env.ROUND5_FRONTIER_OUT||'/var/tmp/roag-round5/frontier',fixtures=JSON.parse(fs.readFileSync(path.join(out,'fixtures.json')));
+const build=process.env.SETTLEMENT_BUILD_DIR||path.join(__dirname,'../build/round5-content');
+const releaseSha256=crypto.createHash('sha256').update(fs.readFileSync(path.join(build,'main.dart.js'))).digest('hex');
+const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37617/roag/settlement/';
+(async()=>{for(const mode of(process.argv.slice(2).length?process.argv.slice(2):['Survival','Creative'])){
+ const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});const page=await browser.newPage({viewport:{width:1320,height:940}});page.setDefaultTimeout(20000);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()]);});
+ const btn=name=>page.getByRole('button',{name,exact:typeof name==='string'}),state=()=>page.evaluate(()=>JSON.parse(window.settlementPlatform.load())),raw=()=>page.evaluate(()=>window.settlementPlatform.load());
+ const town=s=>s.towns.find(t=>t.site===s.active),colony=s=>town(s).colony.colony,lot=(s,x,y)=>town(s).colony.lots[y*town(s).colony.width+x];
+ const world=()=>page.getByRole('group',{name:'Settlement world',exact:true}).boundingBox();
+ async function point(x,y){const w=await world();return[w.x+w.width/2+(x+.5-Math.max(9,(w.width/2-24)/48))*48,w.y+w.height/2+(y-15)*48];}
+ async function ready(){await page.locator('#loading').waitFor({state:'detached',timeout:180000});const p=page.locator('flt-semantics-placeholder');if(await p.count())await p.press('Enter');await btn(/^Region ·/).waitFor({timeout:180000});}
+ async function load(save){await page.goto(url+'frontier-fixture');await page.evaluate(s=>window.settlementPlatform.save(s),save);await page.goto(url);await ready();}
+ async function waitState(test){const until=Date.now()+120000;while(Date.now()<until){const s=await state();if(test(s))return s;const choices=btn(/^Choose /);if(await choices.count())await choices.first().click();await page.waitForTimeout(150);}throw Error('State wait timed out');}
+ async function select(name){for(let i=0;i<45;i++){const b=await btn(name).boundingBox();if(b&&b.y>300&&b.y+b.height<900){await page.mouse.click(b.x+b.width/2,b.y+b.height/2);return;}const w=await world();await page.mouse.move(w.x+w.width+160,650);await page.mouse.wheel(0,b&&b.y<300?-360:360);await page.waitForTimeout(80);}throw Error('Cannot reach tool '+name);}
+ async function open(label,x){await page.mouse.click(...await point(x,16));await page.getByText(label+' interior',{exact:true}).waitFor();}
+ async function close(){await page.keyboard.press('Escape');}
+ async function shot(name){await page.screenshot({path:path.join(out,mode+'-'+name+'.png')});}
+ try{
+  console.log('Check',mode);await page.route('**/frontier-fixture',r=>r.fulfill({contentType:'text/html',body:'<script src="/roag/settlement/platform.js"></script>'}));
+  await load(fixtures[mode].build);await page.getByText('6 people',{exact:true}).waitFor({timeout:5000});const start=await state();
+  for(const [label,x] of [['Foraging Camp',2],['Ranger Lodge',5]]){await select(new RegExp('^'+label+' ·'));await page.mouse.click(...await point(x,16));await waitState(s=>lot(s,x,16)[6]!==null);}
+  let built=await state();const id=lot(built,5,16)[7];assert.equal(colony(built).money,colony(start).money-(mode==='Survival'?30000:0));await page.keyboard.press('Control+z');await waitState(s=>lot(s,5,16)[6]===null);await page.keyboard.press('Control+y');await waitState(s=>lot(s,5,16)[7]===id);built=await state();assert.equal(colony(built).workEarned,0);
+  for(const [label,x] of [['Foraging Camp',2],['Ranger Lodge',5]]){await open(label,x);const text=await page.locator('body').ariaSnapshot();assert(text.includes('No wildlife visits active now.'));assert(text.includes('Town Provisions: 0/24'));await shot(label.replaceAll(' ','-')+'-empty');await close();assert.deepEqual(await state(),built);}
+  await btn('4×').click();await waitState(s=>town(s).produced.provisions>0&&town(s).produced.materials>0&&['foragingCamp','rangerLodge'].every(kind=>colony(s).residents.some(p=>p.activity==='working'&&p.workId?.startsWith(kind+'-'))));await btn('Ⅱ').click();const active=await raw(),a=JSON.parse(active);assert.equal(town(a).stock.provisions,town(a).produced.provisions);assert.equal(town(a).stock.materials,town(a).produced.materials);assert(colony(a).workEarned>0);fs.writeFileSync(path.join(out,mode+'-active.json'),active);
+  await shot('live-outposts');for(const [label,x] of [['Foraging Camp',2],['Ranger Lodge',5]]){await open(label,x);const text=await page.locator('body').ariaSnapshot();assert(text.includes('Supported visits:'));assert(text.includes('1/1 working'));await shot(label.replaceAll(' ','-')+'-live');await close();assert.equal(await raw(),active);}await page.reload();await ready();assert.equal(await raw(),active);
+  await page.keyboard.press('3');await page.mouse.click(...await point(1,15));const cut=await waitState(s=>lot(s,1,15)[3]===false),stock=JSON.stringify(town(cut).stock),earned=colony(cut).workEarned;await btn('4×').click();await waitState(s=>colony(s).clock>colony(cut).clock+10);await btn('Ⅱ').click();const stopped=await raw(),st=JSON.parse(stopped);assert.equal(JSON.stringify(town(st).stock),stock);assert.equal(colony(st).workEarned,earned);await page.keyboard.press('1');await open('Ranger Lodge',5);assert((await page.locator('body').ariaSnapshot()).includes('No wildlife visits active now.'));await close();await page.reload();await ready();assert.equal(await raw(),stopped);assert.deepEqual(errors,[]);
+  fs.writeFileSync(path.join(out,mode+'-browser.json'),JSON.stringify({mode,passed:true,releaseSha256,provisions:town(a).produced.provisions,materials:town(a).produced.materials,errors},null,2));console.log('PASS',mode,'outposts, actual forest work, wildlife support, native rooms, exact reload/history and road-cut freezing');
+ }catch(e){fs.writeFileSync(path.join(out,mode+'-failure-state.json'),await raw().catch(()=>''));await shot('failed').catch(()=>{});console.log((await page.locator('body').ariaSnapshot().catch(()=>'')).slice(-4000));throw e;}finally{await browser.close();}
+}})().catch(e=>{console.error(e);process.exitCode=1;});
