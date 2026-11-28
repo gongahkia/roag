@@ -96,6 +96,46 @@ void main() {
       },
     );
   }
+  test('mine loads advance identically in a background town', () {
+    final active = mineTown(true),
+        site = active.geography.neighbours('site-00').first.other('site-00');
+    if (!active.discovered.contains(site)) {
+      expect(active.discover(site), isTrue);
+    }
+    expect(active.found(site, name: 'Satellite'), isTrue);
+    final background = SettlementRegion.decode(active.encode());
+    background.activeId = site;
+    active.setSpeed(1);
+    background.setSpeed(1);
+    for (var i = 0; i < 3000; i++) {
+      active.update(.05);
+      background.update(.05);
+    }
+    expect(background.capital.colony.encode(), active.capital.colony.encode());
+    expect(
+      jsonEncode(background.capital.mine.toJson()),
+      jsonEncode(active.capital.mine.toJson()),
+    );
+    expect(
+      background.capital.mine.loads.values.any((b) => b.delivered > 0),
+      isTrue,
+    );
+    expect(
+      background.towns.values.every((t) => t.colony.clock == background.clock),
+      isTrue,
+    );
+  });
+  test('temporary closures invalidate cached mining routes', () {
+    final r = mineTown(true),
+        t = r.capital,
+        c = t.colony,
+        id = c.places(Place.mineralWorks).single.key;
+    expect(t.mine.connection(t, id), isNotNull);
+    c.world.closeRoads({const Cell(0, 13)});
+    expect(t.mine.connection(t, id), isNull);
+    c.world.closeRoads({});
+    expect(t.mine.connection(t, id), isNotNull);
+  });
   test('malformed mine checkpoints fail at decode', () {
     final r = mineTown(true);
     until(r, () => r.capital.mine.loads.isNotEmpty);
