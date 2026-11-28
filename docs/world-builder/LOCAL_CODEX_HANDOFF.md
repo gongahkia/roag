@@ -12,16 +12,26 @@ The owner supplied mouse, dolphin/fish, elephant, hornet, butterfly and windmill
 identity corrections, stored in picker overrides. The two windmills were not
 selected and are excluded from implementation.
 
-Round 3 now integrates **92 of 146 selections**. Batches 1–6 are documented in
-[ROUND_3_CONTENT.md](ROUND_3_CONTENT.md). Batch 8: Six native Reading Room travel-atlas illustrations: desert, hills, plains, camp, tent and volcano. These are map illustrations, not new playable biomes or expedition mechanics.
-Targeted source/room tests, static analysis and both mode release-browser checks
-pass. Existing economic and world-generation behaviour is preserved by design;
-full-suite and matched replay verification will follow the final batch.
-See [evidence/round-03-travel-atlas.json](evidence/round-03-travel-atlas.json).
+Round 3 is complete: **146 of 146 accepted selections integrated; none pending**.
+Batches 7–9 complete the final 71: eleven Inn provision displays, six Reading Room
+travel-atlas illustrations and 54 static Music Hall theatrical stances. The
+illustrations are authored room content, not inventories or new biomes. Stances
+require actual stationary visits and preserve body/palette/identity, returning
+to ordinary art on departure. Uncertain held props have neutral stage labels;
+no combat mechanics or animation order are inferred.
 
-**54 selections remain pending**. Continue implementing the accepted ledger;
-never treat unused catalogue entries as approved. The owner now authorises all
-remaining accepted sprites and atomic local Git commits. No deployment is authorised.
+All 435 tests, analysis, formatting, assets/storage and both mode release-browser
+checks pass. Both 1,200-tick before/after states are byte-identical; actual Music
+Hall visits also pass matched 300-tick continuation. All old frame records and
+actor-atlas pixels are retained. The Sudo-disabled local release is updated.
+All 161 earlier selected bindings remain integrated. See
+[ROUND_3_CONTENT.md](ROUND_3_CONTENT.md) and [evidence/round-03-complete.json](evidence/round-03-complete.json).
+
+The owner authorised atomic local Git commits. A prerequisite commit records
+previous completed Settlement work, followed by separate Inn, atlas and stance
+commits. No README files or private saves were changed; no push or deployment.
+The unused catalogue remains unapproved. Further sprite selection needs a new
+owner selection; no accepted Round 3 implementation backlog remains.
 
 The old picker server was cancelled by the T3 restart; do not restart it writing
 to the accepted `round-03.json`. Keep any later review shortlist separate.
@@ -98,8 +108,8 @@ do not stop at a list of speculative optimisations.
 Start with `git status --short --branch`. The branch at handoff is
 `codex/clickable-interiors`. There are many modified and untracked files containing
 completed work from earlier sessions; untracked does not mean disposable. Preserve
-them. Do not reset, clean, overwrite, stash away, commit or deploy this state as
-part of onboarding. This handoff does not authorise unrelated cleanup.
+them. Do not reset, clean, overwrite, stash away or deploy this state as
+part of onboarding. The owner authorised the recorded local content commits. This handoff does not authorise unrelated cleanup.
 
 ## Product intent and standing constraints
 

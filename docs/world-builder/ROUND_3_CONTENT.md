@@ -17,7 +17,7 @@ identity overrides retain these corrections without rewriting canonical artwork.
 | Shared interiors | 21 | Implemented; verification recorded separately |
 | Resident work tools | 10 | Complete |
 | Craft stalls, fittings and blade stance | 9 | Complete |
-| Remaining resident stances | 54 | Pending |
+| Music Hall theatrical stances | 54 | Complete |
 | Wildlife and planting | 22 | Complete |
 | Civic landmarks | 5 | Complete |
 | Market produce displays | 8 | Complete |
@@ -37,7 +37,7 @@ These rooms are views of existing venues, with their existing jobs and visitor
 rules. Furnishings do not create new inventories, production, residents, bonuses
 or income. In particular, a full chest is an authored furnishing, not a live
 stock meter. No recipe, farm product, new species behaviour or landmark mechanic
-is claimed by this slice. The remaining 54 selections still require implementation.
+is claimed by this slice. All 146 accepted selections are now integrated.
 
 The original home layouts, resident identities, construction rules and save
 schema remain unchanged. The two-mode test compares exact encoded state and
@@ -82,8 +82,8 @@ existing bounded mood benefit. No extra production or income is invented for
 these visitor forms. Species benefits still require relevant physical work and
 access. Uncertain source identities remain authored visitor labels.
 
-The three selected regional plains/hills/desert drawings stay pending with the
-geography content. There is no implemented desert biome to represent yet.
+The regional drawings now appear as travel-atlas illustrations in Reading Rooms.
+They do not add a desert biome or change regional geography.
 
 ### Wildlife and planting verification
 
@@ -120,7 +120,7 @@ frame records remain unchanged. World rendering retains the existing batched
 atlas draw; interiors use the same guarded work image for actual attendees.
 Portraits remain ordinary identity portraits. All source crops remain 12×12.
 These static drawings are not a source animation strip and do not add simulation
-or save fields. The other 54 selected stances remain pending.
+or save fields. The other 54 selected stances now serve as Music Hall theatrical stances.
 
 ### Work tool verification
 
@@ -189,7 +189,7 @@ The names and roles are game castings of the selected silhouettes. Fortified
 Gate is a civic gathering place, without new guard/defence mechanics. Stone
 Retreat opens a quiet native-cell room, without new underground traversal.
 Existing frontier generation, saved finds, rewards and restoration themes are
-unchanged. The camp and regional-terrain drawings remain pending.
+unchanged. The camp and regional-terrain drawings now furnish the Reading Room travel atlas.
 
 ### Civic landmark verification
 
@@ -232,3 +232,24 @@ Six native Reading Room travel-atlas illustrations: desert, hills, plains, camp,
 Batch 8 retains existing furnishings and separate actor cells. Source/room tests,
 analysis and Survival/Creative release-browser checks pass, including exact saves
 and reload. [Evidence](evidence/round-03-travel-atlas.json) records scope and limits.
+
+## Music Hall theatrical stances and completion
+
+Batch 9 integrates the final 54 selected humanoid silhouettes as static stage
+stances during actual Music Hall social visits. An identity/venue hash chooses
+a stable silhouette, preserving palette and resident identity. Only the matching
+plain body uses these drawings; other bodies retain their ordinary art. Moving,
+sheltered, absent or disconnected actors do not use a stage stance. Leaving the
+visit restores ordinary activity art. Portraits remain identity portraits.
+Uncertain held objects have neutral stage labels; no combat or animation-order
+mechanics are inferred. The existing actor atlas gains append-only rows.
+
+All **146 Round 3 selections are integrated**, along with all 161 earlier picks.
+All 435 tests, analysis, formatting, assets/storage and final Survival/Creative
+release-browser checks pass. Both 1,200-tick before/after outcomes are byte-
+identical. Tests cover all 54 reachable stances, four palettes, both mirrors and
+actual visits with matched 300-tick continuation. Browser checks cover live
+stance labels, identity, room return, exact reload and ordinary art after leaving.
+Every old frame record and actor-atlas pixel is retained. The local release is
+updated with Sudo disabled. [Completion evidence](evidence/round-03-complete.json)
+records batch commits, commands, corrected test issues and limits. No deployment.

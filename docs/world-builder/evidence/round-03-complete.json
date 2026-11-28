@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-28",
+  "scope": "Complete remaining 71 accepted Round 3 selections in three content batches: eleven Inn provision displays, six Reading Room travel-atlas illustrations, and 54 static Music Hall theatrical stances.",
+  "acceptedCount": 146,
+  "implementedCount": 146,
+  "remainingCount": 0,
+  "earlierSelectionsRetained": 161,
+  "stanceRules": "Only active, arrived, stationary, unsheltered plain-v1 residents actually socialising at the connected Music Hall access use a stance. Home and venue identity hash chooses one stable source drawing. No time cycling, RNG mutation, animation-order inference or combat mechanics. All four original palettes retained; other bodies and identity portraits retain ordinary art. Ordinary activities return to ordinary art.",
+  "checks": {
+    "fullTests": 435,
+    "targetedPerformanceTests": 8,
+    "allStancesReachable": 54,
+    "sourcePaletteMirrorChecks": "Every appended source crop, four palettes and both mirrors checked by existing atlas tests. All 146 Round 3 and 161 earlier selected IDs bound by audit(True).",
+    "simulation": "Survival/Creative actual Music Hall visits, room projection and exact 300-tick save continuation pass. Both 1200-tick pre/post authored habitat replays are byte-identical.",
+    "replayHashes": {
+      "survival": "1831b8695f9211f27641bd44febd174dc4fa04fe7ca7a5f41c860b3b52e59c67",
+      "creative": "fdec3a03ef18ccbe4c574f4ff486eec01c3c657e69c3846a1203a5adf81e00da"
+    },
+    "oldArtwork": "Every old frame record, atlas frame entry and pixel in old atlas extent retained. New stance rows appended.",
+    "browser": {
+      "Survival": {
+        "mode": "Survival",
+        "passed": true,
+        "releaseSha256": "ff1c4f8cb18cf1cf3c7472c9faa7cc15a47038c0038bbdc978911bf484ef28db",
+        "home": "home-1",
+        "body": "plain-v1",
+        "palette": 2,
+        "pose": "performance-156-clay",
+        "activityAfterWork": "home",
+        "errors": []
+      },
+      "Creative": {
+        "mode": "Creative",
+        "passed": true,
+        "releaseSha256": "ff1c4f8cb18cf1cf3c7472c9faa7cc15a47038c0038bbdc978911bf484ef28db",
+        "home": "home-1",
+        "body": "plain-v1",
+        "palette": 2,
+        "pose": "performance-156-clay",
+        "activityAfterWork": "home",
+        "errors": []
+      }
+    },
+    "otherBatches": "Each room batch passed both mode release-browser checks before its atomic commit: labels, Escape, exact paused saves and exact reload. Screenshots reviewed.",
+    "analysis": "clean",
+    "format": "seven relevant Dart files unchanged by formatter",
+    "assets": "Verified 289 source crops and 29 actor bodies and 65 work stances \u00d7 4 palettes, manifest and unmodified font.",
+    "storage": {
+      "checks": 9,
+      "originalCharacters": 234864,
+      "packedCharacters": 218500,
+      "ratio": 0.9303256352612576,
+      "legacyBytesPreserved": true,
+      "quotaFailurePreservedPriorSave": true,
+      "discoveryBackupPreservesExactPackedBytes": true
+    },
+    "readmesAndAcceptedSelections": "unchanged"
+  },
+  "release": {
+    "url": "http://127.0.0.1:37612/roag/settlement/",
+    "mainDartJsSha256": "ff1c4f8cb18cf1cf3c7472c9faa7cc15a47038c0038bbdc978911bf484ef28db",
+    "servedBytesMatchBuild": true,
+    "sudo": false
+  },
+  "commitsBeforeFinal": [
+    "f8a6187e Add six native travel-atlas illustrations to Reading Rooms",
+    "7e472e38 Add eleven native Inn provision displays",
+    "99c4e464 Record verified Settlement systems and accepted sprite foundation"
+  ],
+  "artifacts": "/var/tmp/roag-round3-completion",
+  "verificationNotes": [
+    "A new Inn room count initially omitted one original furnishing. Corrected to twelve original plus eleven new; targeted and final full tests pass.",
+    "Flutter commands initially run from the root were rerun from apps/settlement.",
+    "The new room fixture writer now uses COMPLETION_ROOMS_OUT to avoid sharing the older ROUND3_OUT fixture output when tests run concurrently.",
+    "One Creative browser attempt completed all assertions and wrote passing evidence, then reported process exit 143. The cause was not established. A fresh Creative rerun completed with exit 0.",
+    "Prerequisite commit preserves the existing completed Settlement source/docs and asset bytes. Original upstream licence whitespace was preserved. README files and private saves excluded."
+  ],
+  "commands": [
+    "flutter test --no-pub --concurrency=2 --reporter expanded",
+    "flutter test --no-pub test/performance_stances_test.dart test/work_appearance_test.dart",
+    "flutter analyze",
+    "python3 -B apps/settlement/tool/assets.py --check",
+    "node apps/settlement/tool/storage_codec_test.cjs",
+    "ROUND3_LEGACY_OUT=/path/to/before-or-after flutter test --no-pub tool/round3_habitats_legacy.dart",
+    "PERFORMANCE_OUT=/var/tmp/roag-round3-completion/performance flutter test --no-pub test/performance_stances_test.dart",
+    "NODE_PATH=/var/tmp/roag-goal09-tools/node_modules node apps/settlement/tool/performance_stances_browser.cjs Survival",
+    "NODE_PATH=/var/tmp/roag-goal09-tools/node_modules node apps/settlement/tool/performance_stances_browser.cjs Creative",
+    "SETTLEMENT_SUDO=false make settlement-build FLUTTER_BIN=/var/tmp/roag-goal09-tools/sdk/flutter/bin/flutter"
+  ],
+  "limits": [
+    "Provisions and atlas pictures are authored interior displays, not live inventories or new biomes.",
+    "Stage silhouettes are static theatrical castings with deliberately neutral prop identities. All 54 are source/atlas/reachability tested; the release browser checks actual representative stances in each mode.",
+    "No performance improvement or capacity claim; Firefox, Safari and touch not checked.",
+    "No private-save changes, README edits, push or deployment."
+  ]
+}

@@ -135,10 +135,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "a97ff4a87c94b7fdb297bf1e8291de11d49e6c4c2df40c416388dd4edc3f45d7",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-108-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c114",
@@ -272,10 +275,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "0efb73b5cc0e0e993861e5ddf96bc4d0fa2c18525aa2c2132f6e421befe25473",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-115-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c116",
@@ -289,10 +295,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "32ac5386c10834dcc3f8f5a06c07ccc343f7940bd082b51643d51e2e0a640888",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-116-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c117",
@@ -346,10 +355,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "28a7aec654241f11510f09e0195d93bf42af7922664c01043a4ad3241182d6d6",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-119-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c124",
@@ -363,10 +375,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "b63731d48c4c6323699b2263c5bba57e73959f382b7df79b670d637153fa765a",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-124-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c123",
@@ -380,10 +395,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "960104d09a329b5158e99ea869e0bbbb46ad01d8a7cbfae6117137e5aa64fbf1",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-123-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c122",
@@ -397,10 +415,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "889ef96dd5a0874bf6e55c4175daffdd95f51cfd868b75d4be392f3d736fa34d",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-122-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c121",
@@ -414,10 +435,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "0d89c358c50a7b3a501b959d8d95d31f3b89e87b655bb99dadb4bf46ea77cd82",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-121-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c120",
@@ -431,10 +455,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "eb4b1cf10f563999db3ddce025cedb3fba3191eb8842fab0ef6239d47b077ec7",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-120-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c125",
@@ -448,10 +475,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "a5ceeeecf0abef964cf01b1744b64dcfec496ca965a4d3eaa674273755513e82",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-125-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c126",
@@ -465,10 +495,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "afaef0d36b2b15202635efe301f58bf0b2294cfb6cdbfb3fd5af2d74d956210e",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-126-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c127",
@@ -482,10 +515,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "afdea77cc30fc8be1585363b7c6c05e19c16f71d61f5dd42277e60169390aae6",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-127-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c128",
@@ -499,10 +535,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "c3d9c7905a19ec74449e17640576bb87203038f1df8d2ba4490e78a74ee61fab",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-128-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c129",
@@ -516,10 +555,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "bc227abc692066ba6de4ad0ba52d7a13bc3e5490fa2008c9d61c937be5badab2",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-129-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c134",
@@ -533,10 +575,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "bfabcb393e1c694a7747ed0d24a2e65db326a512b34ed4e9f076186eb534b24e",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-134-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c133",
@@ -550,10 +595,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "9712af1bef6b290ccf89c07fb15ab1432e40c2fc2028dcac94b9ad717e91744b",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-133-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c132",
@@ -567,10 +615,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "a6fedec6ca17bb4bb109b1d365cdf24e3ee73e512d97ff28075ec07f6db6b40e",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-132-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c131",
@@ -584,10 +635,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "9f9ab905e56f7f2a234b21e61bcaa1b4d04b347ab5e5bcf92843aa24dff91f4e",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-131-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c130",
@@ -601,10 +655,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "015e858a85727a90c955df56f6149f436a3155e2a6a27165c2bd8a0b095e89ad",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-130-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c135",
@@ -618,10 +675,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "9a89403c277e2a5996856f585f975be48e6eadbb04873907e25d811a62385134",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-135-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c136",
@@ -635,10 +695,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "e5401622b8906a3b941ae85d1b0574cd48b62c70e15f5f0ef2124a03aa49c076",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-136-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c137",
@@ -652,10 +715,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "e1a4975c7f78554dd2fdb2a003f238574bc60669b43f3107b6a82d365c9d073c",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-137-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c138",
@@ -669,10 +735,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "a017f57cdd2b49b5d04be2a7da849d3168c3f47b5a4505aad09177f3b17ecad8",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-138-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c139",
@@ -686,10 +755,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "6832637b6831b6e0f41f121935ce75937fc99971ba1327072121617ba2f3dcd3",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-139-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c144",
@@ -703,10 +775,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "12d90c3d27c4504e7c15e3090434ee5cf52317ee5c353951006f975f112e06df",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-144-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c143",
@@ -720,10 +795,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "f7b4b1a2ef3d53e0496d645bf13a8b7f9f709e9035c239bfc95b1d1eab396c5e",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-143-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c148",
@@ -737,10 +815,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "5eae3480dc97b43bdb5fed6d6f7181bba741593fc830cb34b222e1c31d0fadd4",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-148-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c149",
@@ -754,10 +835,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "a0a713dce3c9a5c5d14d3f4044a4c873e223a27d17198133ced2e4d930b7196b",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-149-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c147",
@@ -771,10 +855,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "70f723b0bbc6ebcd3a8743f55e68d45f5328eda1c408dc5d5266f00420384573",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-147-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c142",
@@ -788,10 +875,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "17e58a2d2d842572297e32c7c0a8da836c9006688f307ccfbfaa5979fa927eed",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-142-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c141",
@@ -805,10 +895,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "fc060c58e4978259e0e74f2e5134e918cca0b9b6926ac841ed98010aad0066c6",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-141-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c146",
@@ -822,10 +915,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "0916bb0df5f0d82e9c0b616e94ae009c0b12ba93107f29a0ec58438326fc527c",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-146-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c145",
@@ -839,10 +935,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "bd79791b8cec972d02ddd73cd66be33934476057b7e64229f59b2541041a59fb",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-145-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c140",
@@ -856,10 +955,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "1478d1c6a11cbf6843dfe16f0bf7d09d2f205a6413d16e24d8ef80f29c0aecaa",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-140-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c150",
@@ -873,10 +975,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "0fb0066600bb85c33ace6d70866edb5d3ae70f54898e79cd77e0fb6a67b52e49",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-150-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c151",
@@ -890,10 +995,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "28c1a9926d89ac8e01894b3d51749e52735f5f44a88ec7f2cb22eefd81637ede",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-151-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c155",
@@ -907,10 +1015,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "b32df8c9266d2ad8f04a6ea6ae7f229ce3b0576525d774807c5fb8b556c07c9f",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-155-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c156",
@@ -924,10 +1035,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "7360800e011ed5f901b38bb55233bb56847af66fd23b3a8abd1117192cd05495",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-156-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c161",
@@ -941,10 +1055,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "fac46017fd246c89d1ff2dd66a8e443b834c0d311831e4342da17b196c713651",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-161-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c160",
@@ -958,10 +1075,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "3217aa011d215fdb58accb52ecf4d36b64f3aea9bd3aa072ce9bf4b741bb5cdf",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-160-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c164",
@@ -975,10 +1095,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "663978f70a2b31de54c2ad73095edec2e3f0fa7fcc231470413e8606ebf3993c",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-164-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c163",
@@ -992,10 +1115,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "e9352bbe4a0f7fb08811a1b928762fae9fe5f41e05a94e798d9d0e2a5229cddc",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-163-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c162",
@@ -1009,10 +1135,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "93dcd42d31faa46b3ebf3719e9e124e44358f8f81df26b5f3c71a20799e05072",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-162-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c157",
@@ -1026,10 +1155,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "ea441f1fb11b40df30f589b2ea56749c8fc2c17e3edd81c7a1086cba00d27413",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-157-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c158",
@@ -1043,10 +1175,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "20114d3c095a0c34e26204a0cb8305745079672121b4cc6fef6cb730c8243e6f",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-158-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c152",
@@ -1060,10 +1195,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "4cd012c27d1ad79ebd1646c507231b00d98d91d14641707f3e238bf965f3ecdf",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-152-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c153",
@@ -1077,10 +1215,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "0debb8b8c2c2b24e710852f25d2e1a929314573c6a998880117884365de99da6",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-153-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c154",
@@ -1094,10 +1235,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "11e0f75f67d0e6ad0f8647be9bb9ccb73b9b582c751f6c28953e8e28bf6d4696",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-154-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c159",
@@ -1111,10 +1255,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "475ad005941227191e4f8fc4d8347b97f8e681e007c81750e4e0fa89abfe814d",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-159-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c169",
@@ -1128,10 +1275,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "a4337c403ea6ff62a362b55e9fb7476714db680198dc754031bfae6d33f8c5e6",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-169-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c168",
@@ -1145,10 +1295,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "d81f86776c3ca4f7db28cbab6076a0eb89ce96b6dec1b8a2d6c2e50ced8964ba",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-168-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c167",
@@ -1162,10 +1315,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "ea1dbae681dc056315ec0ced3304fe3a60ffcc4a2b5721570eb21683890ce562",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-167-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c166",
@@ -1179,10 +1335,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "ed0cab7530c4e836149bea2d122ac5687771a058d25405c068c89fb22fbd3534",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-166-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r00-c165",
@@ -1196,10 +1355,13 @@
       ],
       "group": "People & visitors",
       "idea": "",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "b2c55c10e869094f842a96621b23a586f488d99667a7ff9c6d477dab1c8d24ad",
-      "slice": "resident-poses"
+      "slice": "music-hall-stances",
+      "batch": 9,
+      "binding": "performance-165-cream",
+      "use": "Stable theatrical stance during an actual stationary Music Hall visit, for the matching plain body only; same identity/palette, no combat or animation-order inference."
     },
     {
       "id": "urizen-onebit-r17-c000",

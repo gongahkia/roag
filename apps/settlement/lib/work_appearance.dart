@@ -4,6 +4,63 @@ import 'residents.dart';
 
 // append-only atlas rows; source order is checked against the asset manifest.
 abstract final class WorkAppearance {
+  static const performancePoses = [
+    'performance-108',
+    'performance-115',
+    'performance-116',
+    'performance-119',
+    'performance-124',
+    'performance-123',
+    'performance-122',
+    'performance-121',
+    'performance-120',
+    'performance-125',
+    'performance-126',
+    'performance-127',
+    'performance-128',
+    'performance-129',
+    'performance-134',
+    'performance-133',
+    'performance-132',
+    'performance-131',
+    'performance-130',
+    'performance-135',
+    'performance-136',
+    'performance-137',
+    'performance-138',
+    'performance-139',
+    'performance-144',
+    'performance-143',
+    'performance-148',
+    'performance-149',
+    'performance-147',
+    'performance-142',
+    'performance-141',
+    'performance-146',
+    'performance-145',
+    'performance-140',
+    'performance-150',
+    'performance-151',
+    'performance-155',
+    'performance-156',
+    'performance-161',
+    'performance-160',
+    'performance-164',
+    'performance-163',
+    'performance-162',
+    'performance-157',
+    'performance-158',
+    'performance-152',
+    'performance-153',
+    'performance-154',
+    'performance-159',
+    'performance-169',
+    'performance-168',
+    'performance-167',
+    'performance-166',
+    'performance-165',
+  ];
+  static const performanceStart = 11;
   static const poses = [
     'work-hammer',
     'work-pick',
@@ -16,6 +73,7 @@ abstract final class WorkAppearance {
     'work-axe',
     'work-rod',
     'work-blade',
+    ...performancePoses,
   ];
   static const labels = [
     'Hammer',
@@ -51,20 +109,32 @@ abstract final class WorkAppearance {
     if (person.bodyId != 'plain-v1' ||
         !person.active ||
         !person.arrived ||
-        person.activity != Activity.working ||
         person.moving ||
-        person.sheltered ||
-        person.workId == null ||
-        person.destination != person.workId) {
+        person.sheltered) {
       return null;
     }
-    final cell = world.places[person.workId];
+    final performing = person.activity == Activity.socialising;
+    final target = performing ? person.destination : person.workId;
+    if (target == null ||
+        person.destination != target ||
+        (!performing && person.activity != Activity.working)) {
+      return null;
+    }
+    final cell = world.places[target];
     if (cell == null ||
         world.access(cell) != person.cell ||
         !world.activePaths.contains(person.cell)) {
       return null;
     }
-    return workplaces[world.at(cell).place];
+    final place = world.at(cell).place;
+    if (performing) {
+      if (place != Place.musicHall) return null;
+      // stable static stage props; no animation order or combat meaning is inferred.
+      return performanceStart +
+          Appearance.identityHash('${person.homeId}|$target') %
+              performancePoses.length;
+    }
+    return workplaces[place];
   }
 
   static String sprite(Resident person, Landscape world) {
@@ -78,6 +148,8 @@ abstract final class WorkAppearance {
     final pose = index(person, world);
     return pose == null
         ? person.name
+        : pose >= performanceStart
+        ? '${person.name} · Stage stance ${pose - performanceStart + 1}'
         : '${person.name} · ${labels[pose]} work pose';
   }
 }

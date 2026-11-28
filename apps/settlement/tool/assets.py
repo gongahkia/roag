@@ -188,7 +188,7 @@ FRAMES = {
     **{f'road{i}': (11, i) for i in range(13)},
 }
 
-WORK_POSES = {'work-hammer': 105, 'work-pick': 106, 'work-spade': 109, 'work-broom': 110, 'work-fork': 111, 'work-vessel': 112, 'work-container': 113, 'work-short-tool': 114, 'work-axe': 117, 'work-rod': 118, 'work-blade': 107}
+WORK_POSES = {'work-hammer': 105, 'work-pick': 106, 'work-spade': 109, 'work-broom': 110, 'work-fork': 111, 'work-vessel': 112, 'work-container': 113, 'work-short-tool': 114, 'work-axe': 117, 'work-rod': 118, 'work-blade': 107, 'performance-108': 108, 'performance-115': 115, 'performance-116': 116, 'performance-119': 119, 'performance-124': 124, 'performance-123': 123, 'performance-122': 122, 'performance-121': 121, 'performance-120': 120, 'performance-125': 125, 'performance-126': 126, 'performance-127': 127, 'performance-128': 128, 'performance-129': 129, 'performance-134': 134, 'performance-133': 133, 'performance-132': 132, 'performance-131': 131, 'performance-130': 130, 'performance-135': 135, 'performance-136': 136, 'performance-137': 137, 'performance-138': 138, 'performance-139': 139, 'performance-144': 144, 'performance-143': 143, 'performance-148': 148, 'performance-149': 149, 'performance-147': 147, 'performance-142': 142, 'performance-141': 141, 'performance-146': 146, 'performance-145': 145, 'performance-140': 140, 'performance-150': 150, 'performance-151': 151, 'performance-155': 155, 'performance-156': 156, 'performance-161': 161, 'performance-160': 160, 'performance-164': 164, 'performance-163': 163, 'performance-162': 162, 'performance-157': 157, 'performance-158': 158, 'performance-152': 152, 'performance-153': 153, 'performance-154': 154, 'performance-159': 159, 'performance-169': 169, 'performance-168': 168, 'performance-167': 167, 'performance-166': 166, 'performance-165': 165}
 
 ICONS = ('hammer', 'grid', 'clear', 'coin')
 
@@ -393,7 +393,7 @@ def products():
             frames[name] = {'id': f'urizen-onebit-r00-c{col:03d}', 'source': SOURCE,
                             'rect': rect, 'file': f'images/{name}.png', 'body': 'plain-v1',
                             'pose': pose, 'palette': palette, 'render_size': [12, 12],
-                            'treatment': 'same semantic resident palette; static work stance, not a new resident identity or animation strip',
+                            'treatment': ('same semantic resident palette; static theatrical stance, not a new resident identity or animation strip' if pose.startswith('performance-') else 'same semantic resident palette; static work stance, not a new resident identity or animation strip'),
                             'sha256': hashlib.sha256(data).hexdigest()}
     for name in ICONS:
         path = f'assets/godot-node-icons/white/icon_{name}.png'
