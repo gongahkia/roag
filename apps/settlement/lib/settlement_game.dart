@@ -1,9 +1,11 @@
+import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/painting.dart';
+import 'package:flutter/services.dart';
 
 import 'model.dart';
 import 'residents.dart';
@@ -33,6 +35,7 @@ class SettlementGame extends FlameGame {
   SpeechDirector speech = SpeechDirector();
   bool inspectMode = false, reducedMotion = false, menuVisible = false;
   bool discoveryVisible = false;
+  bool interiorVisible = false;
   double parcelRevealAge = 3;
   bool dialogueOpen = false;
   Cell? movingFrom;
@@ -45,10 +48,14 @@ class SettlementGame extends FlameGame {
   final bool profile;
   final List<int> modelMicros = [], presentationMicros = [];
   int modelCalls = 0;
+  int worldRenders = 0, coveredRenders = 0;
   Map<String, Object> get metrics => {
     'modelMicros': modelMicros,
     'presentationMicros': presentationMicros,
     'modelCalls': modelCalls,
+    'worldRenders': worldRenders,
+    'coveredRenders': coveredRenders,
+    'interiorVisible': interiorVisible,
     'hazardTicks': colony.hazardTicks,
     'fireSitesVisited': colony.fireSitesVisited,
     'hazardUsLast': colony.hazardUsLast,
@@ -144,8 +151,18 @@ class SettlementGame extends FlameGame {
       ...InteriorPlan.sprites,
       for (var i = 0; i < 13; i++) 'road$i',
     ];
+    final manifest = jsonDecode(
+      await rootBundle.loadString('assets/manifest.json'),
+    );
+    final frames = manifest['runtime_atlas']['frames'] as Map;
+    final sheet = await images.load('world-props-atlas.png');
     for (final name in names) {
-      art[name] = Sprite(await images.load('$name.png'));
+      final rect = List<int>.from(frames[name] as List);
+      art[name] = Sprite(
+        sheet,
+        srcPosition: Vector2(rect[0].toDouble(), rect[1].toDouble()),
+        srcSize: Vector2(rect[2].toDouble(), rect[3].toDouble()),
+      );
     }
     residentAtlas = await images.load('culture-actors-atlas.png');
     await world.add(_LandscapeLayer(this));
@@ -706,6 +723,12 @@ class SettlementGame extends FlameGame {
 
   @override
   void render(Canvas canvas) {
+    // the opaque room covers this canvas; the engine still advances every town.
+    if (interiorVisible) {
+      if (profile) coveredRenders++;
+      return;
+    }
+    if (profile) worldRenders++;
     super.render(canvas);
     if (!canvasReady) return;
     if (colony.phase == 'Night') {

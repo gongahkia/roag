@@ -135,9 +135,17 @@ staff/visit overlap; its original 175-second assumption was too short. No save,
 attendance or production assertion was weakened.
 
 All **91/91** accepted crops are now integrated: 60 food, 17 specialist and 14
-frontier. The latest full suite before the final two tranches was 454 passing;
-the current focused content checks total 36 passing (9 food, 14 specialist,
-10 frontier, 3 pixel checks). The final complete suite follows the optimisation.
-Analysis, formatting, deterministic assets and preservation checks pass.
-See `evidence/round-05-content.json`. There are now 438 approved selections across
-Rounds 1–5. Remaining catalogue art is for a future reviewed proposal.
+frontier. The final optimised source passes all **482 tests**, including 9 food,
+14 specialist, 10 frontier, 3 live repaint and 1 atlas raster checks. Analysis,
+formatting, deterministic assets and preservation checks pass. All 16 complete
+authoritative checkpoints match before and after the rendering optimisation.
+The final Sudo-disabled release passes all three content browser suites in
+Survival and Creative, including actual supply/work/attendance, exact reload,
+road disconnection and retained ledger/history. Native room and outdoor sprites
+were visually inspected. One Chromium run crashed; its unchanged retry passed,
+and the cause remains unverified.
+
+See `evidence/round-05-content.json` for the content-stage checkpoint and
+`ROUND_5_PERFORMANCE.md` for final verification and matched release measurements.
+There are now 438 approved selections across Rounds 1–5. Remaining catalogue art
+is for a future reviewed proposal.

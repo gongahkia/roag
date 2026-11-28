@@ -95,7 +95,8 @@ async function run(browser, name) {
       const deltas = {};
       if (m && start) {
         for (const key of ['clock', 'modelCalls', 'routeSearches', 'cacheHits', 'expansions',
-          'fieldsBuilt', 'cacheEvictions', 'activeModelUs', 'backgroundModelUs', 'tradeUs', 'regionalSchedulingUs']) {
+          'fieldsBuilt', 'cacheEvictions', 'activeModelUs', 'backgroundModelUs', 'tradeUs', 'regionalSchedulingUs',
+          'worldRenders', 'coveredRenders']) {
           if (typeof m[key] === 'number' && typeof start[key] === 'number') {
             deltas[key] = m[key] - start[key];
           }
@@ -365,11 +366,22 @@ async function run(browser, name) {
 
     await page.mouse.click(...px(...(metadata.interiorCell || metadata.home)));
     await page.getByText(metadata.interiorLabel || /(?:Cottage|House) interior$/).waitFor();
+    if (diagnostic && await page.evaluate(() => typeof window.settlementMetrics?.worldRenders === 'number')) {
+      await page.waitForFunction(() => window.settlementMetrics.interiorVisible === true);
+    }
     const interior = await sample('interior', 2200);
+    if (diagnostic && typeof interior.worldRenders === 'number') {
+      assert.equal(interior.worldRenders, 0);
+      assert(interior.coveredRenders > 0);
+    }
     if (process.env.SETTLEMENT_ROOM_RUNNING) {
-      await button('Resume simulation').click();
+      const roomStart = await state();
+      await button(/^Resume simulation/).click();
       timers.interiorRunning = await sample('interior-running', 4000);
-      await button('Pause simulation').click();
+      await button(/^Pause simulation/).click();
+      const roomEnd = await state();
+      assert(roomEnd.clock > roomStart.clock + 1);
+      assert(roomEnd.towns.every(t => t.colony.colony.clock === roomEnd.clock));
     }
     await page.screenshot({ path: path.join(out, `${name}-interior.png`) });
     await page.keyboard.press('Escape');

@@ -470,9 +470,31 @@ def resident_atlas(png, living=False, incidents=False, ecology=False, culture=Fa
                   'treatment':'4x nearest-neighbour copies of the same source/palette; two-pixel outline; explicit mirrored copies; procedural shadow'}
 
 
+def runtime_atlas(native):
+    width, x, y, row_height = 512, 1, 1, 0
+    rects = {}
+    for name, (w, h, _) in sorted(native.items()):
+        assert w + 2 <= width
+        if x + w + 1 > width:
+            x, y, row_height = 1, y + row_height + 2, 0
+        rects[name] = [x, y, w, h]
+        x += w + 2
+        row_height = max(row_height, h)
+    height = y + row_height + 1
+    rgba = bytearray(width * height * 4)
+    for name, (w, h, pixels) in native.items():
+        x, y, _, _ = rects[name]
+        for row in range(h):
+            start = ((y + row) * width + x) * 4
+            rgba[start:start + w * 4] = pixels[row * w * 4:(row + 1) * w * 4]
+    data = encode_rgba_png(width, height, rgba)
+    return data, {'file': 'images/world-props-atlas.png', 'width': width, 'height': height,
+                  'padding': 1, 'frames': rects, 'sha256': hashlib.sha256(data).hexdigest()}
+
+
 def products():
     png = Png(ROOT / SOURCE)
-    frames, output = {}, {}
+    frames, output, native = {}, {}, {}
     for name, (row, col) in FRAMES.items():
         rect = [1 + col * 13, 1 + row * 13, 12, 12]
         rgba = bytearray(png.crop(rect))  # validates every exact source rectangle
@@ -481,6 +503,7 @@ def products():
                 rgba[i+3] = 0
         data = encode_rgba_png(12, 12, rgba)
         output[f'assets/images/{name}.png'] = data
+        native[name] = (12, 12, bytes(rgba))
         frames[name] = {
             'id': f'urizen-onebit-r{row:02d}-c{col:03d}',
             'source': SOURCE, 'rect': rect, 'footprint': [1, 1],
@@ -538,6 +561,7 @@ def products():
         output[f'assets/images/{name}.png'] = data
         frames[name] = {'source': path, 'rect': [0, 0, image.width, image.height],
                         'file': f'images/{name}.png', 'sha256': hashlib.sha256(data).hexdigest()}
+        native[name] = (image.width, image.height, image.crop([0, 0, image.width, image.height]))
     manifest = {'schema': 1, 'source_sha256': hashlib.sha256((ROOT/SOURCE).read_bytes()).hexdigest(),
                 'extraction': 'RGB <= 8 keyed transparent; source pixels otherwise retained. Renderer applies semantic tint.',
                 'frames': frames,
@@ -545,6 +569,9 @@ def products():
                                '6': 'road6', '3': 'road7', '13': 'road8', '14': 'road9',
                                '7': 'road10', '11': 'road11', '15': 'road12'},
                 'derived': 'Masks 0,1,2,4,8: dirt texture clipped to center and real cardinal ports; no fictitious connection.'}
+    atlas, definition = runtime_atlas(native)
+    output['assets/images/world-props-atlas.png'] = atlas
+    manifest['runtime_atlas'] = definition
     atlas, atlas_manifest=resident_atlas(png)
     output['assets/images/resident-atlas.png']=atlas
     manifest['resident_atlas']=atlas_manifest

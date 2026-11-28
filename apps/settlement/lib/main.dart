@@ -265,6 +265,7 @@ class _LandscapePageState extends State<LandscapePage> {
     setState(() {
       interior = target;
       interiorColony = colony;
+      game.interiorVisible = true;
     });
     focus.requestFocus();
   }
@@ -274,6 +275,7 @@ class _LandscapePageState extends State<LandscapePage> {
     setState(() {
       interior = null;
       interiorColony = null;
+      game.interiorVisible = false;
     });
     focus.requestFocus();
   }
