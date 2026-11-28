@@ -2432,10 +2432,13 @@
       ],
       "group": "Gardens, plants & regional landscapes",
       "idea": "Proposal: a readable dry-region marker and suitable exploration destination.",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "high",
       "rgbaSha256": "5b08d38fb146199ef57ed026d31a9bf39771f8dd9868dda3efc99d0728b75031",
-      "slice": "food-crafts-landmarks"
+      "slice": "travel-atlas",
+      "batch": 8,
+      "binding": "atlas-desert",
+      "use": "Native Reading Room travel-atlas illustration; not a new biome or expedition mechanic."
     },
     {
       "id": "urizen-onebit-r34-c013",
@@ -2449,10 +2452,13 @@
       ],
       "group": "Gardens, plants & regional landscapes",
       "idea": "Proposal: a regional hill biome marker linked to actual terrain properties.",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "high",
       "rgbaSha256": "7f104bffb0298ad3aae6cb4ab62212e6264142863c65dbd28430a66d917865c4",
-      "slice": "food-crafts-landmarks"
+      "slice": "travel-atlas",
+      "batch": 8,
+      "binding": "atlas-hills",
+      "use": "Native Reading Room travel-atlas illustration; not a new biome or expedition mechanic."
     },
     {
       "id": "urizen-onebit-r34-c012",
@@ -2466,10 +2472,13 @@
       ],
       "group": "Gardens, plants & regional landscapes",
       "idea": "Proposal: clearer regional terrain before choosing a founding or exploration site.",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "high",
       "rgbaSha256": "5417b9e04107747f75eeeaf9e71cf8db3cf26ef345f1b17c731b2973570185c2",
-      "slice": "food-crafts-landmarks"
+      "slice": "travel-atlas",
+      "batch": 8,
+      "binding": "atlas-plains",
+      "use": "Native Reading Room travel-atlas illustration; not a new biome or expedition mechanic."
     },
     {
       "id": "urizen-onebit-r27-c034",
@@ -2603,10 +2612,13 @@
       ],
       "group": "New discoveries & landmarks",
       "idea": "Proposal: a temporary traveller camp and regional encounter location.",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "5a9f9a213298950222fb538c24bcaf810323b9b7a46de69a28d62531613660b9",
-      "slice": "food-crafts-landmarks"
+      "slice": "travel-atlas",
+      "batch": 8,
+      "binding": "atlas-camp",
+      "use": "Native Reading Room travel-atlas illustration; not a new biome or expedition mechanic."
     },
     {
       "id": "urizen-onebit-r33-c024",
@@ -2620,10 +2632,13 @@
       ],
       "group": "New discoveries & landmarks",
       "idea": "Proposal: another camp silhouette for a trade or exploration stop.",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "ec930d41145a15089878cc1533d1a04eebcb4db1b57373e9ae4dffa8c48d8760",
-      "slice": "food-crafts-landmarks"
+      "slice": "travel-atlas",
+      "batch": 8,
+      "binding": "atlas-tent",
+      "use": "Native Reading Room travel-atlas illustration; not a new biome or expedition mechanic."
     },
     {
       "id": "urizen-onebit-r34-c016",
@@ -2637,10 +2652,13 @@
       ],
       "group": "New discoveries & landmarks",
       "idea": "Proposal: a distinctive regional discovery with explicit terrain and event rules.",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "high",
       "rgbaSha256": "3bf1d0f29f79d62b50a183e9013a15997cdf5bce890cc07878ad13ae3658f71b",
-      "slice": "food-crafts-landmarks"
+      "slice": "travel-atlas",
+      "batch": 8,
+      "binding": "atlas-volcano",
+      "use": "Native Reading Room travel-atlas illustration; not a new biome or expedition mechanic."
     },
     {
       "id": "urizen-onebit-r39-c006",

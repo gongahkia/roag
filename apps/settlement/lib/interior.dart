@@ -294,6 +294,12 @@ class InteriorPlan {
       InteriorObject('room-crate-b', 'Workshop wares', Cell(8, 6)),
     ],
     Place.readingRoom: [
+      InteriorObject('atlas-desert', 'Desert illustration', Cell(1, 1)),
+      InteriorObject('atlas-hills', 'Hills illustration', Cell(2, 1)),
+      InteriorObject('atlas-plains', 'Plains illustration', Cell(3, 1)),
+      InteriorObject('atlas-camp', 'Camp illustration', Cell(4, 1)),
+      InteriorObject('atlas-tent', 'Tent illustration', Cell(5, 1)),
+      InteriorObject('atlas-volcano', 'Volcano illustration', Cell(6, 1)),
       InteriorObject('round3-scroll', 'Scroll', Cell(2, 2)),
       InteriorObject('round3-written-scroll', 'Written scroll', Cell(8, 2)),
       InteriorObject('round3-calendar', 'Calendar', Cell(2, 4)),

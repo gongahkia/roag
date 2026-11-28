@@ -3,6 +3,102 @@
   "source_sha256": "f5d927e5e9877a3c088bc488aa64d50f85ce09fd73ded3c1fd25ad715b3ac617",
   "extraction": "RGB <= 8 keyed transparent; source pixels otherwise retained. Renderer applies semantic tint.",
   "frames": {
+    "atlas-desert": {
+      "id": "urizen-onebit-r34-c018",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        235,
+        443,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/atlas-desert.png",
+      "sha256": "24a4255934634d13affeec5e198673f9e68d7a737ec035ffe82d851a3a171827"
+    },
+    "atlas-hills": {
+      "id": "urizen-onebit-r34-c013",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        170,
+        443,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/atlas-hills.png",
+      "sha256": "71336b1b7ea2a29744f2955a981665474f047d4481764df278125f1a9502cc48"
+    },
+    "atlas-plains": {
+      "id": "urizen-onebit-r34-c012",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        157,
+        443,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/atlas-plains.png",
+      "sha256": "fcf0b40e652e936b8e74bb3a72c065df0a2b5e8528a9ccec3de01c2591a86b17"
+    },
+    "atlas-camp": {
+      "id": "urizen-onebit-r33-c023",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        300,
+        430,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/atlas-camp.png",
+      "sha256": "799c073a5f5c45f7d5f08906442aac77e4bcf7f9bb224f315f1262e8f32dce71"
+    },
+    "atlas-tent": {
+      "id": "urizen-onebit-r33-c024",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        313,
+        430,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/atlas-tent.png",
+      "sha256": "cf36a85859ba4f8c8fd2ed4b6076b18f766f0dd17e6dbeeb71883fcfca05044c"
+    },
+    "atlas-volcano": {
+      "id": "urizen-onebit-r34-c016",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        209,
+        443,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/atlas-volcano.png",
+      "sha256": "a263dc7892b09fa783a8d570eb9dbb3fdc6cffb7926635d1fa731cbcd72bf69b"
+    },
     "inn-cheese": {
       "id": "urizen-onebit-r17-c007",
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",

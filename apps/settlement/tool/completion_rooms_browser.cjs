@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require('playwright');
-const out = process.env.ROUND3_OUT || '/var/tmp/roag-round3-completion/food';
+const out = process.env.ROUND3_OUT || '/var/tmp/roag-round3-completion/atlas';
 const fixtures = JSON.parse(fs.readFileSync(path.join(out, 'fixtures.json')));
 const url = process.env.SETTLEMENT_URL || 'http://127.0.0.1:37612/roag/settlement/';
 (async () => {
@@ -23,7 +23,7 @@ const url = process.env.SETTLEMENT_URL || 'http://127.0.0.1:37612/roag/settlemen
       await page.getByRole('button',{name:/^Region ·/}).waitFor({timeout:180000});
       const state=()=>page.evaluate(()=>window.settlementPlatform.load());
       const before=await state();
-      const rooms=[[2,'Reading Room',['Scroll','Written scroll','Calendar','Flower sign','Small table','Padded chair','Stepped-back chair']],
+      const rooms=[[2,'Reading Room',['Scroll','Written scroll','Calendar','Flower sign','Small table','Padded chair','Stepped-back chair','Desert illustration','Hills illustration','Plains illustration','Camp illustration','Tent illustration','Volcano illustration']],
         [5,'Music Hall',['Guitar','Balalaika','Candelabrum','Hanging light','Furnished table','Fork','Plate']],
         [8,'Market',['Open chest','Full chest','Mug','Bowl','Bottle','Teapot','Cooking pot','Mushroom display','Carrot display','Apple display','Cherries display','Pumpkin display','Pear display','Cabbage display','Strawberry display']], [11,'Inn',['Cheese display','Meat display','Egg display','Acorn display','Shrimp display','Banana display','Soup display','Rice display','Stew display','Cookie display','Milk display']]];
       for(const [x,label,objects] of rooms){
@@ -41,8 +41,8 @@ const url = process.env.SETTLEMENT_URL || 'http://127.0.0.1:37612/roag/settlemen
       await page.locator('#loading').waitFor({state:'detached',timeout:180000});
       assert.equal(await state(),before,'Exact reload');
       assert.deepEqual(errors,[]);
-      fs.writeFileSync(path.join(out,mode+'-browser.json'),JSON.stringify({mode,passed:true,errors,provisionDisplays:11,exactReload:true},null,2));
-      console.log(`PASS ${mode}: four rooms with eleven provision displays, Escape, unchanged save and exact reload; no browser/HTTP errors`);
+      fs.writeFileSync(path.join(out,mode+'-browser.json'),JSON.stringify({mode,passed:true,errors,provisionDisplays:11,atlasIllustrations:6,exactReload:true},null,2));
+      console.log(`PASS ${mode}: four rooms with eleven provision displays and six atlas illustrations, Escape, unchanged save and exact reload; no browser/HTTP errors`);
     } finally {await browser.close();}
   }
 })().catch(e=>{console.error(e);process.exitCode=1;});

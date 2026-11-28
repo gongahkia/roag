@@ -12,14 +12,14 @@ The owner supplied mouse, dolphin/fish, elephant, hornet, butterfly and windmill
 identity corrections, stored in picker overrides. The two windmills were not
 selected and are excluded from implementation.
 
-Round 3 now integrates **86 of 146 selections**. Batches 1–6 are documented in
-[ROUND_3_CONTENT.md](ROUND_3_CONTENT.md). Batch 7: Eleven native Inn provision displays; no stock, recipe, production or trade changes.
+Round 3 now integrates **92 of 146 selections**. Batches 1–6 are documented in
+[ROUND_3_CONTENT.md](ROUND_3_CONTENT.md). Batch 8: Six native Reading Room travel-atlas illustrations: desert, hills, plains, camp, tent and volcano. These are map illustrations, not new playable biomes or expedition mechanics.
 Targeted source/room tests, static analysis and both mode release-browser checks
 pass. Existing economic and world-generation behaviour is preserved by design;
 full-suite and matched replay verification will follow the final batch.
-See [evidence/round-03-inn-provisions.json](evidence/round-03-inn-provisions.json).
+See [evidence/round-03-travel-atlas.json](evidence/round-03-travel-atlas.json).
 
-**60 selections remain pending**. Continue implementing the accepted ledger;
+**54 selections remain pending**. Continue implementing the accepted ledger;
 never treat unused catalogue entries as approved. The owner now authorises all
 remaining accepted sprites and atomic local Git commits. No deployment is authorised.
 

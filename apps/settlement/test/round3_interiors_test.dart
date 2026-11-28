@@ -47,7 +47,14 @@ void main() {
         for (final x in [2, 5, 8]) {
           final target = InteriorTarget.at(colony, Cell(x, 16))!;
           final plan = InteriorPlan.forTarget(target, colony), cells = <Cell>{};
-          expect(plan.objects.length, x == 8 ? 15 : 7);
+          expect(
+            plan.objects.length,
+            x == 8
+                ? 15
+                : x == 2
+                ? 13
+                : 7,
+          );
           for (final object in plan.objects) {
             expect(plan.contains(object.cell), isTrue);
             expect(plan.edge(object.cell), isFalse);
@@ -57,7 +64,7 @@ void main() {
           }
           expect(target.attendees(colony), isEmpty);
         }
-        expect(sprites.length, 29);
+        expect(sprites.length, 35);
         expect(region.encode(), before);
         fixtures[mode.label] = before;
         region.setSpeed(1);

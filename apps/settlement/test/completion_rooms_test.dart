@@ -54,6 +54,8 @@ void main() {
                 ? 23
                 : x == 8
                 ? 15
+                : x == 2
+                ? 13
                 : 7,
           );
           for (final object in plan.objects) {
@@ -87,7 +89,7 @@ void main() {
     );
   }
   tearDownAll(() {
-    final out = Platform.environment['ROUND3_OUT'];
+    final out = Platform.environment['COMPLETION_ROOMS_OUT'];
     if (out != null) {
       Directory(out).createSync(recursive: true);
       File('$out/fixtures.json').writeAsStringSync(jsonEncode(fixtures));

@@ -22,7 +22,7 @@ identity overrides retain these corrections without rewriting canonical artwork.
 | Civic landmarks | 5 | Complete |
 | Market produce displays | 8 | Complete |
 | Inn provisions | 11 | Complete |
-| Food and regional art | 6 | Pending |
+| Travel atlas illustrations | 6 | Complete |
 
 ## Shared interiors
 
@@ -37,7 +37,7 @@ These rooms are views of existing venues, with their existing jobs and visitor
 rules. Furnishings do not create new inventories, production, residents, bonuses
 or income. In particular, a full chest is an authored furnishing, not a live
 stock meter. No recipe, farm product, new species behaviour or landmark mechanic
-is claimed by this slice. The remaining 60 selections still require implementation.
+is claimed by this slice. The remaining 54 selections still require implementation.
 
 The original home layouts, resident identities, construction rules and save
 schema remain unchanged. The two-mode test compares exact encoded state and
@@ -224,3 +224,11 @@ Eleven native Inn provision displays; no stock, recipe, production or trade chan
 Batch 7 retains existing furnishings and separate actor cells. Source/room tests,
 analysis and Survival/Creative release-browser checks pass, including exact saves
 and reload. [Evidence](evidence/round-03-inn-provisions.json) records scope and limits.
+
+## Travel atlas illustrations
+
+Six native Reading Room travel-atlas illustrations: desert, hills, plains, camp, tent and volcano. These are map illustrations, not new playable biomes or expedition mechanics.
+
+Batch 8 retains existing furnishings and separate actor cells. Source/room tests,
+analysis and Survival/Creative release-browser checks pass, including exact saves
+and reload. [Evidence](evidence/round-03-travel-atlas.json) records scope and limits.

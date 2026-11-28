@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-28",
+  "batch": 8,
+  "scope": "Six native Reading Room travel-atlas illustrations: desert, hills, plains, camp, tent and volcano. These are map illustrations, not new playable biomes or expedition mechanics.",
+  "implementedCount": 92,
+  "remainingCount": 54,
+  "checks": {
+    "sourceAndRoomTests": "pass; exact paused state and matched 300-tick continuation in both modes",
+    "analysis": "clean",
+    "browser": {
+      "Survival": {
+        "mode": "Survival",
+        "passed": true,
+        "errors": [],
+        "provisionDisplays": 11,
+        "atlasIllustrations": 6,
+        "exactReload": true
+      },
+      "Creative": {
+        "mode": "Creative",
+        "passed": true,
+        "errors": [],
+        "provisionDisplays": 11,
+        "atlasIllustrations": 6,
+        "exactReload": true
+      }
+    },
+    "visual": "Reviewed both mode room screenshots; native separate full cells.",
+    "releaseSha256": "546e76dc167e80753ca539d564510766ca0a64fed156265ef52c993e0dd86c1a",
+    "servedBytesMatchBuild": true,
+    "sudo": false
+  },
+  "artifacts": "/var/tmp/roag-round3-completion/atlas",
+  "limits": [
+    "No inventory, new biome, production or trade change.",
+    "Final full suite and before/after replays follow after the last batch."
+  ],
+  "verificationNotes": []
+}

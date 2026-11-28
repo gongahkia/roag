@@ -12,6 +12,13 @@ from asset_catalog import Png, encode_rgba_png
 APP = ROOT / 'apps/settlement'
 SOURCE = 'assets/urizen/urizen_onebit_tileset__v2d0.png'
 FRAMES = {
+    'atlas-desert': (34, 18),
+    'atlas-hills': (34, 13),
+    'atlas-plains': (34, 12),
+    'atlas-camp': (33, 23),
+    'atlas-tent': (33, 24),
+    'atlas-volcano': (34, 16),
+
     'inn-cheese': (17, 7),
     'inn-meat': (17, 1),
     'inn-egg': (17, 8),
