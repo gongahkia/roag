@@ -42,6 +42,25 @@ and malformed checkpoints. Atlas raster and biome checks also pass; analysis is
 clean, and all twelve old content replay checkpoints remain byte-identical.
 The isolated `build/round6-mines` release is available for browser verification.
 
-The remaining 34 approved textile crops are in progress. Final broad tests,
-two-mode browser/visual checks and matched performance evidence remain required.
+## Textiles and household life · 34 crops
+
+The Tailor uses one Material per Ware after twelve productive seconds. The
+Wardrobe uses one Ware per prepared fitting after eight productive seconds;
+actual staffed six-second visits consume a fitting and grant +3 comfort for
+75 seconds. This shares the existing care channel and never adds a second care
+bonus. Both workplaces stop earning work credit when input/output budgets are
+exhausted. Garments are year-round display samples; no clothing inventory or
+new actor-overlay system is implied. The covered venue is usable in winter.
+
+All 32 garment/footwear silhouettes and the chest/napsack are native room props,
+separate from resident cells. Five focused tests cover both modes, the real
+lumber-to-Materials-to-Wares-to-fitting chain, actual attendance, inventory
+conservation, exact resumed saves, no-input behavior, disconnection and Undo/Redo.
+
+All **93/93** accepted crops are integrated; total approved selections are **531**.
+The full **496-test** suite passes, as do analysis, formatting, all-513 native atlas
+pixel/padding checks, nine storage-codec checks and sixteen byte-identical old
+replay checkpoints. Source frame records, actor atlas and README hashes are
+retained. The final release has Sudo disabled. Final browser/visual and matched
+performance checks are next; completion requires those results.
 No README edits, private-save access, public deployment or push is authorised.

@@ -33,6 +33,8 @@ abstract final class Rules {
     'rangerLodge': 18000,
     'mineTrack': 2000,
     'mineDepot': 18000,
+    'tailor': 20000,
+    'wardrobe': 14000,
     'festivalGarden': 9000,
     'windmill': 15000,
     'pyramidalHall': 12000,

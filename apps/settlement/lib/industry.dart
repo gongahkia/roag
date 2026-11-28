@@ -23,12 +23,17 @@ class TownIndustry {
     Place.communityKitchen,
     Place.foodStall,
   };
-  static const crafts = {Place.alchemist, Place.jeweller};
+  static const crafts = {Place.alchemist, Place.jeweller, Place.tailor};
   static bool processor(Place? kind) => service(kind) || crafts.contains(kind);
   static bool service(Place? kind) =>
-      foods.contains(kind) || kind == Place.apothecary;
-  static TradeGood input(Place kind) =>
-      crafts.contains(kind) ? TradeGood.materials : TradeGood.provisions;
+      foods.contains(kind) ||
+      kind == Place.apothecary ||
+      kind == Place.wardrobe;
+  static TradeGood input(Place kind) => kind == Place.wardrobe
+      ? TradeGood.wares
+      : crafts.contains(kind)
+      ? TradeGood.materials
+      : TradeGood.provisions;
   static double duration(Place kind) => crafts.contains(kind) ? 12 : 8;
   final Map<String, IndustryBatch> batches = {};
 
@@ -102,7 +107,7 @@ class TownIndustry {
     }
     b.portions--;
     b.served++;
-    if (b.kind == Place.apothecary) {
+    if (b.kind == Place.apothecary || b.kind == Place.wardrobe) {
       person.careBenefitUntil = colony.clock + 75;
     } else {
       person.mealBenefitUntil = colony.clock + 75;
@@ -121,8 +126,12 @@ class TownIndustry {
           'Completed batches: ${b?.completed ?? 0} · Input units used: ${b?.consumed ?? 0}. '
           'One Material becomes one Ware after twelve productive seconds; a full store holds work.\n';
     }
-    final label = kind == Place.apothecary ? 'Care visits' : 'Completed meals';
-    return 'Provisions: ${town.stock[input(kind!)]} · Prepared servings: ${b?.portions ?? 0}/4 · '
+    final label = kind == Place.wardrobe
+        ? 'Wardrobe fittings'
+        : kind == Place.apothecary
+        ? 'Care visits'
+        : 'Completed meals';
+    return '${kind == Place.wardrobe ? 'Garments shown are display samples. Wares' : 'Provisions'}: ${town.stock[input(kind!)]} · Prepared servings: ${b?.portions ?? 0}/4 · '
         '$label: ${b?.served ?? 0} · Input units used: ${b?.consumed ?? 0}. '
         'Service requires a present worker and an actual six-second visit.\n';
   }

@@ -3,6 +3,550 @@
   "source_sha256": "f5d927e5e9877a3c088bc488aa64d50f85ce09fd73ded3c1fd25ad715b3ac617",
   "extraction": "RGB <= 8 keyed transparent; source pixels otherwise retained. Renderer applies semantic tint.",
   "frames": {
+    "textile-r26-c006": {
+      "id": "urizen-onebit-r26-c006",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        79,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r26-c006.png",
+      "sha256": "a3b7558307499692ccd1826d11c186dab4c05ea3d2368c294e4cf07cdc979abc"
+    },
+    "textile-r26-c007": {
+      "id": "urizen-onebit-r26-c007",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        92,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r26-c007.png",
+      "sha256": "a3c2e6eb48295d704f0d1c99d22f5ee1f6b0e13c26801000a3860cda3269ecae"
+    },
+    "textile-r26-c008": {
+      "id": "urizen-onebit-r26-c008",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        105,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r26-c008.png",
+      "sha256": "67f5842edca33c23a16353b8942d434965c639201bd7e6fa72e0762c7be8e258"
+    },
+    "textile-r26-c009": {
+      "id": "urizen-onebit-r26-c009",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        118,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r26-c009.png",
+      "sha256": "e9eac975633daeee94db0184508e6333d0997510e6e66102aed098b80e2cf3d9"
+    },
+    "textile-r26-c010": {
+      "id": "urizen-onebit-r26-c010",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        131,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r26-c010.png",
+      "sha256": "8f868e655ac214aac99db6dc2c4f4b521f36404647c939c3c41c226872721c34"
+    },
+    "textile-r26-c011": {
+      "id": "urizen-onebit-r26-c011",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        144,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r26-c011.png",
+      "sha256": "9564fa8ba3eb702223768b064a00abd6e9306d646094452a0451be572c0204b7"
+    },
+    "textile-r26-c012": {
+      "id": "urizen-onebit-r26-c012",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        157,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r26-c012.png",
+      "sha256": "6964567cc8bfa6307a7825f5240ecd20ebb4b35776af68b159bead9cedb988e4"
+    },
+    "textile-r26-c013": {
+      "id": "urizen-onebit-r26-c013",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        170,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r26-c013.png",
+      "sha256": "06626e0f3e5e6ec4b21671cf9dc4dc3dd4d77d921a195363866b3b5c87528748"
+    },
+    "textile-r26-c014": {
+      "id": "urizen-onebit-r26-c014",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        183,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r26-c014.png",
+      "sha256": "8d028c986466cdad2e865233d654c14b10e037f424e6692759f3351c8df0465c"
+    },
+    "textile-r26-c015": {
+      "id": "urizen-onebit-r26-c015",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        196,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r26-c015.png",
+      "sha256": "51adb2a73a0adc233383898cd0604d087873e39deb06f0b9b525cbb27308bde9"
+    },
+    "textile-r26-c016": {
+      "id": "urizen-onebit-r26-c016",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        209,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r26-c016.png",
+      "sha256": "3c7a620de25a9319370634d259c5760d9bb5324cc51fdcfc9ccdf1f932b7ef88"
+    },
+    "textile-r26-c017": {
+      "id": "urizen-onebit-r26-c017",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        222,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r26-c017.png",
+      "sha256": "e0e01d913e30dccb80669fb37886f821c3c7588c1eb09329f8606e1fb0d28f76"
+    },
+    "textile-r26-c018": {
+      "id": "urizen-onebit-r26-c018",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        235,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r26-c018.png",
+      "sha256": "38931c7178cb5bf4b57b820ca0c594665b4556d96ab6a5497e1db573b0158706"
+    },
+    "textile-r26-c019": {
+      "id": "urizen-onebit-r26-c019",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        248,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r26-c019.png",
+      "sha256": "8ec9ec121530d72b36905e76e0595fe257b663f37d925ebf8d7bd9972815785d"
+    },
+    "textile-r26-c020": {
+      "id": "urizen-onebit-r26-c020",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        261,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r26-c020.png",
+      "sha256": "ff89e6cd0fb59cdf587fb7db5d2eac23dfb5365744c548cd95617719fcb3ece3"
+    },
+    "textile-r27-c000": {
+      "id": "urizen-onebit-r27-c000",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        352,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r27-c000.png",
+      "sha256": "c53a40394b0515d5ab18c428f08c255206dbd8330d6364be2695a021e6369e9c"
+    },
+    "textile-r27-c001": {
+      "id": "urizen-onebit-r27-c001",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        14,
+        352,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r27-c001.png",
+      "sha256": "9d830ac99e1ec2f6a734c0afa3de97f715ab51f71f22209bdccd48a63d5f4d37"
+    },
+    "textile-r27-c002": {
+      "id": "urizen-onebit-r27-c002",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        27,
+        352,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r27-c002.png",
+      "sha256": "b21ba12e13bdce8d5dff6b0a00465adb4c41fb5a7437ee1e304191fe73ad34a6"
+    },
+    "textile-r27-c003": {
+      "id": "urizen-onebit-r27-c003",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        40,
+        352,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r27-c003.png",
+      "sha256": "814d2db7c4d7009c31a938ecb5939d172e317e04eeb6d46986472b2e37ffc700"
+    },
+    "textile-r27-c004": {
+      "id": "urizen-onebit-r27-c004",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        53,
+        352,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r27-c004.png",
+      "sha256": "2e7e659a5aec835c01a5a6454f1f3644f9bdb250c3d7a2ceb45679f2e839ec42"
+    },
+    "textile-r27-c005": {
+      "id": "urizen-onebit-r27-c005",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        352,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r27-c005.png",
+      "sha256": "74e684791effbfa395489f0439f6971e023670f44382053cdddaf403534eba42"
+    },
+    "textile-r27-c006": {
+      "id": "urizen-onebit-r27-c006",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        79,
+        352,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r27-c006.png",
+      "sha256": "427372c90f53cef5edf760862be404dce6fed1841916826b0a8175808a610125"
+    },
+    "textile-r27-c007": {
+      "id": "urizen-onebit-r27-c007",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        92,
+        352,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r27-c007.png",
+      "sha256": "85e5ae31141b2dc8864c2230f4b90440a525098af4c16284ffef15a278666d5c"
+    },
+    "textile-r27-c008": {
+      "id": "urizen-onebit-r27-c008",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        105,
+        352,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r27-c008.png",
+      "sha256": "18a856cc6332526412f124a079b731a85f5de5ac448ad123f9afa0e57ed5463c"
+    },
+    "textile-r27-c009": {
+      "id": "urizen-onebit-r27-c009",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        118,
+        352,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r27-c009.png",
+      "sha256": "389c313c00267233c3bf09e26f4dd28c1a587076913d13b50a905d52690f9374"
+    },
+    "textile-r27-c010": {
+      "id": "urizen-onebit-r27-c010",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        131,
+        352,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r27-c010.png",
+      "sha256": "18058eaa5fa93fb1c3296f09437e4afc39624a9f0017c54decb61d888faef774"
+    },
+    "textile-r27-c011": {
+      "id": "urizen-onebit-r27-c011",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        144,
+        352,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r27-c011.png",
+      "sha256": "510e7b11185c61313822dcad6e271a4faf808896251ee204da121dae85ab4054"
+    },
+    "textile-r28-c001": {
+      "id": "urizen-onebit-r28-c001",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        14,
+        365,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r28-c001.png",
+      "sha256": "88814bbc7898647a60756966718274938419b7d23a21c41c941acb43e5f0839c"
+    },
+    "textile-r28-c002": {
+      "id": "urizen-onebit-r28-c002",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        27,
+        365,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r28-c002.png",
+      "sha256": "cc93b2d63d5ac0158163a8a838b0aed753e92e8002dc188383d3545f716aba24"
+    },
+    "textile-r28-c003": {
+      "id": "urizen-onebit-r28-c003",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        40,
+        365,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r28-c003.png",
+      "sha256": "052c1eba1c4d6645d5b950562cc744d6596e0b04c9b3494cb0ce80ceec6ade0e"
+    },
+    "textile-r29-c006": {
+      "id": "urizen-onebit-r29-c006",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        79,
+        378,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r29-c006.png",
+      "sha256": "4c7d40e958829c42a4c87c5ec627a305c36f8a00e4effb3879523a6efa7a83fa"
+    },
+    "textile-r29-c007": {
+      "id": "urizen-onebit-r29-c007",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        92,
+        378,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r29-c007.png",
+      "sha256": "deafe8e9513a39c50d523bec4002aeb9fc5aee50c5f6161a6e781c9867ccf9c7"
+    },
+    "textile-r19-c033": {
+      "id": "urizen-onebit-r19-c033",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        430,
+        248,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r19-c033.png",
+      "sha256": "11189a915719be7a1f0cfa07241cd9767a081c4f25812548df277dc9017a7274"
+    },
+    "textile-r47-c005": {
+      "id": "urizen-onebit-r47-c005",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        612,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/textile-r47-c005.png",
+      "sha256": "b5ddf48eaff78f069fafb0189e0130c4c72b409d6d641a009b4727fd0a0b437b"
+    },
     "mine-r02-c052": {
       "id": "urizen-onebit-r02-c052",
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
@@ -14749,7 +15293,7 @@
   "runtime_atlas": {
     "file": "images/world-props-atlas.png",
     "width": 512,
-    "height": 208,
+    "height": 222,
     "padding": 1,
     "frames": {
       "arctic-ground": [
@@ -17488,146 +18032,350 @@
         12,
         12
       ],
-      "town-silhouette": [
+      "textile-r19-c033": [
         337,
         181,
         12,
         12
       ],
-      "vegetables": [
+      "textile-r26-c006": [
         351,
         181,
         12,
         12
       ],
-      "visitor-bag": [
+      "textile-r26-c007": [
         365,
         181,
         12,
         12
       ],
-      "visitor-torch": [
+      "textile-r26-c008": [
         379,
         181,
         12,
         12
       ],
-      "watchpost": [
+      "textile-r26-c009": [
         393,
         181,
         12,
         12
       ],
-      "water": [
+      "textile-r26-c010": [
         407,
         181,
         12,
         12
       ],
-      "weaver-house": [
+      "textile-r26-c011": [
         421,
         181,
         12,
         12
       ],
-      "wharf-deck": [
+      "textile-r26-c012": [
         435,
         181,
         12,
         12
       ],
-      "windmill-a": [
+      "textile-r26-c013": [
         449,
         181,
         12,
         12
       ],
-      "windmill-b": [
+      "textile-r26-c014": [
         463,
         181,
         12,
         12
       ],
-      "workshop": [
+      "textile-r26-c015": [
         477,
         181,
         12,
         12
       ],
-      "yard-chicken": [
+      "textile-r26-c016": [
         491,
         181,
         12,
         12
       ],
-      "yard-dog": [
+      "textile-r26-c017": [
         1,
         195,
         12,
         12
       ],
-      "yard-fence": [
+      "textile-r26-c018": [
         15,
         195,
         12,
         12
       ],
-      "yard-fork": [
+      "textile-r26-c019": [
         29,
         195,
         12,
         12
       ],
-      "yard-gate": [
+      "textile-r26-c020": [
         43,
         195,
         12,
         12
       ],
-      "yard-goat": [
+      "textile-r27-c000": [
         57,
         195,
         12,
         12
       ],
-      "yard-gravel": [
+      "textile-r27-c001": [
         71,
         195,
         12,
         12
       ],
-      "yard-horse": [
+      "textile-r27-c002": [
         85,
         195,
         12,
         12
       ],
-      "yard-kennel": [
+      "textile-r27-c003": [
         99,
         195,
         12,
         12
       ],
-      "yard-llama": [
+      "textile-r27-c004": [
         113,
         195,
         12,
         12
       ],
-      "yard-nest": [
+      "textile-r27-c005": [
         127,
         195,
         12,
         12
       ],
-      "yard-pig": [
+      "textile-r27-c006": [
         141,
         195,
         12,
         12
+      ],
+      "textile-r27-c007": [
+        155,
+        195,
+        12,
+        12
+      ],
+      "textile-r27-c008": [
+        169,
+        195,
+        12,
+        12
+      ],
+      "textile-r27-c009": [
+        183,
+        195,
+        12,
+        12
+      ],
+      "textile-r27-c010": [
+        197,
+        195,
+        12,
+        12
+      ],
+      "textile-r27-c011": [
+        211,
+        195,
+        12,
+        12
+      ],
+      "textile-r28-c001": [
+        225,
+        195,
+        12,
+        12
+      ],
+      "textile-r28-c002": [
+        239,
+        195,
+        12,
+        12
+      ],
+      "textile-r28-c003": [
+        253,
+        195,
+        12,
+        12
+      ],
+      "textile-r29-c006": [
+        267,
+        195,
+        12,
+        12
+      ],
+      "textile-r29-c007": [
+        281,
+        195,
+        12,
+        12
+      ],
+      "textile-r47-c005": [
+        295,
+        195,
+        12,
+        12
+      ],
+      "town-silhouette": [
+        309,
+        195,
+        12,
+        12
+      ],
+      "vegetables": [
+        323,
+        195,
+        12,
+        12
+      ],
+      "visitor-bag": [
+        337,
+        195,
+        12,
+        12
+      ],
+      "visitor-torch": [
+        351,
+        195,
+        12,
+        12
+      ],
+      "watchpost": [
+        365,
+        195,
+        12,
+        12
+      ],
+      "water": [
+        379,
+        195,
+        12,
+        12
+      ],
+      "weaver-house": [
+        393,
+        195,
+        12,
+        12
+      ],
+      "wharf-deck": [
+        407,
+        195,
+        12,
+        12
+      ],
+      "windmill-a": [
+        421,
+        195,
+        12,
+        12
+      ],
+      "windmill-b": [
+        435,
+        195,
+        12,
+        12
+      ],
+      "workshop": [
+        449,
+        195,
+        12,
+        12
+      ],
+      "yard-chicken": [
+        463,
+        195,
+        12,
+        12
+      ],
+      "yard-dog": [
+        477,
+        195,
+        12,
+        12
+      ],
+      "yard-fence": [
+        491,
+        195,
+        12,
+        12
+      ],
+      "yard-fork": [
+        1,
+        209,
+        12,
+        12
+      ],
+      "yard-gate": [
+        15,
+        209,
+        12,
+        12
+      ],
+      "yard-goat": [
+        29,
+        209,
+        12,
+        12
+      ],
+      "yard-gravel": [
+        43,
+        209,
+        12,
+        12
+      ],
+      "yard-horse": [
+        57,
+        209,
+        12,
+        12
+      ],
+      "yard-kennel": [
+        71,
+        209,
+        12,
+        12
+      ],
+      "yard-llama": [
+        85,
+        209,
+        12,
+        12
+      ],
+      "yard-nest": [
+        99,
+        209,
+        12,
+        12
+      ],
+      "yard-pig": [
+        113,
+        209,
+        12,
+        12
       ]
     },
-    "sha256": "b87c23a812dd9d1cea0fd05e09bc67481c7ea4a219268672edde87edc063a2bf"
+    "sha256": "474ae4bfeb20963b54081f3a67235dfaa12d4f1191fc16fea4b5ba87e1b63647"
   },
   "resident_atlas": {
     "file": "images/resident-atlas.png",

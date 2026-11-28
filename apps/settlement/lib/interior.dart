@@ -51,6 +51,8 @@ class InteriorTarget {
     Place.garden,
     Place.mineralWorks,
     Place.mineDepot,
+    Place.tailor,
+    Place.wardrobe,
   };
   Cell? location(Colony colony) => switch (kind) {
     InteriorKind.house => colony.world.cottages[id],
@@ -293,6 +295,45 @@ class InteriorPlan {
     ],
   ];
   static const buildingObjects = {
+    Place.tailor: [
+      InteriorObject('textile-r26-c006', 'Garment display 1', Cell(1, 1)),
+      InteriorObject('textile-r26-c007', 'Garment display 2', Cell(2, 1)),
+      InteriorObject('textile-r26-c008', 'Garment display 3', Cell(3, 1)),
+      InteriorObject('textile-r26-c009', 'Garment display 4', Cell(4, 1)),
+      InteriorObject('textile-r26-c010', 'Garment display 5', Cell(5, 1)),
+      InteriorObject('textile-r26-c011', 'Garment display 6', Cell(6, 1)),
+      InteriorObject('textile-r26-c012', 'Garment display 7', Cell(7, 1)),
+      InteriorObject('textile-r26-c013', 'Garment display 8', Cell(8, 1)),
+      InteriorObject('textile-r26-c014', 'Garment display 9', Cell(9, 1)),
+      InteriorObject('textile-r26-c015', 'Garment display 10', Cell(1, 2)),
+      InteriorObject('textile-r26-c016', 'Garment display 11', Cell(2, 2)),
+      InteriorObject('textile-r26-c017', 'Garment display 12', Cell(3, 2)),
+      InteriorObject('textile-r26-c018', 'Garment display 13', Cell(4, 2)),
+      InteriorObject('textile-r26-c019', 'Garment display 14', Cell(5, 2)),
+      InteriorObject('textile-r26-c020', 'Garment display 15', Cell(6, 2)),
+      InteriorObject('textile-r27-c000', 'Garment display 16', Cell(7, 2)),
+    ],
+    Place.wardrobe: [
+      InteriorObject('textile-r27-c001', 'Garment display 1', Cell(1, 1)),
+      InteriorObject('textile-r27-c002', 'Garment display 2', Cell(2, 1)),
+      InteriorObject('textile-r27-c003', 'Garment display 3', Cell(3, 1)),
+      InteriorObject('textile-r27-c004', 'Garment display 4', Cell(4, 1)),
+      InteriorObject('textile-r27-c005', 'Garment display 5', Cell(5, 1)),
+      InteriorObject('textile-r27-c006', 'Garment display 6', Cell(6, 1)),
+      InteriorObject('textile-r27-c007', 'Garment display 7', Cell(7, 1)),
+      InteriorObject('textile-r27-c008', 'Garment display 8', Cell(8, 1)),
+      InteriorObject('textile-r27-c009', 'Garment display 9', Cell(9, 1)),
+      InteriorObject('textile-r27-c010', 'Garment display 10', Cell(1, 2)),
+      InteriorObject('textile-r27-c011', 'Garment display 11', Cell(2, 2)),
+      InteriorObject('textile-r28-c001', 'Garment display 12', Cell(3, 2)),
+      InteriorObject('textile-r28-c002', 'Garment display 13', Cell(4, 2)),
+      InteriorObject('textile-r28-c003', 'Garment display 14', Cell(5, 2)),
+      InteriorObject('textile-r29-c006', 'Garment display 15', Cell(6, 2)),
+      InteriorObject('textile-r29-c007', 'Garment display 16', Cell(7, 2)),
+      InteriorObject('textile-r19-c033', 'Wardrobe chest', Cell(8, 2)),
+      InteriorObject('textile-r47-c005', 'Travel napsack', Cell(9, 2)),
+    ],
+
     Place.foragingCamp: [
       InteriorObject(
         'frontier-r09-c009',

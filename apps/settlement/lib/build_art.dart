@@ -578,6 +578,8 @@ class BuildArt {
     Place.foragingCamp: ('frontier-r33-c016', Color(0xffb4c68b)),
     Place.rangerLodge: ('frontier-r33-c017', Color(0xffa0b9af)),
     Place.mineDepot: ('mine-r02-c069', Color(0xffc3b390)),
+    Place.tailor: ('weaver-house', Color(0xffc6aacb)),
+    Place.wardrobe: ('weaver-house', Color(0xffb0c0d0)),
     Place.apothecary: ('weaver-house', Color(0xffa6c6a3)),
     Place.alchemist: ('civic-archive', Color(0xffb6a2d0)),
     Place.jeweller: ('stall-tools', Color(0xffdfc18c)),

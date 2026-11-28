@@ -297,6 +297,7 @@ class Colony extends Residents {
         Place.communityKitchen,
         Place.foodStall,
         Place.apothecary,
+        Place.wardrobe,
       ].contains(kind(id))
       ? usable(id) &&
             id != null &&
@@ -804,6 +805,8 @@ class Colony extends Residents {
     Place.communityKitchen ||
     Place.foodStall ||
     Place.apothecary ||
+    Place.wardrobe ||
+    Place.tailor ||
     Place.alchemist ||
     Place.jeweller => industryAvailable?.call(id!, kind(id)!) ?? false,
     Place.mineDepot => industryAvailable?.call(id!, Place.mineDepot) ?? false,
@@ -897,6 +900,7 @@ class Colony extends Residents {
             Place.communityKitchen,
             Place.foodStall,
             Place.apothecary,
+            Place.wardrobe,
           ].contains(kind(p.key)) &&
           (!staffed(p.key) || r.workId == p.key)) {
         continue;

@@ -1,8 +1,8 @@
 {
   "round": 6,
   "approved": 93,
-  "implemented": 59,
-  "pending": 34,
+  "implemented": 93,
+  "pending": 0,
   "approval": "Owner approved all 93 candidates in this session.",
   "sprites": [
     {
@@ -1078,11 +1078,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r26-c006",
-      "rgbaSha256": "9a9a5c56c06051e9f8fdc6e807137aa174967575af44b0b5fdd360a8ff1d8012"
+      "rgbaSha256": "9a9a5c56c06051e9f8fdc6e807137aa174967575af44b0b5fdd360a8ff1d8012",
+      "binding": "textile-r26-c006"
     },
     {
       "id": "urizen-onebit-r26-c007",
@@ -1095,11 +1096,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r26-c007",
-      "rgbaSha256": "5cdb87a25756d7ff9d2bb881ca541e231085fb4ff4e07bd673442ae60d682afb"
+      "rgbaSha256": "5cdb87a25756d7ff9d2bb881ca541e231085fb4ff4e07bd673442ae60d682afb",
+      "binding": "textile-r26-c007"
     },
     {
       "id": "urizen-onebit-r26-c008",
@@ -1112,11 +1114,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r26-c008",
-      "rgbaSha256": "876d34d12f91b334c937c4fbd7771056e0fff4f3f7be2e6b8fc2689df8362d79"
+      "rgbaSha256": "876d34d12f91b334c937c4fbd7771056e0fff4f3f7be2e6b8fc2689df8362d79",
+      "binding": "textile-r26-c008"
     },
     {
       "id": "urizen-onebit-r26-c009",
@@ -1129,11 +1132,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r26-c009",
-      "rgbaSha256": "dab4200f418da8827324d2ff67775adced5dcb254d2a754a328eb4fc046b7f54"
+      "rgbaSha256": "dab4200f418da8827324d2ff67775adced5dcb254d2a754a328eb4fc046b7f54",
+      "binding": "textile-r26-c009"
     },
     {
       "id": "urizen-onebit-r26-c010",
@@ -1146,11 +1150,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r26-c010",
-      "rgbaSha256": "e26420dc7ce317c72225f4ee8165794505e78201f5858491f863aca66646a381"
+      "rgbaSha256": "e26420dc7ce317c72225f4ee8165794505e78201f5858491f863aca66646a381",
+      "binding": "textile-r26-c010"
     },
     {
       "id": "urizen-onebit-r26-c011",
@@ -1163,11 +1168,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r26-c011",
-      "rgbaSha256": "d5654c8a85449c4cc8ba066d775ebabd87d075fc28b9743e8c2134a20b7750bf"
+      "rgbaSha256": "d5654c8a85449c4cc8ba066d775ebabd87d075fc28b9743e8c2134a20b7750bf",
+      "binding": "textile-r26-c011"
     },
     {
       "id": "urizen-onebit-r26-c012",
@@ -1180,11 +1186,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r26-c012",
-      "rgbaSha256": "ce4dc36431a14de94e1aab9cc8a2ffc47665bf05cbff89fff9e00ecd0a9d377f"
+      "rgbaSha256": "ce4dc36431a14de94e1aab9cc8a2ffc47665bf05cbff89fff9e00ecd0a9d377f",
+      "binding": "textile-r26-c012"
     },
     {
       "id": "urizen-onebit-r26-c013",
@@ -1197,11 +1204,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r26-c013",
-      "rgbaSha256": "4df72b1c6d7d408163fbb123e3a2a85c4147a9ee4d0f705c6b4d2b6dcf6cdc17"
+      "rgbaSha256": "4df72b1c6d7d408163fbb123e3a2a85c4147a9ee4d0f705c6b4d2b6dcf6cdc17",
+      "binding": "textile-r26-c013"
     },
     {
       "id": "urizen-onebit-r26-c014",
@@ -1214,11 +1222,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r26-c014",
-      "rgbaSha256": "41380608736054f950cf9d29d2b538a1c85cf2130304d040b5ff0feba76b7474"
+      "rgbaSha256": "41380608736054f950cf9d29d2b538a1c85cf2130304d040b5ff0feba76b7474",
+      "binding": "textile-r26-c014"
     },
     {
       "id": "urizen-onebit-r26-c015",
@@ -1231,11 +1240,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r26-c015",
-      "rgbaSha256": "e38609ce4fd57b26aaeca2917b2e5b312bd03f9a908d19bdce3882c35e8c773b"
+      "rgbaSha256": "e38609ce4fd57b26aaeca2917b2e5b312bd03f9a908d19bdce3882c35e8c773b",
+      "binding": "textile-r26-c015"
     },
     {
       "id": "urizen-onebit-r26-c016",
@@ -1248,11 +1258,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r26-c016",
-      "rgbaSha256": "f39e821c553590e6a986739550f7d2df868eed8ed69949b34c0ee79efee23f03"
+      "rgbaSha256": "f39e821c553590e6a986739550f7d2df868eed8ed69949b34c0ee79efee23f03",
+      "binding": "textile-r26-c016"
     },
     {
       "id": "urizen-onebit-r26-c017",
@@ -1265,11 +1276,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r26-c017",
-      "rgbaSha256": "d2533ba7d0cf80dfb0a4d2448f539532bc4720203370714fe53db10b01ba38e4"
+      "rgbaSha256": "d2533ba7d0cf80dfb0a4d2448f539532bc4720203370714fe53db10b01ba38e4",
+      "binding": "textile-r26-c017"
     },
     {
       "id": "urizen-onebit-r26-c018",
@@ -1282,11 +1294,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r26-c018",
-      "rgbaSha256": "b88f321f87ecd831aa5c7ffc08a6186b66141b70d459a4dce0d3d82dfb6f9bf4"
+      "rgbaSha256": "b88f321f87ecd831aa5c7ffc08a6186b66141b70d459a4dce0d3d82dfb6f9bf4",
+      "binding": "textile-r26-c018"
     },
     {
       "id": "urizen-onebit-r26-c019",
@@ -1299,11 +1312,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r26-c019",
-      "rgbaSha256": "0c1706456aef0c1510ddda89cc292f0de0ce96b070decdaa2d2f17f443667fc2"
+      "rgbaSha256": "0c1706456aef0c1510ddda89cc292f0de0ce96b070decdaa2d2f17f443667fc2",
+      "binding": "textile-r26-c019"
     },
     {
       "id": "urizen-onebit-r26-c020",
@@ -1316,11 +1330,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r26-c020",
-      "rgbaSha256": "7cb74fa69c0eb92f28e72427560b9ad11331c57f544f1d05c7e0de090e80ee68"
+      "rgbaSha256": "7cb74fa69c0eb92f28e72427560b9ad11331c57f544f1d05c7e0de090e80ee68",
+      "binding": "textile-r26-c020"
     },
     {
       "id": "urizen-onebit-r27-c000",
@@ -1333,11 +1348,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r27-c000",
-      "rgbaSha256": "0f2f11f6c16b914fa653af9a02e545dc8b78e670040b9f271ec3e96c09e9f873"
+      "rgbaSha256": "0f2f11f6c16b914fa653af9a02e545dc8b78e670040b9f271ec3e96c09e9f873",
+      "binding": "textile-r27-c000"
     },
     {
       "id": "urizen-onebit-r27-c001",
@@ -1350,11 +1366,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r27-c001",
-      "rgbaSha256": "504c89c59b3420c983d06bb71c39e3395b4b2588779264080878206f6d214b7d"
+      "rgbaSha256": "504c89c59b3420c983d06bb71c39e3395b4b2588779264080878206f6d214b7d",
+      "binding": "textile-r27-c001"
     },
     {
       "id": "urizen-onebit-r27-c002",
@@ -1367,11 +1384,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r27-c002",
-      "rgbaSha256": "cf8225d194074755203e3cdad52ae9f910b82ac882bc4e3a60b29f4b4d450df4"
+      "rgbaSha256": "cf8225d194074755203e3cdad52ae9f910b82ac882bc4e3a60b29f4b4d450df4",
+      "binding": "textile-r27-c002"
     },
     {
       "id": "urizen-onebit-r27-c003",
@@ -1384,11 +1402,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r27-c003",
-      "rgbaSha256": "46fc33cf406ab6ba6e36e80eb59559759ec4a14112fc2ea7663a10b793f859a3"
+      "rgbaSha256": "46fc33cf406ab6ba6e36e80eb59559759ec4a14112fc2ea7663a10b793f859a3",
+      "binding": "textile-r27-c003"
     },
     {
       "id": "urizen-onebit-r27-c004",
@@ -1401,11 +1420,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r27-c004",
-      "rgbaSha256": "5c9d1ac75c929dcb74a6f92b63f67accdb9ff1ecdecd31bdfe606adf6306668c"
+      "rgbaSha256": "5c9d1ac75c929dcb74a6f92b63f67accdb9ff1ecdecd31bdfe606adf6306668c",
+      "binding": "textile-r27-c004"
     },
     {
       "id": "urizen-onebit-r27-c005",
@@ -1418,11 +1438,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r27-c005",
-      "rgbaSha256": "3da9d4c10ad4746aa544976e04ef86cebf4b02fd877192a915246461a70f1856"
+      "rgbaSha256": "3da9d4c10ad4746aa544976e04ef86cebf4b02fd877192a915246461a70f1856",
+      "binding": "textile-r27-c005"
     },
     {
       "id": "urizen-onebit-r27-c006",
@@ -1435,11 +1456,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r27-c006",
-      "rgbaSha256": "a516eaac2ef0f10330d3db187d4e73b84e32116a8e35de30bfd1c29757ba87ac"
+      "rgbaSha256": "a516eaac2ef0f10330d3db187d4e73b84e32116a8e35de30bfd1c29757ba87ac",
+      "binding": "textile-r27-c006"
     },
     {
       "id": "urizen-onebit-r27-c007",
@@ -1452,11 +1474,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r27-c007",
-      "rgbaSha256": "167588a789263bb58d9401e4ee25298edc92e05bdc20a250b38bb70807438f9c"
+      "rgbaSha256": "167588a789263bb58d9401e4ee25298edc92e05bdc20a250b38bb70807438f9c",
+      "binding": "textile-r27-c007"
     },
     {
       "id": "urizen-onebit-r27-c008",
@@ -1469,11 +1492,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r27-c008",
-      "rgbaSha256": "c993183e7502224507a5b8a6d130d15d544bf6a93b923f9a183f36facda7c0cd"
+      "rgbaSha256": "c993183e7502224507a5b8a6d130d15d544bf6a93b923f9a183f36facda7c0cd",
+      "binding": "textile-r27-c008"
     },
     {
       "id": "urizen-onebit-r27-c009",
@@ -1486,11 +1510,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r27-c009",
-      "rgbaSha256": "d709e09f90a44f7979097c6d78b73971d958245966541bfb9810c46e38dd048c"
+      "rgbaSha256": "d709e09f90a44f7979097c6d78b73971d958245966541bfb9810c46e38dd048c",
+      "binding": "textile-r27-c009"
     },
     {
       "id": "urizen-onebit-r27-c010",
@@ -1503,11 +1528,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r27-c010",
-      "rgbaSha256": "cbb979d58459391a783eedc640852d0cea9fd15a56314686a45626f1dff4b72f"
+      "rgbaSha256": "cbb979d58459391a783eedc640852d0cea9fd15a56314686a45626f1dff4b72f",
+      "binding": "textile-r27-c010"
     },
     {
       "id": "urizen-onebit-r27-c011",
@@ -1520,11 +1546,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r27-c011",
-      "rgbaSha256": "f63b712f4aaf07d5e406f115777acd39cd79ce9c1ac7d17691e9258166040287"
+      "rgbaSha256": "f63b712f4aaf07d5e406f115777acd39cd79ce9c1ac7d17691e9258166040287",
+      "binding": "textile-r27-c011"
     },
     {
       "id": "urizen-onebit-r28-c001",
@@ -1537,11 +1564,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r28-c001",
-      "rgbaSha256": "a937fbe7f350f04eb03550f5850eb8b8d3392f728ac575b1aa2a02fb456d4426"
+      "rgbaSha256": "a937fbe7f350f04eb03550f5850eb8b8d3392f728ac575b1aa2a02fb456d4426",
+      "binding": "textile-r28-c001"
     },
     {
       "id": "urizen-onebit-r28-c002",
@@ -1554,11 +1582,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r28-c002",
-      "rgbaSha256": "1ce48da6be9379b4832ff9b3abe45e35f455e56bf9b47e5fb69c0814234343a0"
+      "rgbaSha256": "1ce48da6be9379b4832ff9b3abe45e35f455e56bf9b47e5fb69c0814234343a0",
+      "binding": "textile-r28-c002"
     },
     {
       "id": "urizen-onebit-r28-c003",
@@ -1571,11 +1600,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r28-c003",
-      "rgbaSha256": "2e40637f266562a3a6ae3f234a2ec858aff56f8970ea39e758fd14983658ff8a"
+      "rgbaSha256": "2e40637f266562a3a6ae3f234a2ec858aff56f8970ea39e758fd14983658ff8a",
+      "binding": "textile-r28-c003"
     },
     {
       "id": "urizen-onebit-r29-c006",
@@ -1588,11 +1618,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r29-c006",
-      "rgbaSha256": "7fa498052f08f403d82b12387f5fcaf955a2f98de3c1f253df01ba837ab71d75"
+      "rgbaSha256": "7fa498052f08f403d82b12387f5fcaf955a2f98de3c1f253df01ba837ab71d75",
+      "binding": "textile-r29-c006"
     },
     {
       "id": "urizen-onebit-r29-c007",
@@ -1605,11 +1636,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Textiles and household life",
       "displayName": "Garment silhouette r29-c007",
-      "rgbaSha256": "91dbf5bb7148a1f48354b331470029065c254e9edcd25b0cf0886cff672141e3"
+      "rgbaSha256": "91dbf5bb7148a1f48354b331470029065c254e9edcd25b0cf0886cff672141e3",
+      "binding": "textile-r29-c007"
     },
     {
       "id": "urizen-onebit-r19-c033",
@@ -1622,11 +1654,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Textiles and household life",
       "displayName": "furniture / chest / profile",
-      "rgbaSha256": "e9e12af1a031c25e9916cf759817c76a62eea910219c28120488493aae8e4faf"
+      "rgbaSha256": "e9e12af1a031c25e9916cf759817c76a62eea910219c28120488493aae8e4faf",
+      "binding": "textile-r19-c033"
     },
     {
       "id": "urizen-onebit-r47-c005",
@@ -1639,11 +1672,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Textiles and household life",
       "displayName": "furniture / napsack",
-      "rgbaSha256": "6cad5f7abc71ec79dc3ee101236d02bde96c9be981a9e0cc7a27a90bb9948fe6"
+      "rgbaSha256": "6cad5f7abc71ec79dc3ee101236d02bde96c9be981a9e0cc7a27a90bb9948fe6",
+      "binding": "textile-r47-c005"
     }
   ]
 }

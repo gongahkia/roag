@@ -1790,6 +1790,7 @@ class _LandscapePageState extends State<LandscapePage> {
               Tool.cargoWharf,
               Tool.ferryLanding,
             ],
+            'Textiles and household life': [Tool.tailor, Tool.wardrobe],
             'Mine logistics': [Tool.mineDepot, Tool.mineTrack],
             'Roads': [Tool.path, Tool.stoneRoad, Tool.gardenPath],
             'Landscape': [Tool.clear, Tool.plant, Tool.bridge],

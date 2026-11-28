@@ -95,7 +95,9 @@ enum Tool {
   foragingCamp,
   rangerLodge,
   mineTrack,
-  mineDepot;
+  mineDepot,
+  tailor,
+  wardrobe;
 
   String get label => switch (this) {
     mineTrack => 'Mine Track',
@@ -184,6 +186,8 @@ enum Tool {
     foragingCamp => 'Foraging Camp',
     rangerLodge => 'Ranger Lodge',
     mineDepot => 'Mine Depot',
+    tailor => 'Tailor',
+    wardrobe => 'Wardrobe',
     jeweller => 'Jeweller',
     foodStall => 'Food Stall',
     festivalGarden => 'Festival Garden',
@@ -227,6 +231,8 @@ enum Tool {
       : RoadKind.dirt;
   Place? get place => switch (this) {
     mineDepot => Place.mineDepot,
+    tailor => Place.tailor,
+    wardrobe => Place.wardrobe,
     garden => Place.garden,
     green => Place.green,
     workshop => Place.workshop,
@@ -301,6 +307,8 @@ enum Tool {
     _ => null,
   };
   String get purpose => switch (this) {
+    tailor => '1 tailor · consumes Materials to make Wares through actual work · native garment samples · click to enter.',
+    wardrobe => '1 attendant · Wares support fittings after work and arrived visits · comfort shares the care benefit · click to enter.',
     mineTrack => 'Connected cavern tracks · actual mine carts carry recorded Materials loads · 2 coins/cell.',
     mineDepot => '1 loader · connected Mine Tracks collect Mineral Works loads after actual work · click to enter.',
     cottage => 'A cottage beside a connected path.',
@@ -484,7 +492,9 @@ enum Place {
   jeweller,
   foragingCamp,
   rangerLodge,
-  mineDepot;
+  mineDepot,
+  tailor,
+  wardrobe;
 
   String get label => switch (this) {
     garden => 'Farm',
@@ -556,6 +566,8 @@ enum Place {
     foragingCamp => 'Foraging Camp',
     rangerLodge => 'Ranger Lodge',
     mineDepot => 'Mine Depot',
+    tailor => 'Tailor',
+    wardrobe => 'Wardrobe',
     jeweller => 'Jeweller',
     foodStall => 'Food Stall',
     festivalGarden => 'Festival Garden',
@@ -590,14 +602,16 @@ enum Place {
     jeweller ||
     foragingCamp ||
     rangerLodge ||
-    mineDepot => 1,
+    mineDepot ||
+    tailor ||
+    wardrobe => 1,
     market || watchpost || inn || cargoWharf => 1,
     firehouse || forge => 2,
     _ => 0,
   };
   int get visitorCapacity => switch (this) {
     communityKitchen => 4,
-    bakehouse || foodStall || apothecary => 2,
+    bakehouse || foodStall || apothecary || wardrobe => 2,
     green || fountainSquare => Rules.greenCapacity,
     hall || musicHall || festivalGarden => 8,
     commons => 12,
@@ -647,6 +661,8 @@ enum Place {
     foragingCamp => 125,
     rangerLodge => 200,
     mineDepot => 100,
+    tailor => 300,
+    wardrobe => 150,
     windmill => 250,
     mineralWorks => 300,
     workshop || carpenter => 400,
@@ -699,6 +715,7 @@ enum Place {
       habitatPlant || this == duckPond || this == wetlandSanctuary;
   bool get protective => this == firehouse || this == watchpost;
   bool get coveredLeisure =>
+      this == wardrobe ||
       this == apothecary ||
       this == bakehouse ||
       this == communityKitchen ||
@@ -729,6 +746,7 @@ enum Place {
   bool get eveningGathering =>
       this == green || this == fountainSquare || this == ruinCourt;
   bool get craftsWares => [
+    tailor,
     workshop,
     forge,
     weaver,
