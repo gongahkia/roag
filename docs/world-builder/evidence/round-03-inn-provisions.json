@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-28",
+  "batch": 7,
+  "scope": "Eleven native Inn provision displays; no stock, recipe, production or trade changes.",
+  "implementedCount": 86,
+  "remainingCount": 60,
+  "checks": {
+    "sourceAndRoomTests": "pass; exact paused state and matched 300-tick continuation in both modes",
+    "analysis": "clean",
+    "browser": {
+      "Survival": {
+        "mode": "Survival",
+        "passed": true,
+        "errors": [],
+        "provisionDisplays": 11,
+        "exactReload": true
+      },
+      "Creative": {
+        "mode": "Creative",
+        "passed": true,
+        "errors": [],
+        "provisionDisplays": 11,
+        "exactReload": true
+      }
+    },
+    "visual": "Reviewed both mode room screenshots; native separate full cells.",
+    "releaseSha256": "b6a0946f830229b9ae7a7439aeedcdd915cbaae9a3d6d1ff83ed8d535bac2518",
+    "servedBytesMatchBuild": true,
+    "sudo": false
+  },
+  "artifacts": "/var/tmp/roag-round3-completion/food",
+  "limits": [
+    "No inventory, new biome, production or trade change.",
+    "Final full suite and before/after replays follow after the last batch."
+  ],
+  "verificationNotes": [
+    "The first Inn room test expected 22 objects; inspection confirmed twelve old plus eleven new equals 23. Corrected only the new expectation; rerun passes.",
+    "Two initial Flutter commands used the repository root rather than the app directory and were rerun from the app."
+  ]
+}

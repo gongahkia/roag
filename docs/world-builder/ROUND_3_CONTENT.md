@@ -21,7 +21,8 @@ identity overrides retain these corrections without rewriting canonical artwork.
 | Wildlife and planting | 22 | Complete |
 | Civic landmarks | 5 | Complete |
 | Market produce displays | 8 | Complete |
-| Food and regional art | 17 | Pending |
+| Inn provisions | 11 | Complete |
+| Food and regional art | 6 | Pending |
 
 ## Shared interiors
 
@@ -36,7 +37,7 @@ These rooms are views of existing venues, with their existing jobs and visitor
 rules. Furnishings do not create new inventories, production, residents, bonuses
 or income. In particular, a full chest is an authored furnishing, not a live
 stock meter. No recipe, farm product, new species behaviour or landmark mechanic
-is claimed by this slice. The remaining 71 selections still require implementation.
+is claimed by this slice. The remaining 60 selections still require implementation.
 
 The original home layouts, resident identities, construction rules and save
 schema remain unchanged. The two-mode test compares exact encoded state and
@@ -215,3 +216,11 @@ tick before/after outcomes are byte-identical. Survival and Creative release
 browser checks cover all 29 shared-room labels, Escape, unchanged paused saves
 and exact reload. [Evidence](evidence/round-03-market-produce.json) records the
 commands, source preservation, screenshots and verification limits.
+
+## Inn provisions
+
+Eleven native Inn provision displays; no stock, recipe, production or trade changes.
+
+Batch 7 retains existing furnishings and separate actor cells. Source/room tests,
+analysis and Survival/Creative release-browser checks pass, including exact saves
+and reload. [Evidence](evidence/round-03-inn-provisions.json) records scope and limits.

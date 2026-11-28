@@ -12,25 +12,16 @@ The owner supplied mouse, dolphin/fish, elephant, hornet, butterfly and windmill
 identity corrections, stored in picker overrides. The two windmills were not
 selected and are excluded from implementation.
 
-Round 3 now integrates **75 of 146 selections**. Batches 1–5 add shared interiors,
-living habitats, work-tool stances, working craft stalls and five civic venues.
-Batch 6 adds eight selected produce drawings to native Market interiors:
-mushroom, carrot, apple, cherries, pumpkin, pear, cabbage and strawberry.
-They are authored provision displays, not new inventories, recipes or stock
-meters. Existing furnishings, jobs, trade and accounting remain unchanged.
-All prior frame records and actor atlas remain unchanged; both 1,200-tick
-before/after outcomes are byte-identical. All 428 tests, analysis, formatting,
-assets/storage and Survival/Creative browser checks pass. The Sudo-disabled
-local release is updated. See [evidence/round-03-market-produce.json](evidence/round-03-market-produce.json).
-All 161 earlier selected bindings remain integrated.
+Round 3 now integrates **86 of 146 selections**. Batches 1–6 are documented in
+[ROUND_3_CONTENT.md](ROUND_3_CONTENT.md). Batch 7: Eleven native Inn provision displays; no stock, recipe, production or trade changes.
+Targeted source/room tests, static analysis and both mode release-browser checks
+pass. Existing economic and world-generation behaviour is preserved by design;
+full-suite and matched replay verification will follow the final batch.
+See [evidence/round-03-inn-provisions.json](evidence/round-03-inn-provisions.json).
 
-**71 Round 3 selections remain pending**: 54 other resident stances and 17 food
-and regional-art selections. Do not infer animation ordering or combat mechanics
-from unknown held props. Camp/terrain drawings remain geography scope; no desert
-biome exists. Continue from [ROUND_3_CONTENT.md](ROUND_3_CONTENT.md) and
-[sprite-selections/round-03-plan.json](sprite-selections/round-03-plan.json),
-not the unused catalogue or unselected recommendations. The owner wants batches;
-this turn completed the eight Market provision displays.
+**60 selections remain pending**. Continue implementing the accepted ledger;
+never treat unused catalogue entries as approved. The owner now authorises all
+remaining accepted sprites and atomic local Git commits. No deployment is authorised.
 
 The old picker server was cancelled by the T3 restart; do not restart it writing
 to the accepted `round-03.json`. Keep any later review shortlist separate.

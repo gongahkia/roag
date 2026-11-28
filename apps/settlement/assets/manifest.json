@@ -3,6 +3,182 @@
   "source_sha256": "f5d927e5e9877a3c088bc488aa64d50f85ce09fd73ded3c1fd25ad715b3ac617",
   "extraction": "RGB <= 8 keyed transparent; source pixels otherwise retained. Renderer applies semantic tint.",
   "frames": {
+    "inn-cheese": {
+      "id": "urizen-onebit-r17-c007",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        92,
+        222,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/inn-cheese.png",
+      "sha256": "e112a05bf4932f5fe03bc59d46fa04283e69520e08190fb8d4ea422da85964e6"
+    },
+    "inn-meat": {
+      "id": "urizen-onebit-r17-c001",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        14,
+        222,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/inn-meat.png",
+      "sha256": "3b84ffbd4f9350cfe218f26c1fc9ef58700f6a954674e61b63c1e650a746faa8"
+    },
+    "inn-egg": {
+      "id": "urizen-onebit-r17-c008",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        105,
+        222,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/inn-egg.png",
+      "sha256": "2722a3a5976df32eeab9b72d4b09138bcb98fbe7909b1dac44dd0284cd5e7638"
+    },
+    "inn-acorn": {
+      "id": "urizen-onebit-r17-c013",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        170,
+        222,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/inn-acorn.png",
+      "sha256": "9b60d7d3ce960229494c1f000886c2116599a2f3c71a2ada568d8e04c0e7f040"
+    },
+    "inn-shrimp": {
+      "id": "urizen-onebit-r18-c014",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        183,
+        235,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/inn-shrimp.png",
+      "sha256": "704d6a1ea9a748d44517d8f594d3c8ad8a10049b330cc9cb74df34d7640a4635"
+    },
+    "inn-banana": {
+      "id": "urizen-onebit-r17-c019",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        248,
+        222,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/inn-banana.png",
+      "sha256": "377a071af5044cd9e4899ca2cdd9ba60a20d12a0cd04356a3cb2944524d6bae9"
+    },
+    "inn-soup": {
+      "id": "urizen-onebit-r19-c003",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        40,
+        248,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/inn-soup.png",
+      "sha256": "f76d9272abe69d726983a1717591d2a08b3af333dc489374fd41297f318c2692"
+    },
+    "inn-rice": {
+      "id": "urizen-onebit-r18-c015",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        196,
+        235,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/inn-rice.png",
+      "sha256": "959c3dc3cb7d622813cd79b1d0430002eac94748d51ce96389dfe5f604342d19"
+    },
+    "inn-stew": {
+      "id": "urizen-onebit-r19-c004",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        53,
+        248,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/inn-stew.png",
+      "sha256": "64d4af8cdecc642850612cb98cffd8d31e011d927676ed61fdf3549731c34b7f"
+    },
+    "inn-cookie": {
+      "id": "urizen-onebit-r19-c005",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        248,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/inn-cookie.png",
+      "sha256": "9bb12b92654f9ba251d2ce91e674c28f455edb0567668eb1b796ed9337da212f"
+    },
+    "inn-milk": {
+      "id": "urizen-onebit-r20-c000",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        261,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/inn-milk.png",
+      "sha256": "6992b357b1e0e9e9d106112ddb9042dc92014cf7636902b2fa9c8c58d7be32bb"
+    },
     "firehouse": {
       "id": "urizen-onebit-r06-c053",
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",

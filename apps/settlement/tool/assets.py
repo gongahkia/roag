@@ -12,6 +12,18 @@ from asset_catalog import Png, encode_rgba_png
 APP = ROOT / 'apps/settlement'
 SOURCE = 'assets/urizen/urizen_onebit_tileset__v2d0.png'
 FRAMES = {
+    'inn-cheese': (17, 7),
+    'inn-meat': (17, 1),
+    'inn-egg': (17, 8),
+    'inn-acorn': (17, 13),
+    'inn-shrimp': (18, 14),
+    'inn-banana': (17, 19),
+    'inn-soup': (19, 3),
+    'inn-rice': (18, 15),
+    'inn-stew': (19, 4),
+    'inn-cookie': (19, 5),
+    'inn-milk': (20, 0),
+
     'firehouse': (6,53), 'watchpost': (5,27), 'refuge-gate': (5,30), 'inn': (33,3), 'flame': (42,0), 'rabbit': (16,3),
     'grass0': (5, 15), 'grass1': (5, 16), 'dirt': (5, 1),
     'oak': (8, 1), 'vegetables': (24, 5),

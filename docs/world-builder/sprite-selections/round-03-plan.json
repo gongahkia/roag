@@ -1233,10 +1233,13 @@
       ],
       "group": "Food, farming & kitchens",
       "idea": "Proposal: turn dairy output into a distinct kitchen or market product.",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "high",
       "rgbaSha256": "209c40a79fd146aaf519ce4b92da8cb439f32a41eae056ea82f86e5c49c09c34",
-      "slice": "food-crafts-landmarks"
+      "slice": "inn-provisions",
+      "batch": 7,
+      "binding": "inn-cheese",
+      "use": "Authored native Inn provision display; no stock, recipe or income change."
     },
     {
       "id": "urizen-onebit-r17-c001",
@@ -1250,10 +1253,13 @@
       ],
       "group": "Food, farming & kitchens",
       "idea": "Proposal: a visible husbandry product and kitchen ingredient with accounted stock.",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "high",
       "rgbaSha256": "d0bca487f4afb9a028aced10fd47374dfc515677cce81ce60d83ef507e679c0b",
-      "slice": "food-crafts-landmarks"
+      "slice": "inn-provisions",
+      "batch": 7,
+      "binding": "inn-meat",
+      "use": "Authored native Inn provision display; no stock, recipe or income change."
     },
     {
       "id": "urizen-onebit-r17-c008",
@@ -1267,10 +1273,13 @@
       ],
       "group": "Food, farming & kitchens",
       "idea": "Proposal: make coop output visible in the pantry and food economy.",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "high",
       "rgbaSha256": "1392ca16696345c79daf2c24e376c84e5ab3fcc2e5a9f3774b285b6042396d89",
-      "slice": "food-crafts-landmarks"
+      "slice": "inn-provisions",
+      "batch": 7,
+      "binding": "inn-egg",
+      "use": "Authored native Inn provision display; no stock, recipe or income change."
     },
     {
       "id": "urizen-onebit-r17-c002",
@@ -1344,10 +1353,13 @@
       ],
       "group": "Food, farming & kitchens",
       "idea": "Proposal: woodland forage and a visible forest resource.",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "5879a74506817c5e739a86b1443b47590ac0eead861c6e57b773da60cf0b85ba",
-      "slice": "food-crafts-landmarks"
+      "slice": "inn-provisions",
+      "batch": 7,
+      "binding": "inn-acorn",
+      "use": "Authored native Inn provision display; no stock, recipe or income change."
     },
     {
       "id": "urizen-onebit-r17-c006",
@@ -1401,10 +1413,13 @@
       ],
       "group": "Food, farming & kitchens",
       "idea": "Proposal: shallow-water gathering distinct from existing fishing work.",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "20b6367671c9dc166db44ce4806340495848ef25360dfb51633eba9b8fb77ddc",
-      "slice": "food-crafts-landmarks"
+      "slice": "inn-provisions",
+      "batch": 7,
+      "binding": "inn-shrimp",
+      "use": "Authored native Inn provision display; no stock, recipe or income change."
     },
     {
       "id": "urizen-onebit-r18-c009",
@@ -1458,10 +1473,13 @@
       ],
       "group": "Food, farming & kitchens",
       "idea": "Proposal: warm-biome produce tied to palm habitats and regional trade.",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "55de60b4c823cbf03676e0701831e63cb531157691d95033b1bd7e98507b784f",
-      "slice": "food-crafts-landmarks"
+      "slice": "inn-provisions",
+      "batch": 7,
+      "binding": "inn-banana",
+      "use": "Authored native Inn provision display; no stock, recipe or income change."
     },
     {
       "id": "urizen-onebit-r19-c003",
@@ -1475,10 +1493,13 @@
       ],
       "group": "Food, farming & kitchens",
       "idea": "Proposal: a basic cooked meal made from gathered and farmed ingredients.",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "519b153d436c11707d3775f8efe48d3bcfea80c8d9ef04e87649060097052039",
-      "slice": "food-crafts-landmarks"
+      "slice": "inn-provisions",
+      "batch": 7,
+      "binding": "inn-soup",
+      "use": "Authored native Inn provision display; no stock, recipe or income change."
     },
     {
       "id": "urizen-onebit-r18-c015",
@@ -1492,10 +1513,13 @@
       ],
       "group": "Food, farming & kitchens",
       "idea": "Proposal: a prepared meal in an inn or communal kitchen.",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "2bb0331705394a930eaaa47f8b3f39490534b11a256fab7ca64b9e2998ec6586",
-      "slice": "food-crafts-landmarks"
+      "slice": "inn-provisions",
+      "batch": 7,
+      "binding": "inn-rice",
+      "use": "Authored native Inn provision display; no stock, recipe or income change."
     },
     {
       "id": "urizen-onebit-r19-c004",
@@ -1509,10 +1533,13 @@
       ],
       "group": "Food, farming & kitchens",
       "idea": "Proposal: a richer communal meal using husbandry and vegetable output.",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "11b321ff5217f40c09dc83f5d10d9043ba2a02515747d5bd3d4f5e3fc7a943a3",
-      "slice": "food-crafts-landmarks"
+      "slice": "inn-provisions",
+      "batch": 7,
+      "binding": "inn-stew",
+      "use": "Authored native Inn provision display; no stock, recipe or income change."
     },
     {
       "id": "urizen-onebit-r19-c005",
@@ -1526,10 +1553,13 @@
       ],
       "group": "Food, farming & kitchens",
       "idea": "Proposal: bakery goods for trade and resident leisure visits.",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "low",
       "rgbaSha256": "6c0e3774826d0505172c65aea26ea0e1eb7537903f1f996dd4f2555c7f2087af",
-      "slice": "food-crafts-landmarks"
+      "slice": "inn-provisions",
+      "batch": 7,
+      "binding": "inn-cookie",
+      "use": "Authored native Inn provision display; no stock, recipe or income change."
     },
     {
       "id": "urizen-onebit-r20-c000",
@@ -1543,10 +1573,13 @@
       ],
       "group": "Food, farming & kitchens",
       "idea": "Proposal: a visible dairy product connecting existing cattle to kitchen work.",
-      "status": "pending",
+      "status": "implemented",
       "identityConfidence": "high",
       "rgbaSha256": "9845dc152ae616a86cd93bf8ebea18d93fea3e471a715992a6c501035e92f69e",
-      "slice": "food-crafts-landmarks"
+      "slice": "inn-provisions",
+      "batch": 7,
+      "binding": "inn-milk",
+      "use": "Authored native Inn provision display; no stock, recipe or income change."
     },
     {
       "id": "urizen-onebit-r47-c001",
