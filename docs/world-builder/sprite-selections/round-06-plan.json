@@ -1,8 +1,8 @@
 {
   "round": 6,
   "approved": 93,
-  "implemented": 0,
-  "pending": 93,
+  "implemented": 25,
+  "pending": 68,
   "approval": "Owner approved all 93 candidates in this session.",
   "sprites": [
     {
@@ -16,11 +16,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "floor / sand",
-      "rgbaSha256": "9bc0b155e47f888fc60ab95be93cf992bb5e9d8c39bd561b956407aa24e405b3"
+      "rgbaSha256": "9bc0b155e47f888fc60ab95be93cf992bb5e9d8c39bd561b956407aa24e405b3",
+      "binding": "region-r05-c002"
     },
     {
       "id": "urizen-onebit-r05-c009",
@@ -33,11 +34,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "floor / rocks",
-      "rgbaSha256": "1579985a4a3bf40770fd2a104f25635e44a22d66e815d8411ea4548132db6fb6"
+      "rgbaSha256": "1579985a4a3bf40770fd2a104f25635e44a22d66e815d8411ea4548132db6fb6",
+      "binding": "region-r05-c009"
     },
     {
       "id": "urizen-onebit-r05-c014",
@@ -50,11 +52,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "floor / stones",
-      "rgbaSha256": "e71777800a5376c9beeac4f6c7ba4c6ef5cc801dfaec02052e4fe99cdea41454"
+      "rgbaSha256": "e71777800a5376c9beeac4f6c7ba4c6ef5cc801dfaec02052e4fe99cdea41454",
+      "binding": "region-r05-c014"
     },
     {
       "id": "urizen-onebit-r05-c017",
@@ -67,11 +70,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "floor / grit",
-      "rgbaSha256": "248368f82c75b4a9376dd6f2d4c188bf8ad2eeb913a3e8baccfaabcda28ddc1c"
+      "rgbaSha256": "248368f82c75b4a9376dd6f2d4c188bf8ad2eeb913a3e8baccfaabcda28ddc1c",
+      "binding": "region-r05-c017"
     },
     {
       "id": "urizen-onebit-r05-c018",
@@ -84,11 +88,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "floor / glacier; index=0",
-      "rgbaSha256": "bb693e42d35b075e84d8fdc2cde461b4c99c05c4652531d0d8514206a42198f7"
+      "rgbaSha256": "bb693e42d35b075e84d8fdc2cde461b4c99c05c4652531d0d8514206a42198f7",
+      "binding": "region-r05-c018"
     },
     {
       "id": "urizen-onebit-r05-c019",
@@ -101,11 +106,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "floor / glacier; index=1",
-      "rgbaSha256": "be57c69ef5b47c5aff3a00401e1c44dada71de96eb0428165352b355036ba001"
+      "rgbaSha256": "be57c69ef5b47c5aff3a00401e1c44dada71de96eb0428165352b355036ba001",
+      "binding": "region-r05-c019"
     },
     {
       "id": "urizen-onebit-r05-c020",
@@ -118,11 +124,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "floor / boulders",
-      "rgbaSha256": "2f62b3d35e85919a340209af687385f3c94fa28f727b54c3d5950e505bc6263b"
+      "rgbaSha256": "2f62b3d35e85919a340209af687385f3c94fa28f727b54c3d5950e505bc6263b",
+      "binding": "region-r05-c020"
     },
     {
       "id": "urizen-onebit-r34-c000",
@@ -135,11 +142,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "overworld / forest; index=0",
-      "rgbaSha256": "6540b74e70f1d310ca2e35d490fb35bd8e5b5a2755993546f4f5406002645b19"
+      "rgbaSha256": "6540b74e70f1d310ca2e35d490fb35bd8e5b5a2755993546f4f5406002645b19",
+      "binding": "region-r34-c000"
     },
     {
       "id": "urizen-onebit-r34-c001",
@@ -152,11 +160,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "overworld / forest; index=1",
-      "rgbaSha256": "5041a0e7099e79ba9b913766ee7a2ebed47f861b5a6af2f74ba832e6d04f957d"
+      "rgbaSha256": "5041a0e7099e79ba9b913766ee7a2ebed47f861b5a6af2f74ba832e6d04f957d",
+      "binding": "region-r34-c001"
     },
     {
       "id": "urizen-onebit-r34-c002",
@@ -169,11 +178,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "overworld / forest / boreal; index=0",
-      "rgbaSha256": "d427ff81632e6e1a89be4a69ad2a08409c3a49af4c4a16d1bd663227fc08c295"
+      "rgbaSha256": "d427ff81632e6e1a89be4a69ad2a08409c3a49af4c4a16d1bd663227fc08c295",
+      "binding": "region-r34-c002"
     },
     {
       "id": "urizen-onebit-r34-c003",
@@ -186,11 +196,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "overworld / forest / boreal; index=1",
-      "rgbaSha256": "52dcf3f77cab3942efdc47971c6a93a1db56dda11ca0892f88b14de7ca1bae0a"
+      "rgbaSha256": "52dcf3f77cab3942efdc47971c6a93a1db56dda11ca0892f88b14de7ca1bae0a",
+      "binding": "region-r34-c003"
     },
     {
       "id": "urizen-onebit-r34-c004",
@@ -203,11 +214,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "overworld / jungle",
-      "rgbaSha256": "f93071311e2a5933a510c9c14d23f1ac880a1419814a4fa51dd4dea00b70138a"
+      "rgbaSha256": "f93071311e2a5933a510c9c14d23f1ac880a1419814a4fa51dd4dea00b70138a",
+      "binding": "region-r34-c004"
     },
     {
       "id": "urizen-onebit-r34-c005",
@@ -220,11 +232,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "overworld / savannah",
-      "rgbaSha256": "472bbfd4db6c88c4ff2a2f5d2cfe84504a6e92a6eef83fdc0432f68414c1e099"
+      "rgbaSha256": "472bbfd4db6c88c4ff2a2f5d2cfe84504a6e92a6eef83fdc0432f68414c1e099",
+      "binding": "region-r34-c005"
     },
     {
       "id": "urizen-onebit-r34-c006",
@@ -237,11 +250,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "overworld / steppe",
-      "rgbaSha256": "9a68bf14e60fe8adcac8fa5c57138e07d2226a34d6803b1e6d18e0fc25cbddf2"
+      "rgbaSha256": "9a68bf14e60fe8adcac8fa5c57138e07d2226a34d6803b1e6d18e0fc25cbddf2",
+      "binding": "region-r34-c006"
     },
     {
       "id": "urizen-onebit-r34-c007",
@@ -254,11 +268,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "overworld / shrubland",
-      "rgbaSha256": "f4864ff6568bf66e5c04770ecac0dcf72b7d3341862a4d380b068ece3228563f"
+      "rgbaSha256": "f4864ff6568bf66e5c04770ecac0dcf72b7d3341862a4d380b068ece3228563f",
+      "binding": "region-r34-c007"
     },
     {
       "id": "urizen-onebit-r34-c010",
@@ -271,11 +286,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "overworld / forest / dead",
-      "rgbaSha256": "475f1fa19472003ef2b5a16281d4f088acca5d3564843f3ae8c5ba29c16d4d79"
+      "rgbaSha256": "475f1fa19472003ef2b5a16281d4f088acca5d3564843f3ae8c5ba29c16d4d79",
+      "binding": "region-r34-c010"
     },
     {
       "id": "urizen-onebit-r34-c014",
@@ -288,11 +304,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "overworld / hills; index=0",
-      "rgbaSha256": "d03988b9d6ca61d5334a2d8c5b3e43ec2887b5edb41917eeebf4d3129cf1606e"
+      "rgbaSha256": "d03988b9d6ca61d5334a2d8c5b3e43ec2887b5edb41917eeebf4d3129cf1606e",
+      "binding": "region-r34-c014"
     },
     {
       "id": "urizen-onebit-r34-c015",
@@ -305,11 +322,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "overworld / mountain",
-      "rgbaSha256": "8ab6676a09711ed88d83a4bc096b63d90a5ee4904f04c6c3c28f2cb410981f98"
+      "rgbaSha256": "8ab6676a09711ed88d83a4bc096b63d90a5ee4904f04c6c3c28f2cb410981f98",
+      "binding": "region-r34-c015"
     },
     {
       "id": "urizen-onebit-r34-c017",
@@ -322,11 +340,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "overworld / pinnacle",
-      "rgbaSha256": "e42b06fe22a0b644bb93862d7dc975c85908391e885fe5773276a3efc2eca5cf"
+      "rgbaSha256": "e42b06fe22a0b644bb93862d7dc975c85908391e885fe5773276a3efc2eca5cf",
+      "binding": "region-r34-c017"
     },
     {
       "id": "urizen-onebit-r34-c019",
@@ -339,11 +358,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "overworld / dune",
-      "rgbaSha256": "01aa8db8f7e5a106d53f2ac4b1182b5ec689195af840c4b4cd51b05a1da3300f"
+      "rgbaSha256": "01aa8db8f7e5a106d53f2ac4b1182b5ec689195af840c4b4cd51b05a1da3300f",
+      "binding": "region-r34-c019"
     },
     {
       "id": "urizen-onebit-r12-c000",
@@ -356,11 +376,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "river; orientation=V",
-      "rgbaSha256": "66d97b0fd8a31196a74a2470687bd400826ff67ba0258f9cb42bb8ea6d1c9be0"
+      "rgbaSha256": "66d97b0fd8a31196a74a2470687bd400826ff67ba0258f9cb42bb8ea6d1c9be0",
+      "binding": "region-r12-c000"
     },
     {
       "id": "urizen-onebit-r12-c002",
@@ -373,11 +394,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "river; orientation=DL",
-      "rgbaSha256": "37e2c1719116f3195d506b3f95a0a422e7b7916f88dd2fcb50facfe3eabe8dcf"
+      "rgbaSha256": "37e2c1719116f3195d506b3f95a0a422e7b7916f88dd2fcb50facfe3eabe8dcf",
+      "binding": "region-r12-c002"
     },
     {
       "id": "urizen-onebit-r12-c003",
@@ -390,11 +412,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "river; orientation=UL",
-      "rgbaSha256": "7496f2dbd7f73a31f076b7fabf348cbdfa1ae0a16c5e24f3818f6998c18c9f55"
+      "rgbaSha256": "7496f2dbd7f73a31f076b7fabf348cbdfa1ae0a16c5e24f3818f6998c18c9f55",
+      "binding": "region-r12-c003"
     },
     {
       "id": "urizen-onebit-r12-c004",
@@ -407,11 +430,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "river; orientation=RD",
-      "rgbaSha256": "a48d1a24d53b48d9c56c51b801e9f113371b065c58b4534b6a8f1ff2cd071829"
+      "rgbaSha256": "a48d1a24d53b48d9c56c51b801e9f113371b065c58b4534b6a8f1ff2cd071829",
+      "binding": "region-r12-c004"
     },
     {
       "id": "urizen-onebit-r12-c005",
@@ -424,11 +448,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Wild regions and biome identity",
       "displayName": "river; orientation=UR",
-      "rgbaSha256": "5b1be035abe68e4f651a493c16882ef74dbd5fc21de4a2604f7ae4e0c382905a"
+      "rgbaSha256": "5b1be035abe68e4f651a493c16882ef74dbd5fc21de4a2604f7ae4e0c382905a",
+      "binding": "region-r12-c005"
     },
     {
       "id": "urizen-onebit-r02-c052",

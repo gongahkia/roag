@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'region.dart';
 import 'rules.dart';
 import 'model.dart';
+import 'biome_art.dart';
 import 'local_development.dart';
 
 String _siteLabel(RegionalSite site) => site.id == RegionalCommerce.offshoreSite
@@ -733,17 +734,6 @@ class _RegionalPainter extends CustomPainter {
       (s) => region.discovered.contains(s.id),
     )) {
       final centre = at(site, size);
-      final frame = switch (site.environment) {
-        EnvironmentPreset.pineUplands || EnvironmentPreset.tundra => 'spruce',
-        EnvironmentPreset.woodlands || EnvironmentPreset.deepForest => 'oak',
-        EnvironmentPreset.river ||
-        EnvironmentPreset.wetlands ||
-        EnvironmentPreset.saltCoast => 'water',
-        EnvironmentPreset.caverns ||
-        EnvironmentPreset.highlands ||
-        EnvironmentPreset.frontier => 'boulder',
-        _ => 'vegetables',
-      };
       for (var dy = -2; dy <= 2; dy++) {
         for (var dx = -3; dx <= 3; dx++) {
           if (dx.abs() + dy.abs() > 4 ||
@@ -757,10 +747,18 @@ class _RegionalPainter extends CustomPainter {
                   0) {
             continue;
           }
+          final frame = BiomeArt.overview(
+            site.environment,
+            variation(
+              seedNumber(region.geography.seedText),
+              Cell(site.x + dx, site.y + dy),
+              7104,
+            ),
+          );
           art[frame]?.render(
             canvas,
             position: Vector2(centre.dx + dx * 18 - 8, centre.dy + dy * 18 - 8),
-            size: Vector2.all(16),
+            size: Vector2.all(12),
             overridePaint: Paint()
               ..filterQuality = FilterQuality.none
               ..colorFilter = ColorFilter.mode(

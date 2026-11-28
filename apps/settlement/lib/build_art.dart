@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flame/components.dart';
 
 import 'model.dart';
+import 'biome_art.dart';
 import 'appearance.dart';
 import 'climate.dart';
 import 'housing_appearance.dart';
@@ -224,7 +225,7 @@ class BuildArt {
       );
       frame(
         canvas,
-        glacier ? 'glacier' : 'arctic-ground',
+        glacier ? BiomeArt.ground(scene, c)! : 'arctic-ground',
         c,
         glacier ? const Color(0xff95acb8) : const Color(0xff9aa9a8),
       );
@@ -268,9 +269,10 @@ class BuildArt {
           variation(scene.seed, c, 761) % 9 < 2;
       frame(
         canvas,
-        lily ? 'shore-waterlily' : 'water',
+        lily ? 'shore-waterlily' : (BiomeArt.river(scene, c)?.$1 ?? 'water'),
         c,
         lily ? const Color(0xff94bba0) : const Color(0xff3b6670),
+        quarterTurns: lily ? 0 : (BiomeArt.river(scene, c)?.$2 ?? 0),
       );
       // stepped shore edges are compositions, not invented source atlas masks.
       for (final n in c.neighbours) {
@@ -301,7 +303,7 @@ class BuildArt {
       }
       frame(
         canvas,
-        'grass${lot.grass}',
+        BiomeArt.ground(scene, c) ?? 'grass${lot.grass}',
         c,
         wet
             ? const Color(0xff647462)
@@ -333,7 +335,12 @@ class BuildArt {
         }
       }
       if (lot.terrain == Terrain.rock) {
-        frame(canvas, 'boulder', c, const Color(0xffa0aaa1));
+        frame(
+          canvas,
+          BiomeArt.ground(scene, c) ?? 'boulder',
+          c,
+          const Color(0xffa0aaa1),
+        );
       }
     }
   }

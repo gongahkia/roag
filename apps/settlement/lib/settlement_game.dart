@@ -8,6 +8,7 @@ import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart';
 
 import 'model.dart';
+import 'biome_art.dart';
 import 'residents.dart';
 import 'colony.dart';
 import 'rules.dart';
@@ -141,6 +142,7 @@ class SettlementGame extends FlameGame {
       'boulder',
       'bridge-h',
       'bridge-v',
+      ...BiomeArt.sprites,
       ...BuildArt.commonsSprites,
       ...BuildArt.workSprites,
       ...BuildArt.cultureSprites,
