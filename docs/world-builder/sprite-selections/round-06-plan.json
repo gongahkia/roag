@@ -1,0 +1,1590 @@
+{
+  "round": 6,
+  "approved": 93,
+  "implemented": 0,
+  "pending": 93,
+  "approval": "Owner approved all 93 candidates in this session.",
+  "sprites": [
+    {
+      "id": "urizen-onebit-r05-c002",
+      "name": "floor / sand",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        27,
+        66,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "floor / sand",
+      "rgbaSha256": "9bc0b155e47f888fc60ab95be93cf992bb5e9d8c39bd561b956407aa24e405b3"
+    },
+    {
+      "id": "urizen-onebit-r05-c009",
+      "name": "floor / rocks",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        118,
+        66,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "floor / rocks",
+      "rgbaSha256": "1579985a4a3bf40770fd2a104f25635e44a22d66e815d8411ea4548132db6fb6"
+    },
+    {
+      "id": "urizen-onebit-r05-c014",
+      "name": "floor / stones",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        183,
+        66,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "floor / stones",
+      "rgbaSha256": "e71777800a5376c9beeac4f6c7ba4c6ef5cc801dfaec02052e4fe99cdea41454"
+    },
+    {
+      "id": "urizen-onebit-r05-c017",
+      "name": "floor / grit",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        222,
+        66,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "floor / grit",
+      "rgbaSha256": "248368f82c75b4a9376dd6f2d4c188bf8ad2eeb913a3e8baccfaabcda28ddc1c"
+    },
+    {
+      "id": "urizen-onebit-r05-c018",
+      "name": "floor / glacier; index=0",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        235,
+        66,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "floor / glacier; index=0",
+      "rgbaSha256": "bb693e42d35b075e84d8fdc2cde461b4c99c05c4652531d0d8514206a42198f7"
+    },
+    {
+      "id": "urizen-onebit-r05-c019",
+      "name": "floor / glacier; index=1",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        248,
+        66,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "floor / glacier; index=1",
+      "rgbaSha256": "be57c69ef5b47c5aff3a00401e1c44dada71de96eb0428165352b355036ba001"
+    },
+    {
+      "id": "urizen-onebit-r05-c020",
+      "name": "floor / boulders",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        261,
+        66,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "floor / boulders",
+      "rgbaSha256": "2f62b3d35e85919a340209af687385f3c94fa28f727b54c3d5950e505bc6263b"
+    },
+    {
+      "id": "urizen-onebit-r34-c000",
+      "name": "overworld / forest; index=0",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        1,
+        443,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "overworld / forest; index=0",
+      "rgbaSha256": "6540b74e70f1d310ca2e35d490fb35bd8e5b5a2755993546f4f5406002645b19"
+    },
+    {
+      "id": "urizen-onebit-r34-c001",
+      "name": "overworld / forest; index=1",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        14,
+        443,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "overworld / forest; index=1",
+      "rgbaSha256": "5041a0e7099e79ba9b913766ee7a2ebed47f861b5a6af2f74ba832e6d04f957d"
+    },
+    {
+      "id": "urizen-onebit-r34-c002",
+      "name": "overworld / forest / boreal; index=0",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        27,
+        443,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "overworld / forest / boreal; index=0",
+      "rgbaSha256": "d427ff81632e6e1a89be4a69ad2a08409c3a49af4c4a16d1bd663227fc08c295"
+    },
+    {
+      "id": "urizen-onebit-r34-c003",
+      "name": "overworld / forest / boreal; index=1",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        40,
+        443,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "overworld / forest / boreal; index=1",
+      "rgbaSha256": "52dcf3f77cab3942efdc47971c6a93a1db56dda11ca0892f88b14de7ca1bae0a"
+    },
+    {
+      "id": "urizen-onebit-r34-c004",
+      "name": "overworld / jungle",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        53,
+        443,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "overworld / jungle",
+      "rgbaSha256": "f93071311e2a5933a510c9c14d23f1ac880a1419814a4fa51dd4dea00b70138a"
+    },
+    {
+      "id": "urizen-onebit-r34-c005",
+      "name": "overworld / savannah",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        66,
+        443,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "overworld / savannah",
+      "rgbaSha256": "472bbfd4db6c88c4ff2a2f5d2cfe84504a6e92a6eef83fdc0432f68414c1e099"
+    },
+    {
+      "id": "urizen-onebit-r34-c006",
+      "name": "overworld / steppe",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        79,
+        443,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "overworld / steppe",
+      "rgbaSha256": "9a68bf14e60fe8adcac8fa5c57138e07d2226a34d6803b1e6d18e0fc25cbddf2"
+    },
+    {
+      "id": "urizen-onebit-r34-c007",
+      "name": "overworld / shrubland",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        92,
+        443,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "overworld / shrubland",
+      "rgbaSha256": "f4864ff6568bf66e5c04770ecac0dcf72b7d3341862a4d380b068ece3228563f"
+    },
+    {
+      "id": "urizen-onebit-r34-c010",
+      "name": "overworld / forest / dead",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        131,
+        443,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "overworld / forest / dead",
+      "rgbaSha256": "475f1fa19472003ef2b5a16281d4f088acca5d3564843f3ae8c5ba29c16d4d79"
+    },
+    {
+      "id": "urizen-onebit-r34-c014",
+      "name": "overworld / hills; index=0",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        183,
+        443,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "overworld / hills; index=0",
+      "rgbaSha256": "d03988b9d6ca61d5334a2d8c5b3e43ec2887b5edb41917eeebf4d3129cf1606e"
+    },
+    {
+      "id": "urizen-onebit-r34-c015",
+      "name": "overworld / mountain",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        196,
+        443,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "overworld / mountain",
+      "rgbaSha256": "8ab6676a09711ed88d83a4bc096b63d90a5ee4904f04c6c3c28f2cb410981f98"
+    },
+    {
+      "id": "urizen-onebit-r34-c017",
+      "name": "overworld / pinnacle",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        222,
+        443,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "overworld / pinnacle",
+      "rgbaSha256": "e42b06fe22a0b644bb93862d7dc975c85908391e885fe5773276a3efc2eca5cf"
+    },
+    {
+      "id": "urizen-onebit-r34-c019",
+      "name": "overworld / dune",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        248,
+        443,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "overworld / dune",
+      "rgbaSha256": "01aa8db8f7e5a106d53f2ac4b1182b5ec689195af840c4b4cd51b05a1da3300f"
+    },
+    {
+      "id": "urizen-onebit-r12-c000",
+      "name": "river; orientation=V",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        1,
+        157,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "river; orientation=V",
+      "rgbaSha256": "66d97b0fd8a31196a74a2470687bd400826ff67ba0258f9cb42bb8ea6d1c9be0"
+    },
+    {
+      "id": "urizen-onebit-r12-c002",
+      "name": "river; orientation=DL",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        27,
+        157,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "river; orientation=DL",
+      "rgbaSha256": "37e2c1719116f3195d506b3f95a0a422e7b7916f88dd2fcb50facfe3eabe8dcf"
+    },
+    {
+      "id": "urizen-onebit-r12-c003",
+      "name": "river; orientation=UL",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        40,
+        157,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "river; orientation=UL",
+      "rgbaSha256": "7496f2dbd7f73a31f076b7fabf348cbdfa1ae0a16c5e24f3818f6998c18c9f55"
+    },
+    {
+      "id": "urizen-onebit-r12-c004",
+      "name": "river; orientation=RD",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        53,
+        157,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "river; orientation=RD",
+      "rgbaSha256": "a48d1a24d53b48d9c56c51b801e9f113371b065c58b4534b6a8f1ff2cd071829"
+    },
+    {
+      "id": "urizen-onebit-r12-c005",
+      "name": "river; orientation=UR",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        66,
+        157,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Wild regions and biome identity",
+      "displayName": "river; orientation=UR",
+      "rgbaSha256": "5b1be035abe68e4f651a493c16882ef74dbd5fc21de4a2604f7ae4e0c382905a"
+    },
+    {
+      "id": "urizen-onebit-r02-c052",
+      "name": "railway; orientation=H",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        677,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "railway; orientation=H",
+      "rgbaSha256": "616e58abd20c1f97dc9922c8bb7325d5cbf77889e7193f3a20fd6141c06ec676"
+    },
+    {
+      "id": "urizen-onebit-r02-c053",
+      "name": "railway; orientation=V",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        690,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "railway; orientation=V",
+      "rgbaSha256": "4b54d587dc6311a05e3e50ec02a394156aa119942205b9462405ac06d912eb01"
+    },
+    {
+      "id": "urizen-onebit-r02-c054",
+      "name": "railway; orientation=D",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        703,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "railway; orientation=D",
+      "rgbaSha256": "6b560496a93e32a7023365006edaa127ac023f0ba00e6286260eb550621c6fde"
+    },
+    {
+      "id": "urizen-onebit-r02-c055",
+      "name": "railway; orientation=R",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        716,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "railway; orientation=R",
+      "rgbaSha256": "e75e8493665f2faade5cd1628830abbfef349ba94eeb2f3c7fecd29fe0235aab"
+    },
+    {
+      "id": "urizen-onebit-r02-c056",
+      "name": "railway; orientation=U",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        729,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "railway; orientation=U",
+      "rgbaSha256": "02260011f5cdacfd693d634b558b36b40bd80ff5f1634c6a65c600f3b81459e5"
+    },
+    {
+      "id": "urizen-onebit-r02-c057",
+      "name": "railway; orientation=L",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        742,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "railway; orientation=L",
+      "rgbaSha256": "45dff2c1aa53546b1aeec767d7123a105338bc1b7b25fbd7198f5bac15590ac1"
+    },
+    {
+      "id": "urizen-onebit-r02-c058",
+      "name": "railway; orientation=DL",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        755,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "railway; orientation=DL",
+      "rgbaSha256": "d4c89aae0f4ac416f17df26b2f094c292d8590a44227ea72dfe61bb625a70695"
+    },
+    {
+      "id": "urizen-onebit-r02-c059",
+      "name": "railway; orientation=UL",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        768,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "railway; orientation=UL",
+      "rgbaSha256": "4d3eddf1962a052fe54b76f01b69c9358e4386358d65abb363ea216d74d6dfcc"
+    },
+    {
+      "id": "urizen-onebit-r02-c060",
+      "name": "railway; orientation=RD",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        781,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "railway; orientation=RD",
+      "rgbaSha256": "677c5e6247be4067e90815d0cfa132264bcb40752657bd8d3f6e26520c444b5a"
+    },
+    {
+      "id": "urizen-onebit-r02-c061",
+      "name": "railway; orientation=UR",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        794,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "railway; orientation=UR",
+      "rgbaSha256": "0d0ee63b44d788936e854c9855053161853b515dae13e540678682ae1803bec3"
+    },
+    {
+      "id": "urizen-onebit-r02-c062",
+      "name": "railway; orientation=C",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        807,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "railway; orientation=C",
+      "rgbaSha256": "65d20866793170f3fcb161a38e088d409259bdfa7675eefd7f16922d9cc694ca"
+    },
+    {
+      "id": "urizen-onebit-r02-c063",
+      "name": "railway; orientation=RDL",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        820,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "railway; orientation=RDL",
+      "rgbaSha256": "7ff33ce709f96f9943195376f71214ee56d29f05e42671650faafa45be332656"
+    },
+    {
+      "id": "urizen-onebit-r02-c064",
+      "name": "railway; orientation=UDL",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        833,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "railway; orientation=UDL",
+      "rgbaSha256": "d92112ebe068216c6a3324811e2a59b07a7a4eccd483f9e2e39f115a64382f6e"
+    },
+    {
+      "id": "urizen-onebit-r02-c065",
+      "name": "railway; orientation=URD",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        846,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "railway; orientation=URD",
+      "rgbaSha256": "755e7fde3ebe570589226931c25f809c42f00c49a6c334d3c73fca1bf5898ad4"
+    },
+    {
+      "id": "urizen-onebit-r02-c066",
+      "name": "railway; orientation=URL",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        859,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "railway; orientation=URL",
+      "rgbaSha256": "aebcac615436a6c5597668b5a331c683438e88162d60defb5f808b4d6043fbf7"
+    },
+    {
+      "id": "urizen-onebit-r02-c067",
+      "name": "railway / cart; orientation=H",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        872,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "railway / cart; orientation=H",
+      "rgbaSha256": "4cd449567515b8984a3ebef7624d39adfda0d05324f190f955299b2cd4e7a317"
+    },
+    {
+      "id": "urizen-onebit-r02-c068",
+      "name": "railway / cart; orientation=V",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        885,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "railway / cart; orientation=V",
+      "rgbaSha256": "f99eccefc577664b8fcdc4eac1cc0ba4c5544a1b11f2c2f2a2bd4dc3650aa13b"
+    },
+    {
+      "id": "urizen-onebit-r02-c069",
+      "name": "railway / station",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        898,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "railway / station",
+      "rgbaSha256": "1bfeec53756172eebb5c013d76a5aba34cd39cace3ea064b114df049a378f20b"
+    },
+    {
+      "id": "urizen-onebit-r13-c000",
+      "name": "wall / cave; index=0",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        1,
+        170,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "wall / cave; index=0",
+      "rgbaSha256": "e04134de15daf88112a9e0c344a86a959f9516a01e2fab85994dcab24f74e443"
+    },
+    {
+      "id": "urizen-onebit-r13-c001",
+      "name": "wall / cave; index=1",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        14,
+        170,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "wall / cave; index=1",
+      "rgbaSha256": "3297784c17e301eeedf48c3a3eb7be3f6c6a563114d462f32d38b4a3a5951a3b"
+    },
+    {
+      "id": "urizen-onebit-r13-c002",
+      "name": "wall / cave; index=2",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        27,
+        170,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "wall / cave; index=2",
+      "rgbaSha256": "f555f96e3bff6a4ffddaa959a653a477528e3eb0125ca5c1820051daa249524b"
+    },
+    {
+      "id": "urizen-onebit-r13-c003",
+      "name": "wall / cave; index=3",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        40,
+        170,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "wall / cave; index=3",
+      "rgbaSha256": "8a440489e32f27577ae9b6f4b152d6a5e1a3f77f2521753c6ed9eabd236e3131"
+    },
+    {
+      "id": "urizen-onebit-r00-c011",
+      "name": "wall / dungeon / rough; index=0",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        144,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "wall / dungeon / rough; index=0",
+      "rgbaSha256": "0d13e78f9e1f724f272e0aacbd15de7269e6cfbaaa78ea2d74ff44c3c287701c"
+    },
+    {
+      "id": "urizen-onebit-r00-c012",
+      "name": "wall / dungeon / rough; index=1",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        157,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "wall / dungeon / rough; index=1",
+      "rgbaSha256": "e58cb5ae617c2139abbc572f0fb2a6b606a3ac6fb82bbfb6338fe43ca0b423a0"
+    },
+    {
+      "id": "urizen-onebit-r00-c013",
+      "name": "wall / dungeon / rough; index=2",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        170,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "wall / dungeon / rough; index=2",
+      "rgbaSha256": "def64681b5f53f1b1aeae04c51720eceb171524210bf4fb2033131007789d342"
+    },
+    {
+      "id": "urizen-onebit-r00-c014",
+      "name": "wall / dungeon / rough; index=3",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        183,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "wall / dungeon / rough; index=3",
+      "rgbaSha256": "b78bd34a32ba45adf8c231881aa636ec4542e07426ed060e817a5620306d72aa"
+    },
+    {
+      "id": "urizen-onebit-r00-c015",
+      "name": "wall / dungeon / rough; index=4",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        196,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "wall / dungeon / rough; index=4",
+      "rgbaSha256": "e115595ef2973feb99e1980cba264715ace815a0bbe3e15d081d34333d8cd93f"
+    },
+    {
+      "id": "urizen-onebit-r05-c004",
+      "name": "floor / flagged; index=0",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        53,
+        66,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "floor / flagged; index=0",
+      "rgbaSha256": "ed1bcce9db67dabe2d05c48935aed1697a370860b11ee5d0c6696c2ca55e5e23"
+    },
+    {
+      "id": "urizen-onebit-r05-c005",
+      "name": "floor / flagged; index=1",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        66,
+        66,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "floor / flagged; index=1",
+      "rgbaSha256": "9ac2a24fa065f3396604127c1a5452fa904fc6eb6ca7affddee550865cf59c5d"
+    },
+    {
+      "id": "urizen-onebit-r05-c006",
+      "name": "floor / flagged; index=2",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        79,
+        66,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "floor / flagged; index=2",
+      "rgbaSha256": "8bade228ead3701bf019a3c62efc6eb3ca50ef7daa612f66d4a0e60923bb1ae7"
+    },
+    {
+      "id": "urizen-onebit-r05-c007",
+      "name": "floor / flagged; index=3",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        92,
+        66,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "floor / flagged; index=3",
+      "rgbaSha256": "1e12219f187f7305edac5d0a2f2b9ffd2365ab2f9b0acbbbfb4681793d6de4fc"
+    },
+    {
+      "id": "urizen-onebit-r05-c010",
+      "name": "floor / cobblestone; index=0",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        131,
+        66,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "floor / cobblestone; index=0",
+      "rgbaSha256": "9b07e8a3e33628444f5c723ea42c1709ebc7058fdccef5fe40dfaae95e8d88e3"
+    },
+    {
+      "id": "urizen-onebit-r05-c011",
+      "name": "floor / cobblestone; index=1",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        144,
+        66,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "floor / cobblestone; index=1",
+      "rgbaSha256": "dc5fa627c493a7a4b67065808c2be62be9c6d284920c939ba1c7659934d1db1f"
+    },
+    {
+      "id": "urizen-onebit-r01-c054",
+      "name": "floor / hatch / nailed",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        703,
+        14,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Cavern industry and mine logistics",
+      "displayName": "floor / hatch / nailed",
+      "rgbaSha256": "835674eb59fa68f439a9b8552161d353192df5f0539d8b51f48a4c0f31ab4b94"
+    },
+    {
+      "id": "urizen-onebit-r26-c006",
+      "name": "Clothing / furniture tile R26 C006",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        79,
+        339,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r26-c006",
+      "rgbaSha256": "9a9a5c56c06051e9f8fdc6e807137aa174967575af44b0b5fdd360a8ff1d8012"
+    },
+    {
+      "id": "urizen-onebit-r26-c007",
+      "name": "Clothing / furniture tile R26 C007",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        92,
+        339,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r26-c007",
+      "rgbaSha256": "5cdb87a25756d7ff9d2bb881ca541e231085fb4ff4e07bd673442ae60d682afb"
+    },
+    {
+      "id": "urizen-onebit-r26-c008",
+      "name": "Clothing / furniture tile R26 C008",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        105,
+        339,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r26-c008",
+      "rgbaSha256": "876d34d12f91b334c937c4fbd7771056e0fff4f3f7be2e6b8fc2689df8362d79"
+    },
+    {
+      "id": "urizen-onebit-r26-c009",
+      "name": "Clothing / furniture tile R26 C009",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        118,
+        339,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r26-c009",
+      "rgbaSha256": "dab4200f418da8827324d2ff67775adced5dcb254d2a754a328eb4fc046b7f54"
+    },
+    {
+      "id": "urizen-onebit-r26-c010",
+      "name": "Clothing / furniture tile R26 C010",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        131,
+        339,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r26-c010",
+      "rgbaSha256": "e26420dc7ce317c72225f4ee8165794505e78201f5858491f863aca66646a381"
+    },
+    {
+      "id": "urizen-onebit-r26-c011",
+      "name": "Clothing / furniture tile R26 C011",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        144,
+        339,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r26-c011",
+      "rgbaSha256": "d5654c8a85449c4cc8ba066d775ebabd87d075fc28b9743e8c2134a20b7750bf"
+    },
+    {
+      "id": "urizen-onebit-r26-c012",
+      "name": "Clothing / furniture tile R26 C012",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        157,
+        339,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r26-c012",
+      "rgbaSha256": "ce4dc36431a14de94e1aab9cc8a2ffc47665bf05cbff89fff9e00ecd0a9d377f"
+    },
+    {
+      "id": "urizen-onebit-r26-c013",
+      "name": "Clothing / furniture tile R26 C013",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        170,
+        339,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r26-c013",
+      "rgbaSha256": "4df72b1c6d7d408163fbb123e3a2a85c4147a9ee4d0f705c6b4d2b6dcf6cdc17"
+    },
+    {
+      "id": "urizen-onebit-r26-c014",
+      "name": "Clothing / furniture tile R26 C014",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        183,
+        339,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r26-c014",
+      "rgbaSha256": "41380608736054f950cf9d29d2b538a1c85cf2130304d040b5ff0feba76b7474"
+    },
+    {
+      "id": "urizen-onebit-r26-c015",
+      "name": "Clothing / furniture tile R26 C015",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        196,
+        339,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r26-c015",
+      "rgbaSha256": "e38609ce4fd57b26aaeca2917b2e5b312bd03f9a908d19bdce3882c35e8c773b"
+    },
+    {
+      "id": "urizen-onebit-r26-c016",
+      "name": "Clothing / furniture tile R26 C016",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        209,
+        339,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r26-c016",
+      "rgbaSha256": "f39e821c553590e6a986739550f7d2df868eed8ed69949b34c0ee79efee23f03"
+    },
+    {
+      "id": "urizen-onebit-r26-c017",
+      "name": "Clothing / furniture tile R26 C017",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        222,
+        339,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r26-c017",
+      "rgbaSha256": "d2533ba7d0cf80dfb0a4d2448f539532bc4720203370714fe53db10b01ba38e4"
+    },
+    {
+      "id": "urizen-onebit-r26-c018",
+      "name": "Clothing / furniture tile R26 C018",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        235,
+        339,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r26-c018",
+      "rgbaSha256": "b88f321f87ecd831aa5c7ffc08a6186b66141b70d459a4dce0d3d82dfb6f9bf4"
+    },
+    {
+      "id": "urizen-onebit-r26-c019",
+      "name": "Clothing / furniture tile R26 C019",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        248,
+        339,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r26-c019",
+      "rgbaSha256": "0c1706456aef0c1510ddda89cc292f0de0ce96b070decdaa2d2f17f443667fc2"
+    },
+    {
+      "id": "urizen-onebit-r26-c020",
+      "name": "Clothing / furniture tile R26 C020",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        261,
+        339,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r26-c020",
+      "rgbaSha256": "7cb74fa69c0eb92f28e72427560b9ad11331c57f544f1d05c7e0de090e80ee68"
+    },
+    {
+      "id": "urizen-onebit-r27-c000",
+      "name": "Clothing / furniture tile R27 C000",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        1,
+        352,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r27-c000",
+      "rgbaSha256": "0f2f11f6c16b914fa653af9a02e545dc8b78e670040b9f271ec3e96c09e9f873"
+    },
+    {
+      "id": "urizen-onebit-r27-c001",
+      "name": "Clothing / furniture tile R27 C001",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        14,
+        352,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r27-c001",
+      "rgbaSha256": "504c89c59b3420c983d06bb71c39e3395b4b2588779264080878206f6d214b7d"
+    },
+    {
+      "id": "urizen-onebit-r27-c002",
+      "name": "Clothing / furniture tile R27 C002",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        27,
+        352,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r27-c002",
+      "rgbaSha256": "cf8225d194074755203e3cdad52ae9f910b82ac882bc4e3a60b29f4b4d450df4"
+    },
+    {
+      "id": "urizen-onebit-r27-c003",
+      "name": "Clothing / furniture tile R27 C003",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        40,
+        352,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r27-c003",
+      "rgbaSha256": "46fc33cf406ab6ba6e36e80eb59559759ec4a14112fc2ea7663a10b793f859a3"
+    },
+    {
+      "id": "urizen-onebit-r27-c004",
+      "name": "Clothing / furniture tile R27 C004",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        53,
+        352,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r27-c004",
+      "rgbaSha256": "5c9d1ac75c929dcb74a6f92b63f67accdb9ff1ecdecd31bdfe606adf6306668c"
+    },
+    {
+      "id": "urizen-onebit-r27-c005",
+      "name": "Clothing / furniture tile R27 C005",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        66,
+        352,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r27-c005",
+      "rgbaSha256": "3da9d4c10ad4746aa544976e04ef86cebf4b02fd877192a915246461a70f1856"
+    },
+    {
+      "id": "urizen-onebit-r27-c006",
+      "name": "Clothing / furniture tile R27 C006",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        79,
+        352,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r27-c006",
+      "rgbaSha256": "a516eaac2ef0f10330d3db187d4e73b84e32116a8e35de30bfd1c29757ba87ac"
+    },
+    {
+      "id": "urizen-onebit-r27-c007",
+      "name": "Clothing / furniture tile R27 C007",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        92,
+        352,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r27-c007",
+      "rgbaSha256": "167588a789263bb58d9401e4ee25298edc92e05bdc20a250b38bb70807438f9c"
+    },
+    {
+      "id": "urizen-onebit-r27-c008",
+      "name": "Clothing / furniture tile R27 C008",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        105,
+        352,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r27-c008",
+      "rgbaSha256": "c993183e7502224507a5b8a6d130d15d544bf6a93b923f9a183f36facda7c0cd"
+    },
+    {
+      "id": "urizen-onebit-r27-c009",
+      "name": "Clothing / furniture tile R27 C009",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        118,
+        352,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r27-c009",
+      "rgbaSha256": "d709e09f90a44f7979097c6d78b73971d958245966541bfb9810c46e38dd048c"
+    },
+    {
+      "id": "urizen-onebit-r27-c010",
+      "name": "Clothing / furniture tile R27 C010",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        131,
+        352,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r27-c010",
+      "rgbaSha256": "cbb979d58459391a783eedc640852d0cea9fd15a56314686a45626f1dff4b72f"
+    },
+    {
+      "id": "urizen-onebit-r27-c011",
+      "name": "Clothing / furniture tile R27 C011",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        144,
+        352,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r27-c011",
+      "rgbaSha256": "f63b712f4aaf07d5e406f115777acd39cd79ce9c1ac7d17691e9258166040287"
+    },
+    {
+      "id": "urizen-onebit-r28-c001",
+      "name": "Clothing / furniture tile R28 C001",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        14,
+        365,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r28-c001",
+      "rgbaSha256": "a937fbe7f350f04eb03550f5850eb8b8d3392f728ac575b1aa2a02fb456d4426"
+    },
+    {
+      "id": "urizen-onebit-r28-c002",
+      "name": "Clothing / furniture tile R28 C002",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        27,
+        365,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r28-c002",
+      "rgbaSha256": "1ce48da6be9379b4832ff9b3abe45e35f455e56bf9b47e5fb69c0814234343a0"
+    },
+    {
+      "id": "urizen-onebit-r28-c003",
+      "name": "Clothing / furniture tile R28 C003",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        40,
+        365,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r28-c003",
+      "rgbaSha256": "2e40637f266562a3a6ae3f234a2ec858aff56f8970ea39e758fd14983658ff8a"
+    },
+    {
+      "id": "urizen-onebit-r29-c006",
+      "name": "Clothing / furniture tile R29 C006",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        79,
+        378,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r29-c006",
+      "rgbaSha256": "7fa498052f08f403d82b12387f5fcaf955a2f98de3c1f253df01ba837ab71d75"
+    },
+    {
+      "id": "urizen-onebit-r29-c007",
+      "name": "Clothing / furniture tile R29 C007",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        92,
+        378,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Textiles and household life",
+      "displayName": "Garment silhouette r29-c007",
+      "rgbaSha256": "91dbf5bb7148a1f48354b331470029065c254e9edcd25b0cf0886cff672141e3"
+    },
+    {
+      "id": "urizen-onebit-r19-c033",
+      "name": "furniture / chest / profile",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        430,
+        248,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Textiles and household life",
+      "displayName": "furniture / chest / profile",
+      "rgbaSha256": "e9e12af1a031c25e9916cf759817c76a62eea910219c28120488493aae8e4faf"
+    },
+    {
+      "id": "urizen-onebit-r47-c005",
+      "name": "furniture / napsack",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        66,
+        612,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Textiles and household life",
+      "displayName": "furniture / napsack",
+      "rgbaSha256": "6cad5f7abc71ec79dc3ee101236d02bde96c9be981a9e0cc7a27a90bb9948fe6"
+    }
+  ]
+}
