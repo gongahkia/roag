@@ -538,7 +538,15 @@ class BuildArt {
       ? 'windmill-a'
       : 'windmill-b';
 
+  static String festivalFrame(Season season) => switch (season) {
+    Season.spring => 'festival-r27-c027',
+    Season.summer => 'festival-r27-c029',
+    Season.autumn => 'festival-r27-c028',
+    Season.winter => 'festival-r27-c032',
+  };
+
   static const exteriors = <Place, (String, Color)>{
+    Place.festivalGarden: ('festival-r27-c029', Color(0xffb9c997)),
     Place.windmill: ('windmill-a', Color(0xffd0ba8e)),
     Place.pyramidalHall: ('landmark-pyramid', Color(0xffd2bd90)),
     Place.domedPavilion: ('landmark-pavilion', Color(0xffb4c6b4)),
@@ -684,6 +692,14 @@ class BuildArt {
         HabitatPlant.sprite(place!, scene.at(c).placeId!, scene.seed),
         c,
         HabitatPlant.tint(place),
+        opacity: opacity,
+      );
+    } else if (place == Place.festivalGarden) {
+      frame(
+        canvas,
+        festivalFrame(season),
+        c,
+        const Color(0xffb9c997),
         opacity: opacity,
       );
     } else if (exterior != null) {

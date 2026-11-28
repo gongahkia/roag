@@ -5,12 +5,31 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
-Round 4 update: the owner approved all 40 proposed sprites and three tranches,
-with atomic local commits. 18/40 are integrated and verified so far. See
-[ROUND_4_CONTENT.md](ROUND_4_CONTENT.md) and the Round 4 ledger. Finish this
-approved scope, then return to performance and playability.
+Round 4 is complete: **40/40 approved sprites integrated**, in three tranches.
+Sixteen civic/home furnishings reuse native room projections. One staffed
+Windmill has two identity-stable exteriors and produces income/Provisions only
+through actual work. One outdoor Festival Garden uses 22 seasonal/decorative
+sprites and existing real-attendance gathering rewards. There are no new grain
+inventories, NPC populations, animation timers or festival save fields.
 
+All 445 tests, analysis, formatting, assets/storage and Survival/Creative
+release-browser checks pass. Four matched before/after authoritative states are
+byte-identical, including expanded maps with existing frontier finds/villages.
+Old frame records, actor atlas, prior accepted exports and README files remain
+unchanged. The Sudo-disabled local release is updated. See [ROUND_4_CONTENT.md](ROUND_4_CONTENT.md)
+and [evidence/round-04-complete.json](evidence/round-04-complete.json) for complete
+scope, corrected test assertion, interrupted verification jobs and passing reruns.
 
+The owner approved atomic local commits. Commit 68b4c75b contains civic interiors;
+commit bd186bdb containing the tested Windmill changes was observed during
+verification and preserved; 580989bf records its evidence. The final Festival
+Garden commit completes this scope. No push or deployment was performed by this
+task. No private saves or README files were changed.
+
+**Next priority: performance and playability**, then controls, onboarding, balance
+and sustained playtesting. The owner explicitly capped this pass at these three
+tranches. All 347 accepted selections across Rounds 1–4 are integrated. The unused
+catalogue is not an approved implementation backlog.
 
 Round 3 accepted content, 23 November: the owner exported 146 selections.
 `round-03-export.json` preserves the exact attachment; `round-03.json` contains

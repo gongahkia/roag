@@ -50,6 +50,8 @@ class InteriorView extends StatelessWidget {
         : building
         ? lot == null
               ? 'workshop'
+              : lot.place == Place.festivalGarden
+              ? BuildArt.festivalFrame(colony.season)
               : lot.place == Place.windmill
               ? BuildArt.windmillFrame(colony.world, cell!)
               : BuildArt.frameFor(buildingTool(lot)!)
@@ -173,6 +175,19 @@ class InteriorView extends StatelessWidget {
                   '${colony.session.conditions[target.id]?.label ?? 'Operational'} · ${colony.placeAccess(target.id) == null ? 'Needs a connected road' : 'Connected'} · Productive work: ${(colony.session.conditions[target.id]?.productive ?? 0).toStringAsFixed(1)}s\n'
                   '${target.attendees(colony).isEmpty ? 'No one is inside right now; assigned workers must physically arrive.' : target.attendees(colony).map((person) => '${person.name} · ${person.activity.label}').join(' · ')}',
                   style: const TextStyle(fontSize: 11, height: 1.5),
+                ),
+              ),
+            if (building && plan.place == Place.festivalGarden)
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 4,
+                ),
+                child: Text(
+                  plan.celebrating
+                      ? 'Festival in progress · neighbours have arrived.'
+                      : 'Seasonal garden · neighbours gather here in the evening.',
+                  style: const TextStyle(fontSize: 11),
                 ),
               ),
             if (ferry)

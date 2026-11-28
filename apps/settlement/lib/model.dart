@@ -84,7 +84,8 @@ enum Tool {
   terracedShrine,
   fortifiedGate,
   stoneRetreat,
-  windmill;
+  windmill,
+  festivalGarden;
 
   String get label => switch (this) {
     cottage => 'Cottage',
@@ -165,6 +166,7 @@ enum Tool {
     fortifiedGate => 'Fortified Gate',
     stoneRetreat => 'Stone Retreat',
     windmill => 'Windmill',
+    festivalGarden => 'Festival Garden',
   };
   int? get housingVariant => switch (this) {
     cottage => 0,
@@ -258,6 +260,7 @@ enum Tool {
     fortifiedGate => Place.fortifiedGate,
     stoneRetreat => Place.stoneRetreat,
     windmill => Place.windmill,
+    festivalGarden => Place.festivalGarden,
     _ => null,
   };
   String get purpose => switch (this) {
@@ -326,6 +329,7 @@ enum Tool {
     terracedShrine => '2 covered civic visitor spaces · completed visits support fellowship · click to enter.',
     fortifiedGate => '4 outdoor civic visitor spaces · completed visits support fellowship · click to enter.',
     stoneRetreat => '4 covered civic visitor spaces · completed visits support fellowship · click to enter.',
+    festivalGarden => '8 outdoor visitor spaces · seasonal planting and evening gatherings · click to enter.',
     windmill => '1 miller · actual work earns 0.25 coin/s and Provisions · two exterior styles · click to enter.',
     potteryStall => '1 artisan · actual work earns 0.35 coin/s and regional Crafted Wares · 2 covered visitor spaces · click to enter · 18 coins.',
     leatherStall => '1 artisan · actual work earns 0.35 coin/s and regional Crafted Wares · 2 covered visitor spaces · click to enter · 18 coins.',
@@ -423,7 +427,8 @@ enum Place {
   terracedShrine,
   fortifiedGate,
   stoneRetreat,
-  windmill;
+  windmill,
+  festivalGarden;
 
   String get label => switch (this) {
     garden => 'Farm',
@@ -488,6 +493,7 @@ enum Place {
     fortifiedGate => 'Fortified Gate',
     stoneRetreat => 'Stone Retreat',
     windmill => 'Windmill',
+    festivalGarden => 'Festival Garden',
   };
   int get workCapacity => switch (this) {
     garden ||
@@ -517,7 +523,7 @@ enum Place {
   };
   int get visitorCapacity => switch (this) {
     green || fountainSquare => Rules.greenCapacity,
-    hall || musicHall => 8,
+    hall || musicHall || festivalGarden => 8,
     commons => 12,
     market || cargoWharf => 3,
     inn || wellCourt || gatePlaza || readingRoom || ruinCourt => 4,

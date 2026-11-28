@@ -1751,6 +1751,7 @@ class _LandscapePageState extends State<LandscapePage> {
               Tool.wetlandSanctuary,
             ],
             'Habitats': [
+              Tool.festivalGarden,
               Tool.shadeGrove,
               Tool.palmGrove,
               Tool.meadow,

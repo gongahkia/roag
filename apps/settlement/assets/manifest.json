@@ -3,6 +3,358 @@
   "source_sha256": "f5d927e5e9877a3c088bc488aa64d50f85ce09fd73ded3c1fd25ad715b3ac617",
   "extraction": "RGB <= 8 keyed transparent; source pixels otherwise retained. Renderer applies semantic tint.",
   "frames": {
+    "festival-r28-c027": {
+      "id": "urizen-onebit-r28-c027",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        352,
+        365,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/festival-r28-c027.png",
+      "sha256": "9b2429a1ef4ffbeda08888baeca4b55c5ee46efea8a5e577a05d896ea89a2e32"
+    },
+    "festival-r26-c026": {
+      "id": "urizen-onebit-r26-c026",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        339,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/festival-r26-c026.png",
+      "sha256": "d96f2da9c79e2ec723b8c830638b3cc5e02fb30ee58154ffb470ae49fe782089"
+    },
+    "festival-r26-c027": {
+      "id": "urizen-onebit-r26-c027",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        352,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/festival-r26-c027.png",
+      "sha256": "b6098c7c4a959fe0a9183de3b8e915063b2cdd5e86cb6e09c50dd19b5ad467b4"
+    },
+    "festival-r26-c028": {
+      "id": "urizen-onebit-r26-c028",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        365,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/festival-r26-c028.png",
+      "sha256": "281a42e33530167950f38d1fa16792e5ee08cebcab534f588533cac9af762c52"
+    },
+    "festival-r27-c026": {
+      "id": "urizen-onebit-r27-c026",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        339,
+        352,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/festival-r27-c026.png",
+      "sha256": "a22472608692027978e736401a818bf67f5b964fbe58ade03403fab96c2fee73"
+    },
+    "festival-r27-c027": {
+      "id": "urizen-onebit-r27-c027",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        352,
+        352,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/festival-r27-c027.png",
+      "sha256": "f5050af5f25950d7a0195f7a372f479ed2d0f313ae25d86387ebf65ebe303aad"
+    },
+    "festival-r27-c028": {
+      "id": "urizen-onebit-r27-c028",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        365,
+        352,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/festival-r27-c028.png",
+      "sha256": "b8516f683d651de2a6709576a25fbf4736cef078c69510e76606f55f9d32f789"
+    },
+    "festival-r27-c029": {
+      "id": "urizen-onebit-r27-c029",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        378,
+        352,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/festival-r27-c029.png",
+      "sha256": "5ba080b5b2c70b5627e87836a2ac20f3bfd27fe713b1b138b658e251653c40a7"
+    },
+    "festival-r27-c032": {
+      "id": "urizen-onebit-r27-c032",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        417,
+        352,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/festival-r27-c032.png",
+      "sha256": "50fbe0f39df6438712733a67ddf5a93dbb1339ef950ab9dbb9a9ac3e825b513b"
+    },
+    "festival-r28-c026": {
+      "id": "urizen-onebit-r28-c026",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        339,
+        365,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/festival-r28-c026.png",
+      "sha256": "9be6e470ad956e220f5f9ba7b56961fe5493450ade9390d507d2aca9b5093346"
+    },
+    "festival-r46-c026": {
+      "id": "urizen-onebit-r46-c026",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        339,
+        599,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/festival-r46-c026.png",
+      "sha256": "f8aa075b53d3cf42f585ea74f3d430ac4f0efff74d33b72ec335dcd2c706c76d"
+    },
+    "festival-r46-c027": {
+      "id": "urizen-onebit-r46-c027",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        352,
+        599,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/festival-r46-c027.png",
+      "sha256": "a6c6de081ef0df6c35c0beec024042fa7bb66625b4cc3207f37476a367bbd899"
+    },
+    "festival-r46-c028": {
+      "id": "urizen-onebit-r46-c028",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        365,
+        599,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/festival-r46-c028.png",
+      "sha256": "bcae217dbaa3793e6173fcb63cfd52294b940953f491ffb62df5e74e80421fcf"
+    },
+    "festival-r46-c029": {
+      "id": "urizen-onebit-r46-c029",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        378,
+        599,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/festival-r46-c029.png",
+      "sha256": "b872351e164e179bfa6329d501ab814b7a34ac070974202718e85c9aa05ccb1f"
+    },
+    "festival-r46-c030": {
+      "id": "urizen-onebit-r46-c030",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        391,
+        599,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/festival-r46-c030.png",
+      "sha256": "3af82e3436cecd29b4c7188992a6f42d6eca18b41808f1490a117e9f0ac0f34b"
+    },
+    "festival-r46-c031": {
+      "id": "urizen-onebit-r46-c031",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        404,
+        599,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/festival-r46-c031.png",
+      "sha256": "0e03be8d1b57a63ec51f1b890dc0428b69f70fad8db7d0a40901afdf7c284819"
+    },
+    "festival-r46-c032": {
+      "id": "urizen-onebit-r46-c032",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        417,
+        599,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/festival-r46-c032.png",
+      "sha256": "0298b25ad3244689481b4c43cdf6f978a9c7d0fa39c29b5b2a0371d740c1f593"
+    },
+    "festival-r46-c033": {
+      "id": "urizen-onebit-r46-c033",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        430,
+        599,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/festival-r46-c033.png",
+      "sha256": "528bacbeb3c5dd1eb22a4571f9cfa1c00d2f8d1141ccee5ede640edafe171a19"
+    },
+    "festival-r46-c034": {
+      "id": "urizen-onebit-r46-c034",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        443,
+        599,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/festival-r46-c034.png",
+      "sha256": "a0f59a38bb2658196bcc27e314ae0cd0d82255c2df9e59f59f96a637a0f0c84b"
+    },
+    "festival-r46-c035": {
+      "id": "urizen-onebit-r46-c035",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        456,
+        599,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/festival-r46-c035.png",
+      "sha256": "097bc8bd35866465453ddfcb406fee6fe72fc5375daebfd7e13d0656042ffaa8"
+    },
+    "festival-r46-c036": {
+      "id": "urizen-onebit-r46-c036",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        469,
+        599,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/festival-r46-c036.png",
+      "sha256": "060a6db6120c7c16845f974beea7eec913f22bd7d9da98ebc3801448e259a6ac"
+    },
+    "festival-r46-c037": {
+      "id": "urizen-onebit-r46-c037",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        482,
+        599,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/festival-r46-c037.png",
+      "sha256": "8415b59d905e1b2a63400ecfcb269d9f4e08c41159eefa4d478d0f2a75e74c82"
+    },
     "windmill-a": {
       "id": "urizen-onebit-r01-c031",
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",

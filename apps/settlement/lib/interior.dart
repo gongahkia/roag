@@ -1,4 +1,5 @@
 import 'appearance.dart';
+import 'climate.dart';
 import 'colony.dart';
 import 'model.dart';
 import 'resident_presentation.dart';
@@ -11,6 +12,7 @@ class InteriorTarget {
   final String id;
   const InteriorTarget(this.kind, this.id);
   static const buildings = {
+    Place.festivalGarden,
     Place.windmill,
     Place.pyramidalHall,
     Place.domedPavilion,
@@ -106,7 +108,12 @@ class InteriorTarget {
                   person.cell == access &&
                   (person.activity == Activity.working && person.workId == id ||
                       person.activity == Activity.socialising &&
-                          person.destination == id),
+                          person.destination == id ||
+                      colony.kind(id) == Place.festivalGarden &&
+                          person.activity == Activity.gathering &&
+                          person.destination == id &&
+                          colony.event?.green == id &&
+                          colony.event!.invited.contains(person.homeId)),
             )
             .toList()
           ..sort((a, b) => a.homeId.compareTo(b.homeId));
@@ -173,7 +180,15 @@ class InteriorPlan {
   final InteriorKind kind;
   final int variant;
   final Place? place;
-  const InteriorPlan(this.kind, {this.variant = 0, this.place});
+  final Season season;
+  final bool celebrating;
+  const InteriorPlan(
+    this.kind, {
+    this.variant = 0,
+    this.place,
+    this.season = Season.summer,
+    this.celebrating = false,
+  });
   factory InteriorPlan.forTarget(InteriorTarget target, Colony colony) =>
       InteriorPlan(
         target.kind,
@@ -181,6 +196,14 @@ class InteriorPlan {
             Appearance.identityHash('${colony.world.seed}:${target.id}:room') %
             houseLayouts.length,
         place: colony.kind(target.id),
+        season: colony.season,
+        celebrating:
+            colony.kind(target.id) == Place.festivalGarden &&
+            colony.event?.green == target.id &&
+            colony.event?.state == 'active' &&
+            target
+                .attendees(colony)
+                .any((p) => p.activity == Activity.gathering),
       );
   bool get ship =>
       kind == InteriorKind.shipDeck || kind == InteriorKind.ferryDeck;
@@ -253,6 +276,32 @@ class InteriorPlan {
     ],
   ];
   static const buildingObjects = {
+    Place.festivalGarden: [
+      InteriorObject('festival-r28-c027', 'Festival light B', Cell(8, 6)),
+      InteriorObject('festival-r26-c026', 'Spring stems', Cell(1, 1)),
+      InteriorObject('festival-r26-c027', 'Summer stems', Cell(2, 1)),
+      InteriorObject('festival-r26-c028', 'Autumn stems', Cell(3, 1)),
+      InteriorObject('festival-r27-c026', 'Ribbon stand', Cell(4, 1)),
+      InteriorObject('festival-r27-c027', 'Clover ornament', Cell(5, 1)),
+      InteriorObject('festival-r27-c028', 'Harvest ornament', Cell(6, 1)),
+      InteriorObject('festival-r27-c029', 'Potted flowers', Cell(7, 1)),
+      InteriorObject('festival-r27-c032', 'Branch planting', Cell(8, 1)),
+      InteriorObject('festival-r28-c026', 'Festival light A', Cell(2, 6)),
+      InteriorObject('festival-r46-c026', 'Heraldic banner 1', Cell(9, 1)),
+      InteriorObject('festival-r46-c027', 'Heraldic banner 2', Cell(1, 2)),
+      InteriorObject('festival-r46-c028', 'Heraldic banner 3', Cell(2, 2)),
+      InteriorObject('festival-r46-c029', 'Heraldic banner 4', Cell(3, 2)),
+      InteriorObject('festival-r46-c030', 'Heraldic banner 5', Cell(4, 2)),
+      InteriorObject('festival-r46-c031', 'Heraldic banner 6', Cell(5, 2)),
+      InteriorObject('festival-r46-c032', 'Heraldic banner 7', Cell(6, 2)),
+      InteriorObject('festival-r46-c033', 'Heraldic banner 8', Cell(7, 2)),
+      InteriorObject('festival-r46-c034', 'Heraldic banner 9', Cell(8, 2)),
+      InteriorObject('festival-r46-c035', 'Heraldic banner 10', Cell(9, 2)),
+      InteriorObject('festival-r46-c036', 'Heraldic banner 11', Cell(1, 3)),
+      InteriorObject('festival-r46-c037', 'Heraldic banner 12', Cell(2, 3)),
+      InteriorObject('court-stool', 'Garden seat', Cell(2, 4)),
+      InteriorObject('court-stool', 'Garden seat', Cell(8, 4)),
+    ],
     Place.windmill: [
       InteriorObject('craft-hoe', 'Grain rake', Cell(2, 2)),
       InteriorObject('room-crate-a', 'Mill supplies', Cell(8, 2)),
@@ -525,11 +574,25 @@ class InteriorPlan {
     InteriorObject('ferry-crate', 'Supplies crate', Cell(6, 7)),
     InteriorObject('ship-helm', 'Ferry helm', Cell(4, 11)),
   ];
+  bool festivalVisible(String sprite) => switch (sprite) {
+    'festival-r28-c026' || 'festival-r28-c027' => celebrating,
+    'festival-r26-c026' || 'festival-r27-c027' => season == Season.spring,
+    'festival-r26-c027' => season == Season.summer,
+    'festival-r26-c028' || 'festival-r27-c028' => season == Season.autumn,
+    'festival-r27-c032' => season == Season.winter,
+    _ => true,
+  };
   List<InteriorObject> get objects => switch (kind) {
     InteriorKind.house => houseLayouts[variant % houseLayouts.length],
     InteriorKind.shipDeck => deckObjects,
     InteriorKind.ferryDeck => ferryObjects,
-    InteriorKind.building => buildingObjects[place] ?? const [],
+    InteriorKind.building =>
+      place == Place.festivalGarden
+          ? [
+              for (final object in buildingObjects[place]!)
+                if (festivalVisible(object.sprite)) object,
+            ]
+          : buildingObjects[place] ?? const [],
   };
   static const actorCells = [
     Cell(3, 5),
