@@ -217,6 +217,8 @@ async function run(browser, name) {
     const startupMs = performance.now() - loadAt;
     const original = await state();
     assert.equal(original.towns.length, metadata.towns.length);
+    const activeMetadata = metadata.towns.find(t => t.site === original.active);
+    await page.getByText(`${activeMetadata.residents} people`, { exact: true }).waitFor();
     assert.equal(typeof await page.evaluate(() => window.settlementDebug), 'undefined');
     if (process.env.SETTLEMENT_ACCEPTANCE_ONLY) {
       await acceptance();
@@ -225,6 +227,20 @@ async function run(browser, name) {
         modeSwitchAndImportVerified: true, pausedReloadVerified: true };
     }
     const timers = {};
+    if (process.env.SETTLEMENT_ASSET_TIMINGS) {
+      timers.startupResources = await page.evaluate(() => {
+        const resources = performance.getEntriesByType('resource');
+        const images = resources.filter(r => r.name.includes('/images/') && r.name.endsWith('.png'));
+        return {
+          imageRequests: images.length,
+          imageTransferBytes: images.reduce((n, r) => n + r.transferSize, 0),
+          firstImageStart: Math.min(...images.map(r => r.startTime)),
+          lastImageEnd: Math.max(...images.map(r => r.responseEnd)),
+          images: images.map(r => ({ name: r.name.split('/').at(-1), start: r.startTime,
+            responseEnd: r.responseEnd, duration: r.duration, transferSize: r.transferSize })),
+        };
+      });
+    }
     if (diagnostic) {
       await page.waitForFunction(() => !!window.settlementMetrics);
       await page.evaluate(() => {
@@ -347,9 +363,14 @@ async function run(browser, name) {
     assert.notEqual(sha(await page.screenshot({ clip })), beforeRoad);
     const dragUpperBound = performance.now() - dragStart;
 
-    await page.mouse.click(...px(...metadata.home));
-    await page.getByText(/(?:Cottage|House) interior$/).waitFor();
+    await page.mouse.click(...px(...(metadata.interiorCell || metadata.home)));
+    await page.getByText(metadata.interiorLabel || /(?:Cottage|House) interior$/).waitFor();
     const interior = await sample('interior', 2200);
+    if (process.env.SETTLEMENT_ROOM_RUNNING) {
+      await button('Resume simulation').click();
+      timers.interiorRunning = await sample('interior-running', 4000);
+      await button('Pause simulation').click();
+    }
     await page.screenshot({ path: path.join(out, `${name}-interior.png`) });
     await page.keyboard.press('Escape');
 
