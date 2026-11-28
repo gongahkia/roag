@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-28",
+  "tranche": "windmills",
+  "acceptedCount": 40,
+  "implementedCount": 18,
+  "remainingCount": 22,
+  "checks": {
+    "targetedTests": "pass",
+    "analysis": "clean",
+    "browser": {
+      "Survival": {
+        "mode": "Survival",
+        "passed": true,
+        "releaseSha256": "0ba408d3491eb33897a0cec8f837e0f47360fa78c8542dd33363a59cf0124998",
+        "actualWorkers": [
+          "Jory Lake",
+          "Lina Lake"
+        ],
+        "earned": 4045,
+        "produced": 2,
+        "errors": []
+      },
+      "Creative": {
+        "mode": "Creative",
+        "passed": true,
+        "releaseSha256": "0ba408d3491eb33897a0cec8f837e0f47360fa78c8542dd33363a59cf0124998",
+        "actualWorkers": [
+          "Tarn Cairn",
+          "Lina Lake"
+        ],
+        "earned": 4737,
+        "produced": 2,
+        "errors": []
+      }
+    },
+    "servedReleaseSha256": "0ba408d3491eb33897a0cec8f837e0f47360fa78c8542dd33363a59cf0124998",
+    "sudo": false,
+    "readmes": "unchanged"
+  },
+  "artifacts": "/var/tmp/roag-round4",
+  "limits": [
+    "Final full-suite and matched before/after replays follow the last tranche.",
+    "Chromium checked locally; Safari/Firefox/touch not checked."
+  ]
+}

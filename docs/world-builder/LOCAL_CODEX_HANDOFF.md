@@ -6,9 +6,10 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 ## Assignment and immediate priority
 
 Round 4 update: the owner approved all 40 proposed sprites and three tranches,
-with atomic local commits. 16/40 are integrated and verified so far. See
+with atomic local commits. 18/40 are integrated and verified so far. See
 [ROUND_4_CONTENT.md](ROUND_4_CONTENT.md) and the Round 4 ledger. Finish this
 approved scope, then return to performance and playability.
+
 
 
 Round 3 accepted content, 23 November: the owner exported 146 selections.
@@ -16,7 +17,7 @@ Round 3 accepted content, 23 November: the owner exported 146 selections.
 its ordered IDs. All source rectangles and pixel hashes match the catalogue.
 The owner supplied mouse, dolphin/fish, elephant, hornet, butterfly and windmill
 identity corrections, stored in picker overrides. The two windmills were not
-selected and are excluded from implementation.
+selected in Round 3; both are now approved and integrated in Round 4.
 
 Round 3 is complete: **146 of 146 accepted selections integrated; none pending**.
 Batches 7–9 complete the final 71: eleven Inn provision displays, six Reading Room
