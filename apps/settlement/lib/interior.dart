@@ -1,4 +1,5 @@
 import 'appearance.dart';
+import 'mine_art.dart';
 import 'climate.dart';
 import 'colony.dart';
 import 'model.dart';
@@ -49,6 +50,7 @@ class InteriorTarget {
     Place.inn,
     Place.garden,
     Place.mineralWorks,
+    Place.mineDepot,
   };
   Cell? location(Colony colony) => switch (kind) {
     InteriorKind.house => colony.world.cottages[id],
@@ -221,6 +223,7 @@ class InteriorPlan {
   int get width => ship ? 9 : 11;
   int get height => ship ? 15 : 9;
   static final sprites = {
+    ...MineArt.sprites,
     'interior-floor',
     'interior-wall',
     'interior-window',

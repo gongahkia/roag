@@ -806,8 +806,10 @@ class Colony extends Residents {
     Place.apothecary ||
     Place.alchemist ||
     Place.jeweller => industryAvailable?.call(id!, kind(id)!) ?? false,
+    Place.mineDepot => industryAvailable?.call(id!, Place.mineDepot) ?? false,
     Place.mineralWorks =>
-      world.generation?.preset == EnvironmentPreset.caverns &&
+      (industryAvailable?.call(id!, Place.mineralWorks) ?? true) &&
+          world.generation?.preset == EnvironmentPreset.caverns &&
           world.places[id]!.neighbours.any(
             (c) => world.contains(c) && world.at(c).terrain == Terrain.rock,
           ),

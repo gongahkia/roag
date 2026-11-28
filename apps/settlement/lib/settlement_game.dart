@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 
 import 'model.dart';
 import 'biome_art.dart';
+import 'mine_art.dart';
 import 'residents.dart';
 import 'colony.dart';
 import 'rules.dart';
@@ -143,6 +144,7 @@ class SettlementGame extends FlameGame {
       'bridge-h',
       'bridge-v',
       ...BiomeArt.sprites,
+      ...MineArt.sprites,
       ...BuildArt.commonsSprites,
       ...BuildArt.workSprites,
       ...BuildArt.cultureSprites,
@@ -1005,6 +1007,30 @@ class _LandscapeLayer extends Component {
   }
 
   void drawVessels(Canvas canvas, Rect visible) {
+    final town = game.region?.active;
+    if (town != null) {
+      for (final b in town.mine.loads.values) {
+        if (!b.travelling || b.route.isEmpty) continue;
+        final i = b.distance.floor(),
+            a = b.route[i],
+            z = b.route[math.min(i + 1, b.route.length - 1)],
+            f = b.distance - i;
+        final x = (a.x + (z.x - a.x) * f) * 12.0,
+            y = (a.y + (z.y - a.y) * f) * 12.0;
+        if (!visible.overlaps(Rect.fromLTWH(x, y, 12, 12))) continue;
+        game.art[MineArt.crop(2, a.x == z.x ? 68 : 67)]?.render(
+          canvas,
+          position: Vector2(x, y),
+          size: Vector2.all(12),
+          overridePaint: Paint()
+            ..filterQuality = FilterQuality.none
+            ..colorFilter = ColorFilter.mode(
+              b.loaded ? const Color(0xffdbc48e) : const Color(0xff8f9690),
+              BlendMode.srcIn,
+            ),
+        );
+      }
+    }
     for (final vessel in vesselPoses(game.colony, game.region)) {
       if (!visible.overlaps(vessel.bounds)) continue;
       game.art[vessel.sprite]?.render(

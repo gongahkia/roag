@@ -5,6 +5,7 @@ import 'package:flame/components.dart';
 
 import 'model.dart';
 import 'biome_art.dart';
+import 'mine_art.dart';
 import 'appearance.dart';
 import 'climate.dart';
 import 'housing_appearance.dart';
@@ -190,7 +191,7 @@ class BuildArt {
       );
       frame(
         canvas,
-        rock ? 'boulder' : 'dirt',
+        rock ? MineArt.crop(13, variation(scene.seed, c, 8622) % 4) : 'dirt',
         c,
         rock ? const Color(0xff545267) : const Color(0xff616071),
       );
@@ -413,6 +414,25 @@ class BuildArt {
       );
       return;
     }
+    if (scene.at(c).road == RoadKind.mineTrack) {
+      final isolated = MineArt.mask(scene, c) == 0;
+      if (isolated) {
+        canvas.save();
+        canvas.clipRect(
+          Rect.fromLTWH(c.x * 12 + 3, c.y * 12 + 3, 6, 6),
+          doAntiAlias: false,
+        );
+      }
+      frame(
+        canvas,
+        MineArt.track(scene, c),
+        c,
+        scene.roadCell(c) ? const Color(0xffc1b59d) : const Color(0xff746d60),
+        opacity: opacity,
+      );
+      if (isolated) canvas.restore();
+      return;
+    }
     final mask = scene.roadMask(c);
     final road = scene.at(c).road;
     final color = Color.lerp(
@@ -557,6 +577,7 @@ class BuildArt {
   static const exteriors = <Place, (String, Color)>{
     Place.foragingCamp: ('frontier-r33-c016', Color(0xffb4c68b)),
     Place.rangerLodge: ('frontier-r33-c017', Color(0xffa0b9af)),
+    Place.mineDepot: ('mine-r02-c069', Color(0xffc3b390)),
     Place.apothecary: ('weaver-house', Color(0xffa6c6a3)),
     Place.alchemist: ('civic-archive', Color(0xffb6a2d0)),
     Place.jeweller: ('stall-tools', Color(0xffdfc18c)),

@@ -8,6 +8,7 @@ import 'work_appearance.dart';
 import 'build_art.dart';
 import 'colony.dart';
 import 'interior.dart';
+import 'mine_art.dart';
 import 'housing_appearance.dart';
 import 'model.dart';
 import 'residents.dart';
@@ -353,7 +354,14 @@ class InteriorPainter extends CustomPainter {
           Rect.fromLTWH(x * 12.0, y * 12.0, 12, 12),
           Paint()..color = const Color(0xff514638),
         );
-        frame(canvas, 'interior-floor', cell, const Color(0xff65523c));
+        frame(
+          canvas,
+          [Place.mineralWorks, Place.mineDepot].contains(plan.place)
+              ? MineArt.floor(cell)
+              : 'interior-floor',
+          cell,
+          const Color(0xff65523c),
+        );
         if (plan.edge(cell)) {
           final side = x == 0 || x == plan.width - 1;
           final window = house && y == 0 && (x == 2 || x == 8);
@@ -361,9 +369,13 @@ class InteriorPainter extends CustomPainter {
           final sprite = window
               ? 'interior-window'
               : door
-              ? 'interior-door'
+              ? (plan.place == Place.mineDepot
+                    ? MineArt.crop(1, 54)
+                    : 'interior-door')
               : house
-              ? 'interior-wall'
+              ? ([Place.mineralWorks, Place.mineDepot].contains(plan.place)
+                    ? MineArt.wall(cell)
+                    : 'interior-wall')
               : 'yard-fence';
           final tint = window
               ? const Color(0xffa7bfc0)

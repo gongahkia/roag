@@ -1,8 +1,8 @@
 {
   "round": 6,
   "approved": 93,
-  "implemented": 25,
-  "pending": 68,
+  "implemented": 59,
+  "pending": 34,
   "approval": "Owner approved all 93 candidates in this session.",
   "sprites": [
     {
@@ -466,11 +466,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "railway; orientation=H",
-      "rgbaSha256": "616e58abd20c1f97dc9922c8bb7325d5cbf77889e7193f3a20fd6141c06ec676"
+      "rgbaSha256": "616e58abd20c1f97dc9922c8bb7325d5cbf77889e7193f3a20fd6141c06ec676",
+      "binding": "mine-r02-c052"
     },
     {
       "id": "urizen-onebit-r02-c053",
@@ -483,11 +484,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "railway; orientation=V",
-      "rgbaSha256": "4b54d587dc6311a05e3e50ec02a394156aa119942205b9462405ac06d912eb01"
+      "rgbaSha256": "4b54d587dc6311a05e3e50ec02a394156aa119942205b9462405ac06d912eb01",
+      "binding": "mine-r02-c053"
     },
     {
       "id": "urizen-onebit-r02-c054",
@@ -500,11 +502,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "railway; orientation=D",
-      "rgbaSha256": "6b560496a93e32a7023365006edaa127ac023f0ba00e6286260eb550621c6fde"
+      "rgbaSha256": "6b560496a93e32a7023365006edaa127ac023f0ba00e6286260eb550621c6fde",
+      "binding": "mine-r02-c054"
     },
     {
       "id": "urizen-onebit-r02-c055",
@@ -517,11 +520,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "railway; orientation=R",
-      "rgbaSha256": "e75e8493665f2faade5cd1628830abbfef349ba94eeb2f3c7fecd29fe0235aab"
+      "rgbaSha256": "e75e8493665f2faade5cd1628830abbfef349ba94eeb2f3c7fecd29fe0235aab",
+      "binding": "mine-r02-c055"
     },
     {
       "id": "urizen-onebit-r02-c056",
@@ -534,11 +538,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "railway; orientation=U",
-      "rgbaSha256": "02260011f5cdacfd693d634b558b36b40bd80ff5f1634c6a65c600f3b81459e5"
+      "rgbaSha256": "02260011f5cdacfd693d634b558b36b40bd80ff5f1634c6a65c600f3b81459e5",
+      "binding": "mine-r02-c056"
     },
     {
       "id": "urizen-onebit-r02-c057",
@@ -551,11 +556,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "railway; orientation=L",
-      "rgbaSha256": "45dff2c1aa53546b1aeec767d7123a105338bc1b7b25fbd7198f5bac15590ac1"
+      "rgbaSha256": "45dff2c1aa53546b1aeec767d7123a105338bc1b7b25fbd7198f5bac15590ac1",
+      "binding": "mine-r02-c057"
     },
     {
       "id": "urizen-onebit-r02-c058",
@@ -568,11 +574,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "railway; orientation=DL",
-      "rgbaSha256": "d4c89aae0f4ac416f17df26b2f094c292d8590a44227ea72dfe61bb625a70695"
+      "rgbaSha256": "d4c89aae0f4ac416f17df26b2f094c292d8590a44227ea72dfe61bb625a70695",
+      "binding": "mine-r02-c058"
     },
     {
       "id": "urizen-onebit-r02-c059",
@@ -585,11 +592,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "railway; orientation=UL",
-      "rgbaSha256": "4d3eddf1962a052fe54b76f01b69c9358e4386358d65abb363ea216d74d6dfcc"
+      "rgbaSha256": "4d3eddf1962a052fe54b76f01b69c9358e4386358d65abb363ea216d74d6dfcc",
+      "binding": "mine-r02-c059"
     },
     {
       "id": "urizen-onebit-r02-c060",
@@ -602,11 +610,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "railway; orientation=RD",
-      "rgbaSha256": "677c5e6247be4067e90815d0cfa132264bcb40752657bd8d3f6e26520c444b5a"
+      "rgbaSha256": "677c5e6247be4067e90815d0cfa132264bcb40752657bd8d3f6e26520c444b5a",
+      "binding": "mine-r02-c060"
     },
     {
       "id": "urizen-onebit-r02-c061",
@@ -619,11 +628,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "railway; orientation=UR",
-      "rgbaSha256": "0d0ee63b44d788936e854c9855053161853b515dae13e540678682ae1803bec3"
+      "rgbaSha256": "0d0ee63b44d788936e854c9855053161853b515dae13e540678682ae1803bec3",
+      "binding": "mine-r02-c061"
     },
     {
       "id": "urizen-onebit-r02-c062",
@@ -636,11 +646,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "railway; orientation=C",
-      "rgbaSha256": "65d20866793170f3fcb161a38e088d409259bdfa7675eefd7f16922d9cc694ca"
+      "rgbaSha256": "65d20866793170f3fcb161a38e088d409259bdfa7675eefd7f16922d9cc694ca",
+      "binding": "mine-r02-c062"
     },
     {
       "id": "urizen-onebit-r02-c063",
@@ -653,11 +664,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "railway; orientation=RDL",
-      "rgbaSha256": "7ff33ce709f96f9943195376f71214ee56d29f05e42671650faafa45be332656"
+      "rgbaSha256": "7ff33ce709f96f9943195376f71214ee56d29f05e42671650faafa45be332656",
+      "binding": "mine-r02-c063"
     },
     {
       "id": "urizen-onebit-r02-c064",
@@ -670,11 +682,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "railway; orientation=UDL",
-      "rgbaSha256": "d92112ebe068216c6a3324811e2a59b07a7a4eccd483f9e2e39f115a64382f6e"
+      "rgbaSha256": "d92112ebe068216c6a3324811e2a59b07a7a4eccd483f9e2e39f115a64382f6e",
+      "binding": "mine-r02-c064"
     },
     {
       "id": "urizen-onebit-r02-c065",
@@ -687,11 +700,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "railway; orientation=URD",
-      "rgbaSha256": "755e7fde3ebe570589226931c25f809c42f00c49a6c334d3c73fca1bf5898ad4"
+      "rgbaSha256": "755e7fde3ebe570589226931c25f809c42f00c49a6c334d3c73fca1bf5898ad4",
+      "binding": "mine-r02-c065"
     },
     {
       "id": "urizen-onebit-r02-c066",
@@ -704,11 +718,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "railway; orientation=URL",
-      "rgbaSha256": "aebcac615436a6c5597668b5a331c683438e88162d60defb5f808b4d6043fbf7"
+      "rgbaSha256": "aebcac615436a6c5597668b5a331c683438e88162d60defb5f808b4d6043fbf7",
+      "binding": "mine-r02-c066"
     },
     {
       "id": "urizen-onebit-r02-c067",
@@ -721,11 +736,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "railway / cart; orientation=H",
-      "rgbaSha256": "4cd449567515b8984a3ebef7624d39adfda0d05324f190f955299b2cd4e7a317"
+      "rgbaSha256": "4cd449567515b8984a3ebef7624d39adfda0d05324f190f955299b2cd4e7a317",
+      "binding": "mine-r02-c067"
     },
     {
       "id": "urizen-onebit-r02-c068",
@@ -738,11 +754,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "railway / cart; orientation=V",
-      "rgbaSha256": "f99eccefc577664b8fcdc4eac1cc0ba4c5544a1b11f2c2f2a2bd4dc3650aa13b"
+      "rgbaSha256": "f99eccefc577664b8fcdc4eac1cc0ba4c5544a1b11f2c2f2a2bd4dc3650aa13b",
+      "binding": "mine-r02-c068"
     },
     {
       "id": "urizen-onebit-r02-c069",
@@ -755,11 +772,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "railway / station",
-      "rgbaSha256": "1bfeec53756172eebb5c013d76a5aba34cd39cace3ea064b114df049a378f20b"
+      "rgbaSha256": "1bfeec53756172eebb5c013d76a5aba34cd39cace3ea064b114df049a378f20b",
+      "binding": "mine-r02-c069"
     },
     {
       "id": "urizen-onebit-r13-c000",
@@ -772,11 +790,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "wall / cave; index=0",
-      "rgbaSha256": "e04134de15daf88112a9e0c344a86a959f9516a01e2fab85994dcab24f74e443"
+      "rgbaSha256": "e04134de15daf88112a9e0c344a86a959f9516a01e2fab85994dcab24f74e443",
+      "binding": "mine-r13-c000"
     },
     {
       "id": "urizen-onebit-r13-c001",
@@ -789,11 +808,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "wall / cave; index=1",
-      "rgbaSha256": "3297784c17e301eeedf48c3a3eb7be3f6c6a563114d462f32d38b4a3a5951a3b"
+      "rgbaSha256": "3297784c17e301eeedf48c3a3eb7be3f6c6a563114d462f32d38b4a3a5951a3b",
+      "binding": "mine-r13-c001"
     },
     {
       "id": "urizen-onebit-r13-c002",
@@ -806,11 +826,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "wall / cave; index=2",
-      "rgbaSha256": "f555f96e3bff6a4ffddaa959a653a477528e3eb0125ca5c1820051daa249524b"
+      "rgbaSha256": "f555f96e3bff6a4ffddaa959a653a477528e3eb0125ca5c1820051daa249524b",
+      "binding": "mine-r13-c002"
     },
     {
       "id": "urizen-onebit-r13-c003",
@@ -823,11 +844,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "wall / cave; index=3",
-      "rgbaSha256": "8a440489e32f27577ae9b6f4b152d6a5e1a3f77f2521753c6ed9eabd236e3131"
+      "rgbaSha256": "8a440489e32f27577ae9b6f4b152d6a5e1a3f77f2521753c6ed9eabd236e3131",
+      "binding": "mine-r13-c003"
     },
     {
       "id": "urizen-onebit-r00-c011",
@@ -840,11 +862,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "wall / dungeon / rough; index=0",
-      "rgbaSha256": "0d13e78f9e1f724f272e0aacbd15de7269e6cfbaaa78ea2d74ff44c3c287701c"
+      "rgbaSha256": "0d13e78f9e1f724f272e0aacbd15de7269e6cfbaaa78ea2d74ff44c3c287701c",
+      "binding": "mine-r00-c011"
     },
     {
       "id": "urizen-onebit-r00-c012",
@@ -857,11 +880,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "wall / dungeon / rough; index=1",
-      "rgbaSha256": "e58cb5ae617c2139abbc572f0fb2a6b606a3ac6fb82bbfb6338fe43ca0b423a0"
+      "rgbaSha256": "e58cb5ae617c2139abbc572f0fb2a6b606a3ac6fb82bbfb6338fe43ca0b423a0",
+      "binding": "mine-r00-c012"
     },
     {
       "id": "urizen-onebit-r00-c013",
@@ -874,11 +898,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "wall / dungeon / rough; index=2",
-      "rgbaSha256": "def64681b5f53f1b1aeae04c51720eceb171524210bf4fb2033131007789d342"
+      "rgbaSha256": "def64681b5f53f1b1aeae04c51720eceb171524210bf4fb2033131007789d342",
+      "binding": "mine-r00-c013"
     },
     {
       "id": "urizen-onebit-r00-c014",
@@ -891,11 +916,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "wall / dungeon / rough; index=3",
-      "rgbaSha256": "b78bd34a32ba45adf8c231881aa636ec4542e07426ed060e817a5620306d72aa"
+      "rgbaSha256": "b78bd34a32ba45adf8c231881aa636ec4542e07426ed060e817a5620306d72aa",
+      "binding": "mine-r00-c014"
     },
     {
       "id": "urizen-onebit-r00-c015",
@@ -908,11 +934,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "wall / dungeon / rough; index=4",
-      "rgbaSha256": "e115595ef2973feb99e1980cba264715ace815a0bbe3e15d081d34333d8cd93f"
+      "rgbaSha256": "e115595ef2973feb99e1980cba264715ace815a0bbe3e15d081d34333d8cd93f",
+      "binding": "mine-r00-c015"
     },
     {
       "id": "urizen-onebit-r05-c004",
@@ -925,11 +952,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "floor / flagged; index=0",
-      "rgbaSha256": "ed1bcce9db67dabe2d05c48935aed1697a370860b11ee5d0c6696c2ca55e5e23"
+      "rgbaSha256": "ed1bcce9db67dabe2d05c48935aed1697a370860b11ee5d0c6696c2ca55e5e23",
+      "binding": "mine-r05-c004"
     },
     {
       "id": "urizen-onebit-r05-c005",
@@ -942,11 +970,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "floor / flagged; index=1",
-      "rgbaSha256": "9ac2a24fa065f3396604127c1a5452fa904fc6eb6ca7affddee550865cf59c5d"
+      "rgbaSha256": "9ac2a24fa065f3396604127c1a5452fa904fc6eb6ca7affddee550865cf59c5d",
+      "binding": "mine-r05-c005"
     },
     {
       "id": "urizen-onebit-r05-c006",
@@ -959,11 +988,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "floor / flagged; index=2",
-      "rgbaSha256": "8bade228ead3701bf019a3c62efc6eb3ca50ef7daa612f66d4a0e60923bb1ae7"
+      "rgbaSha256": "8bade228ead3701bf019a3c62efc6eb3ca50ef7daa612f66d4a0e60923bb1ae7",
+      "binding": "mine-r05-c006"
     },
     {
       "id": "urizen-onebit-r05-c007",
@@ -976,11 +1006,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "floor / flagged; index=3",
-      "rgbaSha256": "1e12219f187f7305edac5d0a2f2b9ffd2365ab2f9b0acbbbfb4681793d6de4fc"
+      "rgbaSha256": "1e12219f187f7305edac5d0a2f2b9ffd2365ab2f9b0acbbbfb4681793d6de4fc",
+      "binding": "mine-r05-c007"
     },
     {
       "id": "urizen-onebit-r05-c010",
@@ -993,11 +1024,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "floor / cobblestone; index=0",
-      "rgbaSha256": "9b07e8a3e33628444f5c723ea42c1709ebc7058fdccef5fe40dfaae95e8d88e3"
+      "rgbaSha256": "9b07e8a3e33628444f5c723ea42c1709ebc7058fdccef5fe40dfaae95e8d88e3",
+      "binding": "mine-r05-c010"
     },
     {
       "id": "urizen-onebit-r05-c011",
@@ -1010,11 +1042,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "floor / cobblestone; index=1",
-      "rgbaSha256": "dc5fa627c493a7a4b67065808c2be62be9c6d284920c939ba1c7659934d1db1f"
+      "rgbaSha256": "dc5fa627c493a7a4b67065808c2be62be9c6d284920c939ba1c7659934d1db1f",
+      "binding": "mine-r05-c011"
     },
     {
       "id": "urizen-onebit-r01-c054",
@@ -1027,11 +1060,12 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Cavern industry and mine logistics",
       "displayName": "floor / hatch / nailed",
-      "rgbaSha256": "835674eb59fa68f439a9b8552161d353192df5f0539d8b51f48a4c0f31ab4b94"
+      "rgbaSha256": "835674eb59fa68f439a9b8552161d353192df5f0539d8b51f48a4c0f31ab4b94",
+      "binding": "mine-r01-c054"
     },
     {
       "id": "urizen-onebit-r26-c006",

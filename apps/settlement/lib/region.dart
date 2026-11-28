@@ -22,6 +22,7 @@ part 'regional_progression.dart';
 part 'regional_discoveries.dart';
 part 'frontier.dart';
 part 'industry.dart';
+part 'mine_logistics.dart';
 
 enum TradeGood {
   provisions('Provisions'),
@@ -54,6 +55,7 @@ class RegionalTown {
     for (final g in TradeGood.values) g: 0,
   };
   final TownIndustry industry = TownIndustry();
+  final MineLogistics mine = MineLogistics();
   int foundingSpent = 0, importsSpent = 0, exportsEarned = 0, projectsSpent = 0;
   int deliveries = 0;
   String? landmark;
@@ -114,6 +116,7 @@ class RegionalTown {
       for (final g in TradeGood.values) g.name: productionProgress[g],
     },
     if (industry.batches.isNotEmpty) 'industry': industry.toJson(),
+    if (mine.loads.isNotEmpty) 'mine': mine.toJson(),
     'foundingSpent': foundingSpent,
     'importsSpent': importsSpent,
     'exportsEarned': exportsEarned,
@@ -274,16 +277,32 @@ class SettlementRegion {
     };
     town.colony.onFreightServed = _freightServed;
     town.colony.onFreightExit = _freightExit;
-    town.colony.industryAvailable = (id, kind) =>
-        town.industry.available(town, id, kind);
+    town.colony.industryAvailable = (id, kind) => kind == Place.mineDepot
+        ? town.mine.depotWork(town, id)
+        : kind == Place.mineralWorks
+        ? (!town.mine.enabled(town) || town.mine.budget(town, id) > 0)
+        : town.industry.available(town, id, kind);
     town.colony.industryBudget = (id, kind) => TownIndustry.processor(kind)
         ? town.industry.budget(town, id, kind)
+        : kind == Place.mineralWorks && town.mine.enabled(town)
+        ? town.mine.budget(town, id)
+        : kind == Place.mineDepot && !town.mine.depotWork(town, id)
+        ? 0
         : double.infinity;
     town.colony.servicePortions = town.industry.portions;
     town.colony.onServiceVisit = (id, p) =>
         town.industry.serve(town.colony, id, p);
-    town.colony.industryDescription = (id) => town.industry.describe(town, id);
+    town.colony.industryDescription = (id) =>
+        town.colony.kind(id) == Place.mineDepot ||
+            town.colony.kind(id) == Place.mineralWorks &&
+                town.mine.enabled(town)
+        ? 'Mine loads created: ${town.mine.loads.values.fold<int>(0, (n, b) => n + b.created)} · delivered: ${town.mine.loads.values.fold<int>(0, (n, b) => n + b.delivered)}. Materials in storage: ${town.stock[TradeGood.materials]}/24. Connected tracks and a present loader are required. Broken connections retain their loads.\n'
+        : town.industry.describe(town, id);
     town.colony.onProductiveWork = (id, kind, seconds) {
+      if (kind == Place.mineralWorks && town.mine.enabled(town)) {
+        town.mine.work(town, id, seconds);
+        return;
+      }
       if (TownIndustry.processor(kind)) {
         town.industry.work(town, id, kind, seconds);
         return;
@@ -346,6 +365,7 @@ class SettlementRegion {
       for (final town in towns.values) {
         final watch = profile ? (Stopwatch()..start()) : null;
         town.colony.advanceRegionalTick();
+        town.mine.tick(town, .05);
         if (watch != null) {
           if (town.siteId == activeId) {
             activeModelUs += watch.elapsedMicroseconds;
@@ -641,6 +661,7 @@ class SettlementRegion {
       if (value.containsKey('industry')) {
         town.industry.restore(value['industry'], town);
       }
+      if (value.containsKey('mine')) town.mine.restore(value['mine'], town);
       town.foundingSpent = integer(value['foundingSpent']);
       town.importsSpent = integer(value['importsSpent']);
       town.exportsEarned = integer(value['exportsEarned']);

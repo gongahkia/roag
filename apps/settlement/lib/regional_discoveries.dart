@@ -3,8 +3,10 @@ part of 'region.dart';
 extension SeasonalDiscoveries on SettlementRegion {
   bool toolAvailable(Tool tool) =>
       freeBuild ||
-      !Discovery.values.any((d) => d.tool == tool) ||
-      discoveries.any((d) => d.tool == tool);
+      ([Tool.mineTrack, Tool.mineDepot].contains(tool)
+          ? toolAvailable(Tool.mineralWorks)
+          : (!Discovery.values.any((d) => d.tool == tool) ||
+                discoveries.any((d) => d.tool == tool)));
 
   bool eligibleDiscovery(Discovery d, {bool existingOffer = false}) {
     if (discoveries.contains(d)) return false;

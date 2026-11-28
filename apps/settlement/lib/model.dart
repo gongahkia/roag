@@ -93,9 +93,12 @@ enum Tool {
   alchemist,
   jeweller,
   foragingCamp,
-  rangerLodge;
+  rangerLodge,
+  mineTrack,
+  mineDepot;
 
   String get label => switch (this) {
+    mineTrack => 'Mine Track',
     cottage => 'Cottage',
     path => 'Path',
     remove => 'Remove',
@@ -180,6 +183,7 @@ enum Tool {
     alchemist => 'Alchemy Workshop',
     foragingCamp => 'Foraging Camp',
     rangerLodge => 'Ranger Lodge',
+    mineDepot => 'Mine Depot',
     jeweller => 'Jeweller',
     foodStall => 'Food Stall',
     festivalGarden => 'Festival Garden',
@@ -202,9 +206,17 @@ enum Tool {
     _ => cottage,
   };
   bool get isLandscape => this == clear || this == plant || this == bridge;
-  bool get isRoad =>
-      [path, stoneRoad, gardenPath, causeway, lanternRoad].contains(this);
-  RoadKind get roadKind => this == stoneRoad
+  bool get isRoad => [
+    path,
+    stoneRoad,
+    gardenPath,
+    causeway,
+    lanternRoad,
+    mineTrack,
+  ].contains(this);
+  RoadKind get roadKind => this == mineTrack
+      ? RoadKind.mineTrack
+      : this == stoneRoad
       ? RoadKind.stone
       : this == gardenPath
       ? RoadKind.gardenPath
@@ -214,6 +226,7 @@ enum Tool {
       ? RoadKind.lantern
       : RoadKind.dirt;
   Place? get place => switch (this) {
+    mineDepot => Place.mineDepot,
     garden => Place.garden,
     green => Place.green,
     workshop => Place.workshop,
@@ -288,6 +301,8 @@ enum Tool {
     _ => null,
   };
   String get purpose => switch (this) {
+    mineTrack => 'Connected cavern tracks · actual mine carts carry recorded Materials loads · 2 coins/cell.',
+    mineDepot => '1 loader · connected Mine Tracks collect Mineral Works loads after actual work · click to enter.',
     cottage => 'A cottage beside a connected path.',
     path => 'Extend the lane, one cell at a time.',
     remove => 'Leave a little history behind.',
@@ -395,7 +410,7 @@ enum Tool {
   };
 }
 
-enum RoadKind { dirt, stone, gardenPath, causeway, lantern }
+enum RoadKind { dirt, stone, gardenPath, causeway, lantern, mineTrack }
 
 enum Place {
   garden,
@@ -468,7 +483,8 @@ enum Place {
   alchemist,
   jeweller,
   foragingCamp,
-  rangerLodge;
+  rangerLodge,
+  mineDepot;
 
   String get label => switch (this) {
     garden => 'Farm',
@@ -539,6 +555,7 @@ enum Place {
     alchemist => 'Alchemy Workshop',
     foragingCamp => 'Foraging Camp',
     rangerLodge => 'Ranger Lodge',
+    mineDepot => 'Mine Depot',
     jeweller => 'Jeweller',
     foodStall => 'Food Stall',
     festivalGarden => 'Festival Garden',
@@ -572,7 +589,8 @@ enum Place {
     alchemist ||
     jeweller ||
     foragingCamp ||
-    rangerLodge => 1,
+    rangerLodge ||
+    mineDepot => 1,
     market || watchpost || inn || cargoWharf => 1,
     firehouse || forge => 2,
     _ => 0,
@@ -628,6 +646,7 @@ enum Place {
     jeweller => 350,
     foragingCamp => 125,
     rangerLodge => 200,
+    mineDepot => 100,
     windmill => 250,
     mineralWorks => 300,
     workshop || carpenter => 400,
@@ -1779,7 +1798,7 @@ Placement evaluate(
       !tool.isRoad && !old.terrain.buildable) {
     return no(old.terrain.instruction);
   }
-  if (tool == Tool.lanternRoad &&
+  if ([Tool.lanternRoad, Tool.mineTrack, Tool.mineDepot].contains(tool) &&
       world.generation?.preset != EnvironmentPreset.caverns) {
     return no('Lantern Roads belong in Underground Caverns.');
   }
