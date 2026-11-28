@@ -50,6 +50,8 @@ class InteriorView extends StatelessWidget {
         : building
         ? lot == null
               ? 'workshop'
+              : lot.place == Place.windmill
+              ? BuildArt.windmillFrame(colony.world, cell!)
               : BuildArt.frameFor(buildingTool(lot)!)
         : ferry
         ? 'ferry-hull'

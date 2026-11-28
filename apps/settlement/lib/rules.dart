@@ -23,6 +23,7 @@ abstract final class Rules {
     'gableCottage': 5000,
     'courtyardHouse': 5000,
     'forum': 12000,
+    'windmill': 15000,
     'pyramidalHall': 12000,
     'domedPavilion': 9000,
     'terracedShrine': 7000,

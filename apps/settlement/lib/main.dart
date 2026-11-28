@@ -1761,6 +1761,7 @@ class _LandscapePageState extends State<LandscapePage> {
               Tool.coniferGrove,
             ],
             'Farming and crafts': [
+              Tool.windmill,
               Tool.apiary,
               Tool.forge,
               Tool.weaver,

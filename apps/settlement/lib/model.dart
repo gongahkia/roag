@@ -83,7 +83,8 @@ enum Tool {
   domedPavilion,
   terracedShrine,
   fortifiedGate,
-  stoneRetreat;
+  stoneRetreat,
+  windmill;
 
   String get label => switch (this) {
     cottage => 'Cottage',
@@ -163,6 +164,7 @@ enum Tool {
     terracedShrine => 'Terraced Shrine',
     fortifiedGate => 'Fortified Gate',
     stoneRetreat => 'Stone Retreat',
+    windmill => 'Windmill',
   };
   int? get housingVariant => switch (this) {
     cottage => 0,
@@ -255,6 +257,7 @@ enum Tool {
     terracedShrine => Place.terracedShrine,
     fortifiedGate => Place.fortifiedGate,
     stoneRetreat => Place.stoneRetreat,
+    windmill => Place.windmill,
     _ => null,
   };
   String get purpose => switch (this) {
@@ -323,6 +326,7 @@ enum Tool {
     terracedShrine => '2 covered civic visitor spaces · completed visits support fellowship · click to enter.',
     fortifiedGate => '4 outdoor civic visitor spaces · completed visits support fellowship · click to enter.',
     stoneRetreat => '4 covered civic visitor spaces · completed visits support fellowship · click to enter.',
+    windmill => '1 miller · actual work earns 0.25 coin/s and Provisions · two exterior styles · click to enter.',
     potteryStall => '1 artisan · actual work earns 0.35 coin/s and regional Crafted Wares · 2 covered visitor spaces · click to enter · 18 coins.',
     leatherStall => '1 artisan · actual work earns 0.35 coin/s and regional Crafted Wares · 2 covered visitor spaces · click to enter · 18 coins.',
     toolStall => '1 artisan · actual work earns 0.35 coin/s and regional Crafted Wares · 2 covered visitor spaces · click to enter · 18 coins.',
@@ -418,7 +422,8 @@ enum Place {
   domedPavilion,
   terracedShrine,
   fortifiedGate,
-  stoneRetreat;
+  stoneRetreat,
+  windmill;
 
   String get label => switch (this) {
     garden => 'Farm',
@@ -482,6 +487,7 @@ enum Place {
     terracedShrine => 'Terraced Shrine',
     fortifiedGate => 'Fortified Gate',
     stoneRetreat => 'Stone Retreat',
+    windmill => 'Windmill',
   };
   int get workCapacity => switch (this) {
     garden ||
@@ -503,7 +509,8 @@ enum Place {
     wetlandSanctuary ||
     archive ||
     civicPalace ||
-    ferryLanding => 1,
+    ferryLanding ||
+    windmill => 1,
     market || watchpost || inn || cargoWharf => 1,
     firehouse || forge => 2,
     _ => 0,
@@ -550,6 +557,7 @@ enum Place {
   };
   int get income => switch (this) {
     garden || mushroomFarm => Rules.workIncomePerSecond,
+    windmill => 250,
     mineralWorks => 300,
     workshop || carpenter => 400,
     weaver || potteryStall || leatherStall || toolStall => 350,
@@ -636,6 +644,7 @@ enum Place {
     toolStall,
   ].contains(this);
   bool get producesProvisions => switch (this) {
+    windmill => true,
     garden ||
     mushroomFarm ||
     pasture ||

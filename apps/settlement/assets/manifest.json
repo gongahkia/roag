@@ -3,6 +3,38 @@
   "source_sha256": "f5d927e5e9877a3c088bc488aa64d50f85ce09fd73ded3c1fd25ad715b3ac617",
   "extraction": "RGB <= 8 keyed transparent; source pixels otherwise retained. Renderer applies semantic tint.",
   "frames": {
+    "windmill-a": {
+      "id": "urizen-onebit-r01-c031",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        404,
+        14,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/windmill-a.png",
+      "sha256": "88974922c9471788a8581115ef0cf16fda1c6b1e6a371c20a104047114b749f1"
+    },
+    "windmill-b": {
+      "id": "urizen-onebit-r01-c032",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        417,
+        14,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/windmill-b.png",
+      "sha256": "c75310d3f91fea83228c157aa247466a6814675ed19a2a5952baf2d36620ff56"
+    },
     "civic-detail-r24-c026": {
       "id": "urizen-onebit-r24-c026",
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",

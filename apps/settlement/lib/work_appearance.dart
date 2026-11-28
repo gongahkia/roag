@@ -89,6 +89,7 @@ abstract final class WorkAppearance {
     'Short blade',
   ];
   static const workplaces = <Place, int>{
+    Place.windmill: 5,
     Place.carpenter: 0,
     Place.potteryStall: 5,
     Place.leatherStall: 10,

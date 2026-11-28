@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flame/components.dart';
 
 import 'model.dart';
+import 'appearance.dart';
 import 'climate.dart';
 import 'housing_appearance.dart';
 import 'habitat_art.dart';
@@ -30,6 +31,8 @@ class BuildArt {
     'yard-chicken',
   ];
   static const workSprites = [
+    'windmill-a',
+    'windmill-b',
     'stall-pottery',
     'stall-leather',
     'stall-tools',
@@ -530,7 +533,13 @@ class BuildArt {
     return rowHouseAt(cell.x + 1) ? 'row-house-left' : 'cottage$variant';
   }
 
+  static String windmillFrame(Landscape world, Cell cell) =>
+      Appearance.identityHash(world.at(cell).placeId!) % 2 == 0
+      ? 'windmill-a'
+      : 'windmill-b';
+
   static const exteriors = <Place, (String, Color)>{
+    Place.windmill: ('windmill-a', Color(0xffd0ba8e)),
     Place.pyramidalHall: ('landmark-pyramid', Color(0xffd2bd90)),
     Place.domedPavilion: ('landmark-pavilion', Color(0xffb4c6b4)),
     Place.terracedShrine: ('landmark-terrace', Color(0xffc7ad91)),
@@ -678,7 +687,13 @@ class BuildArt {
         opacity: opacity,
       );
     } else if (exterior != null) {
-      frame(canvas, exterior.$1, c, exterior.$2, opacity: opacity);
+      frame(
+        canvas,
+        place == Place.windmill ? windmillFrame(scene, c) : exterior.$1,
+        c,
+        exterior.$2,
+        opacity: opacity,
+      );
     } else if (place == Place.apiary) {
       for (var i = 0; i < 3; i++) {
         canvas.drawRect(

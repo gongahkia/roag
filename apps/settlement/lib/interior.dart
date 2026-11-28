@@ -11,6 +11,7 @@ class InteriorTarget {
   final String id;
   const InteriorTarget(this.kind, this.id);
   static const buildings = {
+    Place.windmill,
     Place.pyramidalHall,
     Place.domedPavilion,
     Place.terracedShrine,
@@ -252,6 +253,12 @@ class InteriorPlan {
     ],
   ];
   static const buildingObjects = {
+    Place.windmill: [
+      InteriorObject('craft-hoe', 'Grain rake', Cell(2, 2)),
+      InteriorObject('room-crate-a', 'Mill supplies', Cell(8, 2)),
+      InteriorObject('court-table', 'Miller’s table', Cell(5, 3)),
+      InteriorObject('room-basket', 'Provision basket', Cell(8, 6)),
+    ],
     Place.pyramidalHall: [
       InteriorObject('civic-detail-r24-c026', 'Portrait bust', Cell(2, 1)),
       InteriorObject('civic-detail-r24-c027', 'Civic statue', Cell(4, 1)),

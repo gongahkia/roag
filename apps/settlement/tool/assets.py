@@ -12,6 +12,8 @@ from asset_catalog import Png, encode_rgba_png
 APP = ROOT / 'apps/settlement'
 SOURCE = 'assets/urizen/urizen_onebit_tileset__v2d0.png'
 FRAMES = {
+    'windmill-a': (1, 31),
+    'windmill-b': (1, 32),
     'civic-detail-r24-c026': (24, 26),
     'civic-detail-r24-c027': (24, 27),
     'civic-detail-r24-c028': (24, 28),

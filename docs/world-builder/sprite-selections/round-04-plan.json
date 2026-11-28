@@ -300,8 +300,10 @@
       ],
       "rgbaSha256": "b30775873fdc3b6a2f2cf9d8b49dc5e6a15cecd740b7b8e7b8eac3e1d873564a",
       "tranche": "Working windmills",
-      "status": "pending",
-      "previouslyReviewed": false
+      "status": "implemented",
+      "previouslyReviewed": false,
+      "binding": "windmill-a",
+      "use": "Stable identity-based exterior of the single staffed Windmill type; actual work produces income and regional Provisions."
     },
     {
       "id": "urizen-onebit-r01-c032",
@@ -314,8 +316,10 @@
       ],
       "rgbaSha256": "f76d2eb043c75c80d77b1f91a8bd0affd238fdd223bc94740ce02e9daa45eb56",
       "tranche": "Working windmills",
-      "status": "pending",
-      "previouslyReviewed": false
+      "status": "implemented",
+      "previouslyReviewed": false,
+      "binding": "windmill-b",
+      "use": "Stable identity-based exterior of the single staffed Windmill type; actual work produces income and regional Provisions."
     },
     {
       "id": "urizen-onebit-r26-c026",

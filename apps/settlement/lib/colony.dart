@@ -299,6 +299,7 @@ class Colony extends Residents {
             Place.potteryStall,
             Place.leatherStall,
             Place.toolStall,
+            Place.windmill,
           ].contains(kind(id)) ||
           id != null && workers(id) > 0 && workSourceAvailable(id));
   void _enqueue(Resident r, bool plan) {
