@@ -1,0 +1,567 @@
+{
+  "round": 4,
+  "status": "proposal-not-accepted",
+  "count": 40,
+  "sprites": [
+    {
+      "id": "urizen-onebit-r24-c026",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        339,
+        313,
+        12,
+        12
+      ],
+      "rgbaSha256": "275da3a51f6fd03fe97504d05bf56e35304449deb6e4e30203f1b6868cf45f0c",
+      "tranche": "Communal rooms and civic art",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r24-c027",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        352,
+        313,
+        12,
+        12
+      ],
+      "rgbaSha256": "c5c06f6dcfd3dff602fa92641fa483e303e4960ef4a1c85fb989b424299c3bb0",
+      "tranche": "Communal rooms and civic art",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r24-c028",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        365,
+        313,
+        12,
+        12
+      ],
+      "rgbaSha256": "8aeeec21f2eceef66071a20505e13aa02831381e87abe46c934604afa0f33030",
+      "tranche": "Communal rooms and civic art",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r26-c029",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        378,
+        339,
+        12,
+        12
+      ],
+      "rgbaSha256": "92e1b6e7870c82e1cda2423e383ee548e5e47a24edb9c228052041c9ae8657b5",
+      "tranche": "Communal rooms and civic art",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r26-c030",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        391,
+        339,
+        12,
+        12
+      ],
+      "rgbaSha256": "8ecda52eff3c2b0d4e3e5ebd4029997ef1a35619a6a0e7cb5ec0a6e9a5d814ac",
+      "tranche": "Communal rooms and civic art",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r26-c031",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        404,
+        339,
+        12,
+        12
+      ],
+      "rgbaSha256": "209e91e562ff67f8f4b536c612bcddf65cd514746b3318593af8967dd5775569",
+      "tranche": "Communal rooms and civic art",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r26-c032",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        417,
+        339,
+        12,
+        12
+      ],
+      "rgbaSha256": "7c621e9a95ed7992b30f7c2b2a9c547650bab081991f400a0f6606dee1d560b7",
+      "tranche": "Communal rooms and civic art",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r26-c048",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        625,
+        339,
+        12,
+        12
+      ],
+      "rgbaSha256": "dcdad40b17508255fabf71cfa8fd62b1133c3fe9b767ce685dc7fc84414aa5ae",
+      "tranche": "Communal rooms and civic art",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r26-c049",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        638,
+        339,
+        12,
+        12
+      ],
+      "rgbaSha256": "c25849be7322d6ffa487862c4e947fedff60c87ffc728ce1516740d1aaca8631",
+      "tranche": "Communal rooms and civic art",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r28-c027",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        352,
+        365,
+        12,
+        12
+      ],
+      "rgbaSha256": "35f511a31aacf24d9bba2ae42fe5d5fd765c8016a9dcb428749501afe0a16cde",
+      "tranche": "Gardens and small festivals",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r29-c026",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        339,
+        378,
+        12,
+        12
+      ],
+      "rgbaSha256": "f573122426600496f92a6b4ff1cf5340a8a948853615ec00f7b604f18883be34",
+      "tranche": "Communal rooms and civic art",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r29-c027",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        352,
+        378,
+        12,
+        12
+      ],
+      "rgbaSha256": "150fecf9409f4f039df0e259cfd664e812afba7a5d05280b9b3de8f59cea4682",
+      "tranche": "Communal rooms and civic art",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r29-c028",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        365,
+        378,
+        12,
+        12
+      ],
+      "rgbaSha256": "c014389801b36c46f3412bcbcf9328b1e2befde2cdc2992f5319efe7266adbb2",
+      "tranche": "Communal rooms and civic art",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r29-c029",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        378,
+        378,
+        12,
+        12
+      ],
+      "rgbaSha256": "fc9c2d0a3d6377af9c5d52dc97d8b672dcf7f0131c42e7d009e2e2b27b0719ea",
+      "tranche": "Communal rooms and civic art",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r29-c030",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        391,
+        378,
+        12,
+        12
+      ],
+      "rgbaSha256": "d86e98a7e17361df92564ce6ecab05617f673233f1f6f5ceea3de164794be35a",
+      "tranche": "Communal rooms and civic art",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r29-c033",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        430,
+        378,
+        12,
+        12
+      ],
+      "rgbaSha256": "3291a18ecdd512918ea682175ecff786fd79d33cd210a733e9b210f5b8b24201",
+      "tranche": "Communal rooms and civic art",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r29-c034",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        443,
+        378,
+        12,
+        12
+      ],
+      "rgbaSha256": "d4ca8797a0db5df09f85dbee4077bfed828fcd598f9cc6818dad035f125b007a",
+      "tranche": "Communal rooms and civic art",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r01-c031",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        404,
+        14,
+        12,
+        12
+      ],
+      "rgbaSha256": "b30775873fdc3b6a2f2cf9d8b49dc5e6a15cecd740b7b8e7b8eac3e1d873564a",
+      "tranche": "Working windmills",
+      "status": "proposal",
+      "previouslyReviewed": false
+    },
+    {
+      "id": "urizen-onebit-r01-c032",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        417,
+        14,
+        12,
+        12
+      ],
+      "rgbaSha256": "f76d2eb043c75c80d77b1f91a8bd0affd238fdd223bc94740ce02e9daa45eb56",
+      "tranche": "Working windmills",
+      "status": "proposal",
+      "previouslyReviewed": false
+    },
+    {
+      "id": "urizen-onebit-r26-c026",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        339,
+        339,
+        12,
+        12
+      ],
+      "rgbaSha256": "58c3c0bdb45ff2be012462761bb2afd370a38d7c9405e1c60cf78bd7747d07e2",
+      "tranche": "Gardens and small festivals",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r26-c027",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        352,
+        339,
+        12,
+        12
+      ],
+      "rgbaSha256": "a4cd601d78cf5cf372dd1a10cbeb9d22c85a5cfb796ebe0560361bafea672d2b",
+      "tranche": "Gardens and small festivals",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r26-c028",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        365,
+        339,
+        12,
+        12
+      ],
+      "rgbaSha256": "9408fbd2a59785dba13ac1ad37c93bb61942c657b330e5eb0f1977cfff64c90e",
+      "tranche": "Gardens and small festivals",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r27-c026",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        339,
+        352,
+        12,
+        12
+      ],
+      "rgbaSha256": "12c6cceafac27efe31485b5b267cb69effda4903f45790ac73011d15ece7d4c0",
+      "tranche": "Gardens and small festivals",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r27-c027",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        352,
+        352,
+        12,
+        12
+      ],
+      "rgbaSha256": "1cdeb90847058a2902fae7881c192712241b688f58e1749fb6afd81dec6d9107",
+      "tranche": "Gardens and small festivals",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r27-c028",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        365,
+        352,
+        12,
+        12
+      ],
+      "rgbaSha256": "a5c38dbfbc934f902cfbba59ea1229ae8e3d9be5337d7661c5b2421c5e39ed5b",
+      "tranche": "Gardens and small festivals",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r27-c029",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        378,
+        352,
+        12,
+        12
+      ],
+      "rgbaSha256": "d642c8df682ad25d61a336963f8d29340b4a3006f1b3d48baf637630645ae428",
+      "tranche": "Gardens and small festivals",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r27-c032",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        417,
+        352,
+        12,
+        12
+      ],
+      "rgbaSha256": "8b23a81d62a7f0a62241560e176fec6e578a22e36f1d9e726558df9a34f2d2a1",
+      "tranche": "Gardens and small festivals",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r28-c026",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        339,
+        365,
+        12,
+        12
+      ],
+      "rgbaSha256": "56d8fcf54ef419f8816b78d334445d66007660d8515c4e19e5bccdc4444a9fa1",
+      "tranche": "Gardens and small festivals",
+      "status": "proposal",
+      "previouslyReviewed": true
+    },
+    {
+      "id": "urizen-onebit-r46-c026",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        339,
+        599,
+        12,
+        12
+      ],
+      "rgbaSha256": "e0063cdeeead355ccaeb0b64e923acb645b3cdb176b5d314eb3ce073f0c78c3b",
+      "tranche": "Gardens and small festivals",
+      "status": "proposal",
+      "previouslyReviewed": false
+    },
+    {
+      "id": "urizen-onebit-r46-c027",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        352,
+        599,
+        12,
+        12
+      ],
+      "rgbaSha256": "9c9fb3452fc88931c4966aa707bc578b02282bccd2daa399f896794e0fee6e8e",
+      "tranche": "Gardens and small festivals",
+      "status": "proposal",
+      "previouslyReviewed": false
+    },
+    {
+      "id": "urizen-onebit-r46-c028",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        365,
+        599,
+        12,
+        12
+      ],
+      "rgbaSha256": "020083f61bcb08cc0c3c77b08fa30fda6e8afcd6da9d044ec7f63546daf3ef17",
+      "tranche": "Gardens and small festivals",
+      "status": "proposal",
+      "previouslyReviewed": false
+    },
+    {
+      "id": "urizen-onebit-r46-c029",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        378,
+        599,
+        12,
+        12
+      ],
+      "rgbaSha256": "30d4a569a9c08415be8c07d097e7be8c78ae63a5c3eeecd8be31fb96447508ce",
+      "tranche": "Gardens and small festivals",
+      "status": "proposal",
+      "previouslyReviewed": false
+    },
+    {
+      "id": "urizen-onebit-r46-c030",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        391,
+        599,
+        12,
+        12
+      ],
+      "rgbaSha256": "016faf0a9649f442829dacdd4f58d6bedc5f1327ff04e0de3ac4e14b558c8cb4",
+      "tranche": "Gardens and small festivals",
+      "status": "proposal",
+      "previouslyReviewed": false
+    },
+    {
+      "id": "urizen-onebit-r46-c031",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        404,
+        599,
+        12,
+        12
+      ],
+      "rgbaSha256": "9575b6bdab001cbd24e858554cc5c993c77b31d112594295f4449ddbc2c81860",
+      "tranche": "Gardens and small festivals",
+      "status": "proposal",
+      "previouslyReviewed": false
+    },
+    {
+      "id": "urizen-onebit-r46-c032",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        417,
+        599,
+        12,
+        12
+      ],
+      "rgbaSha256": "36dacf40ff5e7bfebda16a0e89822d49f4ed52955694e1f7f66789a9c0f3b2a1",
+      "tranche": "Gardens and small festivals",
+      "status": "proposal",
+      "previouslyReviewed": false
+    },
+    {
+      "id": "urizen-onebit-r46-c033",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        430,
+        599,
+        12,
+        12
+      ],
+      "rgbaSha256": "b05d35a61a8844bd9b80622c90ea4e379a336ce4552c16743eadfb23a6a25e0c",
+      "tranche": "Gardens and small festivals",
+      "status": "proposal",
+      "previouslyReviewed": false
+    },
+    {
+      "id": "urizen-onebit-r46-c034",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        443,
+        599,
+        12,
+        12
+      ],
+      "rgbaSha256": "a7071eadf4be8e28f21d0175706bde7444d3a343e95f073850d0fb4883fcc427",
+      "tranche": "Gardens and small festivals",
+      "status": "proposal",
+      "previouslyReviewed": false
+    },
+    {
+      "id": "urizen-onebit-r46-c035",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        456,
+        599,
+        12,
+        12
+      ],
+      "rgbaSha256": "3c0bdb046ff98d70a3c5a238d1813c3d9846ef903b4218366384d42a1ef2c86f",
+      "tranche": "Gardens and small festivals",
+      "status": "proposal",
+      "previouslyReviewed": false
+    },
+    {
+      "id": "urizen-onebit-r46-c036",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        469,
+        599,
+        12,
+        12
+      ],
+      "rgbaSha256": "6552ce47720f8b199176261d14411e442c1c302887cbf09d943469a66fd5378a",
+      "tranche": "Gardens and small festivals",
+      "status": "proposal",
+      "previouslyReviewed": false
+    },
+    {
+      "id": "urizen-onebit-r46-c037",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        482,
+        599,
+        12,
+        12
+      ],
+      "rgbaSha256": "6c71db35ea2485199aea188bf27daec78b2eca936dff5698eed7df4651490c4e",
+      "tranche": "Gardens and small festivals",
+      "status": "proposal",
+      "previouslyReviewed": false
+    }
+  ]
+}

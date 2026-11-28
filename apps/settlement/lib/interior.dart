@@ -203,7 +203,12 @@ class InteriorPlan {
     ])
       for (final object in list) object.sprite,
   };
+  static const homeDetails = [
+    InteriorObject('civic-detail-r29-c027', 'Low seat', Cell(2, 1)),
+    InteriorObject('civic-detail-r29-c028', 'Cushioned seat', Cell(8, 1)),
+  ];
   static const houseObjects = [
+    ...homeDetails,
     InteriorObject('interior-bed', 'Bed', Cell(2, 2)),
     InteriorObject('reading-hearth', 'Hearth', Cell(8, 2)),
     InteriorObject('court-table', 'Table', Cell(5, 3)),
@@ -218,6 +223,7 @@ class InteriorPlan {
   static const houseLayouts = [
     houseObjects,
     [
+      ...homeDetails,
       InteriorObject('room-double-bed', 'Double bed', Cell(2, 2)),
       InteriorObject('room-closet', 'Closet', Cell(8, 2)),
       InteriorObject('room-cabinet', 'Cabinet', Cell(2, 4)),
@@ -231,6 +237,7 @@ class InteriorPlan {
       InteriorObject('room-candle', 'Candle', Cell(8, 6)),
     ],
     [
+      ...homeDetails,
       InteriorObject('interior-bed', 'Bed', Cell(2, 2)),
       InteriorObject('room-pantry', 'Pantry', Cell(8, 2)),
       InteriorObject('room-cabinet', 'Cabinet', Cell(8, 5)),
@@ -246,12 +253,20 @@ class InteriorPlan {
   ];
   static const buildingObjects = {
     Place.pyramidalHall: [
+      InteriorObject('civic-detail-r24-c026', 'Portrait bust', Cell(2, 1)),
+      InteriorObject('civic-detail-r24-c027', 'Civic statue', Cell(4, 1)),
+      InteriorObject('civic-detail-r24-c028', 'Carved bust', Cell(6, 1)),
+      InteriorObject('civic-detail-r26-c029', 'Framed panel', Cell(8, 1)),
       InteriorObject('civic-column', 'Hall column', Cell(2, 2)),
       InteriorObject('court-table', 'Gathering table', Cell(5, 3)),
       InteriorObject('civic-torch', 'Hall light', Cell(8, 2)),
       InteriorObject('room-bookcase', 'Town records', Cell(8, 6)),
     ],
     Place.domedPavilion: [
+      InteriorObject('civic-detail-r26-c030', 'Display board', Cell(2, 1)),
+      InteriorObject('civic-detail-r26-c031', 'Round display', Cell(4, 1)),
+      InteriorObject('civic-detail-r26-c032', 'Display pointer', Cell(6, 1)),
+      InteriorObject('civic-detail-r26-c048', 'Patterned panel', Cell(8, 1)),
       InteriorObject('court-shrub', 'Pavilion planting', Cell(2, 2)),
       InteriorObject('court-table', 'Shared table', Cell(5, 3)),
       InteriorObject('room-chair-a', 'Seat', Cell(2, 4)),
@@ -264,12 +279,20 @@ class InteriorPlan {
       InteriorObject('room-cabinet', 'Civic supplies', Cell(8, 6)),
     ],
     Place.fortifiedGate: [
+      InteriorObject('civic-detail-r26-c049', 'Civic figurine', Cell(2, 1)),
+      InteriorObject('civic-detail-r29-c026', 'Stone basin', Cell(4, 1)),
+      InteriorObject('civic-detail-r29-c027', 'Low seat', Cell(6, 1)),
+      InteriorObject('civic-detail-r29-c028', 'Cushioned seat', Cell(8, 1)),
       InteriorObject('civic-column', 'Courtyard column', Cell(2, 2)),
       InteriorObject('gate-sign', 'Town sign', Cell(8, 2)),
       InteriorObject('court-table', 'Meeting table', Cell(5, 3)),
       InteriorObject('civic-torch', 'Courtyard light', Cell(8, 6)),
     ],
     Place.stoneRetreat: [
+      InteriorObject('civic-detail-r29-c029', 'Serving bench', Cell(2, 1)),
+      InteriorObject('civic-detail-r29-c030', 'Storage bench', Cell(4, 1)),
+      InteriorObject('civic-detail-r29-c033', 'Slatted screen', Cell(6, 1)),
+      InteriorObject('civic-detail-r29-c034', 'Slatted partition', Cell(8, 1)),
       InteriorObject('civic-hatch', 'Cellar hatch', Cell(2, 2)),
       InteriorObject('reading-bookcase', 'Quiet reading shelves', Cell(8, 2)),
       InteriorObject('court-table', 'Reading table', Cell(5, 3)),

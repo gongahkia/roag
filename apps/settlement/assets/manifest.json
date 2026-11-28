@@ -3,6 +3,262 @@
   "source_sha256": "f5d927e5e9877a3c088bc488aa64d50f85ce09fd73ded3c1fd25ad715b3ac617",
   "extraction": "RGB <= 8 keyed transparent; source pixels otherwise retained. Renderer applies semantic tint.",
   "frames": {
+    "civic-detail-r24-c026": {
+      "id": "urizen-onebit-r24-c026",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        339,
+        313,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/civic-detail-r24-c026.png",
+      "sha256": "08d9ab6722b4242f10b6ac048447eaeba2005b40d63e283a4a179708e5a7360e"
+    },
+    "civic-detail-r24-c027": {
+      "id": "urizen-onebit-r24-c027",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        352,
+        313,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/civic-detail-r24-c027.png",
+      "sha256": "0abd30da0de4ead840fb3c308a2fcc3cd8fd1b6953225c793f8a2beb9f02085b"
+    },
+    "civic-detail-r24-c028": {
+      "id": "urizen-onebit-r24-c028",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        365,
+        313,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/civic-detail-r24-c028.png",
+      "sha256": "aa5c5ac4e7a25c4eef96ad5d77891f31a6d26018b6f2e194f0df4186e95b90d6"
+    },
+    "civic-detail-r26-c029": {
+      "id": "urizen-onebit-r26-c029",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        378,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/civic-detail-r26-c029.png",
+      "sha256": "998348764bda7e185c85a58e8d5fd3ac3bcb8920f980c67d720ec0008e8c53ce"
+    },
+    "civic-detail-r26-c030": {
+      "id": "urizen-onebit-r26-c030",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        391,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/civic-detail-r26-c030.png",
+      "sha256": "522062dd52dac52fbe529dd05b74af730805b3a28c046fbda47814b4c2c46c35"
+    },
+    "civic-detail-r26-c031": {
+      "id": "urizen-onebit-r26-c031",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        404,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/civic-detail-r26-c031.png",
+      "sha256": "3e42ecdba5d986feda9f91668c37f85c34e798a9a27748dcc6840acb1fff9ce8"
+    },
+    "civic-detail-r26-c032": {
+      "id": "urizen-onebit-r26-c032",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        417,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/civic-detail-r26-c032.png",
+      "sha256": "e5440dc6b368765a105f1b2aff79047782aa66160e12dd3043ac674831509b91"
+    },
+    "civic-detail-r26-c048": {
+      "id": "urizen-onebit-r26-c048",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        625,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/civic-detail-r26-c048.png",
+      "sha256": "7bfc795898490fd7a499cedf9666bfc1dbc67d137a6b167c71a5c9d161e4b1e1"
+    },
+    "civic-detail-r26-c049": {
+      "id": "urizen-onebit-r26-c049",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        638,
+        339,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/civic-detail-r26-c049.png",
+      "sha256": "ca7dfa32664eacabe8ac94822294b29476dd4a4c1fa824640800e14af23d9ec3"
+    },
+    "civic-detail-r29-c026": {
+      "id": "urizen-onebit-r29-c026",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        339,
+        378,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/civic-detail-r29-c026.png",
+      "sha256": "41649369384fdce7df870119b65b6dda42449bc8a1115c56127f78b2a1d1088d"
+    },
+    "civic-detail-r29-c027": {
+      "id": "urizen-onebit-r29-c027",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        352,
+        378,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/civic-detail-r29-c027.png",
+      "sha256": "3299ea10dc208fd3ecd4c21a7191b25d12db1768c5f8981070e1854fa6da7e7e"
+    },
+    "civic-detail-r29-c028": {
+      "id": "urizen-onebit-r29-c028",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        365,
+        378,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/civic-detail-r29-c028.png",
+      "sha256": "67ceb426b3826dd159607634c112226da5a2b8e312b82f320d99018cee2067fc"
+    },
+    "civic-detail-r29-c029": {
+      "id": "urizen-onebit-r29-c029",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        378,
+        378,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/civic-detail-r29-c029.png",
+      "sha256": "0b5b669cf511b33e580bf922b2b349e85b536630c807051874c0a39dd70aeb22"
+    },
+    "civic-detail-r29-c030": {
+      "id": "urizen-onebit-r29-c030",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        391,
+        378,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/civic-detail-r29-c030.png",
+      "sha256": "e64914485e39053851f5cffeb86edd2cbab47d36fb20964bdad51569ffcf719b"
+    },
+    "civic-detail-r29-c033": {
+      "id": "urizen-onebit-r29-c033",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        430,
+        378,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/civic-detail-r29-c033.png",
+      "sha256": "a68c06d53001f3992e1f1c71db93b2436a4cc47e426d1bd3433ed0375df549a8"
+    },
+    "civic-detail-r29-c034": {
+      "id": "urizen-onebit-r29-c034",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        443,
+        378,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/civic-detail-r29-c034.png",
+      "sha256": "1989b3d520642b9c3a8cd2421945b9f1c1153f901884b9fcfd9652de8903ac36"
+    },
     "atlas-desert": {
       "id": "urizen-onebit-r34-c018",
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",

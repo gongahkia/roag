@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-28",
+  "tranche": "interiors",
+  "acceptedCount": 40,
+  "implementedCount": 16,
+  "remainingCount": 24,
+  "checks": {
+    "targetedTests": "pass",
+    "analysis": "clean",
+    "browser": {
+      "Survival": {
+        "mode": "Survival",
+        "passed": true,
+        "releaseSha256": "251a80e27450347637fa9b8147a3e50c404228a91e378c424ed4410905377d65",
+        "rewardedResidents": [
+          "Ida Lake",
+          "Jory Lake",
+          "Kit Lake",
+          "Lina Lake",
+          "Brin Ember",
+          "Nora Lake"
+        ],
+        "heritageStrength": 3,
+        "completedLandmarkVisitsBeforeCut": 6,
+        "completedLandmarkVisitsAfterCut": 6,
+        "errors": []
+      },
+      "Creative": {
+        "mode": "Creative",
+        "passed": true,
+        "releaseSha256": "251a80e27450347637fa9b8147a3e50c404228a91e378c424ed4410905377d65",
+        "rewardedResidents": [
+          "Ida Lake",
+          "Tarn Cairn",
+          "Mica Cairn",
+          "Lina Lake",
+          "Brin Ember",
+          "Nora Lake"
+        ],
+        "heritageStrength": 3,
+        "completedLandmarkVisitsBeforeCut": 6,
+        "completedLandmarkVisitsAfterCut": 6,
+        "errors": []
+      }
+    },
+    "servedReleaseSha256": "251a80e27450347637fa9b8147a3e50c404228a91e378c424ed4410905377d65",
+    "sudo": false,
+    "readmes": "unchanged"
+  },
+  "artifacts": "/var/tmp/roag-round4",
+  "limits": [
+    "Final full-suite and matched before/after replays follow the last tranche.",
+    "Chromium checked locally; Safari/Firefox/touch not checked."
+  ]
+}

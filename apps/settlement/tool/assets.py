@@ -12,6 +12,23 @@ from asset_catalog import Png, encode_rgba_png
 APP = ROOT / 'apps/settlement'
 SOURCE = 'assets/urizen/urizen_onebit_tileset__v2d0.png'
 FRAMES = {
+    'civic-detail-r24-c026': (24, 26),
+    'civic-detail-r24-c027': (24, 27),
+    'civic-detail-r24-c028': (24, 28),
+    'civic-detail-r26-c029': (26, 29),
+    'civic-detail-r26-c030': (26, 30),
+    'civic-detail-r26-c031': (26, 31),
+    'civic-detail-r26-c032': (26, 32),
+    'civic-detail-r26-c048': (26, 48),
+    'civic-detail-r26-c049': (26, 49),
+    'civic-detail-r29-c026': (29, 26),
+    'civic-detail-r29-c027': (29, 27),
+    'civic-detail-r29-c028': (29, 28),
+    'civic-detail-r29-c029': (29, 29),
+    'civic-detail-r29-c030': (29, 30),
+    'civic-detail-r29-c033': (29, 33),
+    'civic-detail-r29-c034': (29, 34),
+
     'atlas-desert': (34, 18),
     'atlas-hills': (34, 13),
     'atlas-plains': (34, 12),

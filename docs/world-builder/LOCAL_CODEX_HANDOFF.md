@@ -5,6 +5,12 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
+Round 4 update: the owner approved all 40 proposed sprites and three tranches,
+with atomic local commits. 16/40 are integrated and verified so far. See
+[ROUND_4_CONTENT.md](ROUND_4_CONTENT.md) and the Round 4 ledger. Finish this
+approved scope, then return to performance and playability.
+
+
 Round 3 accepted content, 23 November: the owner exported 146 selections.
 `round-03-export.json` preserves the exact attachment; `round-03.json` contains
 its ordered IDs. All source rectangles and pixel hashes match the catalogue.
