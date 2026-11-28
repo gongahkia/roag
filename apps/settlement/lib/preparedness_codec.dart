@@ -350,21 +350,32 @@ extension PreparednessCodec on Colony {
         r.bad();
       }
       final v = r.map(a['animal']), key = r.id(v['id']);
+      final spider =
+          kind == IncidentKind.caveBats &&
+          world.generation?.preset == EnvironmentPreset.caverns &&
+          e.target.startsWith('mineralWorks-') &&
+          v['bodyId'] == 'cave-spider-body-v1';
+      final snake =
+          kind == IncidentKind.wildlife &&
+          [world.generation?.preset, ...world.parcels.map((p) => p.biome)].any(
+            [EnvironmentPreset.wetlands, EnvironmentPreset.saltCoast].contains,
+          ) &&
+          v['bodyId'] == 'marsh-snake-body-v1';
       final body = kind == IncidentKind.groveCat
           ? 'cat-body-v1'
           : kind == IncidentKind.caveBats
-          ? 'bat-body-v1'
+          ? (spider ? 'cave-spider-body-v1' : 'bat-body-v1')
           : kind == IncidentKind.wildlife
-          ? 'rabbit-body-v1'
+          ? (snake ? 'marsh-snake-body-v1' : 'rabbit-body-v1')
           : kind == IncidentKind.raiders
           ? 'hood-v1'
           : 'merchant-body-v1';
       final name = kind == IncidentKind.groveCat
           ? 'Grove cat'
           : kind == IncidentKind.caveBats
-          ? 'Cavern bats'
+          ? (spider ? 'Cavern spider' : 'Cavern bats')
           : kind == IncidentKind.wildlife
-          ? 'Wild rabbit'
+          ? (snake ? 'Marsh snake' : 'Wild rabbit')
           : kind == IncidentKind.raiders
           ? 'Road brigand'
           : 'Caravan traveller';
@@ -397,8 +408,8 @@ extension PreparednessCodec on Colony {
         r.bad();
       }
       actor
-        ..x = r.number(v, 'x', 0, world.width.toDouble())
-        ..y = r.number(v, 'y', 0, world.height.toDouble())
+        ..x = r.number(v, 'x', world.left.toDouble(), world.right.toDouble())
+        ..y = r.number(v, 'y', world.top.toDouble(), world.bottom.toDouble())
         ..timer = r.number(v, 'timer', -1, 3)
         ..palette = r.integer(v, 'palette', 0, 3)
         ..gardenDay = r.integer(v, 'gardenDay', -1, day)
@@ -412,11 +423,15 @@ extension PreparednessCodec on Colony {
       actor.destination = v['destination'] == null
           ? null
           : r.building(v['destination']);
+      actor.ferryRide = a['ferryRide'] == null ? null : r.id(a['ferryRide']);
       actor.settleTarget = v['settle'] == null ? null : r.cell(v['settle']);
       var previous = actor.cell;
       for (final item in r.list(v['route'], world.lots.length)) {
         final cell = r.cell(item);
-        if (!world.roadStep(previous, cell)) r.bad();
+        if (!world.roadStep(previous, cell) &&
+            !ferryStepFor(actor.ferryRide, previous, cell)) {
+          r.bad();
+        }
         actor.route.add(cell);
         previous = cell;
       }

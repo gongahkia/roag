@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settlement Sprite Picker</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/picker.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <div>
+        <p class="brand"><span class="seal" aria-hidden="true">◆</span> ROAG SETTLEMENT</p>
+        <h1>Sprite picker <span class="round" id="round-name">Loading…</span></h1>
+        <p class="lede"><span id="round-intro">Choose the next creatures, buildings and details.</span></p>
+      </div>
+      <div class="selection-tools">
+        <div class="selection-count" aria-live="polite"><strong id="pick-count">0</strong><span id="pick-label">new picks</span></div>
+        <button type="button" class="export" id="download" disabled>Export picks</button>
+      </div>
+    </header>
+    <p class="round-note" id="audit-summary">Checking current sprite coverage…</p>
+    <div class="controls">
+      <nav aria-label="Sprite views" id="views">
+        <button type="button" data-view="recommended" aria-pressed="true">Recommended <span id="recommended-total"></span></button>
+        <button type="button" data-view="inventory" aria-pressed="false">All unused <span id="inventory-total"></span></button>
+        <button type="button" data-view="shortlist" aria-pressed="false">Shortlist <span id="shortlist-total">0</span></button>
+        <button type="button" data-view="variants" aria-pressed="false">Used-art variants <span id="variants-total"></span></button>
+      </nav>
+      <label class="search">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <input type="search" id="query" placeholder="Search sprites or IDs" aria-label="Search sprites or IDs">
+      </label>
+    </div>
+    <div class="workspace">
+      <aside class="sidebar">
+        <h2>Categories</h2>
+        <label class="mobile-category">Category<select id="category-select" aria-label="Sprite category"></select></label>
+        <div id="groups" aria-label="Sprite categories"></div>
+      </aside>
+      <section class="browser" aria-labelledby="title">
+        <div class="browser-header">
+          <div>
+            <h2 id="title">Recommended for Settlement</h2>
+            <p id="description">Loading local sprite inventory…</p>
+          </div>
+          <p id="results" aria-live="polite"></p>
+        </div>
+        <div id="gallery"></div>
+        <p id="empty" hidden></p>
+        <button type="button" id="more" hidden>Load more</button>
+      </section>
+    </div>
+    <p id="save-status" role="status"></p>
+  </main>
+</body>
+</html>

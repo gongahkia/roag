@@ -21,7 +21,8 @@ flutter:
     - assets/manifest.json
     - assets/ATTRIBUTION.txt
     - assets/LICENSE-SourceCodePro.md
+    - assets/LICENSE-BigBlue-Terminal.txt
   fonts:
-    - family: SourceCode
+    - family: BigBlue
       fonts:
-        - asset: assets/SourceCodePro-Regular.otf
+        - asset: assets/BigBlue_TerminalPlus.ttf

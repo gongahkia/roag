@@ -104,10 +104,12 @@ abstract final class Dialogues {
           'visitor',
           effect: DialogueEffect.encore,
           when: (c) =>
-              c.colony.visits[c.conversation.resident]?.role ==
-                  VisitorRole.storyteller &&
+              c.colony.visits[c.conversation.resident]?.role.supportsEncore ==
+                  true &&
               !(c.colony.visits[c.conversation.resident]?.encore ?? true),
-          disabled: (c) => c.colony.canEncore(c.conversation.resident) ? '' : 'Wait until the storyteller is telling a story; 2 coins required.',
+          disabled: (c) => c.colony.canEncore(c.conversation.resident)
+              ? ''
+              : 'Wait for an active performance and have 2 coins ready.',
         ),
         close,
       ],

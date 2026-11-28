@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:roag_settlement/appearance.dart';
 import 'package:roag_settlement/colony.dart';
 import 'package:roag_settlement/model.dart';
+import 'package:roag_settlement/outdoor_animals.dart';
 import 'package:roag_settlement/reasons.dart';
 import 'package:roag_settlement/resident_presentation.dart';
 import 'package:roag_settlement/residents.dart';
@@ -20,6 +21,62 @@ Map<String, (String, int)> looks(Colony c) => {
 };
 
 void main() {
+  test('residents go out of view at home and reappear on their commute', () {
+    final c = village(), person = c.people.values.first;
+    final home = c.world.cottages[person.homeId]!;
+    person.cell = c.world.access(home)!;
+    person.activity = Activity.home;
+    expect(ResidentPresentation.outside(person, c.world), isFalse);
+    person.activity = Activity.resting;
+    expect(ResidentPresentation.outside(person, c.world), isFalse);
+    person.cell = c.world.arrival;
+    expect(ResidentPresentation.outside(person, c.world), isTrue);
+    person.activity = Activity.workTravel;
+    expect(ResidentPresentation.outside(person, c.world), isTrue);
+  });
+
+  test('yard animals walk outside their shelter and return out of view', () {
+    final world = village().world;
+    const home = Cell(3, 16), approach = Cell(3, 15);
+    OutdoorAnimalPose? sample(
+      OutdoorAnimal animal,
+      double clock, {
+      bool greeting = false,
+    }) => animal.pose(
+      world: world,
+      home: home,
+      approach: approach,
+      id: 'yard-1',
+      clock: clock,
+      greeting: greeting,
+    );
+    final poses = [
+      for (var i = 0; i < 64; i++) sample(OutdoorAnimal.dog, i / 4),
+    ];
+    expect(poses, contains(null));
+    expect(
+      poses.whereType<OutdoorAnimalPose>().map((p) => p.feet).toSet().length,
+      greaterThan(2),
+    );
+    for (var i = 0; i < poses.length; i++) {
+      final pose = poses[i];
+      if (pose == null) {
+        expect(sample(OutdoorAnimal.dog, i / 4, greeting: true), isNotNull);
+      } else {
+        final road = Cell(
+          (pose.feet.dx / 12).floor(),
+          (pose.feet.dy / 12).floor(),
+        );
+        expect(world.activePaths, contains(road));
+        expect(road, isNot(home));
+      }
+      expect(
+        sample(OutdoorAnimal.goat, i / 4) == null,
+        (sample(OutdoorAnimal.pig, i / 4) != null),
+      );
+    }
+  });
+
   test('Farm/Park labels preserve old identifiers, costs and capacities', () {
     final old = File(
       '../../docs/world-builder/evidence/tranche-03/colony-start.json',

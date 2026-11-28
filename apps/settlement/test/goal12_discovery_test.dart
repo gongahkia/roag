@@ -65,7 +65,8 @@ void main() {
     expect(SettlementRegion.decode(r.encode()).encode(), r.encode());
   });
   test('creative access never creates redundant future biome offers or invalidates a saved pending offer', () {
-    final r = discoveryRegion('10');
+    // keep a biome and Commons in the fixture after expanding the offer pool.
+    final r = discoveryRegion('26');
     runRegion(r, 451);
     expect(r.pendingDiscovery!.choices, contains(Discovery.tundra));
     r.setFreeBuild(true);

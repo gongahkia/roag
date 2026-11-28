@@ -30,6 +30,25 @@ class ResidentPresentation {
     Offset(3, 1.5),
   ];
 
+  static bool sleeping(Resident r, Landscape world) =>
+      r.active &&
+      r.arrived &&
+      !r.moving &&
+      r.activity == Activity.resting &&
+      world.cottages.containsKey(r.homeId) &&
+      !outside(r, world);
+
+  static bool outside(Resident r, Landscape world) {
+    if (!r.visible) return false;
+    if (r.moving) return true;
+    if (r.activity == Activity.sheltering && r.sheltered) return false;
+    final home = world.cottages[r.homeId];
+    return home == null ||
+        (r.activity != Activity.home && r.activity != Activity.resting) ||
+        !home.neighbours.contains(r.cell) ||
+        !world.roadCell(r.cell);
+  }
+
   void update(double dt, Iterable<Resident> residents) {
     time += dt.clamp(0.0, .1);
     final people = residents.where((r) => r.visible).toList();

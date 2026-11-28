@@ -1,0 +1,126 @@
+{
+  "date": "2026-11-23",
+  "scope": "Fifth Round 3 batch: five selected civic landmark exteriors with enterable native interiors and existing completed-visit benefits.",
+  "acceptedCount": 146,
+  "implementedCount": 67,
+  "remainingCount": 79,
+  "buildings": {
+    "pyramidalHall": {
+      "price": 12000,
+      "visitors": 4,
+      "covered": true
+    },
+    "domedPavilion": {
+      "price": 9000,
+      "visitors": 4,
+      "covered": true
+    },
+    "terracedShrine": {
+      "price": 7000,
+      "visitors": 2,
+      "covered": true
+    },
+    "fortifiedGate": {
+      "price": 8000,
+      "visitors": 4,
+      "covered": false
+    },
+    "stoneRetreat": {
+      "price": 10000,
+      "visitors": 4,
+      "covered": true
+    }
+  },
+  "behaviour": "Creative is free. No jobs or income. Real six-second visits use existing +3 civic fellowship for 75 seconds, with existing actual archive/steward support rules. Names/roles are game castings; no new defence, underground traversal or world-generation mechanics.",
+  "model": "427 full-suite tests pass, including eleven new tests. Native loaded source/room cells; each venue independently receives actual visits and grants base fellowship in each mode; pricing, no production/income, identity preservation, exact save/200-tick continuation, relocation and Undo/Redo retain IDs/visit counts/clock/treasury, and disconnection stops visits.",
+  "legacy": {
+    "comparisons": {
+      "legacy-survival": "1831b8695f9211f27641bd44febd174dc4fa04fe7ca7a5f41c860b3b52e59c67",
+      "legacy-creative": "fdec3a03ef18ccbe4c574f4ff486eec01c3c657e69c3846a1203a5adf81e00da",
+      "frontier-202": "e1c0abf23731f00e9e7c0f0c218753c0f48fa8a302c3f13736870bf175fcedd1",
+      "frontier-302": "41a63f85d821c7b8616c48f5ad8eb64976832eac29ee8a259e26427784b653ab"
+    },
+    "habitatTicksPerMode": 1200,
+    "habitatDt": 0.05,
+    "expandedWorldSeeds": [
+      "202",
+      "302"
+    ],
+    "expandedWorlds": "Two adjoining biomes, existing frontier finds and village layouts, plus 200 updates; full encoded state byte-identical before/after."
+  },
+  "assets": "All 161 prior and 67 implemented Round 3 source IDs bound. Old frame records and actor atlas unchanged; all five new crops are native 12x12. Existing approved props reused on separate interior cells.",
+  "browser": {
+    "Survival": {
+      "mode": "Survival",
+      "passed": true,
+      "releaseSha256": "3a491cf88a53f35353d222fd36fdb3066686d9946a5bbbda489a13516d4f045e",
+      "rewardedResidents": [
+        "Ida Lake",
+        "Jory Lake",
+        "Kit Lake",
+        "Lina Lake",
+        "Brin Ember",
+        "Nora Lake"
+      ],
+      "heritageStrength": 3,
+      "completedLandmarkVisitsBeforeCut": 6,
+      "completedLandmarkVisitsAfterCut": 6,
+      "errors": []
+    },
+    "Creative": {
+      "mode": "Creative",
+      "passed": true,
+      "releaseSha256": "3a491cf88a53f35353d222fd36fdb3066686d9946a5bbbda489a13516d4f045e",
+      "rewardedResidents": [
+        "Ida Lake",
+        "Tarn Cairn",
+        "Mica Cairn",
+        "Lina Lake",
+        "Brin Ember",
+        "Nora Lake"
+      ],
+      "heritageStrength": 3,
+      "completedLandmarkVisitsBeforeCut": 6,
+      "completedLandmarkVisitsAfterCut": 6,
+      "errors": []
+    }
+  },
+  "browserCoverage": "Both modes construct all five via player tools, verify 46 paid coins/free Creative, Undo/Redo, actual saved fellowship strength 3, five room labels/fittings, unchanged paused view state, civic inspector, exact reload and disconnection stopping visit counters. No page/HTTP errors. Fresh disposable browser contexts only.",
+  "visual": "Reviewed street exteriors and native interior screenshots from both modes. Props occupy separate full floor cells; actor-cell separation is also checked by model tests.",
+  "checks": [
+    "flutter analyze clean",
+    "Dart formatter clean",
+    "assets.py --check passed",
+    "nine storage checks pass",
+    "README and accepted export/ordered selection unchanged",
+    "git diff --check clean"
+  ],
+  "correctedVerificationIssues": [
+    "Initial new tests dereferenced an absent condition entry before any visit. Used the existing lazy-record default of zero until a condition is created; all eleven new tests pass. Removed one unused import.",
+    "First browser attempt in both modes waited on Dart property names rather than the serialized heritage object. Corrected to saved heritage.until/strength and retained the assertions. Game code unchanged; both browser reruns pass. Failed reader logs are preserved separately.",
+    "The second browser attempt clicked enterable buildings without the existing Alt inspector modifier and opened rooms. Matched the Round 2 inspector flow with Alt-click; game code unchanged. Failed inspection logs are preserved separately.",
+    "The third browser attempt summed every condition use, including home arrivals, for its road-cut assertion. Restricted the sum to the five landmark IDs, matching the existing civic harness. Individual new landmark model tests already passed disconnection; retained browser assertion and stored both visit totals. Game code unchanged. Failed counter-scope logs are preserved separately."
+  ],
+  "commands": [
+    "flutter test --no-pub test/civic_landmarks_test.dart test/round2_civic_test.dart",
+    "flutter test --no-pub --concurrency=2 --reporter expanded",
+    "LANDMARK_LEGACY_OUT=/path/to/before-or-after flutter test --no-pub tool/civic_landmarks_legacy.dart",
+    "LANDMARKS_OUT=/var/tmp/roag-round3-landmarks flutter test --no-pub tool/civic_landmarks_fixture.dart",
+    "NODE_PATH=/var/tmp/roag-goal09-tools/node_modules node apps/settlement/tool/civic_landmarks_browser.cjs Survival",
+    "NODE_PATH=/var/tmp/roag-goal09-tools/node_modules node apps/settlement/tool/civic_landmarks_browser.cjs Creative",
+    "make settlement-build FLUTTER_BIN=/var/tmp/roag-goal09-tools/sdk/flutter/bin/flutter"
+  ],
+  "release": {
+    "url": "http://127.0.0.1:37612/roag/settlement/",
+    "mainDartJsSha256": "3a491cf88a53f35353d222fd36fdb3066686d9946a5bbbda489a13516d4f045e",
+    "servedBytesMatchBuild": true,
+    "sudo": false
+  },
+  "artifacts": "/var/tmp/roag-round3-landmarks",
+  "limits": [
+    "Existing frontier finds/themes/rewards and village generation unchanged; new landmarks are manually buildable.",
+    "54 resident stances and 25 food/regional drawings remain pending.",
+    "No performance improvement/capacity claim. Firefox, Safari and touch not checked.",
+    "No private saves, README edits, commit, deployment or unrelated cleanup."
+  ]
+}

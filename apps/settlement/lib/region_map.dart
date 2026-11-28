@@ -8,6 +8,11 @@ import 'package:flutter/services.dart';
 import 'region.dart';
 import 'rules.dart';
 import 'model.dart';
+import 'local_development.dart';
+
+String _siteLabel(RegionalSite site) => site.id == RegionalCommerce.offshoreSite
+    ? 'Offshore harbour'
+    : site.environment.label;
 
 class RegionMapDialog extends StatefulWidget {
   final SettlementRegion region;
@@ -53,6 +58,14 @@ class _RegionMapDialogState extends State<RegionMapDialog> {
     }
     widget.changed();
     setState(() => notice = success);
+  }
+
+  String tradeJourney(RegionalTradeRoute route) {
+    final maritime = region.seaLane(route.a, route.b) != null;
+    final seconds = region.journey(route.a, route.b)?.ceil();
+    final journey = maritime ? 'Sea crossing' : 'Regional road journey';
+    final handling = maritime ? 'wharf handling' : 'Market approaches';
+    return '$journey · ${seconds == null ? 'interrupted' : '$seconds seconds plus $handling'}. ${route.deliveries} deliveries.';
   }
 
   Future<void> found(RegionalSite site) async {
@@ -193,7 +206,7 @@ class _RegionMapDialogState extends State<RegionMapDialog> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            town?.name ?? (known ? site.environment.label : 'Uncharted trail'),
+            town?.name ?? (known ? _siteLabel(site) : 'Uncharted trail'),
             style: const TextStyle(fontSize: 17, color: Color(0xffeadfbd)),
           ),
           const SizedBox(height: 8),
@@ -212,16 +225,24 @@ class _RegionMapDialogState extends State<RegionMapDialog> {
               child: Text(
                 region.freeBuild
                     ? 'Discover location · Free'
-                    : 'Discover location · 2 coins',
+                    : 'Discover location · ${Rules.coins(region.discoveryPrice)} coins',
               ),
             ),
             if (discovery != null) small(discovery),
+            if (!region.freeBuild &&
+                region.progression == ProgressionMode.discovery)
+              small(
+                LocalDevelopment.of(region.capital)
+                    .progress(region.explorationImprovements),
+              ),
           ] else ...[
             small(site.environment.description),
             const SizedBox(height: 8),
             if (town == null) ...[
               small(
-                'A protected arrival lane and viable opening are included. Houses, work, social spaces and landscape tools remain available.',
+                site.id == RegionalCommerce.offshoreSite
+                    ? 'The sea lane reaches this Salt Coast site. Build a connected Cargo Wharf here to trade with the founding harbour.'
+                    : 'A protected arrival lane and viable opening are included. Houses, work, social spaces and landscape tools remain available.',
               ),
               const SizedBox(height: 12),
               FilledButton(
@@ -234,6 +255,10 @@ class _RegionMapDialogState extends State<RegionMapDialog> {
               ),
               if (founding != null) small(founding),
             ] else ...[
+              if (town.selfGrowing)
+                small(
+                  'Living village · builds up to six homes after productive work. Building here puts you in charge of future growth.',
+                ),
               small(
                 '${town.stage.label} · ${town.colony.people.length} people · ${Rules.coins(town.colony.session.money)} coins',
               ),
@@ -253,6 +278,28 @@ class _RegionMapDialogState extends State<RegionMapDialog> {
                 onPressed: () => rename(town),
                 child: const Text('Rename settlement'),
               ),
+              if (site.environment == EnvironmentPreset.saltCoast &&
+                  !region.geography.sites.any(
+                    (s) => s.id == RegionalCommerce.offshoreSite,
+                  )) ...[
+                heading('Open sea'),
+                FilledButton(
+                  onPressed: region.chartHarbourIssue(town.siteId) == null
+                      ? () {
+                          if (region.chartHarbour(town.siteId)) {
+                            changed(true, 'Offshore harbour charted.');
+                            setState(
+                              () => selected = RegionalCommerce.offshoreSite,
+                            );
+                          }
+                        }
+                      : null,
+                  child: const Text('Chart offshore harbour'),
+                ),
+                if (region.chartHarbourIssue(town.siteId)
+                    case final String issue)
+                  small(issue),
+              ],
               heading('Development'),
               for (final (met, label)
                   in (town.stage == DevelopmentStage.hamlet
@@ -274,7 +321,7 @@ class _RegionMapDialogState extends State<RegionMapDialog> {
                               [
                                 'Eight residents',
                                 '120 seconds of actual work',
-                                'Connected Park or Hall',
+                                'Connected Park, Hall, Well Court or Fountain Square',
                                 'A delivery or 20 coins of work income',
                               ][i],
                             ),
@@ -314,7 +361,7 @@ class _RegionMapDialogState extends State<RegionMapDialog> {
                     'Work income: ${Rules.coins(town.colony.workEarned)} coins. Imports paid: ${Rules.coins(town.importsSpent)}; exports received: ${Rules.coins(town.exportsEarned)}. These trade payments transfer existing coins.',
                   ),
                   small(
-                    'Farms and underground Mushroom Farms supply Provisions. Workshops make Wares. Lumber Camps need woodland; cavern Mineral Works need rock. All require actual workers. Imported goods are consumed locally, not sold in a loop.',
+                    'Farms, Mushroom Farms and Fishing Wharves supply Provisions. Workshops make Wares. Lumber Camps need woodland; cavern Mineral Works need rock. All require actual workers. Imported goods are consumed locally.',
                   ),
                 ],
               ),
@@ -358,9 +405,7 @@ class _RegionMapDialogState extends State<RegionMapDialog> {
                         ),
                         const SizedBox(height: 6),
                         small(region.tradeStatus(route)),
-                        small(
-                          'Regional road journey: ${region.journey(route.a, route.b)?.ceil().toString() ?? 'interrupted'} seconds, plus actual Market approaches. ${route.deliveries} deliveries.',
-                        ),
+                        small(tradeJourney(route)),
                         for (final shipment in region.shipments.values.where(
                           (s) => s.route == route.id && !s.terminal,
                         ))
@@ -601,14 +646,14 @@ class RegionalMap extends StatelessWidget {
                 label:
                     region.towns[site.id]?.name ??
                     (region.discovered.contains(site.id)
-                        ? site.environment.label
+                        ? _siteLabel(site)
                         : 'Uncharted ${site.id}'),
                 child: Tooltip(
                   excludeFromSemantics: true,
                   message:
                       region.towns[site.id]?.name ??
                       (region.discovered.contains(site.id)
-                          ? site.environment.label
+                          ? _siteLabel(site)
                           : 'Uncharted trail'),
                   child: InkWell(
                     onTap: () => onSelect(site.id),
@@ -651,11 +696,7 @@ class _RegionalPainter extends CustomPainter {
     final p = TextPainter(
       text: TextSpan(
         text: text,
-        style: TextStyle(
-          fontFamily: 'SourceCode',
-          fontSize: size,
-          color: color,
-        ),
+        style: TextStyle(fontFamily: 'BigBlue', fontSize: size, color: color),
       ),
       textDirection: TextDirection.ltr,
       maxLines: 1,
@@ -751,6 +792,8 @@ class _RegionalPainter extends CustomPainter {
       final p = Paint()
         ..color = closed.contains(edge.id)
             ? const Color(0xffbb826c)
+            : edge.terrain == 'sea'
+            ? const Color(0xff75b5bd)
             : known
             ? const Color(0xff738262)
             : const Color(0xff3f5141)
@@ -763,11 +806,7 @@ class _RegionalPainter extends CustomPainter {
       );
     }
     for (final route in region.tradeRoutes.values.where((r) => r.enabled)) {
-      final path = region.geography.path(
-        route.a,
-        route.b,
-        known: region.discovered,
-      );
+      final path = region.freightPath(route.a, route.b, open: false);
       if (path == null) continue;
       var current = route.a;
       for (final id in path) {
@@ -808,7 +847,9 @@ class _RegionalPainter extends CustomPainter {
         );
       }
       final frame = town != null
-          ? 'cottage0'
+          ? town.stage.index >= DevelopmentStage.town.index
+                ? 'town-silhouette'
+                : 'cottage0'
           : !known
           ? null
           : switch (site.environment) {
@@ -847,7 +888,7 @@ class _RegionalPainter extends CustomPainter {
       }
       label(
         canvas,
-        town?.name ?? (known ? site.environment.label : 'Uncharted'),
+        town?.name ?? (known ? _siteLabel(site) : 'Uncharted'),
         point + const Offset(0, 20),
         known ? const Color(0xffd2d6bc) : const Color(0xff7e8e78),
       );
@@ -864,7 +905,7 @@ class _RegionalPainter extends CustomPainter {
           (s.progress / edge.seconds).clamp(0, 1),
         )!;
       }
-      art['merchant']?.render(
+      art[s.maritime ? 'sailing-ship' : 'merchant']?.render(
         canvas,
         position: Vector2(point.dx - 6, point.dy - 15),
         size: Vector2.all(12),

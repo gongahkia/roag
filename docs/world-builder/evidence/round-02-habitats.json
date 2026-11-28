@@ -1,0 +1,808 @@
+{
+  "date": "2026-11-23",
+  "timezone": "Asia/Singapore",
+  "branch": "codex/clickable-interiors",
+  "selection": {
+    "originalFile": "docs/world-builder/sprite-selections/round-02.json",
+    "originalSha256": "2cafe8413eceb0028b1d131b01f644d68ca3d898eba9210af9c96b162aedf3e1",
+    "originalUnchanged": true,
+    "originalCount": 91,
+    "sliceNumber": 2,
+    "integratedThisSlice": 28,
+    "integratedRound2": 60,
+    "remaining": 31,
+    "earlier70StillBound": true,
+    "runtimeBindings": [
+      {
+        "id": "urizen-onebit-r16-c009",
+        "name": "Duck",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          118,
+          209,
+          12,
+          12
+        ],
+        "bindings": [
+          "habitat-duck"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r16-c008",
+        "name": "Rooster",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          105,
+          209,
+          12,
+          12
+        ],
+        "bindings": [
+          "habitat-rooster"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r16-c004",
+        "name": "Young rabbit",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          53,
+          209,
+          12,
+          12
+        ],
+        "bindings": [
+          "habitat-young-rabbit"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r16-c001",
+        "name": "Cow",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          14,
+          209,
+          12,
+          12
+        ],
+        "bindings": [
+          "habitat-cow"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r14-c006",
+        "name": "Hawk",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          79,
+          183,
+          12,
+          12
+        ],
+        "bindings": [
+          "habitat-hawk"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r15-c001",
+        "name": "Winged insect candidate",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          14,
+          196,
+          12,
+          12
+        ],
+        "bindings": [
+          "habitat-butterfly"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r15-c006",
+        "name": "Snail-like creature",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          79,
+          196,
+          12,
+          12
+        ],
+        "bindings": [
+          "habitat-snail"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r15-c008",
+        "name": "Beetle-like insect",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          105,
+          196,
+          12,
+          12
+        ],
+        "bindings": [
+          "habitat-beetle"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r14-c004",
+        "name": "Hippo",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          53,
+          183,
+          12,
+          12
+        ],
+        "bindings": [
+          "habitat-hippo"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r15-c104",
+        "name": "Small capped humanoid",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          1353,
+          196,
+          12,
+          12
+        ],
+        "bindings": [
+          "person-hearthling-body-v1-cream",
+          "person-hearthling-body-v1-teal",
+          "person-hearthling-body-v1-clay",
+          "person-hearthling-body-v1-lilac"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r04-c104",
+        "name": "Wide-eared humanoid",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          1353,
+          53,
+          12,
+          12
+        ],
+        "bindings": [
+          "person-mossling-body-v1-cream",
+          "person-mossling-body-v1-teal",
+          "person-mossling-body-v1-clay",
+          "person-mossling-body-v1-lilac"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r09-c104",
+        "name": "Rounded-cap humanoid",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          1353,
+          118,
+          12,
+          12
+        ],
+        "bindings": [
+          "person-glenfolk-body-v1-cream",
+          "person-glenfolk-body-v1-teal",
+          "person-glenfolk-body-v1-clay",
+          "person-glenfolk-body-v1-lilac"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r07-c104",
+        "name": "Slender horned humanoid",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          1353,
+          92,
+          12,
+          12
+        ],
+        "bindings": [
+          "person-reedkin-body-v1-cream",
+          "person-reedkin-body-v1-teal",
+          "person-reedkin-body-v1-clay",
+          "person-reedkin-body-v1-lilac"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r05-c104",
+        "name": "Flat-headed humanoid",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          1353,
+          66,
+          12,
+          12
+        ],
+        "bindings": [
+          "person-claykin-body-v1-cream",
+          "person-claykin-body-v1-teal",
+          "person-claykin-body-v1-clay",
+          "person-claykin-body-v1-lilac"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r08-c104",
+        "name": "Squat wide-headed humanoid",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          1353,
+          105,
+          12,
+          12
+        ],
+        "bindings": [
+          "person-burrowfolk-body-v1-cream",
+          "person-burrowfolk-body-v1-teal",
+          "person-burrowfolk-body-v1-clay",
+          "person-burrowfolk-body-v1-lilac"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r28-c104",
+        "name": "Spiked-headed humanoid",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          1353,
+          365,
+          12,
+          12
+        ],
+        "bindings": [
+          "person-thistlefolk-body-v1-cream",
+          "person-thistlefolk-body-v1-teal",
+          "person-thistlefolk-body-v1-clay",
+          "person-thistlefolk-body-v1-lilac"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r23-c104",
+        "name": "Golem-like figure",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          1353,
+          300,
+          12,
+          12
+        ],
+        "bindings": [
+          "person-ironbound-body-v1-cream",
+          "person-ironbound-body-v1-teal",
+          "person-ironbound-body-v1-clay",
+          "person-ironbound-body-v1-lilac"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r08-c005",
+        "name": "Palm A",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          66,
+          105,
+          12,
+          12
+        ],
+        "bindings": [
+          "habitat-palm-a"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r08-c006",
+        "name": "Palm B",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          79,
+          105,
+          12,
+          12
+        ],
+        "bindings": [
+          "habitat-palm-b"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r09-c000",
+        "name": "Cactus",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          1,
+          118,
+          12,
+          12
+        ],
+        "bindings": [
+          "habitat-cactus"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r09-c003",
+        "name": "Grass clump A",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          40,
+          118,
+          12,
+          12
+        ],
+        "bindings": [
+          "habitat-grass-a"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r09-c005",
+        "name": "Grass clump C",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          66,
+          118,
+          12,
+          12
+        ],
+        "bindings": [
+          "habitat-grass-c"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r09-c004",
+        "name": "Grass clump B",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          53,
+          118,
+          12,
+          12
+        ],
+        "bindings": [
+          "habitat-grass-b"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r08-c004",
+        "name": "Poplar",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          53,
+          105,
+          12,
+          12
+        ],
+        "bindings": [
+          "habitat-poplar"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r08-c000",
+        "name": "Tree variant",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          1,
+          105,
+          12,
+          12
+        ],
+        "bindings": [
+          "habitat-tree"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r09-c011",
+        "name": "Leafy shoot",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          144,
+          118,
+          12,
+          12
+        ],
+        "bindings": [
+          "habitat-leafy-shoot"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r09-c014",
+        "name": "Clover-like sprig",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          183,
+          118,
+          12,
+          12
+        ],
+        "bindings": [
+          "habitat-clover"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r09-c010",
+        "name": "Forked shoot",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          131,
+          118,
+          12,
+          12
+        ],
+        "bindings": [
+          "habitat-forked-shoot"
+        ]
+      }
+    ]
+  },
+  "implementation": {
+    "animalForms": [
+      "duck",
+      "rooster",
+      "young-rabbit",
+      "cow",
+      "hawk",
+      "winged-pollinator",
+      "garden-snail",
+      "compost-beetle",
+      "hippo"
+    ],
+    "authoredCommunities": [
+      "Hearthling",
+      "Mossling",
+      "Glenfolk",
+      "Reedkin",
+      "Claykin",
+      "Burrowfolk",
+      "Thistlefolk",
+      "Ironbound"
+    ],
+    "plantForms": 11,
+    "plantingTools": [
+      "Shade Grove",
+      "Palm Grove",
+      "Meadow",
+      "Reed Garden",
+      "Dry Garden"
+    ],
+    "keeperVenues": {
+      "Duck Pond": {
+        "costCoins": 8,
+        "jobs": 1,
+        "visitors": 3,
+        "baseCoinsPerSecond": 0.16,
+        "production": "existing Provisions from actual productive work",
+        "water": "adjacent unbridged water"
+      },
+      "Hippo Sanctuary": {
+        "costCoins": 14,
+        "jobs": 1,
+        "visitors": 4,
+        "baseCoinsPerSecond": 0.1,
+        "water": "three unbridged water cells within Manhattan distance two"
+      }
+    },
+    "ecology": "Connected plantings within Manhattan distance three modify staffed work: Pasture meadow grazing +10%; reed/water Duck Pond +8%; Farm fair warm meadow pollination +8%, nonwinter compost +4%, wet reed snail pressure -5% unless a working viable sanctuary keeper is within four tiles, grove rabbit pressure -3% unless two nearby trees and fair weather support hawks. Habitat factor clamped 85\u2013115%; old climate/condition/society/Apiary modifiers retained. Groves also supply existing standing-timber counts.",
+    "natureVisits": "Actual completed six-second visits only. Observe creatures only with a non-null shared render pose. A visible animal or two distinct connected plant forms grants +4 mood for 75 seconds. Counts and distinct observed forms are inspected in Calendar & forecast; local effects appear in normal building inspection.",
+    "scale": "All 28 sources are 12x12. New plantings occupy complete cells. New terrestrial fauna move on real path cells; ducks/hippos occupy real water. All animal rendering uses Vector2.all(12). Occupants in house rooms occupy separate full floor cells. Retreat/return is cosmetic and uses existing clock/identity hashes without gameplay RNG.",
+    "compatibility": "Tool/Place values and eight PeopleKind/body IDs appended. Earlier atlas/body ordering and saved names remain. Existing people retain identities. Optional version-1 colony.habitats and per-resident natureBenefitUntil fields reuse schema6/regional7. Strict finite/bounded times, positive count, known distinct species and award history validation. Derived spatial caches and cosmetic fauna positions are not saved.",
+    "limits": [
+      "No independent breeding, feeding, hunting or population simulation",
+      "Plant variants selected automatically by stable plot/seed identity",
+      "Initial economy values require human pacing playtests",
+      "Safari, Firefox and touch not tested",
+      "New communities and uncertain insect identities are authored game interpretations, not publisher-confirmed species"
+    ]
+  },
+  "verification": {
+    "tests": {
+      "command": "TMPDIR=/var/tmp/roag-round2-tools-tmp flutter test --no-pub --concurrency=2 --reporter expanded",
+      "passed": 357,
+      "duration": "2m59s",
+      "newHabitatTests": 10,
+      "coverage": [
+        "all 28 exact source rectangles bound to loaded runtime art",
+        "all eleven plant variants reachable by stable identities",
+        "both mode costs/water/Undo/Redo/save roundtrip",
+        "actual keeper jobs, Provisions, nature benefits and species observations",
+        "disconnect stops work and visits",
+        "season effects, real keeper relief, grazing, reed pond support, grove timber and hawk/rabbit interaction",
+        "eight attracted body/people identities, live house targets, no identity rerolls",
+        "all nine fauna retreat/return on path or water without changing saves",
+        "strict optional checkpoint failures and exact simulated continuation",
+        "existing regional/background, performance and legacy regression suite"
+      ]
+    },
+    "analysis": "flutter analyze --no-pub: no issues",
+    "format": "dart format --output=none --set-exit-if-changed lib test tool/*.dart: 110 files, zero changes",
+    "assets": "assets.py --check: 177 source crops and 29 actor bodies x 4 palettes; full catalogue audit: 196 unique source crops, original 70/70 and round2 60/91 bound",
+    "storage": {
+      "checks": 9,
+      "originalCharacters": 234864,
+      "packedCharacters": 218500,
+      "ratio": 0.9303256352612576,
+      "legacyBytesPreserved": true,
+      "quotaFailurePreservedPriorSave": true,
+      "discoveryBackupPreservesExactPackedBytes": true
+    },
+    "build": "normal Sudo-disabled release via make settlement-build, 95.8s; served only on localhost",
+    "browser": {
+      "Survival": {
+        "mode": "Survival",
+        "passed": true,
+        "errors": [],
+        "visibleAnimalForms": [
+          "young-rabbit",
+          "hawk",
+          "hawk",
+          "butterfly",
+          "beetle",
+          "butterfly",
+          "beetle",
+          "beetle",
+          "rooster",
+          "snail",
+          "duck",
+          "hippo"
+        ],
+        "people": [
+          "Hearthling",
+          "Burrowfolk",
+          "Thistlefolk",
+          "Claykin",
+          "Glenfolk",
+          "Ironbound",
+          "Mossling",
+          "Reedkin"
+        ],
+        "natureVisits": 1,
+        "natureObserved": [
+          "beetle"
+        ]
+      },
+      "Creative": {
+        "mode": "Creative",
+        "passed": true,
+        "errors": [],
+        "visibleAnimalForms": [
+          "young-rabbit",
+          "hawk",
+          "hawk",
+          "butterfly",
+          "beetle",
+          "butterfly",
+          "beetle",
+          "beetle",
+          "rooster",
+          "snail",
+          "duck",
+          "hippo"
+        ],
+        "people": [
+          "Hearthling",
+          "Burrowfolk",
+          "Thistlefolk",
+          "Claykin",
+          "Glenfolk",
+          "Ironbound",
+          "Mossling",
+          "Reedkin"
+        ],
+        "natureVisits": 1,
+        "natureObserved": [
+          "beetle"
+        ]
+      }
+    },
+    "browserCoverage": [
+      "seven real tools and rejected dry Duck Pond placement",
+      "Survival -30.5 coins versus zero Creative charge",
+      "Undo/Redo identity preservation and exact paused reload",
+      "actual paused keepers, production and completed nature rewards",
+      "all eight real new inhabitants by day and occupied homes at night",
+      "click room/Escape return with unchanged paused save",
+      "1320x940 and 800x640 native room rendering",
+      "broken arrival road stops earnings, Provisions and nature visits",
+      "supplementary real inspector click and ecological text check passes both modes without state changes"
+    ],
+    "visualReview": "Reviewed Survival and Creative town / water fauna, metrics, actual wet-garden inspector, occupied native house actors, sleeping houses and narrow house rooms. No reduced new actor/plant sprites or nested building props.",
+    "harnessCorrections": "Initial browser reload assertion compared against the checkpoint before Undo/Redo; corrected to compare with the actual post-Redo navigation revision. Initial inspector capture used hover; supplemented with real click/Text assertion in both modes and corrected the reproducible harness. Final browser and supplementary inspector checks pass.",
+    "diff": "git diff --check passed. No README edits, deployment, commit, source-catalogue modifications or destructive save operations. Existing uncommitted work retained.",
+    "fixtures": "Author-generated, funded disposable terrain and fresh Playwright profiles; ordinary jobs, travel, visits and night routines simulated. They do not establish natural Survival economy balance."
+  },
+  "artifactDirectory": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats",
+  "artifacts": [
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Creative-broken-road.png",
+      "sha256": "8463e2a0e74375f5adf649ff184b7222015e2a3e85f915d0f224c422ac140790"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Creative-browser.json",
+      "sha256": "20078ffd55231d4362c2b792b947056da13b76f613ffe66725f7036bf8bb360c"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Creative-built-habitats.png",
+      "sha256": "2cfcc11968691563d42e0b1b1d731597e085119b159df446966af7c3311540ae"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Creative-burrowfolk-occupied-home.png",
+      "sha256": "5b8609b63eba5774d76c7211ce826330a34970486cbb0d995d087e6f04df8c54"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Creative-claykin-occupied-home.png",
+      "sha256": "6a2715f7b0f639aaf418fe7e9053185dd94da46defff6317a529ed56fc7881be"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Creative-glenfolk-occupied-home.png",
+      "sha256": "e03f96abdc741774d60cd92e82a77c06608ec75576aa99cea8234301d9e5f6df"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Creative-habitat-metrics.png",
+      "sha256": "42ace62b9953d1c089ec1c200b63b8dd75ad276ec1c270d9f773cc17c9e34715"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Creative-hearthling-day-home.png",
+      "sha256": "653fa7d7ff651d1d90b1c533f84ec904dfcd61ee6fae5b0cf0ce5786c57f341a"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Creative-hearthling-occupied-home.png",
+      "sha256": "5bd4f99a1b5e850f58c40325e5ea50d2797378acbb3bce122b0d50356a159c13"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Creative-ironbound-day-home.png",
+      "sha256": "f3052cd2453b16b2550b79a09cc401e4a7a9422c27a5f410bdac832070acdce7"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Creative-ironbound-occupied-home.png",
+      "sha256": "4bfec16b3fb63247989596935b1e2f6d26cf38f7c0697a56bf16f8b58bc4e4dc"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Creative-living-town.png",
+      "sha256": "c52403eafd4120f42fb9bde603b5f29e48cd1fa7c480651e652d6dd47e472cdd"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Creative-mossling-occupied-home.png",
+      "sha256": "531bd012a6bf1610440f7c99c0cbc93692487e8cffec5ac189c3fae3ab486e4f"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Creative-narrow-native-home.png",
+      "sha256": "5b743f2362f172ae02bbcd899a931ae570e6a78fd0651f8f05b79119fdd0ce67"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Creative-reedkin-day-home.png",
+      "sha256": "eb182dfce3defa11d43f705b38f22ede719402ab0b78a5c6c5eaea51192545ae"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Creative-reedkin-occupied-home.png",
+      "sha256": "03e1196a8487aefab49a771b291f30b5fd7a7cca5a2d0d99025912a5655f40ae"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Creative-sleeping-town.png",
+      "sha256": "fc0bbf2ec80c28823342cbf6a5407fb798ee01d561044018eeda53864dddeca4"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Creative-thistlefolk-occupied-home.png",
+      "sha256": "25c43ccad573c8a1fab5b7824c39c508af1af3117df2e189ebafc7f6aae95592"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Creative-wet-garden-inspector.png",
+      "sha256": "b39505d3a33447aa95374ba0d7507cb686e3754a5d7e7571c735af84fa0752f3"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Survival-broken-road.png",
+      "sha256": "160339048a20af764d4cb9df0bab27a2409ac6723ec4f0526e0ddb6946b10a51"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Survival-browser.json",
+      "sha256": "304113eb9a4cfb9361e4fb1740bc3c38dc20d33f55a3098a32fa5ffa041a3e3d"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Survival-built-habitats.png",
+      "sha256": "fee4b14db697675e8619ae9106f11756ae81c992fefb092a241044de0c8b9ef1"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Survival-burrowfolk-occupied-home.png",
+      "sha256": "3dedf1b91b3469587128bcd06937d5576f9784a70d9661d8aac0ec7262f465ef"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Survival-claykin-occupied-home.png",
+      "sha256": "854728a790fd405624e4a697291466c6a37fd6070a831e62955f7a60f0fd880f"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Survival-glenfolk-occupied-home.png",
+      "sha256": "a874fdb9ac895d9e5b5b4bcaa880109a114d4e4acb96fcffbf17cf2b1967e200"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Survival-habitat-metrics.png",
+      "sha256": "f07106b1569e7e22cdb07c44fe82c53da0420a200e580f018b33439700e17bc1"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Survival-hearthling-day-home.png",
+      "sha256": "e485b882c5d47a43985991733726ef806971a8be6414a36623c241df2a3ee9f7"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Survival-hearthling-occupied-home.png",
+      "sha256": "b6c7919ff7beb05cf2c470f172033e5b2dc8bcfa4dba4b0509d4b195b958d9ca"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Survival-ironbound-day-home.png",
+      "sha256": "9fbc2540e4dfb91b695b766953d62a5eec7309ee914b820f32f6e35b6411def0"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Survival-ironbound-occupied-home.png",
+      "sha256": "fe051afbf7cd2394547759c92b8a75b9c51398e3f9d7a72a7b100b06c015f8d6"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Survival-living-town.png",
+      "sha256": "54479026de88ea820c729228a316511eb491886871212b6c7b1740667de61abe"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Survival-mossling-occupied-home.png",
+      "sha256": "332e073bfc0fe2325a9655f9038b45487427fabc7492b0a79f19d042bd4a411a"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Survival-narrow-native-home.png",
+      "sha256": "7f0a593519952f4c872deb0f47b933dc171497fa7c3052d6021096cd8eccd18a"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Survival-reedkin-day-home.png",
+      "sha256": "8b133a4e3fe5a81295fecff615b64514aaff039a4e7ab87b808109ec49318580"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Survival-reedkin-occupied-home.png",
+      "sha256": "b15feb97d9248478e2c783c50e4b8c92c68977e2d6cafe413c5cf9f4b2ee67f3"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Survival-sleeping-town.png",
+      "sha256": "07cec4ea48424be7d498a4a348060839034c6324a24ad41a37a6379599abfdc7"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Survival-thistlefolk-occupied-home.png",
+      "sha256": "af3795b37e5d92578e177117a34f383b54aeae08cf4a44fec2b4d4b88c3a7793"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/Survival-wet-garden-inspector.png",
+      "sha256": "6c7a6a3b3a5cd8cd2fdafb50f6868b8384d0d01bcd478f09e80f1a979ee927df"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/analyze.log",
+      "sha256": "f7fcd753625136653eb83d99cc9b31e1be1c7624321fa22a74ff078d2c795993"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/audit.json",
+      "sha256": "77dc8b22042c381c6600ce9ce940f0242ca9504c46fb8302603ac20789ec0682"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/browser.log",
+      "sha256": "1fb41cd8b70783391089389595cd6fdfc4ae2fbbb98c95b6d784d429d310ddd9"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/build.log",
+      "sha256": "5fa1c66d183fe8317a53a8671c7bb90019378880c226c4a7b1b6aa1ab25c2ca2"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/fixture.log",
+      "sha256": "882953c66365dd77b646ee9dc5d81695aa76fe4857f4880569887a84449fe907"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/focused.log",
+      "sha256": "ac3dc9575a8109a12011928ce24597168565d51addb36a0fbdbad4e4c938e39d"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/format.log",
+      "sha256": "b54e4ecd137b29df76499162ee42fa99b6dec800ef39901b78375de9439a9ef7"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/full-tests.log",
+      "sha256": "cb8f702ecf0682e3d1a0d32af930b49c81928e366d8a63f7a03a509342823e69"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/inspect.cjs",
+      "sha256": "c634ede854de847c5e1da561f20166d0d2780873fa543261236c6ddddc07b781"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/inspector.log",
+      "sha256": "767622ce78ba86f66eb06d46b7cc6e11aee2034e029b6c8aee34fed4d4073008"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-habitats/storage.json",
+      "sha256": "7e56c980ec01942a413de851fae9f94365357093af816dcc0d036355eab9c34b"
+    }
+  ]
+}

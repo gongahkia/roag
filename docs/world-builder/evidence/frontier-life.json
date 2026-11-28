@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-22",
+  "timezone": "Asia/Singapore",
+  "branch": "codex/clickable-interiors",
+  "request": [
+    "mandatory seasonal choice",
+    "Survival improvement gates and rising scouting prices",
+    "seeded ruins, treasures and living village encounters on new land",
+    "live resident status and locate from houses",
+    "stable cosmetic house colours"
+  ],
+  "balance": {
+    "firstParcelImprovedTiles": 8,
+    "extraTilesPerParcel": 4,
+    "firstScoutImprovedTiles": 12,
+    "extraTilesPerKnownSite": 4,
+    "requiredImprovementKinds": 3,
+    "firstScoutCoins": 10,
+    "extraCoinsPerKnownSite": 5,
+    "parcelCoins": "40, 60, 90, 135...",
+    "legacy": "Prior progression and 2-coin scouting retained",
+    "creative": "Free and bypasses improvement gates; reaching a find still uses physical roads"
+  },
+  "scope": {
+    "newParcels": "Three deterministic findings when suitable clear cells exist; all four expandable surface biomes. Existing purchased parcels are not regenerated.",
+    "villages": "A local marker contacts a populated neighbouring regional map. Four real residents, homes and working/social buildings; grows toward six homes, once per day after real earnings and with a valid plot/budget. Player construction/relocation takes over growth.",
+    "residentInspection": "Real activity, job, current tile and happiness, HUD portrait and Find resident. Only residents physically at home render on the interior floor.",
+    "colours": "Six identity/seed-derived cosmetic hues shared by exterior, marker and walls; source crops and gameplay RNG unchanged.",
+    "saves": "Optional version-1 frontier and village-growth metadata on existing regional schema 7. Old saves load without regenerated terrain; rewards never replay on decode."
+  },
+  "verification": {
+    "tests": {
+      "command": "flutter test --no-pub --concurrency=1 --reporter expanded",
+      "passed": 327
+    },
+    "analysis": "flutter analyze --no-pub: no issues",
+    "format": "dart format --output=none --set-exit-if-changed lib test tool/frontier_fixture.dart: 83 files, no changes",
+    "release": "make settlement-build: passed; normal Sudo-disabled local bundle",
+    "assets": "125 crops, 21 actor bodies x four palettes, manifest and unmodified font verified",
+    "storage": "All nine storage codec checks passed",
+    "browser": {
+      "engine": "Local Chromium via Playwright",
+      "modes": [
+        "Survival",
+        "Creative"
+      ],
+      "viewports": [
+        "1320x940",
+        "800x640"
+      ],
+      "fixtures": "Disposable authored/funded saves, including naturally simulated work and village growth; no private browser profile was read or changed.",
+      "passed": [
+        "No Later; Escape/backdrop blocked; same pending offer restored on reload; choosing saves",
+        "Actual absent resident activity/job/location and Find resident",
+        "Improvement gate after a broken road, Creative bypass, 10-coin Survival scouting and free Creative scouting",
+        "40-coin Survival parcel and free Creative parcel, reveal and three findings",
+        "Road-gated encounters, native marker click, once-only rewards, actual populated neighbouring town",
+        "Exact parsed checkpoint reload after contact and visit",
+        "Five-house village after simulated growth and narrow live house panel",
+        "Player takeover, Undo preserving generated houses and management, reload retaining takeover",
+        "No page errors or failing HTTP responses"
+      ],
+      "notes": "Early automation retries corrected semantic card labels, decimal coin formatting and a Human-only assertion; Creative correctly cast a Stonefolk resident. Final checks passed."
+    },
+    "diff": "git diff --check passed; no README diff"
+  },
+  "limitations": [
+    "Initial balance values need a human pacing playtest",
+    "Villages use separate existing regional maps, not local continuous-map neighbourhood ownership",
+    "Growth is bounded to six homes; independent factions and city planning remain future work",
+    "Interiors remain read-only layouts; current room return controls are unchanged",
+    "No public deployment or commit made; prior local work retained"
+  ],
+  "artifacts": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-frontier-life",
+  "previewSha256": {
+    "Creative-exploration-price.png": "9a3a1fbaadd5e75c669a1893898c3f75d32bb8bfbea862a685cf6a033a19033c",
+    "Creative-grown-village.png": "2b3dfaf0f24fd2df93f1dbb305d3dc60a9b36d058775bbd5d447f17fee68a7cd",
+    "Creative-house-colours.png": "3a985e2b7e03ae8c81ae6be4a720cae0059eed6e13fa9f76f20f8b1ee56905ea",
+    "Creative-live-resident.png": "0c9b20820fb350a349ab5224cd340e36900e3ba807e378954505ac657efb31d2",
+    "Creative-living-village.png": "70bcb46fa897c8edc40b9a1134bd59b1312daf1e66f677db45e0402be273cc01",
+    "Creative-local-gate.png": "18c3dcd78b997683ed3b72fff8b8836dfd0916bb0cba1cc0d2f8c6e2c5670e4a",
+    "Creative-met-village.png": "66455a788db3bbd7448ef16b1aa5c7409db65443c8a7c1ba7ed789f7abd7eaf6",
+    "Creative-narrow-resident.png": "bf1984e3c52cd6ca74a24142c1a614df6a5515fbb4a2168c06fa65c40e470a54",
+    "Creative-native-ruins.png": "57cd28b3a9a1aeaf928389828c55fd8c88f091240d582bdf6e4f155f762e393e",
+    "Creative-parcel-reveal.png": "e739b6883120c5e966eab5157cb08226829ee94d25677d37ed98c9b65340be11",
+    "Creative-resident-located.png": "8f4b9a7fe7fc3167b84c7a353b2379817dae24a196e37570cbebd2e34aac08c3",
+    "Creative-road-required.png": "0f3b2db3106fc0a2bfdde7369fa62b9ba12048d5a11fe738518c3977f451c5f3",
+    "Creative-village-managed.png": "a792a25818303889b054ac8f34fbbbf358c1f781a8ff6a5c329cd45a5de00ae6",
+    "Survival-exploration-price.png": "343899b45f920ea414722e661215bab7b2439b3fe411e7d0c71a03677a559e05",
+    "Survival-grown-village.png": "d995cdb32f0ab135b513ad751e38d21fcaeb5324619cd488b861e5f88a0f65de",
+    "Survival-house-colours.png": "3220879404a69c21a5f52e162ef737928eeb576c1acbf54e8d80b477d5fd2db8",
+    "Survival-live-resident.png": "7ede1f82fee82ec5063b4aacb09e04b3514908f051d5f9e13be23936717398bf",
+    "Survival-living-village.png": "0602854fe11e84186f7d98b6e4d6a25b3d5158cca30de540a1eaba602b8e225f",
+    "Survival-local-gate.png": "36a4df0272d043b375bd168676a39364328f95b59b55269642a267d44b9c9e30",
+    "Survival-met-village.png": "4cf6139b155ce691164c6802c56701820989092886ab6dfd2c405b98558d3ba8",
+    "Survival-narrow-resident.png": "dda5b9160bc09eeea4d135d988f4ff844f3fa226074c67ca16a0ad7d57febe66",
+    "Survival-native-ruins.png": "2d549ff1c620a735dee096e456fffdc4fd3d58bc4d42d4bcd651c606d38e449d",
+    "Survival-parcel-reveal.png": "a3f2a1406515fa81d0562636f273e360d1dbe45bd6530691ced0ba299680d85e",
+    "Survival-resident-located.png": "1a167375b065a27427d0b1869fb46c7af7d3476404a4c032e2ee3aa5bdf44301",
+    "Survival-road-required.png": "86dbfd3a02112e1cb8d3a09970da6c20700e53b71bd4cdb8cc7cd2950a3c6bf2",
+    "Survival-village-managed.png": "4199f66fffb5bdd96ebf93a19977e0a55c83de96e384b69d5bf80a97b8db85cb",
+    "choice-three-cards.png": "b9899387f5aeb2ea24e0744e0f6678b104831f31046bba2232ce467be99f7a4b"
+  },
+  "bundleSha256": "91eb23fefee5d73742509353a61b66e12a97cc694be1a2fbd178ce92634301cb"
+}

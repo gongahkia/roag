@@ -112,7 +112,7 @@ extension SeasonalDiscoveries on SettlementRegion {
     final parent =
         geography.site('site-00').environment == EnvironmentPreset.caverns ||
             environment == EnvironmentPreset.caverns &&
-                capital.colony.world.height != 30
+                capital.colony.world.baseHeight != 30
         ? 1
         : 0;
     if (parent == 1) discovered.add('site-01');

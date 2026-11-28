@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-28",
+  "batch": 6,
+  "scope": "Eight accepted produce sprites as native Market provision displays: mushroom, carrot, apple, cherries, pumpkin, pear, cabbage and strawberry.",
+  "implementedCount": 75,
+  "acceptedCount": 146,
+  "remainingCount": 71,
+  "behaviour": "Authored displays in existing Market interiors; no inventories, stock meters, new production, recipes, prices or trade changes. Existing seven Market furnishings retained. Each crop occupies one separate native 12x12 floor cell, away from all actor cells.",
+  "verification": {
+    "tests": 428,
+    "analyze": "clean",
+    "format": "clean",
+    "assets": "source check passed; all prior frame records and actor atlas unchanged",
+    "storage": "nine checks passed",
+    "replays": {
+      "survival": "1831b8695f9211f27641bd44febd174dc4fa04fe7ca7a5f41c860b3b52e59c67",
+      "creative": "fdec3a03ef18ccbe4c574f4ff486eec01c3c657e69c3846a1203a5adf81e00da"
+    },
+    "replayTicksPerMode": 1200,
+    "replayDt": 0.05,
+    "rooms": "Both modes compare exact saves and matched 300-tick continuation while projecting rooms. Source binding and non-overlapping floor cells checked.",
+    "browser": {
+      "Survival": {
+        "mode": "Survival",
+        "passed": true,
+        "errors": [],
+        "labels": 29,
+        "exactReload": true
+      },
+      "Creative": {
+        "mode": "Creative",
+        "passed": true,
+        "errors": [],
+        "labels": 29,
+        "exactReload": true
+      }
+    },
+    "readmesAndSelections": "README files and accepted selections unchanged"
+  },
+  "release": {
+    "url": "http://127.0.0.1:37612/roag/settlement/",
+    "mainDartJsSha256": "c0f8595e599cf68c93d0dffcc65681615a5f686108263745c16ed9b916397193",
+    "servedBytesMatchBuild": true,
+    "sudo": false
+  },
+  "artifacts": "/var/tmp/roag-round3-produce",
+  "commands": [
+    "flutter test --no-pub test/market_produce_test.dart test/round3_interiors_test.dart",
+    "flutter test --no-pub --concurrency=2 --reporter expanded",
+    "flutter analyze",
+    "python3 -B apps/settlement/tool/assets.py --check",
+    "node apps/settlement/tool/storage_codec_test.cjs",
+    "ROUND3_LEGACY_OUT=/path/to/before-or-after flutter test --no-pub tool/round3_habitats_legacy.dart",
+    "SETTLEMENT_SUDO=false make settlement-build FLUTTER_BIN=/var/tmp/roag-goal09-tools/sdk/flutter/bin/flutter",
+    "NODE_PATH=/var/tmp/roag-goal09-tools/node_modules node apps/settlement/tool/market_produce_browser.cjs Survival",
+    "NODE_PATH=/var/tmp/roag-goal09-tools/node_modules node apps/settlement/tool/market_produce_browser.cjs Creative"
+  ],
+  "verificationNotes": [
+    "Initial snapshot command used the app working directory with root-relative paths and failed before edits. Repeated correctly from the root; baseline completed successfully.",
+    "Optional crop contact-sheet helper could not import Pillow; visual review used release-browser screenshots instead. No dependency was installed."
+  ],
+  "limits": [
+    "Provision displays are authored room furnishings, not evidence of food production or sale.",
+    "54 resident stances and 17 food/regional drawings remain pending.",
+    "No performance claim; Firefox, Safari and touch not checked.",
+    "Private saves untouched; no README edits, commit or deployment."
+  ]
+}

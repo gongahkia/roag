@@ -1,5 +1,5 @@
 import 'appearance.dart';
-import 'terrain.dart';
+import 'model.dart';
 
 enum PeopleKind {
   human('human-v1', 'Human', 'The established individual routines and traits.'),
@@ -22,16 +22,128 @@ enum PeopleKind {
     'rootkin-v1',
     'Rootkin',
     'A branch-crowned fantasy community. Prefers available forestry work and shared green spaces.',
+  ),
+  wayfarer(
+    'wayfarer-v1',
+    'Wayfarer',
+    'Drawn to a connected Gate Plaza. Prefers the plaza for leisure and Markets for work.',
+  ),
+  lanternfolk(
+    'lanternfolk-v1',
+    'Lanternfolk',
+    'Drawn to a connected Reading Room and prefers it for leisure.',
+  ),
+  bellkin(
+    'bellkin-v1',
+    'Bellkin',
+    'Drawn to a connected Music Hall and prefers it for leisure.',
+  ),
+  hearthling(
+    'hearthling-v1',
+    'Hearthling',
+    'An authored small folk community, attracted by connected Carpenter shops. Prefers carpentry and Inns.',
+  ),
+  mossling(
+    'mossling-v1',
+    'Mossling',
+    'An authored wide-eared community, attracted by Meadows. Prefers Farms and meadow leisure.',
+  ),
+  glenfolk(
+    'glenfolk-v1',
+    'Glenfolk',
+    'An authored rounded-cap community, attracted by Shade Groves. Prefers apiary work and grove leisure.',
+  ),
+  reedkin(
+    'reedkin-v1',
+    'Reedkin',
+    'An authored slender horned community, attracted by Duck Ponds. Prefers pond and ferry work and water-side leisure.',
+  ),
+  claykin(
+    'claykin-v1',
+    'Claykin',
+    'An authored flat-headed community, attracted by Weaver houses. Prefers weaving and dry gardens.',
+  ),
+  burrowfolk(
+    'burrowfolk-v1',
+    'Burrowfolk',
+    'An authored broad-headed community, attracted by connected Pastures. Prefers animal husbandry and shady leisure.',
+  ),
+  thistlefolk(
+    'thistlefolk-v1',
+    'Thistlefolk',
+    'An authored spiked-headed community, attracted by Dry Gardens. Prefers Forge work and dry garden leisure.',
+  ),
+  ironbound(
+    'ironbound-v1',
+    'Ironbound',
+    'An authored golem-like community, attracted by Forges or Mineral Works. Prefers mineral and metal work and covered leisure.',
   );
 
   final String id, label, effect;
   const PeopleKind(this.id, this.label, this.effect);
+  static const habitat = [
+    hearthling,
+    mossling,
+    glenfolk,
+    reedkin,
+    claykin,
+    burrowfolk,
+    thistlefolk,
+    ironbound,
+  ];
+  List<Place> get attractedBy => switch (this) {
+    hearthling => const [Place.carpenter],
+    mossling => const [Place.meadow],
+    glenfolk => const [Place.shadeGrove],
+    reedkin => const [Place.duckPond, Place.ferryLanding],
+    claykin => const [Place.weaver],
+    burrowfolk => const [Place.pasture],
+    thistlefolk => const [Place.dryGarden],
+    ironbound => const [Place.forge, Place.mineralWorks],
+    _ => const [],
+  };
+  List<Place> get preferredJobs => switch (this) {
+    hearthling => const [Place.carpenter],
+    mossling => const [Place.garden],
+    glenfolk => const [Place.apiary],
+    reedkin => const [Place.duckPond, Place.ferryLanding],
+    claykin => const [Place.weaver],
+    burrowfolk => const [Place.pasture, Place.chickenCoop],
+    thistlefolk => const [Place.forge],
+    ironbound => const [Place.mineralWorks, Place.forge],
+    _ => const [],
+  };
+  static const culture = [wayfarer, lanternfolk, bellkin];
+  Place? get preferredVenue => switch (this) {
+    wayfarer => Place.gatePlaza,
+    lanternfolk => Place.readingRoom,
+    bellkin => Place.musicHall,
+    hearthling => Place.inn,
+    mossling => Place.meadow,
+    glenfolk => Place.shadeGrove,
+    reedkin => Place.duckPond,
+    claykin || thistlefolk => Place.dryGarden,
+    burrowfolk => Place.shadeGrove,
+    ironbound => Place.hall,
+    _ => null,
+  };
   String body(String identity) => switch (this) {
     human => Appearance.assignBody(identity),
     imp => 'imp-body-v1',
     djinn => 'djinn-body-v1',
     stonefolk => 'stonefolk-body-v1',
     rootkin => 'rootkin-body-v1',
+    wayfarer => 'wayfarer-body-v1',
+    lanternfolk => 'lanternfolk-body-v1',
+    bellkin => 'bellkin-body-v1',
+    hearthling => 'hearthling-body-v1',
+    mossling => 'mossling-body-v1',
+    glenfolk => 'glenfolk-body-v1',
+    reedkin => 'reedkin-body-v1',
+    claykin => 'claykin-body-v1',
+    burrowfolk => 'burrowfolk-body-v1',
+    thistlefolk => 'thistlefolk-body-v1',
+    ironbound => 'ironbound-body-v1',
   };
   static PeopleKind decode(dynamic id) => values.firstWhere(
     (p) => p.id == id,
@@ -48,11 +160,14 @@ enum PeopleKind {
       'rootkin-body-v1',
       'cat-body-v1',
       'bat-body-v1',
+      ...Appearance.cultureBodies,
+      ...Appearance.habitatBodies,
     ].contains(body),
     imp => body == 'imp-body-v1',
     djinn => body == 'djinn-body-v1',
     stonefolk => body == 'stonefolk-body-v1',
     rootkin => body == 'rootkin-body-v1',
+    _ => body == this.body(''),
   };
   static PeopleKind arrival(
     int seed,
@@ -70,6 +185,10 @@ enum PeopleKind {
     n = n * 32749 % 2147483647;
     n ^= n >> 16;
     final roll = n % 100;
+    final newcomers = habitat.where((p) => unlocked.contains(p.id)).toList();
+    if (newcomers.isNotEmpty && roll < 65) {
+      return newcomers[n ~/ 100 % newcomers.length];
+    }
     if (unlocked.contains(stonefolk.id) &&
         roll < (environment == EnvironmentPreset.caverns ? 35 : 20)) {
       return stonefolk;
@@ -78,6 +197,10 @@ enum PeopleKind {
         roll >= 20 &&
         roll < (environment == EnvironmentPreset.deepForest ? 55 : 40)) {
       return rootkin;
+    }
+    if (roll >= 40 && roll < 76) {
+      final attracted = culture.where((p) => unlocked.contains(p.id)).toList();
+      if (attracted.isNotEmpty) return attracted[n ~/ 100 % attracted.length];
     }
     return roll < 60
         ? human
@@ -88,6 +211,56 @@ enum PeopleKind {
 
   String newName(String identity) {
     final h = Appearance.identityHash(identity);
+    final cultureNames = switch (this) {
+      wayfarer => (
+        ['Ari', 'Sedge', 'Cora', 'Tess'],
+        ['Ford', 'Vale', 'Wren', 'Hill'],
+      ),
+      lanternfolk => (
+        ['Ena', 'Lio', 'Ira', 'Sio'],
+        ['Wick', 'Glass', 'Gleam', 'Hush'],
+      ),
+      bellkin => (
+        ['Pella', 'Daro', 'Miri', 'Alden'],
+        ['Chord', 'Brass', 'Cadence', 'Reed'],
+      ),
+      hearthling => (
+        ['Pella', 'Bram', 'Nori', 'Toma'],
+        ['Hearth', 'Spindle', 'Willow', 'Vale'],
+      ),
+      mossling => (
+        ['Fenn', 'Miri', 'Sedge', 'Tali'],
+        ['Moss', 'Clover', 'Fern', 'Glade'],
+      ),
+      glenfolk => (
+        ['Glen', 'Luma', 'Briar', 'Ona'],
+        ['Cap', 'Grove', 'Dew', 'Leaf'],
+      ),
+      reedkin => (
+        ['Neri', 'Rill', 'Vela', 'Sio'],
+        ['Reed', 'Ripple', 'Marsh', 'Brook'],
+      ),
+      claykin => (
+        ['Cora', 'Daro', 'Ena', 'Lio'],
+        ['Clay', 'Loom', 'Ochre', 'Wick'],
+      ),
+      burrowfolk => (
+        ['Brin', 'Tess', 'Pip', 'Della'],
+        ['Burrow', 'Hollow', 'Field', 'Knoll'],
+      ),
+      thistlefolk => (
+        ['Thorn', 'Miri', 'Aster', 'Senn'],
+        ['Thistle', 'Petal', 'Bloom', 'Briar'],
+      ),
+      ironbound => (
+        ['Orra', 'Flint', 'Cairn', 'Tarn'],
+        ['Iron', 'Slate', 'Chisel', 'Brass'],
+      ),
+      _ => null,
+    };
+    if (cultureNames != null) {
+      return '${cultureNames.$1[h % 4]} ${cultureNames.$2[h ~/ 4 % 4]}';
+    }
     final first = this == stonefolk
         ? ['Orra', 'Tarn', 'Mica', 'Flint']
         : this == rootkin

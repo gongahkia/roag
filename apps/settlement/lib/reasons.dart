@@ -72,6 +72,11 @@ enum Reason {
     'The storyteller reached a communal venue. Actual listeners can earn a modest mood benefit.',
     false,
   ),
+  visitorHosting(
+    'Come and join us.',
+    'The guest reached their venue. Residents who stay for the activity can earn a mood benefit.',
+    false,
+  ),
   visitorLeaving(
     'Until we meet again.',
     'This guest finished their activity and is leaving by the roads.',

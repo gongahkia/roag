@@ -1,0 +1,698 @@
+{
+  "date": "2026-11-23",
+  "timezone": "Asia/Singapore",
+  "branch": "codex/clickable-interiors",
+  "selection": {
+    "slice": 3,
+    "integratedThisSlice": 19,
+    "integratedRound2": 79,
+    "remaining": 12,
+    "shortlists": [
+      {
+        "file": "docs/world-builder/sprite-selections/round-01.json",
+        "count": 70,
+        "bound": 70,
+        "sha256": "e8a12b535ff16ed12149d1ceb5a19418bb88c4a6f464264d920e1a52ed3701a6",
+        "unchanged": true
+      },
+      {
+        "file": "docs/world-builder/sprite-selections/round-02.json",
+        "count": 91,
+        "bound": 79,
+        "sha256": "2cafe8413eceb0028b1d131b01f644d68ca3d898eba9210af9c96b162aedf3e1",
+        "unchanged": true
+      }
+    ],
+    "runtimeBindings": [
+      {
+        "id": "urizen-onebit-r01-c026",
+        "name": "House exterior A",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          339,
+          14,
+          12,
+          12
+        ],
+        "bindings": [
+          "cottage5"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r01-c027",
+        "name": "House exterior B",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          352,
+          14,
+          12,
+          12
+        ],
+        "bindings": [
+          "cottage6"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r02-c036",
+        "name": "Classical hall candidate",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          469,
+          27,
+          12,
+          12
+        ],
+        "bindings": [
+          "civic-forum"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r02-c038",
+        "name": "Rounded-roof building",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          495,
+          27,
+          12,
+          12
+        ],
+        "bindings": [
+          "civic-archive"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r02-c030",
+        "name": "Church exterior",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          391,
+          27,
+          12,
+          12
+        ],
+        "bindings": [
+          "civic-chapel"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r02-c031",
+        "name": "Mosque exterior",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          404,
+          27,
+          12,
+          12
+        ],
+        "bindings": [
+          "civic-dome"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r02-c040",
+        "name": "Stepped shrine-like building",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          521,
+          27,
+          12,
+          12
+        ],
+        "bindings": [
+          "civic-stepped"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r02-c039",
+        "name": "Tiered-roof building",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          508,
+          27,
+          12,
+          12
+        ],
+        "bindings": [
+          "civic-tiered"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r02-c032",
+        "name": "Palace exterior A",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          417,
+          27,
+          12,
+          12
+        ],
+        "bindings": [
+          "civic-palace"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r02-c028",
+        "name": "Castle exterior",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          365,
+          27,
+          12,
+          12
+        ],
+        "bindings": [
+          "civic-citadel"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r03-c026",
+        "name": "Antique column",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          339,
+          40,
+          12,
+          12
+        ],
+        "bindings": [
+          "civic-column"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r03-c031",
+        "name": "Red gateway candidate",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          404,
+          40,
+          12,
+          12
+        ],
+        "bindings": [
+          "civic-gate"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r25-c032",
+        "name": "Cross chapel",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          417,
+          326,
+          12,
+          12
+        ],
+        "bindings": [
+          "civic-cross-chapel"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r25-c033",
+        "name": "Star chapel",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          430,
+          326,
+          12,
+          12
+        ],
+        "bindings": [
+          "civic-star-chapel"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r25-c034",
+        "name": "Star gravestone",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          443,
+          326,
+          12,
+          12
+        ],
+        "bindings": [
+          "civic-memorial"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r25-c036",
+        "name": "Bell",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          469,
+          326,
+          12,
+          12
+        ],
+        "bindings": [
+          "civic-bell"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r42-c004",
+        "name": "Torch",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          53,
+          547,
+          12,
+          12
+        ],
+        "bindings": [
+          "civic-torch"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r40-c000",
+        "name": "Ladder",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          1,
+          521,
+          12,
+          12
+        ],
+        "bindings": [
+          "civic-ladder"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r40-c002",
+        "name": "Wooden hatch",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          27,
+          521,
+          12,
+          12
+        ],
+        "bindings": [
+          "civic-hatch"
+        ]
+      }
+    ]
+  },
+  "implementation": {
+    "houses": {
+      "Gabled Cottage": {
+        "sourceToken": "cottage5",
+        "costCoins": 5,
+        "residents": 1
+      },
+      "Courtyard House": {
+        "sourceToken": "cottage6",
+        "costCoins": 5,
+        "residents": 1
+      }
+    },
+    "civicSites": [
+      "Forum",
+      "Archive",
+      "Chapel",
+      "Domed Sanctuary",
+      "Stepped Shrine",
+      "Tiered Shrine",
+      "Civic Palace",
+      "Citadel Hall",
+      "Ancient Column",
+      "Ceremonial Gate",
+      "Wayside Chapel",
+      "Star Chapel",
+      "Memorial Garden"
+    ],
+    "interiorProps": [
+      "civic-bell",
+      "civic-torch",
+      "civic-ladder",
+      "civic-hatch"
+    ],
+    "charters": [
+      "discovery-archive-v1",
+      "discovery-civicPalace-v1"
+    ],
+    "jobs": {
+      "Archive": {
+        "capacity": 1,
+        "baseCoinsPerSecond": 0.2,
+        "researchSeconds": 30
+      },
+      "Civic Palace": {
+        "capacity": 1,
+        "baseCoinsPerSecond": 0.15
+      }
+    },
+    "civicVisit": "An actual six-second visit grants +3 mood for 75 seconds. Connected researched Archive within six tiles adds +2; actually working Palace steward within four adds +1. Support requires a real road route between the sites, including separate village-root components. No awards for construction, assignment or inspection. Research uses existing productive-work conditions.",
+    "ruinThemes": [
+      "colonnade",
+      "gate",
+      "buriedArchive",
+      "starChapel"
+    ],
+    "restoration": "Only new ruins receive optional saved themes. Legacy unthemed markers/rewards remain. Explore once for old coins and Materials; restore separately using the normal building price/free Creative, clear-cell validation, construction IDs, Undo/Redo, real jobs and actual interiors. No overwrite and no repeat exploration rewards. Buried Archive restoration needs a town-connected researched Archive and its charter. The restored Archive starts at zero research.",
+    "villages": "New generation retains eight street families and varies the fourth social/civic service among nine choices, with new housing variants 5/6. Existing saved lots are not regenerated. Future growth may use the new house styles.",
+    "scale": "All nineteen exact 12x12 crops use common full native cells. Props occur in separate interior cells, not nested exterior overlays. Native actor identities project actual attendance into separate cells; house occupancy remains physical. No new walk frames or species are claimed.",
+    "compatibility": "Tool/Place/house tokens and Discovery charters appended without reordering old names. Optional per-resident heritage {until,strength} validates finite timer and strength3..6; absent on old checkpoints. Optional frontier version3 ruinTheme validates kind/version/enum; versions1/2 remain readable. Colony6/region7 retained; old pending offers keep saved choices.",
+    "limits": [
+      "Initial prices require human economy pacing tests",
+      "Civic rooms are read-only projections; ladder/hatch props do not add an interior floor",
+      "Safari, Firefox and touch untested",
+      "Civic architecture is used for authored shared venues, without new religion or military subsystems"
+    ]
+  },
+  "verification": {
+    "tests": {
+      "command": "TMPDIR=/var/tmp/roag-round2-tools-tmp flutter test --no-pub --concurrency=2 --reporter expanded",
+      "passed": 370,
+      "duration": "2m48s",
+      "newCivicTests": 13,
+      "coverage": [
+        "All nineteen exact source bindings and native interior bounds/separate actor cells",
+        "Charter choice, saved pending offers, authority and old checkpoints",
+        "Survival/Creative prices, new house relocation/identity and Undo/Redo",
+        "Actual archivist productivity, steward work, completed fellowship visits, route-based support and exact continuation",
+        "Four deterministic ruin themes, legacy markers, strict metadata and occupied-cell rejection",
+        "Paid/free real restoration, fresh Archive work, exploration once only and ordinary Undo/Redo",
+        "New village housing/civic variety and saved lot stability",
+        "Disconnected independent communities cannot share support",
+        "Bounded strict optional heritage decoding",
+        "Complete preexisting modes, ecology, regional/background, conditions, performance and legacy suite"
+      ]
+    },
+    "existingTestFixtureAdjustment": "The new charter pool changed the specific first-offer distribution. goal12_discovery_test now uses seed26 rather than seed10 for the same biome+Commons compatibility scenario; every original assertion remains.",
+    "analysis": "flutter analyze --no-pub: no issues",
+    "format": "dart format --output=none --set-exit-if-changed lib test tool/*.dart: 114 files, zero changes",
+    "assets": "assets.py --check passes: 196 ordinary source crops, 29 actor bodies x 4 palettes. Full catalogue audit accounts for 215 unique source crops; all earlier70 and current79/91 Round2 selections bound.",
+    "storage": {
+      "checks": 9,
+      "originalCharacters": 234864,
+      "packedCharacters": 218500,
+      "ratio": 0.9303256352612576,
+      "legacyBytesPreserved": true,
+      "quotaFailurePreservedPriorSave": true,
+      "discoveryBackupPreservesExactPackedBytes": true
+    },
+    "release": "Normal Sudo-disabled make settlement-build; release compilation 103.2s, successful Wasm dry run; localhost HTTP200. No public deployment.",
+    "browser": {
+      "Survival": {
+        "mode": "Survival",
+        "passed": true,
+        "errors": [],
+        "researchSeconds": 35.999999999999986,
+        "heritageReward": 6,
+        "restoredSite": "archive-50",
+        "explorationReward": 4000
+      },
+      "Creative": {
+        "mode": "Creative",
+        "passed": true,
+        "errors": [],
+        "researchSeconds": 35.999999999999986,
+        "heritageReward": 6,
+        "restoredSite": "archive-50",
+        "explorationReward": 4000
+      }
+    },
+    "browserCoverage": [
+      "Mandatory three-card new charter choice, Escape blocked, persisted choice, no direct coin award",
+      "Eight actual tools: two houses, Archive, Palace, Forum, Column, Gate and Memorial; Survival76 coins, Creative0",
+      "Construction Undo/Redo, identity retention and exact paused reload",
+      "Real archived research, fellowship awards, Alt-click inspector and metrics",
+      "Actual archivist and steward attendance in independently simulated paused shifts",
+      "Eight civic room types, separate native props, occupied new houses at night",
+      "1320x940 and 800x640 rendering; click/Escape return without changing paused state",
+      "Full-size buried marker, once-only exploration reward, normal paid/free Archive restoration and empty new room",
+      "Restoration Undo/Redo, exact reload and no repeated exploration action",
+      "Broken road stops research/steward income and their venue visits; no page or HTTP asset errors"
+    ],
+    "visualReview": "Reviewed both-mode town construction/life, mandatory new charter cards, full native Archive/Palace props and real workers, new housing with actual occupants, narrow room layout, buried marker and restored full-size building, and restoration dialog. No reduced building/prop overlays were introduced.",
+    "browserRuns": "Survival construction and charter passed in the initial full run. The remaining Survival checks passed with CIVIC_SKIP_BUILD=1 after correcting the harness to Alt-click building inspection. Creative passed the corrected complete flow. verification-browser.log records these phases. No application behavior was changed to satisfy harness assumptions.",
+    "harnessCorrections": [
+      "Mandatory choice hides the background Region control; ready waits for the actual modal when retaining it",
+      "The last HUD tool is reachable by its visible center; the harness no longer requires the entire row above an arbitrary900px limit",
+      "Inspecting a building uses the existing Alt-click shortcut; ordinary clicks open interiors",
+      "Archivist and steward shifts are captured independently from real simulated states, without fabricating simultaneous staff"
+    ],
+    "fixtureScope": "Funded authored disposable terrain and fresh browser contexts; actual work, travel, visits and night routines. No private player save/profile used; no natural Survival pacing claim.",
+    "preservation": {
+      "readmeFiles": 6,
+      "allReadmeHashesUnchanged": true,
+      "sourceCataloguesUnchanged": true,
+      "acceptedShortlistHashesUnchanged": true,
+      "noCommit": true,
+      "noDeployment": true,
+      "priorUncommittedWorkRetained": true,
+      "diffCheck": "git diff --check passed"
+    }
+  },
+  "artifactDirectory": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic",
+  "artifacts": [
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-archive-research-inspector.png",
+      "sha256": "896979c5cd3ded85209c22c4ecc3e5e4bdb72283309e5f5713198e3bbec65f30"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-broken-road.png",
+      "sha256": "9bc21e866ec6ad107f347ae691b028391c4c7127b9a6e9f1d71b7030e86b10ea"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-browser.json",
+      "sha256": "12003ee36481d643f4018b46308bce24f571a17acbcde4e9d05443838f22ef55"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-buried-archive-marker.png",
+      "sha256": "602b350fd73519d23273e375f6e7021557eb5c137d5768988306c60ca6d55d3f"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-chapel.png",
+      "sha256": "e8cadaf4db24d51c3761732b176ba7dd0b8e096c3d170eaa2cfde5634c8c600d"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-citadel-hall.png",
+      "sha256": "34b45e4414cd555a8a222b3e2127dfdff7c457b0470439905bfb06f9a84a8d23"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-civic-metrics.png",
+      "sha256": "a60f77af5a7e2171a35e68b052beebd23d5918a192cd542545031ad2d0c0fc1a"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-constructed-civic-street.png",
+      "sha256": "ac65bc3a949724a8251a89d99f9e10ebb21e713ea8cc642f64e4e7c29b341212"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-courtyard-home.png",
+      "sha256": "09669f3bc82fb5190796283c8e613a39641e31a616071b31f40235ac01068b1d"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-domed-sanctuary.png",
+      "sha256": "7c4d60912b4d9bbd4573b19b435d770f3d2277a966d1500092803472a29044cc"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-empty-archive.png",
+      "sha256": "0b5e7439ee21f8a2cc6079d17fc06687bb21d6683ec77d156d095c4d4f42be08"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-gabled-home.png",
+      "sha256": "405ac6a58198b5b24bf13ed5853d9b1918d8eded5acb2e62e23f646e31e772bd"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-live-archive.png",
+      "sha256": "00980c6c3cf7df38c0647fd185b75007a704ab15e5d4a9a6e514e61236b81acb"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-live-forum.png",
+      "sha256": "c0380d2f00216f1a0209f8ac602cb13c563df112f32668126f392996d7b1c481"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-live-palace.png",
+      "sha256": "5cbf11ce177bae0c4c22761bfcb6e5191d22db8490b55c8da5423a9464adf900"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-living-civic-town.png",
+      "sha256": "83abc682bb93fd2ba9e1e26451e33cc71916fbbe4c308b7ad60602adf14185e0"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-narrow-native-house.png",
+      "sha256": "e99aaf65a78769a087a75716b51826ea03a571f97e82255c1611cf406db950ea"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-restored-archive-room.png",
+      "sha256": "35801a1694e089b5586f45ee13a7ba854be15f37fa0c6cc496aa695c05982d4f"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-restored-archive-world.png",
+      "sha256": "254edceef5484b02e99321ef1d449a1532239470ce8012ed402ab6dc42d02033"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-restored-discovery.png",
+      "sha256": "0622e42c6bf226652d40c4bb17b5d3166dba16824ad7cb324b99aca618027dfb"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-sleeping-civic-town.png",
+      "sha256": "c52638bda62cb1b9f923f30be9237d41f6ac0b80d135bebed2c96c129c4ba3d5"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-stepped-shrine.png",
+      "sha256": "cdf70bd5e4551171f97402dd4711be26597b90cb82b98c3ba88b48a11bfb7b39"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-themed-discovery.png",
+      "sha256": "a2dbaf6944121ca5036ddee0f0d719a07de036f0f314a9877750aa800d5ce10f"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Creative-tiered-shrine.png",
+      "sha256": "d3d6804ec2aedf172f3a1e1a7ca19d855aaeb3c85c7b0d16a0ef07a53b65ab0c"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-archive-research-inspector.png",
+      "sha256": "71df01dc67ccf7996ac987fc49a842a9ef0ea106aa074a3595484e01c7bdbc91"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-broken-road.png",
+      "sha256": "33f4a293e67f488d19de8d4082bfa27954c47f9cea5c5560705e3ebb96900295"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-browser.json",
+      "sha256": "e4baefd300e2298f597f790bd1feccafaea87c9ecc7182078507548b4151d189"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-buried-archive-marker.png",
+      "sha256": "26fa34ace5716240992777af937e8e712bfd349db5d6a94ded2babddad17671a"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-chapel.png",
+      "sha256": "4f7419d574e9919298f2fd49a99a27be3321f26d513f1e73e86305a130d7b01b"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-citadel-hall.png",
+      "sha256": "b8e67c7e371856f2f22fd578cb5a867900798a37af88653e25f4fcd950d55265"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-civic-metrics.png",
+      "sha256": "d8cf0bfd70b9f6329b03dac3b308d335b1c183ab8243c977d2b9eb46c1d37f4d"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-constructed-civic-street.png",
+      "sha256": "dff8700a79c4c3ed5efb5bd4f4a1c925306944f2d2b8872bfac5cf8430e2f81c"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-courtyard-home.png",
+      "sha256": "1f223e7e1e810e183e9386b1ac30866a2af1fcbae1555fc935157a097d3816c6"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-domed-sanctuary.png",
+      "sha256": "d01e2d56a7b89795f180a752934ac6c169c313bec12b114681aa70b0ab1b60e5"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-empty-archive.png",
+      "sha256": "e743d1c9329d966da38fb41e44b1d85ae26f5ae136e273759a8ad3a7cb3812fd"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-gabled-home.png",
+      "sha256": "7950797d643a60b746a76b7432d17ce1983329a2d2afd2ba9c911315fb6f9b4b"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-live-archive.png",
+      "sha256": "70ef41a9a802c6c3784a964326bfa2eab798d961f99385e73f4922654a4035d3"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-live-forum.png",
+      "sha256": "44dc882b3548ec152db0e8ab31ee2756f11efb9829f7dd311e47f33d5780db74"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-live-palace.png",
+      "sha256": "12437d3e83abc917956d23f56a3722d5ebab4245f830053570b940e6e13e09c8"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-living-civic-town.png",
+      "sha256": "b4dced13d35e582bbe80e75835c9220c2f3dcc236afe88df50600548d2973a2d"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-narrow-native-house.png",
+      "sha256": "b6bd046a0ef2d2ad8f117f36a01701fdeeea340cb2b1c11ee2a57fe4b5e0415f"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-new-charter-cards.png",
+      "sha256": "ac665a3b592f896faea5fdaba604789ea3b77fe110f8de5bd8fc60e9fccb8e19"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-restored-archive-room.png",
+      "sha256": "74deb79b612db604934570d7e30e126507e12a2bf9ee0d29a27b7522c30d6253"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-restored-archive-world.png",
+      "sha256": "3e7ad0635071c14480ca8f7c4bb9895f01dd53ab2d11e2c8c0e7715fcc07ccf2"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-restored-discovery.png",
+      "sha256": "38a5c51ec01b1a54264629a699ff4c146f150500eb43d70a0728ac1e07597bd6"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-sleeping-civic-town.png",
+      "sha256": "a0a0b6e592fb97aae973b880cd022bd1c70ec46d667a5efc409467890f22ccd4"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-stepped-shrine.png",
+      "sha256": "169909fed8f166af121c316450cad7be9fb06b9b948d74bfa8d1c55be8666fdf"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-themed-discovery.png",
+      "sha256": "074c1fdf5133357a3da2e95f0a6c7f236a3dde6504bf6c98529b22566ae49619"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/Survival-tiered-shrine.png",
+      "sha256": "f3c340f1d56848b4828f35f0620f1efa300e20a271f74eaa47950a44b3b2dd2e"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/analyze.log",
+      "sha256": "9808ee95eeeba8e6f4f50937e585d96ec8f50a9bd0b33d6f91f16f56cef1cf3d"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/assets-check.log",
+      "sha256": "3950afa13f22bd84c704365db3e5b726510d3b064a2f80cef16f75cfc56fbe12"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/audit.json",
+      "sha256": "78baec8efc2c26752078da5204f27d29ec65aece1e5f0f4eb553f6fbcc269578"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/build.log",
+      "sha256": "431b902106a0acf56ea3f880adba1c8f289d69e456b166be641b31a97ce536c9"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/creative-browser.log",
+      "sha256": "77f3909f8aee58bd20f2489fed19e81b7a3e7535a249eff2dc64b58ac62e6740"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/fixture.log",
+      "sha256": "390d2348a0a3f912f831bdb351736fe48ab99719978d67f43bc79b3e0e0407da"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/focused.log",
+      "sha256": "d40d369047b97ebc6ba904b887e923b29a5d8d4f20ff062176eb806f03f60c72"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/format.log",
+      "sha256": "52f141926aac050ba26ab7cbe2aa44207ece66fece0e91cbda01c88f5c6c8abe"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/full-tests.log",
+      "sha256": "054977490e1bf31b30bae3efb3b3aabf8293e17d3b1af241a08b9b1a81a576cc"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/readme-before.json",
+      "sha256": "11231e1d9a577cb1c028684bbeffd1e202e31750fb998c4b7c184c543a00c372"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/storage.json",
+      "sha256": "7e56c980ec01942a413de851fae9f94365357093af816dcc0d036355eab9c34b"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/survival-browser.log",
+      "sha256": "c424c2f8831a7dd595a3f71161ed1711c30c703bfc14a6af7d595a05a78bda72"
+    },
+    {
+      "file": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-civic/verification-browser.log",
+      "sha256": "a2a636bf76841df94605fea57d9878e5ed1e4e398868f65b57243d75e04b0559"
+    }
+  ]
+}

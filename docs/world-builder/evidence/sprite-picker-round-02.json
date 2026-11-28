@@ -1,0 +1,2624 @@
+{
+  "date": "2026-11-22",
+  "timezone": "Asia/Singapore",
+  "scope": "Temporary local selection page only; no new gameplay content, save schema, source artwork or deployment changes.",
+  "url": "http://127.0.0.1:37614/",
+  "coverage": {
+    "catalogue_schema": 5,
+    "catalogue_records": 11887,
+    "excluded_blank_guide_annotation": 4772,
+    "occupied_records": 7115,
+    "settlement_source_crops": 136,
+    "occupied_by_status": {
+      "unbound": 6953,
+      "bound_source": 136,
+      "exact_pixels_already_bound": 5,
+      "silhouette_matches_bound": 21
+    },
+    "occupied_by_pack": {
+      "urizen": {
+        "unbound": 5534,
+        "bound_source": 132,
+        "exact_pixels_already_bound": 5,
+        "silhouette_matches_bound": 5
+      },
+      "godot-node-icons": {
+        "unbound": 633,
+        "silhouette_matches_bound": 16,
+        "bound_source": 4
+      },
+      "input-prompts": {
+        "unbound": 786
+      }
+    }
+  },
+  "previousSelection": {
+    "file": "docs/world-builder/sprite-selections/round-01.json",
+    "selected": 70,
+    "bound": 70,
+    "sourceRectanglesAndBindings": [
+      {
+        "id": "urizen-onebit-r14-c000",
+        "bindings": [
+          "yard-dog"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          1,
+          183,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r16-c010",
+        "bindings": [
+          "yard-goat"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          131,
+          209,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r15-c003",
+        "bindings": [
+          "hive-bee"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          40,
+          196,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r16-c000",
+        "bindings": [
+          "yard-horse"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          1,
+          209,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r14-c007",
+        "bindings": [
+          "shore-crab"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          92,
+          183,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r16-c007",
+        "bindings": [
+          "yard-chicken"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          92,
+          209,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r16-c002",
+        "bindings": [
+          "yard-pig"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          27,
+          209,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r14-c005",
+        "bindings": [
+          "yard-llama"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          66,
+          183,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r14-c002",
+        "bindings": [
+          "person-marsh-snake-body-v1-cream",
+          "person-marsh-snake-body-v1-teal",
+          "person-marsh-snake-body-v1-clay",
+          "person-marsh-snake-body-v1-lilac"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          27,
+          183,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r15-c002",
+        "bindings": [
+          "person-cave-spider-body-v1-cream",
+          "person-cave-spider-body-v1-teal",
+          "person-cave-spider-body-v1-clay",
+          "person-cave-spider-body-v1-lilac"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          27,
+          196,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r21-c104",
+        "bindings": [
+          "person-wayfarer-body-v1-cream",
+          "person-wayfarer-body-v1-teal",
+          "person-wayfarer-body-v1-clay",
+          "person-wayfarer-body-v1-lilac"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          1353,
+          274,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r26-c104",
+        "bindings": [
+          "person-lanternfolk-body-v1-cream",
+          "person-lanternfolk-body-v1-teal",
+          "person-lanternfolk-body-v1-clay",
+          "person-lanternfolk-body-v1-lilac"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          1353,
+          339,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r17-c104",
+        "bindings": [
+          "person-guide-body-v1-cream",
+          "person-guide-body-v1-teal",
+          "person-guide-body-v1-clay",
+          "person-guide-body-v1-lilac"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          1353,
+          222,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r22-c104",
+        "bindings": [
+          "person-bellkin-body-v1-cream",
+          "person-bellkin-body-v1-teal",
+          "person-bellkin-body-v1-clay",
+          "person-bellkin-body-v1-lilac"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          1353,
+          287,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r24-c104",
+        "bindings": [
+          "person-librarian-body-v1-cream",
+          "person-librarian-body-v1-teal",
+          "person-librarian-body-v1-clay",
+          "person-librarian-body-v1-lilac"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          1353,
+          313,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r16-c104",
+        "bindings": [
+          "person-musician-body-v1-cream",
+          "person-musician-body-v1-teal",
+          "person-musician-body-v1-clay",
+          "person-musician-body-v1-lilac"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          1353,
+          209,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r25-c028",
+        "bindings": [
+          "forge-anvil"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          365,
+          326,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r31-c003",
+        "bindings": [
+          "fishing-rod"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          40,
+          404,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r24-c009",
+        "bindings": [
+          "yard-kennel"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          118,
+          313,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r40-c008",
+        "bindings": [
+          "yard-fence"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          105,
+          521,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r24-c004",
+        "bindings": [
+          "plot-scarecrow"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          53,
+          313,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r31-c012",
+        "bindings": [
+          "plot-watering-can"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          157,
+          404,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r31-c013",
+        "bindings": [
+          "plot-wheelbarrow"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          170,
+          404,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r25-c026",
+        "bindings": [
+          "forge-boiler"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          339,
+          326,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r31-c002",
+        "bindings": [
+          "forge-tongs"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          27,
+          404,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r24-c008",
+        "bindings": [
+          "yard-nest"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          105,
+          313,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r31-c009",
+        "bindings": [
+          "yard-fork"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          118,
+          404,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r25-c031",
+        "bindings": [
+          "court-well"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          404,
+          326,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r40-c020",
+        "bindings": [
+          "fountain-square"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          261,
+          521,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r36-c006",
+        "bindings": [
+          "court-table"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          79,
+          469,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r03-c029",
+        "bindings": [
+          "music-bellhouse"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          378,
+          40,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r42-c001",
+        "bindings": [
+          "reading-hearth"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          14,
+          547,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r31-c015",
+        "bindings": [
+          "music-harp"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          196,
+          404,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r31-c017",
+        "bindings": [
+          "music-flute"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          222,
+          404,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r36-c005",
+        "bindings": [
+          "court-stool"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          66,
+          469,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r36-c019",
+        "bindings": [
+          "music-table"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          248,
+          469,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r36-c002",
+        "bindings": [
+          "reading-bookcase"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          27,
+          469,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r20-c030",
+        "bindings": [
+          "gate-sign"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          391,
+          261,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r42-c005",
+        "bindings": [
+          "reading-lantern"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          66,
+          547,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r33-c006",
+        "bindings": [
+          "cottage4"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          79,
+          430,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r01-c030",
+        "bindings": [
+          "cottage2"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          391,
+          14,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r01-c037",
+        "bindings": [
+          "cottage3"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          482,
+          14,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r02-c029",
+        "bindings": [
+          "town-silhouette"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          378,
+          27,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r01-c028",
+        "bindings": [
+          "row-house-left"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          365,
+          14,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r01-c029",
+        "bindings": [
+          "row-house-right"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          378,
+          14,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r03-c028",
+        "bindings": [
+          "gate-arch"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          365,
+          40,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r03-c030",
+        "bindings": [
+          "cave-entrance"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          391,
+          40,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r03-c027",
+        "bindings": [
+          "ruin-column"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          352,
+          40,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r24-c000",
+        "bindings": [
+          "plot-wheat"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          1,
+          313,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r24-c001",
+        "bindings": [
+          "plot-corn"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          14,
+          313,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r24-c007",
+        "bindings": [
+          "plot-cabbage"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          92,
+          313,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r24-c006",
+        "bindings": [
+          "plot-greens"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          79,
+          313,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r09-c002",
+        "bindings": [
+          "shore-waterlily"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          27,
+          118,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r10-c004",
+        "bindings": [
+          "court-shrub"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          53,
+          131,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r10-c003",
+        "bindings": [
+          "plot-button-mushroom"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          40,
+          131,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r09-c006",
+        "bindings": [
+          "shore-cane"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          79,
+          118,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r08-c002",
+        "bindings": [
+          "shore-willow"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          27,
+          105,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r40-c017",
+        "bindings": [
+          "fishing-skiff"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          222,
+          521,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r40-c015",
+        "bindings": [
+          "sailing-ship"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          196,
+          521,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r41-c009",
+        "bindings": [
+          "sea-surface"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          118,
+          534,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r41-c000",
+        "bindings": [
+          "shore-bend"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          1,
+          534,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r41-c008",
+        "bindings": [
+          "shore-corner"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          105,
+          534,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r40-c014",
+        "bindings": [
+          "ship-helm"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          183,
+          521,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r40-c016",
+        "bindings": [
+          "ship-mast"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          209,
+          521,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r40-c012",
+        "bindings": [
+          "wharf-deck"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          157,
+          521,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r34-c008",
+        "bindings": [
+          "arctic-ground"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          105,
+          443,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r34-c009",
+        "bindings": [
+          "glacier"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          118,
+          443,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r13-c005",
+        "bindings": [
+          "yard-gravel"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          66,
+          170,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r40-c004",
+        "bindings": [
+          "yard-gate"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          53,
+          521,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "urizen-onebit-r34-c011",
+        "bindings": [
+          "swamp-ground"
+        ],
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          144,
+          443,
+          12,
+          12
+        ]
+      }
+    ],
+    "note": "The saved original list is byte-for-byte preserved. Inspector/interior props count as integrated roles; they are not miniature exterior overlays."
+  },
+  "newSelection": {
+    "file": "docs/world-builder/sprite-selections/round-02.json",
+    "limit": null,
+    "automaticLocalSaving": true,
+    "separateFromOriginal": true
+  },
+  "summary": {
+    "previousCount": 70,
+    "integratedCount": 70,
+    "unusedCanonical": 6953,
+    "recommended": 98,
+    "browseCount": 8815,
+    "variants": 26,
+    "extraReview": 1836,
+    "groups": [
+      "Village work & services",
+      "Homes & shared interiors",
+      "Wildlife & husbandry",
+      "New inhabitants & visitors",
+      "Village exteriors & civic places",
+      "Ruins & biome discoveries",
+      "Shores & passenger ferries",
+      "Landscapes & gardens"
+    ]
+  },
+  "recommendations": [
+    {
+      "rank": 1,
+      "id": "urizen-onebit-r20-c033",
+      "name": "Loom",
+      "group": "Village work & services",
+      "proposal": "Weaver’s workshop with actual textile work; loom occupies its own interior cell.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        430,
+        261,
+        12,
+        12
+      ],
+      "sha256": "514fe8aed2e8840a419c49d4cf9e98631a966eaf308892a2b0c9f796f55310ce"
+    },
+    {
+      "rank": 2,
+      "id": "urizen-onebit-r20-c031",
+      "name": "Mannequin",
+      "group": "Village work & services",
+      "proposal": "Tailor’s workshop fitting area, paired with the loom.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        404,
+        261,
+        12,
+        12
+      ],
+      "sha256": "0342e84d3d7739fb55f097f049e15d2cccf600a529658f45f8c08a9894180a31"
+    },
+    {
+      "rank": 3,
+      "id": "urizen-onebit-r31-c006",
+      "name": "Scissors",
+      "group": "Village work & services",
+      "proposal": "Tailoring tools in the workshop interior or inspector.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        79,
+        404,
+        12,
+        12
+      ],
+      "sha256": "fae752043013ae7b16751066eafdafa7cb67c31452e2ed682029b4e2ee40f239"
+    },
+    {
+      "rank": 4,
+      "id": "urizen-onebit-r31-c011",
+      "name": "Saw",
+      "group": "Village work & services",
+      "proposal": "Carpenter’s workbench and building-material production.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        144,
+        404,
+        12,
+        12
+      ],
+      "sha256": "edf72c5624403512539132c1bdc70e5575626bd14cacd572b25b615d5574da10"
+    },
+    {
+      "rank": 5,
+      "id": "urizen-onebit-r31-c005",
+      "name": "Hammer",
+      "group": "Village work & services",
+      "proposal": "Carpenter’s tools and repair work, shown inside or in the HUD.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        404,
+        12,
+        12
+      ],
+      "sha256": "c52e5c3e89f7d3266f0232d23cef9bc3aff7079c66b8e37496ef2d50c88c63c5"
+    },
+    {
+      "rank": 6,
+      "id": "urizen-onebit-r31-c004",
+      "name": "Nails",
+      "group": "Village work & services",
+      "proposal": "Construction supplies for carpentry and repair jobs.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        53,
+        404,
+        12,
+        12
+      ],
+      "sha256": "c6ffe2e5d32c365b31fe464de08ac4a9d42966e74b153c263dbe13fcb3064a1e"
+    },
+    {
+      "rank": 7,
+      "id": "urizen-onebit-r25-c030",
+      "name": "Chimney",
+      "group": "Village work & services",
+      "proposal": "Workshop heating or a bakery exterior candidate; proposed casting.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        391,
+        326,
+        12,
+        12
+      ],
+      "sha256": "3f1380fea41433aa2ff1d301f131b3daaf660e899899439ea0c297102e0bbc02"
+    },
+    {
+      "rank": 8,
+      "id": "urizen-onebit-r25-c027",
+      "name": "Round handled vessel",
+      "group": "Village work & services",
+      "proposal": "Cooking or brewing equipment; visual identity is uncertain.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        352,
+        326,
+        12,
+        12
+      ],
+      "sha256": "bc60a59c93d300f0bfad3eb0fd75d0caa9670772bdadd5b02fffec38e5e9f036"
+    },
+    {
+      "rank": 9,
+      "id": "urizen-onebit-r31-c010",
+      "name": "Broom",
+      "group": "Village work & services",
+      "proposal": "Cleaning and upkeep work in shared village buildings.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        131,
+        404,
+        12,
+        12
+      ],
+      "sha256": "d38a220ac52b54869a2882c425cf4e196646309940797129bc468666c845008f"
+    },
+    {
+      "rank": 10,
+      "id": "urizen-onebit-r31-c007",
+      "name": "Hoe",
+      "group": "Village work & services",
+      "proposal": "Garden tending and a richer farming occupation.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        92,
+        404,
+        12,
+        12
+      ],
+      "sha256": "86c2a97873672ae9e61b7f93cb8bd132735dc2fede894b9aba77baed4f28bcd5"
+    },
+    {
+      "rank": 11,
+      "id": "urizen-onebit-r31-c008",
+      "name": "Rake",
+      "group": "Village work & services",
+      "proposal": "Gardener’s tools for parks and productive gardens.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        105,
+        404,
+        12,
+        12
+      ],
+      "sha256": "30e2eabae6dd355c075b1383e2cf7c0da015d1db5972f09da2c7987755b1ca76"
+    },
+    {
+      "rank": 12,
+      "id": "urizen-onebit-r20-c028",
+      "name": "Sign",
+      "group": "Village work & services",
+      "proposal": "A village workshop or service sign, placed on its own cell.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        365,
+        261,
+        12,
+        12
+      ],
+      "sha256": "25f4e5d7b9cd75fccd09e8920404467eeec9261cd4bacc6b07ef565dfc5d7534"
+    },
+    {
+      "rank": 13,
+      "id": "urizen-onebit-r20-c029",
+      "name": "Hanging sign",
+      "group": "Village work & services",
+      "proposal": "Identify inns and local services without tiny exterior overlays.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        378,
+        261,
+        12,
+        12
+      ],
+      "sha256": "98ffee58fb015b721d22546de3f02b6ef55cf30fd6d92fd1a89cf841c0c9f9a2"
+    },
+    {
+      "rank": 14,
+      "id": "urizen-onebit-r31-c000",
+      "name": "Shovel",
+      "group": "Village work & services",
+      "proposal": "Construction and gardening tools, visible inside or in the HUD.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        404,
+        12,
+        12
+      ],
+      "sha256": "c1d13afebd70a0a6caef7a2fb1210d09597a6263f5cd2313d95a0923dd7b4a21"
+    },
+    {
+      "rank": 15,
+      "id": "urizen-onebit-r31-c001",
+      "name": "Pickaxe",
+      "group": "Village work & services",
+      "proposal": "Mineral work equipment and prospecting opportunities.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        14,
+        404,
+        12,
+        12
+      ],
+      "sha256": "f4e8581d7672604274e8fcb19a78f77a9ac3e708338846e602c2a2e4455e72b9"
+    },
+    {
+      "rank": 16,
+      "id": "urizen-onebit-r36-c001",
+      "name": "Double bed",
+      "group": "Homes & shared interiors",
+      "proposal": "More household interior layouts; actual household rules would be a separate change.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        14,
+        469,
+        12,
+        12
+      ],
+      "sha256": "61e7dae67e58715ac729aac90ef7dda9ec71f8bc75c4731d669ca3a1b67f544b"
+    },
+    {
+      "rank": 17,
+      "id": "urizen-onebit-r36-c004",
+      "name": "Cabinet",
+      "group": "Homes & shared interiors",
+      "proposal": "Storage furniture for homes and workshops.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        53,
+        469,
+        12,
+        12
+      ],
+      "sha256": "36bcd097a2e30b9d655034b8539c27eb7dc752e3785ccefb196d3080a9cef089"
+    },
+    {
+      "rank": 18,
+      "id": "urizen-onebit-r36-c013",
+      "name": "Closet",
+      "group": "Homes & shared interiors",
+      "proposal": "Home and inn furnishings at full interior-cell scale.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        170,
+        469,
+        12,
+        12
+      ],
+      "sha256": "6c775fe78f2ac61b1d2bcbe826e3f039a389fce7f592c01448da489e823eb4b4"
+    },
+    {
+      "rank": 19,
+      "id": "urizen-onebit-r36-c016",
+      "name": "Wooden chair A",
+      "group": "Homes & shared interiors",
+      "proposal": "Dining or meeting-room seating on a dedicated interior cell.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        209,
+        469,
+        12,
+        12
+      ],
+      "sha256": "9c1da0757a3dc2c333bad557007826e81eee0bdb49b2acdc0874219cdac49f2b"
+    },
+    {
+      "rank": 20,
+      "id": "urizen-onebit-r36-c017",
+      "name": "Wooden chair B",
+      "group": "Homes & shared interiors",
+      "proposal": "Alternate seating for homes and social interiors.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        222,
+        469,
+        12,
+        12
+      ],
+      "sha256": "43924af62a08e79a546d309d39b4ca8ab83e2a39ff0fde12f8188f4a3f31ed0f"
+    },
+    {
+      "rank": 21,
+      "id": "urizen-onebit-r36-c015",
+      "name": "Stepped-back chair candidate",
+      "group": "Homes & shared interiors",
+      "proposal": "A second chair style after visual review; source identity uncertain.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        196,
+        469,
+        12,
+        12
+      ],
+      "sha256": "b13eedafd8bbe3507a343a487347963445ee621ee369c31c1882eae92fb54094"
+    },
+    {
+      "rank": 22,
+      "id": "urizen-onebit-r36-c007",
+      "name": "Slotted cabinet candidate",
+      "group": "Homes & shared interiors",
+      "proposal": "Pantry or cabinet furniture; proposed casting from its silhouette.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        92,
+        469,
+        12,
+        12
+      ],
+      "sha256": "061a1e72de8ea66cfe1a6533ff219c573ded96e5b468fa0390d7b7942d9d6d0b"
+    },
+    {
+      "rank": 23,
+      "id": "urizen-onebit-r36-c003",
+      "name": "Bookcase-like cabinet",
+      "group": "Homes & shared interiors",
+      "proposal": "A larger library or study furnishing; source identity uncertain.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        40,
+        469,
+        12,
+        12
+      ],
+      "sha256": "d9b749106250a287c5da59bf17dd3141779658c20901a3b56054e256ae88e42e"
+    },
+    {
+      "rank": 24,
+      "id": "urizen-onebit-r36-c008",
+      "name": "Filled box A",
+      "group": "Homes & shared interiors",
+      "proposal": "Visible workshop storage or household supplies.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        105,
+        469,
+        12,
+        12
+      ],
+      "sha256": "f192b790d5b77d7f14d080ba4273f3e39e9e2e3c3ab4f73a64602409eb4106ed"
+    },
+    {
+      "rank": 25,
+      "id": "urizen-onebit-r36-c010",
+      "name": "Filled box B",
+      "group": "Homes & shared interiors",
+      "proposal": "Different stored goods in a workshop or kitchen.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        131,
+        469,
+        12,
+        12
+      ],
+      "sha256": "d3144e8454128341a08f124be5b98848a382e7326fede9382afae61010cc373f"
+    },
+    {
+      "rank": 26,
+      "id": "urizen-onebit-r36-c020",
+      "name": "Basket",
+      "group": "Homes & shared interiors",
+      "proposal": "Kitchen, laundry or market produce container.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        261,
+        469,
+        12,
+        12
+      ],
+      "sha256": "d83b60bf9cfe13850580deae50696eb768afc33a299556a1807cfca0a19de4b1"
+    },
+    {
+      "rank": 27,
+      "id": "urizen-onebit-r42-c007",
+      "name": "Candle",
+      "group": "Homes & shared interiors",
+      "proposal": "Indoor evening lighting and reading corners.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        92,
+        547,
+        12,
+        12
+      ],
+      "sha256": "6f88952e9b5eff5626bd5b2d06b5d0999deb018ed1fd1eb0cca0c82ae43ef00c"
+    },
+    {
+      "rank": 28,
+      "id": "urizen-onebit-r42-c002",
+      "name": "Cooking fire",
+      "group": "Homes & shared interiors",
+      "proposal": "A communal kitchen or camp cooking activity.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        27,
+        547,
+        12,
+        12
+      ],
+      "sha256": "ed000729d2989657ddc41b7ad66b71a3cd6440a53998a7d1fbfa38b93afcee90"
+    },
+    {
+      "rank": 29,
+      "id": "urizen-onebit-r25-c037",
+      "name": "Goblet",
+      "group": "Homes & shared interiors",
+      "proposal": "Tavern or feast tableware, shown inside or in the inspector.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        482,
+        326,
+        12,
+        12
+      ],
+      "sha256": "2407dcac79471d243fed7debe03d6a1e1e8f16fc6ef2983df1b02876004edd2b"
+    },
+    {
+      "rank": 30,
+      "id": "urizen-onebit-r36-c021",
+      "name": "Sofa left end",
+      "group": "Homes & shared interiors",
+      "proposal": "Shared-room furniture; needs a matched full-cell assembly.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        274,
+        469,
+        12,
+        12
+      ],
+      "sha256": "4f8896b556caed3f2dfd7b19bb7213a7e74ba12648a95f4cb56c976f1acb3b6c"
+    },
+    {
+      "rank": 31,
+      "id": "urizen-onebit-r36-c023",
+      "name": "Sofa right end",
+      "group": "Homes & shared interiors",
+      "proposal": "Partner to the sofa’s left end; retain full-cell scale.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        300,
+        469,
+        12,
+        12
+      ],
+      "sha256": "8ed77542129348475d442286bb07aac0fe99d8787b41e379acd5d046f9fd8f9f"
+    },
+    {
+      "rank": 32,
+      "id": "urizen-onebit-r36-c022",
+      "name": "Sofa middle segment",
+      "group": "Homes & shared interiors",
+      "proposal": "Complete the matching sofa assembly; a fragment rather than a standalone chair.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        287,
+        469,
+        12,
+        12
+      ],
+      "sha256": "44dcabc63f669e43293253f15917e791ad9de85429a3fe376b4c0ef2b54fae78"
+    },
+    {
+      "rank": 33,
+      "id": "urizen-onebit-r16-c009",
+      "name": "Duck",
+      "group": "Wildlife & husbandry",
+      "proposal": "Pond wildlife or a duck yard connected to farms and water.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        118,
+        209,
+        12,
+        12
+      ],
+      "sha256": "f09069e99a982ab703adc89827a4762291daf53bd12e151dc0c0067ff7a53889"
+    },
+    {
+      "rank": 34,
+      "id": "urizen-onebit-r16-c001",
+      "name": "Cow",
+      "group": "Wildlife & husbandry",
+      "proposal": "Dairy husbandry, fodder needs and food production.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        14,
+        209,
+        12,
+        12
+      ],
+      "sha256": "42f6564f5368ac84a1c6186408f18f0ae9a303e3a097c605c9317444a8bd9d8d"
+    },
+    {
+      "rank": 35,
+      "id": "urizen-onebit-r16-c006",
+      "name": "Hen",
+      "group": "Wildlife & husbandry",
+      "proposal": "More flock variety and nesting behaviour at chicken coops.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        79,
+        209,
+        12,
+        12
+      ],
+      "sha256": "ca5982972fae8db1bad20978b9e4edd31467285d4714850a0e7d941bbb5ba1cd"
+    },
+    {
+      "rank": 36,
+      "id": "urizen-onebit-r16-c008",
+      "name": "Rooster",
+      "group": "Wildlife & husbandry",
+      "proposal": "Distinct flock behaviour around the existing chicken coop.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        105,
+        209,
+        12,
+        12
+      ],
+      "sha256": "cfb7392621c241d36ff03ada153ab335e5cba2d20f9e373603169d47bbe19da7"
+    },
+    {
+      "rank": 37,
+      "id": "urizen-onebit-r16-c005",
+      "name": "Turkey",
+      "group": "Wildlife & husbandry",
+      "proposal": "Another husbandry option and seasonal food production.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        209,
+        12,
+        12
+      ],
+      "sha256": "0be418170dd26675e00ffd79bf0635f61f28d0b8013686bf1690f81f88917b7d"
+    },
+    {
+      "rank": 38,
+      "id": "urizen-onebit-r16-c004",
+      "name": "Young rabbit",
+      "group": "Wildlife & husbandry",
+      "proposal": "Wildlife family groups and garden interactions.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        53,
+        209,
+        12,
+        12
+      ],
+      "sha256": "2c41f730504fe0db0f24cebb1f40247a9a635ae118ef657c1a4407e082d89c84"
+    },
+    {
+      "rank": 39,
+      "id": "urizen-onebit-r14-c006",
+      "name": "Hawk",
+      "group": "Wildlife & husbandry",
+      "proposal": "Upland wildlife, nesting and small-animal interactions.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        79,
+        183,
+        12,
+        12
+      ],
+      "sha256": "e808ee629599b5153d908fa336fb83a4c98c997b5728eb0f2aa279e6e57d150c"
+    },
+    {
+      "rank": 40,
+      "id": "urizen-onebit-r15-c001",
+      "name": "Winged insect candidate",
+      "group": "Wildlife & husbandry",
+      "proposal": "Garden pollinator or habitat visitor; exact species unverified.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        14,
+        196,
+        12,
+        12
+      ],
+      "sha256": "c7f45b7bef943971216269b1639d0e0604e543c9da83286cdf42558703199c06"
+    },
+    {
+      "rank": 41,
+      "id": "urizen-onebit-r15-c006",
+      "name": "Snail-like creature",
+      "group": "Wildlife & husbandry",
+      "proposal": "Wet garden wildlife or crop-pressure event; proposed casting.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        79,
+        196,
+        12,
+        12
+      ],
+      "sha256": "7bba9ebac481443a5666dbd8bd9207e1a71eb75b98bda909948317b88d43a270"
+    },
+    {
+      "rank": 42,
+      "id": "urizen-onebit-r15-c008",
+      "name": "Beetle-like insect",
+      "group": "Wildlife & husbandry",
+      "proposal": "Forest or garden habitat life; exact species unverified.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        105,
+        196,
+        12,
+        12
+      ],
+      "sha256": "6e4caf73171014d401fa6a23675fef5cd9bf750f0d7794f7f6677bd30833cba4"
+    },
+    {
+      "rank": 43,
+      "id": "urizen-onebit-r14-c009",
+      "name": "Pointed-ear quadruped",
+      "group": "Wildlife & husbandry",
+      "proposal": "Candidate woodland animal after silhouette review.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        118,
+        183,
+        12,
+        12
+      ],
+      "sha256": "53eba118bbffd40474bf3b8723d3a8d5237f82294582de7d5fb164f4c75b6c61"
+    },
+    {
+      "rank": 44,
+      "id": "urizen-onebit-r14-c004",
+      "name": "Hippo",
+      "group": "Wildlife & husbandry",
+      "proposal": "Wetland wildlife for a later habitat slice; needs space and behaviour work.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        53,
+        183,
+        12,
+        12
+      ],
+      "sha256": "c2afb89be21e949e0dddbf17e5d8015d7599268fdb46f94393c21bc2cd098f30"
+    },
+    {
+      "rank": 45,
+      "id": "urizen-onebit-r15-c104",
+      "name": "Small capped humanoid",
+      "group": "New inhabitants & visitors",
+      "proposal": "Potential craft specialist or new people; identity not publisher-confirmed.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        196,
+        12,
+        12
+      ],
+      "sha256": "46133a0fbf6d86cdd11edcd1c4891e3a7c37d25800497b311ad0757553e5e8f7"
+    },
+    {
+      "rank": 46,
+      "id": "urizen-onebit-r04-c104",
+      "name": "Wide-eared humanoid",
+      "group": "New inhabitants & visitors",
+      "proposal": "New inhabitant candidate with social and work preferences to design.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        53,
+        12,
+        12
+      ],
+      "sha256": "1975dd7387aa16ddf1071c26df319b096a1e4941e09a7864a706a0c48a3f074a"
+    },
+    {
+      "rank": 47,
+      "id": "urizen-onebit-r09-c104",
+      "name": "Rounded-cap humanoid",
+      "group": "New inhabitants & visitors",
+      "proposal": "Potential woodland or garden community; proposed casting.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        118,
+        12,
+        12
+      ],
+      "sha256": "db9226d9049d4ca8f30b6e4dd9f6064dde5f20a91e973f7cb307daf47b43af5f"
+    },
+    {
+      "rank": 48,
+      "id": "urizen-onebit-r07-c104",
+      "name": "Slender horned humanoid",
+      "group": "New inhabitants & visitors",
+      "proposal": "New resident silhouette; role and community would be designed separately.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        92,
+        12,
+        12
+      ],
+      "sha256": "b4218345df773df74820821fc82cd0e7ff080e5e24e0cea954a610ced573435d"
+    },
+    {
+      "rank": 49,
+      "id": "urizen-onebit-r05-c104",
+      "name": "Flat-headed humanoid",
+      "group": "New inhabitants & visitors",
+      "proposal": "Distinct resident or visiting specialist candidate.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        66,
+        12,
+        12
+      ],
+      "sha256": "980257617526d0de8a627755432a6daaa94420bfdaf844da1e070ad5ecc405d8"
+    },
+    {
+      "rank": 50,
+      "id": "urizen-onebit-r08-c104",
+      "name": "Squat wide-headed humanoid",
+      "group": "New inhabitants & visitors",
+      "proposal": "Another body option for a future community.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        105,
+        12,
+        12
+      ],
+      "sha256": "1bc9b894cc6c20756807ddce1b97e09a3fbc63fad098f01728a1cbb87f28c89c"
+    },
+    {
+      "rank": 51,
+      "id": "urizen-onebit-r23-c104",
+      "name": "Golem-like figure",
+      "group": "New inhabitants & visitors",
+      "proposal": "Potential stone-work visitor or resident; silhouette identity uncertain.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        300,
+        12,
+        12
+      ],
+      "sha256": "7edf01386dbd9199fcc7e6492624045a51752ddb37b05026e6fbb67921b3c42f"
+    },
+    {
+      "rank": 52,
+      "id": "urizen-onebit-r28-c104",
+      "name": "Spiked-headed humanoid",
+      "group": "New inhabitants & visitors",
+      "proposal": "Candidate exotic visitor or later community.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        365,
+        12,
+        12
+      ],
+      "sha256": "c1f921886eada1301d6512aded30ac2f8f5efac59986961f25773e8f43d92556"
+    },
+    {
+      "rank": 53,
+      "id": "urizen-onebit-r01-c033",
+      "name": "Round-roof hut",
+      "group": "Village exteriors & civic places",
+      "proposal": "A different village house silhouette, with its own full-size exterior.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        430,
+        14,
+        12,
+        12
+      ],
+      "sha256": "3b0107eb690861b33cbaa1590b6fa485d103e56b095a08b6539c00038367ec2b"
+    },
+    {
+      "rank": 54,
+      "id": "urizen-onebit-r01-c026",
+      "name": "House exterior A",
+      "group": "Village exteriors & civic places",
+      "proposal": "Another house style for varied discovered villages.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        339,
+        14,
+        12,
+        12
+      ],
+      "sha256": "22ae713479f118dd6850e1ff07824e66eed8013a5818bbd0e24031066cf82cdd"
+    },
+    {
+      "rank": 55,
+      "id": "urizen-onebit-r01-c027",
+      "name": "House exterior B",
+      "group": "Village exteriors & civic places",
+      "proposal": "A second related house exterior; neighbourhood identity candidate.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        352,
+        14,
+        12,
+        12
+      ],
+      "sha256": "59d21148c9dc871890f8265602a2ca2d37558cfde4a2c0d500c7f272fb1fe90d"
+    },
+    {
+      "rank": 56,
+      "id": "urizen-onebit-r02-c036",
+      "name": "Classical hall candidate",
+      "group": "Village exteriors & civic places",
+      "proposal": "Meeting hall or academy exterior; proposed casting from the art.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        469,
+        27,
+        12,
+        12
+      ],
+      "sha256": "ed3e1b9a6e2f087a726e51437185df436ea44751c642110f8b9097181c662aae"
+    },
+    {
+      "rank": 57,
+      "id": "urizen-onebit-r02-c037",
+      "name": "Pointed-roof building",
+      "group": "Village exteriors & civic places",
+      "proposal": "A specialist civic building candidate; identity uncertain.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        482,
+        27,
+        12,
+        12
+      ],
+      "sha256": "5db9f5e7d9ee9281b23490f431ea8c46bfe89e8466de2b51f7eeed3bcfc4650c"
+    },
+    {
+      "rank": 58,
+      "id": "urizen-onebit-r02-c038",
+      "name": "Rounded-roof building",
+      "group": "Village exteriors & civic places",
+      "proposal": "Another settlement service exterior candidate.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        495,
+        27,
+        12,
+        12
+      ],
+      "sha256": "d6ba16774066cece2ecc87afa4412d381a666be323095dfd4a744c522d787aa4"
+    },
+    {
+      "rank": 59,
+      "id": "urizen-onebit-r02-c039",
+      "name": "Tiered-roof building",
+      "group": "Village exteriors & civic places",
+      "proposal": "Add village architectural variety without shrinking the exterior.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        508,
+        27,
+        12,
+        12
+      ],
+      "sha256": "51d4ed177857732f3a69fcdc60cfe84a7a2223f0b52d99564e907b68ca83f11d"
+    },
+    {
+      "rank": 60,
+      "id": "urizen-onebit-r02-c040",
+      "name": "Stepped shrine-like building",
+      "group": "Village exteriors & civic places",
+      "proposal": "Possible quiet social or cultural destination; proposed casting.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        521,
+        27,
+        12,
+        12
+      ],
+      "sha256": "08c33701a09e150a7204468e604bd4da25f878436cd4a6906f4ddaff4f94fa38"
+    },
+    {
+      "rank": 61,
+      "id": "urizen-onebit-r02-c030",
+      "name": "Church exterior",
+      "group": "Village exteriors & civic places",
+      "proposal": "A cultural gathering-place option using publisher-labelled art.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        391,
+        27,
+        12,
+        12
+      ],
+      "sha256": "fb972a75b49f13e975a1100bd210baac5b445aed986e663868319239a9178a5c"
+    },
+    {
+      "rank": 62,
+      "id": "urizen-onebit-r02-c031",
+      "name": "Mosque exterior",
+      "group": "Village exteriors & civic places",
+      "proposal": "Another cultural building option using publisher-labelled art.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        404,
+        27,
+        12,
+        12
+      ],
+      "sha256": "8874207ae39f1bda18f207eb21d85bbf6563c90413709278122a627218ad96dd"
+    },
+    {
+      "rank": 63,
+      "id": "urizen-onebit-r02-c032",
+      "name": "Palace exterior A",
+      "group": "Village exteriors & civic places",
+      "proposal": "A later civic landmark tied to a developed town.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        417,
+        27,
+        12,
+        12
+      ],
+      "sha256": "e03d1ef05eae142933f956a16d3e13b7804dd953c5cf51b93e2b243a2b9ec33d"
+    },
+    {
+      "rank": 64,
+      "id": "urizen-onebit-r02-c028",
+      "name": "Castle exterior",
+      "group": "Village exteriors & civic places",
+      "proposal": "A later civic or regional landmark; needs larger-scale gameplay decisions.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        365,
+        27,
+        12,
+        12
+      ],
+      "sha256": "371b12c4ea65781030095ea3f1eea145357ce10737b39316807408dc54cb5da3"
+    },
+    {
+      "rank": 65,
+      "id": "urizen-onebit-r03-c026",
+      "name": "Antique column",
+      "group": "Ruins & biome discoveries",
+      "proposal": "Additional ruin site or archaeological interior detail.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        339,
+        40,
+        12,
+        12
+      ],
+      "sha256": "419858313bfd7c7386bb5fc17cab1965facde4d0344d0bac071dc9408e03e3e4"
+    },
+    {
+      "rank": 66,
+      "id": "urizen-onebit-r01-c031",
+      "name": "Raised-centre ruin",
+      "group": "Ruins & biome discoveries",
+      "proposal": "A different ruined-building discovery; silhouette identity uncertain.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        404,
+        14,
+        12,
+        12
+      ],
+      "sha256": "b30775873fdc3b6a2f2cf9d8b49dc5e6a15cecd740b7b8e7b8eac3e1d873564a"
+    },
+    {
+      "rank": 67,
+      "id": "urizen-onebit-r01-c032",
+      "name": "Branching ruin silhouette",
+      "group": "Ruins & biome discoveries",
+      "proposal": "Another abandoned-site layout ingredient.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        417,
+        14,
+        12,
+        12
+      ],
+      "sha256": "f76d2eb043c75c80d77b1f91a8bd0affd238fdd223bc94740ce02e9daa45eb56"
+    },
+    {
+      "rank": 68,
+      "id": "urizen-onebit-r03-c031",
+      "name": "Red gateway candidate",
+      "group": "Ruins & biome discoveries",
+      "proposal": "A distinct discovery landmark or village gateway; proposed casting.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        404,
+        40,
+        12,
+        12
+      ],
+      "sha256": "37f2c307714de2cf76206d5104058eac52d244b3db9b158e0c3e75ab95591800"
+    },
+    {
+      "rank": 69,
+      "id": "urizen-onebit-r25-c032",
+      "name": "Cross chapel",
+      "group": "Ruins & biome discoveries",
+      "proposal": "A roadside cultural discovery with a proposed town interaction.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        417,
+        326,
+        12,
+        12
+      ],
+      "sha256": "ff257877f17706360955f0e9b04a6f2a81426e7a1078e796da4c74e8c589a92e"
+    },
+    {
+      "rank": 70,
+      "id": "urizen-onebit-r25-c033",
+      "name": "Star chapel",
+      "group": "Ruins & biome discoveries",
+      "proposal": "An alternate cultural landmark and gathering opportunity.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        430,
+        326,
+        12,
+        12
+      ],
+      "sha256": "e0ef22cd637118393e722ac0cfd65b5bbd28881773c39d30bd7fbc8f2225b2e5"
+    },
+    {
+      "rank": 71,
+      "id": "urizen-onebit-r25-c034",
+      "name": "Star gravestone",
+      "group": "Ruins & biome discoveries",
+      "proposal": "A memorial ground or historical ruin detail.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        443,
+        326,
+        12,
+        12
+      ],
+      "sha256": "427c8aec5dd3e76e6722eea2b09e4b3cf86f9c1df319e707161423289a4c1daf"
+    },
+    {
+      "rank": 72,
+      "id": "urizen-onebit-r25-c036",
+      "name": "Bell",
+      "group": "Ruins & biome discoveries",
+      "proposal": "A discovered bell, civic signal or community-event prop.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        469,
+        326,
+        12,
+        12
+      ],
+      "sha256": "5ffc5751f9882e8271831ad61817017e4f8c983aac68f3334fe88061b289fd8b"
+    },
+    {
+      "rank": 73,
+      "id": "urizen-onebit-r42-c004",
+      "name": "Torch",
+      "group": "Ruins & biome discoveries",
+      "proposal": "Explorable ruin or cavern interior lighting on its own cell.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        53,
+        547,
+        12,
+        12
+      ],
+      "sha256": "19fcf7c7185fc5358c2f03269378de579aa8b8a08129a0b99781cb71249039c5"
+    },
+    {
+      "rank": 74,
+      "id": "urizen-onebit-r40-c000",
+      "name": "Ladder",
+      "group": "Ruins & biome discoveries",
+      "proposal": "An interior access detail; traversal mechanics would be a later change.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        521,
+        12,
+        12
+      ],
+      "sha256": "f199188c5af61337b4b7ce59b0ebf70bc6613db4cb7bb6115311d1e627172b0a"
+    },
+    {
+      "rank": 75,
+      "id": "urizen-onebit-r40-c002",
+      "name": "Wooden hatch",
+      "group": "Ruins & biome discoveries",
+      "proposal": "Cellar or interior access candidate.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        27,
+        521,
+        12,
+        12
+      ],
+      "sha256": "7b2883a2c0e5e4d86778b8045b5282316d7c9fbcf164a5c6453881c64a18e8e9"
+    },
+    {
+      "rank": 76,
+      "id": "urizen-onebit-r40-c018",
+      "name": "Raised-stern boat hull",
+      "group": "Shores & passenger ferries",
+      "proposal": "Passenger ferry candidate; exact boat identity uncertain.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        235,
+        521,
+        12,
+        12
+      ],
+      "sha256": "7f0ea002bab59f74b15626949f03267387357a81ed18d65b137e5d7ba7c801e6"
+    },
+    {
+      "rank": 77,
+      "id": "urizen-onebit-r40-c019",
+      "name": "Anchor-like fitting",
+      "group": "Shores & passenger ferries",
+      "proposal": "Dock or deck detail at full cell scale; proposed casting.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        248,
+        521,
+        12,
+        12
+      ],
+      "sha256": "4bf51bc50989644abf8bf097f23cf02bdcc0ef6ae5ff3a1d36ad9d7567067701"
+    },
+    {
+      "rank": 78,
+      "id": "urizen-onebit-r36-c012",
+      "name": "Barrel variant",
+      "group": "Shores & passenger ferries",
+      "proposal": "Dock storage and ship-deck cargo variety.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        157,
+        469,
+        12,
+        12
+      ],
+      "sha256": "46f213850646896ca7b5dda1a635f4f2dc977da3e114f0a0ef03a3abf4f0d6bd"
+    },
+    {
+      "rank": 79,
+      "id": "urizen-onebit-r36-c009",
+      "name": "Lattice crate candidate",
+      "group": "Shores & passenger ferries",
+      "proposal": "Landing cargo or deck stores; source identity uncertain.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        118,
+        469,
+        12,
+        12
+      ],
+      "sha256": "effe1798b5099c64ebc9a7c72fc9f9a578cabc92bac516dd871629ccf7cb83f8"
+    },
+    {
+      "rank": 80,
+      "id": "urizen-onebit-r41-c001",
+      "name": "Shore join RDL",
+      "group": "Shores & passenger ferries",
+      "proposal": "More varied shoreline connections for landings and islands.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        14,
+        534,
+        12,
+        12
+      ],
+      "sha256": "af4fab3ef02fc211b7c98785d16dbf8ad458ebfb857abdb10f30282b1becd9df"
+    },
+    {
+      "rank": 81,
+      "id": "urizen-onebit-r41-c002",
+      "name": "Shore join DL",
+      "group": "Shores & passenger ferries",
+      "proposal": "Additional shore corner for organic coastlines.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        27,
+        534,
+        12,
+        12
+      ],
+      "sha256": "aebec88b4aa8acdb61f2e4e2b863ad95bdfbd44bb94668d55b9417db11bc7063"
+    },
+    {
+      "rank": 82,
+      "id": "urizen-onebit-r41-c003",
+      "name": "Shore join URD",
+      "group": "Shores & passenger ferries",
+      "proposal": "Additional shoreline configuration.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        40,
+        534,
+        12,
+        12
+      ],
+      "sha256": "b4dc39fcbca1e6562fc15774d0fd2ebebe1fed9645b240a2be1e50a9841cabd4"
+    },
+    {
+      "rank": 83,
+      "id": "urizen-onebit-r41-c004",
+      "name": "Wave tile",
+      "group": "Shores & passenger ferries",
+      "proposal": "Coastal visual variety alongside real navigable water.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        53,
+        534,
+        12,
+        12
+      ],
+      "sha256": "49b4164060b28552afdb4ab5a13425ace3f4ce41db2030348e2130eae661f29f"
+    },
+    {
+      "rank": 84,
+      "id": "urizen-onebit-r41-c005",
+      "name": "Shore join UDL",
+      "group": "Shores & passenger ferries",
+      "proposal": "More shoreline transitions near docks.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        534,
+        12,
+        12
+      ],
+      "sha256": "c675bb82473b0c2d0ecf1694145e9388ee32d90e7afab7b65b706dbda5b689d1"
+    },
+    {
+      "rank": 85,
+      "id": "urizen-onebit-r41-c006",
+      "name": "Shore join UR",
+      "group": "Shores & passenger ferries",
+      "proposal": "Another corner for inlets and islands.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        79,
+        534,
+        12,
+        12
+      ],
+      "sha256": "5340af1627d7a0e98c05a6a6c5e2cc3ecd8280fd299c24ac894d29fec62373e3"
+    },
+    {
+      "rank": 86,
+      "id": "urizen-onebit-r41-c007",
+      "name": "Shore join URL",
+      "group": "Shores & passenger ferries",
+      "proposal": "Complete more of the coastline join family.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        92,
+        534,
+        12,
+        12
+      ],
+      "sha256": "2a0d94c98a3a9e0e214db4f57599af1fc787219b7b7f213840f7cf4a66edd230"
+    },
+    {
+      "rank": 87,
+      "id": "urizen-onebit-r40-c013",
+      "name": "Bridge art variant",
+      "group": "Shores & passenger ferries",
+      "proposal": "Alternative bridge visual; route alignment still needs verification.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        170,
+        521,
+        12,
+        12
+      ],
+      "sha256": "feb47ebb29cfca72b4900910351d39a22ded36e133c3029aa631d2f149d68ea3"
+    },
+    {
+      "rank": 88,
+      "id": "urizen-onebit-r08-c000",
+      "name": "Tree variant",
+      "group": "Landscapes & gardens",
+      "proposal": "More woodland variety using a full native-size tree.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        105,
+        12,
+        12
+      ],
+      "sha256": "7a08b9c5878496dce31026895c19426bc62488b49a0e7811d331e534cc8d492d"
+    },
+    {
+      "rank": 89,
+      "id": "urizen-onebit-r08-c004",
+      "name": "Poplar",
+      "group": "Landscapes & gardens",
+      "proposal": "Tall tree species for roadsides and gardens.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        53,
+        105,
+        12,
+        12
+      ],
+      "sha256": "aa0f657d26599e413a4be4b81c202e9d182ddf70ee246e6ebb3f5e92918c52f3"
+    },
+    {
+      "rank": 90,
+      "id": "urizen-onebit-r08-c005",
+      "name": "Palm A",
+      "group": "Landscapes & gardens",
+      "proposal": "Warm-coast habitat candidate; would need an appropriate biome.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        105,
+        12,
+        12
+      ],
+      "sha256": "a1b8d3cf9171e04394567d593dca3d6917f043d00072e89afbf0dabdbeab0087"
+    },
+    {
+      "rank": 91,
+      "id": "urizen-onebit-r08-c006",
+      "name": "Palm B",
+      "group": "Landscapes & gardens",
+      "proposal": "Companion palm for a later warm-coast habitat.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        79,
+        105,
+        12,
+        12
+      ],
+      "sha256": "35e7c4d96e6d3711f27dcb7aaa5a66393041a67a3fae906622564dd1db8d2a6f"
+    },
+    {
+      "rank": 92,
+      "id": "urizen-onebit-r09-c000",
+      "name": "Cactus",
+      "group": "Landscapes & gardens",
+      "proposal": "Dry-biome habitat candidate after terrain support is designed.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        118,
+        12,
+        12
+      ],
+      "sha256": "5163663df0811a550f1ff0be89a0cf35354f36fe00f482b79dfb1214b61960ae"
+    },
+    {
+      "rank": 93,
+      "id": "urizen-onebit-r09-c003",
+      "name": "Grass clump A",
+      "group": "Landscapes & gardens",
+      "proposal": "More varied park and meadow ground details.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        40,
+        118,
+        12,
+        12
+      ],
+      "sha256": "fcfb77a5ac64c3c21eef9656cd96767b5c235758f500a11fd100feb7f2c372d3"
+    },
+    {
+      "rank": 94,
+      "id": "urizen-onebit-r09-c004",
+      "name": "Grass clump B",
+      "group": "Landscapes & gardens",
+      "proposal": "Another natural meadow detail.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        53,
+        118,
+        12,
+        12
+      ],
+      "sha256": "7e61806e433f5ed30ec26ae0499e3b57d8a8a953a97a16e2823866eb196cf749"
+    },
+    {
+      "rank": 95,
+      "id": "urizen-onebit-r09-c005",
+      "name": "Grass clump C",
+      "group": "Landscapes & gardens",
+      "proposal": "A third grass variant for habitat and landscape diversity.",
+      "identityConfidence": "high",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        118,
+        12,
+        12
+      ],
+      "sha256": "149d37f5fd9fd3d87cc55a3241ce46b58f3a4d40aa00f0ecefc277283cf9857c"
+    },
+    {
+      "rank": 96,
+      "id": "urizen-onebit-r09-c010",
+      "name": "Forked shoot",
+      "group": "Landscapes & gardens",
+      "proposal": "Garden growth detail; precise plant identity unverified.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        131,
+        118,
+        12,
+        12
+      ],
+      "sha256": "d71ebc0a502b14ef9407e174a02acf0bbadb318d486e55d5a89470b8428b0d83"
+    },
+    {
+      "rank": 97,
+      "id": "urizen-onebit-r09-c011",
+      "name": "Leafy shoot",
+      "group": "Landscapes & gardens",
+      "proposal": "Another full-cell garden or wetland plant candidate.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        144,
+        118,
+        12,
+        12
+      ],
+      "sha256": "646846c54d8e7cae2e0a551c758233ef31ee25f06753c7258df3b6602a94b37d"
+    },
+    {
+      "rank": 98,
+      "id": "urizen-onebit-r09-c014",
+      "name": "Clover-like sprig",
+      "group": "Landscapes & gardens",
+      "proposal": "Small meadow plant; exact botanical identity unverified.",
+      "identityConfidence": "low",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        183,
+        118,
+        12,
+        12
+      ],
+      "sha256": "2222770dcf3b6e68685702149ef4424aeeaec51033c6a2af2c2509dda8f1aacb"
+    }
+  ],
+  "verification": {
+    "cropValidation": "All 8,815 offered records were cropped and hash-checked against their catalogue/inventory records; all 98 recommendations are unbound and have distinct RGBA hashes.",
+    "assetExporter": "125 source crops and 21 actor bodies × 4 palettes, manifest and unmodified font verified.",
+    "browser": "Local Chromium via pinned Playwright; 1370 × 940 desktop and 390 × 844 mobile. Isolated test server/shortlist on port37615; no write to actual Round2 choices.",
+    "passed": [
+      "Original70/70 bound in current manifest; excluded from picker",
+      "98 ranked candidates across8 priority groups",
+      "65 choices saved and restored; no50-selection cap",
+      "Exact JSON export includes source rectangle/hash and proposed role",
+      "Selection removal and search",
+      "All unused excludes used crops;26 used-art variants in separate view",
+      "1,836 review-sheet crops labelled separately;70-to140 pagination",
+      "Mobile category dropdown and no horizontal overflow",
+      "Eight recommended category previews visually reviewed",
+      "Invalid,duplicate and cross-origin writes rejected while preserving existing test choices",
+      "No page errors or failing page asset requests",
+      "Python syntax and Node syntax checks",
+      "git diff --check; no README changes"
+    ],
+    "commands": [
+      "python3 -B apps/settlement/tool/sprite_picker/build.py",
+      "python3 -B apps/settlement/tool/sprite_picker/serve.py --port 37614",
+      "python3 -B apps/settlement/tool/sprite_picker/serve.py --port 37615 --selection /tmp/roag-sprite-picker-round-02/test-selection.json",
+      "NODE_PATH=/var/tmp/roag-goal09-tools/node_modules node apps/settlement/tool/sprite_picker/test_picker.cjs",
+      "python3 -B apps/settlement/tool/assets.py --check"
+    ],
+    "gameplaySuite": "Not rerun for picker-only changes. The preceding local-village implementation passed339 model/widget tests and both mode browser checks; no runtime game code is changed in this slice."
+  },
+  "documentationCorrection": "Corrected eight transposed row/column IDs in the additional interior-art table using manifest rectangles and canonical catalogue matches; source artwork and runtime bindings were already correct.",
+  "limitations": [
+    "Only98 candidates have individually curated gameplay proposals; the broader inventory is grouped and searchable",
+    "Source confidence and proposed game roles are distinct; uncertain art is explicitly labelled",
+    "Review-only crops lack canonical catalogue IDs; duplicates or art used by other ROAG experiments may remain in that supplementary section",
+    "Local server must be running to browse and autosave; rebuild after changing game bindings",
+    "Recommendations do not authorise a gameplay implementation tranche until the user chooses it"
+  ],
+  "artifacts": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-sprite-picker-round-02",
+  "previewSha256": {
+    "category-1.png": "66d8bbe21c42701134ef6f5334667d758e7c57772a924d2419ee6f8858975edf",
+    "category-2.png": "846f9800440ed0a24d03edc0063eb2770fabaffb66717f52d399fdcdd119c23f",
+    "category-3.png": "a423cd2548c9ae154b4880c3727dd10dff8604dde8824de8edef71e5a3bb527e",
+    "category-4.png": "9382d0706d18a40fefcfdb3c2e0b16222e34d8c44616c8f4bf3a4185a5fec76a",
+    "category-5.png": "b10cccc72741c0921cbbca3a5ec983ab19e63f12a15ec27007007e57117bdba3",
+    "category-6.png": "f8a15fceffeee23e8f4e79b495bb4e6a2202f631a3729e813d5e0c6a668439e8",
+    "category-7.png": "2498bd9bd2f72bb79717d7324b12d74eb2439b781365d4bf539f617e6363db2c",
+    "category-8.png": "81db4d4ea40867558dd87b4bb26491ae446cf5b74e1b69808a6cf65d65ff9a5d",
+    "desktop.png": "a1826226a2a7ccc0051f55c81b3e796a94a1eb4849b4018423a9720db14bc126",
+    "interiors.png": "e0521c17c708311b9e30d8fca11d360e99aff26c04f004f0e3da64b588ea9a84",
+    "mobile-sprites.png": "49004f9c215ce208cc0ebe27034e7254c1c23b8f131a0339f2b86b806e986d4c",
+    "mobile.png": "bcbcd75226415534ea794b71b2690d2d9f2ac4c3093c3039066df32696837341",
+    "wildlife.png": "458c7ced844e0121d96e50edb9ebe544e247f215f18b5a1c5fc5161bf74970a0"
+  }
+}

@@ -2,7 +2,17 @@
 
 **Implemented, tested and publicly verified on 22 November 2026 (Singapore time).** Goal 13 has not started. Human preference testing remains distinct from automated acceptance.
 
+**Current availability:** the owner subsequently requested removal of the public
+deployment on 22 November 2026. The Pages site is removed, its URL returns HTTP
+404, and the combined Settlement build/deploy workflow is disabled. Local play
+remains available. Future publication requires a new explicit request.
+[Withdrawal record](evidence/goal-12/unpublished.json). The publication results
+below describe the verified release before withdrawal.
+
 ## Launch and modes
+
+This section records Goal 12's original controls. Current versions offer
+Survival and Creative in New World. [Current gameplay plan](GAMEPLAY_EXPANSION.md).
 
 With Flutter 3.50.0 / Dart 3.14.x, from the repository root:
 
@@ -14,11 +24,13 @@ SETTLEMENT_SUDO=true make settlement FLUTTER_BIN=/var/tmp/roag-goal09-tools/sdk/
 make settlement-serve
 ```
 
-The server prints its localhost URL and chooses an available port. [Play the verified Goal 12 release](https://gabrielongzm.com/roag/settlement/). Its hosted bundle matches the tested local build and CI artifact; publication evidence is below.
+The server prints its localhost URL and chooses an available port. The
+[former public address](https://gabrielongzm.com/roag/settlement/) is now unpublished.
+Historical hosted verification and artifact hashes are retained below.
 
 New worlds default to **Seasonal Discoveries**, with all pre-existing construction tools available. The new progression selector also offers **Free Build**, which provides free construction and all discoverable buildings, peoples and expansion environments. Existing saves keep **legacy** progression until the player explicitly enables discoveries. Its first offer then waits three days; historical second-town/network milestones do not queue rewards. Progression is regional and persists, with no account-wide requirements. The old `free` scenario ID remains compatible; its display name is now Open Settlement, separating optional scenario objectives from progression.
 
-Normal controls remain construction, roads, inspection, relocation, Undo/Redo and regional planning. **Discoveries** and **Community** are compact buttons in the existing sidebar. There are no individual labour orders or additional permanent resource bars. Pending discoveries never open a modal automatically.
+Normal controls remain construction, roads, inspection, relocation, Undo/Redo and regional planning. **Discoveries** and **Community** are compact buttons in the existing sidebar. There are no individual labour orders or additional permanent resource bars. A newly earned discovery opens its card choices once the current interaction is clear. The simulation pauses while the offer is open. Deferred offers can be reopened from **Discoveries** and keep their original choices on reload.
 
 ## Baseline and preservation
 
@@ -379,8 +391,8 @@ The existing Pages environment enumerated releases 07–11. The approved exact b
 
 [Settlement CI and Pages publication](https://github.com/gongahkia/roag/actions/runs/44983494575)
 pass for source commit `663dd734c6cd412efbceef7ca729ca2f8d314271` on
-`release/settlement-goal-12`. The actual [public game](https://gabrielongzm.com/roag/settlement/),
-CI artifact and local production build all have JavaScript SHA-256
+`release/settlement-goal-12`. At publication, the then-hosted [public game](https://gabrielongzm.com/roag/settlement/),
+CI artifact and local production build all had JavaScript SHA-256
 `6621c16e47f20c1e3ab4ae37e29b4d8789218178b4fb5d78d2290cab2ef30339`.
 [Deployment record](evidence/goal-12/deployment.json),
 [CI steps](evidence/goal-12/ci-result.json),

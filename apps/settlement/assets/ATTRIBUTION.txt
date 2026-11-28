@@ -16,3 +16,6 @@ No new building elevations or frame animation sets are claimed.
 Resident: urizen-onebit-r00-c104, source rectangle 1353,1,12,12.
 The inspected empty-handed figure is static. Walking uses translation,
 horizontal facing, a small procedural bob and semantic tint, not a walk cycle.
+
+BigBlue TerminalPlus by VileR (2015), CC BY-SA 4.0, unmodified.
+See LICENSE-BigBlue-Terminal.txt and the repository assets/CREDITS.txt.

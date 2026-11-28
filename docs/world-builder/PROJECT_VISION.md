@@ -34,13 +34,32 @@ Preserve the approved miniature pixel-art appearance and responsive drag buildin
   affect work and trade, and growth changes opportunities, services and exposure.
 - Let complexity follow development and geography. Calendar age alone should not
   punish a starter settlement. Preparation helps, setbacks remain recoverable,
-  and Peaceful/Free Build retain their appeal.
+  and Creative preserves relaxed and unrestricted building.
 - Make different runs develop different identities through persisted opportunities
   and choices. Random drafting must not gate indispensable infrastructure.
 - Keep the world worth watching: readable journeys, pauses, reactions, seasons,
   visitors, communal activity, incidents and traces of earlier construction.
 - Judge new ideas by their effect on construction, readable decisions, systemic
   depth, maintainability and performance. Correctness tests do not establish fun.
+
+## Current gameplay direction
+
+Survival and Creative are the two player-facing modes. Survival combines
+earned development, seasonal discoveries and recoverable challenges. Creative
+offers unrestricted building with a living town to watch. Sudo remains a separate
+developer console. Older saves keep their recorded rules and progression.
+
+Expand from the founding settlement by building roads into adjoining land and
+new biomes. The centre can become a metropolis with connected residential,
+industrial and social districts, while separate towns and trade remain available.
+Oceans, ferries and harbours should extend that construction loop. Broader
+seasonal choices and unpredictable but explainable events should change how towns
+grow across runs. Dungeon crawling is outside this direction.
+
+Use the canonical asset catalogue to find more peoples, animals, buildings and
+social spaces. Give pets, wildlife and residents observable relationships to shared
+work, journeys and leisure. Put detailed measures in optional town and district
+inspection. [Gameplay expansion plan](GAMEPLAY_EXPANSION.md).
 
 ## Inspirations and their intended contribution
 
@@ -90,7 +109,16 @@ complexity and preserve the owner's final say on major identity changes. Routine
 choices inside an approved goal can proceed autonomously; destructive cleanup and
 major irreversible decisions need a concrete, reviewed scope.
 
-Longer-term aspirations include richer regions, communities, environments, creatures,
-discoveries and emergent histories. These are a backlog, not automatic implementation
-authorisation. The next planned roadmap goal is consolidation and release stability,
-not another expansion. Update these documents when approved decisions change.
+The roadmap records the gameplay expansion sequence and the planned Goal 13
+consolidation and release-stability work. Update these documents when approved
+decisions change. [Roadmap](ROADMAP.md).
+
+## Current owner priority · 23 November 2026
+
+Both accepted sprite shortlists are integrated. The owner reports substantial
+browser slowdown around two villages and two explored tiles, and wants game
+optimisation next. Reproduce and measure this small expanded-world case before
+adding more content or changing simulation fidelity. The first measured tranche
+addresses repeated UI construction and offscreen expansion-label work. Further
+performance work follows the recorded browser and replay evidence.
+[Measurements and current limits](BROWSER_PERFORMANCE.md).

@@ -1,0 +1,513 @@
+{
+  "date": "2026-11-23",
+  "timezone": "Asia/Singapore",
+  "branch": "codex/clickable-interiors",
+  "selection": {
+    "slice": 4,
+    "integratedThisSlice": 12,
+    "integratedRound2": 91,
+    "remaining": 0,
+    "shortlists": [
+      {
+        "file": "docs/world-builder/sprite-selections/round-01.json",
+        "count": 70,
+        "bound": 70,
+        "sha256": "e8a12b535ff16ed12149d1ceb5a19418bb88c4a6f464264d920e1a52ed3701a6",
+        "unchanged": true
+      },
+      {
+        "file": "docs/world-builder/sprite-selections/round-02.json",
+        "count": 91,
+        "bound": 91,
+        "sha256": "2cafe8413eceb0028b1d131b01f644d68ca3d898eba9210af9c96b162aedf3e1",
+        "unchanged": true
+      }
+    ],
+    "runtimeBindings": [
+      {
+        "id": "urizen-onebit-r40-c018",
+        "name": "Raised-stern boat hull",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          235,
+          521,
+          12,
+          12
+        ],
+        "bindings": [
+          "ferry-hull"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r40-c019",
+        "name": "Anchor-like fitting",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          248,
+          521,
+          12,
+          12
+        ],
+        "bindings": [
+          "ferry-anchor"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r36-c012",
+        "name": "Barrel variant",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          157,
+          469,
+          12,
+          12
+        ],
+        "bindings": [
+          "ferry-barrel"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r36-c009",
+        "name": "Lattice crate candidate",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          118,
+          469,
+          12,
+          12
+        ],
+        "bindings": [
+          "ferry-crate"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r41-c001",
+        "name": "Shore join RDL",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          14,
+          534,
+          12,
+          12
+        ],
+        "bindings": [
+          "coast-rdl"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r41-c007",
+        "name": "Shore join URL",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          92,
+          534,
+          12,
+          12
+        ],
+        "bindings": [
+          "coast-url"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r41-c005",
+        "name": "Shore join UDL",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          66,
+          534,
+          12,
+          12
+        ],
+        "bindings": [
+          "coast-udl"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r41-c004",
+        "name": "Wave tile",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          53,
+          534,
+          12,
+          12
+        ],
+        "bindings": [
+          "coast-wave"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r41-c003",
+        "name": "Shore join URD",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          40,
+          534,
+          12,
+          12
+        ],
+        "bindings": [
+          "coast-urd"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r41-c006",
+        "name": "Shore join UR",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          79,
+          534,
+          12,
+          12
+        ],
+        "bindings": [
+          "coast-ur"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r41-c002",
+        "name": "Shore join DL",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          27,
+          534,
+          12,
+          12
+        ],
+        "bindings": [
+          "coast-dl"
+        ]
+      },
+      {
+        "id": "urizen-onebit-r40-c013",
+        "name": "Bridge art variant",
+        "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+        "rect": [
+          170,
+          521,
+          12,
+          12
+        ],
+        "bindings": [
+          "ferry-landing"
+        ]
+      }
+    ]
+  },
+  "gameplay": {
+    "landingCoins": 12,
+    "pairingCoins": 0,
+    "creativeConstructionFree": true,
+    "capacity": 2,
+    "routeLimit": 8,
+    "waterStepLimit": 128,
+    "waterCellsPerSecond": 1.5,
+    "boardingSeconds": 1.5,
+    "actualDockkeeperRequired": true,
+    "newDeparturesHeldBy": [
+      "wind",
+      "snow",
+      "pause",
+      "missing original landing or road",
+      "blocked channel"
+    ],
+    "plannedReachabilityIsNotActualDelivery": true,
+    "returnAlongTravelledCourse": true,
+    "returnDoesNotCountSuccessfulDelivery": true,
+    "bridgeConstructionAndHistoryRejectOccupiedWater": true,
+    "actorsPreserveIdentityAndHideOnMapWhileAboard": true,
+    "interiorsReadOnly": true,
+    "nativeSourceCell": [
+      12,
+      12
+    ],
+    "propsAndActorsOnSeparateCells": true,
+    "legacyCargoAndFishingSeparate": true
+  },
+  "saves": {
+    "optionalFerryVersion": 1,
+    "colonyAndRegionSchemaUnchanged": true,
+    "optionalActorField": "ferryRide",
+    "strictGeometryProgressCapacityManifestValidation": true,
+    "exactInFlightContinuation": true,
+    "removedLandingRoadAndWorkplaceChecked": true,
+    "actorConservationChecked": true,
+    "legacySaveOmissionChecked": true,
+    "renderCadence30vs120HzChecked": true
+  },
+  "verification": {
+    "fullTests": 388,
+    "focusedFerryTests": 18,
+    "postPolishFerryInteriorCoastTests": 27,
+    "fixtureTests": 1,
+    "staticAnalysis": "No issues found",
+    "formatFiles": 119,
+    "ordinarySourceCrops": 208,
+    "actorBodies": 29,
+    "palettes": 4,
+    "storageCodecChecks": 9,
+    "catalogueAudit": {
+      "catalogue_records": 11887,
+      "catalogue_schema": 5,
+      "excluded_blank_guide_annotation": 4772,
+      "occupied_by_pack": {
+        "godot-node-icons": {
+          "bound_source": 4,
+          "silhouette_matches_bound": 16,
+          "unbound": 633
+        },
+        "input-prompts": {
+          "unbound": 786
+        },
+        "urizen": {
+          "bound_source": 223,
+          "exact_pixels_already_bound": 5,
+          "silhouette_matches_bound": 17,
+          "unbound": 5431
+        }
+      },
+      "occupied_by_status": {
+        "bound_source": 227,
+        "exact_pixels_already_bound": 5,
+        "silhouette_matches_bound": 33,
+        "unbound": 6850
+      },
+      "occupied_records": 7115,
+      "settlement_source_crops": 227
+    },
+    "releaseBuild": "passed; Sudo disabled; local only",
+    "browserEngine": "local Chromium via Playwright",
+    "modes": [
+      "Survival",
+      "Creative"
+    ],
+    "viewports": [
+      [
+        1320,
+        940
+      ],
+      [
+        800,
+        640
+      ]
+    ],
+    "constructionRun": "browser-construction.log; full two-mode run before cosmetic colour/status polish",
+    "postPolishRun": "browser.log; both modes, unchanged construction checks skipped",
+    "browserResults": [
+      {
+        "mode": "Survival",
+        "passed": true,
+        "errors": [],
+        "passengers": [
+          "Brin Ember",
+          "Rill Reed"
+        ],
+        "delivered": 2,
+        "workEarned": 582
+      },
+      {
+        "mode": "Creative",
+        "passed": true,
+        "errors": [],
+        "passengers": [
+          "Brin Ember",
+          "Rill Reed"
+        ],
+        "delivered": 2,
+        "workEarned": 585
+      }
+    ],
+    "visualReview": [
+      "native occupied ferry decks in both modes",
+      "separate full-cell props and passengers",
+      "narrow integer-scale deck",
+      "actual exterior hull hides passengers",
+      "actual coastal renderer with all shore variants and waves",
+      "shore and open-water colours blend without square halos"
+    ],
+    "harnessCorrections": [
+      "wait for canvas loading before interacting after reload",
+      "Farm work shed title matches actual UI",
+      "coast gallery uses valid saltCoast region and asserts oceanWater plus checkpoint round-trip"
+    ],
+    "readmesUnchanged": {
+      "README.md": "3b012aeb7f8e0ea8806989b96c9cb694831d714c24d84afb075c1109eb44b40a",
+      "docs/room-review/README.md": "b7d946cd1dbfa13bec2acadcc6d7e510938c687f0cbec114b88b42aa8562e02b",
+      "docs/sprite-audit/review-art/README.md": "c27502ead9aeac14287bfa34d85d621f1f4fd5cdb0da031328da673e821f65ad",
+      "assets/fonts/README.md": "a582c057c007615c7e1bd833b50e03875b31fcc15e0d5bff1e523e71d634d84a",
+      "assets/licenses/README.md": "5890a338fafd087543888b6252b1e92bdd2216076dffe935edeb1c5d73eea4a5",
+      "assets/tactics/README.md": "a5c0cab59e67d00cb2c9ea0d46d8bd5454e083cbe2bf3a0efd9fc472ed63fd6f"
+    },
+    "acceptedShortlistsUnchanged": true,
+    "notRun": [
+      "Safari",
+      "Firefox",
+      "touch",
+      "human natural Survival pacing/balance"
+    ],
+    "limitations": [
+      "at most eight local connections with two actors per boat",
+      "no ship collision model",
+      "no editable furniture or interior walking",
+      "blocked return path or both removed roads require player repair",
+      "management connection actions are saved outside construction Undo/Redo"
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Creative-actual-crossing.png",
+      "sha256": "c8204a4d0cf957f18f7fef2d589266ffac280a5521d1c73f203618f714ccd684"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Creative-browser.json",
+      "sha256": "22ccd581dfaeae8f00eb60704c8756067709705b470e5daa47449ed6a7007253"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Creative-coastline-variants.png",
+      "sha256": "d01f437bc66948c46562dbbb0a0b2975d5ff001ce6f0032e850535a09369ee79"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Creative-configured-route.png",
+      "sha256": "dfc3bf95689e6898dceca11238083380e5bc59d6417b34d43a2aa25abc319ae7"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Creative-connected-town.png",
+      "sha256": "00d5c179fbf6ab4a0677a7d716c34ad8c996798b2d02b425febca53fbacf5cf9"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Creative-landing-room.png",
+      "sha256": "2fa614b88a2007b77b2b9b21a1ad2688baff5d1c8d2606bfa316a14e0f135d7b"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Creative-live-manifest.png",
+      "sha256": "4091c76697c899c3fc6a664f4bb081cd9a11254a2dbca23c50c299fcb1790a22"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Creative-narrow-deck.png",
+      "sha256": "eb944bdb63d2dbe6d7c5e749ce97236541e3d186a18c66efc61add9c5718edbc"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Creative-occupied-deck.png",
+      "sha256": "db36afd37a19caf3ea2da826fda59b5a758b8d0b14fd08bbb4f8bbfe43685cfb"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Creative-remote-work.png",
+      "sha256": "5cc0738a15d062268b2884e865b51234bd4d3aac34480c09940e3dfed12e197e"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Creative-return-control.png",
+      "sha256": "b59301a128f9fe0a84bb1a4d22c827597223c100b5c9908efdeb26316e3e5f2e"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Creative-returned-passengers.png",
+      "sha256": "bc8d523517e7999a8f4e070b50a4557ee061875f507aef0d6f6ee5588e8ddeca"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Survival-actual-crossing.png",
+      "sha256": "bb5db49026961c2f0caca066b9697f9020c1024b1e60106e126801a24e3cc5e4"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Survival-browser.json",
+      "sha256": "97910a3b7e649153bd2b8e88916ada2682fcbd1875e83c1dffa6d9f7701fa801"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Survival-coastline-variants.png",
+      "sha256": "fa81a28718d6e0382878454f6a5720216199943cd33efdd27d88ed5a65a4edd2"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Survival-configured-route.png",
+      "sha256": "a5e7bad5ddb15bd14f884fa49a0256eac760b4bcc13b370b259f191df1fa5cc0"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Survival-connected-town.png",
+      "sha256": "f011fcec7f22b29d7bd46fd96e2dd21ed8731a41d48b5c0dfd2f5b554c1e8235"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Survival-landing-room.png",
+      "sha256": "a3959aed7d7f01373078b1a8a1f239dfd361b03158ac03e94f79dda4f7a912e2"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Survival-live-manifest.png",
+      "sha256": "95717593eaa6289b1a95980bfcbf94dd5b620c2c2a23d40861166296d07bf147"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Survival-narrow-deck.png",
+      "sha256": "0c1575d582d502afafb20ca86f82473420ee76a79fd38533c8dffd944fd9bede"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Survival-occupied-deck.png",
+      "sha256": "dde06749b6aadd6aaaba391d06bae0594eb0a03aba028dea9badbb41264ae62c"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Survival-remote-work.png",
+      "sha256": "1b308e109965834219dc189ebbc56148fbb7123880330c4dad58bee40aa78ee1"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Survival-return-control.png",
+      "sha256": "ee253ff8c410ad40842d6097a12569a898572e79e32bf870d6edb945173a6a8d"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/Survival-returned-passengers.png",
+      "sha256": "894f131c00cb75ff12521a0a98abcb5e57970010ac92dd62ef6beb465280070e"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/analyze.log",
+      "sha256": "9808ee95eeeba8e6f4f50937e585d96ec8f50a9bd0b33d6f91f16f56cef1cf3d"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/assets-check.log",
+      "sha256": "4e9a1efa90decb9e27340a5b1253c8e0065508c78abdb1c263b6fbc0e3e258db"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/audit.json",
+      "sha256": "247d01b36768bdccb8029d1370c7ce68239bc40cc8b1cb4d6b7cc4a27d83f8ec"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/browser-construction.log",
+      "sha256": "086889df63298b36eb778a90bb07456d59ccef45ccb35da1ca37fc5f72fe802d"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/browser.log",
+      "sha256": "e19c05dad3760fc39fc6487e08e59c1c65f30c4ee6b78dc9ec4b1a5deda8018e"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/build.log",
+      "sha256": "af0b49390633183c4bb548afff9dede49c8c295fa2c875acb3e17b4d5987ca27"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/fixtures.log",
+      "sha256": "42ab7c7c184ae35689e5c62a5b1c3ccf0aef0e9c2ed30bffbc75c5d83b7a15bb"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/focused.log",
+      "sha256": "7692d7b7ba3a71e23741c10478824e5df1a3716a46ecdb0f28e53a3d2b6ffa4f"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/format.log",
+      "sha256": "4305296ad41442396b7f4adc033c4da75b51d228c31ea0ea6b55e0d093beeb9f"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/full-tests.log",
+      "sha256": "6fa8d30d2b65abad9604e24c9aad81f82ee6977a732856e76d110b0e98c46b4c"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/readme-before.json",
+      "sha256": "11231e1d9a577cb1c028684bbeffd1e202e31750fb998c4b7c184c543a00c372"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/storage.json",
+      "sha256": "7e56c980ec01942a413de851fae9f94365357093af816dcc0d036355eab9c34b"
+    },
+    {
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries/visual-regression-tests.log",
+      "sha256": "a7442e63f0064377a1750171a925719633c7405ab10a1eb8d95e28692ba703ff"
+    }
+  ],
+  "publication": {
+    "publicDeploymentChanged": false,
+    "commitCreated": false,
+    "privateBrowserProfileTouched": false,
+    "existingUncommittedWorkPreserved": true
+  },
+  "releaseJavaScriptSha256": "93dac2966a15fc714d2be02dba60eb156e354de1bf47662272d3cf06cb8fd134"
+}

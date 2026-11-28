@@ -1,0 +1,537 @@
+import 'appearance.dart';
+import 'colony.dart';
+import 'model.dart';
+import 'resident_presentation.dart';
+import 'residents.dart';
+
+enum InteriorKind { house, shipDeck, building, ferryDeck }
+
+class InteriorTarget {
+  final InteriorKind kind;
+  final String id;
+  const InteriorTarget(this.kind, this.id);
+  static const buildings = {
+    Place.pyramidalHall,
+    Place.domedPavilion,
+    Place.terracedShrine,
+    Place.fortifiedGate,
+    Place.stoneRetreat,
+    Place.potteryStall,
+    Place.leatherStall,
+    Place.toolStall,
+    Place.readingRoom,
+    Place.musicHall,
+    Place.market,
+    Place.ferryLanding,
+    Place.archive,
+    Place.civicPalace,
+    Place.forum,
+    Place.citadel,
+    Place.chapel,
+    Place.domedSanctuary,
+    Place.steppedShrine,
+    Place.pagoda,
+    Place.waysideChapel,
+    Place.starShrine,
+    Place.weaver,
+    Place.carpenter,
+    Place.inn,
+    Place.garden,
+    Place.mineralWorks,
+  };
+  Cell? location(Colony colony) => switch (kind) {
+    InteriorKind.house => colony.world.cottages[id],
+    InteriorKind.ferryDeck =>
+      colony.ferryById(id) == null
+          ? null
+          : Cell(
+              (colony.ferryById(id)!.position.dx / 12).floor(),
+              (colony.ferryById(id)!.position.dy / 12).floor(),
+            ),
+    InteriorKind.shipDeck =>
+      colony.kind(id) == Place.cargoWharf ? colony.world.places[id] : null,
+    InteriorKind.building =>
+      buildings.contains(colony.kind(id)) ? colony.world.places[id] : null,
+  };
+  bool exists(Colony colony) => location(colony) != null;
+  static InteriorTarget? at(Colony colony, Cell cell) {
+    if (!colony.world.contains(cell)) return null;
+    final lot = colony.world.at(cell);
+    if (lot.cottageId != null) {
+      return InteriorTarget(InteriorKind.house, lot.cottageId!);
+    }
+    if (buildings.contains(lot.place)) {
+      return InteriorTarget(InteriorKind.building, lot.placeId!);
+    }
+    return null;
+  }
+
+  static InteriorTarget? forBuilding(Colony colony, Cell cell) {
+    final target = at(colony, cell);
+    if (target != null) return target;
+    if (colony.world.contains(cell) &&
+        colony.world.at(cell).place == Place.cargoWharf) {
+      return InteriorTarget(
+        InteriorKind.shipDeck,
+        colony.world.at(cell).placeId!,
+      );
+    }
+    return null;
+  }
+
+  Resident? occupant(Colony colony) =>
+      kind == InteriorKind.house ? colony.people[id] : null;
+  List<Resident> attendees(Colony colony) {
+    if (kind == InteriorKind.ferryDeck) {
+      return [
+        for (final id in colony.ferryById(this.id)?.passengers ?? <String>[])
+          if (colony.actor(id)?.ferryRide == this.id) colony.actor(id)!,
+      ];
+    }
+    if (kind != InteriorKind.building || !exists(colony)) return const [];
+    final access = colony.placeAccess(id);
+    if (access == null) return const [];
+    final people =
+        [
+              ...colony.people.values,
+              for (final visit in colony.visits.values) visit.actor,
+            ]
+            .where(
+              (person) =>
+                  person.active &&
+                  person.arrived &&
+                  !person.sheltered &&
+                  !person.moving &&
+                  person.cell == access &&
+                  (person.activity == Activity.working && person.workId == id ||
+                      person.activity == Activity.socialising &&
+                          person.destination == id),
+            )
+            .toList()
+          ..sort((a, b) => a.homeId.compareTo(b.homeId));
+    return people;
+  }
+
+  String activity(Colony colony) {
+    if (kind == InteriorKind.ferryDeck) {
+      final ferry = colony.ferryById(id);
+      return ferry == null
+          ? 'Ferry no longer present'
+          : colony.ferryStatus(ferry);
+    }
+    if (kind == InteriorKind.building) {
+      final place = colony.kind(id), people = attendees(colony);
+      final workers = people
+          .where((p) => p.activity == Activity.working)
+          .length;
+      return '$workers/${place?.workCapacity ?? 0} working · ${people.length - workers} visitors here';
+    }
+    final resident = occupant(colony);
+    if (resident == null) return 'Awaiting a resident';
+    final work = colony.kind(resident.workId);
+    return '${resident.name} · ${colony.actorTravelLabel(resident)}'
+        '${[Activity.working, Activity.workTravel].contains(resident.activity) && work != null ? ' · ${work.label}' : ''}';
+  }
+
+  String whereabouts(Colony colony) {
+    final resident = occupant(colony);
+    if (resident == null) {
+      return 'A new resident can move in along a connected path.';
+    }
+    if (!resident.arrived) return 'Moving in · awaiting the arrival path';
+    if (resident.ferryRide != null) {
+      return 'Aboard a passenger ferry · Happiness ${colony.happiness(resident)}';
+    }
+    if (occupied(colony)) {
+      return 'Inside this house · Happiness ${colony.happiness(resident)}';
+    }
+    final target = colony.kind(resident.destination);
+    return 'In town at ${resident.cell.x + 1}, ${resident.cell.y + 1}'
+        '${target == null ? '' : ' · destination: ${target.label}'}'
+        ' · Happiness ${colony.happiness(resident)}';
+  }
+
+  bool occupied(Colony colony) {
+    final resident = occupant(colony);
+    return resident != null &&
+        resident.active &&
+        resident.ferryRide == null &&
+        resident.arrived &&
+        [Activity.home, Activity.resting].contains(resident.activity) &&
+        !ResidentPresentation.outside(resident, colony.world);
+  }
+}
+
+class InteriorObject {
+  final String sprite, label;
+  final Cell cell;
+  const InteriorObject(this.sprite, this.label, this.cell);
+}
+
+class InteriorPlan {
+  final InteriorKind kind;
+  final int variant;
+  final Place? place;
+  const InteriorPlan(this.kind, {this.variant = 0, this.place});
+  factory InteriorPlan.forTarget(InteriorTarget target, Colony colony) =>
+      InteriorPlan(
+        target.kind,
+        variant:
+            Appearance.identityHash('${colony.world.seed}:${target.id}:room') %
+            houseLayouts.length,
+        place: colony.kind(target.id),
+      );
+  bool get ship =>
+      kind == InteriorKind.shipDeck || kind == InteriorKind.ferryDeck;
+  int get width => ship ? 9 : 11;
+  int get height => ship ? 15 : 9;
+  static final sprites = {
+    'interior-floor',
+    'interior-wall',
+    'interior-window',
+    'interior-door',
+    'interior-bed',
+    'interior-chest',
+    'interior-barrel',
+    'interior-rope',
+    'interior-stairs',
+    for (final list in [
+      ...houseLayouts,
+      ...buildingObjects.values,
+      deckObjects,
+      ferryObjects,
+    ])
+      for (final object in list) object.sprite,
+  };
+  static const houseObjects = [
+    InteriorObject('interior-bed', 'Bed', Cell(2, 2)),
+    InteriorObject('reading-hearth', 'Hearth', Cell(8, 2)),
+    InteriorObject('court-table', 'Table', Cell(5, 3)),
+    InteriorObject('court-stool', 'Stool', Cell(5, 4)),
+    InteriorObject('reading-bookcase', 'Bookcase', Cell(2, 5)),
+    InteriorObject('interior-chest', 'Chest', Cell(8, 5)),
+    InteriorObject('reading-lantern', 'Lantern', Cell(8, 6)),
+    InteriorObject('room-closet', 'Closet', Cell(2, 3)),
+    InteriorObject('room-pantry', 'Pantry', Cell(8, 4)),
+    InteriorObject('room-candle', 'Candle', Cell(3, 6)),
+  ];
+  static const houseLayouts = [
+    houseObjects,
+    [
+      InteriorObject('room-double-bed', 'Double bed', Cell(2, 2)),
+      InteriorObject('room-closet', 'Closet', Cell(8, 2)),
+      InteriorObject('room-cabinet', 'Cabinet', Cell(2, 4)),
+      InteriorObject('room-bookcase', 'Bookcase', Cell(8, 4)),
+      InteriorObject('court-table', 'Table', Cell(5, 3)),
+      InteriorObject('room-chair-a', 'Chair', Cell(4, 3)),
+      InteriorObject('room-chair-b', 'Chair', Cell(6, 3)),
+      InteriorObject('room-sofa-left', 'Sofa left', Cell(2, 6)),
+      InteriorObject('room-sofa-middle', 'Sofa middle', Cell(3, 6)),
+      InteriorObject('room-sofa-right', 'Sofa right', Cell(4, 6)),
+      InteriorObject('room-candle', 'Candle', Cell(8, 6)),
+    ],
+    [
+      InteriorObject('interior-bed', 'Bed', Cell(2, 2)),
+      InteriorObject('room-pantry', 'Pantry', Cell(8, 2)),
+      InteriorObject('room-cabinet', 'Cabinet', Cell(8, 5)),
+      InteriorObject('room-closet', 'Closet', Cell(2, 5)),
+      InteriorObject('court-table', 'Table', Cell(5, 3)),
+      InteriorObject('room-chair-a', 'Chair', Cell(5, 4)),
+      InteriorObject('room-chair-b', 'Chair', Cell(6, 3)),
+      InteriorObject('room-goblet', 'Tableware', Cell(6, 4)),
+      InteriorObject('room-basket', 'Basket', Cell(8, 6)),
+      InteriorObject('reading-hearth', 'Hearth', Cell(2, 6)),
+      InteriorObject('room-candle', 'Candle', Cell(8, 4)),
+    ],
+  ];
+  static const buildingObjects = {
+    Place.pyramidalHall: [
+      InteriorObject('civic-column', 'Hall column', Cell(2, 2)),
+      InteriorObject('court-table', 'Gathering table', Cell(5, 3)),
+      InteriorObject('civic-torch', 'Hall light', Cell(8, 2)),
+      InteriorObject('room-bookcase', 'Town records', Cell(8, 6)),
+    ],
+    Place.domedPavilion: [
+      InteriorObject('court-shrub', 'Pavilion planting', Cell(2, 2)),
+      InteriorObject('court-table', 'Shared table', Cell(5, 3)),
+      InteriorObject('room-chair-a', 'Seat', Cell(2, 4)),
+      InteriorObject('round3-teapot', 'Teapot', Cell(8, 6)),
+    ],
+    Place.terracedShrine: [
+      InteriorObject('civic-bell', 'Gathering bell', Cell(2, 2)),
+      InteriorObject('civic-torch', 'Shrine light', Cell(8, 2)),
+      InteriorObject('court-stool', 'Seat', Cell(2, 4)),
+      InteriorObject('room-cabinet', 'Civic supplies', Cell(8, 6)),
+    ],
+    Place.fortifiedGate: [
+      InteriorObject('civic-column', 'Courtyard column', Cell(2, 2)),
+      InteriorObject('gate-sign', 'Town sign', Cell(8, 2)),
+      InteriorObject('court-table', 'Meeting table', Cell(5, 3)),
+      InteriorObject('civic-torch', 'Courtyard light', Cell(8, 6)),
+    ],
+    Place.stoneRetreat: [
+      InteriorObject('civic-hatch', 'Cellar hatch', Cell(2, 2)),
+      InteriorObject('reading-bookcase', 'Quiet reading shelves', Cell(8, 2)),
+      InteriorObject('court-table', 'Reading table', Cell(5, 3)),
+      InteriorObject('room-candle', 'Candle', Cell(8, 6)),
+    ],
+    Place.potteryStall: [
+      InteriorObject('stall-urn', 'Urn', Cell(2, 2)),
+      InteriorObject('stall-pot', 'Pot', Cell(8, 2)),
+      InteriorObject('court-table', 'Potter’s work table', Cell(5, 3)),
+      InteriorObject('room-crate-a', 'Workshop supplies', Cell(2, 6)),
+    ],
+    Place.leatherStall: [
+      InteriorObject('stall-hide', 'Stretched hide', Cell(2, 2)),
+      InteriorObject('craft-shears', 'Shears', Cell(8, 2)),
+      InteriorObject('court-table', 'Leatherworker’s table', Cell(5, 3)),
+      InteriorObject('room-crate-a', 'Workshop supplies', Cell(2, 6)),
+    ],
+    Place.toolStall: [
+      InteriorObject('stall-knife', 'Knife', Cell(2, 2)),
+      InteriorObject('stall-bucket', 'Bucket', Cell(8, 2)),
+      InteriorObject('court-table', 'Toolmaker’s bench', Cell(5, 3)),
+      InteriorObject('room-crate-b', 'Workshop wares', Cell(8, 6)),
+    ],
+    Place.readingRoom: [
+      InteriorObject('round3-scroll', 'Scroll', Cell(2, 2)),
+      InteriorObject('round3-written-scroll', 'Written scroll', Cell(8, 2)),
+      InteriorObject('round3-calendar', 'Calendar', Cell(2, 4)),
+      InteriorObject('round3-flower-sign', 'Flower sign', Cell(8, 4)),
+      InteriorObject('round3-small-table', 'Small table', Cell(5, 3)),
+      InteriorObject('round3-padded-chair', 'Padded chair', Cell(2, 6)),
+      InteriorObject(
+        'round3-stepped-back-chair',
+        'Stepped-back chair',
+        Cell(8, 6),
+      ),
+    ],
+    Place.musicHall: [
+      InteriorObject('round3-guitar', 'Guitar', Cell(2, 2)),
+      InteriorObject('round3-balalaika', 'Balalaika', Cell(8, 2)),
+      InteriorObject('round3-candelabrum', 'Candelabrum', Cell(2, 4)),
+      InteriorObject('round3-hanging-light', 'Hanging light', Cell(8, 4)),
+      InteriorObject('round3-furnished-table', 'Furnished table', Cell(5, 3)),
+      InteriorObject('round3-fork', 'Fork', Cell(2, 6)),
+      InteriorObject('round3-plate', 'Plate', Cell(8, 6)),
+    ],
+    Place.market: [
+      InteriorObject('produce-mushroom', 'Mushroom display', Cell(1, 1)),
+      InteriorObject('produce-carrot', 'Carrot display', Cell(2, 1)),
+      InteriorObject('produce-apple', 'Apple display', Cell(3, 1)),
+      InteriorObject('produce-cherries', 'Cherries display', Cell(4, 1)),
+      InteriorObject('produce-pumpkin', 'Pumpkin display', Cell(5, 1)),
+      InteriorObject('produce-pear', 'Pear display', Cell(6, 1)),
+      InteriorObject('produce-cabbage', 'Cabbage display', Cell(7, 1)),
+      InteriorObject('produce-strawberry', 'Strawberry display', Cell(8, 1)),
+      InteriorObject('round3-open-chest', 'Open chest', Cell(2, 2)),
+      InteriorObject('round3-full-chest', 'Full chest', Cell(8, 2)),
+      InteriorObject('round3-mug', 'Mug', Cell(2, 4)),
+      InteriorObject('round3-bowl', 'Bowl', Cell(8, 4)),
+      InteriorObject('round3-bottle', 'Bottle', Cell(5, 3)),
+      InteriorObject('round3-teapot', 'Teapot', Cell(2, 6)),
+      InteriorObject('round3-cooking-pot', 'Cooking pot', Cell(8, 6)),
+    ],
+    Place.ferryLanding: [
+      InteriorObject('ferry-anchor', 'Mooring anchor', Cell(2, 2)),
+      InteriorObject('ferry-barrel', 'Dock barrel', Cell(8, 2)),
+      InteriorObject('ferry-crate', 'Supplies crate', Cell(8, 4)),
+      InteriorObject('court-table', 'Dockkeeper desk', Cell(5, 3)),
+    ],
+    Place.archive: [
+      InteriorObject('civic-ladder', 'Archive ladder', Cell(2, 2)),
+      InteriorObject('civic-hatch', 'Records cellar hatch', Cell(8, 2)),
+      InteriorObject('room-bookcase', 'Records shelves', Cell(2, 4)),
+      InteriorObject('room-cabinet', 'Catalogue cabinet', Cell(8, 4)),
+      InteriorObject('court-table', 'Research desk', Cell(5, 3)),
+      InteriorObject('civic-torch', 'Reading torch', Cell(8, 6)),
+    ],
+    Place.civicPalace: [
+      InteriorObject('civic-bell', 'Assembly bell', Cell(2, 2)),
+      InteriorObject('civic-torch', 'Ceremonial torch', Cell(8, 2)),
+      InteriorObject('court-table', 'Council table', Cell(5, 3)),
+      InteriorObject('room-cabinet', 'Civic records', Cell(8, 4)),
+    ],
+    Place.forum: [
+      InteriorObject('civic-bell', 'Debate bell', Cell(2, 2)),
+      InteriorObject('court-table', 'Forum table', Cell(5, 3)),
+      InteriorObject('room-bookcase', 'Town records', Cell(8, 2)),
+    ],
+    Place.citadel: [
+      InteriorObject('civic-torch', 'Hall torch', Cell(2, 2)),
+      InteriorObject('civic-ladder', 'Loft ladder', Cell(8, 2)),
+      InteriorObject('court-table', 'Meeting table', Cell(5, 3)),
+      InteriorObject('interior-chest', 'Town chest', Cell(8, 6)),
+    ],
+    Place.chapel: [
+      InteriorObject('civic-bell', 'Gathering bell', Cell(2, 2)),
+      InteriorObject('civic-torch', 'Gathering light', Cell(8, 2)),
+      InteriorObject('court-table', 'Shared table', Cell(5, 3)),
+      InteriorObject('court-stool', 'Seat', Cell(2, 4)),
+      InteriorObject('room-cabinet', 'Supplies', Cell(8, 6)),
+    ],
+    Place.domedSanctuary: [
+      InteriorObject('civic-bell', 'Gathering bell', Cell(2, 2)),
+      InteriorObject('civic-torch', 'Gathering light', Cell(8, 2)),
+      InteriorObject('court-table', 'Shared table', Cell(5, 3)),
+      InteriorObject('court-stool', 'Seat', Cell(2, 4)),
+      InteriorObject('room-cabinet', 'Supplies', Cell(8, 6)),
+    ],
+    Place.steppedShrine: [
+      InteriorObject('civic-bell', 'Gathering bell', Cell(2, 2)),
+      InteriorObject('civic-torch', 'Gathering light', Cell(8, 2)),
+      InteriorObject('court-table', 'Shared table', Cell(5, 3)),
+      InteriorObject('court-stool', 'Seat', Cell(2, 4)),
+      InteriorObject('room-cabinet', 'Supplies', Cell(8, 6)),
+    ],
+    Place.pagoda: [
+      InteriorObject('civic-bell', 'Gathering bell', Cell(2, 2)),
+      InteriorObject('civic-torch', 'Gathering light', Cell(8, 2)),
+      InteriorObject('court-table', 'Shared table', Cell(5, 3)),
+      InteriorObject('court-stool', 'Seat', Cell(2, 4)),
+      InteriorObject('room-cabinet', 'Supplies', Cell(8, 6)),
+    ],
+    Place.waysideChapel: [
+      InteriorObject('civic-bell', 'Gathering bell', Cell(2, 2)),
+      InteriorObject('civic-torch', 'Gathering light', Cell(8, 2)),
+      InteriorObject('court-table', 'Shared table', Cell(5, 3)),
+      InteriorObject('court-stool', 'Seat', Cell(2, 4)),
+      InteriorObject('room-cabinet', 'Supplies', Cell(8, 6)),
+    ],
+    Place.starShrine: [
+      InteriorObject('civic-bell', 'Gathering bell', Cell(2, 2)),
+      InteriorObject('civic-torch', 'Gathering light', Cell(8, 2)),
+      InteriorObject('court-table', 'Shared table', Cell(5, 3)),
+      InteriorObject('court-stool', 'Seat', Cell(2, 4)),
+      InteriorObject('room-cabinet', 'Supplies', Cell(8, 6)),
+    ],
+    Place.weaver: [
+      InteriorObject('craft-loom', 'Loom', Cell(2, 2)),
+      InteriorObject('craft-mannequin', 'Fitting stand', Cell(8, 2)),
+      InteriorObject('craft-shears', 'Shears', Cell(2, 4)),
+      InteriorObject('room-cabinet', 'Cabinet', Cell(8, 4)),
+      InteriorObject('court-table', 'Work table', Cell(5, 3)),
+      InteriorObject('room-crate-a', 'Supplies crate', Cell(2, 6)),
+      InteriorObject('room-crate-b', 'Wares crate', Cell(8, 6)),
+      InteriorObject('craft-sign', 'Workshop sign', Cell(5, 7)),
+      InteriorObject('room-candle', 'Candle', Cell(6, 2)),
+    ],
+    Place.carpenter: [
+      InteriorObject('craft-saw', 'Saw', Cell(2, 2)),
+      InteriorObject('craft-hammer', 'Hammer', Cell(4, 2)),
+      InteriorObject('craft-nails', 'Nails', Cell(6, 2)),
+      InteriorObject('craft-chimney', 'Workshop chimney', Cell(8, 2)),
+      InteriorObject('court-table', 'Work table', Cell(5, 3)),
+      InteriorObject('room-chair-a', 'Chair', Cell(2, 4)),
+      InteriorObject('room-cabinet', 'Cabinet', Cell(8, 4)),
+      InteriorObject('room-crate-a', 'Supplies crate', Cell(2, 6)),
+      InteriorObject('room-crate-b', 'Wares crate', Cell(8, 6)),
+      InteriorObject('craft-hanging-sign', 'Workshop sign', Cell(5, 7)),
+    ],
+    Place.inn: [
+      InteriorObject('room-cooking-fire', 'Kitchen fire', Cell(8, 2)),
+      InteriorObject('room-pantry', 'Pantry', Cell(8, 4)),
+      InteriorObject('room-basket', 'Basket', Cell(8, 6)),
+      InteriorObject('room-goblet', 'Tableware', Cell(6, 3)),
+      InteriorObject('court-table', 'Shared table', Cell(5, 3)),
+      InteriorObject('room-chair-a', 'Chair', Cell(4, 3)),
+      InteriorObject('room-chair-b', 'Chair', Cell(5, 4)),
+      InteriorObject('craft-broom', 'Broom', Cell(2, 4)),
+      InteriorObject('room-sofa-left', 'Sofa left', Cell(2, 7)),
+      InteriorObject('room-sofa-middle', 'Sofa middle', Cell(3, 7)),
+      InteriorObject('room-sofa-right', 'Sofa right', Cell(4, 7)),
+      InteriorObject('room-candle', 'Candle', Cell(2, 2)),
+    ],
+    Place.garden: [
+      InteriorObject('craft-shovel', 'Shovel', Cell(2, 2)),
+      InteriorObject('craft-hoe', 'Hoe', Cell(4, 2)),
+      InteriorObject('craft-rake', 'Rake', Cell(6, 2)),
+      InteriorObject('plot-watering-can', 'Watering can', Cell(8, 2)),
+      InteriorObject('plot-scarecrow', 'Spare scarecrow', Cell(8, 4)),
+      InteriorObject('court-stool', 'Stool', Cell(2, 4)),
+      InteriorObject('room-basket', 'Basket', Cell(2, 6)),
+      InteriorObject('room-crate-a', 'Produce crate', Cell(8, 6)),
+      InteriorObject('craft-sign', 'Farm sign', Cell(5, 7)),
+    ],
+    Place.mineralWorks: [
+      InteriorObject('craft-pickaxe', 'Pickaxe', Cell(2, 2)),
+      InteriorObject('craft-shovel', 'Shovel', Cell(4, 2)),
+      InteriorObject('craft-nails', 'Nails', Cell(6, 2)),
+      InteriorObject('room-candle', 'Candle', Cell(8, 2)),
+      InteriorObject('room-cabinet', 'Cabinet', Cell(8, 4)),
+      InteriorObject('room-crate-a', 'Supplies crate', Cell(2, 6)),
+      InteriorObject('room-crate-b', 'Mineral crate', Cell(8, 6)),
+      InteriorObject('craft-hanging-sign', 'Works sign', Cell(5, 7)),
+    ],
+  };
+  static const deckObjects = [
+    InteriorObject('ship-mast', 'Mast', Cell(4, 5)),
+    InteriorObject('ship-helm', 'Helm', Cell(4, 11)),
+    InteriorObject('interior-stairs', 'Cabin hatch', Cell(4, 8)),
+    InteriorObject('interior-rope', 'Coiled rope', Cell(2, 6)),
+    InteriorObject('interior-barrel', 'Barrel', Cell(6, 7)),
+    InteriorObject('interior-chest', 'Cargo chest', Cell(6, 9)),
+  ];
+  static const ferryObjects = [
+    InteriorObject('ferry-anchor', 'Mooring anchor', Cell(4, 4)),
+    InteriorObject('ferry-barrel', 'Deck barrel', Cell(2, 7)),
+    InteriorObject('ferry-crate', 'Supplies crate', Cell(6, 7)),
+    InteriorObject('ship-helm', 'Ferry helm', Cell(4, 11)),
+  ];
+  List<InteriorObject> get objects => switch (kind) {
+    InteriorKind.house => houseLayouts[variant % houseLayouts.length],
+    InteriorKind.shipDeck => deckObjects,
+    InteriorKind.ferryDeck => ferryObjects,
+    InteriorKind.building => buildingObjects[place] ?? const [],
+  };
+  static const actorCells = [
+    Cell(3, 5),
+    Cell(4, 5),
+    Cell(5, 5),
+    Cell(6, 5),
+    Cell(7, 5),
+    Cell(4, 6),
+    Cell(5, 6),
+    Cell(6, 6),
+  ];
+  List<(Resident, Cell)> actors(InteriorTarget target, Colony colony) {
+    if (kind == InteriorKind.house) {
+      final person = target.occupant(colony);
+      return person != null && target.occupied(colony)
+          ? [(person, occupantCell)]
+          : const [];
+    }
+    if (kind == InteriorKind.ferryDeck) {
+      final people = target.attendees(colony);
+      return [
+        for (var i = 0; i < people.length && i < 2; i++)
+          (people[i], Cell(3 + i * 2, 9)),
+      ];
+    }
+    if (kind != InteriorKind.building) return const [];
+    final people = target.attendees(colony);
+    return [
+      for (var i = 0; i < people.length && i < actorCells.length; i++)
+        (people[i], actorCells[i]),
+    ];
+  }
+
+  bool contains(Cell cell) {
+    if (cell.y < 0 || cell.y >= height || cell.x < 0 || cell.x >= width) {
+      return false;
+    }
+    if (!ship) return true;
+    final inset = cell.y == 0 || cell.y == 14
+        ? 4
+        : cell.y == 1 || cell.y == 13
+        ? 3
+        : cell.y == 2 || cell.y == 12
+        ? 2
+        : 1;
+    return cell.x >= inset && cell.x < width - inset;
+  }
+
+  bool edge(Cell cell) =>
+      contains(cell) && cell.neighbours.any((next) => !contains(next));
+  Cell get occupantCell => const Cell(5, 5);
+}

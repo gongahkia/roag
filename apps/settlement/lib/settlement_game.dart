@@ -12,11 +12,15 @@ import 'rules.dart';
 import 'reasons.dart';
 import 'speech.dart';
 import 'appearance.dart';
+import 'work_appearance.dart';
 import 'resident_presentation.dart';
+import 'outdoor_animals.dart';
 import 'special_event.dart';
 import 'build_art.dart';
 import 'climate.dart';
 import 'region.dart';
+import 'vessel_presentation.dart';
+import 'interior.dart';
 
 class SettlementGame extends FlameGame {
   Colony colony;
@@ -28,6 +32,8 @@ class SettlementGame extends FlameGame {
   final void Function()? onState, onCheckpoint;
   SpeechDirector speech = SpeechDirector();
   bool inspectMode = false, reducedMotion = false, menuVisible = false;
+  bool discoveryVisible = false;
+  double parcelRevealAge = 3;
   bool dialogueOpen = false;
   Cell? movingFrom;
   ResidentPresentation presentation = ResidentPresentation();
@@ -54,6 +60,9 @@ class SettlementGame extends FlameGame {
     'cacheHits': colony.navigation.hits,
     'expansions': colony.navigation.expansions,
     'fieldsBuilt': colony.navigation.fieldsBuilt,
+    'cacheEvictions': colony.navigation.cacheEvictions,
+    'cachedFields': colony.navigation.cachedFields,
+    'cachedFieldBytes': colony.navigation.cachedFieldBytes,
     'planningBacklog': colony.planning.length,
     'planned': colony.planned,
     'discardedPlans': colony.discardedPlans,
@@ -107,14 +116,11 @@ class SettlementGame extends FlameGame {
       'season-flowers',
       'autumn-leaf',
       'oak-winter',
-      'visitor-bag',
-      'visitor-torch',
       'grass0',
       'grass1',
       'dirt',
       'oak',
       'spruce',
-      'regional-monument',
       'merchant',
       'vegetables',
       'workshop',
@@ -128,12 +134,20 @@ class SettlementGame extends FlameGame {
       'boulder',
       'bridge-h',
       'bridge-v',
+      ...BuildArt.commonsSprites,
+      ...BuildArt.workSprites,
+      ...BuildArt.cultureSprites,
+      ...BuildArt.civicSprites,
+      ...BuildArt.ferrySprites,
+      ...BuildArt.coastSprites,
+      ...BuildArt.habitatSprites,
+      ...InteriorPlan.sprites,
       for (var i = 0; i < 13; i++) 'road$i',
     ];
     for (final name in names) {
       art[name] = Sprite(await images.load('$name.png'));
     }
-    residentAtlas = await images.load('ecology-actors-atlas.png');
+    residentAtlas = await images.load('culture-actors-atlas.png');
     await world.add(_LandscapeLayer(this));
     camera.viewfinder.zoom = 4;
     home();
@@ -144,10 +158,24 @@ class SettlementGame extends FlameGame {
   void home() {
     camera.viewfinder.position = Vector2(
       math.max(9 * tile, (canvasSize.x / 2 - 24) / 4),
-      (session.world.height ~/ 2 + .5) * tile,
+      (session.world.arrival.y + .5) * tile,
     );
     camera.viewfinder.zoom = 4;
     clearPreview();
+  }
+
+  InteriorTarget? interiorAt(Offset point) {
+    final p = camera.globalToLocal(Vector2(point.dx, point.dy));
+    final ship = vesselPoses(colony, region)
+        .where((v) => v.sailing && v.bounds.contains(Offset(p.x, p.y)))
+        .firstOrNull;
+    if (ship != null) {
+      return InteriorTarget(
+        ship.ferry ? InteriorKind.ferryDeck : InteriorKind.shipDeck,
+        ship.dockId,
+      );
+    }
+    return InteriorTarget.at(colony, pick(point));
   }
 
   Cell pick(Offset point) {
@@ -220,12 +248,43 @@ class SettlementGame extends FlameGame {
     onPreview(null);
   }
 
+  void revealParcel() {
+    clearPreview();
+    clearInspection();
+    camera.viewfinder.zoom = 2;
+    camera.viewfinder.position = Vector2(
+      (session.world.parcel!.start + session.world.parcel!.width / 2) * tile,
+      (session.world.parcel!.top + session.world.parcel!.height / 2) * tile,
+    );
+    parcelRevealAge = reducedMotion ? 3 : 0;
+  }
+
+  void finishParcelReveal() => parcelRevealAge = 3;
+  double parcelRevealDelay(Cell cell, LandParcel area) {
+    final depth = switch (area.direction) {
+      LandDirection.east => (cell.x - area.start) / area.width,
+      LandDirection.west => (area.right - 1 - cell.x) / area.width,
+      LandDirection.south => (cell.y - area.top) / area.height,
+      LandDirection.north => (area.bottom - 1 - cell.y) / area.height,
+    };
+    final along = area.direction.horizontal
+        ? (cell.y - area.top + .5) / area.height
+        : (cell.x - area.start + .5) / area.width;
+    return depth * .55 + (along - .5).abs() * .7;
+  }
+
   void pan(Offset delta) {
     camera.viewfinder.position -=
         Vector2(delta.dx, delta.dy) / camera.viewfinder.zoom;
     final p = camera.viewfinder.position;
-    p.x = p.x.clamp(-30, session.world.width * tile + 30);
-    p.y = p.y.clamp(-30, session.world.height * tile + 30);
+    p.x = p.x.clamp(
+      (session.world.left - 16) * tile - 30,
+      (session.world.right + 16) * tile + 30,
+    );
+    p.y = p.y.clamp(
+      (session.world.top - 16) * tile - 30,
+      (session.world.bottom + 16) * tile + 30,
+    );
     clearPreview();
   }
 
@@ -250,23 +309,28 @@ class SettlementGame extends FlameGame {
   @override
   void update(double dt) {
     super.update(dt);
+    if (parcelRevealAge < 3) parcelRevealAge += dt.clamp(0.0, .1);
     if (!suspended && canvasReady) {
       final watch = profile ? (Stopwatch()..start()) : null;
-      if (region == null) {
-        residents.update(dt);
-      } else {
-        region!.profile = profile;
-        region!.update(dt);
+      if (!discoveryVisible) {
+        if (region == null) {
+          residents.update(dt);
+        } else {
+          region!.profile = profile;
+          region!.update(dt);
+        }
       }
       if (watch != null) {
-        modelCalls++;
-        if (modelMicros.length >= 2048) modelMicros.removeAt(0);
-        modelMicros.add(watch.elapsedMicroseconds);
+        if (!discoveryVisible) {
+          modelCalls++;
+          if (modelMicros.length >= 2048) modelMicros.removeAt(0);
+          modelMicros.add(watch.elapsedMicroseconds);
+        }
         watch.reset();
       }
       _stateAge += dt.clamp(0.0, .1);
       _saveAge += dt.clamp(0.0, .1);
-      presentation.update(dt, residents.actors);
+      presentation.update(dt, residents.actors.where(residentOutside));
       updateSpeech(dt);
       if (watch != null) {
         if (presentationMicros.length >= 2048) presentationMicros.removeAt(0);
@@ -297,6 +361,7 @@ class SettlementGame extends FlameGame {
   }
 
   void resetPresentation() {
+    finishParcelReveal();
     speech = SpeechDirector();
     presentation = ResidentPresentation();
     inspectMode = false;
@@ -313,9 +378,15 @@ class SettlementGame extends FlameGame {
   ResidentPose pose(Resident r) => presentation.pose(
     r,
     reducedMotion: reducedMotion,
-    paused: colony.speed == 0 || suspended,
+    paused: colony.speed == 0 || suspended || discoveryVisible,
   );
-  Offset actorPosition(Resident r) => pose(r).feet;
+  Offset actorPosition(Resident r) {
+    final ferry = colony.ferryById(r.ferryRide);
+    return ferry == null ? pose(r).feet : ferry.position + const Offset(6, 11);
+  }
+
+  bool residentOutside(Resident r) =>
+      ResidentPresentation.outside(r, session.world);
 
   Reason speechReason(Resident r) {
     if (colony.people.containsKey(r.homeId) &&
@@ -348,6 +419,19 @@ class SettlementGame extends FlameGame {
       inspectedCell != null &&
       session.world.contains(inspectedCell!) &&
       buildingTool(session.world.at(inspectedCell!)) != null;
+  Resident? get cottageOccupant {
+    final cell = inspectedCell;
+    if (cell == null || !session.world.contains(cell)) return null;
+    return colony.people[session.world.at(cell).cottageId];
+  }
+
+  void inspectCottageOccupant() {
+    final occupant = cottageOccupant;
+    if (occupant == null) return;
+    inspectedResident = occupant.homeId;
+    onState?.call();
+  }
+
   void inspectBuilding(Cell c) {
     clearInspection();
     inspectedCell = c;
@@ -362,7 +446,7 @@ class SettlementGame extends FlameGame {
 
   void inspect(Offset point) {
     final hits = <(String, double)>[];
-    for (final r in residents.actors.where((r) => r.visible)) {
+    for (final r in residents.actors.where(residentOutside)) {
       final p = actorPosition(r),
           screen = camera.localToGlobal(Vector2(p.dx, p.dy - 4));
       final distance = (Offset(screen.x, screen.y) - point).distance;
@@ -452,30 +536,63 @@ class SettlementGame extends FlameGame {
           ? '${place.workCapacity} work positions\n${colony.workers(id)} working · ${colony.jobs(id)} assigned. Base income: ${Rules.coins(place.income)} coin/second per actual worker.${place == Place.garden && colony.special?.kind == SpecialKind.harvest && colony.special!.active(colony.clock) ? ' Good harvest: ${Rules.exactCoins((place.income * 1.25).round())}/second.' : ''}\n'
           : '';
       final farm = [Place.garden, Place.mushroomFarm].contains(place)
-          ? 'Current ${place.label} rate: ${(place.income * (colony.usable(id) ? colony.status(id)?.output ?? 1 : 0) * (place == Place.garden ? colony.climate.farmMultiplier(colony.clock, harvest: colony.special?.kind == SpecialKind.harvest && colony.special!.active(colony.clock)) : 1) * (colony.productionBonus?.call(place) ?? 1) * colony.societyOutput / 1000).toStringAsFixed(3)} coin/second per actual worker; ${place == Place.garden ? '${colony.season.label}, ${colony.weather.label}' : 'sheltered underground growing'}.\n'
+          ? 'Current ${place.label} rate: ${(place.income * (colony.usable(id) ? colony.status(id)?.output ?? 1 : 0) * colony.workMultiplier(id) * (colony.productionBonus?.call(place) ?? 1) * colony.societyOutput / 1000).toStringAsFixed(3)} coin/second per actual worker; ${place == Place.garden ? '${colony.season.label}, ${colony.weather.label}' : 'sheltered underground growing'}.${colony.pollinated(id) ? ' Pollination adds ${(Rules.pollinationBonus * 100).round()}%.' : ''}\n'
           : '';
-      final visits = place.visitorCapacity > 0
+      final visits = place.visitorCapacity > 0 && place != Place.cargoWharf
           ? '${colony.capacity(id)} current visitor spaces · ${colony.occupancy(id)} visiting. ${Rules.socialDuration.toInt()} seconds of actual leisure improves mood.\n'
           : '';
       final trade = place == Place.market
-          ? '${colony.staffed(id) ? 'Vendor present' : 'Waiting for a working vendor'}. Completed service earns ${Rules.exactCoins(Rules.tradeCredit)} coin once per resident/day across all Markets${colony.marketDay ? ' + ${Rules.exactCoins(Rules.marketDayBonus)} Market-day bonus' : ''}. Vendor work pays separately.\n'
+          ? '${colony.staffed(id) ? 'Vendor present' : 'Waiting for a working vendor'}. Completed service earns ${Rules.exactCoins(Rules.tradeCredit)} coin once per resident/day across all Markets${colony.marketDay ? ' + ${Rules.exactCoins(Rules.marketDayBonus)} Market-day bonus' : ''}. Vendor work pays separately.${colony.freightServiceRate(id) > 1 ? ' A nearby crew is helping to load and unload freight.' : ''}\n'
           : '';
       final regional = place == Place.mineralWorks
           ? 'Actual mineral work beside rock produces regional Materials.\n'
           : place == Place.lumberCamp
           ? '${colony.timberCount(id)} standing woodland cells within 3 steps. Actual forestry produces Materials; without woodland or access it stops.\n'
-          : [Place.garden, Place.mushroomFarm].contains(place)
+          : place.producesProvisions
           ? 'Real work also produces regional Provisions.\n'
-          : place == Place.workshop
+          : place.craftsWares
           ? 'Real work also produces regional Crafted Wares.\n'
           : '';
-      return '${place.label} · $condition\n${preparednessInfo(id)}$work$farm$visits$trade$regional${[Place.hall, Place.commons].contains(place) ? 'Covered; preferred in rain.\n' : ''}${place.workCapacity > 0 ? '${colony.people.values.where((r) => r.workIssue != Reason.none).length} residents seeking reachable work.\n' : ''}${access == null ? 'Restore a path to the arrival lane.' : 'Residents follow their routines automatically.'}';
+      final animals = switch (place) {
+        Place.kennel => 'The dog comes out to greet visitors.\n',
+        Place.pasture => 'A shared yard for a goat and a pig.\n',
+        Place.chickenCoop => 'A sheltered nest with an outdoor run.\n',
+        Place.apiary =>
+          'A beekeeper actively working here boosts Farms within ${Rules.pollinationRange} tiles in fair spring and summer weather.\n',
+        Place.loadingYard =>
+          'Handlers use the horse and llama to load and unload regional freight at Markets within ${Rules.loadingYardRange} tiles.\n',
+        Place.fountainSquare =>
+          'Hosts outdoor gatherings and visiting storytellers.\n',
+        Place.gatePlaza =>
+          'Attracts Wayfarers and visiting guides while connected.\n',
+        Place.readingRoom =>
+          'Attracts Lanternfolk and visiting librarians while connected.\n',
+        Place.musicHall =>
+          'Attracts Bellkin and visiting musicians while connected.\n',
+        Place.fishingWharf =>
+          colony.workSourceAvailable(id)
+              ? 'A skiff works the adjacent water while fishers are on duty.\n'
+              : 'Clear a water berth so fishing can resume.\n',
+        Place.cargoWharf =>
+          colony.workSourceAvailable(id)
+              ? 'Open-sea berth. Chart an offshore harbour in the Region map or connect a maritime trade route.\n'
+              : 'The sea approach is blocked. Clear an unbridged path to the open sea.\n',
+        Place.ruinCourt =>
+          'Residents gather around the remains of the old column.\n',
+        _ => '',
+      };
+      return '${place.label} · $condition\n${colony.habitatDetails(id)}${colony.civicDetails(id)}${colony.ferryDetails(id)}${preparednessInfo(id)}$work$farm$visits$trade$regional$animals${place.coveredLeisure ? 'Covered; preferred in rain.\n' : ''}${place.workCapacity > 0 ? '${colony.people.values.where((r) => r.workIssue != Reason.none).length} residents seeking reachable work.\n' : ''}${access == null ? 'Restore a path to the arrival lane.' : 'Residents follow their routines automatically.'}';
     }
     if (lot.cottage != null) {
-      return 'Cottage · one resident\n${conditionInfo(lot.cottageId!)}\n${access == null ? 'Disconnected. Restore a path to the arrival lane.' : 'Connected. Inspect its resident for work and leisure needs.'}';
+      return '${buildingTool(lot)!.label} · one resident\n${conditionInfo(lot.cottageId!)}\n${access == null ? 'Disconnected. Restore a path to the arrival lane.' : 'Connected. Inspect its resident for work and leisure needs.'}';
     }
     if (lot.bridge != null) {
       return 'Bridge · ${session.world.activePaths.contains(c) ? 'connected' : 'disconnected'}\n${session.world.roadCell(c) ? 'Complete bank-to-bank crossing. Ordinary path pace; rain slows travel.' : 'Broken crossing. Restore every missing water cell and both land approaches before residents can cross.'}';
+    }
+    if (session.world.oceanWater.contains(c)) {
+      return session.world.reachesSea(c)
+          ? 'Coastal water · open to sea\nShips can sail from this connected stretch to the northern sea edge.'
+          : 'Coastal water · approach blocked\nA bridge cuts the sailing route to the northern sea edge.';
     }
     if (lot.path) {
       if (session.world.closures.contains(c)) {
@@ -493,7 +610,7 @@ class SettlementGame extends FlameGame {
       final speed = lot.road == RoadKind.causeway
           ? 'Raised approach: ordinary pace in all weather and on wet ground; remains open in floods.'
           : lot.road == RoadKind.lantern
-          ? '35% quicker cavern travel; supports loose-stone passages and discourages bats.'
+          ? '35% quicker cavern travel; supports loose-stone passages and deters cavern wildlife.'
           : lot.road == RoadKind.stone
           ? '18% quicker travel; unaffected by wet ground or weather.'
           : lot.terrain == Terrain.marsh
@@ -524,30 +641,7 @@ class SettlementGame extends FlameGame {
     return '';
   }
 
-  String activityLabel(Activity activity) => switch (activity) {
-    Activity.responseTravel => 'Responding along the roads',
-    Activity.responding => 'At the incident, helping',
-    Activity.shelterTravel => 'Walking to safety',
-    Activity.sheltering => 'Temporarily sheltered',
-    Activity.emergencyWaiting => 'Waiting safely for access',
-    Activity.incidentTravel => 'Approaching the Farm',
-    Activity.disturbing => 'Eating crops',
-    Activity.fleeing => 'Following a safe road',
-    Activity.pending => 'Moving in soon',
-    Activity.arriving => 'Arriving',
-    Activity.workTravel => 'Walking to work',
-    Activity.working => 'Working',
-    Activity.socialTravel => 'Walking to a social visit',
-    Activity.socialising => 'Socialising',
-    Activity.socialWaiting => 'Waiting for a visitor space or service',
-    Activity.gatheringTravel => 'Joining the gathering',
-    Activity.gathering => 'At the gathering',
-    Activity.resting => 'Resting',
-    Activity.returning => 'Returning home',
-    Activity.waiting => 'Waiting for a path',
-    Activity.settling => 'Stepping off a removed path',
-    _ => 'At home',
-  };
+  String activityLabel(Activity activity) => activity.label;
   final Map<Reason, TextPainter> _bubbleText = {};
   TextPainter bubbleText(Reason reason) => _bubbleText.putIfAbsent(
     reason,
@@ -555,7 +649,7 @@ class SettlementGame extends FlameGame {
       text: TextSpan(
         text: reason.bubble,
         style: const TextStyle(
-          fontFamily: 'SourceCode',
+          fontFamily: 'BigBlue',
           fontSize: 11,
           height: 1.2,
           color: Color(0xff26392c),
@@ -568,7 +662,7 @@ class SettlementGame extends FlameGame {
   void updateSpeech(double dt) {
     final candidates = <BubbleCandidate>[];
     if (!menuVisible) {
-      for (final r in residents.actors.where((r) => r.visible)) {
+      for (final r in residents.actors.where(residentOutside)) {
         final reason = speechReason(r);
         if (reason == Reason.none) continue;
         final position = actorPosition(r),
@@ -655,7 +749,7 @@ class SettlementGame extends FlameGame {
               ? 'Evening gathering'
               : 'Gathering · neighbours arriving',
           style: const TextStyle(
-            fontFamily: 'SourceCode',
+            fontFamily: 'BigBlue',
             fontSize: 11,
             color: Color(0xfff1d78e),
             backgroundColor: Color(0xdd202a25),
@@ -667,7 +761,7 @@ class SettlementGame extends FlameGame {
     }
     for (final bubble in speech.visible) {
       final r = residents.people[bubble.residentId];
-      if (r == null) continue;
+      if (r == null || !residentOutside(r)) continue;
       final actor = actorPosition(r),
           point = camera.localToGlobal(Vector2(actor.dx, actor.dy - 8));
       canvas.drawLine(
@@ -711,9 +805,30 @@ class _LandscapeLayer extends Component {
   Season? _cachedSeason;
   Image? _sceneImage;
   List<Cell> _objects = [];
+  final Map<LandDirection, (double, TextPainter)> _expansionLabels = {};
   static const green = Color(0xff658052), gold = Color(0xffd9c58d);
 
   late final drawings = BuildArt(game.art);
+  TextPainter expansionLabel(LandDirection side, double width) {
+    final cached = _expansionLabels[side];
+    if (cached != null && cached.$1 == width) return cached.$2;
+    cached?.$2.dispose();
+    final label = TextPainter(
+      text: TextSpan(
+        text: '${side.label} land\nClick to unlock',
+        style: const TextStyle(
+          fontFamily: 'BigBlue',
+          fontSize: 4,
+          color: Color(0xffd2c598),
+        ),
+      ),
+      textAlign: TextAlign.center,
+      textDirection: TextDirection.ltr,
+    )..layout(maxWidth: width);
+    _expansionLabels[side] = (width, label);
+    return label;
+  }
+
   void frame(
     Canvas canvas,
     String name,
@@ -741,28 +856,141 @@ class _LandscapeLayer extends Component {
     groundOnly: groundOnly,
   );
   void place(Canvas canvas, Landscape scene, Cell c, {double opacity = 1}) {
-    final tended = game.colony.tended[scene.at(c).placeId];
+    final lot = scene.at(c), id = lot.placeId;
+    final tended = game.colony.tended[id];
+    final active =
+        opacity == 1 && id != null && game.colony.placeAccess(id) != null;
     drawings.place(
       canvas,
       scene,
       c,
       opacity: opacity,
       harvestAge: tended == null ? null : game.colony.clock - tended,
+      working:
+          active && lot.place!.workCapacity > 0 && game.colony.workers(id) > 0,
       gatheringActive:
           game.colony.event?.green == scene.at(c).placeId &&
           game.colony.event?.state == 'active',
     );
-    if (game.region?.active.landmark != null &&
-        game.region!.active.landmark == scene.at(c).placeId &&
-        scene.at(c).place == Place.hall) {
-      game.art['regional-monument']?.render(
+  }
+
+  Iterable<OutdoorAnimalPose> outdoorAnimals(
+    Landscape scene,
+    Rect visible,
+  ) sync* {
+    final colony = game.colony;
+    for (final home in _objects) {
+      final lot = scene.at(home), id = lot.placeId;
+      if (id == null ||
+          colony.world.places[id] != home ||
+          !visible.overlaps(
+            Rect.fromLTWH(home.x * 12.0, home.y * 12.0, 12, 12).inflate(24),
+          )) {
+        continue;
+      }
+      final animals = [
+        ...OutdoorAnimal.forPlace(lot.place),
+        ...colony.habitatFauna(id),
+      ];
+      if (animals.isEmpty) continue;
+      final approach = colony.placeAccess(id);
+      if (approach == null) continue;
+      if (lot.place == Place.apiary &&
+          (colony.workers(id) == 0 ||
+              (colony.season != Season.spring &&
+                  colony.season != Season.summer) ||
+              colony.climate.covered(colony.clock))) {
+        continue;
+      }
+      final greeting =
+          (lot.place == Place.kennel || lot.place?.natureVenue == true) &&
+          colony.occupancy(id) > 0;
+      for (final animal in animals) {
+        final pose = animal.pose(
+          world: colony.world,
+          home: home,
+          approach: approach,
+          id: id,
+          clock: colony.clock,
+          greeting: greeting,
+        );
+        if (pose != null && visible.contains(pose.feet)) yield pose;
+      }
+    }
+  }
+
+  void animalSprite(Canvas canvas, OutdoorAnimalPose pose) {
+    final feet = pose.feet;
+    canvas.drawOval(
+      Rect.fromCenter(center: feet, width: 7, height: 1.6),
+      Paint()..color = const Color(0x70312f26),
+    );
+    canvas.save();
+    canvas.translate(feet.dx, feet.dy);
+    canvas.scale(pose.facing, 1);
+    game.art[pose.animal.sprite]?.render(
+      canvas,
+      position: Vector2(-6, pose.animal == OutdoorAnimal.bee ? -14 : -11),
+      size: Vector2.all(12),
+      overridePaint: Paint()
+        ..filterQuality = FilterQuality.none
+        ..isAntiAlias = false
+        ..colorFilter = ColorFilter.mode(pose.animal.tint, BlendMode.srcIn),
+    );
+    canvas.restore();
+  }
+
+  void drawSleep(Canvas canvas, Rect visible) {
+    final colony = game.colony;
+    if (colony.phase != 'Night') return;
+    for (final resident in colony.people.values) {
+      if (!ResidentPresentation.sleeping(resident, colony.world)) continue;
+      final home = colony.world.cottages[resident.homeId]!;
+      if (!visible.overlaps(
+        Rect.fromLTWH(home.x * 12.0, home.y * 12.0 - 14, 18, 26),
+      )) {
+        continue;
+      }
+      final still = game.reducedMotion || colony.speed == 0;
+      for (var i = 0; i < 3; i++) {
+        final t = still
+            ? (.2 + i * .23)
+            : (game.presentation.time / 3 +
+                      i / 3 +
+                      Appearance.identityHash(resident.homeId) % 13 / 13) %
+                  1;
+        final fade = still ? .8 : math.sin(t * math.pi);
+        final text = TextPainter(
+          text: TextSpan(
+            text: 'z',
+            style: TextStyle(
+              fontFamily: 'BigBlue',
+              fontSize: 3.5,
+              color: const Color(0xffd5e6ed).withValues(alpha: fade),
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        text.paint(
+          canvas,
+          Offset((home.x + .65) * 12 + t * 5, home.y * 12 - 3 - t * 11),
+        );
+      }
+    }
+  }
+
+  void drawVessels(Canvas canvas, Rect visible) {
+    for (final vessel in vesselPoses(game.colony, game.region)) {
+      if (!visible.overlaps(vessel.bounds)) continue;
+      game.art[vessel.sprite]?.render(
         canvas,
-        position: Vector2(c.x * 12 + 2, c.y * 12 - 4),
-        size: Vector2.all(9),
+        position: Vector2(vessel.position.dx, vessel.position.dy),
+        size: Vector2.all(12),
         overridePaint: Paint()
           ..filterQuality = FilterQuality.none
+          ..isAntiAlias = false
           ..colorFilter = ColorFilter.mode(
-            const Color(0xffd6ceab).withValues(alpha: opacity),
+            vessel.sailing ? const Color(0xfff0d799) : const Color(0xffd9bd8a),
             BlendMode.srcIn,
           ),
       );
@@ -770,7 +998,12 @@ class _LandscapeLayer extends Component {
   }
 
   void drawLandscape(Canvas canvas, Landscape scene) {
-    final bounds = Rect.fromLTWH(0, 0, scene.width * 12.0, scene.height * 12.0);
+    final bounds = Rect.fromLTWH(
+      scene.left * 12.0,
+      scene.top * 12.0,
+      scene.width * 12.0,
+      scene.height * 12.0,
+    );
     canvas.drawRect(
       bounds.inflate(2),
       Paint()..color = const Color(0xff56634a),
@@ -826,7 +1059,8 @@ class _LandscapeLayer extends Component {
       // rasterize unchanged land once at native resolution; camera motion and
       // feedback can then redraw without traversing every lot each frame.
       final recorder = PictureRecorder();
-      final layer = Canvas(recorder)..translate(6, 6);
+      final layer = Canvas(recorder)
+        ..translate(6 - scene.left * 12.0, 6 - scene.top * 12.0);
       drawLandscape(layer, scene);
       final picture = recorder.endRecording();
       _sceneImage?.dispose();
@@ -846,14 +1080,114 @@ class _LandscapeLayer extends Component {
           )
           .toList();
     }
-    canvas.drawImage(
-      _sceneImage!,
-      const Offset(-6, -6),
-      Paint()
-        ..filterQuality = FilterQuality.none
-        ..isAntiAlias = false,
-    );
+    final parcel = scene.parcel;
+    final paint = Paint()
+      ..filterQuality = FilterQuality.none
+      ..isAntiAlias = false;
+    final imageOrigin = Offset(scene.left * 12.0 - 6, scene.top * 12.0 - 6);
+    if (parcel != null && game.parcelRevealAge < 2.2 && !game.reducedMotion) {
+      final area = Rect.fromLTWH(
+        parcel.start * 12.0,
+        parcel.top * 12.0,
+        parcel.width * 12.0,
+        parcel.height * 12.0,
+      );
+      final bounds = Rect.fromLTWH(
+        scene.left * 12.0 - 6,
+        scene.top * 12.0 - 6,
+        scene.width * 12.0 + 12,
+        scene.height * 12.0 + 12,
+      );
+      canvas.save();
+      canvas.clipPath(
+        Path.combine(
+          PathOperation.difference,
+          Path()..addRect(bounds),
+          Path()..addRect(area),
+        ),
+      );
+      canvas.drawImage(_sceneImage!, imageOrigin, paint);
+      canvas.restore();
+      canvas.save();
+      canvas.clipRect(area);
+      canvas.drawRect(area, Paint()..color = const Color(0xff162624));
+      for (var y = parcel.top; y < parcel.bottom; y++) {
+        for (var x = parcel.start; x < parcel.right; x++) {
+          final t =
+              ((game.parcelRevealAge -
+                          game.parcelRevealDelay(Cell(x, y), parcel)) /
+                      .65)
+                  .clamp(0.0, 1.0);
+          if (t == 0) continue;
+          final rise = 7 * (1 - t) * (1 - t);
+          canvas.drawImageRect(
+            _sceneImage!,
+            Rect.fromLTWH(
+              (x - scene.left) * 12.0 + 6,
+              (y - scene.top) * 12.0 + 6,
+              12,
+              12,
+            ),
+            Rect.fromLTWH(x * 12.0, y * 12.0 + rise, 12, 12),
+            paint..color = Color.fromRGBO(255, 255, 255, t),
+          );
+        }
+      }
+      canvas.restore();
+    } else {
+      canvas.drawImage(_sceneImage!, imageOrigin, paint);
+    }
     final visible = game.camera.visibleWorldRect.inflate(14);
+    if (scene.generation?.preset != EnvironmentPreset.caverns) {
+      for (final side in LandDirection.values.where(scene.canExpand)) {
+        final area = scene.adjoining(side, EnvironmentPreset.plains);
+        final rect = Rect.fromLTWH(
+          area.start * 12.0,
+          area.top * 12.0,
+          area.width * 12.0,
+          area.height * 12.0,
+        );
+        if (!visible.overlaps(rect)) continue;
+        canvas.drawRect(rect, Paint()..color = const Color(0xff172724));
+        canvas.drawRect(
+          rect.deflate(1),
+          Paint()
+            ..color = const Color(0xff9b9167)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = .5,
+        );
+        final label = expansionLabel(side, rect.width - 12);
+        label.paint(
+          canvas,
+          rect.center - Offset(label.width / 2, label.height / 2),
+        );
+      }
+    }
+    for (final find in game.region?.localFinds ?? <FrontierFind>[]) {
+      if (!find.visibleIn(scene)) continue;
+      final rect = Rect.fromLTWH(
+        find.cell.x * 12.0,
+        find.cell.y * 12.0,
+        12,
+        12,
+      );
+      if (!visible.overlaps(rect)) continue;
+      game.art[find.sprite]?.render(
+        canvas,
+        position: Vector2(rect.left, rect.top),
+        size: Vector2.all(12),
+        overridePaint: Paint()
+          ..filterQuality = FilterQuality.none
+          ..isAntiAlias = false
+          ..colorFilter = ColorFilter.mode(
+            find.kind == FrontierKind.treasure
+                ? const Color(0xffe4ca86)
+                : const Color(0xffb8b99a),
+            BlendMode.srcIn,
+          ),
+      );
+    }
+    drawVessels(canvas, visible);
     if (game.region != null &&
         game.region!.geography
             .neighbours(game.region!.activeId)
@@ -864,7 +1198,7 @@ class _LandscapeLayer extends Component {
       );
       frame(
         canvas,
-        'refuge-gate',
+        'cave-entrance',
         const Cell(1, 15),
         scene.activePaths.contains(const Cell(1, 15))
             ? const Color(0xffd2bb86)
@@ -878,13 +1212,13 @@ class _LandscapeLayer extends Component {
         ..strokeWidth = .25
         ..isAntiAlias = false;
       for (
-        var y = math.max(0, (visible.top / 12).floor());
-        y < math.min(scene.height, (visible.bottom / 12).ceil());
+        var y = math.max(scene.top, (visible.top / 12).floor());
+        y < math.min(scene.bottom, (visible.bottom / 12).ceil());
         y++
       ) {
         for (
-          var x = math.max(0, (visible.left / 12).floor());
-          x < math.min(scene.width, (visible.right / 12).ceil());
+          var x = math.max(scene.left, (visible.left / 12).floor());
+          x < math.min(scene.right, (visible.right / 12).ceil());
           x++
         ) {
           final cell = Cell(x, y),
@@ -959,6 +1293,7 @@ class _LandscapeLayer extends Component {
         game.residents.allVisible
             .where(
               (entry) =>
+                  (entry.$2 < 1 || game.residentOutside(entry.$1)) &&
                   visible.contains(Offset(entry.$1.x * 12, entry.$1.y * 12)),
             )
             .toList()
@@ -968,18 +1303,41 @@ class _LandscapeLayer extends Component {
                 .dy
                 .compareTo(game.actorPosition(b.$1).dy),
           );
-    var actor = 0;
+    final animals = outdoorAnimals(scene, visible).toList()
+      ..sort((a, b) => a.feet.dy.compareTo(b.feet.dy));
+    var actor = 0, animal = 0;
     final band = <(Resident, double)>[];
-    for (final c in _objects) {
-      if (!visible.overlaps(Rect.fromLTWH(c.x * 12.0, c.y * 12.0, 12, 12))) {
-        continue;
+    void actorsThrough(double depth) {
+      while (animal < animals.length && animals[animal].feet.dy <= depth) {
+        final pose = animals[animal++];
+        while (actor < people.length &&
+            game.actorPosition(people[actor].$1).dy <= pose.feet.dy) {
+          band.add(people[actor++]);
+        }
+        peopleBand(canvas, band);
+        band.clear();
+        animalSprite(canvas, pose);
       }
       while (actor < people.length &&
-          game.actorPosition(people[actor].$1).dy <= (c.y + 1) * 12) {
+          game.actorPosition(people[actor].$1).dy <= depth) {
         band.add(people[actor++]);
       }
       peopleBand(canvas, band);
       band.clear();
+    }
+
+    for (final c in _objects) {
+      if (parcel != null &&
+          parcel.contains(c.x, c.y) &&
+          game.parcelRevealAge < 2.2 &&
+          !game.reducedMotion &&
+          game.parcelRevealAge < game.parcelRevealDelay(c, parcel) + .65) {
+        continue;
+      }
+      if (!visible.overlaps(Rect.fromLTWH(c.x * 12.0, c.y * 12.0, 12, 12))) {
+        continue;
+      }
+      actorsThrough((c.y + 1) * 12.0);
       final l = scene.at(c);
       if (l.cottage != null) {
         cottage(canvas, scene, c, l.cottage!, bodyOnly: true);
@@ -991,7 +1349,7 @@ class _LandscapeLayer extends Component {
           [
                 EnvironmentPreset.pineUplands,
                 EnvironmentPreset.tundra,
-              ].contains(scene.generation?.preset)
+              ].contains(scene.biomeAt(c))
               ? 'spruce'
               : game.colony.season == Season.winter
               ? 'oak-winter'
@@ -1006,20 +1364,7 @@ class _LandscapeLayer extends Component {
       }
       buildingHistory(canvas, c, l);
     }
-    for (final v in game.colony.visits.values) {
-      if (v.actor.activity != Activity.socialising) continue;
-      final venue = scene.places[v.actor.destination];
-      if (venue != null) {
-        frame(
-          canvas,
-          v.role == VisitorRole.merchant ? 'visitor-bag' : 'visitor-torch',
-          venue,
-          const Color(0xffe1c794),
-        );
-      }
-    }
-    band.addAll(people.skip(actor));
-    peopleBand(canvas, band);
+    actorsThrough(double.infinity);
     if (stroke != null) {
       if (stroke.tool == Tool.bridge &&
           stroke.bridgeStart != null &&
@@ -1160,13 +1505,14 @@ class _LandscapeLayer extends Component {
         }
       }
     }
+    drawSleep(canvas, visible);
     final notice = game._notice;
     if (notice != null) {
       final text = TextPainter(
         text: TextSpan(
           text: notice.text,
           style: const TextStyle(
-            fontFamily: 'SourceCode',
+            fontFamily: 'BigBlue',
             fontSize: 3,
             color: Color(0xfff3d9a0),
           ),
@@ -1243,8 +1589,8 @@ class _LandscapeLayer extends Component {
         canvas.translate(0, shift);
         game.art['flame']?.render(
           canvas,
-          position: Vector2(x + 2, y - 4),
-          size: Vector2(8, 9),
+          position: Vector2(x, y - 4),
+          size: Vector2.all(12),
           overridePaint: Paint()
             ..filterQuality = FilterQuality.none
             ..isAntiAlias = false
@@ -1282,7 +1628,7 @@ class _LandscapeLayer extends Component {
   }
 
   final _atlasRects = List<Rect>.generate(
-    Appearance.renderBodies.length * 8,
+    (Appearance.renderBodies.length + WorkAppearance.poses.length) * 8,
     (i) => Rect.fromLTWH(
       i % 8 * 52.0,
       (i ~/ 8 + (i >= 32 ? 1 : 0)) * 52.0,
@@ -1297,10 +1643,11 @@ class _LandscapeLayer extends Component {
   void peopleBand(Canvas canvas, List<(Resident, double)> people) {
     final atlas = game.residentAtlas;
     if (people.isEmpty || atlas == null) return;
-    const scale = 9 / 48;
+    const scale = 12 / 48;
     final transforms = <RSTransform>[], rects = <Rect>[], colors = <Color>[];
     for (final (r, alpha) in people) {
       final pose = game.pose(r), feet = pose.feet;
+      final resolved = Appearance.resolveBody(r.bodyId);
       final color = alpha == 1
           ? const Color(0xffffffff)
           : Color.fromRGBO(255, 255, 255, alpha);
@@ -1309,9 +1656,10 @@ class _LandscapeLayer extends Component {
       );
       rects.add(const Rect.fromLTWH(0, 208, 26, 7));
       colors.add(color);
-      final body = Appearance.renderBodies.indexOf(
-        Appearance.resolveBody(r.bodyId),
-      );
+      final work = WorkAppearance.index(r, game.colony.world);
+      final body = work == null
+          ? Appearance.renderBodies.indexOf(resolved)
+          : Appearance.renderBodies.length + work;
       final index =
           (body * 4 + r.palette.clamp(0, 3)) * 2 + (pose.facing < 0 ? 1 : 0);
       transforms.add(
@@ -1394,7 +1742,7 @@ class _LandscapeLayer extends Component {
           Paint()..color = gold,
         );
       }
-      if (game.colony.kind(r.workId) == Place.workshop) {
+      if (game.colony.kind(r.workId)?.craftsWares == true) {
         canvas.drawRect(
           Rect.fromLTWH(3, -3 + pose.gesture, 2, .8),
           Paint()..color = const Color(0xffb5c8bf),
@@ -1435,6 +1783,10 @@ class _LandscapeLayer extends Component {
   @override
   void onRemove() {
     _sceneImage?.dispose();
+    for (final (_, label) in _expansionLabels.values) {
+      label.dispose();
+    }
+    _expansionLabels.clear();
     super.onRemove();
   }
 }

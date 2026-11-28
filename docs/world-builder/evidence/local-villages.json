@@ -1,0 +1,135 @@
+{
+  "date": "2026-11-22",
+  "timezone": "Asia/Singapore",
+  "branch": "codex/clickable-interiors",
+  "request": [
+    "physical villages on expanded local map",
+    "road connections and ordinary resident travel between communities",
+    "clickable village houses and live resident inspection",
+    "native-scale sprites",
+    "varied organic layouts",
+    "Survival and Creative verification"
+  ],
+  "implementation": {
+    "layouts": [
+      "Meandering lane",
+      "Crescent green",
+      "Forked lanes",
+      "Courtyard loop",
+      "Staggered lane",
+      "Offset crossroads",
+      "Twin greens",
+      "Crooked ribbon"
+    ],
+    "variation": "Seeded rotation/reflection, terrain-aware clearing, staggered plots, 4–6 homes, housing variants and stable colours. Foundations are reserved only in new unseen terrain; original town tiles remain unchanged.",
+    "actors": "Actual home-owned Colony residents. Local roots support initially isolated lanes; route-finite job/social planning uses continuous built roads after joining. Actual village-to-village employment is exercised in both modes.",
+    "economy": "Same owning town simulation and treasury; no second town or regional grant is created. Ordinary dirt roads remain free. Land purchases retain 40,60,90,135... coin prices and Survival development gates; Creative bypasses those gates and charges.",
+    "growth": "A village with less than six homes may add one house/day after its households earn three coins. Reserved plot, funds, no active incident, and history compatibility required; ordinary house cost in Survival, free Creative. Road connection alone retains growth; local structure edits/relocation take over.",
+    "compatibility": "Optional local arrival roots and local village metadata in frontier v2 on regional schema7. Frontier v1 remains readable. Previously contacted regional villages retain maps/people/progress; old unmet markers convert only when a safe untouched clearing is available. Player Undo/Redo keeps generated villages and autonomous growth permanent.",
+    "nativeScale": "Existing 12 × 12 native world sprites; distinct building/road cells, no new crop or miniature overlay. Existing integer-scale live interiors are reused."
+  },
+  "verification": {
+    "tests": {
+      "command": "flutter test --no-pub --concurrency=2 --reporter expanded",
+      "passed": 339,
+      "duration": "4m51s",
+      "coverage": [
+        "both play modes",
+        "8 connected layout families",
+        "32 seed cases over biomes/directions",
+        "unaltered original town tiles",
+        "isolated real work and arrivals",
+        "road-gated contact and once-only encounter rewards",
+        "actual cross-community commuting",
+        "multiple local villages and actual cross-village work in both modes",
+        "native house InteriorTarget identity",
+        "exact deterministic continuation",
+        "legacy regional villages retained and old marker conversion",
+        "permanent generated houses/roots/autonomous growth through player Undo/Redo",
+        "root repair and malformed record rejection"
+      ]
+    },
+    "analysis": "flutter analyze --no-pub: no issues",
+    "format": "dart format --output=none --set-exit-if-changed lib test tool/frontier_fixture.dart tool/local_village_fixture.dart: 86 files, 0 changed",
+    "release": "make settlement-build FLUTTER_BIN=/var/tmp/roag-goal09-tools/sdk/flutter/bin/flutter:passed;normal Sudo-disabled release",
+    "assets": "125 source crops and 21 actor bodies × 4 palettes, manifest and unmodified font verified",
+    "storage": "All nine codec checks passed",
+    "fixtures": "Both disposable authored fixture generators passed. Browser contexts use explicitly authored/funded saves; no personal browser profile is accessed.",
+    "browser": {
+      "engine": "Local Chromium via pinned Playwright",
+      "modes": [
+        "Survival",
+        "Creative"
+      ],
+      "viewports": [
+        "1320x940",
+        "800x640"
+      ],
+      "passed": [
+        "real Survival paid/Creative free land purchase creates actual houses and residents on same active map; original tiles unchanged",
+        "local productive work before road connection",
+        "click actual village house and read actual occupant;Escape retains paused checkpoint",
+        "build physical path from original town to village,unchanged free-road price,keep autonomous growth",
+        "Meet village keeps same active town and no extra regional town",
+        "actual village resident works at original town workshop after walking across real connection",
+        "inspect commuter home and Find resident locates actual worker",
+        "exact parsed checkpoint reload",
+        "narrow native-cell house view and Escape",
+        "two discovered physical villages joined by roads on same map;unique house identities",
+        "all8 layout previews;native scale,colours,separate cells reviewed",
+        "no page errors or failing HTTP responses",
+        "Editing a local village house takes over future building; Undo restores generated households, preserves management and reloads exactly in both modes"
+      ]
+    },
+    "retries": "An earlier serial full-suite process ended with SIGTERM; complete final concurrency2 run passed339. Browser harness retries corrected a timed celebration button click and an incorrect expectation that ordinary dirt roads cost coins; final paid/free assertions match game rules. Commuter screenshot selection was tightened to the actual cross-town workshop employee.",
+    "diff": "git diff --check passed; no README edits",
+    "reproduce": [
+      "flutter test --no-pub --concurrency=2 --reporter expanded",
+      "flutter test --no-pub tool/local_village_fixture.dart --reporter expanded",
+      "NODE_PATH=/var/tmp/roag-goal09-tools/node_modules node tool/local_village_browser.cjs Survival Creative gallery",
+      "flutter test --no-pub tool/frontier_fixture.dart --reporter expanded",
+      "TAKEOVER_ONLY=1 NODE_PATH=/var/tmp/roag-goal09-tools/node_modules node tool/frontier_browser.cjs Survival Creative"
+    ]
+  },
+  "limitations": [
+    "Bounded local growth to six homes; independent factions,diplomacy and city planning remain future work",
+    "Older already-contacted regional villages are deliberately preserved as separate maps; purchased land is not regenerated",
+    "An old unmet marker without a safe clearing/history footprint gives a clear UI explanation instead of overwriting construction",
+    "Initial gameplay balance still needs a human pacing playtest",
+    "Chromium desktop automation and narrow layouts tested;Safari,Firefox,touch and audible playback are not verified by this pass",
+    "No public deployment or commit made; prior uncommitted work retained"
+  ],
+  "artifacts": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-local-villages",
+  "previewSha256": {
+    "Creative-commuter-at-work.png": "a014b54f850d4aed39e1f0e220f10669d09a4c6dd75c33a8d79b92dcd35bd3eb",
+    "Creative-commuter-house.png": "4c44d09484cc4069e06d6d6795dc3a35c3e54c8980516941fa67a4faf1bfdd1f",
+    "Creative-connected-village.png": "b6158c0116b6b77b9dc092605d11129afc7466860a858c0278c402e8dbcc6b37",
+    "Creative-isolated-village.png": "71fa8d0861caf059c54424ee3c3b9dddc64d77d73d8ad4d50d2b06730a45d528",
+    "Creative-local-house.png": "d5ac3f392fe0f6d8e6885ddbce40e33dacf1c1b6ce3caf49d4597466171b65e0",
+    "Creative-narrow-house.png": "32f34670b6013155d3c2383d6690ccb4e29f54dea1deffa027ed550adfc7c9c4",
+    "Creative-parcel-reveal.png": "88a342cb164dec0b7d0c347df8cb7e451828222d9482a0b6c9085861cb70941f",
+    "Creative-purchased-local.png": "28150b93b94ab08a6eaf76c5a945dae307c1b82e92b63d372abb6de14f6c39ee",
+    "Creative-shared-road-travel.png": "a321bd7fdcfea723234e426a83627ea2e17ac99a12dfe641e78cfc43cadcdb6a",
+    "Creative-two-connected-villages.png": "2cd9e42cba6d01f2432b50b86bd57c5195c2979386dff8476297fb96e7421bf0",
+    "Survival-commuter-at-work.png": "e7a702ee8168d7106a05755f9675de03995193077a1b934ce43322249c593e1f",
+    "Survival-commuter-house.png": "853931e9594a7bbf4e69cd10df63eddc891019dbf5912276f1a83cef1abd16cf",
+    "Survival-connected-village.png": "2eb98a02bae0dee09fe4ecc667f620bd3876b616f40227bfb2b332689b185a68",
+    "Survival-isolated-village.png": "5d42cb6178f06607713522892c634ad7922e225d46dae6d0a92ad809f125ba4a",
+    "Survival-local-house.png": "10569ea98665a29a1d2d01355cc2ec6085109650515066160563078946d68a8f",
+    "Survival-narrow-house.png": "b1b9e323121ae3429bed257507c2a3a444bfd864d1c5991439ada56b91623a5f",
+    "Survival-parcel-reveal.png": "348d90b9baae4103b4ceafb0880a792923aa0e561fd90c21ab684a1daf65aa3e",
+    "Survival-purchased-local.png": "52a227383f44b3227a8e0cf6c54ad170d46bc45a3f41c128c63022b52f9a9b2a",
+    "Survival-shared-road-travel.png": "7cefbd6fe633ca3b10827319c4871b761ab5c75d1ec051be703ef97d89f03138",
+    "Survival-two-connected-villages.png": "0918be24a74daf78f571196d8677a787dc94f007219504f0e3cfc3d191bc0732",
+    "eight-layouts.png": "58a36741e4a4ee7c5bc29e492b97585660187f7483c440f323623144465356f6",
+    "gallery-layout-1.png": "0c164aabc84982ef93824bc5b3822b8aebe9398454150d9099d5796528921710",
+    "gallery-layout-2.png": "e2fa8729ddd458a9e4e9832e2a039bf5fd76bfaac60e37c1787e229708e998ca",
+    "gallery-layout-3.png": "0f1a96d87d9515a33e34fd4bbaf2d8601cb9a271520e1b9ff4f9f457f0bdc916",
+    "gallery-layout-4.png": "5ddd8ae9a7640c760f6731788aeeb415f66ba66540f160a8684a59fcdc297443",
+    "gallery-layout-5.png": "2fba3400d0a98106507b6dfd17f3383b9764c50e318285b0f3d4320e23a83996",
+    "gallery-layout-6.png": "68d21f7dbd41faa073a9f9ad6f4f612949ff2ae88c78d32fa022619379a4b20e",
+    "gallery-layout-7.png": "9aceba06e619979016851ce1514dbf3f42d7a85102eeeb55a5281898be8d629e",
+    "gallery-layout-8.png": "79846d4494c0bec79f0b556edf133ef7c769a9f2e49d938519f95b3f62aaf9ab"
+  },
+  "bundleSha256": "ecaebb43abe14e79914cd5a883a00b3b9572ff4fb89043728ff5e4ee7b105b3d"
+}

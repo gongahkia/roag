@@ -26,8 +26,150 @@ FRAMES = {
     'water': (12, 1), 'boulder': (13, 4),
     'bridge-h': (40, 11), 'bridge-v': (40, 10),
     'workshop': (33, 5), 'market': (33, 4), 'hall': (33, 2),
+    'court-well': (25, 31), 'court-table': (36, 6), 'court-stool': (36, 5),
+    'court-shrub': (10, 4), 'yard-kennel': (24, 9), 'yard-dog': (14, 0),
+    'yard-fence': (40, 8), 'yard-gate': (40, 4), 'yard-goat': (16, 10),
+    'yard-pig': (16, 2), 'yard-fork': (31, 9), 'yard-nest': (24, 8),
+    'yard-chicken': (16, 7),
+    'plot-wheat': (24, 0), 'plot-corn': (24, 1), 'plot-cabbage': (24, 7),
+    'plot-greens': (24, 6), 'plot-scarecrow': (24, 4), 'plot-watering-can': (31, 12),
+    'plot-wheelbarrow': (31, 13), 'plot-button-mushroom': (10, 3),
+    'hive-bee': (15, 3), 'forge-anvil': (25, 28), 'forge-boiler': (25, 26),
+    'forge-tongs': (31, 2),
+    'yard-gravel': (13, 5), 'yard-horse': (16, 0), 'yard-llama': (14, 5),
+    'cottage2': (1, 30), 'cottage3': (1, 37), 'cottage4': (33, 6),
+    'row-house-left': (1, 28), 'row-house-right': (1, 29),
+    'town-silhouette': (2, 29), 'fountain-square': (40, 20),
+    'gate-arch': (3, 28), 'gate-sign': (20, 30), 'music-bellhouse': (3, 29),
+    'music-harp': (31, 15), 'music-flute': (31, 17), 'music-table': (36, 19),
+    'reading-hearth': (42, 1), 'reading-bookcase': (36, 2), 'reading-lantern': (42, 5),
+    'fishing-rod': (31, 3), 'shore-crab': (14, 7), 'shore-waterlily': (9, 2),
+    'shore-cane': (9, 6), 'shore-willow': (8, 2), 'sea-surface': (41, 9),
+    'shore-bend': (41, 0), 'shore-corner': (41, 8), 'wharf-deck': (40, 12),
+    'fishing-skiff': (40, 17), 'sailing-ship': (40, 15), 'ship-helm': (40, 14),
+    'ship-mast': (40, 16), 'arctic-ground': (34, 8), 'glacier': (34, 9),
+    'swamp-ground': (34, 11), 'cave-entrance': (3, 30), 'ruin-column': (3, 27),
+    'habitat-duck': (16, 9), 'habitat-rooster': (16, 8), 'habitat-young-rabbit': (16, 4),
+    'habitat-cow': (16, 1), 'habitat-hawk': (14, 6), 'habitat-butterfly': (15, 1),
+    'habitat-snail': (15, 6), 'habitat-beetle': (15, 8), 'habitat-hippo': (14, 4),
+    'habitat-palm-a': (8, 5), 'habitat-palm-b': (8, 6), 'habitat-cactus': (9, 0),
+    'habitat-grass-a': (9, 3), 'habitat-grass-c': (9, 5), 'habitat-grass-b': (9, 4),
+    'habitat-poplar': (8, 4), 'habitat-tree': (8, 0), 'habitat-leafy-shoot': (9, 11),
+    'habitat-clover': (9, 14), 'habitat-forked-shoot': (9, 10),
+    'cottage5': (1, 26),
+    'cottage6': (1, 27),
+    'civic-forum': (2, 36),
+    'civic-archive': (2, 38),
+    'civic-chapel': (2, 30),
+    'civic-dome': (2, 31),
+    'civic-stepped': (2, 40),
+    'civic-tiered': (2, 39),
+    'civic-palace': (2, 32),
+    'civic-citadel': (2, 28),
+    'civic-column': (3, 26),
+    'civic-gate': (3, 31),
+    'civic-cross-chapel': (25, 32),
+    'civic-star-chapel': (25, 33),
+    'civic-memorial': (25, 34),
+    'civic-bell': (25, 36),
+    'civic-torch': (42, 4),
+    'civic-ladder': (40, 0),
+    'civic-hatch': (40, 2),
+    'ferry-hull': (40, 18),
+    'ferry-anchor': (40, 19),
+    'ferry-barrel': (36, 12),
+    'ferry-crate': (36, 9),
+    'coast-rdl': (41, 1),
+    'coast-url': (41, 7),
+    'coast-udl': (41, 5),
+    'coast-wave': (41, 4),
+    'coast-urd': (41, 3),
+    'coast-ur': (41, 6),
+    'coast-dl': (41, 2),
+    'ferry-landing': (40, 13),
+    'weaver-house': (1, 33), 'carpenter-shop': (2, 37),
+    'craft-loom': (20, 33), 'craft-mannequin': (20, 31), 'craft-shears': (31, 6),
+    'craft-saw': (31, 11), 'craft-hammer': (31, 5), 'craft-nails': (31, 4),
+    'craft-chimney': (25, 30), 'craft-broom': (31, 10), 'craft-hoe': (31, 7),
+    'craft-rake': (31, 8), 'craft-sign': (20, 28), 'craft-hanging-sign': (20, 29),
+    'craft-shovel': (31, 0), 'craft-pickaxe': (31, 1),
+    'room-double-bed': (36, 1), 'room-cabinet': (36, 4), 'room-closet': (36, 13),
+    'room-chair-a': (36, 16), 'room-chair-b': (36, 17), 'room-pantry': (36, 7),
+    'room-bookcase': (36, 3), 'room-crate-a': (36, 8), 'room-crate-b': (36, 10),
+    'room-basket': (36, 20), 'room-cooking-fire': (42, 2), 'room-goblet': (25, 37),
+    'room-sofa-left': (36, 21), 'room-sofa-right': (36, 23),
+    'room-sofa-middle': (36, 22), 'room-candle': (42, 7),
+    'interior-floor': (5, 3), 'interior-wall': (4, 0), 'interior-window': (4, 4),
+    'interior-door': (1, 8), 'interior-bed': (36, 0), 'interior-chest': (19, 26),
+    'interior-barrel': (36, 11), 'interior-rope': (48, 7), 'interior-stairs': (0, 23),
+    'round3-scroll': (14, 26),
+    'round3-written-scroll': (14, 27),
+    'round3-calendar': (20, 61),
+    'round3-flower-sign': (15, 26),
+    'round3-small-table': (35, 18),
+    'round3-padded-chair': (36, 14),
+    'round3-stepped-back-chair': (36, 15),
+    'round3-guitar': (31, 16),
+    'round3-balalaika': (31, 18),
+    'round3-candelabrum': (23, 36),
+    'round3-hanging-light': (23, 37),
+    'round3-furnished-table': (35, 16),
+    'round3-fork': (21, 5),
+    'round3-plate': (21, 7),
+    'round3-open-chest': (19, 27),
+    'round3-full-chest': (19, 28),
+    'round3-mug': (21, 0),
+    'round3-bowl': (21, 1),
+    'round3-bottle': (21, 2),
+    'round3-teapot': (21, 13),
+    'round3-cooking-pot': (21, 16),
+    'produce-mushroom': (17, 0),
+    'produce-carrot': (17, 2),
+    'produce-apple': (17, 3),
+    'produce-cherries': (17, 6),
+    'produce-pumpkin': (17, 10),
+    'produce-pear': (17, 17),
+    'produce-cabbage': (18, 9),
+    'produce-strawberry': (17, 24),
+    'habitat-wild-grass': (9, 8),
+    'habitat-paired-shoots': (9, 7),
+    'habitat-flowering-sprig': (9, 12),
+    'habitat-broad-leaf': (9, 19),
+    'habitat-rounded-shrub': (9, 18),
+    'habitat-bent-tree': (9, 17),
+    'habitat-leafy-flower': (27, 30),
+    'habitat-tall-conifer': (9, 16),
+    'habitat-slender-conifer': (9, 15),
+    'habitat-young-plant': (27, 31),
+    'habitat-red-flower': (27, 34),
+    'habitat-violet-flower': (27, 33),
+    'habitat-mouse': (14, 3),
+    'habitat-dolphin-fish': (14, 15),
+    'habitat-turkey': (16, 5),
+    'habitat-elephant': (14, 9),
+    'habitat-blue-aquatic': (14, 10),
+    'habitat-spiny-visitor': (14, 11),
+    'habitat-lizard': (14, 13),
+    'habitat-hornet': (15, 4),
+    'habitat-butterfly-rose': (15, 7),
+    'habitat-butterfly-blue': (15, 15),
+    'stall-pottery': (47, 1),
+    'stall-leather': (47, 0),
+    'stall-tools': (47, 2),
+    'stall-knife': (31, 14),
+    'stall-hide': (23, 2),
+    'stall-urn': (47, 3),
+    'stall-bucket': (47, 7),
+    'stall-pot': (47, 4),
+    'landmark-pyramid': (2, 33),
+    'landmark-pavilion': (2, 34),
+    'landmark-terrace': (2, 35),
+    'landmark-fortified-gate': (2, 41),
+    'landmark-retreat': (39, 6),
     **{f'road{i}': (11, i) for i in range(13)},
 }
+
+WORK_POSES = {'work-hammer': 105, 'work-pick': 106, 'work-spade': 109, 'work-broom': 110, 'work-fork': 111, 'work-vessel': 112, 'work-container': 113, 'work-short-tool': 114, 'work-axe': 117, 'work-rod': 118, 'work-blade': 107}
 
 ICONS = ('hammer', 'grid', 'clear', 'coin')
 
@@ -41,9 +183,9 @@ PALETTES = {
 }
 
 
-def resident_crop(png, body, palette):
+def resident_crop(png, body, palette, col=104):
     row = BODIES[body]
-    rect = [1353, 1 + row * 13, 12, 12]
+    rect = [1 + col * 13, 1 + row * 13, 12, 12]
     rgba = bytearray(png.crop(rect))
     peak = max(rgba[i] for i in range(0, len(rgba), 4))
     coat, skin, trousers, hair = [bytes.fromhex(c) for c in PALETTES[palette]]
@@ -86,12 +228,43 @@ INCIDENT_COLORS = {'rabbit-body-v1': ('bbb59b','a8b9a0','c8b38c','b3b3ad')}
 ECOLOGY_BODIES = {'stonefolk-body-v1': (13,104), 'rootkin-body-v1': (27,104), 'cat-body-v1': (14,1), 'bat-body-v1': (14,8)}
 ECOLOGY_COLORS = {'stonefolk-body-v1': ('a3b6bf','b3bab1','c1afa1','b2a7c3'), 'rootkin-body-v1': ('9fb77d','8fb19c','b3ad70','9baf84'), 'cat-body-v1': ('c6b49b','b3c0a4','c69c82','b9b4ad'), 'bat-body-v1': ('9ca5ba','90aaa9','b19b94','a99bb5')}
 
+CULTURE_BODIES = {
+    'wayfarer-body-v1': (21, 104), 'lanternfolk-body-v1': (26, 104),
+    'bellkin-body-v1': (22, 104), 'guide-body-v1': (17, 104),
+    'librarian-body-v1': (24, 104), 'musician-body-v1': (16, 104),
+    'marsh-snake-body-v1': (14, 2), 'cave-spider-body-v1': (15, 2),
+}
+CULTURE_COLORS = {
+    'wayfarer-body-v1': ('ecd095','c6c98a','dfa379','cab9de'),
+    'lanternfolk-body-v1': ('eee2bc','c4e0d8','e7c5ab','d0c6eb'),
+    'bellkin-body-v1': ('dab886','8fc6b1','e2a786','c7abda'),
+    'guide-body-v1': ('ccb07e','90c4bb','dba68e','b1b3dd'),
+    'librarian-body-v1': ('f0d699','8dc6ba','d89e8c','cbb8eb'),
+    'musician-body-v1': ('e3ba8f','8ec9ac','ebaa90','dcaff1'),
+    'marsh-snake-body-v1': ('bfc193','a7bd89','d0a082','b2a8c7'),
+    'cave-spider-body-v1': ('c6a691','9cb3aa','ca917e','b9a3cc'),
+}
+HABITAT_BODIES = {
+    'hearthling-body-v1': (15,104), 'mossling-body-v1': (4,104),
+    'glenfolk-body-v1': (9,104), 'reedkin-body-v1': (7,104),
+    'claykin-body-v1': (5,104), 'burrowfolk-body-v1': (8,104),
+    'thistlefolk-body-v1': (28,104), 'ironbound-body-v1': (23,104),
+}
+HABITAT_COLORS = {name: colors for name, colors in zip(HABITAT_BODIES, [
+    ('d2b589','93bea4','d79a82','c5afd1'), ('a5c685','8db5a2','c6b080','a6bad0'),
+    ('b8c990','8ebf9c','c9a585','b9acd2'), ('9cc5c2','90bdbb','c9a3a0','b2b4d4'),
+    ('d5ac87','94bca6','d29b85','bea9d1'), ('aac38c','88bda1','c8aa85','b0accd'),
+    ('c2a3ca','97bdb8','c99bb3','bba8dc'), ('bdc7c6','96b4bf','c1a69c','adaec9'),
+])}
+EXTRA_BODIES = {**LIVING_BODIES, **INCIDENT_BODIES, **ECOLOGY_BODIES, **CULTURE_BODIES, **HABITAT_BODIES}
+EXTRA_COLORS = {**LIVING_COLORS, **INCIDENT_COLORS, **ECOLOGY_COLORS, **CULTURE_COLORS, **HABITAT_COLORS}
+
 def living_crop(png, body, palette):
-    row, col = {**LIVING_BODIES,**INCIDENT_BODIES,**ECOLOGY_BODIES}[body]
+    row, col = EXTRA_BODIES[body]
     rect = [1+col*13, 1+row*13, 12, 12]
     rgba = bytearray(png.crop(rect))
     peak = max(max(rgba[i:i+3]) for i in range(0,len(rgba),4))
-    color = bytes.fromhex({**LIVING_COLORS,**INCIDENT_COLORS,**ECOLOGY_COLORS}[body][list(PALETTES).index(palette)])
+    color = bytes.fromhex(EXTRA_COLORS[body][list(PALETTES).index(palette)])
     for i in range(0,len(rgba),4):
         value=max(rgba[i:i+3])
         if value<=8: rgba[i+3]=0
@@ -99,14 +272,17 @@ def living_crop(png, body, palette):
     return rect, rgba
 
 
-def resident_atlas(png, living=False, incidents=False, ecology=False):
+def resident_atlas(png, living=False, incidents=False, ecology=False, culture=False):
     # bake the existing four-direction outline at 4x; original colour pixels stay intact.
-    cell, width, height = 52, 416, 728 if ecology else 520 if incidents else 468 if living else 260
+    bodies = [*BODIES, *(LIVING_BODIES if living else {}), *(INCIDENT_BODIES if incidents else {}),
+              *(ECOLOGY_BODIES if ecology else {}), *(CULTURE_BODIES if culture else {}), *(HABITAT_BODIES if culture else {}), *(WORK_POSES if culture else {})]
+    cell, width, height = 52, 416, (len(bodies) + 1) * 52
     atlas = bytearray(width * height * 4)
     frames = []
-    for body in [*BODIES, *(LIVING_BODIES if living else {}), *(INCIDENT_BODIES if incidents else {}), *(ECOLOGY_BODIES if ecology else {})]:
+    for body in bodies:
         for palette in PALETTES:
-            _, rgba = living_crop(png, body, palette) if body in LIVING_BODIES or body in INCIDENT_BODIES or body in ECOLOGY_BODIES else resident_crop(png, body, palette)
+            _, rgba = (resident_crop(png, 'plain-v1', palette, WORK_POSES[body]) if body in WORK_POSES else
+                       living_crop(png, body, palette) if body in EXTRA_BODIES else resident_crop(png, body, palette))
             for mirrored in [False, True]:
                 index = len(frames)
                 ox, oy = index % 8 * cell, (index // 8 + (1 if index >= 32 else 0)) * cell
@@ -133,8 +309,8 @@ def resident_atlas(png, living=False, incidents=False, ecology=False):
                 at=((208+y)*width+x)*4
                 atlas[at:at+4]=bytes.fromhex('17291fbf')
     data=encode_rgba_png(width,height,atlas)
-    return data, {'file':'images/ecology-actors-atlas.png' if ecology else 'images/incident-actors-atlas.png' if incidents else 'images/world-actors-atlas.png' if living else 'images/resident-atlas.png','sha256':hashlib.sha256(data).hexdigest(),
-                  'cell':[52,52],'feet':[26,50],'world_scale':9/48,
+    return data, {'file':'images/culture-actors-atlas.png' if culture else 'images/ecology-actors-atlas.png' if ecology else 'images/incident-actors-atlas.png' if incidents else 'images/world-actors-atlas.png' if living else 'images/resident-atlas.png','sha256':hashlib.sha256(data).hexdigest(),
+                  'cell':[52,52],'feet':[26,50],'world_scale':(12 if culture else 9)/48,
                   'frames':frames,'shadow':[0,208,26,7],
                   'treatment':'4x nearest-neighbour copies of the same source/palette; two-pixel outline; explicit mirrored copies; procedural shadow'}
 
@@ -166,7 +342,7 @@ def products():
                 'id': f'urizen-onebit-r{row:02d}-c104', 'source': SOURCE,
                 'rect': rect, 'file': f'images/{name}.png',
                 'body': body, 'palette': palette, 'feet': [6, 12],
-                'render_size': [9, 9], 'animation': 'static; procedural presentation',
+                'render_size': [12, 12], 'animation': 'static; procedural presentation',
                 'treatment': 'black-key alpha; semantic hair/skin/coat/trousers palette; original holes and luminance retained',
                 'sha256': hashlib.sha256(data).hexdigest(),
             }
@@ -174,7 +350,7 @@ def products():
                 mask = bytes(rgba[3::4])
                 assert mask not in masks, 'cast contains duplicate silhouettes'
                 masks.add(mask)
-    for body in {**LIVING_BODIES,**INCIDENT_BODIES,**ECOLOGY_BODIES}:
+    for body in EXTRA_BODIES:
         for palette in PALETTES:
             rect, rgba = living_crop(png, body, palette)
             if palette == 'cream':
@@ -184,11 +360,22 @@ def products():
             name=f'person-{body}-{palette}'
             data=encode_rgba_png(12,12,rgba)
             output[f'assets/images/{name}.png']=data
-            row,col={**LIVING_BODIES,**INCIDENT_BODIES,**ECOLOGY_BODIES}[body]
+            row,col=EXTRA_BODIES[body]
             frames[name]={'id':f'urizen-onebit-r{row:02d}-c{col:03d}', 'source':SOURCE,
                           'rect':rect,'file':f'images/{name}.png','body':body,'palette':palette,
                           'treatment':'source silhouette and luminance retained; semantic living-world palette; static source drawing',
                           'sha256':hashlib.sha256(data).hexdigest()}
+    for pose, col in WORK_POSES.items():
+        for palette in PALETTES:
+            rect, rgba = resident_crop(png, 'plain-v1', palette, col)
+            name = f'{pose}-{palette}'
+            data = encode_rgba_png(12, 12, rgba)
+            output[f'assets/images/{name}.png'] = data
+            frames[name] = {'id': f'urizen-onebit-r00-c{col:03d}', 'source': SOURCE,
+                            'rect': rect, 'file': f'images/{name}.png', 'body': 'plain-v1',
+                            'pose': pose, 'palette': palette, 'render_size': [12, 12],
+                            'treatment': 'same semantic resident palette; static work stance, not a new resident identity or animation strip',
+                            'sha256': hashlib.sha256(data).hexdigest()}
     for name in ICONS:
         path = f'assets/godot-node-icons/white/icon_{name}.png'
         image = Png(ROOT / path)
@@ -215,6 +402,10 @@ def products():
     atlas, definition=resident_atlas(png,living=True,incidents=True,ecology=True)
     output['assets/images/ecology-actors-atlas.png']=atlas
     manifest['ecology_atlas']=definition
+    atlas, definition=resident_atlas(png,living=True,incidents=True,ecology=True,culture=True)
+    output['assets/images/culture-actors-atlas.png']=atlas
+    manifest['culture_atlas']=definition
+    manifest['work_poses']={'body':'plain-v1','order':list(WORK_POSES),'columns':list(WORK_POSES.values()), 'presentation_only':True}
     manifest['ecology']={'version':1, 'peoples':{'stonefolk-v1':['stonefolk-body-v1'],'rootkin-v1':['rootkin-body-v1']}, 'casting':{'stonefolk':'r13-c104 angular grey figure; authored stone people, no publisher species assertion','rootkin':'r27-c104 branch-crowned green figure; authored plant people, no publisher species assertion','cat':'publisher-labelled cat','bat':'publisher-labelled bat','mushroom':'publisher-labelled toadstool'},'source_animation':'none; existing procedural travel only'}
     manifest['preparedness']={'version':1,'casts':{'firehouse':'factory pictogram, game casting','watchpost':'stockade tower','refuge':'granary canopy plus stockade gate composition','inn':'household miniature, game casting','wildlife':'publisher-labelled rabbit','fire':'static bonfire drawing; procedural intensity, no claimed source animation'},'footprints':{'firehouse':[1,1],'watchpost':[1,1],'refuge':[1,1],'inn':[1,1]}}
     manifest['living_world']={
@@ -222,14 +413,16 @@ def products():
         'peoples':{'human-v1':list(BODIES),'imp-v1':['imp-body-v1'],'djinn-v1':['djinn-body-v1']},
         'visitors':{'merchant-v1':'merchant-body-v1','storyteller-v1':'storyteller-body-v1'},
         'entities':'permanent residents retain cottage ownership; visitors are separate temporary actors',
-        'composites':{'winter-tree':'oak-winter is a source dead-tree drawing cast as bare winter branches; terrain stays forest',
-                      'merchant-stop':'visitor-bag appears only during actual Market activity',
-                      'story-circle':'visitor-torch appears only during actual storytelling'},
+        'presentation':{'winter-tree':'oak-winter is a source dead-tree drawing cast as bare winter branches; terrain stays forest',
+                        'merchant-pack':'visitor-bag is shown in the merchant inspector',
+                        'story-circle':'visitor-torch is shown in the storyteller inspector'},
         'animation':'no source animation order verified; existing procedural travel and gestures only',
     }
     output['assets/manifest.json'] = (json.dumps(manifest, indent=2)+'\n').encode()
     output['assets/SourceCodePro-Regular.otf'] = (ROOT/'assets/fonts/SourceCodePro-Regular.otf').read_bytes()
     output['assets/LICENSE-SourceCodePro.md'] = (ROOT/'assets/fonts/LICENSE-SourceCodePro.md').read_bytes()
+    output['assets/BigBlue_TerminalPlus.ttf'] = (ROOT/'assets/fonts/BigBlue_TerminalPlus.ttf').read_bytes()
+    output['assets/LICENSE-BigBlue-Terminal.txt'] = (ROOT/'assets/fonts/LICENSE-BigBlue-Terminal.txt').read_bytes()
     return output
 
 
@@ -243,4 +436,4 @@ if __name__ == '__main__':
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
-    print(f'Verified {len(FRAMES)+len(ICONS)} source crops and {len(BODIES) + len(LIVING_BODIES) + len(INCIDENT_BODIES) + len(ECOLOGY_BODIES)} actor bodies × {len(PALETTES)} palettes, manifest and unmodified font.' if check else 'Exported small settlement asset set.')
+    print(f'Verified {len(FRAMES)+len(ICONS)} source crops and {len(BODIES) + len(EXTRA_BODIES)} actor bodies and {len(WORK_POSES)} work stances × {len(PALETTES)} palettes, manifest and unmodified font.' if check else 'Exported small settlement asset set.')

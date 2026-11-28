@@ -1,0 +1,125 @@
+{
+  "date": "2026-11-23",
+  "scope": "Second Round 3 batch: 22 sprites, comprising 12 plants and 10 animal forms. Three regional terrain icons remain with geography content.",
+  "acceptedCount": 146,
+  "implementedCount": 43,
+  "remainingCount": 103,
+  "legacyReplays": {
+    "ticksPerMode": 1200,
+    "dt": 0.05,
+    "exactEncodedStateMatches": {
+      "survival": "1831b8695f9211f27641bd44febd174dc4fa04fe7ca7a5f41c860b3b52e59c67",
+      "creative": "fdec3a03ef18ccbe4c574f4ff486eec01c3c657e69c3846a1203a5adf81e00da"
+    },
+    "plantIdentities": "1000 sampled existing assignments match the old family arrays; no old family array extended."
+  },
+  "model": "404 full-suite tests pass, including six new tests: 22 bindings and loader membership; stable old/new plant forms; Survival/Creative prices, Undo/Redo, relocation and exact reload; real staff and habitat prerequisites; aquatic positions; new observation codec and matched 200-tick continuation; resident identity preservation; disconnection stops earnings/visits; winter restrictions.",
+  "browser": {
+    "Survival": {
+      "mode": "Survival",
+      "passed": true,
+      "errors": [],
+      "observed": [
+        "blue-aquatic",
+        "duck",
+        "hornet",
+        "mouse"
+      ],
+      "available": [
+        "Young rabbit",
+        "Hawk",
+        "Winged pollinator",
+        "Compost beetle",
+        "Lizard",
+        "Mouse",
+        "Hornet",
+        "Blue butterfly",
+        "Spiny woodland visitor",
+        "Rose butterfly",
+        "Cow",
+        "Rooster",
+        "Turkey",
+        "Garden snail",
+        "Duck",
+        "Blue aquatic visitor",
+        "Hippo",
+        "Elephant",
+        "Dolphin / fish"
+      ]
+    },
+    "Creative": {
+      "mode": "Creative",
+      "passed": true,
+      "constructionInPreviousRun": true,
+      "errors": [],
+      "observed": [
+        "blue-aquatic",
+        "duck",
+        "hornet",
+        "mouse"
+      ],
+      "available": [
+        "Young rabbit",
+        "Hawk",
+        "Winged pollinator",
+        "Compost beetle",
+        "Lizard",
+        "Mouse",
+        "Hornet",
+        "Blue butterfly",
+        "Spiny woodland visitor",
+        "Rose butterfly",
+        "Cow",
+        "Rooster",
+        "Turkey",
+        "Garden snail",
+        "Duck",
+        "Blue aquatic visitor",
+        "Hippo",
+        "Elephant",
+        "Dolphin / fish"
+      ]
+    }
+  },
+  "browserCoverage": "Three tools, paid Survival/free Creative, Undo/Redo, exact constructed-save reload, actual populated fixtures with new observations, nursery inspector labels, exact populated-save reload, broken-road work/income/visits/production stop. Fresh disposable contexts only.",
+  "visual": "1320x940 native-scale construction and populated habitat scenes reviewed; aquatic and land actors remain on separate real water/path cells, not miniature overlays.",
+  "checks": [
+    "flutter analyze clean",
+    "dart format clean for changed Dart files",
+    "assets.py --check passed",
+    "all 161 original/round-2 and 43 implemented round-3 source bindings retained",
+    "nine storage codec checks pass",
+    "prior Round 2 fixture generator passes with the original nine-form subset check",
+    "README hashes unchanged; accepted export bytes unchanged; git diff --check clean"
+  ],
+  "commands": [
+    "TMPDIR=/var/tmp/roag-round2-tools-tmp flutter test --no-pub --concurrency=2 --reporter expanded",
+    "ROUND3_LEGACY_OUT=/path/to/before-or-after flutter test --no-pub tool/round3_habitats_legacy.dart",
+    "ROUND3_OUT=/var/tmp/roag-round3-habitats flutter test --no-pub tool/round3_habitats_fixture.dart",
+    "NODE_PATH=/var/tmp/roag-goal09-tools/node_modules node apps/settlement/tool/round3_habitats_browser.cjs",
+    "make settlement-build FLUTTER_BIN=/var/tmp/roag-goal09-tools/sdk/flutter/bin/flutter"
+  ],
+  "correctedVerificationIssues": [
+    "New test/part imports and authored resident coordinates were corrected after initial compilation/strict-codec failures. No validation was weakened.",
+    "The two authored ponds initially selected the same stable aquatic form. An extra ordinary planting in the fixture changes their generated IDs so both forms are covered.",
+    "An initial browser attempt timed out during reload preparation at 83% while full tests were running. The rerun waits up to 180 seconds instead of 60 for preparation and runs after that suite. Gameplay assertions unchanged; preparation slowness cause was not isolated.",
+    "The combined shell runner terminated with exit 143 after Survival completed and Creative construction/Undo/Redo/built-save reload passed. No browser assertion error was reported there. Creative populated-scene, observation, exact reload and disconnection checks were resumed separately against the same release. Its metadata identifies construction coverage from the earlier run; both logs are retained."
+  ],
+  "release": {
+    "url": "http://127.0.0.1:37612/roag/settlement/",
+    "mainDartJsSha256": "0164748740140c3eb9040dc2f3dcc8ec3d4945c01e9915d1e5d1626466aa5ac7",
+    "sudo": false,
+    "servedBytesMatchBuild": true
+  },
+  "artifacts": "/var/tmp/roag-round3-habitats",
+  "limits": [
+    "Bounded habitat visitors rather than persistent animal populations; no new animal production rates.",
+    "No new desert biome, regional geography or unselected content.",
+    "No frame-rate improvement or performance capacity claim; software-rendered browser preparation remains slow.",
+    "Firefox, Safari and touch not checked. No private player saves, README changes, commit or deployment."
+  ],
+  "browserLogs": [
+    "/var/tmp/roag-round3-habitats/browser.log",
+    "/var/tmp/roag-round3-habitats/browser-creative-remaining.log"
+  ]
+}

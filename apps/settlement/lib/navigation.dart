@@ -31,19 +31,20 @@ double edgeTravelCost(
   double? weatherCost,
   double marshCost = 1.5,
 }) =>
+    world.ferryCost(from, to) ??
     (terrainRoadCost(
-          world.at(from),
-          rain,
-          weatherCost: weatherCost,
-          marshCost: marshCost,
-        ) +
-        terrainRoadCost(
-          world.at(to),
-          rain,
-          weatherCost: weatherCost,
-          marshCost: marshCost,
-        )) /
-    2;
+              world.at(from),
+              rain,
+              weatherCost: weatherCost,
+              marshCost: marshCost,
+            ) +
+            terrainRoadCost(
+              world.at(to),
+              rain,
+              weatherCost: weatherCost,
+              marshCost: marshCost,
+            )) /
+        2;
 
 class _Field {
   final int revision;
@@ -89,13 +90,21 @@ class _Heap {
 
 // reverse weighted fields share venue searches across people; caches are derived.
 class Navigation {
+  // typed field arrays only; map entries and transient search storage are extra.
+  static const cacheByteBudget = 16 * 1024 * 1024;
   Landscape world;
   bool rain;
   double? weatherCost;
   double marshCost = 1.5;
   int revision;
   int searches = 0, hits = 0, expansions = 0, fieldsBuilt = 0, stale = 0;
+  int cacheEvictions = 0;
   final Map<Cell, _Field> _fields = {};
+  int get cachedFields => _fields.length;
+  int get _fieldBytes =>
+      world.lots.length *
+      (Float64List.bytesPerElement + Int32List.bytesPerElement);
+  int get cachedFieldBytes => cachedFields * _fieldBytes;
   Navigation(
     this.world, {
     this.rain = false,
@@ -126,16 +135,16 @@ class Navigation {
     }
     fieldsBuilt++;
     final f = _Field(revision, world.lots.length), heap = _Heap();
-    final end = goal.y * world.width + goal.x;
+    final end = world.indexOf(goal);
     f.distance[end] = 0;
     heap.add((0, end));
     while (heap.data.isNotEmpty) {
       final (distance, index) = heap.pop();
       if (distance > f.distance[index]) continue;
       expansions++;
-      final cell = Cell(index % world.width, index ~/ world.width);
+      final cell = world.cellAtIndex(index);
       for (final n in world.pathNeighbours(cell)) {
-        final i = n.y * world.width + n.x,
+        final i = world.indexOf(n),
             cost =
                 distance +
                 edgeTravelCost(
@@ -153,7 +162,12 @@ class Navigation {
         }
       }
     }
-    if (_fields.length >= 96) _fields.remove(_fields.keys.first);
+    if (_fieldBytes > cacheByteBudget) return f;
+    while (_fields.isNotEmpty &&
+        cachedFieldBytes + _fieldBytes > cacheByteBudget) {
+      _fields.remove(_fields.keys.first);
+      cacheEvictions++;
+    }
     _fields[goal] = f;
     return f;
   }
@@ -165,7 +179,7 @@ class Navigation {
     }
     if (!valid(start) || !valid(goal)) return double.infinity;
     if (start == goal) return 0;
-    return _field(goal).distance[start.y * world.width + start.x];
+    return _field(goal).distance[world.indexOf(start)];
   }
 
   List<Cell>? route(Cell start, Cell goal, {int? expectedRevision}) {
@@ -178,13 +192,13 @@ class Navigation {
     // an actor already at its destination needs no reverse field or LRU eviction.
     if (start == goal) return [start];
     final f = _field(goal);
-    var i = start.y * world.width + start.x;
+    var i = world.indexOf(start);
     if (!f.distance[i].isFinite) return null;
-    final result = <Cell>[start], end = goal.y * world.width + goal.x;
+    final result = <Cell>[start], end = world.indexOf(goal);
     while (i != end) {
       i = f.next[i];
       if (i < 0 || result.length > world.lots.length) return null;
-      result.add(Cell(i % world.width, i ~/ world.width));
+      result.add(world.cellAtIndex(i));
     }
     return result;
   }

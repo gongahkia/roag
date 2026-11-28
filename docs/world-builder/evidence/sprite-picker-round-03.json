@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-23",
+  "scope": "Round 3 local selection page; content implementation awaits owner selections.",
+  "url": "http://127.0.0.1:34333/",
+  "build": "python3 -B apps/settlement/tool/sprite_picker/build.py --round 3 --out /var/tmp/roag-sprite-round3.rib1ykuk",
+  "serve": "python3 -B apps/settlement/tool/sprite_picker/serve.py --port 34333 --out /var/tmp/roag-sprite-round3.rib1ykuk --selection docs/world-builder/sprite-selections/round-03.json",
+  "summary": {
+    "round": 3,
+    "initialView": "recommended",
+    "previousCount": 161,
+    "integratedCount": 161,
+    "unusedCanonical": 6850,
+    "recommended": 100,
+    "browseCount": 8724,
+    "variants": 38,
+    "extraReview": 1836,
+    "groups": [
+      "Food, farming & kitchens",
+      "Markets, crafts & useful goods",
+      "Homes, storage & shared rooms",
+      "Residents visibly at work",
+      "Music, learning & community",
+      "Wildlife & water life",
+      "Gardens, plants & regional landscapes",
+      "New discoveries & landmarks"
+    ]
+  },
+  "selection": "docs/world-builder/sprite-selections/round-03.json",
+  "verification": {
+    "sourceCrops": "Build verified all 8724 entries against source crops.",
+    "priorSelections": "161 of 161 integrated. Round 1, Round 2 and Round 2 plan hashes unchanged.",
+    "api": "Valid shortlist write/readback; duplicate, unknown and used IDs rejected; origin/content-type guards; rejected writes preserve stored data; prior accepted round output path rejected.",
+    "browser": "Round 3 title, zero-pick real shortlist, categories, 70-card initial pagination, load more to 140, bound crop search excluded, one QA selection persisted through reload.",
+    "export": "Browser handler generated Round 3 JSON with selected ID, crop and source hash. Native preview click timed out; filesystem download delivery not verified. Blob payload verified by invoking the public button with temporary download interception in QA.",
+    "syntax": "node --check apps/settlement/tool/sprite_picker/picker.js passed.",
+    "readmes": "All six initial README hashes unchanged.",
+    "visual": "QA page visually inspected at 1280x800 before final copy update. Final screenshot unavailable: browser not producing screenshot frames (T3 window hidden). Final DOM and API checked.",
+    "notRun": "Historical Round 2-specific test_picker.cjs and Flutter suite not rerun; changes are isolated to picker tooling, with focused Round 3 API and browser checks."
+  },
+  "constraints": "Local-only hosting. No gameplay/assets/save-schema changes, commit, deployment or cleanup. Unused catalogue and review-sheet crops are not an approved implementation backlog.",
+  "initialSelectionStateAtHandoff": "Empty API response; file created on first saved pick. QA uses a separate temporary selection file.",
+  "selectionStateAtHandoff": "68 pre-existing owner picks retained at refresh. Owner is actively selecting from recommendations; later read observed 109 picks and no missing pre-existing IDs. Count is a snapshot, not a final selection.",
+  "targetedRecommendations": {
+    "file": "apps/settlement/tool/sprite_picker/recommendations-round-03.txt",
+    "count": 100,
+    "basis": "Visual review of remaining Urizen art, current manifest bindings, existing resident presentation/interiors and Round 2 content. Prioritises useful roles, distinct source art, coherent additions to current systems, and limited duplication. Editorial recommendations, not an objective performance or preference score.",
+    "groups": {
+      "Food, farming & kitchens": 20,
+      "Markets, crafts & useful goods": 10,
+      "Homes, storage & shared rooms": 15,
+      "Residents visibly at work": 10,
+      "Music, learning & community": 10,
+      "Wildlife & water life": 10,
+      "Gardens, plants & regional landscapes": 15,
+      "New discoveries & landmarks": 10
+    },
+    "identityCorrections": {
+      "urizen-onebit-r14-c003": "Mouse (owner supplied)",
+      "urizen-onebit-r14-c015": "Dolphin / fish (owner supplied; precise species left open)"
+    },
+    "verification": "100 unique unbound IDs, pixel hashes and ranks 1\u2013100; all 8724 source crops verified; identical full browse ID set; 68 pre-existing owner picks retained at refresh. QA browser checked 100 initial cards, eight categories, corrected-name searches, two clicks, autosave and reload, two-card shortlist, 70-card All unused pagination and Round 3 export payload with crop/hash metadata. Final live DOM confirms 100 recommendations and 68 retained picks. Final 1280x800 screenshot visually reviewed. node --check and Python AST parse pass; git diff --check and all six README hashes pass.",
+    "nativeDownload": "Export Blob payload verified with temporary interception on separate QA page; filesystem download delivery remains unverified.",
+    "notRun": "Historical Round 2-specific test_picker.cjs and Flutter tests not rerun for picker-only tooling/content changes.",
+    "hosting": "Same live URL and original server; dist symlink points to /var/tmp/roag-sprite-round3-targeted/dist. Prior uncategorised build retained in /var/tmp/roag-sprite-round3.rib1ykuk/dist-before-top-100. QA server/tab stopped/closed.",
+    "scope": "No gameplay implementation until owner finishes selecting. Nonrecommended picks remain retained and accessible in Shortlist.",
+    "liveSelectionCheck": "Post-refresh byte-equality assertion failed because the owner added recommendations while reviewing the live page. Set comparison confirmed all 68 pre-existing IDs retained and only additions at the check. Agent QA wrote only the separate temporary QA file."
+  }
+}

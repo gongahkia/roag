@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-22",
+  "timezone": "Asia/Singapore",
+  "branch": "codex/clickable-interiors",
+  "scope": "Read-only house and Cargo Wharf ship-deck interiors; no new save fields.",
+  "workingTree": "Existing uncommitted work was carried into the new branch and retained. No commit or publication was made.",
+  "verification": {
+    "flutterTests": {
+      "command": "flutter test --no-pub --concurrency=1 --reporter expanded",
+      "passed": 320,
+      "newInteriorTests": 5,
+      "note": "An initial full run left five existing trade tests incomplete. Their isolated six-test file and the final serial 320-test run passed. A parallel retry was stopped to reduce shared-host load."
+    },
+    "analysis": {
+      "command": "flutter analyze --no-pub",
+      "result": "No issues found"
+    },
+    "release": {
+      "command": "make settlement-build FLUTTER_BIN=/absolute/path/to/flutter/bin/flutter",
+      "result": "passed; Sudo disabled"
+    },
+    "assets": {
+      "command": "python3 -B apps/settlement/tool/assets.py --check",
+      "result": "125 source crops, 21 actor bodies in four palettes and unmodified font verified"
+    },
+    "storage": {
+      "command": "node apps/settlement/tool/storage_codec_test.cjs",
+      "passed": 9
+    },
+    "preservation": {
+      "command": "make assets-check preservation",
+      "result": "599 bindings from 67 unchanged PNGs and 1163 preserved files verified"
+    },
+    "format": {
+      "interiorFiles": "Six changed Dart files pass dart format --output=none --set-exit-if-changed",
+      "repositoryCheck": "Still flags a pre-existing formatting difference in apps/settlement/lib/region_map.dart. The check used --output=none; this slice did not edit that file."
+    },
+    "diffCheck": "git diff --check passed; no README diff",
+    "browser": {
+      "engine": "Local Chromium via Playwright",
+      "modes": [
+        "Survival",
+        "Creative"
+      ],
+      "viewports": [
+        "1320x940",
+        "800x640"
+      ],
+      "fixtures": "Disposable authored and funded local saves, not natural campaign progression or a private browser profile.",
+      "checks": [
+        "House entry and return by room click, marker, Back and Escape",
+        "Attempted construction hotkey inside the view without checkpoint changes",
+        "Paused checkpoint deep equality and town viewport PNG equality after return",
+        "Interior pause/resume advances the existing simulation",
+        "Inspector entry, stable identity after moving a house, construction drag and demolition",
+        "Paid Survival and free Creative wharf construction",
+        "Click actual rendered ship, return, inspector entry, resize and reload",
+        "No page errors or failing HTTP responses"
+      ],
+      "visualReview": "Both houses and both final decks reviewed at native cell scale; narrow deck reviewed. Mast and helm preload corrected and both decks retested on the final build."
+    }
+  },
+  "boundaries": [
+    "Fixed furnished layouts; no interior editing or walking yet",
+    "Deck belongs to the existing wharf-linked cargo ship; entry requires its local visibility",
+    "The town continues running unless paused; reload returns to town",
+    "Other buildings, ship cabins and regional scale navigation remain follow-ups"
+  ],
+  "artifacts": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-interiors",
+  "previewSha256": {
+    "Creative-deck-narrow.png": "24465ca0ec8f990ba80a414ed5dbb528cf6738e72482a145c36606d2fbf93bbd",
+    "Creative-house.png": "9d964f05cb2d53722a030ae7086cc44f68f183828d38e22ca5ab8b4576ace181",
+    "Creative-ship-deck.png": "2c593ba4e39a9c5e955cebf526e7aaa95c211d4e4d827b6b412879f411eab91c",
+    "Survival-deck-narrow.png": "12b64553d86477d44b422557b0d045587efe118c095c8649a8fbc77e4041c878",
+    "Survival-house.png": "8eb9380121e7de1f38b45f3497b47011ae5b0cc5055af69bed6cce7a4d593589",
+    "Survival-ship-deck.png": "68acbc0fa45c38d6fe340600e06f51a5867944ae8f049c9d1c97ed876d42176a"
+  },
+  "bundleSha256": "c642feef01d0df5da595368093a009ee8dc12274d98238ba5d38883d3ece60db"
+}

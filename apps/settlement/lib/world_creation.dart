@@ -2,21 +2,41 @@ import 'package:material_ui/material_ui.dart';
 
 import 'model.dart';
 import 'colony.dart';
-import 'discoveries.dart';
+import 'region.dart';
+import 'world_generation.dart';
+
+enum PlayMode {
+  survival(
+    'Survival',
+    'Earn coins, choose discoveries and prepare for incidents.',
+  ),
+  creative(
+    'Creative',
+    'Build freely with all tools and non-destructive events.',
+  );
+
+  final String label, description;
+  const PlayMode(this.label, this.description);
+
+  static PlayMode of(SettlementRegion region) =>
+      region.freeBuild ? creative : survival;
+}
 
 class WorldDraft {
   final String seed;
   final EnvironmentPreset preset;
-  final IncidentMode incidents;
-  final ScenarioKind scenario;
-  final ProgressionMode progression;
-  const WorldDraft(
-    this.seed,
-    this.preset, [
-    this.incidents = IncidentMode.standard,
-    this.scenario = ScenarioKind.free,
-    this.progression = ProgressionMode.discovery,
-  ]);
+  final PlayMode mode;
+  const WorldDraft(this.seed, this.preset, [this.mode = PlayMode.survival]);
+
+  SettlementRegion createRegion() => SettlementRegion.fromColony(
+    Colony(LandscapeSession(WorldGeneration.create(seed, preset)))
+      ..incidentMode = mode == PlayMode.creative
+          ? IncidentMode.peaceful
+          : IncidentMode.standard,
+    progression: mode == PlayMode.creative
+        ? ProgressionMode.freeBuild
+        : ProgressionMode.discovery,
+  );
 }
 
 // draft controls do not hold or modify the active colony.
@@ -36,9 +56,11 @@ class _WorldCreationDialogState extends State<WorldCreationDialog> {
   final seed = TextEditingController(text: '202');
   EnvironmentPreset preset = EnvironmentPreset.plains;
   String? error;
-  IncidentMode incidents = IncidentMode.standard;
-  ScenarioKind scenario = ScenarioKind.free;
-  ProgressionMode progression = ProgressionMode.discovery;
+  PlayMode mode = PlayMode.survival;
+  Iterable<EnvironmentPreset> get environments => mode == PlayMode.creative
+      ? EnvironmentPreset.values
+      : widget.available ??
+            EnvironmentPreset.values.take(EnvironmentPreset.pineUplands.index);
   @override
   void dispose() {
     seed.dispose();
@@ -55,84 +77,33 @@ class _WorldCreationDialogState extends State<WorldCreationDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            DropdownButtonFormField<ProgressionMode>(
-              initialValue: progression,
-              decoration: const InputDecoration(labelText: 'Progression'),
-              items: const [
-                DropdownMenuItem(
-                  value: ProgressionMode.discovery,
-                  child: Text('Seasonal Discoveries'),
-                ),
-                DropdownMenuItem(
-                  value: ProgressionMode.freeBuild,
-                  child: Text('Free Build · all capabilities'),
-                ),
+            DropdownButtonFormField<PlayMode>(
+              initialValue: mode,
+              decoration: const InputDecoration(labelText: 'Mode'),
+              items: [
+                for (final mode in PlayMode.values)
+                  DropdownMenuItem(value: mode, child: Text(mode.label)),
               ],
               onChanged: (value) => setState(() {
-                progression = value!;
-                if (progression != ProgressionMode.freeBuild &&
-                    !(widget.available ??
-                            EnvironmentPreset.values.take(6).toList())
-                        .contains(preset)) {
-                  preset = EnvironmentPreset.plains;
-                }
+                mode = value!;
+                if (!environments.contains(preset)) preset = environments.first;
               }),
             ),
             const SizedBox(height: 8),
-            DropdownButtonFormField<ScenarioKind>(
-              initialValue: scenario,
-              decoration: const InputDecoration(labelText: 'Scenario'),
-              items: [
-                for (final s in ScenarioKind.values)
-                  DropdownMenuItem(value: s, child: Text(s.label)),
-              ],
-              onChanged: (s) => setState(() {
-                scenario = s!;
-                preset = scenario.environment ?? preset;
-              }),
-            ),
-            const SizedBox(height: 8),
-            Text(scenario.description),
+            Text(mode.description),
             const SizedBox(height: 8),
             DropdownButtonFormField<EnvironmentPreset>(
               key: ValueKey(preset),
               initialValue: preset,
               decoration: const InputDecoration(labelText: 'Environment'),
               items: [
-                for (final p
-                    in (progression == ProgressionMode.freeBuild
-                        ? EnvironmentPreset.values
-                        : widget.available ??
-                              EnvironmentPreset.values.where(
-                                (p) =>
-                                    p.index <
-                                    EnvironmentPreset.pineUplands.index,
-                              )))
+                for (final p in environments)
                   DropdownMenuItem(value: p, child: Text(p.label)),
               ],
               onChanged: (p) => setState(() => preset = p!),
             ),
             const SizedBox(height: 12),
             Text(preset.description),
-            const SizedBox(height: 12),
-            DropdownButtonFormField<IncidentMode>(
-              initialValue: incidents,
-              decoration: const InputDecoration(labelText: 'Incidents'),
-              items: const [
-                DropdownMenuItem(
-                  value: IncidentMode.standard,
-                  child: Text('Standard · occasional, recoverable'),
-                ),
-                DropdownMenuItem(
-                  value: IncidentMode.peaceful,
-                  child: Text('Peaceful · no destructive incidents'),
-                ),
-              ],
-              onChanged: (value) => setState(() => incidents = value!),
-            ),
-            const Text(
-              'Standard begins after three days. Firehouses, Watchposts and Refuges help; repair after danger passes.',
-            ),
             const SizedBox(height: 12),
             TextField(
               controller: seed,
@@ -172,10 +143,7 @@ class _WorldCreationDialogState extends State<WorldCreationDialog> {
         onPressed: () {
           try {
             final text = canonicalSeed(seed.text);
-            Navigator.pop(
-              context,
-              WorldDraft(text, preset, incidents, scenario, progression),
-            );
+            Navigator.pop(context, WorldDraft(text, preset, mode));
           } on FormatException catch (e) {
             setState(() => error = e.message);
           }
@@ -183,5 +151,72 @@ class _WorldCreationDialogState extends State<WorldCreationDialog> {
         child: const Text('Create world'),
       ),
     ],
+  );
+}
+
+class WorldPreparationDialog extends StatefulWidget {
+  final SettlementRegion Function() create;
+  const WorldPreparationDialog({required this.create, super.key});
+  @override
+  State<WorldPreparationDialog> createState() => _WorldPreparationDialogState();
+}
+
+class _WorldPreparationDialogState extends State<WorldPreparationDialog> {
+  double progress = 0;
+  bool failed = false;
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => prepare());
+  }
+
+  Future<void> prepare() async {
+    try {
+      final next = widget.create();
+      await next.prepareTerrain(
+        progress: (value) {
+          if (!mounted || (value * 100).floor() == (progress * 100).floor()) {
+            return;
+          }
+          setState(() => progress = value);
+        },
+      );
+      if (mounted) Navigator.pop(context, next);
+    } catch (_) {
+      if (mounted) setState(() => failed = true);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+    canPop: false,
+    child: AlertDialog(
+      title: const Text('Preparing world'),
+      content: SizedBox(
+        width: 360,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              failed
+                  ? 'World preparation could not finish. Your current settlement is unchanged.'
+                  : 'Preparing unexplored land… ${(progress * 100).floor()}%',
+            ),
+            if (!failed) ...[
+              const SizedBox(height: 16),
+              LinearProgressIndicator(value: progress),
+            ],
+          ],
+        ),
+      ),
+      actions: [
+        if (failed)
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Return to settlement'),
+          ),
+      ],
+    ),
   );
 }

@@ -292,6 +292,7 @@ class RegionalGeography {
             'crossing',
             'pass',
             'shaft',
+            'sea',
           ].contains(raw['terrain'])) {
         bad();
       }
@@ -319,6 +320,14 @@ class RegionalGeography {
             sites.firstWhere((s) => s.id == raw['b']).environment ==
             EnvironmentPreset.caverns;
         if (undergroundA == undergroundB) bad();
+      }
+      if (raw['terrain'] == 'sea' &&
+          pair.any(
+            (id) =>
+                sites.firstWhere((s) => s.id == id).environment !=
+                EnvironmentPreset.saltCoast,
+          )) {
+        bad();
       }
       if (!pairs.add(pair.join(':'))) bad();
       edges.add(

@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-23",
+  "scope": "Third Round 3 batch: ten selected static work stances for the existing plain resident body.",
+  "acceptedCount": 146,
+  "implementedCount": 53,
+  "remainingCount": 93,
+  "behaviour": "Active, arrived, unsheltered, stationary plain-body residents physically working at the connected approach of their assigned workplace use the matching stance. Other bodies and activities keep normal art. No saved body/identity, job, income, simulation or history changes.",
+  "assets": {
+    "oldAtlasPixelsPreserved": true,
+    "oldFrameRecordsPreserved": true,
+    "workMirrorsVerified": true,
+    "newAtlasBytes": 40841,
+    "oldAtlasBytes": 28423
+  },
+  "assetCoverage": "Ten selected crops \u00d7 four original palettes, and eighty mirrored atlas frames. Old atlas pixels, frame records, source rectangles and neutral images are unchanged. Batched atlas drawing retained. Interior images use the same guarded selection.",
+  "model": "All 409 tests pass. Five new tests cover source/atlas order, every pose and palette, all other body fallbacks, every other activity, invalid work/access guards and both modes with exact projection-only saves and matched 200-tick continuation. The 18 focused interior/craft/pose tests also pass.",
+  "legacy": {
+    "ticksPerMode": 1200,
+    "dt": 0.05,
+    "exactEncodedStateMatches": {
+      "survival": "1831b8695f9211f27641bd44febd174dc4fa04fe7ca7a5f41c860b3b52e59c67",
+      "creative": "fdec3a03ef18ccbe4c574f4ff486eec01c3c657e69c3846a1203a5adf81e00da"
+    }
+  },
+  "browser": {
+    "Survival": {
+      "mode": "Survival",
+      "passed": true,
+      "releaseSha256": "6bcd683744e6fc130516f4f3a2c6c3c26c8f6f5eed3e0aa3656b30d70e6dedcb",
+      "home": "home-1",
+      "body": "plain-v1",
+      "palette": 1,
+      "pose": "work-hammer-teal",
+      "activityAfterWork": "socialTravel",
+      "errors": []
+    },
+    "Creative": {
+      "mode": "Creative",
+      "passed": true,
+      "releaseSha256": "6bcd683744e6fc130516f4f3a2c6c3c26c8f6f5eed3e0aa3656b30d70e6dedcb",
+      "home": "home-1",
+      "body": "plain-v1",
+      "palette": 1,
+      "pose": "work-hammer-teal",
+      "activityAfterWork": "returning",
+      "errors": []
+    }
+  },
+  "browserCoverage": "Real naturally assigned worker identities (not overwritten body IDs); correct work pose in the actual venue; world and interior rendering; unchanged paused save; exact reload with restored pose; subsequent real activity change removes the stale pose. Both modes passed on the final release. Fresh disposable contexts.",
+  "visual": "Reviewed native street and carpenter-room renderings, palette, separate actor/prop cells and departure state. Only the ten explicitly mapped static stances are implemented; no source animation sequence inferred.",
+  "checks": [
+    "flutter analyze clean",
+    "Dart formatting clean",
+    "assets.py --check passed",
+    "nine storage codec checks passed",
+    "all 161 prior selected bindings and all 53 implemented Round 3 IDs bound",
+    "README and accepted export hashes unchanged",
+    "git diff --check clean"
+  ],
+  "correctedVerificationIssues": [
+    "Initial analysis reported one unused fixture import; removed.",
+    "First full-suite run failed two unchanged interior size tests because the new Image.semanticLabel invalidated their actor-image selector. Moved accessibility text to a surrounding Semantics image node; did not change either test or its native-size assertions. The 18 focused tests and full 409-test rerun pass.",
+    "First Survival browser pass covered the pre-wrapper build. Both modes were checked again against the final release; records contain its exact hash."
+  ],
+  "commands": [
+    "flutter test --no-pub test/work_appearance_test.dart test/resident_presentation_test.dart",
+    "flutter test --no-pub --concurrency=2 --reporter expanded",
+    "WORK_POSES_OUT=/var/tmp/roag-round3-work-poses flutter test --no-pub tool/work_poses_fixture.dart",
+    "NODE_PATH=/var/tmp/roag-goal09-tools/node_modules node apps/settlement/tool/work_poses_browser.cjs Survival",
+    "NODE_PATH=/var/tmp/roag-goal09-tools/node_modules node apps/settlement/tool/work_poses_browser.cjs Creative",
+    "make settlement-build FLUTTER_BIN=/var/tmp/roag-goal09-tools/sdk/flutter/bin/flutter"
+  ],
+  "release": {
+    "url": "http://127.0.0.1:37612/roag/settlement/",
+    "mainDartJsSha256": "6bcd683744e6fc130516f4f3a2c6c3c26c8f6f5eed3e0aa3656b30d70e6dedcb",
+    "servedBytesMatchBuild": true,
+    "sudo": false
+  },
+  "artifacts": "/var/tmp/roag-round3-work-poses",
+  "limits": [
+    "Other body types do not adopt the plain-body source poses.",
+    "55 other selected stances and 38 food/craft/landmark/regional drawings remain pending.",
+    "No frame-rate improvement or performance-capacity claim.",
+    "Firefox, Safari and touch not checked. No private save changes, README edits, commit or deployment."
+  ]
+}

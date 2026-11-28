@@ -1,0 +1,5308 @@
+{
+  "date": "2026-11-23",
+  "timezone": "Asia/Singapore",
+  "branch": "codex/clickable-interiors",
+  "scope": "Construction catalogue retention and cached viewport-filtered expansion labels",
+  "inputs": "Disposable authored saves in fresh browser contexts. No private player profile used.",
+  "builds": {
+    "before": {
+      "mainDartJsSha256": "93dac2966a15fc714d2be02dba60eb156e354de1bf47662272d3cf06cb8fd134",
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/23/01a20645-3887-7703-9c47-4c0b31e61f46/roag-performance/before"
+    },
+    "after": {
+      "mainDartJsSha256": "eda78466d70635a57033b28ed40511b4e0b6709d7e4fe98238a9caeb0595297c",
+      "path": "/home/gongahkia/.codex/visualizations/2026/11/23/01a20645-3887-7703-9c47-4c0b31e61f46/roag-performance/after"
+    }
+  },
+  "browserBefore": {
+    "browser": "155.0.8059.84",
+    "viewport": {
+      "width": 1320,
+      "height": 940
+    },
+    "diagnostic": null,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+    "results": [
+      {
+        "name": "local-Survival",
+        "fixtureSha256": "2fa541bb94415d436d34469b2f62d26f0489d231cf573ac39b9d98959d369359",
+        "bundleSha256": "93dac2966a15fc714d2be02dba60eb156e354de1bf47662272d3cf06cb8fd134",
+        "metadata": {
+          "mode": "Survival",
+          "towns": [
+            {
+              "site": "site-00",
+              "residents": 14,
+              "arrived": 14,
+              "weather": "clear",
+              "season": "summer",
+              "size": [
+                72,
+                30
+              ]
+            }
+          ],
+          "villages": 2,
+          "exploredFinds": 2,
+          "parcels": 2,
+          "knownSites": 1,
+          "shipments": [],
+          "drag": [
+            [
+              11,
+              14
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              13,
+              14
+            ]
+          ],
+          "home": [
+            2,
+            14
+          ]
+        },
+        "startupMs": 7064.223958,
+        "paused": {
+          "durationMs": 4060.2999999970198,
+          "frameMs": {
+            "count": 68,
+            "mean": 58.5764705882353,
+            "p50": 50,
+            "p95": 133.3000000000011,
+            "p99": 166.6999999999989,
+            "max": 166.6999999999989
+          },
+          "longTaskMs": {
+            "count": 14,
+            "mean": 114.78571428571429,
+            "p50": 111,
+            "p95": 174,
+            "p99": 174,
+            "max": 174
+          },
+          "cdpDelta": {
+            "TaskDuration": 2.9228379999999996,
+            "ScriptDuration": 2.765999,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 22511816
+          },
+          "jsHeapBytes": 59095560,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "running": {
+          "durationMs": 9000,
+          "frameMs": {
+            "count": 158,
+            "mean": 56.85443037974682,
+            "p50": 50,
+            "p95": 133.3000000000029,
+            "p99": 166.60000000000036,
+            "max": 166.70000000000073
+          },
+          "longTaskMs": {
+            "count": 35,
+            "mean": 109.25714285714285,
+            "p50": 112,
+            "p95": 151,
+            "p99": 175,
+            "max": 175
+          },
+          "cdpDelta": {
+            "TaskDuration": 6.584579999999999,
+            "ScriptDuration": 5.99508,
+            "LayoutDuration": 0.043865,
+            "RecalcStyleDuration": 0.015243999999999999,
+            "LayoutCount": 66,
+            "RecalcStyleCount": 65,
+            "JSHeapUsedSize": 3272480
+          },
+          "jsHeapBytes": 55429384,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "achievedSpeed": 0.6571452779749071,
+        "pan": {
+          "durationMs": 11229,
+          "frameMs": {
+            "count": 179,
+            "mean": 62.56759776536312,
+            "p50": 66.59999999999854,
+            "p95": 116.69999999999709,
+            "p99": 133.39999999999782,
+            "max": 133.40000000000146
+          },
+          "longTaskMs": {
+            "count": 96,
+            "mean": 87.19791666666667,
+            "p50": 88,
+            "p95": 116,
+            "p99": 137,
+            "max": 137
+          },
+          "cdpDelta": {
+            "TaskDuration": 10.254751000000002,
+            "ScriptDuration": 9.666143000000002,
+            "LayoutDuration": 0.009804000000000007,
+            "RecalcStyleDuration": 0.003998999999999996,
+            "LayoutCount": 12,
+            "RecalcStyleCount": 16,
+            "JSHeapUsedSize": 45591972
+          },
+          "jsHeapBytes": 124118576,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "drag": {
+          "durationMs": 3223.7000000029802,
+          "frameMs": {
+            "count": 43,
+            "mean": 69.7651162790698,
+            "p50": 50,
+            "p95": 233.29999999999563,
+            "p99": 300.09999999999854,
+            "max": 300.09999999999854
+          },
+          "longTaskMs": {
+            "count": 24,
+            "mean": 110.125,
+            "p50": 85,
+            "p95": 283,
+            "p99": 306,
+            "max": 306
+          },
+          "cdpDelta": {
+            "TaskDuration": 3.1437659999999994,
+            "ScriptDuration": 2.958395999999997,
+            "LayoutDuration": 0.008694000000000007,
+            "RecalcStyleDuration": 0.004591999999999999,
+            "LayoutCount": 13,
+            "RecalcStyleCount": 15,
+            "JSHeapUsedSize": 32581584
+          },
+          "jsHeapBytes": 151488168,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "dragUpperBound": 3115.5329920000004,
+        "interior": {
+          "durationMs": 2199.800000011921,
+          "frameMs": {
+            "count": 29,
+            "mean": 75.28275862068955,
+            "p50": 66.80000000000291,
+            "p95": 150.10000000000582,
+            "p99": 166.6999999999971,
+            "max": 166.6999999999971
+          },
+          "longTaskMs": {
+            "count": 7,
+            "mean": 104.14285714285714,
+            "p50": 106,
+            "p95": 130,
+            "p99": 130,
+            "max": 130
+          },
+          "cdpDelta": {
+            "TaskDuration": 1.3401250000000005,
+            "ScriptDuration": 1.2173160000000038,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": -97611536
+          },
+          "jsHeapBytes": 57086780,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "reloadMs": 4035.364186999999,
+        "storage": {
+          "loadMs": 18.30000001192093,
+          "exportCharacters": 140823,
+          "storedCharacters": 135064
+        },
+        "villages": {
+          "durationMs": 3500.1000000089407,
+          "frameMs": {
+            "count": 53,
+            "mean": 63.833962264150955,
+            "p50": 50,
+            "p95": 133.40000000000146,
+            "p99": 283.40000000000146,
+            "max": 283.40000000000146
+          },
+          "longTaskMs": {
+            "count": 12,
+            "mean": 124.83333333333333,
+            "p50": 114,
+            "p95": 289,
+            "p99": 289,
+            "max": 289
+          },
+          "cdpDelta": {
+            "TaskDuration": 2.6097600000000014,
+            "ScriptDuration": 2.4054660000000005,
+            "LayoutDuration": 0.016931,
+            "RecalcStyleDuration": 0.005875999999999999,
+            "LayoutCount": 24,
+            "RecalcStyleCount": 23,
+            "JSHeapUsedSize": 10723388
+          },
+          "jsHeapBytes": 76716104,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        }
+      },
+      {
+        "name": "regional-Survival",
+        "fixtureSha256": "1b8434eec8f6f0d893265407e94e6d49a6dee859a561b562073ea84b0ba450ec",
+        "bundleSha256": "93dac2966a15fc714d2be02dba60eb156e354de1bf47662272d3cf06cb8fd134",
+        "metadata": {
+          "mode": "Survival",
+          "towns": [
+            {
+              "site": "site-00",
+              "residents": 4,
+              "arrived": 4,
+              "weather": "clear",
+              "season": "summer",
+              "size": [
+                40,
+                30
+              ]
+            },
+            {
+              "site": "site-01",
+              "residents": 4,
+              "arrived": 4,
+              "weather": "clear",
+              "season": "summer",
+              "size": [
+                40,
+                30
+              ]
+            }
+          ],
+          "villages": 0,
+          "exploredFinds": 0,
+          "parcels": 0,
+          "knownSites": 3,
+          "shipments": [
+            "transit"
+          ],
+          "drag": [
+            [
+              11,
+              14
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              13,
+              14
+            ]
+          ],
+          "home": [
+            2,
+            14
+          ]
+        },
+        "startupMs": 5568.254010999997,
+        "paused": {
+          "durationMs": 4017.1000000089407,
+          "frameMs": {
+            "count": 72,
+            "mean": 55.09166666666667,
+            "p50": 50,
+            "p95": 133.30000000000018,
+            "p99": 133.40000000000055,
+            "max": 133.40000000000055
+          },
+          "longTaskMs": {
+            "count": 15,
+            "mean": 115.46666666666667,
+            "p50": 117,
+            "p95": 138,
+            "p99": 138,
+            "max": 138
+          },
+          "cdpDelta": {
+            "TaskDuration": 2.7950670000000004,
+            "ScriptDuration": 2.6728749999999994,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 29868792
+          },
+          "jsHeapBytes": 65507404,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "running": {
+          "durationMs": 8999.70000000298,
+          "frameMs": {
+            "count": 198,
+            "mean": 45.36868686868687,
+            "p50": 33.399999999999636,
+            "p95": 100.09999999999854,
+            "p99": 116.70000000000073,
+            "max": 116.70000000000073
+          },
+          "longTaskMs": {
+            "count": 36,
+            "mean": 94.41666666666667,
+            "p50": 96,
+            "p95": 117,
+            "p99": 119,
+            "max": 119
+          },
+          "cdpDelta": {
+            "TaskDuration": 6.559697,
+            "ScriptDuration": 6.075034,
+            "LayoutDuration": 0.034307,
+            "RecalcStyleDuration": 0.013763000000000001,
+            "LayoutCount": 65,
+            "RecalcStyleCount": 64,
+            "JSHeapUsedSize": 9211252
+          },
+          "jsHeapBytes": 62023324,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "achievedSpeed": 0.7289544295830459,
+        "pan": {
+          "durationMs": 9445.70000000298,
+          "frameMs": {
+            "count": 179,
+            "mean": 52.6977653631285,
+            "p50": 50,
+            "p95": 100,
+            "p99": 116.70000000000073,
+            "max": 133.29999999999927
+          },
+          "longTaskMs": {
+            "count": 86,
+            "mean": 78.34883720930233,
+            "p50": 80,
+            "p95": 100,
+            "p99": 122,
+            "max": 122
+          },
+          "cdpDelta": {
+            "TaskDuration": 8.584079000000001,
+            "ScriptDuration": 7.997579000000002,
+            "LayoutDuration": 0.006554999999999991,
+            "RecalcStyleDuration": 0.004347,
+            "LayoutCount": 10,
+            "RecalcStyleCount": 14,
+            "JSHeapUsedSize": 31243364
+          },
+          "jsHeapBytes": 87583288,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "drag": {
+          "durationMs": 2743.199999988079,
+          "frameMs": {
+            "count": 47,
+            "mean": 53.54255319148928,
+            "p50": 50,
+            "p95": 100.09999999999854,
+            "p99": 166.70000000000073,
+            "max": 166.70000000000073
+          },
+          "longTaskMs": {
+            "count": 24,
+            "mean": 88.25,
+            "p50": 83,
+            "p95": 164,
+            "p99": 165,
+            "max": 165
+          },
+          "cdpDelta": {
+            "TaskDuration": 2.6232889999999998,
+            "ScriptDuration": 2.4419509999999995,
+            "LayoutDuration": 0.009652999999999995,
+            "RecalcStyleDuration": 0.004918000000000002,
+            "LayoutCount": 13,
+            "RecalcStyleCount": 15,
+            "JSHeapUsedSize": -57299368
+          },
+          "jsHeapBytes": 59911612,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "dragUpperBound": 2999.9956349999993,
+        "interior": {
+          "durationMs": 2256,
+          "frameMs": {
+            "count": 33,
+            "mean": 65.65151515151516,
+            "p50": 66.69999999999709,
+            "p95": 116.59999999999854,
+            "p99": 133.40000000000146,
+            "max": 133.40000000000146
+          },
+          "longTaskMs": {
+            "count": 8,
+            "mean": 90.75,
+            "p50": 90,
+            "p95": 111,
+            "p99": 111,
+            "max": 111
+          },
+          "cdpDelta": {
+            "TaskDuration": 1.1826299999999996,
+            "ScriptDuration": 1.1098619999999997,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 2706764
+          },
+          "jsHeapBytes": 91052500,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "reloadMs": 3607.3191640000005,
+        "storage": {
+          "loadMs": 12.400000005960464,
+          "exportCharacters": 154228,
+          "storedCharacters": 150116
+        },
+        "switchMs": 1363.2783960000088
+      },
+      {
+        "name": "starter-Survival",
+        "fixtureSha256": "ff9fe17e6ebec8d18609d3e4cf89f8dcec9eb07c9d663cc18405806f38075981",
+        "bundleSha256": "93dac2966a15fc714d2be02dba60eb156e354de1bf47662272d3cf06cb8fd134",
+        "metadata": {
+          "mode": "Survival",
+          "towns": [
+            {
+              "site": "site-00",
+              "residents": 4,
+              "arrived": 4,
+              "weather": "clear",
+              "season": "summer",
+              "size": [
+                40,
+                30
+              ]
+            }
+          ],
+          "villages": 0,
+          "exploredFinds": 0,
+          "parcels": 0,
+          "knownSites": 1,
+          "shipments": [],
+          "drag": [
+            [
+              2,
+              16
+            ],
+            [
+              3,
+              16
+            ],
+            [
+              4,
+              16
+            ]
+          ],
+          "home": [
+            2,
+            14
+          ]
+        },
+        "startupMs": 4839.669886000003,
+        "paused": {
+          "durationMs": 4008,
+          "frameMs": {
+            "count": 84,
+            "mean": 47.42023809523808,
+            "p50": 33.400000000000546,
+            "p95": 100.10000000000036,
+            "p99": 133.30000000000018,
+            "max": 133.30000000000018
+          },
+          "longTaskMs": {
+            "count": 15,
+            "mean": 105.2,
+            "p50": 101,
+            "p95": 129,
+            "p99": 129,
+            "max": 129
+          },
+          "cdpDelta": {
+            "TaskDuration": 2.680427,
+            "ScriptDuration": 2.5362460000000002,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 10322884
+          },
+          "jsHeapBytes": 50126400,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "running": {
+          "durationMs": 9000.29999999702,
+          "frameMs": {
+            "count": 182,
+            "mean": 49.26538461538462,
+            "p50": 49.899999999999636,
+            "p95": 100.09999999999854,
+            "p99": 133.29999999999927,
+            "max": 183.29999999999927
+          },
+          "longTaskMs": {
+            "count": 32,
+            "mean": 99.40625,
+            "p50": 98,
+            "p95": 146,
+            "p99": 182,
+            "max": 182
+          },
+          "cdpDelta": {
+            "TaskDuration": 5.891153,
+            "ScriptDuration": 5.514518000000001,
+            "LayoutDuration": 0.013265000000000002,
+            "RecalcStyleDuration": 0.0048590000000000005,
+            "LayoutCount": 25,
+            "RecalcStyleCount": 24,
+            "JSHeapUsedSize": 26120372
+          },
+          "jsHeapBytes": 76621492,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "achievedSpeed": 0.7170161800018668,
+        "pan": {
+          "durationMs": 10948.79999999702,
+          "frameMs": {
+            "count": 187,
+            "mean": 57.92994652406416,
+            "p50": 50,
+            "p95": 116.69999999999709,
+            "p99": 183.29999999999927,
+            "max": 183.40000000000146
+          },
+          "longTaskMs": {
+            "count": 94,
+            "mean": 87.12765957446808,
+            "p50": 83,
+            "p95": 131,
+            "p99": 187,
+            "max": 187
+          },
+          "cdpDelta": {
+            "TaskDuration": 9.914783000000002,
+            "ScriptDuration": 9.211749999999999,
+            "LayoutDuration": 0.011271000000000003,
+            "RecalcStyleDuration": 0.007574999999999998,
+            "LayoutCount": 11,
+            "RecalcStyleCount": 15,
+            "JSHeapUsedSize": -16608796
+          },
+          "jsHeapBytes": 68667152,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "drag": {
+          "durationMs": 2652,
+          "frameMs": {
+            "count": 41,
+            "mean": 60.97317073170726,
+            "p50": 50,
+            "p95": 166.59999999999854,
+            "p99": 200.10000000000218,
+            "max": 200.10000000000218
+          },
+          "longTaskMs": {
+            "count": 23,
+            "mean": 92.1304347826087,
+            "p50": 82,
+            "p95": 189,
+            "p99": 208,
+            "max": 208
+          },
+          "cdpDelta": {
+            "TaskDuration": 2.5551739999999974,
+            "ScriptDuration": 2.392660000000003,
+            "LayoutDuration": 0.007214999999999992,
+            "RecalcStyleDuration": 0.00451,
+            "LayoutCount": 13,
+            "RecalcStyleCount": 15,
+            "JSHeapUsedSize": -1689352
+          },
+          "jsHeapBytes": 73261464,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "dragUpperBound": 2904.132154000021,
+        "interior": {
+          "durationMs": 2211.6000000089407,
+          "frameMs": {
+            "count": 28,
+            "mean": 75,
+            "p50": 66.69999999999709,
+            "p95": 150,
+            "p99": 166.6999999999971,
+            "max": 166.6999999999971
+          },
+          "longTaskMs": {
+            "count": 8,
+            "mean": 101.5,
+            "p50": 97,
+            "p95": 112,
+            "p99": 112,
+            "max": 112
+          },
+          "cdpDelta": {
+            "TaskDuration": 1.254757999999999,
+            "ScriptDuration": 1.1713900000000024,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 3284680
+          },
+          "jsHeapBytes": 108575764,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "reloadMs": 3652.4129459999967,
+        "storage": {
+          "loadMs": 5.399999991059303,
+          "exportCharacters": 72892,
+          "storedCharacters": 71740
+        }
+      },
+      {
+        "name": "local-Creative",
+        "fixtureSha256": "420d47a64eb29a57863fd498b69e6788136ee7e1c0dbc0db99f71a1288f216d5",
+        "bundleSha256": "93dac2966a15fc714d2be02dba60eb156e354de1bf47662272d3cf06cb8fd134",
+        "metadata": {
+          "mode": "Creative",
+          "towns": [
+            {
+              "site": "site-00",
+              "residents": 14,
+              "arrived": 14,
+              "weather": "clear",
+              "season": "summer",
+              "size": [
+                72,
+                30
+              ]
+            }
+          ],
+          "villages": 2,
+          "exploredFinds": 2,
+          "parcels": 2,
+          "knownSites": 4,
+          "shipments": [],
+          "drag": [
+            [
+              11,
+              14
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              13,
+              14
+            ]
+          ],
+          "home": [
+            2,
+            14
+          ]
+        },
+        "startupMs": 5571.833139000024,
+        "paused": {
+          "durationMs": 4000,
+          "frameMs": {
+            "count": 74,
+            "mean": 53.15135135135135,
+            "p50": 50,
+            "p95": 133.29999999999927,
+            "p99": 150,
+            "max": 150
+          },
+          "longTaskMs": {
+            "count": 15,
+            "mean": 110.33333333333333,
+            "p50": 109,
+            "p95": 161,
+            "p99": 161,
+            "max": 161
+          },
+          "cdpDelta": {
+            "TaskDuration": 2.769042,
+            "ScriptDuration": 2.596313,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 19284148
+          },
+          "jsHeapBytes": 61601916,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "running": {
+          "durationMs": 8999.59999999404,
+          "frameMs": {
+            "count": 195,
+            "mean": 46.06666666666667,
+            "p50": 33.399999999999636,
+            "p95": 116.60000000000036,
+            "p99": 133.39999999999964,
+            "max": 133.39999999999964
+          },
+          "longTaskMs": {
+            "count": 36,
+            "mean": 99.05555555555556,
+            "p50": 101,
+            "p95": 137,
+            "p99": 147,
+            "max": 147
+          },
+          "cdpDelta": {
+            "TaskDuration": 6.737959,
+            "ScriptDuration": 6.208156000000001,
+            "LayoutDuration": 0.039981,
+            "RecalcStyleDuration": 0.016989,
+            "LayoutCount": 70,
+            "RecalcStyleCount": 69,
+            "JSHeapUsedSize": -20847496
+          },
+          "jsHeapBytes": 59146684,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "achievedSpeed": 0.7073495232590644,
+        "pan": {
+          "durationMs": 11766.40000000596,
+          "frameMs": {
+            "count": 219,
+            "mean": 53.49863013698631,
+            "p50": 50,
+            "p95": 100,
+            "p99": 133.39999999999782,
+            "max": 166.70000000000073
+          },
+          "longTaskMs": {
+            "count": 105,
+            "mean": 85.82857142857142,
+            "p50": 88,
+            "p95": 110,
+            "p99": 162,
+            "max": 163
+          },
+          "cdpDelta": {
+            "TaskDuration": 11.337273,
+            "ScriptDuration": 10.766905999999999,
+            "LayoutDuration": 0.0064730000000000065,
+            "RecalcStyleDuration": 0.003615,
+            "LayoutCount": 11,
+            "RecalcStyleCount": 14,
+            "JSHeapUsedSize": 70220656
+          },
+          "jsHeapBytes": 117615684,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "drag": {
+          "durationMs": 2761.0999999940395,
+          "frameMs": {
+            "count": 49,
+            "mean": 52.72040816326537,
+            "p50": 33.30000000000291,
+            "p95": 166.60000000000582,
+            "p99": 200,
+            "max": 200
+          },
+          "longTaskMs": {
+            "count": 21,
+            "mean": 101.04761904761905,
+            "p50": 89,
+            "p95": 196,
+            "p99": 197,
+            "max": 197
+          },
+          "cdpDelta": {
+            "TaskDuration": 2.7042649999999995,
+            "ScriptDuration": 2.5345850000000034,
+            "LayoutDuration": 0.007502000000000009,
+            "RecalcStyleDuration": 0.0023080000000000045,
+            "LayoutCount": 9,
+            "RecalcStyleCount": 11,
+            "JSHeapUsedSize": 22203952
+          },
+          "jsHeapBytes": 119477980,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "dragUpperBound": 3090.1757579999976,
+        "interior": {
+          "durationMs": 2223.7000000029802,
+          "frameMs": {
+            "count": 33,
+            "mean": 67.16969696969693,
+            "p50": 66.59999999999854,
+            "p95": 133.40000000000146,
+            "p99": 150,
+            "max": 150
+          },
+          "longTaskMs": {
+            "count": 8,
+            "mean": 107.125,
+            "p50": 109,
+            "p95": 127,
+            "p99": 127,
+            "max": 127
+          },
+          "cdpDelta": {
+            "TaskDuration": 1.3441949999999991,
+            "ScriptDuration": 1.2541980000000024,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": -17272084
+          },
+          "jsHeapBytes": 128107040,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "reloadMs": 4256.168286,
+        "storage": {
+          "loadMs": 7.4000000059604645,
+          "exportCharacters": 141176,
+          "storedCharacters": 135231
+        },
+        "villages": {
+          "durationMs": 3500,
+          "frameMs": {
+            "count": 78,
+            "mean": 44.2294871794872,
+            "p50": 33.39999999999782,
+            "p95": 100,
+            "p99": 116.60000000000218,
+            "max": 116.60000000000218
+          },
+          "longTaskMs": {
+            "count": 14,
+            "mean": 93.57142857142857,
+            "p50": 102,
+            "p95": 116,
+            "p99": 116,
+            "max": 116
+          },
+          "cdpDelta": {
+            "TaskDuration": 2.714161999999998,
+            "ScriptDuration": 2.465508999999999,
+            "LayoutDuration": 0.014468000000000009,
+            "RecalcStyleDuration": 0.0053419999999999995,
+            "LayoutCount": 27,
+            "RecalcStyleCount": 27,
+            "JSHeapUsedSize": -21381552
+          },
+          "jsHeapBytes": 58458112,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        }
+      },
+      {
+        "name": "regional-Creative",
+        "fixtureSha256": "10f8f3e50129bb2f51316be39e29b198cdf8e3ed8e7a6e5e59d7250a6d1166b7",
+        "bundleSha256": "93dac2966a15fc714d2be02dba60eb156e354de1bf47662272d3cf06cb8fd134",
+        "metadata": {
+          "mode": "Creative",
+          "towns": [
+            {
+              "site": "site-00",
+              "residents": 4,
+              "arrived": 4,
+              "weather": "clear",
+              "season": "summer",
+              "size": [
+                40,
+                30
+              ]
+            },
+            {
+              "site": "site-01",
+              "residents": 4,
+              "arrived": 4,
+              "weather": "clear",
+              "season": "summer",
+              "size": [
+                40,
+                30
+              ]
+            }
+          ],
+          "villages": 0,
+          "exploredFinds": 0,
+          "parcels": 0,
+          "knownSites": 5,
+          "shipments": [
+            "transit"
+          ],
+          "drag": [
+            [
+              11,
+              14
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              13,
+              14
+            ]
+          ],
+          "home": [
+            2,
+            14
+          ]
+        },
+        "startupMs": 5274.121682999976,
+        "paused": {
+          "durationMs": 3999.6000000089407,
+          "frameMs": {
+            "count": 77,
+            "mean": 51.51298701298701,
+            "p50": 50,
+            "p95": 116.69999999999982,
+            "p99": 166.60000000000036,
+            "max": 166.60000000000036
+          },
+          "longTaskMs": {
+            "count": 15,
+            "mean": 104.46666666666667,
+            "p50": 104,
+            "p95": 145,
+            "p99": 145,
+            "max": 145
+          },
+          "cdpDelta": {
+            "TaskDuration": 2.728853,
+            "ScriptDuration": 2.583531,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 25082492
+          },
+          "jsHeapBytes": 61381320,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "running": {
+          "durationMs": 9108.59999999404,
+          "frameMs": {
+            "count": 196,
+            "mean": 46.4265306122449,
+            "p50": 33.399999999999636,
+            "p95": 116.60000000000036,
+            "p99": 133.40000000000146,
+            "max": 149.90000000000146
+          },
+          "longTaskMs": {
+            "count": 37,
+            "mean": 99.78378378378379,
+            "p50": 102,
+            "p95": 139,
+            "p99": 150,
+            "max": 150
+          },
+          "cdpDelta": {
+            "TaskDuration": 6.725603,
+            "ScriptDuration": 6.181805999999999,
+            "LayoutDuration": 0.038979999999999994,
+            "RecalcStyleDuration": 0.014889999999999999,
+            "LayoutCount": 67,
+            "RecalcStyleCount": 66,
+            "JSHeapUsedSize": 14311252
+          },
+          "jsHeapBytes": 63999424,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "achievedSpeed": 0.7216958973001668,
+        "pan": {
+          "durationMs": 10399.90000000596,
+          "frameMs": {
+            "count": 209,
+            "mean": 49.360287081339706,
+            "p50": 50,
+            "p95": 100,
+            "p99": 116.69999999999709,
+            "max": 133.29999999999927
+          },
+          "longTaskMs": {
+            "count": 96,
+            "mean": 78.46875,
+            "p50": 80,
+            "p95": 106,
+            "p99": 130,
+            "max": 130
+          },
+          "cdpDelta": {
+            "TaskDuration": 9.703660999999999,
+            "ScriptDuration": 9.130619999999999,
+            "LayoutDuration": 0.006966,
+            "RecalcStyleDuration": 0.004501999999999999,
+            "LayoutCount": 10,
+            "RecalcStyleCount": 14,
+            "JSHeapUsedSize": 29901572
+          },
+          "jsHeapBytes": 101332532,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "drag": {
+          "durationMs": 2809.7999999970198,
+          "frameMs": {
+            "count": 45,
+            "mean": 58.51555555555565,
+            "p50": 66.59999999999854,
+            "p95": 133.39999999999418,
+            "p99": 233.29999999999927,
+            "max": 233.29999999999927
+          },
+          "longTaskMs": {
+            "count": 26,
+            "mean": 90.34615384615384,
+            "p50": 77,
+            "p95": 166,
+            "p99": 224,
+            "max": 224
+          },
+          "cdpDelta": {
+            "TaskDuration": 2.804319000000003,
+            "ScriptDuration": 2.666905,
+            "LayoutDuration": 0.006989999999999996,
+            "RecalcStyleDuration": 0.0022250000000000048,
+            "LayoutCount": 9,
+            "RecalcStyleCount": 11,
+            "JSHeapUsedSize": 32558868
+          },
+          "jsHeapBytes": 134213152,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "dragUpperBound": 2974.9374189999944,
+        "interior": {
+          "durationMs": 2199.7999999970198,
+          "frameMs": {
+            "count": 36,
+            "mean": 59.25833333333321,
+            "p50": 50,
+            "p95": 116.70000000000437,
+            "p99": 133.3000000000029,
+            "max": 133.3000000000029
+          },
+          "longTaskMs": {
+            "count": 8,
+            "mean": 92.875,
+            "p50": 99,
+            "p95": 111,
+            "p99": 111,
+            "max": 111
+          },
+          "cdpDelta": {
+            "TaskDuration": 1.2494360000000029,
+            "ScriptDuration": 1.1702750000000002,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": -16675612
+          },
+          "jsHeapBytes": 134552316,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "reloadMs": 3636.5034230000165,
+        "storage": {
+          "loadMs": 6.200000002980232,
+          "exportCharacters": 154027,
+          "storedCharacters": 149761
+        },
+        "switchMs": 1330.4456570000038
+      },
+      {
+        "name": "starter-Creative",
+        "fixtureSha256": "fcd50a114c947a5d4e5e3e9e3cb8f703898c08f5e9e558b5b9422cdf51c9f5ed",
+        "bundleSha256": "93dac2966a15fc714d2be02dba60eb156e354de1bf47662272d3cf06cb8fd134",
+        "metadata": {
+          "mode": "Creative",
+          "towns": [
+            {
+              "site": "site-00",
+              "residents": 4,
+              "arrived": 4,
+              "weather": "clear",
+              "season": "summer",
+              "size": [
+                40,
+                30
+              ]
+            }
+          ],
+          "villages": 0,
+          "exploredFinds": 0,
+          "parcels": 0,
+          "knownSites": 4,
+          "shipments": [],
+          "drag": [
+            [
+              2,
+              16
+            ],
+            [
+              3,
+              16
+            ],
+            [
+              4,
+              16
+            ]
+          ],
+          "home": [
+            2,
+            14
+          ]
+        },
+        "startupMs": 5327.301158000017,
+        "paused": {
+          "durationMs": 4078,
+          "frameMs": {
+            "count": 73,
+            "mean": 54.79178082191781,
+            "p50": 49.899999999999636,
+            "p95": 116.69999999999982,
+            "p99": 299.90000000000055,
+            "max": 299.90000000000055
+          },
+          "longTaskMs": {
+            "count": 15,
+            "mean": 122.86666666666666,
+            "p50": 113,
+            "p95": 291,
+            "p99": 291,
+            "max": 291
+          },
+          "cdpDelta": {
+            "TaskDuration": 2.871149999999999,
+            "ScriptDuration": 2.728001,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 4490440
+          },
+          "jsHeapBytes": 50455488,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "running": {
+          "durationMs": 9012.40000000596,
+          "frameMs": {
+            "count": 206,
+            "mean": 43.28349514563107,
+            "p50": 33.39999999999782,
+            "p95": 100,
+            "p99": 116.70000000000073,
+            "max": 149.89999999999964
+          },
+          "longTaskMs": {
+            "count": 34,
+            "mean": 97.6470588235294,
+            "p50": 96,
+            "p95": 120,
+            "p99": 149,
+            "max": 149
+          },
+          "cdpDelta": {
+            "TaskDuration": 6.313326,
+            "ScriptDuration": 5.932003999999999,
+            "LayoutDuration": 0.014644999999999998,
+            "RecalcStyleDuration": 0.0054280000000000005,
+            "LayoutCount": 26,
+            "RecalcStyleCount": 25,
+            "JSHeapUsedSize": 19876572
+          },
+          "jsHeapBytes": 73033508,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "achievedSpeed": 0.7453238994665631,
+        "pan": {
+          "durationMs": 10819,
+          "frameMs": {
+            "count": 216,
+            "mean": 49.84398148148148,
+            "p50": 33.400000000001455,
+            "p95": 100,
+            "p99": 116.59999999999854,
+            "max": 133.40000000000146
+          },
+          "longTaskMs": {
+            "count": 93,
+            "mean": 81.89247311827957,
+            "p50": 83,
+            "p95": 104,
+            "p99": 122,
+            "max": 122
+          },
+          "cdpDelta": {
+            "TaskDuration": 10.034709999999999,
+            "ScriptDuration": 9.335699,
+            "LayoutDuration": 0.008296999999999999,
+            "RecalcStyleDuration": 0.004622000000000001,
+            "LayoutCount": 11,
+            "RecalcStyleCount": 15,
+            "JSHeapUsedSize": 20894792
+          },
+          "jsHeapBytes": 97847640,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "drag": {
+          "durationMs": 2599.7000000029802,
+          "frameMs": {
+            "count": 42,
+            "mean": 60.316666666666734,
+            "p50": 49.900000000001455,
+            "p95": 133.3000000000029,
+            "p99": 200.09999999999854,
+            "max": 200.09999999999854
+          },
+          "longTaskMs": {
+            "count": 23,
+            "mean": 87.69565217391305,
+            "p50": 84,
+            "p95": 146,
+            "p99": 148,
+            "max": 148
+          },
+          "cdpDelta": {
+            "TaskDuration": 2.3815130000000018,
+            "ScriptDuration": 2.2065319999999993,
+            "LayoutDuration": 0.00811,
+            "RecalcStyleDuration": 0.0030269999999999984,
+            "LayoutCount": 10,
+            "RecalcStyleCount": 12,
+            "JSHeapUsedSize": 33175376
+          },
+          "jsHeapBytes": 108565692,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "dragUpperBound": 5897.873323000036,
+        "interior": {
+          "durationMs": 2200.2000000029802,
+          "frameMs": {
+            "count": 31,
+            "mean": 69.35161290322586,
+            "p50": 66.69999999999709,
+            "p95": 83.40000000000146,
+            "p99": 166.60000000000582,
+            "max": 166.60000000000582
+          },
+          "longTaskMs": {
+            "count": 8,
+            "mean": 91.5,
+            "p50": 85,
+            "p95": 157,
+            "p99": 157,
+            "max": 157
+          },
+          "cdpDelta": {
+            "TaskDuration": 1.1636059999999944,
+            "ScriptDuration": 1.086548000000004,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 3929848
+          },
+          "jsHeapBytes": 125419196,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "reloadMs": 3999.6951950000366,
+        "storage": {
+          "loadMs": 4.4000000059604645,
+          "exportCharacters": 73596,
+          "storedCharacters": 72286
+        }
+      }
+    ]
+  },
+  "browserAfter": {
+    "browser": "155.0.8059.84",
+    "viewport": {
+      "width": 1320,
+      "height": 940
+    },
+    "diagnostic": null,
+    "hostLoad": [
+      5.24,
+      6.81,
+      8.52
+    ],
+    "measuredAt": "2026-11-23T03:07:28.507Z",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+    "results": [
+      {
+        "name": "local-Survival",
+        "fixtureSha256": "2fa541bb94415d436d34469b2f62d26f0489d231cf573ac39b9d98959d369359",
+        "bundleSha256": "eda78466d70635a57033b28ed40511b4e0b6709d7e4fe98238a9caeb0595297c",
+        "metadata": {
+          "mode": "Survival",
+          "towns": [
+            {
+              "site": "site-00",
+              "residents": 14,
+              "arrived": 14,
+              "weather": "clear",
+              "season": "summer",
+              "size": [
+                72,
+                30
+              ]
+            }
+          ],
+          "villages": 2,
+          "exploredFinds": 2,
+          "parcels": 2,
+          "knownSites": 1,
+          "shipments": [],
+          "drag": [
+            [
+              11,
+              14
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              13,
+              14
+            ]
+          ],
+          "home": [
+            2,
+            14
+          ]
+        },
+        "startupMs": 6051.610592999999,
+        "paused": {
+          "durationMs": 3999.6000000089407,
+          "frameMs": {
+            "count": 92,
+            "mean": 43.2945652173913,
+            "p50": 50,
+            "p95": 66.59999999999854,
+            "p99": 83.20000000000073,
+            "max": 83.20000000000073
+          },
+          "longTaskMs": {
+            "count": 12,
+            "mean": 57.75,
+            "p50": 55,
+            "p95": 84,
+            "p99": 84,
+            "max": 84
+          },
+          "cdpDelta": {
+            "TaskDuration": 2.0296860000000008,
+            "ScriptDuration": 1.8973769999999996,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 8748048
+          },
+          "jsHeapBytes": 55418888,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "running": {
+          "durationMs": 9000,
+          "frameMs": {
+            "count": 175,
+            "mean": 51.04571428571428,
+            "p50": 50,
+            "p95": 100,
+            "p99": 133.39999999999782,
+            "max": 150
+          },
+          "longTaskMs": {
+            "count": 33,
+            "mean": 77.0909090909091,
+            "p50": 75,
+            "p95": 115,
+            "p99": 151,
+            "max": 151
+          },
+          "cdpDelta": {
+            "TaskDuration": 5.469474999999999,
+            "ScriptDuration": 4.955066999999999,
+            "LayoutDuration": 0.054058,
+            "RecalcStyleDuration": 0.020166,
+            "LayoutCount": 72,
+            "RecalcStyleCount": 71,
+            "JSHeapUsedSize": -1566456
+          },
+          "jsHeapBytes": 61953340,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "achievedSpeed": 0.7493387351603572,
+        "pan": {
+          "durationMs": 7172.600000008941,
+          "frameMs": {
+            "count": 158,
+            "mean": 45.04050632911393,
+            "p50": 49.900000000001455,
+            "p95": 83.29999999999927,
+            "p99": 100.10000000000218,
+            "max": 116.70000000000073
+          },
+          "longTaskMs": {
+            "count": 49,
+            "mean": 60.95918367346939,
+            "p50": 56,
+            "p95": 89,
+            "p99": 111,
+            "max": 111
+          },
+          "cdpDelta": {
+            "TaskDuration": 6.092130999999998,
+            "ScriptDuration": 5.547406000000002,
+            "LayoutDuration": 0.00819499999999998,
+            "RecalcStyleDuration": 0.004172000000000002,
+            "LayoutCount": 11,
+            "RecalcStyleCount": 14,
+            "JSHeapUsedSize": 10651060
+          },
+          "jsHeapBytes": 71794844,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "drag": {
+          "durationMs": 2600,
+          "frameMs": {
+            "count": 47,
+            "mean": 53.89574468085119,
+            "p50": 50,
+            "p95": 150,
+            "p99": 233.40000000000146,
+            "max": 233.40000000000146
+          },
+          "longTaskMs": {
+            "count": 5,
+            "mean": 146.2,
+            "p50": 145,
+            "p95": 204,
+            "p99": 204,
+            "max": 204
+          },
+          "cdpDelta": {
+            "TaskDuration": 1.9626030000000014,
+            "ScriptDuration": 1.791397,
+            "LayoutDuration": 0.008039999999999992,
+            "RecalcStyleDuration": 0.003458999999999997,
+            "LayoutCount": 15,
+            "RecalcStyleCount": 17,
+            "JSHeapUsedSize": 9390024
+          },
+          "jsHeapBytes": 72038688,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "dragUpperBound": 2147.1356279999964,
+        "interior": {
+          "durationMs": 2200.7000000029802,
+          "frameMs": {
+            "count": 31,
+            "mean": 68.28064516129022,
+            "p50": 66.69999999999709,
+            "p95": 83.39999999999418,
+            "p99": 83.40000000000146,
+            "max": 83.40000000000146
+          },
+          "longTaskMs": {
+            "count": 7,
+            "mean": 62.57142857142857,
+            "p50": 66,
+            "p95": 73,
+            "p99": 73,
+            "max": 73
+          },
+          "cdpDelta": {
+            "TaskDuration": 0.9269770000000008,
+            "ScriptDuration": 0.8563709999999993,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 5161008
+          },
+          "jsHeapBytes": 93537480,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "reloadMs": 4209.251813000003,
+        "storage": {
+          "loadMs": 5.800000011920929,
+          "exportCharacters": 140766,
+          "storedCharacters": 135014
+        },
+        "villages": {
+          "durationMs": 3508.800000011921,
+          "frameMs": {
+            "count": 79,
+            "mean": 44.092405063291174,
+            "p50": 49.89999999999782,
+            "p95": 83.40000000000146,
+            "p99": 100,
+            "max": 100
+          },
+          "longTaskMs": {
+            "count": 13,
+            "mean": 66.23076923076923,
+            "p50": 66,
+            "p95": 81,
+            "p99": 81,
+            "max": 81
+          },
+          "cdpDelta": {
+            "TaskDuration": 2.364222999999999,
+            "ScriptDuration": 2.164247999999999,
+            "LayoutDuration": 0.019071999999999978,
+            "RecalcStyleDuration": 0.006717999999999995,
+            "LayoutCount": 30,
+            "RecalcStyleCount": 29,
+            "JSHeapUsedSize": 18528456
+          },
+          "jsHeapBytes": 56589608,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        }
+      },
+      {
+        "name": "regional-Survival",
+        "fixtureSha256": "1b8434eec8f6f0d893265407e94e6d49a6dee859a561b562073ea84b0ba450ec",
+        "bundleSha256": "eda78466d70635a57033b28ed40511b4e0b6709d7e4fe98238a9caeb0595297c",
+        "metadata": {
+          "mode": "Survival",
+          "towns": [
+            {
+              "site": "site-00",
+              "residents": 4,
+              "arrived": 4,
+              "weather": "clear",
+              "season": "summer",
+              "size": [
+                40,
+                30
+              ]
+            },
+            {
+              "site": "site-01",
+              "residents": 4,
+              "arrived": 4,
+              "weather": "clear",
+              "season": "summer",
+              "size": [
+                40,
+                30
+              ]
+            }
+          ],
+          "villages": 0,
+          "exploredFinds": 0,
+          "parcels": 0,
+          "knownSites": 3,
+          "shipments": [
+            "transit"
+          ],
+          "drag": [
+            [
+              11,
+              14
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              13,
+              14
+            ]
+          ],
+          "home": [
+            2,
+            14
+          ]
+        },
+        "startupMs": 4978.815516000002,
+        "paused": {
+          "durationMs": 3999.7000000029802,
+          "frameMs": {
+            "count": 89,
+            "mean": 44.379775280898876,
+            "p50": 49.900000000001455,
+            "p95": 66.59999999999945,
+            "p99": 116.70000000000073,
+            "max": 116.70000000000073
+          },
+          "longTaskMs": {
+            "count": 9,
+            "mean": 67.88888888888889,
+            "p50": 59,
+            "p95": 119,
+            "p99": 119,
+            "max": 119
+          },
+          "cdpDelta": {
+            "TaskDuration": 1.997693,
+            "ScriptDuration": 1.8544650000000003,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 7584756
+          },
+          "jsHeapBytes": 47409580,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "running": {
+          "durationMs": 8999.5,
+          "frameMs": {
+            "count": 219,
+            "mean": 41.01780821917808,
+            "p50": 33.399999999999636,
+            "p95": 66.79999999999927,
+            "p99": 133.29999999999927,
+            "max": 183.3000000000011
+          },
+          "longTaskMs": {
+            "count": 22,
+            "mean": 72.72727272727273,
+            "p50": 60,
+            "p95": 138,
+            "p99": 186,
+            "max": 186
+          },
+          "cdpDelta": {
+            "TaskDuration": 5.148662000000001,
+            "ScriptDuration": 4.698340999999999,
+            "LayoutDuration": 0.041815000000000005,
+            "RecalcStyleDuration": 0.015045,
+            "LayoutCount": 65,
+            "RecalcStyleCount": 64,
+            "JSHeapUsedSize": 7724848
+          },
+          "jsHeapBytes": 66682072,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "achievedSpeed": 0.8387845295872907,
+        "pan": {
+          "durationMs": 5655.199999988079,
+          "frameMs": {
+            "count": 148,
+            "mean": 37.72364864864866,
+            "p50": 33.39999999999782,
+            "p95": 50.099999999998545,
+            "p99": 83.30000000000291,
+            "max": 116.59999999999854
+          },
+          "longTaskMs": {
+            "count": 2,
+            "mean": 72,
+            "p50": 62,
+            "p95": 82,
+            "p99": 82,
+            "max": 82
+          },
+          "cdpDelta": {
+            "TaskDuration": 4.377109000000001,
+            "ScriptDuration": 3.8210570000000015,
+            "LayoutDuration": 0.005880999999999997,
+            "RecalcStyleDuration": 0.004424000000000001,
+            "LayoutCount": 11,
+            "RecalcStyleCount": 15,
+            "JSHeapUsedSize": -8600696
+          },
+          "jsHeapBytes": 46457980,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "drag": {
+          "durationMs": 2599.800000011921,
+          "frameMs": {
+            "count": 55,
+            "mean": 46.665454545454516,
+            "p50": 33.400000000001455,
+            "p95": 133.29999999999927,
+            "p99": 166.70000000000073,
+            "max": 166.70000000000073
+          },
+          "longTaskMs": {
+            "count": 9,
+            "mean": 83.33333333333333,
+            "p50": 65,
+            "p95": 166,
+            "p99": 166,
+            "max": 166
+          },
+          "cdpDelta": {
+            "TaskDuration": 1.8639580000000002,
+            "ScriptDuration": 1.681894999999999,
+            "LayoutDuration": 0.01073700000000001,
+            "RecalcStyleDuration": 0.006038000000000002,
+            "LayoutCount": 15,
+            "RecalcStyleCount": 17,
+            "JSHeapUsedSize": 24133744
+          },
+          "jsHeapBytes": 72079772,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "dragUpperBound": 1818.389897000001,
+        "interior": {
+          "durationMs": 2241.4000000059605,
+          "frameMs": {
+            "count": 35,
+            "mean": 60.47428571428578,
+            "p50": 66.59999999999854,
+            "p95": 83.19999999999709,
+            "p99": 83.40000000000146,
+            "max": 83.40000000000146
+          },
+          "longTaskMs": {
+            "count": 6,
+            "mean": 55.333333333333336,
+            "p50": 54,
+            "p95": 63,
+            "p99": 63,
+            "max": 63
+          },
+          "cdpDelta": {
+            "TaskDuration": 0.8868919999999996,
+            "ScriptDuration": 0.8203999999999994,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 7398380
+          },
+          "jsHeapBytes": 63295828,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "reloadMs": 4492.282808000004,
+        "storage": {
+          "loadMs": 9.600000008940697,
+          "exportCharacters": 154200,
+          "storedCharacters": 150088
+        },
+        "switchMs": 1077.099807999999
+      },
+      {
+        "name": "starter-Survival",
+        "fixtureSha256": "ff9fe17e6ebec8d18609d3e4cf89f8dcec9eb07c9d663cc18405806f38075981",
+        "bundleSha256": "eda78466d70635a57033b28ed40511b4e0b6709d7e4fe98238a9caeb0595297c",
+        "metadata": {
+          "mode": "Survival",
+          "towns": [
+            {
+              "site": "site-00",
+              "residents": 4,
+              "arrived": 4,
+              "weather": "clear",
+              "season": "summer",
+              "size": [
+                40,
+                30
+              ]
+            }
+          ],
+          "villages": 0,
+          "exploredFinds": 0,
+          "parcels": 0,
+          "knownSites": 1,
+          "shipments": [],
+          "drag": [
+            [
+              2,
+              16
+            ],
+            [
+              3,
+              16
+            ],
+            [
+              4,
+              16
+            ]
+          ],
+          "home": [
+            2,
+            14
+          ]
+        },
+        "startupMs": 4781.089137999996,
+        "paused": {
+          "durationMs": 4000.3999999910593,
+          "frameMs": {
+            "count": 94,
+            "mean": 42.19680851063829,
+            "p50": 33.400000000001455,
+            "p95": 50.100000000000364,
+            "p99": 83.29999999999927,
+            "max": 83.29999999999927
+          },
+          "longTaskMs": {
+            "count": 11,
+            "mean": 55.63636363636363,
+            "p50": 55,
+            "p95": 62,
+            "p99": 62,
+            "max": 62
+          },
+          "cdpDelta": {
+            "TaskDuration": 1.8402810000000005,
+            "ScriptDuration": 1.7079459999999997,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 1767464
+          },
+          "jsHeapBytes": 46429104,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "running": {
+          "durationMs": 9000,
+          "frameMs": {
+            "count": 240,
+            "mean": 37.35999999999999,
+            "p50": 33.30000000000109,
+            "p95": 50.100000000000364,
+            "p99": 83.39999999999964,
+            "max": 133.29999999999927
+          },
+          "longTaskMs": {
+            "count": 20,
+            "mean": 63.3,
+            "p50": 57,
+            "p95": 76,
+            "p99": 137,
+            "max": 137
+          },
+          "cdpDelta": {
+            "TaskDuration": 4.697378,
+            "ScriptDuration": 4.2990330000000005,
+            "LayoutDuration": 0.020379999999999995,
+            "RecalcStyleDuration": 0.006017999999999999,
+            "LayoutCount": 31,
+            "RecalcStyleCount": 30,
+            "JSHeapUsedSize": -14125600
+          },
+          "jsHeapBytes": 51343800,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "achievedSpeed": 0.9004723301238131,
+        "pan": {
+          "durationMs": 5508.0999999940395,
+          "frameMs": {
+            "count": 144,
+            "mean": 37.96180555555556,
+            "p50": 33.39999999999782,
+            "p95": 50.10000000000218,
+            "p99": 83.40000000000146,
+            "max": 100.09999999999854
+          },
+          "longTaskMs": {
+            "count": 7,
+            "mean": 65.71428571428571,
+            "p50": 59,
+            "p95": 105,
+            "p99": 105,
+            "max": 105
+          },
+          "cdpDelta": {
+            "TaskDuration": 4.279774999999999,
+            "ScriptDuration": 3.712166,
+            "LayoutDuration": 0.008334999999999995,
+            "RecalcStyleDuration": 0.007593000000000001,
+            "LayoutCount": 12,
+            "RecalcStyleCount": 16,
+            "JSHeapUsedSize": -27534268
+          },
+          "jsHeapBytes": 45362040,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "drag": {
+          "durationMs": 2600.2000000029802,
+          "frameMs": {
+            "count": 58,
+            "mean": 43.67758620689654,
+            "p50": 33.39999999999782,
+            "p95": 116.69999999999709,
+            "p99": 150.09999999999854,
+            "max": 150.09999999999854
+          },
+          "longTaskMs": {
+            "count": 6,
+            "mean": 101,
+            "p50": 91,
+            "p95": 155,
+            "p99": 155,
+            "max": 155
+          },
+          "cdpDelta": {
+            "TaskDuration": 1.706862000000001,
+            "ScriptDuration": 1.5300779999999996,
+            "LayoutDuration": 0.010125999999999996,
+            "RecalcStyleDuration": 0.005082,
+            "LayoutCount": 15,
+            "RecalcStyleCount": 17,
+            "JSHeapUsedSize": 9991464
+          },
+          "jsHeapBytes": 52734212,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "dragUpperBound": 1652.6056900000112,
+        "interior": {
+          "durationMs": 2200.2000000029802,
+          "frameMs": {
+            "count": 36,
+            "mean": 57.40277777777778,
+            "p50": 50,
+            "p95": 66.70000000000073,
+            "p99": 66.70000000000073,
+            "max": 66.70000000000073
+          },
+          "longTaskMs": {
+            "count": 3,
+            "mean": 62,
+            "p50": 62,
+            "p95": 63,
+            "p99": 63,
+            "max": 63
+          },
+          "cdpDelta": {
+            "TaskDuration": 0.7756630000000015,
+            "ScriptDuration": 0.7005509999999973,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": -24267872
+          },
+          "jsHeapBytes": 58063896,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "reloadMs": 3619.6251649999904,
+        "storage": {
+          "loadMs": 8.399999991059303,
+          "exportCharacters": 72902,
+          "storedCharacters": 71750
+        }
+      },
+      {
+        "name": "local-Creative",
+        "fixtureSha256": "420d47a64eb29a57863fd498b69e6788136ee7e1c0dbc0db99f71a1288f216d5",
+        "bundleSha256": "eda78466d70635a57033b28ed40511b4e0b6709d7e4fe98238a9caeb0595297c",
+        "metadata": {
+          "mode": "Creative",
+          "towns": [
+            {
+              "site": "site-00",
+              "residents": 14,
+              "arrived": 14,
+              "weather": "clear",
+              "season": "summer",
+              "size": [
+                72,
+                30
+              ]
+            }
+          ],
+          "villages": 2,
+          "exploredFinds": 2,
+          "parcels": 2,
+          "knownSites": 4,
+          "shipments": [],
+          "drag": [
+            [
+              11,
+              14
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              13,
+              14
+            ]
+          ],
+          "home": [
+            2,
+            14
+          ]
+        },
+        "startupMs": 4811.455914999999,
+        "paused": {
+          "durationMs": 4011.5999999940395,
+          "frameMs": {
+            "count": 97,
+            "mean": 41.2360824742268,
+            "p50": 33.400000000000546,
+            "p95": 66.60000000000036,
+            "p99": 83.39999999999964,
+            "max": 83.39999999999964
+          },
+          "longTaskMs": {
+            "count": 10,
+            "mean": 63.7,
+            "p50": 59,
+            "p95": 79,
+            "p99": 79,
+            "max": 79
+          },
+          "cdpDelta": {
+            "TaskDuration": 2.036276,
+            "ScriptDuration": 1.897034,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 15086356
+          },
+          "jsHeapBytes": 53458656,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "running": {
+          "durationMs": 9000.20000000298,
+          "frameMs": {
+            "count": 230,
+            "mean": 38.83913043478262,
+            "p50": 33.39999999999782,
+            "p95": 66.70000000000073,
+            "p99": 83.39999999999964,
+            "max": 133.29999999999927
+          },
+          "longTaskMs": {
+            "count": 34,
+            "mean": 62.205882352941174,
+            "p50": 61,
+            "p95": 82,
+            "p99": 83,
+            "max": 83
+          },
+          "cdpDelta": {
+            "TaskDuration": 5.106827,
+            "ScriptDuration": 4.638142,
+            "LayoutDuration": 0.048554,
+            "RecalcStyleDuration": 0.015583000000000001,
+            "LayoutCount": 74,
+            "RecalcStyleCount": 73,
+            "JSHeapUsedSize": -3252816
+          },
+          "jsHeapBytes": 59325900,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "achievedSpeed": 0.8409136548930229,
+        "pan": {
+          "durationMs": 6443.79999999702,
+          "frameMs": {
+            "count": 163,
+            "mean": 39.26257668711656,
+            "p50": 33.400000000001455,
+            "p95": 50.099999999998545,
+            "p99": 83.39999999999782,
+            "max": 99.90000000000146
+          },
+          "longTaskMs": {
+            "count": 19,
+            "mean": 57.8421052631579,
+            "p50": 54,
+            "p95": 90,
+            "p99": 90,
+            "max": 90
+          },
+          "cdpDelta": {
+            "TaskDuration": 5.4715820000000015,
+            "ScriptDuration": 4.998039000000002,
+            "LayoutDuration": 0.005632999999999999,
+            "RecalcStyleDuration": 0.003714999999999996,
+            "LayoutCount": 11,
+            "RecalcStyleCount": 14,
+            "JSHeapUsedSize": 17101356
+          },
+          "jsHeapBytes": 62852484,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "drag": {
+          "durationMs": 2599.7999999970198,
+          "frameMs": {
+            "count": 54,
+            "mean": 47.5296296296296,
+            "p50": 33.400000000001455,
+            "p95": 149.90000000000146,
+            "p99": 183.39999999999418,
+            "max": 183.39999999999418
+          },
+          "longTaskMs": {
+            "count": 7,
+            "mean": 107,
+            "p50": 81,
+            "p95": 190,
+            "p99": 190,
+            "max": 190
+          },
+          "cdpDelta": {
+            "TaskDuration": 1.858746,
+            "ScriptDuration": 1.702541,
+            "LayoutDuration": 0.007754000000000011,
+            "RecalcStyleDuration": 0.0027289999999999953,
+            "LayoutCount": 11,
+            "RecalcStyleCount": 13,
+            "JSHeapUsedSize": 2118728
+          },
+          "jsHeapBytes": 79691696,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "dragUpperBound": 2197.430061000021,
+        "interior": {
+          "durationMs": 2209,
+          "frameMs": {
+            "count": 36,
+            "mean": 59.719444444444484,
+            "p50": 66.59999999999854,
+            "p95": 66.70000000000437,
+            "p99": 66.70000000000437,
+            "max": 66.70000000000437
+          },
+          "longTaskMs": {
+            "count": 3,
+            "mean": 62.666666666666664,
+            "p50": 60,
+            "p95": 68,
+            "p99": 68,
+            "max": 68
+          },
+          "cdpDelta": {
+            "TaskDuration": 0.8291539999999991,
+            "ScriptDuration": 0.766807,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 6909184
+          },
+          "jsHeapBytes": 80824172,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "reloadMs": 4031.6000950000016,
+        "storage": {
+          "loadMs": 13,
+          "exportCharacters": 141300,
+          "storedCharacters": 135292
+        },
+        "villages": {
+          "durationMs": 3499.800000011921,
+          "frameMs": {
+            "count": 92,
+            "mean": 37.67934782608695,
+            "p50": 33.39999999999782,
+            "p95": 50,
+            "p99": 83.29999999999927,
+            "max": 83.29999999999927
+          },
+          "longTaskMs": {
+            "count": 9,
+            "mean": 58.55555555555556,
+            "p50": 58,
+            "p95": 70,
+            "p99": 70,
+            "max": 70
+          },
+          "cdpDelta": {
+            "TaskDuration": 2.090671999999998,
+            "ScriptDuration": 1.9040730000000003,
+            "LayoutDuration": 0.015379999999999991,
+            "RecalcStyleDuration": 0.005517000000000001,
+            "LayoutCount": 28,
+            "RecalcStyleCount": 27,
+            "JSHeapUsedSize": -4202492
+          },
+          "jsHeapBytes": 52491180,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        }
+      },
+      {
+        "name": "regional-Creative",
+        "fixtureSha256": "10f8f3e50129bb2f51316be39e29b198cdf8e3ed8e7a6e5e59d7250a6d1166b7",
+        "bundleSha256": "eda78466d70635a57033b28ed40511b4e0b6709d7e4fe98238a9caeb0595297c",
+        "metadata": {
+          "mode": "Creative",
+          "towns": [
+            {
+              "site": "site-00",
+              "residents": 4,
+              "arrived": 4,
+              "weather": "clear",
+              "season": "summer",
+              "size": [
+                40,
+                30
+              ]
+            },
+            {
+              "site": "site-01",
+              "residents": 4,
+              "arrived": 4,
+              "weather": "clear",
+              "season": "summer",
+              "size": [
+                40,
+                30
+              ]
+            }
+          ],
+          "villages": 0,
+          "exploredFinds": 0,
+          "parcels": 0,
+          "knownSites": 5,
+          "shipments": [
+            "transit"
+          ],
+          "drag": [
+            [
+              11,
+              14
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              13,
+              14
+            ]
+          ],
+          "home": [
+            2,
+            14
+          ]
+        },
+        "startupMs": 4891.064264000015,
+        "paused": {
+          "durationMs": 4000.5,
+          "frameMs": {
+            "count": 89,
+            "mean": 44.56741573033708,
+            "p50": 50,
+            "p95": 50.100000000000364,
+            "p99": 133.30000000000018,
+            "max": 133.30000000000018
+          },
+          "longTaskMs": {
+            "count": 12,
+            "mean": 63.166666666666664,
+            "p50": 56,
+            "p95": 128,
+            "p99": 128,
+            "max": 128
+          },
+          "cdpDelta": {
+            "TaskDuration": 1.9626110000000008,
+            "ScriptDuration": 1.8150730000000004,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 6599212
+          },
+          "jsHeapBytes": 48201088,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "running": {
+          "durationMs": 8999.59999999404,
+          "frameMs": {
+            "count": 203,
+            "mean": 44.004433497536944,
+            "p50": 49.899999999999636,
+            "p95": 66.70000000000073,
+            "p99": 116.70000000000073,
+            "max": 116.70000000000073
+          },
+          "longTaskMs": {
+            "count": 31,
+            "mean": 67,
+            "p50": 63,
+            "p95": 115,
+            "p99": 121,
+            "max": 121
+          },
+          "cdpDelta": {
+            "TaskDuration": 5.042433,
+            "ScriptDuration": 4.564128000000001,
+            "LayoutDuration": 0.050001,
+            "RecalcStyleDuration": 0.016989999999999998,
+            "LayoutCount": 66,
+            "RecalcStyleCount": 65,
+            "JSHeapUsedSize": 1667452
+          },
+          "jsHeapBytes": 57987064,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "achievedSpeed": 0.8375938235447746,
+        "pan": {
+          "durationMs": 6446.5,
+          "frameMs": {
+            "count": 144,
+            "mean": 44.326388888888886,
+            "p50": 49.900000000001455,
+            "p95": 66.60000000000218,
+            "p99": 83.40000000000146,
+            "max": 100
+          },
+          "longTaskMs": {
+            "count": 14,
+            "mean": 61.785714285714285,
+            "p50": 54,
+            "p95": 93,
+            "p99": 93,
+            "max": 93
+          },
+          "cdpDelta": {
+            "TaskDuration": 4.759883999999998,
+            "ScriptDuration": 4.284129,
+            "LayoutDuration": 0.007446999999999995,
+            "RecalcStyleDuration": 0.004205000000000004,
+            "LayoutCount": 11,
+            "RecalcStyleCount": 15,
+            "JSHeapUsedSize": 25005272
+          },
+          "jsHeapBytes": 70984436,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "drag": {
+          "durationMs": 2599.8999999910593,
+          "frameMs": {
+            "count": 48,
+            "mean": 52.427083333333336,
+            "p50": 50,
+            "p95": 133.29999999999927,
+            "p99": 200,
+            "max": 200
+          },
+          "longTaskMs": {
+            "count": 6,
+            "mean": 104.66666666666667,
+            "p50": 68,
+            "p95": 197,
+            "p99": 197,
+            "max": 197
+          },
+          "cdpDelta": {
+            "TaskDuration": 1.7537759999999984,
+            "ScriptDuration": 1.5756550000000011,
+            "LayoutDuration": 0.00784,
+            "RecalcStyleDuration": 0.0024389999999999967,
+            "LayoutCount": 11,
+            "RecalcStyleCount": 13,
+            "JSHeapUsedSize": -8008256
+          },
+          "jsHeapBytes": 64247528,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "dragUpperBound": 1890.0877729999775,
+        "interior": {
+          "durationMs": 2200.1000000089407,
+          "frameMs": {
+            "count": 33,
+            "mean": 64.64545454545441,
+            "p50": 66.69999999999709,
+            "p95": 66.80000000000291,
+            "p99": 83.30000000000291,
+            "max": 83.30000000000291
+          },
+          "longTaskMs": {
+            "count": 4,
+            "mean": 55,
+            "p50": 54,
+            "p95": 60,
+            "p99": 60,
+            "max": 60
+          },
+          "cdpDelta": {
+            "TaskDuration": 0.7880380000000002,
+            "ScriptDuration": 0.7055119999999988,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": -18135988
+          },
+          "jsHeapBytes": 67112588,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "reloadMs": 4139.428276999999,
+        "storage": {
+          "loadMs": 10.399999991059303,
+          "exportCharacters": 154004,
+          "storedCharacters": 149738
+        },
+        "switchMs": 914.7670249999792
+      },
+      {
+        "name": "starter-Creative",
+        "fixtureSha256": "fcd50a114c947a5d4e5e3e9e3cb8f703898c08f5e9e558b5b9422cdf51c9f5ed",
+        "bundleSha256": "eda78466d70635a57033b28ed40511b4e0b6709d7e4fe98238a9caeb0595297c",
+        "metadata": {
+          "mode": "Creative",
+          "towns": [
+            {
+              "site": "site-00",
+              "residents": 4,
+              "arrived": 4,
+              "weather": "clear",
+              "season": "summer",
+              "size": [
+                40,
+                30
+              ]
+            }
+          ],
+          "villages": 0,
+          "exploredFinds": 0,
+          "parcels": 0,
+          "knownSites": 4,
+          "shipments": [],
+          "drag": [
+            [
+              2,
+              16
+            ],
+            [
+              3,
+              16
+            ],
+            [
+              4,
+              16
+            ]
+          ],
+          "home": [
+            2,
+            14
+          ]
+        },
+        "startupMs": 5061.233999000018,
+        "paused": {
+          "durationMs": 4011.199999988079,
+          "frameMs": {
+            "count": 86,
+            "mean": 46.31744186046511,
+            "p50": 50,
+            "p95": 50.100000000000364,
+            "p99": 66.70000000000073,
+            "max": 66.70000000000073
+          },
+          "longTaskMs": {
+            "count": 11,
+            "mean": 57.72727272727273,
+            "p50": 57,
+            "p95": 66,
+            "p99": 66,
+            "max": 66
+          },
+          "cdpDelta": {
+            "TaskDuration": 1.8487239999999998,
+            "ScriptDuration": 1.7188309999999998,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 25193676
+          },
+          "jsHeapBytes": 59159792,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "running": {
+          "durationMs": 9009.20000000298,
+          "frameMs": {
+            "count": 211,
+            "mean": 42.65308056872038,
+            "p50": 49.899999999999636,
+            "p95": 66.69999999999891,
+            "p99": 83.30000000000109,
+            "max": 150
+          },
+          "longTaskMs": {
+            "count": 24,
+            "mean": 64.75,
+            "p50": 59,
+            "p95": 88,
+            "p99": 152,
+            "max": 152
+          },
+          "cdpDelta": {
+            "TaskDuration": 4.607098999999999,
+            "ScriptDuration": 4.207541999999999,
+            "LayoutDuration": 0.018318,
+            "RecalcStyleDuration": 0.006209000000000001,
+            "LayoutCount": 31,
+            "RecalcStyleCount": 30,
+            "JSHeapUsedSize": 11800060
+          },
+          "jsHeapBytes": 65954128,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "achievedSpeed": 0.8830916476919585,
+        "pan": {
+          "durationMs": 5995.29999999702,
+          "frameMs": {
+            "count": 137,
+            "mean": 43.306569343065696,
+            "p50": 49.900000000001455,
+            "p95": 66.60000000000218,
+            "p99": 83.39999999999782,
+            "max": 83.40000000000146
+          },
+          "longTaskMs": {
+            "count": 16,
+            "mean": 59,
+            "p50": 52,
+            "p95": 93,
+            "p99": 93,
+            "max": 93
+          },
+          "cdpDelta": {
+            "TaskDuration": 4.533323000000001,
+            "ScriptDuration": 4.035954,
+            "LayoutDuration": 0.009010000000000004,
+            "RecalcStyleDuration": 0.003588000000000001,
+            "LayoutCount": 11,
+            "RecalcStyleCount": 15,
+            "JSHeapUsedSize": -11169600
+          },
+          "jsHeapBytes": 46242340,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "drag": {
+          "durationMs": 2599.699999988079,
+          "frameMs": {
+            "count": 52,
+            "mean": 49.03653846153849,
+            "p50": 49.900000000001455,
+            "p95": 116.70000000000073,
+            "p99": 166.60000000000218,
+            "max": 166.60000000000218
+          },
+          "longTaskMs": {
+            "count": 7,
+            "mean": 96,
+            "p50": 105,
+            "p95": 160,
+            "p99": 160,
+            "max": 160
+          },
+          "cdpDelta": {
+            "TaskDuration": 1.808325,
+            "ScriptDuration": 1.6196290000000015,
+            "LayoutDuration": 0.007708999999999994,
+            "RecalcStyleDuration": 0.006518000000000003,
+            "LayoutCount": 11,
+            "RecalcStyleCount": 13,
+            "JSHeapUsedSize": 10647000
+          },
+          "jsHeapBytes": 51774996,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "dragUpperBound": 1952.2762269999948,
+        "interior": {
+          "durationMs": 2204.4000000059605,
+          "frameMs": {
+            "count": 32,
+            "mean": 65.09999999999991,
+            "p50": 66.69999999999709,
+            "p95": 83.40000000000146,
+            "p99": 100,
+            "max": 100
+          },
+          "longTaskMs": {
+            "count": 6,
+            "mean": 64.33333333333333,
+            "p50": 59,
+            "p95": 82,
+            "p99": 82,
+            "max": 82
+          },
+          "cdpDelta": {
+            "TaskDuration": 0.8167420000000014,
+            "ScriptDuration": 0.7451790000000003,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 4177996
+          },
+          "jsHeapBytes": 58379372,
+          "modelUs": {
+            "count": 0
+          },
+          "presentationUs": {
+            "count": 0
+          }
+        },
+        "reloadMs": 3775.9769929999893,
+        "storage": {
+          "loadMs": 5,
+          "exportCharacters": 73607,
+          "storedCharacters": 72297
+        }
+      }
+    ]
+  },
+  "normalRepeats": {
+    "repeat-after-1": {
+      "browser": "155.0.8059.84",
+      "viewport": {
+        "width": 1320,
+        "height": 940
+      },
+      "diagnostic": null,
+      "hostLoad": [
+        18.29,
+        13.32,
+        10.86
+      ],
+      "measuredAt": "2026-11-23T03:14:20.191Z",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+      "results": [
+        {
+          "name": "local-Survival",
+          "fixtureSha256": "2fa541bb94415d436d34469b2f62d26f0489d231cf573ac39b9d98959d369359",
+          "bundleSha256": "eda78466d70635a57033b28ed40511b4e0b6709d7e4fe98238a9caeb0595297c",
+          "metadata": {
+            "mode": "Survival",
+            "towns": [
+              {
+                "site": "site-00",
+                "residents": 14,
+                "arrived": 14,
+                "weather": "clear",
+                "season": "summer",
+                "size": [
+                  72,
+                  30
+                ]
+              }
+            ],
+            "villages": 2,
+            "exploredFinds": 2,
+            "parcels": 2,
+            "knownSites": 1,
+            "shipments": [],
+            "drag": [
+              [
+                11,
+                14
+              ],
+              [
+                12,
+                14
+              ],
+              [
+                13,
+                14
+              ]
+            ],
+            "home": [
+              2,
+              14
+            ]
+          },
+          "startupMs": 9523.23359,
+          "paused": {
+            "durationMs": 4004.0999999940395,
+            "frameMs": {
+              "count": 64,
+              "mean": 60.4140625,
+              "p50": 66.5,
+              "p95": 83.39999999999964,
+              "p99": 166.6999999999989,
+              "max": 166.6999999999989
+            },
+            "longTaskMs": {
+              "count": 14,
+              "mean": 80,
+              "p50": 71,
+              "p95": 124,
+              "p99": 124,
+              "max": 124
+            },
+            "cdpDelta": {
+              "TaskDuration": 2.1760800000000007,
+              "ScriptDuration": 2.0172790000000003,
+              "LayoutDuration": 0,
+              "RecalcStyleDuration": 0,
+              "LayoutCount": 0,
+              "RecalcStyleCount": 0,
+              "JSHeapUsedSize": 8128340
+            },
+            "jsHeapBytes": 42583452,
+            "modelUs": {
+              "count": 0
+            },
+            "presentationUs": {
+              "count": 0
+            }
+          },
+          "running": {
+            "durationMs": 8999.79999999702,
+            "frameMs": {
+              "count": 167,
+              "mean": 53.191616766467064,
+              "p50": 50,
+              "p95": 116.59999999999854,
+              "p99": 166.8000000000011,
+              "max": 200.10000000000036
+            },
+            "longTaskMs": {
+              "count": 37,
+              "mean": 80.27027027027027,
+              "p50": 78,
+              "p95": 130,
+              "p99": 136,
+              "max": 136
+            },
+            "cdpDelta": {
+              "TaskDuration": 5.716789,
+              "ScriptDuration": 5.209026,
+              "LayoutDuration": 0.05851600000000001,
+              "RecalcStyleDuration": 0.022394,
+              "LayoutCount": 69,
+              "RecalcStyleCount": 68,
+              "JSHeapUsedSize": 16393520
+            },
+            "jsHeapBytes": 61947708,
+            "modelUs": {
+              "count": 0
+            },
+            "presentationUs": {
+              "count": 0
+            }
+          },
+          "achievedSpeed": 0.6968674536199667,
+          "fast": {
+            "durationMs": 5000.29999999702,
+            "frameMs": {
+              "count": 111,
+              "mean": 44.8936936936937,
+              "p50": 49.89999999999782,
+              "p95": 66.79999999999927,
+              "p99": 100.10000000000218,
+              "max": 183.39999999999782
+            },
+            "longTaskMs": {
+              "count": 18,
+              "mean": 62.666666666666664,
+              "p50": 59,
+              "p95": 82,
+              "p99": 82,
+              "max": 82
+            },
+            "cdpDelta": {
+              "TaskDuration": 2.8486490000000018,
+              "ScriptDuration": 2.5738580000000013,
+              "LayoutDuration": 0.03708800000000001,
+              "RecalcStyleDuration": 0.008832,
+              "LayoutCount": 38,
+              "RecalcStyleCount": 37,
+              "JSHeapUsedSize": 2052088
+            },
+            "jsHeapBytes": 55573024,
+            "modelUs": {
+              "count": 0
+            },
+            "presentationUs": {
+              "count": 0
+            },
+            "achievedSpeed": 3.008613722333651
+          }
+        }
+      ]
+    },
+    "repeat-before": {
+      "browser": "155.0.8059.84",
+      "viewport": {
+        "width": 1320,
+        "height": 940
+      },
+      "diagnostic": null,
+      "hostLoad": [
+        15.95,
+        13.36,
+        10.97
+      ],
+      "measuredAt": "2026-11-23T03:14:53.926Z",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+      "results": [
+        {
+          "name": "local-Survival",
+          "fixtureSha256": "2fa541bb94415d436d34469b2f62d26f0489d231cf573ac39b9d98959d369359",
+          "bundleSha256": "93dac2966a15fc714d2be02dba60eb156e354de1bf47662272d3cf06cb8fd134",
+          "metadata": {
+            "mode": "Survival",
+            "towns": [
+              {
+                "site": "site-00",
+                "residents": 14,
+                "arrived": 14,
+                "weather": "clear",
+                "season": "summer",
+                "size": [
+                  72,
+                  30
+                ]
+              }
+            ],
+            "villages": 2,
+            "exploredFinds": 2,
+            "parcels": 2,
+            "knownSites": 1,
+            "shipments": [],
+            "drag": [
+              [
+                11,
+                14
+              ],
+              [
+                12,
+                14
+              ],
+              [
+                13,
+                14
+              ]
+            ],
+            "home": [
+              2,
+              14
+            ]
+          },
+          "startupMs": 10251.326269000001,
+          "paused": {
+            "durationMs": 4139.800000011921,
+            "frameMs": {
+              "count": 54,
+              "mean": 76.23148148148148,
+              "p50": 50,
+              "p95": 200,
+              "p99": 283.39999999999964,
+              "max": 283.39999999999964
+            },
+            "longTaskMs": {
+              "count": 13,
+              "mean": 144.3846153846154,
+              "p50": 132,
+              "p95": 253,
+              "p99": 253,
+              "max": 253
+            },
+            "cdpDelta": {
+              "TaskDuration": 2.889073,
+              "ScriptDuration": 2.7143869999999994,
+              "LayoutDuration": 0,
+              "RecalcStyleDuration": 0,
+              "LayoutCount": 0,
+              "RecalcStyleCount": 0,
+              "JSHeapUsedSize": 4973652
+            },
+            "jsHeapBytes": 44089400,
+            "modelUs": {
+              "count": 0
+            },
+            "presentationUs": {
+              "count": 0
+            }
+          },
+          "running": {
+            "durationMs": 9046.40000000596,
+            "frameMs": {
+              "count": 149,
+              "mean": 60.624161073825505,
+              "p50": 50,
+              "p95": 150,
+              "p99": 183.3000000000029,
+              "max": 250
+            },
+            "longTaskMs": {
+              "count": 36,
+              "mean": 111.47222222222223,
+              "p50": 110,
+              "p95": 187,
+              "p99": 269,
+              "max": 269
+            },
+            "cdpDelta": {
+              "TaskDuration": 6.442854000000002,
+              "ScriptDuration": 5.918920000000002,
+              "LayoutDuration": 0.05039300000000001,
+              "RecalcStyleDuration": 0.014769000000000001,
+              "LayoutCount": 62,
+              "RecalcStyleCount": 61,
+              "JSHeapUsedSize": -14159796
+            },
+            "jsHeapBytes": 54587136,
+            "modelUs": {
+              "count": 0
+            },
+            "presentationUs": {
+              "count": 0
+            }
+          },
+          "achievedSpeed": 0.5915594561490588,
+          "fast": {
+            "durationMs": 4999.399999991059,
+            "frameMs": {
+              "count": 112,
+              "mean": 44.04642857142858,
+              "p50": 33.39999999999782,
+              "p95": 100.10000000000218,
+              "p99": 133.29999999999927,
+              "max": 133.39999999999782
+            },
+            "longTaskMs": {
+              "count": 19,
+              "mean": 92.26315789473684,
+              "p50": 93,
+              "p95": 135,
+              "p99": 135,
+              "max": 135
+            },
+            "cdpDelta": {
+              "TaskDuration": 3.4394139999999993,
+              "ScriptDuration": 3.1527519999999996,
+              "LayoutDuration": 0.024252999999999997,
+              "RecalcStyleDuration": 0.009402,
+              "LayoutCount": 38,
+              "RecalcStyleCount": 37,
+              "JSHeapUsedSize": -2410528
+            },
+            "jsHeapBytes": 77813352,
+            "modelUs": {
+              "count": 0
+            },
+            "presentationUs": {
+              "count": 0
+            },
+            "achievedSpeed": 2.7369718329045973
+          }
+        }
+      ]
+    },
+    "repeat-after-2": {
+      "browser": "155.0.8059.84",
+      "viewport": {
+        "width": 1320,
+        "height": 940
+      },
+      "diagnostic": null,
+      "hostLoad": [
+        15.24,
+        13.45,
+        11.08
+      ],
+      "measuredAt": "2026-11-23T03:15:28.252Z",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+      "results": [
+        {
+          "name": "local-Survival",
+          "fixtureSha256": "2fa541bb94415d436d34469b2f62d26f0489d231cf573ac39b9d98959d369359",
+          "bundleSha256": "eda78466d70635a57033b28ed40511b4e0b6709d7e4fe98238a9caeb0595297c",
+          "metadata": {
+            "mode": "Survival",
+            "towns": [
+              {
+                "site": "site-00",
+                "residents": 14,
+                "arrived": 14,
+                "weather": "clear",
+                "season": "summer",
+                "size": [
+                  72,
+                  30
+                ]
+              }
+            ],
+            "villages": 2,
+            "exploredFinds": 2,
+            "parcels": 2,
+            "knownSites": 1,
+            "shipments": [],
+            "drag": [
+              [
+                11,
+                14
+              ],
+              [
+                12,
+                14
+              ],
+              [
+                13,
+                14
+              ]
+            ],
+            "home": [
+              2,
+              14
+            ]
+          },
+          "startupMs": 5475.165487,
+          "paused": {
+            "durationMs": 4012.5,
+            "frameMs": {
+              "count": 89,
+              "mean": 44.940449438202236,
+              "p50": 50,
+              "p95": 66.69999999999891,
+              "p99": 83.40000000000055,
+              "max": 83.40000000000055
+            },
+            "longTaskMs": {
+              "count": 10,
+              "mean": 61.6,
+              "p50": 62,
+              "p95": 75,
+              "p99": 75,
+              "max": 75
+            },
+            "cdpDelta": {
+              "TaskDuration": 1.9930449999999995,
+              "ScriptDuration": 1.860804,
+              "LayoutDuration": 0,
+              "RecalcStyleDuration": 0,
+              "LayoutCount": 0,
+              "RecalcStyleCount": 0,
+              "JSHeapUsedSize": 7874016
+            },
+            "jsHeapBytes": 55422692,
+            "modelUs": {
+              "count": 0
+            },
+            "presentationUs": {
+              "count": 0
+            }
+          },
+          "running": {
+            "durationMs": 9009.10000000894,
+            "frameMs": {
+              "count": 224,
+              "mean": 39.87901785714285,
+              "p50": 33.399999999999636,
+              "p95": 66.69999999999891,
+              "p99": 83.40000000000146,
+              "max": 116.60000000000218
+            },
+            "longTaskMs": {
+              "count": 27,
+              "mean": 65.4074074074074,
+              "p50": 63,
+              "p95": 98,
+              "p99": 119,
+              "max": 119
+            },
+            "cdpDelta": {
+              "TaskDuration": 5.124487000000001,
+              "ScriptDuration": 4.630561,
+              "LayoutDuration": 0.047131000000000006,
+              "RecalcStyleDuration": 0.017399,
+              "LayoutCount": 74,
+              "RecalcStyleCount": 73,
+              "JSHeapUsedSize": -7823916
+            },
+            "jsHeapBytes": 56813264,
+            "modelUs": {
+              "count": 0
+            },
+            "presentationUs": {
+              "count": 0
+            }
+          },
+          "achievedSpeed": 0.8608057199778157,
+          "fast": {
+            "durationMs": 4999.5999999940395,
+            "frameMs": {
+              "count": 93,
+              "mean": 53.40215053763443,
+              "p50": 33.400000000001455,
+              "p95": 133.29999999999927,
+              "p99": 300,
+              "max": 300
+            },
+            "longTaskMs": {
+              "count": 12,
+              "mean": 112.25,
+              "p50": 62,
+              "p95": 302,
+              "p99": 302,
+              "max": 302
+            },
+            "cdpDelta": {
+              "TaskDuration": 2.969626,
+              "ScriptDuration": 2.7137650000000004,
+              "LayoutDuration": 0.02365700000000001,
+              "RecalcStyleDuration": 0.007780999999999996,
+              "LayoutCount": 34,
+              "RecalcStyleCount": 33,
+              "JSHeapUsedSize": -13301836
+            },
+            "jsHeapBytes": 51657584,
+            "modelUs": {
+              "count": 0
+            },
+            "presentationUs": {
+              "count": 0
+            },
+            "achievedSpeed": 2.5058540828295968
+          }
+        }
+      ]
+    }
+  },
+  "diagnostics": {
+    "profile-before": {
+      "browser": "155.0.8059.84",
+      "viewport": {
+        "width": 1320,
+        "height": 940
+      },
+      "diagnostic": "trace",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+      "results": [
+        {
+          "name": "local-Survival",
+          "fixtureSha256": "2fa541bb94415d436d34469b2f62d26f0489d231cf573ac39b9d98959d369359",
+          "bundleSha256": "93dac2966a15fc714d2be02dba60eb156e354de1bf47662272d3cf06cb8fd134",
+          "metadata": {
+            "mode": "Survival",
+            "towns": [
+              {
+                "site": "site-00",
+                "residents": 14,
+                "arrived": 14,
+                "weather": "clear",
+                "season": "summer",
+                "size": [
+                  72,
+                  30
+                ]
+              }
+            ],
+            "villages": 2,
+            "exploredFinds": 2,
+            "parcels": 2,
+            "knownSites": 1,
+            "shipments": [],
+            "drag": [
+              [
+                11,
+                14
+              ],
+              [
+                12,
+                14
+              ],
+              [
+                13,
+                14
+              ]
+            ],
+            "home": [
+              2,
+              14
+            ]
+          },
+          "startupMs": 7561.406609000001,
+          "paused": {
+            "durationMs": 4103.0999999940395,
+            "frameMs": {
+              "count": 46,
+              "mean": 89.12608695652172,
+              "p50": 66.70000000000073,
+              "p95": 233.29999999999927,
+              "p99": 300.09999999999854,
+              "max": 300.09999999999854
+            },
+            "longTaskMs": {
+              "count": 17,
+              "mean": 134.23529411764707,
+              "p50": 135,
+              "p95": 245,
+              "p99": 245,
+              "max": 245
+            },
+            "cdpDelta": {
+              "TaskDuration": 3.1294770000000005,
+              "ScriptDuration": 2.968781999999999,
+              "LayoutDuration": 0,
+              "RecalcStyleDuration": 0,
+              "LayoutCount": 0,
+              "RecalcStyleCount": 0,
+              "JSHeapUsedSize": 12759772
+            },
+            "jsHeapBytes": 59606776,
+            "clock": 0,
+            "modelCalls": 60,
+            "routeSearches": 0,
+            "cacheHits": 0,
+            "expansions": 0,
+            "fieldsBuilt": 0,
+            "activeModelUs": 0,
+            "backgroundModelUs": 0,
+            "tradeUs": 0,
+            "regionalSchedulingUs": 0,
+            "modelUs": {
+              "count": 60,
+              "mean": 21.6,
+              "p50": 0,
+              "p95": 100,
+              "p99": 101,
+              "max": 101
+            },
+            "presentationUs": {
+              "count": 60,
+              "mean": 378.35,
+              "p50": 201,
+              "p95": 1400,
+              "p99": 2700,
+              "max": 2700
+            }
+          },
+          "running": {
+            "durationMs": 9018.29999999702,
+            "frameMs": {
+              "count": 120,
+              "mean": 75.135,
+              "p50": 66.59999999999854,
+              "p95": 166.70000000000073,
+              "p99": 200.10000000000036,
+              "max": 233.29999999999927
+            },
+            "longTaskMs": {
+              "count": 34,
+              "mean": 130.2058823529412,
+              "p50": 131,
+              "p95": 215,
+              "p99": 232,
+              "max": 232
+            },
+            "cdpDelta": {
+              "TaskDuration": 6.879766999999999,
+              "ScriptDuration": 6.192200999999999,
+              "LayoutDuration": 0.061282,
+              "RecalcStyleDuration": 0.02608,
+              "LayoutCount": 58,
+              "RecalcStyleCount": 57,
+              "JSHeapUsedSize": 10798652
+            },
+            "jsHeapBytes": 61911076,
+            "clock": 5.249999999999702,
+            "modelCalls": 145,
+            "routeSearches": 1,
+            "cacheHits": 0,
+            "expansions": 127,
+            "fieldsBuilt": 1,
+            "activeModelUs": 159102,
+            "backgroundModelUs": 0,
+            "tradeUs": 4000,
+            "regionalSchedulingUs": 1603,
+            "modelUs": {
+              "count": 145,
+              "mean": 1193.2344827586207,
+              "p50": 900,
+              "p95": 4500,
+              "p99": 6000,
+              "max": 13300
+            },
+            "presentationUs": {
+              "count": 145,
+              "mean": 338.57241379310346,
+              "p50": 200,
+              "p95": 1200,
+              "p99": 3400,
+              "max": 6599
+            }
+          },
+          "achievedSpeed": 0.5085932939693104,
+          "pan": {
+            "durationMs": 14117.29999999702,
+            "frameMs": {
+              "count": 172,
+              "mean": 81.29534883720927,
+              "p50": 83.29999999999563,
+              "p95": 166.59999999999854,
+              "p99": 200,
+              "max": 200.10000000000582
+            },
+            "longTaskMs": {
+              "count": 99,
+              "mean": 101.93939393939394,
+              "p50": 99,
+              "p95": 147,
+              "p99": 203,
+              "max": 203
+            },
+            "cdpDelta": {
+              "TaskDuration": 12.646159,
+              "ScriptDuration": 11.424522000000003,
+              "LayoutDuration": 0.011838000000000015,
+              "RecalcStyleDuration": 0.005159999999999998,
+              "LayoutCount": 12,
+              "RecalcStyleCount": 16,
+              "JSHeapUsedSize": 33421184
+            },
+            "jsHeapBytes": 102825240,
+            "clock": 0,
+            "modelCalls": 264,
+            "routeSearches": 0,
+            "cacheHits": 0,
+            "expansions": 0,
+            "fieldsBuilt": 0,
+            "activeModelUs": 0,
+            "backgroundModelUs": 0,
+            "tradeUs": 0,
+            "regionalSchedulingUs": 0,
+            "modelUs": {
+              "count": 264,
+              "mean": 11.011363636363637,
+              "p50": 0,
+              "p95": 101,
+              "p99": 101,
+              "max": 200
+            },
+            "presentationUs": {
+              "count": 264,
+              "mean": 426.5265151515151,
+              "p50": 300,
+              "p95": 1400,
+              "p99": 3699,
+              "max": 6699
+            }
+          },
+          "drag": {
+            "durationMs": 3438.699999988079,
+            "frameMs": {
+              "count": 41,
+              "mean": 75.20243902439013,
+              "p50": 66.59999999999854,
+              "p95": 216.59999999999854,
+              "p99": 350,
+              "max": 350
+            },
+            "longTaskMs": {
+              "count": 22,
+              "mean": 121.54545454545455,
+              "p50": 100,
+              "p95": 266,
+              "p99": 331,
+              "max": 331
+            },
+            "cdpDelta": {
+              "TaskDuration": 3.3088189999999997,
+              "ScriptDuration": 3.0677930000000018,
+              "LayoutDuration": 0.011123999999999995,
+              "RecalcStyleDuration": 0.005380999999999997,
+              "LayoutCount": 13,
+              "RecalcStyleCount": 15,
+              "JSHeapUsedSize": 10004968
+            },
+            "jsHeapBytes": 113966528,
+            "clock": 0,
+            "modelCalls": 57,
+            "routeSearches": 0,
+            "cacheHits": 0,
+            "expansions": 0,
+            "fieldsBuilt": 0,
+            "activeModelUs": 0,
+            "backgroundModelUs": 0,
+            "tradeUs": 0,
+            "regionalSchedulingUs": 0,
+            "modelUs": {
+              "count": 57,
+              "mean": 10.473684210526315,
+              "p50": 0,
+              "p95": 99,
+              "p99": 101,
+              "max": 101
+            },
+            "presentationUs": {
+              "count": 57,
+              "mean": 344.05263157894734,
+              "p50": 201,
+              "p95": 1201,
+              "p99": 2500,
+              "max": 2500
+            }
+          },
+          "dragUpperBound": 3695.207126000001,
+          "interior": {
+            "durationMs": 2200.2000000029802,
+            "frameMs": {
+              "count": 20,
+              "mean": 105.83500000000022,
+              "p50": 100,
+              "p95": 183.3000000000029,
+              "p99": 283.40000000000146,
+              "max": 283.40000000000146
+            },
+            "longTaskMs": {
+              "count": 7,
+              "mean": 125.71428571428571,
+              "p50": 112,
+              "p95": 227,
+              "p99": 227,
+              "max": 227
+            },
+            "cdpDelta": {
+              "TaskDuration": 1.2941369999999992,
+              "ScriptDuration": 1.2236480000000043,
+              "LayoutDuration": 0,
+              "RecalcStyleDuration": 0,
+              "LayoutCount": 0,
+              "RecalcStyleCount": 0,
+              "JSHeapUsedSize": -3494444
+            },
+            "jsHeapBytes": 116794748,
+            "clock": 0,
+            "modelCalls": 26,
+            "routeSearches": 0,
+            "cacheHits": 0,
+            "expansions": 0,
+            "fieldsBuilt": 0,
+            "activeModelUs": 0,
+            "backgroundModelUs": 0,
+            "tradeUs": 0,
+            "regionalSchedulingUs": 0,
+            "modelUs": {
+              "count": 26,
+              "mean": 11.538461538461538,
+              "p50": 0,
+              "p95": 100,
+              "p99": 101,
+              "max": 101
+            },
+            "presentationUs": {
+              "count": 26,
+              "mean": 315.46153846153845,
+              "p50": 200,
+              "p95": 1100,
+              "p99": 1300,
+              "max": 1300
+            }
+          },
+          "reloadMs": 5353.087775000007,
+          "storage": {
+            "loadMs": 10.799999997019768,
+            "exportCharacters": 140895,
+            "storedCharacters": 135129
+          },
+          "villages": {
+            "durationMs": 3503.2000000029802,
+            "frameMs": {
+              "count": 49,
+              "mean": 67.68367346938776,
+              "p50": 50.10000000000218,
+              "p95": 150.09999999999854,
+              "p99": 199.89999999999782,
+              "max": 199.89999999999782
+            },
+            "longTaskMs": {
+              "count": 12,
+              "mean": 124.08333333333333,
+              "p50": 117,
+              "p95": 180,
+              "p99": 180,
+              "max": 180
+            },
+            "cdpDelta": {
+              "TaskDuration": 2.586303000000001,
+              "ScriptDuration": 2.338832,
+              "LayoutDuration": 0.02430299999999999,
+              "RecalcStyleDuration": 0.0056780000000000025,
+              "LayoutCount": 24,
+              "RecalcStyleCount": 23,
+              "JSHeapUsedSize": 6208764
+            },
+            "jsHeapBytes": 74069256,
+            "clock": 2.249999999999872,
+            "modelCalls": 62,
+            "routeSearches": 19,
+            "cacheHits": 19,
+            "expansions": 0,
+            "fieldsBuilt": 0,
+            "activeModelUs": 54401,
+            "backgroundModelUs": 0,
+            "tradeUs": 6299,
+            "regionalSchedulingUs": 301,
+            "modelUs": {
+              "count": 62,
+              "mean": 1019.483870967742,
+              "p50": 800,
+              "p95": 3199,
+              "p99": 10101,
+              "max": 10101
+            },
+            "presentationUs": {
+              "count": 62,
+              "mean": 393.5806451612903,
+              "p50": 300,
+              "p95": 1099,
+              "p99": 2800,
+              "max": 2800
+            }
+          },
+          "storageBridge": [
+            {
+              "start": 11779.29999999702,
+              "ms": 11.299999997019768,
+              "characters": 141173
+            },
+            {
+              "start": 14154.70000000298,
+              "ms": 10,
+              "characters": 141173
+            },
+            {
+              "start": 15821,
+              "ms": 7.5999999940395355,
+              "characters": 141145
+            },
+            {
+              "start": 19327.40000000596,
+              "ms": 10.5,
+              "characters": 140971
+            },
+            {
+              "start": 22853.70000000298,
+              "ms": 12.5,
+              "characters": 141241
+            },
+            {
+              "start": 24199,
+              "ms": 5.4000000059604645,
+              "characters": 141215
+            },
+            {
+              "start": 26812.20000000298,
+              "ms": 6.700000002980232,
+              "characters": 141215
+            },
+            {
+              "start": 28058.5,
+              "ms": 29.799999997019768,
+              "characters": 141215
+            },
+            {
+              "start": 30388.40000000596,
+              "ms": 9,
+              "characters": 141178
+            },
+            {
+              "start": 32319.20000000298,
+              "ms": 8.700000002980232,
+              "characters": 140981
+            },
+            {
+              "start": 34034.40000000596,
+              "ms": 5.5999999940395355,
+              "characters": 140981
+            },
+            {
+              "start": 51750,
+              "ms": 10.5,
+              "characters": 140895
+            },
+            {
+              "start": 53257.20000000298,
+              "ms": 6.700000002980232,
+              "characters": 140898
+            },
+            {
+              "start": 56868.09999999404,
+              "ms": 6.200000002980232,
+              "characters": 140895
+            }
+          ]
+        }
+      ]
+    },
+    "probe-before": {
+      "browser": "155.0.8059.84",
+      "viewport": {
+        "width": 1320,
+        "height": 940
+      },
+      "diagnostic": "trace",
+      "hostLoad": [
+        12.42,
+        10.7,
+        9.78
+      ],
+      "measuredAt": "2026-11-23T03:11:51.052Z",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+      "results": [
+        {
+          "name": "local-Survival",
+          "fixtureSha256": "2fa541bb94415d436d34469b2f62d26f0489d231cf573ac39b9d98959d369359",
+          "bundleSha256": "93dac2966a15fc714d2be02dba60eb156e354de1bf47662272d3cf06cb8fd134",
+          "metadata": {
+            "mode": "Survival",
+            "towns": [
+              {
+                "site": "site-00",
+                "residents": 14,
+                "arrived": 14,
+                "weather": "clear",
+                "season": "summer",
+                "size": [
+                  72,
+                  30
+                ]
+              }
+            ],
+            "villages": 2,
+            "exploredFinds": 2,
+            "parcels": 2,
+            "knownSites": 1,
+            "shipments": [],
+            "drag": [
+              [
+                11,
+                14
+              ],
+              [
+                12,
+                14
+              ],
+              [
+                13,
+                14
+              ]
+            ],
+            "home": [
+              2,
+              14
+            ]
+          },
+          "startupMs": 6500.252085,
+          "paused": {
+            "durationMs": 3999.7999999970198,
+            "frameMs": {
+              "count": 71,
+              "mean": 55.63239436619719,
+              "p50": 50,
+              "p95": 133.39999999999964,
+              "p99": 183.40000000000146,
+              "max": 183.40000000000146
+            },
+            "longTaskMs": {
+              "count": 20,
+              "mean": 102.9,
+              "p50": 107,
+              "p95": 143,
+              "p99": 177,
+              "max": 177
+            },
+            "cdpDelta": {
+              "TaskDuration": 3.1103099999999992,
+              "ScriptDuration": 2.959841000000001,
+              "LayoutDuration": 0,
+              "RecalcStyleDuration": 0,
+              "LayoutCount": 0,
+              "RecalcStyleCount": 0,
+              "JSHeapUsedSize": 14012640
+            },
+            "jsHeapBytes": 62513444,
+            "clock": 0,
+            "modelCalls": 82,
+            "routeSearches": 0,
+            "cacheHits": 0,
+            "expansions": 0,
+            "fieldsBuilt": 0,
+            "activeModelUs": 0,
+            "backgroundModelUs": 0,
+            "tradeUs": 0,
+            "regionalSchedulingUs": 0,
+            "modelUs": {
+              "count": 82,
+              "mean": 12.195121951219512,
+              "p50": 0,
+              "p95": 100,
+              "p99": 100,
+              "max": 100
+            },
+            "presentationUs": {
+              "count": 82,
+              "mean": 286.5853658536585,
+              "p50": 200,
+              "p95": 600,
+              "p99": 1800,
+              "max": 1800
+            }
+          },
+          "running": {
+            "durationMs": 9011.29999999702,
+            "frameMs": {
+              "count": 182,
+              "mean": 48.990659340659334,
+              "p50": 33.399999999999636,
+              "p95": 116.70000000000073,
+              "p99": 166.70000000000073,
+              "max": 183.39999999999964
+            },
+            "longTaskMs": {
+              "count": 38,
+              "mean": 108.86842105263158,
+              "p50": 109,
+              "p95": 161,
+              "p99": 188,
+              "max": 188
+            },
+            "cdpDelta": {
+              "TaskDuration": 7.212918000000002,
+              "ScriptDuration": 6.586765,
+              "LayoutDuration": 0.03802900000000001,
+              "RecalcStyleDuration": 0.012684,
+              "LayoutCount": 67,
+              "RecalcStyleCount": 66,
+              "JSHeapUsedSize": -8579192
+            },
+            "jsHeapBytes": 70908724,
+            "clock": 6.649999999999622,
+            "modelCalls": 210,
+            "routeSearches": 25,
+            "cacheHits": 19,
+            "expansions": 762,
+            "fieldsBuilt": 6,
+            "activeModelUs": 201000,
+            "backgroundModelUs": 0,
+            "tradeUs": 5700,
+            "regionalSchedulingUs": 1400,
+            "modelUs": {
+              "count": 210,
+              "mean": 1010.952380952381,
+              "p50": 900,
+              "p95": 2400,
+              "p99": 10600,
+              "max": 20400
+            },
+            "presentationUs": {
+              "count": 210,
+              "mean": 308.57142857142856,
+              "p50": 200,
+              "p95": 600,
+              "p99": 2000,
+              "max": 6900
+            }
+          },
+          "achievedSpeed": 0.6512120267490435,
+          "fast": {
+            "durationMs": 5001.899999991059,
+            "frameMs": {
+              "count": 113,
+              "mean": 43.95132743362832,
+              "p50": 33.30000000000291,
+              "p95": 116.59999999999854,
+              "p99": 116.70000000000073,
+              "max": 133.3000000000029
+            },
+            "longTaskMs": {
+              "count": 19,
+              "mean": 103.89473684210526,
+              "p50": 106,
+              "p95": 126,
+              "p99": 126,
+              "max": 126
+            },
+            "cdpDelta": {
+              "TaskDuration": 3.8044009999999986,
+              "ScriptDuration": 3.509816999999998,
+              "LayoutDuration": 0.018836000000000006,
+              "RecalcStyleDuration": 0.006634000000000001,
+              "LayoutCount": 38,
+              "RecalcStyleCount": 37,
+              "JSHeapUsedSize": -8379936
+            },
+            "jsHeapBytes": 68857840,
+            "clock": 15.749999999999112,
+            "modelCalls": 129,
+            "routeSearches": 68,
+            "cacheHits": 50,
+            "expansions": 2032,
+            "fieldsBuilt": 16,
+            "activeModelUs": 217000,
+            "backgroundModelUs": 0,
+            "tradeUs": 9900,
+            "regionalSchedulingUs": 700,
+            "modelUs": {
+              "count": 129,
+              "mean": 1796.8992248062016,
+              "p50": 1400,
+              "p95": 4800,
+              "p99": 7100,
+              "max": 13100
+            },
+            "presentationUs": {
+              "count": 129,
+              "mean": 372.09302325581393,
+              "p50": 300,
+              "p95": 900,
+              "p99": 1600,
+              "max": 1800
+            },
+            "achievedSpeed": 2.7182854573224278
+          },
+          "storageBridge": [
+            {
+              "start": 9769,
+              "ms": 12.5,
+              "characters": 141173
+            },
+            {
+              "start": 12781.70000000298,
+              "ms": 8.799999997019768,
+              "characters": 141173
+            },
+            {
+              "start": 13621.60000000894,
+              "ms": 8.5,
+              "characters": 141158
+            },
+            {
+              "start": 16921.10000000894,
+              "ms": 10.399999991059303,
+              "characters": 141002
+            },
+            {
+              "start": 20064.5,
+              "ms": 7,
+              "characters": 141229
+            },
+            {
+              "start": 22569,
+              "ms": 9.200000002980232,
+              "characters": 141227
+            },
+            {
+              "start": 23318.90000000596,
+              "ms": 3.2000000029802322,
+              "characters": 141227
+            },
+            {
+              "start": 23634.70000000298,
+              "ms": 5.5,
+              "characters": 141227
+            },
+            {
+              "start": 26369.20000000298,
+              "ms": 3.6000000089406967,
+              "characters": 140857
+            },
+            {
+              "start": 28947.30000001192,
+              "ms": 3.3999999910593033,
+              "characters": 141421
+            }
+          ]
+        },
+        {
+          "name": "regional-Survival",
+          "fixtureSha256": "1b8434eec8f6f0d893265407e94e6d49a6dee859a561b562073ea84b0ba450ec",
+          "bundleSha256": "93dac2966a15fc714d2be02dba60eb156e354de1bf47662272d3cf06cb8fd134",
+          "metadata": {
+            "mode": "Survival",
+            "towns": [
+              {
+                "site": "site-00",
+                "residents": 4,
+                "arrived": 4,
+                "weather": "clear",
+                "season": "summer",
+                "size": [
+                  40,
+                  30
+                ]
+              },
+              {
+                "site": "site-01",
+                "residents": 4,
+                "arrived": 4,
+                "weather": "clear",
+                "season": "summer",
+                "size": [
+                  40,
+                  30
+                ]
+              }
+            ],
+            "villages": 0,
+            "exploredFinds": 0,
+            "parcels": 0,
+            "knownSites": 3,
+            "shipments": [
+              "transit"
+            ],
+            "drag": [
+              [
+                11,
+                14
+              ],
+              [
+                12,
+                14
+              ],
+              [
+                13,
+                14
+              ]
+            ],
+            "home": [
+              2,
+              14
+            ]
+          },
+          "startupMs": 4570.018539999997,
+          "paused": {
+            "durationMs": 4022.7000000029802,
+            "frameMs": {
+              "count": 89,
+              "mean": 44.38089887640449,
+              "p50": 33.30000000000018,
+              "p95": 116.59999999999945,
+              "p99": 133.30000000000018,
+              "max": 133.30000000000018
+            },
+            "longTaskMs": {
+              "count": 19,
+              "mean": 94.94736842105263,
+              "p50": 99,
+              "p95": 137,
+              "p99": 137,
+              "max": 137
+            },
+            "cdpDelta": {
+              "TaskDuration": 3.104538,
+              "ScriptDuration": 2.9499900000000006,
+              "LayoutDuration": 0,
+              "RecalcStyleDuration": 0,
+              "LayoutCount": 0,
+              "RecalcStyleCount": 0,
+              "JSHeapUsedSize": -417796
+            },
+            "jsHeapBytes": 47387452,
+            "clock": 0,
+            "modelCalls": 105,
+            "routeSearches": 0,
+            "cacheHits": 0,
+            "expansions": 0,
+            "fieldsBuilt": 0,
+            "activeModelUs": 0,
+            "backgroundModelUs": 0,
+            "tradeUs": 0,
+            "regionalSchedulingUs": 0,
+            "modelUs": {
+              "count": 105,
+              "mean": 21.904761904761905,
+              "p50": 0,
+              "p95": 100,
+              "p99": 100,
+              "max": 200
+            },
+            "presentationUs": {
+              "count": 105,
+              "mean": 164.76190476190476,
+              "p50": 200,
+              "p95": 300,
+              "p99": 400,
+              "max": 400
+            }
+          },
+          "running": {
+            "durationMs": 9014.59999999404,
+            "frameMs": {
+              "count": 173,
+              "mean": 52.02080924855492,
+              "p50": 33.399999999999636,
+              "p95": 133.39999999999964,
+              "p99": 183.29999999999927,
+              "max": 199.89999999999964
+            },
+            "longTaskMs": {
+              "count": 36,
+              "mean": 118.30555555555556,
+              "p50": 116,
+              "p95": 184,
+              "p99": 218,
+              "max": 218
+            },
+            "cdpDelta": {
+              "TaskDuration": 7.352045,
+              "ScriptDuration": 6.79333,
+              "LayoutDuration": 0.035884,
+              "RecalcStyleDuration": 0.015243000000000001,
+              "LayoutCount": 63,
+              "RecalcStyleCount": 62,
+              "JSHeapUsedSize": -39328
+            },
+            "jsHeapBytes": 66428848,
+            "clock": 6.449999999999633,
+            "modelCalls": 202,
+            "routeSearches": 10,
+            "cacheHits": 8,
+            "expansions": 98,
+            "fieldsBuilt": 2,
+            "activeModelUs": 89700,
+            "backgroundModelUs": 57000,
+            "tradeUs": 9100,
+            "regionalSchedulingUs": 4300,
+            "modelUs": {
+              "count": 202,
+              "mean": 822.2772277227723,
+              "p50": 700,
+              "p95": 2600,
+              "p99": 3900,
+              "max": 10800
+            },
+            "presentationUs": {
+              "count": 202,
+              "mean": 408.91089108910893,
+              "p50": 300,
+              "p95": 1000,
+              "p99": 3300,
+              "max": 7300
+            }
+          },
+          "achievedSpeed": 0.6410348555867151,
+          "fast": {
+            "durationMs": 5125,
+            "frameMs": {
+              "count": 103,
+              "mean": 49.51165048543687,
+              "p50": 33.400000000001455,
+              "p95": 116.70000000000073,
+              "p99": 133.39999999999782,
+              "max": 216.59999999999854
+            },
+            "longTaskMs": {
+              "count": 20,
+              "mean": 115.35,
+              "p50": 115,
+              "p95": 142,
+              "p99": 219,
+              "max": 219
+            },
+            "cdpDelta": {
+              "TaskDuration": 4.019776,
+              "ScriptDuration": 3.6953820000000004,
+              "LayoutDuration": 0.02410899999999999,
+              "RecalcStyleDuration": 0.008331000000000002,
+              "LayoutCount": 38,
+              "RecalcStyleCount": 37,
+              "JSHeapUsedSize": 32656476
+            },
+            "jsHeapBytes": 88203696,
+            "clock": 15.399999999999125,
+            "modelCalls": 122,
+            "routeSearches": 12,
+            "cacheHits": 6,
+            "expansions": 196,
+            "fieldsBuilt": 4,
+            "activeModelUs": 88800,
+            "backgroundModelUs": 57000,
+            "tradeUs": 19500,
+            "regionalSchedulingUs": 1600,
+            "modelUs": {
+              "count": 122,
+              "mean": 1399.1803278688524,
+              "p50": 1300,
+              "p95": 3000,
+              "p99": 5400,
+              "max": 7600
+            },
+            "presentationUs": {
+              "count": 122,
+              "mean": 328.6885245901639,
+              "p50": 200,
+              "p95": 1000,
+              "p99": 2200,
+              "max": 3200
+            },
+            "achievedSpeed": 2.406458597943284
+          },
+          "storageBridge": [
+            {
+              "start": 7569.20000000298,
+              "ms": 6.5,
+              "characters": 153914
+            },
+            {
+              "start": 10418.5,
+              "ms": 4.600000008940697,
+              "characters": 153914
+            },
+            {
+              "start": 10797.40000000596,
+              "ms": 8.700000002980232,
+              "characters": 153938
+            },
+            {
+              "start": 13943.70000000298,
+              "ms": 14.100000008940697,
+              "characters": 154015
+            },
+            {
+              "start": 17340.40000000596,
+              "ms": 5,
+              "characters": 154094
+            },
+            {
+              "start": 20140.90000000596,
+              "ms": 8.599999994039536,
+              "characters": 154061
+            },
+            {
+              "start": 20822.40000000596,
+              "ms": 7.200000002980232,
+              "characters": 154061
+            },
+            {
+              "start": 21550.40000000596,
+              "ms": 6.5,
+              "characters": 154061
+            },
+            {
+              "start": 24137.40000000596,
+              "ms": 6.9000000059604645,
+              "characters": 154216
+            },
+            {
+              "start": 27090.5,
+              "ms": 5.200000002980232,
+              "characters": 154273
+            },
+            {
+              "start": 27461.60000000894,
+              "ms": 3.2999999970197678,
+              "characters": 154273
+            }
+          ]
+        }
+      ]
+    },
+    "probe-after": {
+      "browser": "155.0.8059.84",
+      "viewport": {
+        "width": 1320,
+        "height": 940
+      },
+      "diagnostic": "trace",
+      "hostLoad": [
+        13.5,
+        11.39,
+        10.09
+      ],
+      "measuredAt": "2026-11-23T03:13:03.380Z",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+      "results": [
+        {
+          "name": "local-Survival",
+          "fixtureSha256": "2fa541bb94415d436d34469b2f62d26f0489d231cf573ac39b9d98959d369359",
+          "bundleSha256": "eda78466d70635a57033b28ed40511b4e0b6709d7e4fe98238a9caeb0595297c",
+          "metadata": {
+            "mode": "Survival",
+            "towns": [
+              {
+                "site": "site-00",
+                "residents": 14,
+                "arrived": 14,
+                "weather": "clear",
+                "season": "summer",
+                "size": [
+                  72,
+                  30
+                ]
+              }
+            ],
+            "villages": 2,
+            "exploredFinds": 2,
+            "parcels": 2,
+            "knownSites": 1,
+            "shipments": [],
+            "drag": [
+              [
+                11,
+                14
+              ],
+              [
+                12,
+                14
+              ],
+              [
+                13,
+                14
+              ]
+            ],
+            "home": [
+              2,
+              14
+            ]
+          },
+          "startupMs": 5669.418177,
+          "paused": {
+            "durationMs": 4003.7000000029802,
+            "frameMs": {
+              "count": 81,
+              "mean": 49.17530864197532,
+              "p50": 50,
+              "p95": 100,
+              "p99": 166.70000000000073,
+              "max": 166.70000000000073
+            },
+            "longTaskMs": {
+              "count": 17,
+              "mean": 85.94117647058823,
+              "p50": 78,
+              "p95": 175,
+              "p99": 175,
+              "max": 175
+            },
+            "cdpDelta": {
+              "TaskDuration": 2.7166900000000007,
+              "ScriptDuration": 2.5351050000000006,
+              "LayoutDuration": 0,
+              "RecalcStyleDuration": 0,
+              "LayoutCount": 0,
+              "RecalcStyleCount": 0,
+              "JSHeapUsedSize": 18683828
+            },
+            "jsHeapBytes": 55896912,
+            "clock": 0,
+            "modelCalls": 95,
+            "routeSearches": 0,
+            "cacheHits": 0,
+            "expansions": 0,
+            "fieldsBuilt": 0,
+            "activeModelUs": 0,
+            "backgroundModelUs": 0,
+            "tradeUs": 0,
+            "regionalSchedulingUs": 0,
+            "modelUs": {
+              "count": 95,
+              "mean": 53.705263157894734,
+              "p50": 0,
+              "p95": 101,
+              "p99": 1201,
+              "max": 1201
+            },
+            "presentationUs": {
+              "count": 95,
+              "mean": 285.2631578947368,
+              "p50": 299,
+              "p95": 601,
+              "p99": 1200,
+              "max": 1200
+            }
+          },
+          "running": {
+            "durationMs": 9068.59999999404,
+            "frameMs": {
+              "count": 122,
+              "mean": 73.49426229508197,
+              "p50": 50,
+              "p95": 183.3000000000011,
+              "p99": 316.6000000000022,
+              "max": 333.2999999999993
+            },
+            "longTaskMs": {
+              "count": 38,
+              "mean": 111.21052631578948,
+              "p50": 98,
+              "p95": 228,
+              "p99": 321,
+              "max": 321
+            },
+            "cdpDelta": {
+              "TaskDuration": 6.344284,
+              "ScriptDuration": 5.820376,
+              "LayoutDuration": 0.054673,
+              "RecalcStyleDuration": 0.016281999999999998,
+              "LayoutCount": 59,
+              "RecalcStyleCount": 58,
+              "JSHeapUsedSize": 5530360
+            },
+            "jsHeapBytes": 66903212,
+            "clock": 5.049999999999713,
+            "modelCalls": 149,
+            "routeSearches": 1,
+            "cacheHits": 0,
+            "expansions": 127,
+            "fieldsBuilt": 1,
+            "activeModelUs": 232896,
+            "backgroundModelUs": 0,
+            "tradeUs": 2203,
+            "regionalSchedulingUs": 8604,
+            "modelUs": {
+              "count": 149,
+              "mean": 1663.1140939597315,
+              "p50": 1100,
+              "p95": 6800,
+              "p99": 14699,
+              "max": 15000
+            },
+            "presentationUs": {
+              "count": 149,
+              "mean": 745.6308724832214,
+              "p50": 200,
+              "p95": 2700,
+              "p99": 12200,
+              "max": 18000
+            }
+          },
+          "achievedSpeed": 0.5111303369433104,
+          "fast": {
+            "durationMs": 5004.9000000059605,
+            "frameMs": {
+              "count": 39,
+              "mean": 123.92564102564099,
+              "p50": 100.09999999999854,
+              "p95": 333.2999999999993,
+              "p99": 350.09999999999854,
+              "max": 350.09999999999854
+            },
+            "longTaskMs": {
+              "count": 16,
+              "mean": 154.8125,
+              "p50": 116,
+              "p95": 334,
+              "p99": 334,
+              "max": 334
+            },
+            "cdpDelta": {
+              "TaskDuration": 3.254024000000001,
+              "ScriptDuration": 3.003551999999999,
+              "LayoutDuration": 0.023565999999999976,
+              "RecalcStyleDuration": 0.008271999999999998,
+              "LayoutCount": 24,
+              "RecalcStyleCount": 23,
+              "JSHeapUsedSize": -809456
+            },
+            "jsHeapBytes": 71199316,
+            "clock": 7.549999999999578,
+            "modelCalls": 51,
+            "routeSearches": 64,
+            "cacheHits": 56,
+            "expansions": 1016,
+            "fieldsBuilt": 8,
+            "activeModelUs": 281402,
+            "backgroundModelUs": 0,
+            "tradeUs": 14904,
+            "regionalSchedulingUs": 1100,
+            "modelUs": {
+              "count": 51,
+              "mean": 5904.019607843137,
+              "p50": 3200,
+              "p95": 18500,
+              "p99": 33100,
+              "max": 33100
+            },
+            "presentationUs": {
+              "count": 51,
+              "mean": 1849,
+              "p50": 600,
+              "p95": 9200,
+              "p99": 18300,
+              "max": 18300
+            },
+            "achievedSpeed": 1.181321889417347
+          },
+          "storageBridge": [
+            {
+              "start": 8702.79999999702,
+              "ms": 9.900000005960464,
+              "characters": 141173
+            },
+            {
+              "start": 11490.10000000894,
+              "ms": 5.0999999940395355,
+              "characters": 141173
+            },
+            {
+              "start": 11957.5,
+              "ms": 9.200000002980232,
+              "characters": 141164
+            },
+            {
+              "start": 15070,
+              "ms": 12.900000005960464,
+              "characters": 140991
+            },
+            {
+              "start": 19779.29999999702,
+              "ms": 6,
+              "characters": 141265
+            },
+            {
+              "start": 21059.5,
+              "ms": 5,
+              "characters": 141208
+            },
+            {
+              "start": 22620.20000000298,
+              "ms": 6.700000002980232,
+              "characters": 141208
+            },
+            {
+              "start": 24311.5,
+              "ms": 32,
+              "characters": 141093
+            },
+            {
+              "start": 28155.40000000596,
+              "ms": 38.3999999910593,
+              "characters": 141050
+            }
+          ]
+        },
+        {
+          "name": "regional-Survival",
+          "fixtureSha256": "1b8434eec8f6f0d893265407e94e6d49a6dee859a561b562073ea84b0ba450ec",
+          "bundleSha256": "eda78466d70635a57033b28ed40511b4e0b6709d7e4fe98238a9caeb0595297c",
+          "metadata": {
+            "mode": "Survival",
+            "towns": [
+              {
+                "site": "site-00",
+                "residents": 4,
+                "arrived": 4,
+                "weather": "clear",
+                "season": "summer",
+                "size": [
+                  40,
+                  30
+                ]
+              },
+              {
+                "site": "site-01",
+                "residents": 4,
+                "arrived": 4,
+                "weather": "clear",
+                "season": "summer",
+                "size": [
+                  40,
+                  30
+                ]
+              }
+            ],
+            "villages": 0,
+            "exploredFinds": 0,
+            "parcels": 0,
+            "knownSites": 3,
+            "shipments": [
+              "transit"
+            ],
+            "drag": [
+              [
+                11,
+                14
+              ],
+              [
+                12,
+                14
+              ],
+              [
+                13,
+                14
+              ]
+            ],
+            "home": [
+              2,
+              14
+            ]
+          },
+          "startupMs": 8192.08483,
+          "paused": {
+            "durationMs": 4005.2999999970198,
+            "frameMs": {
+              "count": 61,
+              "mean": 65.29836065573768,
+              "p50": 50.100000000000364,
+              "p95": 116.60000000000036,
+              "p99": 166.59999999999854,
+              "max": 166.59999999999854
+            },
+            "longTaskMs": {
+              "count": 17,
+              "mean": 89.41176470588235,
+              "p50": 90,
+              "p95": 130,
+              "p99": 130,
+              "max": 130
+            },
+            "cdpDelta": {
+              "TaskDuration": 2.666805,
+              "ScriptDuration": 2.4654810000000005,
+              "LayoutDuration": 0,
+              "RecalcStyleDuration": 0,
+              "LayoutCount": 0,
+              "RecalcStyleCount": 0,
+              "JSHeapUsedSize": -5976244
+            },
+            "jsHeapBytes": 40185732,
+            "clock": 0,
+            "modelCalls": 74,
+            "routeSearches": 0,
+            "cacheHits": 0,
+            "expansions": 0,
+            "fieldsBuilt": 0,
+            "activeModelUs": 0,
+            "backgroundModelUs": 0,
+            "tradeUs": 0,
+            "regionalSchedulingUs": 0,
+            "modelUs": {
+              "count": 74,
+              "mean": 21.54054054054054,
+              "p50": 0,
+              "p95": 100,
+              "p99": 300,
+              "max": 300
+            },
+            "presentationUs": {
+              "count": 74,
+              "mean": 229.7972972972973,
+              "p50": 200,
+              "p95": 799,
+              "p99": 900,
+              "max": 900
+            }
+          },
+          "running": {
+            "durationMs": 8999.59999999404,
+            "frameMs": {
+              "count": 106,
+              "mean": 84.58679245283018,
+              "p50": 66.70000000000073,
+              "p95": 166.6999999999971,
+              "p99": 200,
+              "max": 249.90000000000146
+            },
+            "longTaskMs": {
+              "count": 37,
+              "mean": 110.21621621621621,
+              "p50": 103,
+              "p95": 175,
+              "p99": 252,
+              "max": 252
+            },
+            "cdpDelta": {
+              "TaskDuration": 6.107030000000002,
+              "ScriptDuration": 5.55091,
+              "LayoutDuration": 0.051059999999999994,
+              "RecalcStyleDuration": 0.018519999999999995,
+              "LayoutCount": 59,
+              "RecalcStyleCount": 58,
+              "JSHeapUsedSize": 16722464
+            },
+            "jsHeapBytes": 73585276,
+            "clock": 4.799999999999727,
+            "modelCalls": 133,
+            "routeSearches": 8,
+            "cacheHits": 6,
+            "expansions": 98,
+            "fieldsBuilt": 2,
+            "activeModelUs": 118406,
+            "backgroundModelUs": 79692,
+            "tradeUs": 10406,
+            "regionalSchedulingUs": 8699,
+            "modelUs": {
+              "count": 133,
+              "mean": 1677.4661654135339,
+              "p50": 1000,
+              "p95": 6399,
+              "p99": 16000,
+              "max": 30901
+            },
+            "presentationUs": {
+              "count": 133,
+              "mean": 687.1954887218045,
+              "p50": 300,
+              "p95": 3000,
+              "p99": 5799,
+              "max": 6400
+            }
+          },
+          "achievedSpeed": 0.4603852875487251,
+          "fast": {
+            "durationMs": 5034.20000000298,
+            "frameMs": {
+              "count": 85,
+              "mean": 58.82000000000001,
+              "p50": 50,
+              "p95": 116.69999999999709,
+              "p99": 166.70000000000073,
+              "max": 166.70000000000073
+            },
+            "longTaskMs": {
+              "count": 19,
+              "mean": 77,
+              "p50": 72,
+              "p95": 131,
+              "p99": 131,
+              "max": 131
+            },
+            "cdpDelta": {
+              "TaskDuration": 3.0534280000000003,
+              "ScriptDuration": 2.7389069999999975,
+              "LayoutDuration": 0.028331999999999996,
+              "RecalcStyleDuration": 0.011626999999999998,
+              "LayoutCount": 38,
+              "RecalcStyleCount": 37,
+              "JSHeapUsedSize": 9419972
+            },
+            "jsHeapBytes": 83600380,
+            "clock": 15.249999999999133,
+            "modelCalls": 104,
+            "routeSearches": 14,
+            "cacheHits": 8,
+            "expansions": 196,
+            "fieldsBuilt": 4,
+            "activeModelUs": 133691,
+            "backgroundModelUs": 73501,
+            "tradeUs": 25305,
+            "regionalSchedulingUs": 2301,
+            "modelUs": {
+              "count": 104,
+              "mean": 2301.971153846154,
+              "p50": 1600,
+              "p95": 7300,
+              "p99": 9000,
+              "max": 11101
+            },
+            "presentationUs": {
+              "count": 104,
+              "mean": 360.47115384615387,
+              "p50": 299,
+              "p95": 1200,
+              "p99": 2100,
+              "max": 2600
+            },
+            "achievedSpeed": 2.286583283573019
+          },
+          "storageBridge": [
+            {
+              "start": 11640.40000000596,
+              "ms": 12.700000002980232,
+              "characters": 153914
+            },
+            {
+              "start": 15029.90000000596,
+              "ms": 11.200000002980232,
+              "characters": 153914
+            },
+            {
+              "start": 15146.10000000894,
+              "ms": 9.699999988079071,
+              "characters": 153903
+            },
+            {
+              "start": 18969.79999999702,
+              "ms": 20.200000002980232,
+              "characters": 154049
+            },
+            {
+              "start": 22530.10000000894,
+              "ms": 7.299999997019768,
+              "characters": 153975
+            },
+            {
+              "start": 24955.60000000894,
+              "ms": 7.0999999940395355,
+              "characters": 154090
+            },
+            {
+              "start": 26053.79999999702,
+              "ms": 6.9000000059604645,
+              "characters": 154090
+            },
+            {
+              "start": 26528.40000000596,
+              "ms": 7.899999991059303,
+              "characters": 154090
+            },
+            {
+              "start": 29303.70000000298,
+              "ms": 7.0999999940395355,
+              "characters": 154207
+            },
+            {
+              "start": 32158.10000000894,
+              "ms": 7.199999988079071,
+              "characters": 154289
+            },
+            {
+              "start": 32700.60000000894,
+              "ms": 7.0999999940395355,
+              "characters": 154289
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "diagnosticLimits": [
+    "One local before CPU probe has incomplete sampling-time coverage. The initial full CPU profile is available.",
+    "Simultaneous CPU, trace and allocation profiling materially changes timings. Raw after diagnostic timings regress under contention.",
+    "Sampled allocation windows include diagnostic flushing and different frame counts. Complete native/Wasm/GPU memory and physical display latency are unavailable."
+  ],
+  "replay": {
+    "identicalFiles": 28,
+    "checkpoints": [
+      {
+        "file": "cases.json",
+        "sha256": "a9cb591be249a6083d37c652f2c581e6751809ea6ab04741c732a547bb01c06e",
+        "bytes": 1797
+      },
+      {
+        "file": "ferry-Creative-initial.json",
+        "sha256": "ea55844284ae10fee9ce85c99c79e245d0124451b49bad49c81048f4fe03454e",
+        "bytes": 73253
+      },
+      {
+        "file": "ferry-Creative-tick400.json",
+        "sha256": "3327861e2eacf41ecae7ec46d6c67e4380ec5b41e010ee5a1cb454749c64b5e6",
+        "bytes": 73524
+      },
+      {
+        "file": "ferry-Creative-tick4000.json",
+        "sha256": "c6f2dae021170e5073fdc0ed2b6b03284d7d85cc738049151be141e3863b926b",
+        "bytes": 73940
+      },
+      {
+        "file": "ferry-Survival-initial.json",
+        "sha256": "972df949cb69947a362f59af5dbeb4a2c5df5077abe79d5d326b7a9bef602e2d",
+        "bytes": 72736
+      },
+      {
+        "file": "ferry-Survival-tick400.json",
+        "sha256": "35419f4c555c51e83342f40d72e047d842ea2abe6e6a0a0eb2cf05ad20aad5e7",
+        "bytes": 73007
+      },
+      {
+        "file": "ferry-Survival-tick4000.json",
+        "sha256": "c36cd20e1d657a936edc96e2a78ad7fc2173df9f108b66d9b3d8d68956bd3eca",
+        "bytes": 73438
+      },
+      {
+        "file": "legacy-initial.json",
+        "sha256": "dd698805b4128f24e9bc5d91531015ec80a891cb7cf4ac2a323c4a0cb755a353",
+        "bytes": 81752
+      },
+      {
+        "file": "legacy-tick400.json",
+        "sha256": "315bc589186efa37fa12fed284748f93d6a56d360953ab69addc6b89c801bb8c",
+        "bytes": 82682
+      },
+      {
+        "file": "legacy-tick4000.json",
+        "sha256": "05b88e4d638fd444b6b4c6151d6a4bebe36a9339298cd402b0f53f5e274aeac9",
+        "bytes": 83364
+      },
+      {
+        "file": "local-Creative-initial.json",
+        "sha256": "420d47a64eb29a57863fd498b69e6788136ee7e1c0dbc0db99f71a1288f216d5",
+        "bytes": 141945
+      },
+      {
+        "file": "local-Creative-tick400.json",
+        "sha256": "43b29c373de4ce850ecc580a034b8dbcf595749582c084ee4c215d752e058671",
+        "bytes": 141893
+      },
+      {
+        "file": "local-Creative-tick4000.json",
+        "sha256": "4c54f2b4bba9bb5c855a70def7893777838f02a5f58873875538f909a447aa57",
+        "bytes": 143817
+      },
+      {
+        "file": "local-Survival-initial.json",
+        "sha256": "2fa541bb94415d436d34469b2f62d26f0489d231cf573ac39b9d98959d369359",
+        "bytes": 141515
+      },
+      {
+        "file": "local-Survival-tick400.json",
+        "sha256": "eb72a0c68df81a19eaf4bc326932577f84be6353dc6d27e84abe5d67738a6a40",
+        "bytes": 141462
+      },
+      {
+        "file": "local-Survival-tick4000.json",
+        "sha256": "e6a52c64f0e019ab33742e3a76d6be9e7d771cfce318bb3c4adebc14c6facfb3",
+        "bytes": 143378
+      },
+      {
+        "file": "regional-Creative-initial.json",
+        "sha256": "10f8f3e50129bb2f51316be39e29b198cdf8e3ed8e7a6e5e59d7250a6d1166b7",
+        "bytes": 154018
+      },
+      {
+        "file": "regional-Creative-tick400.json",
+        "sha256": "da5f8b1f52c6db91d881ac8ac7a7f65daf51f91122254d04210b5dfbb6e21268",
+        "bytes": 154320
+      },
+      {
+        "file": "regional-Creative-tick4000.json",
+        "sha256": "e501763e637067594506a91f382ecb24e2a5072c3597dad7394d71aeff73210b",
+        "bytes": 157233
+      },
+      {
+        "file": "regional-Survival-initial.json",
+        "sha256": "1b8434eec8f6f0d893265407e94e6d49a6dee859a561b562073ea84b0ba450ec",
+        "bytes": 154166
+      },
+      {
+        "file": "regional-Survival-tick400.json",
+        "sha256": "734e04968f7aa2a7e1c5d811f2a738bf0ab29b0e4529aa6693d9a3a75ef95c1e",
+        "bytes": 154482
+      },
+      {
+        "file": "regional-Survival-tick4000.json",
+        "sha256": "f39640c965198cfaca625f26d3b1fd9b0eb03d50abc47144465f42f086755cbf",
+        "bytes": 157397
+      },
+      {
+        "file": "starter-Creative-initial.json",
+        "sha256": "fcd50a114c947a5d4e5e3e9e3cb8f703898c08f5e9e558b5b9422cdf51c9f5ed",
+        "bytes": 73788
+      },
+      {
+        "file": "starter-Creative-tick400.json",
+        "sha256": "c6bf60c39de9bcef1c122a2e7f52f1d494f10b81d947f445d524aa12bb74f447",
+        "bytes": 73791
+      },
+      {
+        "file": "starter-Creative-tick4000.json",
+        "sha256": "279011f02a8c98c93ccab04e749a9a4ea58f685177a8252330f1198c8a5564bd",
+        "bytes": 73797
+      },
+      {
+        "file": "starter-Survival-initial.json",
+        "sha256": "ff9fe17e6ebec8d18609d3e4cf89f8dcec9eb07c9d663cc18405806f38075981",
+        "bytes": 73096
+      },
+      {
+        "file": "starter-Survival-tick400.json",
+        "sha256": "c92b62ff96f6a90b068e604bdbc326d85ebc832e3f2bcb0a298f447ddd498260",
+        "bytes": 73100
+      },
+      {
+        "file": "starter-Survival-tick4000.json",
+        "sha256": "b0dcae9e45c9f0a0344ea6ffffc438734634b8af147b114fc64c7187aa92054e",
+        "bytes": 73106
+      }
+    ]
+  },
+  "verification": {
+    "flutterAnalyze": "passed, no issues",
+    "focusedChecks": 41,
+    "modelWidgetTests": 388,
+    "dartFormat": {
+      "files": 120,
+      "changesRequired": 0
+    },
+    "storageCodecChecks": 9,
+    "assets": {
+      "sourceCrops": 208,
+      "actorBodies": 29,
+      "palettes": 4,
+      "font": "verified unchanged"
+    },
+    "catalogue": {
+      "records": 11887,
+      "occupied": 7115,
+      "boundCrops": 227,
+      "unbound": 6850
+    },
+    "acceptance": {
+      "browser": "155.0.8059.84",
+      "viewport": {
+        "width": 1320,
+        "height": 940
+      },
+      "diagnostic": null,
+      "hostLoad": [
+        10.34,
+        6.31,
+        2.7
+      ],
+      "measuredAt": "2026-11-23T03:23:39.935Z",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+      "results": [
+        {
+          "name": "starter-Survival",
+          "fixtureSha256": "ff9fe17e6ebec8d18609d3e4cf89f8dcec9eb07c9d663cc18405806f38075981",
+          "bundleSha256": "eda78466d70635a57033b28ed40511b4e0b6709d7e4fe98238a9caeb0595297c",
+          "modeSwitchAndImportVerified": true
+        }
+      ]
+    },
+    "productionBoundary": {
+      "url": "http://127.0.0.1:37806/roag/settlement/",
+      "bundleSha256": "eda78466d70635a57033b28ed40511b4e0b6709d7e4fe98238a9caeb0595297c",
+      "browser": "155.0.8059.84",
+      "mode": "discovery",
+      "sudoMenuAbsent": true,
+      "debugApiAbsent": true,
+      "input": "Fresh disposable context; actual introduction, pause and menu clicks; read-only observation.",
+      "errors": [],
+      "failedAssets": []
+    },
+    "ferryBrowser": "Survival and Creative passed construction, Undo/Redo, pairing, real manifests, native decks, narrow layouts, return, work and exact in-flight reload",
+    "readmeHashes": "six original README.md hashes verified unchanged",
+    "notRerun": "Historical Lua/classic catalogue suites, outside this Flutter UI change",
+    "harnessBringup": "Corrected session-local Undo expectations, pending discovery setup, early response-body capture, menu readiness/tooltip locator and expected import navigation rebasing. Supplemental immediate resize/reload encountered ERR_ABORTED. Main-matrix and ferry reload checks passed.",
+    "hostRestart": "Performance matrices and alternating probes completed before the restart. Acceptance and full regression checks rerun afterward.",
+    "packagedEntryPoint": {
+      "url": "http://127.0.0.1:37612/roag/settlement/",
+      "bundleSha256": "eda78466d70635a57033b28ed40511b4e0b6709d7e4fe98238a9caeb0595297c",
+      "browser": "155.0.8059.84",
+      "mode": "discovery",
+      "sudoMenuAbsent": true,
+      "debugApiAbsent": true,
+      "input": "Fresh disposable context; actual introduction, pause and menu clicks; read-only observation.",
+      "errors": [],
+      "failedAssets": []
+    },
+    "initialWorktreeEntriesRetained": 326,
+    "newTaskFiles": 4,
+    "spriteSelectionPlan": "round-02-plan.json retains SHA-256 2631704770d41aa5cffc411298ee57ecbdfa6f931abc33f0b026c329653cc7d9"
+  },
+  "remainingLimits": [
+    "Software-rendered 1x matrix still averages roughly 37\u201351 ms/frame.",
+    "Hardware-accelerated rendering, Safari, Firefox, touch, physical display latency and the exact player save remain unverified.",
+    "Short 4x probes do not establish a consistent acceleration improvement."
+  ],
+  "artifacts": "/home/gongahkia/.codex/visualizations/2026/11/23/01a20645-3887-7703-9c47-4c0b31e61f46/roag-performance",
+  "publication": "Local build only. Uncommitted worktree.",
+  "sourceDiff": "/home/gongahkia/.codex/visualizations/2026/11/23/01a20645-3887-7703-9c47-4c0b31e61f46/roag-performance/tranche-source.patch"
+}

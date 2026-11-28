@@ -1,9 +1,36 @@
 # ROAG Settlement · Roadmap and verified status
 
-Status reviewed on 22 November 2026 (Singapore time). Implementation reports and
+Status reviewed on 23 November 2026 (Singapore time). Implementation reports and
 executable repository state determine completion; the owner's handoff determines
 product intent. [PROJECT_VISION.md](PROJECT_VISION.md) holds that intent and
 [ENGINEERING_GUIDE.md](ENGINEERING_GUIDE.md) maps the current code and workflow.
+
+**Current hosting decision:** public Pages was removed at the owner's request on
+22 November 2026; its URL returns 404 and the combined Settlement build/deploy
+workflow is disabled. Continue locally. Do not republish without a new explicit
+request. Historical release verification remains recorded in Goal 12.
+
+## Immediate priority · browser performance
+
+The first measured tranche addresses repeated construction-catalogue rebuilding
+and offscreen expansion-label painting. Six authored normal-release cases cover
+both modes, a four-person starter, two discovered local villages on one expanded
+map, and two separately founded regional towns with freight. In the two-village
+case, 1× p95 frame time changed from 133.3 to 100.0 ms in Survival and from 116.6 to
+66.7 ms in Creative. Alternating normal runs also recorded lower after p95 values.
+Exact authoritative checkpoints match across nine replay scenarios.
+[Measurements, reproduction commands and verification limits](BROWSER_PERFORMANCE.md).
+
+Software-rendered Chromium still has substantial frame cost. Continue measured
+performance work before optional feature expansion, with particular attention to
+CanvasKit rendering, construction raster invalidation and synchronous save work.
+The exact player save, hardware-accelerated browsers and physical display latency
+remain unverified. Preserve native scale, identities, fixed ticks, deterministic
+outcomes, background work and economic accounting when selecting further changes.
+
+Both accepted sprite shortlists are complete (70/70 and 91/91). The remaining
+unused catalogue is available for future selection. The local-only hosting
+decision continues. [Continuation and remaining scope](LOCAL_CODEX_HANDOFF.md).
 
 ## Established milestones
 
@@ -18,20 +45,21 @@ product intent. [PROJECT_VISION.md](PROJECT_VISION.md) holds that intent and
 | 10 | Wetlands/Highlands/Frontier, flood/brigands/caravan incidents, histories/scenarios | [Goal 10](GOAL_10.md) |
 | 11 | Ten original regional sites, multiple towns, production, autonomous freight, development/projects | [Goal 11](GOAL_11.md); last pre-Goal-12 Pages workflow verified successful at `1fbcf9f2` |
 | Sudo follow-up | Disposable regional copies, diagnostics, deterministic steps and 20× controls | [SUDO_DEBUG.md](SUDO_DEBUG.md); separate from the original Goal 11 release |
-| 12 | Seasonal discoveries, societal concerns, Tundra/Deep Forest/Caverns, new ecology and contextual challenges | **Implemented and publicly verified.** [Goal 12](GOAL_12.md) records 281 Flutter tests, 18 hosted checks, migration, stress and release evidence. |
+| 12 | Seasonal discoveries, societal concerns, Tundra/Deep Forest/Caverns, new ecology and contextual challenges | **Implemented and verified; subsequently unpublished at the owner's request.** [Goal 12](GOAL_12.md) records 281 Flutter tests, 18 historical hosted checks, migration, stress and release evidence. |
 
 Older reports' counts describe their historical checkpoints, not independently
-rerun historical branches. The current expanded suite passes **281 tests**, including
+rerun historical branches. The Goal 12 suite passed **281 tests**, including
 a new regression for the paused project-inspection side effect found during the
 native-browser audit. Production/native browser checks and Pages publication pass
 for source `663dd734`; the hosted bundle matches local and CI artifacts. The separate
-classic workflow remains red on its known catalogue assertion. No Goal 13 work has started.
+classic workflow remains red on its known catalogue assertion. No Goal 13 implementation has started; current browser performance is the next priority.
 
 ## Goal 12 acceptance and limitations
 
 Sixteen once-only discoveries cover buildings, infrastructure, peoples, biomes and
-regional modifiers. Offers use a dedicated persisted RNG, remain deferrable and do
-not take away existing construction. Community-level satisfaction, anxiety,
+regional modifiers. Offers use a dedicated persisted RNG and do not take away
+existing construction. The current UI requires choosing a pending offer; older
+Goal 12 reports describe the previous deferral flow. Community-level satisfaction, anxiety,
 relations and labour derive from actual residents/access/activity every five
 simulated seconds. The three new environments have concrete generation rules;
 shaft roads gate cavern access and real freight. Stonefolk/Rootkin and grove
@@ -49,7 +77,64 @@ Underground is a connected regional site with chambers and shafts, not excavatab
 introduced. Human judgement of pacing, clarity, distinct runs and enjoyment remains
 outstanding even when automated acceptance passes.
 
-## Next planned goal: 13 · Consolidation and final release stability
+## Current gameplay and remaining work
+
+The 70-sprite shortlist is integrated, including working fishing and sea freight.
+Local Survival/Creative Chromium checks accompany each gameplay slice. Contiguous
+expansion now supports repeated purchases on all four edges of a surface town, with rising prices and animated biome reveals. The expansion
+plan records its boundaries and follow-ups.
+
+The house and cargo ship deck pilot is implemented on
+`codex/clickable-interiors`. Click-to-enter and click/Escape/Back-to-return retain
+the town camera and selected tool. Props and residents occupy native-size cells
+in separate floor plans. These are read-only views with no new save fields;
+editable furnishings, more building types and regional scale navigation remain
+follow-ups. [Interior scope and source art](SPRITE_CONTENT_TRANCHES.md#clickable-interiors-pilot).
+
+Mandatory seasonal choice, connected local-development gates, rising scouting
+prices, seeded ruins/treasure encounters, live house-resident inspection and stable
+house colours are implemented. New discovered villages now share the expanded
+local map: eight varied street families, real houses and services, autonomous
+residents and actual commuting after roads are connected. Previously saved
+regional villages remain intact. Local village growth remains bounded to six homes.
+Legacy exploration rules and existing unlocked places remain available.
+[Current rules and boundaries](FRONTIER_LIFE.md).
+
+Round 2’s **91 selected sprites are integrated** across all four slices: 32
+craft/interior, 28 wildlife/inhabitant/habitat, 19 civic/ruins/discovery and 12
+coast/passenger-ferry sources. Staffed two-passenger ferries connect normal town
+journeys between paired landings, with real boarding, native decks, physical
+returns and durable in-flight checkpoints. All 388 model/widget tests, final
+27-test ferry/interior/coast regressions and both player-mode browser checks pass.
+The original 70 selected sprites remain bound. Editable furnishings, interior
+walking, independent animal populations and human pacing/balance playtests remain
+follow-ups. [Accepted content plan and verification](ROUND_2_CONTENT.md).
+
+1. **Art and play modes.** The catalogue audit is complete. New World offers
+   Survival and Creative, existing saves keep their rules, and Sudo remains a
+   separate developer console. Goal 12's human pacing questions still apply.
+   [Unused sprite audit](GAMEPLAY_SPRITE_AUDIT.md).
+2. **Make towns livelier.** Add a small set of verified peoples, pets, wildlife,
+   buildings, jobs and leisure spaces whose behaviours overlap. Start optional
+   inspection with travel, service, trade and shared-activity measures.
+3. **Expand the existing town.** Let players build roads into adjoining tracts
+   and multiple tundra districts, with the original centre growing into a hub.
+   Repeated 16-tile strips now expand each edge with rising prices, terrain
+   reveals, coin bursts and purchase sounds. Richer biome transitions and
+   regional scale navigation remain follow-ups.
+4. **Connect the coast.** Establish navigable water, fishing and a working ferry,
+   then extend the existing freight system to harbours and ocean routes.
+   Fishing, harbour freight and local passenger ferries are implemented.
+   Ship collisions and richer maritime events remain follow-ups.
+5. **Build variety into each playable slice.** Add meaningful seasonal choices
+   and contextual events when the relevant animals, services, terrain or boats
+   can affect real outcomes.
+
+This order puts a useful local feature in players' hands before the larger change
+to world generation. The [gameplay expansion plan](GAMEPLAY_EXPANSION.md) records
+20 checked sprite candidates, proposed metrics and the dependencies for each step.
+
+## Goal 13 · Consolidation and final release stability
 
 This is the last confirmed goal of the existing thirteen-goal roadmap. Planning
 does not authorise deletion. After Goal 12 acceptance, prepare an evidence-backed
@@ -70,8 +155,9 @@ Planned workstreams:
    loading, saves and fast-forward. Compare exact outcomes before/after optimisation.
 6. Exercise historical saves, corrupt inputs, exact backups, deterministic
    discoveries, trade, events, repair and forward-only construction history.
-7. Verify public release stability and investigate additional browsers, touch,
-   audio and accessibility where practical. Claim only tested support.
+7. Verify local production-build stability and investigate additional browsers,
+   touch, audio and accessibility where practical. Separate CI validation from
+   optional publication; public deployment requires a new explicit request.
 8. Maintain concise architecture, schema, testing, release and limitation documents.
    Every README.md remains immutable, including during consolidation.
 
@@ -93,15 +179,15 @@ Planned workstreams:
   are understandable through construction, exotic biomes feel distinct and the
   early game remains relaxing. Use Goal 12's recorded questions.
 
-The recommended next design step after the current release gates is an owner
-playthrough of the ordinary discovery run, followed by a bounded Goal 13 audit
-proposal. A concrete regression takes priority over cleanup.
+Fold the remaining owner playthrough into the first gameplay slice. Keep the
+Goal 13 audit and maintenance work visible alongside gameplay development. The
+asset ownership and save audits can support the early slices. Revisit scale and
+cross-browser verification when contiguous land and boats can be exercised.
 
 ## Longer-term possibilities · unapproved backlog
 
-Additional woodland/cold/cavern variants, volcanic/geothermal regions, ruins,
-coastal/maritime development, more verified peoples/creatures/visitors, migration,
-district priorities, inter-settlement trust, specialisation, multi-stage incidents,
-new discoveries/scenarios/landmarks and creative sharing are possible directions.
-No additional numbered goals are approved. Evaluate each against construction,
-causal visibility, approachable controls, recovery, performance and maintainability.
+Volcanic and geothermal regions, ruins, deeper migration and inter-settlement
+trust, further cavern variants, multi-stage incidents, landmarks and creative
+sharing remain possible directions. The gameplay sequence above has no new
+numbered goal. Evaluate further ideas against construction, causal visibility,
+approachable controls, recovery, performance and maintainability.

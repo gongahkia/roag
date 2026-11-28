@@ -1,0 +1,208 @@
+{
+  "date": "2026-11-22",
+  "timezone": "Asia/Singapore",
+  "branch": "codex/clickable-interiors",
+  "selection": {
+    "total": 91,
+    "originalFile": "docs/world-builder/sprite-selections/round-02.json",
+    "originalSha256": "2cafe8413eceb0028b1d131b01f644d68ca3d898eba9210af9c96b162aedf3e1",
+    "unchanged": true,
+    "slices": [
+      {
+        "number": 1,
+        "title": "Village crafts and furnished interiors",
+        "count": 32,
+        "status": "complete"
+      },
+      {
+        "number": 2,
+        "title": "Wildlife, inhabitants and habitats",
+        "count": 28,
+        "status": "planned"
+      },
+      {
+        "number": 3,
+        "title": "Civic buildings, ruins and discoveries",
+        "count": 19,
+        "status": "planned"
+      },
+      {
+        "number": 4,
+        "title": "Coastlines and passenger ferries",
+        "count": 12,
+        "status": "planned"
+      }
+    ],
+    "sourceLedger": "docs/world-builder/sprite-selections/round-02-plan.json"
+  },
+  "implementation": {
+    "integratedSprites": 32,
+    "crafts": {
+      "weaver": {
+        "costCoins": 18,
+        "jobs": 1,
+        "baseCoinsPerSecond": 0.35
+      },
+      "carpenter": {
+        "costCoins": 16,
+        "jobs": 1,
+        "baseCoinsPerSecond": 0.4
+      },
+      "production": "Both contribute actual effective productive seconds to existing Crafted Wares production, stock limits, discoveries and regional freight/trade; no separate textile/wood inventories or material-consumption chain."
+    },
+    "interiors": [
+      "Weaver’s House",
+      "Carpenter’s Shop",
+      "Inn",
+      "Farm work shed",
+      "Mineral Works",
+      "Three identity/seed-derived house furnishing layouts"
+    ],
+    "attendance": "Existing resident/visitor identities and actual current arrived venue activity. En-route, absent, disconnected or unusable-venue actors do not appear. No extra resident or room simulation; house member capacity unchanged.",
+    "scale": "All props and actors occupy distinct native 12 × 12 floor cells at a common integer zoom; sofa segments use three complete cells. New exteriors use one native cell, with props in interiors or HUD only.",
+    "compatibility": "Tool/Place values appended; earlier names and ordering retained. Existing regional schema7 and landscape codecs accept new named places. No new saved room fields; existing houses, resident identities and camera/selection return behavior retained.",
+    "remaining": 59
+  },
+  "verification": {
+    "tests": {
+      "command": "flutter test --no-pub --concurrency=2 --reporter expanded",
+      "passed": 347,
+      "duration": "5m37s",
+      "newCraftInteriorTests": 8,
+      "coverage": [
+        "All91 selected IDs assigned to slices; first32 bound to loaded native source art",
+        "Every furnishing layout and reserved actor cell in bounds, separate and away from walls",
+        "Survival and Creative construction charges and actual craft work/wares",
+        "Both artisan types independently produce actual wares in each mode",
+        "Cut-road production stop and empty disconnected interiors",
+        "Exact deterministic continuation",
+        "Actual Inn attendance including temporary guests; no en-route or unusable-venue actors",
+        "Relocation, Undo/Redo, removal/revival and legacy loading retain target identity",
+        "Native actor widget size, narrow layout, paused read-only views and return controls"
+      ]
+    },
+    "analysis": "flutter analyze --no-pub: no issues",
+    "format": "Formatted 88 files (0 changed) in 1.99 seconds.",
+    "assets": "Verified 157 source crops and 21 actor bodies × 4 palettes, manifest and unmodified font.",
+    "storage": {
+      "checks": 9,
+      "originalCharacters": 234864,
+      "packedCharacters": 218500,
+      "ratio": 0.9303256352612576,
+      "legacyBytesPreserved": true,
+      "quotaFailurePreservedPriorSave": true,
+      "discoveryBackupPreservesExactPackedBytes": true
+    },
+    "release": "make settlement-build FLUTTER_BIN=/var/tmp/roag-goal09-tools/sdk/flutter/bin/flutter: passed; normal Sudo-disabled JavaScript release. Wasm dry run succeeded, but no wasm browser run is claimed.",
+    "browser": {
+      "engine": "Local Chromium via pinned Playwright",
+      "modes": [
+        "Survival",
+        "Creative"
+      ],
+      "viewports": [
+        "1320x940",
+        "800x640"
+      ],
+      "fixtures": "Disposable authored/funded saves; no personal browser profile read or modified. Actual paused working/social states were reached through ordinary simulation.",
+      "passed": [
+        "Build two craft workplaces from the real sidebar and world; Survival charges34coins, Creative free",
+        "Charged Undo/Redo restores actual place IDs and retains the other building",
+        "Actual workers produce coins and existing regional Wares",
+        "Read-only building click, room click/ Escape returns with exact paused checkpoint",
+        "Worker presence matches actual paused activity; occupied crafts shown from simulated working snapshots",
+        "Exact checkpoint reload",
+        "Broken road stops both earnings and Wares and leaves venue empty",
+        "Both occupied craft rooms show their actual employee",
+        "Inn shows one actual worker and three actual social visitors",
+        "Farm shed and occupied Mineral Works",
+        "Three stable home furnishing variants in each mode",
+        "Narrow native-scale Inn and return",
+        "No page errors or failing HTTP asset responses"
+      ]
+    },
+    "retries": [
+      "The first new production test assumed two Wares during the first short work period; its expectation was corrected for real society output, and separate per-artisan/per-mode production cases were added.",
+      "The old local server was offline; a new loopback-only server was started on the same37612port.",
+      "A fixture regeneration hit /tmp disk quota; repeating with TMPDIR=/var/tmp/roag-round2-tools-tmp passed.",
+      "The build fixture was corrected to start paused for exact charge checks.",
+      "An initial Creative occupied-room assertion raced the end of a shift. Final checks compare the actual paused attendance and separately verify occupied rooms reached through simulation."
+    ],
+    "diff": "git diff --check passed; no README edits; prior uncommitted work retained",
+    "reproduction": [
+      "make settlement-build FLUTTER_BIN=/absolute/path/to/flutter",
+      "python3 -B apps/settlement/tool/serve.py --port 37612 --base-path /roag/settlement/ --build-dir apps/settlement/build/site/settlement",
+      "From apps/settlement: TMPDIR=/var/tmp/roag-round2-tools-tmp flutter test --no-pub tool/round2_crafts_fixture.dart",
+      "From apps/settlement: NODE_PATH=/path/to/playwright/node_modules node tool/round2_crafts_browser.cjs Survival Creative"
+    ]
+  },
+  "audit": {
+    "catalogue_records": 11887,
+    "catalogue_schema": 5,
+    "excluded_blank_guide_annotation": 4772,
+    "occupied_by_pack": {
+      "godot-node-icons": {
+        "bound_source": 4,
+        "silhouette_matches_bound": 16,
+        "unbound": 633
+      },
+      "input-prompts": {
+        "unbound": 786
+      },
+      "urizen": {
+        "bound_source": 164,
+        "exact_pixels_already_bound": 5,
+        "silhouette_matches_bound": 14,
+        "unbound": 5493
+      }
+    },
+    "occupied_by_status": {
+      "bound_source": 168,
+      "exact_pixels_already_bound": 5,
+      "silhouette_matches_bound": 30,
+      "unbound": 6912
+    },
+    "occupied_records": 7115,
+    "settlement_source_crops": 168
+  },
+  "limitations": [
+    "59 selected sprites remain in the next three planned slices; no claim that all91 are implemented",
+    "Interiors are read-only venue projections; no editable furnishings, indoor walking or extra household members",
+    "Crafts reuse existing Crafted Wares rather than new inventory chains; balance needs human pacing playtests",
+    "Safari, Firefox, touch and audible playback were not verified by these Chromium desktop checks",
+    "No public deployment or commit made"
+  ],
+  "artifacts": "/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-crafts",
+  "previewSha256": {
+    "Creative-built-carpenter-room.png": "b2f3761d6b0ae3dd8e489eda3ca2302b6d54ce836f9f82eecbcea1e7a4dd8ff8",
+    "Creative-built-weaver-room.png": "b7eca2f46337c4a96f98736919689ebb44e4768d3ae1be611f0a49a944ee49f6",
+    "Creative-craft-street.png": "4406151aba8949edb219f8b1a12731e601b6afd28be71f20cc40ad5eee315225",
+    "Creative-disconnected-weaver.png": "acfdc1b544a119676f8eb2764945ce5aba77465b7982556abb2ebd79d8ec7f9d",
+    "Creative-farm-shed.png": "22f5b8c5cbd7280a17e818ef00ae0d9c75f54b126a7f9625712cf54d1ae41129",
+    "Creative-home-layout-1.png": "198d1efd09dee1d41570924425f3eec264c5909c124a591cceb43db976088049",
+    "Creative-home-layout-2.png": "6a86ccb4c7806140ccfba5acb19fede9a849686bf7d9a03ab7fc140403b34d42",
+    "Creative-home-layout-3.png": "5d6a725ed6aea2d1fd0bbac32edb0e2805d3f831cdda4347758d5f8424b47399",
+    "Creative-live-carpenter.png": "b7359029f1843b9df937aace436a5b77594d24cef9c92132d897fd1dd7ebf16a",
+    "Creative-live-inn.png": "b1386e3a7dad29976a76d275d6824d92e4d521924347ffc7b36c73f25633e19b",
+    "Creative-live-weaver.png": "c822e04e3560bfd9f4d97b2751b455b9fd30a2e5e056c1669075e33a551fa241",
+    "Creative-lively-street.png": "de00c0f3f0601d73967fc88dd5e593fc32b17c42e5b323e955352ac647a00102",
+    "Creative-mineral-works.png": "d7a137788e5c579e3eee8af1295b763616a75a66874db622f3e7176a33b8a5ef",
+    "Creative-narrow-inn.png": "e2b9a2414112dde295c5098dbcf6569222599a9afe1d39a7f3a59436dda7e24f",
+    "Survival-built-carpenter-room.png": "58c0481abefec18013c29c0ec9332fc052bb55be66a40b693a47294e769e5dc7",
+    "Survival-built-weaver-room.png": "0cd880801657033d48ca6d3ec43e6126e2704b5bb341658d5df68be5cdf3fe57",
+    "Survival-craft-street.png": "54618fc218a57a688af0f1740d759723305cb5ff43f56c79ad219b97a068cecf",
+    "Survival-disconnected-weaver.png": "eca6ef56f3c92a2b5b1642366e222d4a1a174730b14731a645af201651808540",
+    "Survival-farm-shed.png": "072520b1e25e2856a100288b0437b2fd22a9a99b10dabb269e804babeb263fd1",
+    "Survival-home-layout-1.png": "76195e1ce41f00456d87efc627f9a09cd485f75eb89ddddf7d4338e423acc929",
+    "Survival-home-layout-2.png": "600d1e974bdb59ffe2fa8fd31a2f6f2bbd02c0906351d4ede46121f8461c298a",
+    "Survival-home-layout-3.png": "fa179aed268fbf9e4ef7204c5a3a3595be61974f42d4c813de44463c4dc2851b",
+    "Survival-live-carpenter.png": "dc20413e6baae27fe6903318e438ce914dda30102d25d15b6214a1e6919b4e42",
+    "Survival-live-inn.png": "61e45f9e17c49b4163e4259e6bc20b5158211576f42c25531fd0de104e1c8812",
+    "Survival-live-weaver.png": "8186d1717fc49be6d835ace85a50697c8bdf20cb9fc861d038d5342621fc90f8",
+    "Survival-lively-street.png": "6313bee34a6826f67de81d95af83df9fe514df5bd64cb69204ce9822a8dceaa8",
+    "Survival-mineral-works.png": "afaf58f1c43fe001bcf1b1b811f2b52410a042a844d4a70ff66ba01aff95351c",
+    "Survival-narrow-inn.png": "3f5aa83a9b4f079b934e536934b67a22ee1f8e07f5b60946021a1835c0582445",
+    "crafts-and-shared-inn.png": "3ffd5b13ce8e51908ab009bb144483b67b84ef7f1e516fa8679794e2634b3075"
+  },
+  "bundleSha256": "4d3343b2a2bcb917ae974412a1a1d1c610b9e3f95c4cd6c018b683e49adc392c"
+}

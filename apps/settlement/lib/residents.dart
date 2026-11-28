@@ -33,12 +33,43 @@ enum Activity {
   disturbing,
 }
 
+extension ActivityDescription on Activity {
+  String get label => switch (this) {
+    Activity.responseTravel => 'Responding along the roads',
+    Activity.responding => 'At the incident, helping',
+    Activity.shelterTravel => 'Walking to safety',
+    Activity.sheltering => 'Temporarily sheltered',
+    Activity.emergencyWaiting => 'Waiting safely for access',
+    Activity.incidentTravel => 'Approaching the Farm',
+    Activity.disturbing => 'Eating crops',
+    Activity.fleeing => 'Following a safe road',
+    Activity.pending => 'Moving in soon',
+    Activity.arriving => 'Arriving',
+    Activity.workTravel => 'Walking to work',
+    Activity.working => 'Working',
+    Activity.socialTravel => 'Walking to a social visit',
+    Activity.socialising => 'Socialising',
+    Activity.socialWaiting => 'Waiting for a visitor space or service',
+    Activity.gatheringTravel => 'Joining the gathering',
+    Activity.gathering => 'At the gathering',
+    Activity.resting => 'Resting',
+    Activity.visiting => 'Visiting another household',
+    Activity.returning => 'Returning home',
+    Activity.waiting => 'Waiting for a path',
+    Activity.settling => 'Stepping off a removed path',
+    _ => 'At home',
+  };
+}
+
 class Resident {
   String? safetyRole, safetyTarget, safetyIncident, dutyBuilding;
   double dutyAt = -10000, responseSince = -1, exposureUntil = -1;
   bool sheltered = false;
   PeopleKind peopleKind = PeopleKind.human;
-  double visitorBenefitUntil = -1;
+  double visitorBenefitUntil = -1,
+      natureBenefitUntil = -1,
+      heritageBenefitUntil = -1;
+  int heritageStrength = 0;
   final String homeId;
   bool active = true;
   int palette = 0;
@@ -69,6 +100,7 @@ class Resident {
   double timer = 0, flash = 0, age = 0;
   int trips = 0;
   String? destination;
+  String? ferryRide;
   bool replanAfterEdge = false;
   bool arrived = false;
   Cell? settleTarget;
@@ -85,8 +117,10 @@ class Resident {
       : message == Reason.offWork && activity != Activity.workTravel
       ? Reason.none
       : message;
-  bool get visible => active && activity != Activity.pending;
-  bool get moving => route.isNotEmpty || activity == Activity.settling;
+  bool get visible =>
+      active && activity != Activity.pending && ferryRide == null;
+  bool get moving =>
+      ferryRide != null || route.isNotEmpty || activity == Activity.settling;
   double facing = 1;
 }
 
@@ -169,6 +203,11 @@ class Residents {
       people[entry.key] = r;
     }
     for (final r in people.values) {
+      if (r.ferryRide != null) {
+        if (r.route.length > 1) r.route.removeRange(1, r.route.length);
+        r.replanAfterEdge = true;
+        continue;
+      }
       if (r.activity == Activity.pending) continue;
       if (r.destination != null &&
           !homes.containsKey(r.destination) &&
@@ -312,7 +351,7 @@ class Residents {
         if (r.timer <= 0 &&
             target != null &&
             (arrivalAvailable?.call() ?? true)) {
-          r.cell = world.arrival;
+          r.cell = world.arrivalFor(home!);
           r.x = r.cell.x + .5;
           r.y = r.cell.y + .5;
           plan(r);

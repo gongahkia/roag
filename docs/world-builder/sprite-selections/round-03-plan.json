@@ -1,0 +1,2693 @@
+{
+  "round": 3,
+  "acceptedCount": 146,
+  "implementedCount": 67,
+  "sprites": [
+    {
+      "id": "urizen-onebit-r14-c003",
+      "name": "Mouse",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        40,
+        183,
+        12,
+        12
+      ],
+      "group": "Wildlife & water life",
+      "idea": "Proposal: small wildlife near stores and gardens; identity supplied by the owner.",
+      "status": "implemented",
+      "identityConfidence": "owner-confirmed (2026-11-23)",
+      "rgbaSha256": "39ef91d8377daa36f5b4681334d0aff39ad0db436aedea7bf621bbb0204dffae",
+      "slice": "living-landscape",
+      "binding": "habitat-mouse",
+      "batch": 2,
+      "use": "Connected Plant Nursery; nature observation on a completed visit."
+    },
+    {
+      "id": "urizen-onebit-r14-c015",
+      "name": "Dolphin / fish",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        196,
+        183,
+        12,
+        12
+      ],
+      "group": "Wildlife & water life",
+      "idea": "Proposal: aquatic wildlife using real connected water; identity supplied by the owner.",
+      "status": "implemented",
+      "identityConfidence": "owner-confirmed (2026-11-23); species intentionally open",
+      "rgbaSha256": "623f5a409ae08770ded920897595a459b3b36aaf3c7b3dc3112e64816c882acd",
+      "slice": "living-landscape",
+      "binding": "habitat-dolphin-fish",
+      "batch": 2,
+      "use": "Working Duck Pond near connected Plant Nursery and three water cells; stable aquatic form."
+    },
+    {
+      "id": "urizen-onebit-r16-c005",
+      "name": "Turkey",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        209,
+        12,
+        12
+      ],
+      "group": "Wildlife & water life",
+      "idea": "Proposal: a distinct husbandry flock with keeper work and accounted food output.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "0be418170dd26675e00ffd79bf0635f61f28d0b8013686bf1690f81f88917b7d",
+      "slice": "living-landscape",
+      "binding": "habitat-turkey",
+      "batch": 2,
+      "use": "Working Chicken Coop near connected Wildflower Bed; no additional invented production."
+    },
+    {
+      "id": "urizen-onebit-r00-c105",
+      "name": "Resident carrying a hammer",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1366,
+        1,
+        12,
+        12
+      ],
+      "group": "Residents visibly at work",
+      "idea": "Proposal: carpenter work pose for the same resident, preserving their identity.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "1cb8aca3c18e82c2c0195a9ea4043a40dd75fee410c783f7d4d56f9083ba1df1",
+      "slice": "resident-work-tools",
+      "batch": 3,
+      "binding": "work-hammer-cream",
+      "use": "Hammer stance for physically working plain-v1 residents; identity, palette, simulation and saves unchanged."
+    },
+    {
+      "id": "urizen-onebit-r00-c106",
+      "name": "Resident carrying a pick",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1379,
+        1,
+        12,
+        12
+      ],
+      "group": "Residents visibly at work",
+      "idea": "Proposal: mineral-worker pose tied to an actual assigned job.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "9e002c679edb90a5b5d2483368d9ac45f091caef85f22126c6a2e2bf6afc970b",
+      "slice": "resident-work-tools",
+      "batch": 3,
+      "binding": "work-pick-cream",
+      "use": "Pick stance for physically working plain-v1 residents; identity, palette, simulation and saves unchanged."
+    },
+    {
+      "id": "urizen-onebit-r00-c107",
+      "name": "White angular-headed humanoid: short blade-shaped tool",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1392,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "e0e670e2f1ba6a6bff1352fa98ca317772930972e768be134908d234a5ff645c",
+      "slice": "craft-stalls",
+      "batch": 4,
+      "binding": "work-blade-cream",
+      "use": "Working craft stall exterior, native interior fitting or leatherworker short-blade stance; existing Crafted Wares accounting, no separate raw-material inventory."
+    },
+    {
+      "id": "urizen-onebit-r00-c108",
+      "name": "White angular-headed humanoid: pole-shaped implement",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1405,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "a97ff4a87c94b7fdb297bf1e8291de11d49e6c4c2df40c416388dd4edc3f45d7",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c114",
+      "name": "Resident carrying a short tool",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1483,
+        1,
+        12,
+        12
+      ],
+      "group": "Residents visibly at work",
+      "idea": "Proposal: a craft-work pose tied to current activity; tool identity tentative.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "5f4f332cce338a019c8831b7ffe0746fe595dba3ed48762ea7083629f14b77b3",
+      "slice": "resident-work-tools",
+      "batch": 3,
+      "binding": "work-short-tool-cream",
+      "use": "Small hand tool stance for physically working plain-v1 residents; identity, palette, simulation and saves unchanged."
+    },
+    {
+      "id": "urizen-onebit-r00-c109",
+      "name": "Resident carrying a spade",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1418,
+        1,
+        12,
+        12
+      ],
+      "group": "Residents visibly at work",
+      "idea": "Proposal: a gardener or construction pose during real work.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "46a6d7415b27ab7f4201a50dac978f58bbd01223d468ed0fd49b6e4c29c5b887",
+      "slice": "resident-work-tools",
+      "batch": 3,
+      "binding": "work-spade-cream",
+      "use": "Spade stance for physically working plain-v1 residents; identity, palette, simulation and saves unchanged."
+    },
+    {
+      "id": "urizen-onebit-r00-c113",
+      "name": "Resident carrying a rectangular prop",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1470,
+        1,
+        12,
+        12
+      ],
+      "group": "Residents visibly at work",
+      "idea": "Proposal: water-carrying work pose if the prop is approved as a bucket.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "aada5e8d10baf20f83b958808f9a4c77b03e94d7a57e13596b30b0b7246e7cfd",
+      "slice": "resident-work-tools",
+      "batch": 3,
+      "binding": "work-container-cream",
+      "use": "Work container stance for physically working plain-v1 residents; identity, palette, simulation and saves unchanged."
+    },
+    {
+      "id": "urizen-onebit-r00-c112",
+      "name": "Resident carrying a vessel",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1457,
+        1,
+        12,
+        12
+      ],
+      "group": "Residents visibly at work",
+      "idea": "Proposal: kitchen or inn work pose for an existing resident.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "e69abda3c1d47ce20221000aa194792e6692af2900db16772ab09031e45d2bbf",
+      "slice": "resident-work-tools",
+      "batch": 3,
+      "binding": "work-vessel-cream",
+      "use": "Work vessel stance for physically working plain-v1 residents; identity, palette, simulation and saves unchanged."
+    },
+    {
+      "id": "urizen-onebit-r00-c111",
+      "name": "Resident carrying a forked tool",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1444,
+        1,
+        12,
+        12
+      ],
+      "group": "Residents visibly at work",
+      "idea": "Proposal: farming or fodder work pose; exact tool identity is tentative.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "a43a074a9bb36b7e0703b9c12431c3765de7f1244c0a0f485e9124f89bafce29",
+      "slice": "resident-work-tools",
+      "batch": 3,
+      "binding": "work-fork-cream",
+      "use": "Forked tool stance for physically working plain-v1 residents; identity, palette, simulation and saves unchanged."
+    },
+    {
+      "id": "urizen-onebit-r00-c110",
+      "name": "Resident carrying a broom",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1431,
+        1,
+        12,
+        12
+      ],
+      "group": "Residents visibly at work",
+      "idea": "Proposal: upkeep work visible in a staffed shared venue.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "0d4967ad842ff46a047a9e92122d58b3f39af2bf427e71f3612e6fbaf9aa0ba7",
+      "slice": "resident-work-tools",
+      "batch": 3,
+      "binding": "work-broom-cream",
+      "use": "Broom stance for physically working plain-v1 residents; identity, palette, simulation and saves unchanged."
+    },
+    {
+      "id": "urizen-onebit-r00-c115",
+      "name": "White angular-headed humanoid: small upright implement",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1496,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "0efb73b5cc0e0e993861e5ddf96bc4d0fa2c18525aa2c2132f6e421befe25473",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c116",
+      "name": "White angular-headed humanoid: broad rounded tool",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1509,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "32ac5386c10834dcc3f8f5a06c07ccc343f7940bd082b51643d51e2e0a640888",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c117",
+      "name": "Resident carrying an axe",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1522,
+        1,
+        12,
+        12
+      ],
+      "group": "Residents visibly at work",
+      "idea": "Proposal: wood-working pose for the same resident during productive work.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "4adf05dfa9f4786c4a1a75b377d1e86fcf2633941b7395bb000b21f4d1592b4a",
+      "slice": "resident-work-tools",
+      "batch": 3,
+      "binding": "work-axe-cream",
+      "use": "Axe stance for physically working plain-v1 residents; identity, palette, simulation and saves unchanged."
+    },
+    {
+      "id": "urizen-onebit-r00-c118",
+      "name": "Resident carrying a fishing rod",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1535,
+        1,
+        12,
+        12
+      ],
+      "group": "Residents visibly at work",
+      "idea": "Proposal: fishing pose while an existing fisher is at a valid water workplace.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "0405e60748bfb486f5491c1ff0380db21c9654fbd67763370e474edb884161f5",
+      "slice": "resident-work-tools",
+      "batch": 3,
+      "binding": "work-rod-cream",
+      "use": "Fishing rod stance for physically working plain-v1 residents; identity, palette, simulation and saves unchanged."
+    },
+    {
+      "id": "urizen-onebit-r00-c119",
+      "name": "White angular-headed humanoid: curved bow-shaped object",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1548,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "28a7aec654241f11510f09e0195d93bf42af7922664c01043a4ad3241182d6d6",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c124",
+      "name": "White angular-headed humanoid: round outlined object",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1613,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "b63731d48c4c6323699b2263c5bba57e73959f382b7df79b670d637153fa765a",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c123",
+      "name": "White angular-headed humanoid: broad upright rectangle",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1600,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "960104d09a329b5158e99ea869e0bbbb46ad01d8a7cbfae6117137e5aa64fbf1",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c122",
+      "name": "White angular-headed humanoid: long upright implement",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1587,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "889ef96dd5a0874bf6e55c4175daffdd95f51cfd868b75d4be392f3d736fa34d",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c121",
+      "name": "White angular-headed humanoid: small T-shaped tool",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1574,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "0d89c358c50a7b3a501b959d8d95d31f3b89e87b655bb99dadb4bf46ea77cd82",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c120",
+      "name": "White angular-headed humanoid: bent compact implement",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1561,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "eb4b1cf10f563999db3ddce025cedb3fba3191eb8842fab0ef6239d47b077ec7",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c125",
+      "name": "White angular-headed humanoid: raised curved tool",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1626,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "a5ceeeecf0abef964cf01b1744b64dcfec496ca965a4d3eaa674273755513e82",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c126",
+      "name": "White angular-headed humanoid: long horizontal implement",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1639,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "afaef0d36b2b15202635efe301f58bf0b2294cfb6cdbfb3fd5af2d74d956210e",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c127",
+      "name": "White angular-headed humanoid: crooked diagonal implement",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1652,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "afdea77cc30fc8be1585363b7c6c05e19c16f71d61f5dd42277e60169390aae6",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c128",
+      "name": "White angular-headed humanoid: low broad object",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1665,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "c3d9c7905a19ec74449e17640576bb87203038f1df8d2ba4490e78a74ee61fab",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c129",
+      "name": "White angular-headed humanoid: short upright rectangular object",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1678,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "bc227abc692066ba6de4ad0ba52d7a13bc3e5490fa2008c9d61c937be5badab2",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c134",
+      "name": "White angular-headed humanoid: raised crossbar",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1743,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "bfabcb393e1c694a7747ed0d24a2e65db326a512b34ed4e9f076186eb534b24e",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c133",
+      "name": "White angular-headed humanoid: small cross-shaped implement",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1730,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "9712af1bef6b290ccf89c07fb15ab1432e40c2fc2028dcac94b9ad717e91744b",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c132",
+      "name": "White angular-headed humanoid: branched small implement",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1717,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "a6fedec6ca17bb4bb109b1d365cdf24e3ee73e512d97ff28075ec07f6db6b40e",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c131",
+      "name": "White angular-headed humanoid: curved hand tool",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1704,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "9f9ab905e56f7f2a234b21e61bcaa1b4d04b347ab5e5bcf92843aa24dff91f4e",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c130",
+      "name": "White angular-headed humanoid: large rectangular object",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1691,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "015e858a85727a90c955df56f6149f436a3155e2a6a27165c2bd8a0b095e89ad",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c135",
+      "name": "White angular-headed humanoid: long sloping implement",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1756,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "9a89403c277e2a5996856f585f975be48e6eadbb04873907e25d811a62385134",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c136",
+      "name": "White angular-headed humanoid: broad branched implement",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1769,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "e5401622b8906a3b941ae85d1b0574cd48b62c70e15f5f0ef2124a03aa49c076",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c137",
+      "name": "White angular-headed humanoid: forked upright implement",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1782,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "e1a4975c7f78554dd2fdb2a003f238574bc60669b43f3107b6a82d365c9d073c",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c138",
+      "name": "White angular-headed humanoid: outlined rectangular frame",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1795,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "a017f57cdd2b49b5d04be2a7da849d3168c3f47b5a4505aad09177f3b17ecad8",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c139",
+      "name": "White angular-headed humanoid: large low vessel",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1808,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "6832637b6831b6e0f41f121935ce75937fc99971ba1327072121617ba2f3dcd3",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c144",
+      "name": "White angular-headed humanoid: raised hook-like tool",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1873,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "12d90c3d27c4504e7c15e3090434ee5cf52317ee5c353951006f975f112e06df",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c143",
+      "name": "White angular-headed humanoid: raised U-ended staff",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1860,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "f7b4b1a2ef3d53e0496d645bf13a8b7f9f709e9035c239bfc95b1d1eab396c5e",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c148",
+      "name": "White angular-headed humanoid: dotted diagonal implement",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1925,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "5eae3480dc97b43bdb5fed6d6f7181bba741593fc830cb34b222e1c31d0fadd4",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c149",
+      "name": "White angular-headed humanoid: short angled shaft",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1938,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "a0a713dce3c9a5c5d14d3f4044a4c873e223a27d17198133ced2e4d930b7196b",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c147",
+      "name": "White angular-headed humanoid: raised rectangular slab",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1912,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "70f723b0bbc6ebcd3a8743f55e68d45f5328eda1c408dc5d5266f00420384573",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c142",
+      "name": "White angular-headed humanoid: lowered compact stance",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1847,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "17e58a2d2d842572297e32c7c0a8da836c9006688f307ccfbfaa5979fa927eed",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c141",
+      "name": "White angular-headed humanoid: sloping narrow shaft",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1834,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "fc060c58e4978259e0e74f2e5134e918cca0b9b6926ac841ed98010aad0066c6",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c146",
+      "name": "White angular-headed humanoid: tall branching shaft",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1899,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "0916bb0df5f0d82e9c0b616e94ae009c0b12ba93107f29a0ec58438326fc527c",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c145",
+      "name": "White angular-headed humanoid: branching head-height object",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1886,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "bd79791b8cec972d02ddd73cd66be33934476057b7e64229f59b2541041a59fb",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c140",
+      "name": "White angular-headed humanoid: wide upper-body object",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1821,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "1478d1c6a11cbf6843dfe16f0bf7d09d2f205a6413d16e24d8ef80f29c0aecaa",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c150",
+      "name": "White angular-headed humanoid: long diagonal blade",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1951,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "0fb0066600bb85c33ace6d70866edb5d3ae70f54898e79cd77e0fb6a67b52e49",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c151",
+      "name": "White angular-headed humanoid: raised curved shaft",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1964,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "28c1a9926d89ac8e01894b3d51749e52735f5f44a88ec7f2cb22eefd81637ede",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c155",
+      "name": "White angular-headed humanoid: large rounded shield",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        2016,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "b32df8c9266d2ad8f04a6ea6ae7f229ce3b0576525d774807c5fb8b556c07c9f",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c156",
+      "name": "White angular-headed humanoid: curved outlined shield",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        2029,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "7360800e011ed5f901b38bb55233bb56847af66fd23b3a8abd1117192cd05495",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c161",
+      "name": "White angular-headed humanoid: raised slender blade",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        2094,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "fac46017fd246c89d1ff2dd66a8e443b834c0d311831e4342da17b196c713651",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c160",
+      "name": "White angular-headed humanoid: large fan-shaped object",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        2081,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "3217aa011d215fdb58accb52ecf4d36b64f3aea9bd3aa072ce9bf4b741bb5cdf",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c164",
+      "name": "White angular-headed humanoid: raised short cross tool",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        2133,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "663978f70a2b31de54c2ad73095edec2e3f0fa7fcc231470413e8606ebf3993c",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c163",
+      "name": "White angular-headed humanoid: large raised U shape",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        2120,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "e9352bbe4a0f7fb08811a1b928762fae9fe5f41e05a94e798d9d0e2a5229cddc",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c162",
+      "name": "White angular-headed humanoid: small patterned hand object",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        2107,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "93dcd42d31faa46b3ebf3719e9e124e44358f8f81df26b5f3c71a20799e05072",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c157",
+      "name": "White angular-headed humanoid: small hand cross",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        2042,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "ea441f1fb11b40df30f589b2ea56749c8fc2c17e3edd81c7a1086cba00d27413",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c158",
+      "name": "White angular-headed humanoid: short upright hand object",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        2055,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "20114d3c095a0c34e26204a0cb8305745079672121b4cc6fef6cb730c8243e6f",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c152",
+      "name": "White angular-headed humanoid: raised broad-bladed tool",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1977,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "4cd012c27d1ad79ebd1646c507231b00d98d91d14641707f3e238bf965f3ecdf",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c153",
+      "name": "White angular-headed humanoid: tall split-ended implement",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1990,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "0debb8b8c2c2b24e710852f25d2e1a929314573c6a998880117884365de99da6",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c154",
+      "name": "White angular-headed humanoid: small cross-like marks",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        2003,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "11e0f75f67d0e6ad0f8647be9bb9ccb73b9b582c751f6c28953e8e28bf6d4696",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c159",
+      "name": "White angular-headed humanoid: short sloping hand object",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        2068,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "475ad005941227191e4f8fc4d8347b97f8e681e007c81750e4e0fa89abfe814d",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c169",
+      "name": "White angular-headed humanoid: long side staff",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        2198,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "a4337c403ea6ff62a362b55e9fb7476714db680198dc754031bfae6d33f8c5e6",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c168",
+      "name": "White angular-headed humanoid: raised angular head tool",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        2185,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "d81f86776c3ca4f7db28cbab6076a0eb89ce96b6dec1b8a2d6c2e50ced8964ba",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c167",
+      "name": "White angular-headed humanoid: tall curved implement",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        2172,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "ea1dbae681dc056315ec0ced3304fe3a60ffcc4a2b5721570eb21683890ce562",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c166",
+      "name": "White angular-headed humanoid: large rounded spade",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        2159,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "ed0cab7530c4e836149bea2d122ac5687771a058d25405c068c89fb22fbd3534",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r00-c165",
+      "name": "White angular-headed humanoid: shoulder-height short shaft",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        2146,
+        1,
+        12,
+        12
+      ],
+      "group": "People & visitors",
+      "idea": "",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "b2c55c10e869094f842a96621b23a586f488d99667a7ff9c6d477dab1c8d24ad",
+      "slice": "resident-poses"
+    },
+    {
+      "id": "urizen-onebit-r17-c000",
+      "name": "Mushroom",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        222,
+        12,
+        12
+      ],
+      "group": "Food, farming & kitchens",
+      "idea": "Proposal: woodland gathering and a seasonal ingredient in shared meals.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "86f2648b54e771a170896db8e9149a3f7a549853f0a87e34763352332d044036",
+      "slice": "market-produce",
+      "batch": 6,
+      "binding": "produce-mushroom",
+      "use": "Native Market interior provision display on a separate floor cell; authored display, not an inventory or production meter."
+    },
+    {
+      "id": "urizen-onebit-r17-c007",
+      "name": "Cheese",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        92,
+        222,
+        12,
+        12
+      ],
+      "group": "Food, farming & kitchens",
+      "idea": "Proposal: turn dairy output into a distinct kitchen or market product.",
+      "status": "pending",
+      "identityConfidence": "high",
+      "rgbaSha256": "209c40a79fd146aaf519ce4b92da8cb439f32a41eae056ea82f86e5c49c09c34",
+      "slice": "food-crafts-landmarks"
+    },
+    {
+      "id": "urizen-onebit-r17-c001",
+      "name": "Meat",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        14,
+        222,
+        12,
+        12
+      ],
+      "group": "Food, farming & kitchens",
+      "idea": "Proposal: a visible husbandry product and kitchen ingredient with accounted stock.",
+      "status": "pending",
+      "identityConfidence": "high",
+      "rgbaSha256": "d0bca487f4afb9a028aced10fd47374dfc515677cce81ce60d83ef507e679c0b",
+      "slice": "food-crafts-landmarks"
+    },
+    {
+      "id": "urizen-onebit-r17-c008",
+      "name": "Egg",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        105,
+        222,
+        12,
+        12
+      ],
+      "group": "Food, farming & kitchens",
+      "idea": "Proposal: make coop output visible in the pantry and food economy.",
+      "status": "pending",
+      "identityConfidence": "high",
+      "rgbaSha256": "1392ca16696345c79daf2c24e376c84e5ab3fcc2e5a9f3774b285b6042396d89",
+      "slice": "food-crafts-landmarks"
+    },
+    {
+      "id": "urizen-onebit-r17-c002",
+      "name": "Carrot",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        27,
+        222,
+        12,
+        12
+      ],
+      "group": "Food, farming & kitchens",
+      "idea": "Proposal: a root-crop option for gardens and market produce.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "b1e5d24a90029e4ee24f320e03a56f8d269f082249cf0c476661889f16e029e3",
+      "slice": "market-produce",
+      "batch": 6,
+      "binding": "produce-carrot",
+      "use": "Native Market interior provision display on a separate floor cell; authored display, not an inventory or production meter."
+    },
+    {
+      "id": "urizen-onebit-r17-c010",
+      "name": "Pumpkin candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        131,
+        222,
+        12,
+        12
+      ],
+      "group": "Food, farming & kitchens",
+      "idea": "Proposal: a seasonal garden crop with a full-cell harvest display.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "d358d9e524caf217c2df667b79d2723d3746a53748e6145d05b04d9db640b541",
+      "slice": "market-produce",
+      "batch": 6,
+      "binding": "produce-pumpkin",
+      "use": "Native Market interior provision display on a separate floor cell; authored display, not an inventory or production meter."
+    },
+    {
+      "id": "urizen-onebit-r17-c003",
+      "name": "Apple",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        40,
+        222,
+        12,
+        12
+      ],
+      "group": "Food, farming & kitchens",
+      "idea": "Proposal: orchard harvests and a reason to visit productive groves.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "55cec2760783e4d3c2e87383ae7103cd49818998c030fe53e30163f097eeb295",
+      "slice": "market-produce",
+      "batch": 6,
+      "binding": "produce-apple",
+      "use": "Native Market interior provision display on a separate floor cell; authored display, not an inventory or production meter."
+    },
+    {
+      "id": "urizen-onebit-r17-c013",
+      "name": "Acorn candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        170,
+        222,
+        12,
+        12
+      ],
+      "group": "Food, farming & kitchens",
+      "idea": "Proposal: woodland forage and a visible forest resource.",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "5879a74506817c5e739a86b1443b47590ac0eead861c6e57b773da60cf0b85ba",
+      "slice": "food-crafts-landmarks"
+    },
+    {
+      "id": "urizen-onebit-r17-c006",
+      "name": "Cherries",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        79,
+        222,
+        12,
+        12
+      ],
+      "group": "Food, farming & kitchens",
+      "idea": "Proposal: seasonal orchard produce and shared meal variety.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "f01579659a3053df9e736609c113c514b0acb2018065af1c0df99a1ada9a2985",
+      "slice": "market-produce",
+      "batch": 6,
+      "binding": "produce-cherries",
+      "use": "Native Market interior provision display on a separate floor cell; authored display, not an inventory or production meter."
+    },
+    {
+      "id": "urizen-onebit-r17-c017",
+      "name": "Pear candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        222,
+        222,
+        12,
+        12
+      ],
+      "group": "Food, farming & kitchens",
+      "idea": "Proposal: a second orchard crop with different seasonal availability.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "a9142b7e500771e11da2c4be05628e44ed3d42af7883675b50766ebaf0ec1d01",
+      "slice": "market-produce",
+      "batch": 6,
+      "binding": "produce-pear",
+      "use": "Native Market interior provision display on a separate floor cell; authored display, not an inventory or production meter."
+    },
+    {
+      "id": "urizen-onebit-r18-c014",
+      "name": "Shrimp candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        183,
+        235,
+        12,
+        12
+      ],
+      "group": "Food, farming & kitchens",
+      "idea": "Proposal: shallow-water gathering distinct from existing fishing work.",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "20b6367671c9dc166db44ce4806340495848ef25360dfb51633eba9b8fb77ddc",
+      "slice": "food-crafts-landmarks"
+    },
+    {
+      "id": "urizen-onebit-r18-c009",
+      "name": "Cabbage candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        118,
+        235,
+        12,
+        12
+      ],
+      "group": "Food, farming & kitchens",
+      "idea": "Proposal: vegetable plots and kitchen recipes using actual produce.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "ab5530164ab86444e7c492b108eeb3de0a09af3fbb8b2822db4160a7addf173f",
+      "slice": "market-produce",
+      "batch": 6,
+      "binding": "produce-cabbage",
+      "use": "Native Market interior provision display on a separate floor cell; authored display, not an inventory or production meter."
+    },
+    {
+      "id": "urizen-onebit-r17-c024",
+      "name": "Strawberry candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        313,
+        222,
+        12,
+        12
+      ],
+      "group": "Food, farming & kitchens",
+      "idea": "Proposal: small garden harvests and a local market ingredient.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "be50a47ae9954e8c728f91664678ab6980cf2e052a146b1a0152b732a4f06276",
+      "slice": "market-produce",
+      "batch": 6,
+      "binding": "produce-strawberry",
+      "use": "Native Market interior provision display on a separate floor cell; authored display, not an inventory or production meter."
+    },
+    {
+      "id": "urizen-onebit-r17-c019",
+      "name": "Banana candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        248,
+        222,
+        12,
+        12
+      ],
+      "group": "Food, farming & kitchens",
+      "idea": "Proposal: warm-biome produce tied to palm habitats and regional trade.",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "55de60b4c823cbf03676e0701831e63cb531157691d95033b1bd7e98507b784f",
+      "slice": "food-crafts-landmarks"
+    },
+    {
+      "id": "urizen-onebit-r19-c003",
+      "name": "Soup bowl candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        40,
+        248,
+        12,
+        12
+      ],
+      "group": "Food, farming & kitchens",
+      "idea": "Proposal: a basic cooked meal made from gathered and farmed ingredients.",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "519b153d436c11707d3775f8efe48d3bcfea80c8d9ef04e87649060097052039",
+      "slice": "food-crafts-landmarks"
+    },
+    {
+      "id": "urizen-onebit-r18-c015",
+      "name": "Rice bowl candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        196,
+        235,
+        12,
+        12
+      ],
+      "group": "Food, farming & kitchens",
+      "idea": "Proposal: a prepared meal in an inn or communal kitchen.",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "2bb0331705394a930eaaa47f8b3f39490534b11a256fab7ca64b9e2998ec6586",
+      "slice": "food-crafts-landmarks"
+    },
+    {
+      "id": "urizen-onebit-r19-c004",
+      "name": "Stew bowl candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        53,
+        248,
+        12,
+        12
+      ],
+      "group": "Food, farming & kitchens",
+      "idea": "Proposal: a richer communal meal using husbandry and vegetable output.",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "11b321ff5217f40c09dc83f5d10d9043ba2a02515747d5bd3d4f5e3fc7a943a3",
+      "slice": "food-crafts-landmarks"
+    },
+    {
+      "id": "urizen-onebit-r19-c005",
+      "name": "Cookie candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        248,
+        12,
+        12
+      ],
+      "group": "Food, farming & kitchens",
+      "idea": "Proposal: bakery goods for trade and resident leisure visits.",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "6c0e3774826d0505172c65aea26ea0e1eb7537903f1f996dd4f2555c7f2087af",
+      "slice": "food-crafts-landmarks"
+    },
+    {
+      "id": "urizen-onebit-r20-c000",
+      "name": "Milk",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        261,
+        12,
+        12
+      ],
+      "group": "Food, farming & kitchens",
+      "idea": "Proposal: a visible dairy product connecting existing cattle to kitchen work.",
+      "status": "pending",
+      "identityConfidence": "high",
+      "rgbaSha256": "9845dc152ae616a86cd93bf8ebea18d93fea3e471a715992a6c501035e92f69e",
+      "slice": "food-crafts-landmarks"
+    },
+    {
+      "id": "urizen-onebit-r47-c001",
+      "name": "Square awning",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        14,
+        612,
+        12,
+        12
+      ],
+      "group": "Markets, crafts & useful goods",
+      "idea": "Proposal: a covered craft stall with its own service role.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "3e50a7ed327c2ee4b7f9dce388cd98ad35d5fb3c438a00a08d9ac38ff48a7182",
+      "slice": "craft-stalls",
+      "batch": 4,
+      "binding": "stall-pottery",
+      "use": "Working craft stall exterior, native interior fitting or leatherworker short-blade stance; existing Crafted Wares accounting, no separate raw-material inventory."
+    },
+    {
+      "id": "urizen-onebit-r47-c000",
+      "name": "Flat awning",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        612,
+        12,
+        12
+      ],
+      "group": "Markets, crafts & useful goods",
+      "idea": "Proposal: a full-cell market stall frontage for local produce trading.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "3d659e85ee5204271e8946a8042ae567dc3cdcb9f1975079082823beced97ba3",
+      "slice": "craft-stalls",
+      "batch": 4,
+      "binding": "stall-leather",
+      "use": "Working craft stall exterior, native interior fitting or leatherworker short-blade stance; existing Crafted Wares accounting, no separate raw-material inventory."
+    },
+    {
+      "id": "urizen-onebit-r47-c002",
+      "name": "Showcase awning",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        27,
+        612,
+        12,
+        12
+      ],
+      "group": "Markets, crafts & useful goods",
+      "idea": "Proposal: a display stall for crafted wares and visiting traders.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "22508964f6518fc3db3cdbafaa1d1013f1328a94be6704655fd2dc5e7c2232d8",
+      "slice": "craft-stalls",
+      "batch": 4,
+      "binding": "stall-tools",
+      "use": "Working craft stall exterior, native interior fitting or leatherworker short-blade stance; existing Crafted Wares accounting, no separate raw-material inventory."
+    },
+    {
+      "id": "urizen-onebit-r31-c014",
+      "name": "Knife",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        183,
+        404,
+        12,
+        12
+      ],
+      "group": "Markets, crafts & useful goods",
+      "idea": "Proposal: a dedicated kitchen preparation tool on an interior cell.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "1571c43346f837686dade909e657920c9860afec4d66e88d5de348577f666fc8",
+      "slice": "craft-stalls",
+      "batch": 4,
+      "binding": "stall-knife",
+      "use": "Working craft stall exterior, native interior fitting or leatherworker short-blade stance; existing Crafted Wares accounting, no separate raw-material inventory."
+    },
+    {
+      "id": "urizen-onebit-r23-c002",
+      "name": "Stretched hide candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        27,
+        300,
+        12,
+        12
+      ],
+      "group": "Markets, crafts & useful goods",
+      "idea": "Proposal: a tanning stage using actual inputs rather than free output.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "506648ee093d2bc8d60953c148fcbc31d5f2e33968097a78a13da8a8fbdccafb",
+      "slice": "craft-stalls",
+      "batch": 4,
+      "binding": "stall-hide",
+      "use": "Working craft stall exterior, native interior fitting or leatherworker short-blade stance; existing Crafted Wares accounting, no separate raw-material inventory."
+    },
+    {
+      "id": "urizen-onebit-r47-c003",
+      "name": "Urn",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        40,
+        612,
+        12,
+        12
+      ],
+      "group": "Markets, crafts & useful goods",
+      "idea": "Proposal: pottery production and storage in a craft workshop.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "7240d6a234cbb063fa01bbcd50e903d9562792f59b748fbe6237de1c91516d3a",
+      "slice": "craft-stalls",
+      "batch": 4,
+      "binding": "stall-urn",
+      "use": "Working craft stall exterior, native interior fitting or leatherworker short-blade stance; existing Crafted Wares accounting, no separate raw-material inventory."
+    },
+    {
+      "id": "urizen-onebit-r47-c007",
+      "name": "Bucket",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        92,
+        612,
+        12,
+        12
+      ],
+      "group": "Markets, crafts & useful goods",
+      "idea": "Proposal: water-carrying equipment for gardens and workshop interiors.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "a69d965c92897d3d8cebcdfb4342eb07bcd1e0480ec95dd59a0b9cd6b2216003",
+      "slice": "craft-stalls",
+      "batch": 4,
+      "binding": "stall-bucket",
+      "use": "Working craft stall exterior, native interior fitting or leatherworker short-blade stance; existing Crafted Wares accounting, no separate raw-material inventory."
+    },
+    {
+      "id": "urizen-onebit-r47-c004",
+      "name": "Pot",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        53,
+        612,
+        12,
+        12
+      ],
+      "group": "Markets, crafts & useful goods",
+      "idea": "Proposal: pottery as a useful kitchen good and tradable ware.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "810d9364cbf42539df1909ac986cab601844f4c6a959dfc8cea28b41fc4eb021",
+      "slice": "craft-stalls",
+      "batch": 4,
+      "binding": "stall-pot",
+      "use": "Working craft stall exterior, native interior fitting or leatherworker short-blade stance; existing Crafted Wares accounting, no separate raw-material inventory."
+    },
+    {
+      "id": "urizen-onebit-r35-c016",
+      "name": "Furnished table candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        209,
+        456,
+        12,
+        12
+      ],
+      "group": "Homes, storage & shared rooms",
+      "idea": "Proposal: a shared meal setting tied to actual venue attendance.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "6b45dbb579947c317611e3ae949d0a4f8ef53ce7624a2f9aa6b520e1021efd32",
+      "slice": "shared-interiors",
+      "binding": "round3-furnished-table",
+      "venue": "musicHall"
+    },
+    {
+      "id": "urizen-onebit-r35-c018",
+      "name": "Small table candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        235,
+        456,
+        12,
+        12
+      ],
+      "group": "Homes, storage & shared rooms",
+      "idea": "Proposal: compact furnishings for the existing native-cell interiors.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "be12cbe23b013205d14324b2c63ddc072db65b40d43b6afb5a0801ebb82883b7",
+      "slice": "shared-interiors",
+      "binding": "round3-small-table",
+      "venue": "readingRoom"
+    },
+    {
+      "id": "urizen-onebit-r36-c014",
+      "name": "Padded chair candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        183,
+        469,
+        12,
+        12
+      ],
+      "group": "Homes, storage & shared rooms",
+      "idea": "Proposal: seating variety in homes and inns without changing capacity.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "60b8a2caedad93aa40a74e94fa01b0527d83dda972507a91909d4aab7c824fe6",
+      "slice": "shared-interiors",
+      "binding": "round3-padded-chair",
+      "venue": "readingRoom"
+    },
+    {
+      "id": "urizen-onebit-r36-c015",
+      "name": "Stepped-back chair candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        196,
+        469,
+        12,
+        12
+      ],
+      "group": "Homes, storage & shared rooms",
+      "idea": "Proposal: another distinct home or civic-room chair style.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "b13eedafd8bbe3507a343a487347963445ee621ee369c31c1882eae92fb54094",
+      "slice": "shared-interiors",
+      "binding": "round3-stepped-back-chair",
+      "venue": "readingRoom"
+    },
+    {
+      "id": "urizen-onebit-r19-c027",
+      "name": "Open chest",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        352,
+        248,
+        12,
+        12
+      ],
+      "group": "Homes, storage & shared rooms",
+      "idea": "Proposal: an interior storage display reflecting whether goods are present.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "54d134b6125888bec999b4f342d67c4368b79efa6abe78a17f307d503f837974",
+      "slice": "shared-interiors",
+      "binding": "round3-open-chest",
+      "venue": "market"
+    },
+    {
+      "id": "urizen-onebit-r19-c028",
+      "name": "Full chest",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        365,
+        248,
+        12,
+        12
+      ],
+      "group": "Homes, storage & shared rooms",
+      "idea": "Proposal: a stocked counterpart to an empty storage chest.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "269c28162dbe9115132823d33f555887f4aed3db4bab04ff70631e4eb3580db5",
+      "slice": "shared-interiors",
+      "binding": "round3-full-chest",
+      "venue": "market"
+    },
+    {
+      "id": "urizen-onebit-r21-c000",
+      "name": "Mug",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        274,
+        12,
+        12
+      ],
+      "group": "Homes, storage & shared rooms",
+      "idea": "Proposal: tavern and household tableware at full interior-cell scale.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "a9a2033c89595a437056ec39c88740db87b0a0911114caf7dd7294c6dab9f2d0",
+      "slice": "shared-interiors",
+      "binding": "round3-mug",
+      "venue": "market"
+    },
+    {
+      "id": "urizen-onebit-r21-c001",
+      "name": "Bowl",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        14,
+        274,
+        12,
+        12
+      ],
+      "group": "Homes, storage & shared rooms",
+      "idea": "Proposal: shared kitchen and home table settings.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "83010ef5284e27cb8b062cc480f89b6b331cdb50897fcba3792898a65f4ee3d7",
+      "slice": "shared-interiors",
+      "binding": "round3-bowl",
+      "venue": "market"
+    },
+    {
+      "id": "urizen-onebit-r21-c002",
+      "name": "Bottle",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        27,
+        274,
+        12,
+        12
+      ],
+      "group": "Homes, storage & shared rooms",
+      "idea": "Proposal: inn drinks or bottled craft goods with an explicit source.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "f9181bb892f6850e4feaf0cdb98ec67504905918346e154c5eff9828f41249c0",
+      "slice": "shared-interiors",
+      "binding": "round3-bottle",
+      "venue": "market"
+    },
+    {
+      "id": "urizen-onebit-r21-c005",
+      "name": "Fork",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        274,
+        12,
+        12
+      ],
+      "group": "Homes, storage & shared rooms",
+      "idea": "Proposal: tableware for meal layouts and a small metalworking good.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "cb4fe9db494337dec615b0e102492efc8a386dd8f41b3a327b2a8e2eabd0bbfe",
+      "slice": "shared-interiors",
+      "binding": "round3-fork",
+      "venue": "musicHall"
+    },
+    {
+      "id": "urizen-onebit-r21-c007",
+      "name": "Plate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        92,
+        274,
+        12,
+        12
+      ],
+      "group": "Homes, storage & shared rooms",
+      "idea": "Proposal: place settings in shared meals and furnished homes.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "727c15db43442e65bdef39d2e2acf4c0cc881e8ad86001cd228dd75f507ed57c",
+      "slice": "shared-interiors",
+      "binding": "round3-plate",
+      "venue": "musicHall"
+    },
+    {
+      "id": "urizen-onebit-r21-c013",
+      "name": "Teapot candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        170,
+        274,
+        12,
+        12
+      ],
+      "group": "Homes, storage & shared rooms",
+      "idea": "Proposal: a tea gathering activity with actual visitors and ingredients.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "c6d375e67dd8f16af306fe4e072fcf138101b3fba002614a41171e07209b56ae",
+      "slice": "shared-interiors",
+      "binding": "round3-teapot",
+      "venue": "market"
+    },
+    {
+      "id": "urizen-onebit-r21-c016",
+      "name": "Cooking pot candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        209,
+        274,
+        12,
+        12
+      ],
+      "group": "Homes, storage & shared rooms",
+      "idea": "Proposal: a communal kitchen workstation shown on its own cell.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "b5a24b8b8b5331829e1055af1ccadb133f64ca0d11f54016231455112269dea3",
+      "slice": "shared-interiors",
+      "binding": "round3-cooking-pot",
+      "venue": "market"
+    },
+    {
+      "id": "urizen-onebit-r14-c026",
+      "name": "Scroll",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        339,
+        183,
+        12,
+        12
+      ],
+      "group": "Music, learning & community",
+      "idea": "Proposal: a civic record, discovery note or archive research object.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "f66c2bd95441a9cd2868cca5af7f903585e34de8d13ee60b02cdb7eba326cd43",
+      "slice": "shared-interiors",
+      "binding": "round3-scroll",
+      "venue": "readingRoom"
+    },
+    {
+      "id": "urizen-onebit-r14-c027",
+      "name": "Written scroll",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        352,
+        183,
+        12,
+        12
+      ],
+      "group": "Music, learning & community",
+      "idea": "Proposal: a readable local record tied to real construction or village history.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "e17b23590bf784186a82d812a09422edf26a80f4f71359339e931f20bced9ddb",
+      "slice": "shared-interiors",
+      "binding": "round3-written-scroll",
+      "venue": "readingRoom"
+    },
+    {
+      "id": "urizen-onebit-r31-c016",
+      "name": "Guitar",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        209,
+        404,
+        12,
+        12
+      ],
+      "group": "Music, learning & community",
+      "idea": "Proposal: a musician performance at an inn or civic gathering.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "7078043b9990c798169bc87d1681f391db302fb8137d340a40b9b66b4610c9d7",
+      "slice": "shared-interiors",
+      "binding": "round3-guitar",
+      "venue": "musicHall"
+    },
+    {
+      "id": "urizen-onebit-r31-c018",
+      "name": "Balalaika",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        235,
+        404,
+        12,
+        12
+      ],
+      "group": "Music, learning & community",
+      "idea": "Proposal: another instrument for community performances and visiting musicians.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "240c6b3cbd5b2107e44a23c4b6d944f39aac8bca8d9862482afa1f1a0cc956e5",
+      "slice": "shared-interiors",
+      "binding": "round3-balalaika",
+      "venue": "musicHall"
+    },
+    {
+      "id": "urizen-onebit-r23-c036",
+      "name": "Candelabrum candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        469,
+        300,
+        12,
+        12
+      ],
+      "group": "Music, learning & community",
+      "idea": "Proposal: full-cell lighting in civic or cultural interiors.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "6a6a6aa10f84f72f571b28765816428a3e403701517315c1834d19eaa34e6706",
+      "slice": "shared-interiors",
+      "binding": "round3-candelabrum",
+      "venue": "musicHall"
+    },
+    {
+      "id": "urizen-onebit-r23-c037",
+      "name": "Hanging light candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        482,
+        300,
+        12,
+        12
+      ],
+      "group": "Music, learning & community",
+      "idea": "Proposal: an alternate lighting fixture for a shared interior.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "d6bda52b1d3d9a981698c18ea3342a1c7e42bee914df4dbcfa02a7cac911e506",
+      "slice": "shared-interiors",
+      "binding": "round3-hanging-light",
+      "venue": "musicHall"
+    },
+    {
+      "id": "urizen-onebit-r15-c026",
+      "name": "Flower sign candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        339,
+        196,
+        12,
+        12
+      ],
+      "group": "Music, learning & community",
+      "idea": "Proposal: identify a garden service or florist without shrinking its exterior.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "224725ea00be0546489045831b81b38dfb640d473fb6f8f4d5717d3587ff79dc",
+      "slice": "shared-interiors",
+      "binding": "round3-flower-sign",
+      "venue": "readingRoom"
+    },
+    {
+      "id": "urizen-onebit-r20-c061",
+      "name": "Calendar candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        794,
+        261,
+        12,
+        12
+      ],
+      "group": "Music, learning & community",
+      "idea": "Proposal: an interior calendar connecting residents to seasons and scheduled gatherings.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "4b610fe03f453f868d89252bf29f8061a4beb4bc5d38475c81c6f48714e6b06a",
+      "slice": "shared-interiors",
+      "binding": "round3-calendar",
+      "venue": "readingRoom"
+    },
+    {
+      "id": "urizen-onebit-r14-c009",
+      "name": "Elephant",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        118,
+        183,
+        12,
+        12
+      ],
+      "group": "Wildlife & water life",
+      "idea": "Proposal: woodland wildlife; exact species remains open for selection.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "53eba118bbffd40474bf3b8723d3a8d5237f82294582de7d5fb164f4c75b6c61",
+      "slice": "living-landscape",
+      "binding": "habitat-elephant",
+      "batch": 2,
+      "use": "Working sanctuary near connected Conifer Grove and three trees; land/path visitor."
+    },
+    {
+      "id": "urizen-onebit-r14-c010",
+      "name": "Blue aquatic creature candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        131,
+        183,
+        12,
+        12
+      ],
+      "group": "Wildlife & water life",
+      "idea": "Proposal: another water habitat visitor after species review.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "d586f86def1c5c7bef298acac1ddbeff91910332d20c8944c840d351e487ef32",
+      "slice": "living-landscape",
+      "binding": "habitat-blue-aquatic",
+      "batch": 2,
+      "use": "Working Duck Pond near connected Plant Nursery and three water cells; stable aquatic form."
+    },
+    {
+      "id": "urizen-onebit-r14-c011",
+      "name": "Spiny creature candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        144,
+        183,
+        12,
+        12
+      ],
+      "group": "Wildlife & water life",
+      "idea": "Proposal: dry or woodland wildlife with a specific habitat to design.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "2b14e57e8b57459a815ece156465ef166cf6886d3a26037a158125582f0024ed",
+      "slice": "living-landscape",
+      "binding": "habitat-spiny-visitor",
+      "batch": 2,
+      "use": "Connected Conifer Grove outside winter; authored woodland visitor."
+    },
+    {
+      "id": "urizen-onebit-r14-c013",
+      "name": "Lizard candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        170,
+        183,
+        12,
+        12
+      ],
+      "group": "Wildlife & water life",
+      "idea": "Proposal: dry-garden wildlife and a new nature observation.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "379692bea4514839d4bc918e6744bf05c809f55834919e75b5d863ca6004ea71",
+      "slice": "living-landscape",
+      "binding": "habitat-lizard",
+      "batch": 2,
+      "use": "Dry Garden near a connected Plant Nursery in fair spring/summer weather."
+    },
+    {
+      "id": "urizen-onebit-r09-c008",
+      "name": "Grass tuft candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        105,
+        118,
+        12,
+        12
+      ],
+      "group": "Gardens, plants & regional landscapes",
+      "idea": "Proposal: meadow habitat detail on a separate natural plot cell.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "3f5266417629cac21cfc3cba5ef67b6c1919ae5d6e565cfbd24954ebae1d571c",
+      "slice": "living-landscape",
+      "binding": "habitat-wild-grass",
+      "batch": 2,
+      "use": "Stable native plant form in a new outdoor nature-visit plot; existing plant assignments unchanged."
+    },
+    {
+      "id": "urizen-onebit-r09-c007",
+      "name": "Paired shoots candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        92,
+        118,
+        12,
+        12
+      ],
+      "group": "Gardens, plants & regional landscapes",
+      "idea": "Proposal: a new garden growth stage, retaining native sprite scale.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "7eb638119d2663192cca67508c18a498af48b4517490f6e0da2392f70f38a88a",
+      "slice": "living-landscape",
+      "binding": "habitat-paired-shoots",
+      "batch": 2,
+      "use": "Stable native plant form in a new outdoor nature-visit plot; existing plant assignments unchanged."
+    },
+    {
+      "id": "urizen-onebit-r09-c012",
+      "name": "Flowering sprig candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        157,
+        118,
+        12,
+        12
+      ],
+      "group": "Gardens, plants & regional landscapes",
+      "idea": "Proposal: a garden plant supporting pollinator observations.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "986cef0225ec54fc1691195c184a7c06b8a43151da11629d16c88b62a634abce",
+      "slice": "living-landscape",
+      "binding": "habitat-flowering-sprig",
+      "batch": 2,
+      "use": "Stable native plant form in a new outdoor nature-visit plot; existing plant assignments unchanged."
+    },
+    {
+      "id": "urizen-onebit-r09-c019",
+      "name": "Broad-leaf shoot candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        248,
+        118,
+        12,
+        12
+      ],
+      "group": "Gardens, plants & regional landscapes",
+      "idea": "Proposal: a young warm-biome planting stage.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "70fdf0111ff2207f9ef21934f24c71a934b41dea4be9e982b5b4c532f5f4e26c",
+      "slice": "living-landscape",
+      "binding": "habitat-broad-leaf",
+      "batch": 2,
+      "use": "Stable native plant form in a new outdoor nature-visit plot; existing plant assignments unchanged."
+    },
+    {
+      "id": "urizen-onebit-r09-c018",
+      "name": "Rounded shrub candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        235,
+        118,
+        12,
+        12
+      ],
+      "group": "Gardens, plants & regional landscapes",
+      "idea": "Proposal: productive or ornamental garden plots with their own care role.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "491f5f95dfc1199f1620bc5d9b06178b168442c00e81142742643d650613bfd4",
+      "slice": "living-landscape",
+      "binding": "habitat-rounded-shrub",
+      "batch": 2,
+      "use": "Stable native plant form in a new outdoor nature-visit plot; existing plant assignments unchanged."
+    },
+    {
+      "id": "urizen-onebit-r09-c017",
+      "name": "Bent tree candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        222,
+        118,
+        12,
+        12
+      ],
+      "group": "Gardens, plants & regional landscapes",
+      "idea": "Proposal: woodland variety for exposed or wet habitats.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "e1c9cd94da26b2b8596784daefdcaf35c1bc16fb1f4a631381098774231ecfc9",
+      "slice": "living-landscape",
+      "binding": "habitat-bent-tree",
+      "batch": 2,
+      "use": "Stable native plant form in a new outdoor nature-visit plot; existing plant assignments unchanged."
+    },
+    {
+      "id": "urizen-onebit-r27-c030",
+      "name": "Leafy flower candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        391,
+        352,
+        12,
+        12
+      ],
+      "group": "Gardens, plants & regional landscapes",
+      "idea": "Proposal: a planted flower bed with tending and nature visits.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "532901dc785645d9be608d1ff0140f8026686b3f70af3a8fc679697dc03f4fa0",
+      "slice": "living-landscape",
+      "binding": "habitat-leafy-flower",
+      "batch": 2,
+      "use": "Stable native plant form in a new outdoor nature-visit plot; existing plant assignments unchanged."
+    },
+    {
+      "id": "urizen-onebit-r09-c016",
+      "name": "Tall conifer candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        209,
+        118,
+        12,
+        12
+      ],
+      "group": "Gardens, plants & regional landscapes",
+      "idea": "Proposal: a second boreal planting silhouette on its own plot.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "980fe598ef18560f5176247c396c01199037bb9362f8a99938d076e12dffe736",
+      "slice": "living-landscape",
+      "binding": "habitat-tall-conifer",
+      "batch": 2,
+      "use": "Stable native plant form in a new outdoor nature-visit plot; existing plant assignments unchanged."
+    },
+    {
+      "id": "urizen-onebit-r09-c015",
+      "name": "Slender conifer candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        196,
+        118,
+        12,
+        12
+      ],
+      "group": "Gardens, plants & regional landscapes",
+      "idea": "Proposal: boreal grove variety with an appropriate biome restriction.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "8d3d9c8f6617f7b9417ae2433d4a615ae6a603b8ea35759cf51d21fd5fd24b3c",
+      "slice": "living-landscape",
+      "binding": "habitat-slender-conifer",
+      "batch": 2,
+      "use": "Stable native plant form in a new outdoor nature-visit plot; existing plant assignments unchanged."
+    },
+    {
+      "id": "urizen-onebit-r27-c031",
+      "name": "Young plant candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        404,
+        352,
+        12,
+        12
+      ],
+      "group": "Gardens, plants & regional landscapes",
+      "idea": "Proposal: an early growth stage for maintained gardens.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "9eaeca495cf43cd6a09d03bdedf1ac7a33fcfa1634f86a9542d77145e2ef88d4",
+      "slice": "living-landscape",
+      "binding": "habitat-young-plant",
+      "batch": 2,
+      "use": "Stable native plant form in a new outdoor nature-visit plot; existing plant assignments unchanged."
+    },
+    {
+      "id": "urizen-onebit-r34-c018",
+      "name": "Regional desert",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        235,
+        443,
+        12,
+        12
+      ],
+      "group": "Gardens, plants & regional landscapes",
+      "idea": "Proposal: a readable dry-region marker and suitable exploration destination.",
+      "status": "pending",
+      "identityConfidence": "high",
+      "rgbaSha256": "5b08d38fb146199ef57ed026d31a9bf39771f8dd9868dda3efc99d0728b75031",
+      "slice": "food-crafts-landmarks"
+    },
+    {
+      "id": "urizen-onebit-r34-c013",
+      "name": "Regional hills",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        170,
+        443,
+        12,
+        12
+      ],
+      "group": "Gardens, plants & regional landscapes",
+      "idea": "Proposal: a regional hill biome marker linked to actual terrain properties.",
+      "status": "pending",
+      "identityConfidence": "high",
+      "rgbaSha256": "7f104bffb0298ad3aae6cb4ab62212e6264142863c65dbd28430a66d917865c4",
+      "slice": "food-crafts-landmarks"
+    },
+    {
+      "id": "urizen-onebit-r34-c012",
+      "name": "Regional plains",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        157,
+        443,
+        12,
+        12
+      ],
+      "group": "Gardens, plants & regional landscapes",
+      "idea": "Proposal: clearer regional terrain before choosing a founding or exploration site.",
+      "status": "pending",
+      "identityConfidence": "high",
+      "rgbaSha256": "5417b9e04107747f75eeeaf9e71cf8db3cf26ef345f1b17c731b2973570185c2",
+      "slice": "food-crafts-landmarks"
+    },
+    {
+      "id": "urizen-onebit-r27-c034",
+      "name": "Red flower candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        443,
+        352,
+        12,
+        12
+      ],
+      "group": "Gardens, plants & regional landscapes",
+      "idea": "Proposal: a flower crop for a small florist or civic garden.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "90829a3ab0fb71de8b2b1dc70e5d73c28183729dbc7c94c4ba93637cfa15edf3",
+      "slice": "living-landscape",
+      "binding": "habitat-red-flower",
+      "batch": 2,
+      "use": "Stable native plant form in a new outdoor nature-visit plot; existing plant assignments unchanged."
+    },
+    {
+      "id": "urizen-onebit-r27-c033",
+      "name": "Violet flower candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        430,
+        352,
+        12,
+        12
+      ],
+      "group": "Gardens, plants & regional landscapes",
+      "idea": "Proposal: colour variety in tended ornamental gardens.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "2579a23b5bc59fd4bbe7304a45d6ccd77b9e657cbb05ddfe594fb7861d9f2696",
+      "slice": "living-landscape",
+      "binding": "habitat-violet-flower",
+      "batch": 2,
+      "use": "Stable native plant form in a new outdoor nature-visit plot; existing plant assignments unchanged."
+    },
+    {
+      "id": "urizen-onebit-r02-c033",
+      "name": "Pyramidal hall candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        430,
+        27,
+        12,
+        12
+      ],
+      "group": "New discoveries & landmarks",
+      "idea": "Proposal: a distinct discovered civic landmark with a designed service.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "f81945fae226497a18cdaafd238bd8e540c950d63fed2727eeaf0a59b63112d5",
+      "slice": "civic-landmarks",
+      "batch": 5,
+      "binding": "landmark-pyramid",
+      "use": "Buildable pyramidalHall civic venue with native interior and existing earned fellowship/support rules. Existing frontier generation unchanged."
+    },
+    {
+      "id": "urizen-onebit-r02-c034",
+      "name": "Small domed hall candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        443,
+        27,
+        12,
+        12
+      ],
+      "group": "New discoveries & landmarks",
+      "idea": "Proposal: a compact cultural or observatory landmark; casting is tentative.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "61c42f6808a9c384af16c7058f80c8854c8251b09add718901cb1ecdfc8a4aae",
+      "slice": "civic-landmarks",
+      "batch": 5,
+      "binding": "landmark-pavilion",
+      "use": "Buildable domedPavilion civic venue with native interior and existing earned fellowship/support rules. Existing frontier generation unchanged."
+    },
+    {
+      "id": "urizen-onebit-r02-c035",
+      "name": "Stepped temple candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        456,
+        27,
+        12,
+        12
+      ],
+      "group": "New discoveries & landmarks",
+      "idea": "Proposal: a new cultural discovery and resident gathering destination.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "061a5fe72d0a3062af03728104778f8312194451b552aea13dab93dc5ad4f0eb",
+      "slice": "civic-landmarks",
+      "batch": 5,
+      "binding": "landmark-terrace",
+      "use": "Buildable terracedShrine civic venue with native interior and existing earned fellowship/support rules. Existing frontier generation unchanged."
+    },
+    {
+      "id": "urizen-onebit-r02-c041",
+      "name": "Fortified gate candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        534,
+        27,
+        12,
+        12
+      ],
+      "group": "New discoveries & landmarks",
+      "idea": "Proposal: an exploration landmark or village entrance with an actual interaction.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "10365f739553d76defef90e662717b469223dd13a8c26f08504e8592283b303f",
+      "slice": "civic-landmarks",
+      "batch": 5,
+      "binding": "landmark-fortified-gate",
+      "use": "Buildable fortifiedGate civic venue with native interior and existing earned fellowship/support rules. Existing frontier generation unchanged."
+    },
+    {
+      "id": "urizen-onebit-r33-c023",
+      "name": "Regional camp candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        300,
+        430,
+        12,
+        12
+      ],
+      "group": "New discoveries & landmarks",
+      "idea": "Proposal: a temporary traveller camp and regional encounter location.",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "5a9f9a213298950222fb538c24bcaf810323b9b7a46de69a28d62531613660b9",
+      "slice": "food-crafts-landmarks"
+    },
+    {
+      "id": "urizen-onebit-r33-c024",
+      "name": "Regional tent candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        313,
+        430,
+        12,
+        12
+      ],
+      "group": "New discoveries & landmarks",
+      "idea": "Proposal: another camp silhouette for a trade or exploration stop.",
+      "status": "pending",
+      "identityConfidence": "low",
+      "rgbaSha256": "ec930d41145a15089878cc1533d1a04eebcb4db1b57373e9ae4dffa8c48d8760",
+      "slice": "food-crafts-landmarks"
+    },
+    {
+      "id": "urizen-onebit-r34-c016",
+      "name": "Regional volcano",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        209,
+        443,
+        12,
+        12
+      ],
+      "group": "New discoveries & landmarks",
+      "idea": "Proposal: a distinctive regional discovery with explicit terrain and event rules.",
+      "status": "pending",
+      "identityConfidence": "high",
+      "rgbaSha256": "3bf1d0f29f79d62b50a183e9013a15997cdf5bce890cc07878ad13ae3658f71b",
+      "slice": "food-crafts-landmarks"
+    },
+    {
+      "id": "urizen-onebit-r39-c006",
+      "name": "Stone entrance candidate",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        79,
+        508,
+        12,
+        12
+      ],
+      "group": "New discoveries & landmarks",
+      "idea": "Proposal: a ruin or cellar entrance opening a native-cell interior.",
+      "status": "implemented",
+      "identityConfidence": "high",
+      "rgbaSha256": "6d63f9bdf39c102377449166f30e07d57b972bcf6e98859cd6d59e81951ed81e",
+      "slice": "civic-landmarks",
+      "batch": 5,
+      "binding": "landmark-retreat",
+      "use": "Buildable stoneRetreat civic venue with native interior and existing earned fellowship/support rules. Existing frontier generation unchanged."
+    },
+    {
+      "id": "urizen-onebit-r15-c004",
+      "name": "Hornet",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        53,
+        196,
+        12,
+        12
+      ],
+      "group": "Wildlife & water life",
+      "idea": "Proposal: another full-size garden pollinator with a bounded farm benefit.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "7cd2dfaebc1df404ecc88cc313c4e391f6235fc74119e149b558e59fa855354a",
+      "slice": "living-landscape",
+      "binding": "habitat-hornet",
+      "batch": 2,
+      "use": "Connected Plant Nursery in fair spring/summer weather; nature observation."
+    },
+    {
+      "id": "urizen-onebit-r15-c007",
+      "name": "Butterfly",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        92,
+        196,
+        12,
+        12
+      ],
+      "group": "Wildlife & water life",
+      "idea": "Proposal: woodland or garden fauna tied to habitat observations.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "721b3bad4b9f8cfe7ad873ac46d66bdad9438345be6d1841414e1c989dd1156e",
+      "slice": "living-landscape",
+      "binding": "habitat-butterfly-rose",
+      "batch": 2,
+      "use": "Wildflower Bed in fair spring/summer weather; stable form by plot identity."
+    },
+    {
+      "id": "urizen-onebit-r15-c015",
+      "name": "Butterfly",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        196,
+        196,
+        12,
+        12
+      ],
+      "group": "Wildlife & water life",
+      "idea": "Proposal: wet-garden wildlife near connected water and reeds.",
+      "status": "implemented",
+      "identityConfidence": "low",
+      "rgbaSha256": "cf3313e9ab0ed2d83735b6fe219096ec09dfabc8dba6f528488c8644761712df",
+      "slice": "living-landscape",
+      "binding": "habitat-butterfly-blue",
+      "batch": 2,
+      "use": "Wildflower Bed in fair spring/summer weather; stable form by plot identity."
+    }
+  ]
+}

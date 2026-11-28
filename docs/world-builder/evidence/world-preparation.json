@@ -1,0 +1,937 @@
+{
+  "date": "2026-11-23",
+  "rawArchive": "/home/gongahkia/.codex/visualizations/2026/11/23/01a20645-3887-7703-9c47-4c0b31e61f46/roag-world-preparation",
+  "beforeBundleSha256": "c50102ead9d0759995bcceec586b1e43a1ad38004d6cc35a32163d32e977bc1b",
+  "afterBundleSha256": "cbc1b3e15b4dfdb18827a29d5b6de670ca4916e1a9b8954714660825aa44949c",
+  "beforeNativeProbe": [
+    {
+      "seed": "202",
+      "creationUs": 87805,
+      "stages": [
+        {
+          "side": "east",
+          "biome": "plains",
+          "terrainUs": 8894,
+          "villageUs": 34784
+        },
+        {
+          "side": "east",
+          "biome": "woodlands",
+          "terrainUs": 430,
+          "villageUs": 3544
+        },
+        {
+          "side": "east",
+          "biome": "wetlands",
+          "terrainUs": 523,
+          "villageUs": 2136
+        },
+        {
+          "side": "east",
+          "biome": "tundra",
+          "terrainUs": 495,
+          "villageUs": 2782
+        },
+        {
+          "unlockUs": 36368
+        },
+        {
+          "side": "south",
+          "biome": "plains",
+          "terrainUs": 1022,
+          "villageUs": 3752
+        },
+        {
+          "side": "south",
+          "biome": "woodlands",
+          "terrainUs": 958,
+          "villageUs": 4043
+        },
+        {
+          "side": "south",
+          "biome": "wetlands",
+          "terrainUs": 1921,
+          "villageUs": 5917
+        },
+        {
+          "side": "south",
+          "biome": "tundra",
+          "terrainUs": 2074,
+          "villageUs": 3599
+        },
+        {
+          "unlockUs": 16492
+        },
+        {
+          "side": "west",
+          "biome": "plains",
+          "terrainUs": 715,
+          "villageUs": 1791
+        },
+        {
+          "side": "west",
+          "biome": "woodlands",
+          "terrainUs": 463,
+          "villageUs": 1439
+        },
+        {
+          "side": "west",
+          "biome": "wetlands",
+          "terrainUs": 437,
+          "villageUs": 1318
+        },
+        {
+          "side": "west",
+          "biome": "tundra",
+          "terrainUs": 442,
+          "villageUs": 1298
+        },
+        {
+          "unlockUs": 11102
+        },
+        {
+          "side": "north",
+          "biome": "plains",
+          "terrainUs": 730,
+          "villageUs": 2659
+        },
+        {
+          "side": "north",
+          "biome": "woodlands",
+          "terrainUs": 717,
+          "villageUs": 2197
+        },
+        {
+          "side": "north",
+          "biome": "wetlands",
+          "terrainUs": 410,
+          "villageUs": 937
+        },
+        {
+          "side": "north",
+          "biome": "tundra",
+          "terrainUs": 429,
+          "villageUs": 1258
+        },
+        {
+          "unlockUs": 11657
+        }
+      ]
+    },
+    {
+      "seed": "river woods",
+      "creationUs": 4822,
+      "stages": [
+        {
+          "side": "east",
+          "biome": "plains",
+          "terrainUs": 287,
+          "villageUs": 1040
+        },
+        {
+          "side": "east",
+          "biome": "woodlands",
+          "terrainUs": 288,
+          "villageUs": 1798
+        },
+        {
+          "side": "east",
+          "biome": "wetlands",
+          "terrainUs": 339,
+          "villageUs": 790
+        },
+        {
+          "side": "east",
+          "biome": "tundra",
+          "terrainUs": 286,
+          "villageUs": 774
+        },
+        {
+          "unlockUs": 4060
+        },
+        {
+          "side": "south",
+          "biome": "plains",
+          "terrainUs": 545,
+          "villageUs": 1190
+        },
+        {
+          "side": "south",
+          "biome": "woodlands",
+          "terrainUs": 520,
+          "villageUs": 1229
+        },
+        {
+          "side": "south",
+          "biome": "wetlands",
+          "terrainUs": 531,
+          "villageUs": 1216
+        },
+        {
+          "side": "south",
+          "biome": "tundra",
+          "terrainUs": 521,
+          "villageUs": 1250
+        },
+        {
+          "unlockUs": 5570
+        },
+        {
+          "side": "west",
+          "biome": "plains",
+          "terrainUs": 465,
+          "villageUs": 1026
+        },
+        {
+          "side": "west",
+          "biome": "woodlands",
+          "terrainUs": 439,
+          "villageUs": 1070
+        },
+        {
+          "side": "west",
+          "biome": "wetlands",
+          "terrainUs": 430,
+          "villageUs": 1021
+        },
+        {
+          "side": "west",
+          "biome": "tundra",
+          "terrainUs": 423,
+          "villageUs": 1010
+        },
+        {
+          "unlockUs": 5627
+        },
+        {
+          "side": "north",
+          "biome": "plains",
+          "terrainUs": 681,
+          "villageUs": 2273
+        },
+        {
+          "side": "north",
+          "biome": "woodlands",
+          "terrainUs": 679,
+          "villageUs": 1218
+        },
+        {
+          "side": "north",
+          "biome": "wetlands",
+          "terrainUs": 672,
+          "villageUs": 1123
+        },
+        {
+          "side": "north",
+          "biome": "tundra",
+          "terrainUs": 666,
+          "villageUs": 1162
+        },
+        {
+          "unlockUs": 8599
+        }
+      ]
+    },
+    {
+      "seed": "17",
+      "creationUs": 5508,
+      "stages": [
+        {
+          "side": "east",
+          "biome": "plains",
+          "terrainUs": 270,
+          "villageUs": 857
+        },
+        {
+          "side": "east",
+          "biome": "woodlands",
+          "terrainUs": 271,
+          "villageUs": 756
+        },
+        {
+          "side": "east",
+          "biome": "wetlands",
+          "terrainUs": 284,
+          "villageUs": 785
+        },
+        {
+          "side": "east",
+          "biome": "tundra",
+          "terrainUs": 285,
+          "villageUs": 730
+        },
+        {
+          "unlockUs": 5622
+        },
+        {
+          "side": "south",
+          "biome": "plains",
+          "terrainUs": 489,
+          "villageUs": 1238
+        },
+        {
+          "side": "south",
+          "biome": "woodlands",
+          "terrainUs": 499,
+          "villageUs": 1245
+        },
+        {
+          "side": "south",
+          "biome": "wetlands",
+          "terrainUs": 567,
+          "villageUs": 1199
+        },
+        {
+          "side": "south",
+          "biome": "tundra",
+          "terrainUs": 495,
+          "villageUs": 1284
+        },
+        {
+          "unlockUs": 4767
+        },
+        {
+          "side": "west",
+          "biome": "plains",
+          "terrainUs": 408,
+          "villageUs": 1109
+        },
+        {
+          "side": "west",
+          "biome": "woodlands",
+          "terrainUs": 426,
+          "villageUs": 1303
+        },
+        {
+          "side": "west",
+          "biome": "wetlands",
+          "terrainUs": 416,
+          "villageUs": 1082
+        },
+        {
+          "side": "west",
+          "biome": "tundra",
+          "terrainUs": 440,
+          "villageUs": 1091
+        },
+        {
+          "unlockUs": 5405
+        },
+        {
+          "side": "north",
+          "biome": "plains",
+          "terrainUs": 1647,
+          "villageUs": 1962
+        },
+        {
+          "side": "north",
+          "biome": "woodlands",
+          "terrainUs": 682,
+          "villageUs": 1458
+        },
+        {
+          "side": "north",
+          "biome": "wetlands",
+          "terrainUs": 672,
+          "villageUs": 1404
+        },
+        {
+          "side": "north",
+          "biome": "tundra",
+          "terrainUs": 669,
+          "villageUs": 1430
+        },
+        {
+          "unlockUs": 7996
+        }
+      ]
+    }
+  ],
+  "preparedNativeProbe": [
+    {
+      "seed": "202",
+      "creationUs": 86491,
+      "preparationUs": 461815,
+      "preparedBytes": 2745600,
+      "stages": [
+        {
+          "side": "east",
+          "biome": "plains",
+          "terrainUs": 1963,
+          "villageUs": 28586
+        },
+        {
+          "side": "east",
+          "biome": "woodlands",
+          "terrainUs": 690,
+          "villageUs": 5148
+        },
+        {
+          "side": "east",
+          "biome": "wetlands",
+          "terrainUs": 824,
+          "villageUs": 4003
+        },
+        {
+          "side": "east",
+          "biome": "tundra",
+          "terrainUs": 868,
+          "villageUs": 3422
+        },
+        {
+          "unlockUs": 99953
+        },
+        {
+          "side": "south",
+          "biome": "plains",
+          "terrainUs": 1223,
+          "villageUs": 52225
+        },
+        {
+          "side": "south",
+          "biome": "woodlands",
+          "terrainUs": 341,
+          "villageUs": 5075
+        },
+        {
+          "side": "south",
+          "biome": "wetlands",
+          "terrainUs": 212,
+          "villageUs": 4411
+        },
+        {
+          "side": "south",
+          "biome": "tundra",
+          "terrainUs": 229,
+          "villageUs": 4644
+        },
+        {
+          "unlockUs": 12407
+        },
+        {
+          "side": "west",
+          "biome": "plains",
+          "terrainUs": 298,
+          "villageUs": 1458
+        },
+        {
+          "side": "west",
+          "biome": "woodlands",
+          "terrainUs": 366,
+          "villageUs": 1608
+        },
+        {
+          "side": "west",
+          "biome": "wetlands",
+          "terrainUs": 522,
+          "villageUs": 1552
+        },
+        {
+          "side": "west",
+          "biome": "tundra",
+          "terrainUs": 554,
+          "villageUs": 1516
+        },
+        {
+          "unlockUs": 24149
+        },
+        {
+          "side": "north",
+          "biome": "plains",
+          "terrainUs": 328,
+          "villageUs": 3618
+        },
+        {
+          "side": "north",
+          "biome": "woodlands",
+          "terrainUs": 400,
+          "villageUs": 1738
+        },
+        {
+          "side": "north",
+          "biome": "wetlands",
+          "terrainUs": 524,
+          "villageUs": 1705
+        },
+        {
+          "side": "north",
+          "biome": "tundra",
+          "terrainUs": 793,
+          "villageUs": 1618
+        },
+        {
+          "unlockUs": 8820
+        }
+      ]
+    },
+    {
+      "seed": "river woods",
+      "creationUs": 4415,
+      "preparationUs": 286992,
+      "preparedBytes": 2745600,
+      "stages": [
+        {
+          "side": "east",
+          "biome": "plains",
+          "terrainUs": 86,
+          "villageUs": 539
+        },
+        {
+          "side": "east",
+          "biome": "woodlands",
+          "terrainUs": 63,
+          "villageUs": 478
+        },
+        {
+          "side": "east",
+          "biome": "wetlands",
+          "terrainUs": 45,
+          "villageUs": 408
+        },
+        {
+          "side": "east",
+          "biome": "tundra",
+          "terrainUs": 49,
+          "villageUs": 761
+        },
+        {
+          "unlockUs": 2499
+        },
+        {
+          "side": "south",
+          "biome": "plains",
+          "terrainUs": 74,
+          "villageUs": 677
+        },
+        {
+          "side": "south",
+          "biome": "woodlands",
+          "terrainUs": 81,
+          "villageUs": 662
+        },
+        {
+          "side": "south",
+          "biome": "wetlands",
+          "terrainUs": 97,
+          "villageUs": 734
+        },
+        {
+          "side": "south",
+          "biome": "tundra",
+          "terrainUs": 97,
+          "villageUs": 638
+        },
+        {
+          "unlockUs": 2721
+        },
+        {
+          "side": "west",
+          "biome": "plains",
+          "terrainUs": 70,
+          "villageUs": 555
+        },
+        {
+          "side": "west",
+          "biome": "woodlands",
+          "terrainUs": 71,
+          "villageUs": 610
+        },
+        {
+          "side": "west",
+          "biome": "wetlands",
+          "terrainUs": 76,
+          "villageUs": 532
+        },
+        {
+          "side": "west",
+          "biome": "tundra",
+          "terrainUs": 99,
+          "villageUs": 1443
+        },
+        {
+          "unlockUs": 5752
+        },
+        {
+          "side": "north",
+          "biome": "plains",
+          "terrainUs": 203,
+          "villageUs": 1306
+        },
+        {
+          "side": "north",
+          "biome": "woodlands",
+          "terrainUs": 203,
+          "villageUs": 1317
+        },
+        {
+          "side": "north",
+          "biome": "wetlands",
+          "terrainUs": 227,
+          "villageUs": 1221
+        },
+        {
+          "side": "north",
+          "biome": "tundra",
+          "terrainUs": 263,
+          "villageUs": 1255
+        },
+        {
+          "unlockUs": 7195
+        }
+      ]
+    },
+    {
+      "seed": "17",
+      "creationUs": 4284,
+      "preparationUs": 398342,
+      "preparedBytes": 2745600,
+      "stages": [
+        {
+          "side": "east",
+          "biome": "plains",
+          "terrainUs": 94,
+          "villageUs": 617
+        },
+        {
+          "side": "east",
+          "biome": "woodlands",
+          "terrainUs": 102,
+          "villageUs": 467
+        },
+        {
+          "side": "east",
+          "biome": "wetlands",
+          "terrainUs": 49,
+          "villageUs": 447
+        },
+        {
+          "side": "east",
+          "biome": "tundra",
+          "terrainUs": 49,
+          "villageUs": 377
+        },
+        {
+          "unlockUs": 1884
+        },
+        {
+          "side": "south",
+          "biome": "plains",
+          "terrainUs": 69,
+          "villageUs": 818
+        },
+        {
+          "side": "south",
+          "biome": "woodlands",
+          "terrainUs": 84,
+          "villageUs": 636
+        },
+        {
+          "side": "south",
+          "biome": "wetlands",
+          "terrainUs": 110,
+          "villageUs": 754
+        },
+        {
+          "side": "south",
+          "biome": "tundra",
+          "terrainUs": 103,
+          "villageUs": 643
+        },
+        {
+          "unlockUs": 2425
+        },
+        {
+          "side": "west",
+          "biome": "plains",
+          "terrainUs": 62,
+          "villageUs": 569
+        },
+        {
+          "side": "west",
+          "biome": "woodlands",
+          "terrainUs": 93,
+          "villageUs": 702
+        },
+        {
+          "side": "west",
+          "biome": "wetlands",
+          "terrainUs": 196,
+          "villageUs": 2420
+        },
+        {
+          "side": "west",
+          "biome": "tundra",
+          "terrainUs": 213,
+          "villageUs": 1340
+        },
+        {
+          "unlockUs": 7653
+        },
+        {
+          "side": "north",
+          "biome": "plains",
+          "terrainUs": 195,
+          "villageUs": 1891
+        },
+        {
+          "side": "north",
+          "biome": "woodlands",
+          "terrainUs": 272,
+          "villageUs": 1440
+        },
+        {
+          "side": "north",
+          "biome": "wetlands",
+          "terrainUs": 221,
+          "villageUs": 1460
+        },
+        {
+          "side": "north",
+          "biome": "tundra",
+          "terrainUs": 269,
+          "villageUs": 1373
+        },
+        {
+          "unlockUs": 5811
+        }
+      ]
+    }
+  ],
+  "matchedGenerationFiles": {
+    "matchedFiles": [
+      "202-east-plains.json",
+      "202-east-woodlands.json",
+      "202-east-wetlands.json",
+      "202-east-tundra.json",
+      "202-south-plains.json",
+      "202-south-woodlands.json",
+      "202-south-wetlands.json",
+      "202-south-tundra.json",
+      "202-west-plains.json",
+      "202-west-woodlands.json",
+      "202-west-wetlands.json",
+      "202-west-tundra.json",
+      "202-north-plains.json",
+      "202-north-woodlands.json",
+      "202-north-wetlands.json",
+      "202-north-tundra.json",
+      "202-region.json",
+      "river woods-east-plains.json",
+      "river woods-east-woodlands.json",
+      "river woods-east-wetlands.json",
+      "river woods-east-tundra.json",
+      "river woods-south-plains.json",
+      "river woods-south-woodlands.json",
+      "river woods-south-wetlands.json",
+      "river woods-south-tundra.json",
+      "river woods-west-plains.json",
+      "river woods-west-woodlands.json",
+      "river woods-west-wetlands.json",
+      "river woods-west-tundra.json",
+      "river woods-north-plains.json",
+      "river woods-north-woodlands.json",
+      "river woods-north-wetlands.json",
+      "river woods-north-tundra.json",
+      "river woods-region.json",
+      "17-east-plains.json",
+      "17-east-woodlands.json",
+      "17-east-wetlands.json",
+      "17-east-tundra.json",
+      "17-south-plains.json",
+      "17-south-woodlands.json",
+      "17-south-wetlands.json",
+      "17-south-tundra.json",
+      "17-west-plains.json",
+      "17-west-woodlands.json",
+      "17-west-wetlands.json",
+      "17-west-tundra.json",
+      "17-north-plains.json",
+      "17-north-woodlands.json",
+      "17-north-wetlands.json",
+      "17-north-tundra.json",
+      "17-region.json"
+    ]
+  },
+  "matchedReplayFiles": [
+    "starter-Survival-initial.json",
+    "starter-Survival-tick400.json",
+    "starter-Survival-tick4000.json",
+    "local-Survival-initial.json",
+    "local-Survival-tick400.json",
+    "local-Survival-tick4000.json",
+    "regional-Survival-initial.json",
+    "regional-Survival-tick400.json",
+    "regional-Survival-tick4000.json",
+    "ferry-Survival-initial.json",
+    "ferry-Survival-tick400.json",
+    "ferry-Survival-tick4000.json",
+    "starter-Creative-initial.json",
+    "starter-Creative-tick400.json",
+    "starter-Creative-tick4000.json",
+    "local-Creative-initial.json",
+    "local-Creative-tick400.json",
+    "local-Creative-tick4000.json",
+    "regional-Creative-initial.json",
+    "regional-Creative-tick400.json",
+    "regional-Creative-tick4000.json",
+    "ferry-Creative-initial.json",
+    "ferry-Creative-tick400.json",
+    "ferry-Creative-tick4000.json",
+    "legacy-initial.json",
+    "legacy-tick400.json",
+    "legacy-tick4000.json",
+    "cases.json"
+  ],
+  "browser": {
+    "creative": {
+      "debug": "undefined",
+      "framesDuringPreparation": 302,
+      "mode": "freeBuild",
+      "progress": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "visiblePreparationMs": 5228.799999998882
+    },
+    "expansion": {
+      "clockUnchanged": true,
+      "direction": "west",
+      "height": 30,
+      "moneyUnchanged": true,
+      "residents": 5,
+      "towns": 1,
+      "width": 56
+    },
+    "reloadExact": true,
+    "finalVisualReady": true,
+    "finalStoredHash": "5e397b4f9d86fb90bf84d016a35c6a79f15bd4c51dc706afe4e802ae3defdc55",
+    "screenshot": "/home/gongahkia/.t3/userdata/browser-artifacts/browser-screenshot-127-0-0-1-mwswi7ub-08ca904f.png",
+    "survival": {
+      "created": true,
+      "mode": "discovery",
+      "progressObserved": true
+    },
+    "runtime": "T3 Code Electron Chrome 152, Linux",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    }
+  },
+  "verification": {
+    "flutterTests": 396,
+    "newTests": 5,
+    "analysis": "No issues found",
+    "assets": "208 crops, 29 bodies x4 palettes and font verified",
+    "storageCodecChecks": 9,
+    "readmeHashes": "all six unchanged",
+    "savedOutputMatch": true,
+    "finalBrowserSaveCharacters": 170359
+  },
+  "limitations": [
+    "Derived cache rebuilds on app reload; it is not persisted",
+    "Imports in the current session retain on-demand fallback until app reload",
+    "Final seam joins, village identities, charges and history remain purchase-time work",
+    "Native single-run timings do not establish end-to-end unlock or browser FPS improvement",
+    "One observed Creative visible preparation interval; not a latency distribution",
+    "Browser performance automation had one incorrect-selector timeout and one asynchronous readiness timeout; subsequent state/visual checks passed"
+  ]
+}

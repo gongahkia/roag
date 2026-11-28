@@ -1,5 +1,7 @@
 // all tunable colony rules use simulation seconds and thousandths of a coin.
 abstract final class Rules {
+  static const ferrySpeed = 1.5, ferryBoarding = 1.5;
+  static const ferryCapacity = 2, ferryLimit = 8, ferryCourseLimit = 129;
   static const simulationSpeeds = [0, 1, 2, 4, 8, 12, 16, 20];
   static const requestLimit = 3, requestBenefit = 5, civicBenefit = 5;
   static const requestDuration = 75.0, civicDuration = 75.0;
@@ -18,6 +20,29 @@ abstract final class Rules {
     'refuge': 10000,
     'inn': 16000,
     'cottage': 5000,
+    'gableCottage': 5000,
+    'courtyardHouse': 5000,
+    'forum': 12000,
+    'pyramidalHall': 12000,
+    'domedPavilion': 9000,
+    'terracedShrine': 7000,
+    'fortifiedGate': 8000,
+    'stoneRetreat': 10000,
+    'archive': 16000,
+    'chapel': 9000,
+    'domedSanctuary': 9000,
+    'steppedShrine': 7000,
+    'pagoda': 10000,
+    'civicPalace': 22000,
+    'citadel': 18000,
+    'ancientColumn': 4000,
+    'ceremonialGate': 8000,
+    'waysideChapel': 5000,
+    'starShrine': 5000,
+    'memorial': 4000,
+    'chimneyCottage': 5000,
+    'clayCottage': 5000,
+    'rowHouse': 5000,
     'clear': 1000,
     'plant': 1000,
     'bridge': 3000,
@@ -30,14 +55,49 @@ abstract final class Rules {
     'mushroomFarm': 8000,
     'causeway': 3000,
     'lanternRoad': 2000,
+    'wellCourt': 5000,
+    'kennel': 4000,
+    'pasture': 7000,
+    'chickenCoop': 6000,
+    'apiary': 6500,
+    'forge': 24000,
+    'weaver': 18000,
+    'potteryStall': 18000,
+    'leatherStall': 18000,
+    'toolStall': 18000,
+    'carpenter': 16000,
+    'shadeGrove': 2000,
+    'palmGrove': 2000,
+    'meadow': 1500,
+    'reedGarden': 1500,
+    'dryGarden': 1500,
+    'flowerBed': 1500,
+    'plantNursery': 2000,
+    'coniferGrove': 2000,
+    'duckPond': 8000,
+    'wetlandSanctuary': 14000,
+    'loadingYard': 9000,
+    'fountainSquare': 9000,
+    'gatePlaza': 8000,
+    'readingRoom': 10000,
+    'musicHall': 14000,
+    'ferryLanding': 12000,
+    'fishingWharf': 8000,
+    'cargoWharf': 16000,
+    'ruinCourt': 7000,
     'market': 14000,
     'hall': 12000,
     'stoneRoad': 2000,
     'gardenPath': 1000,
   };
+  static const heritageDuration = 75.0, archiveResearch = 30.0;
+  static const natureBenefit = 4;
+  static const natureDuration = 75.0;
   static const grantPerDay = 20000;
   static const workIncomePerSecond = 200;
   static const gardenCapacity = 2, greenCapacity = 6;
+  static const pollinationRange = 2, pollinationBonus = .20;
+  static const loadingYardRange = 2, loadingYardRate = 1.5;
   static const workDuration = 12.0, socialDuration = 6.0;
   static const workRetryAfter = 24.0, leisureRepeatAfter = 18.0;
   static const grace = 75.0, connectionGrace = 10.0, recent = day;

@@ -30,7 +30,60 @@ enum Tool {
   mineralWorks,
   mushroomFarm,
   causeway,
-  lanternRoad;
+  lanternRoad,
+  wellCourt,
+  kennel,
+  pasture,
+  chickenCoop,
+  apiary,
+  forge,
+  loadingYard,
+  chimneyCottage,
+  clayCottage,
+  rowHouse,
+  fountainSquare,
+  gatePlaza,
+  readingRoom,
+  musicHall,
+  fishingWharf,
+  cargoWharf,
+  ruinCourt,
+  weaver,
+  carpenter,
+  shadeGrove,
+  palmGrove,
+  meadow,
+  reedGarden,
+  dryGarden,
+  duckPond,
+  wetlandSanctuary,
+  gableCottage,
+  courtyardHouse,
+  forum,
+  archive,
+  chapel,
+  domedSanctuary,
+  steppedShrine,
+  pagoda,
+  civicPalace,
+  citadel,
+  ancientColumn,
+  ceremonialGate,
+  waysideChapel,
+  starShrine,
+  memorial,
+  ferryLanding,
+  flowerBed,
+  plantNursery,
+  coniferGrove,
+  potteryStall,
+  leatherStall,
+  toolStall,
+  pyramidalHall,
+  domedPavilion,
+  terracedShrine,
+  fortifiedGate,
+  stoneRetreat;
 
   String get label => switch (this) {
     cottage => 'Cottage',
@@ -57,6 +110,76 @@ enum Tool {
     mushroomFarm => 'Mushroom Farm',
     causeway => 'Causeway',
     lanternRoad => 'Lantern Road',
+    wellCourt => 'Well Court',
+    kennel => 'Dog Kennel',
+    pasture => 'Livestock Pen',
+    chickenCoop => 'Chicken Coop',
+    apiary => 'Apiary',
+    forge => 'Forge',
+    loadingYard => 'Loading Yard',
+    chimneyCottage => 'Chimney Cottage',
+    clayCottage => 'Clay Cottage',
+    rowHouse => 'Row House',
+    fountainSquare => 'Fountain Square',
+    gatePlaza => 'Gate Plaza',
+    readingRoom => 'Reading Room',
+    musicHall => 'Music Hall',
+    fishingWharf => 'Fishing Wharf',
+    cargoWharf => 'Cargo Wharf',
+    ruinCourt => 'Ruin Court',
+    weaver => 'Weaver’s House',
+    carpenter => 'Carpenter’s Shop',
+    shadeGrove => 'Shade Grove',
+    palmGrove => 'Palm Grove',
+    meadow => 'Meadow',
+    reedGarden => 'Reed Garden',
+    dryGarden => 'Dry Garden',
+    duckPond => 'Duck Pond',
+    wetlandSanctuary => 'Hippo Sanctuary',
+    gableCottage => 'Gabled Cottage',
+    courtyardHouse => 'Courtyard House',
+    forum => 'Forum',
+    archive => 'Archive',
+    chapel => 'Chapel',
+    domedSanctuary => 'Domed Sanctuary',
+    steppedShrine => 'Stepped Shrine',
+    pagoda => 'Tiered Shrine',
+    civicPalace => 'Civic Palace',
+    citadel => 'Citadel Hall',
+    ancientColumn => 'Ancient Column',
+    ceremonialGate => 'Ceremonial Gate',
+    waysideChapel => 'Wayside Chapel',
+    starShrine => 'Star Chapel',
+    memorial => 'Memorial Garden',
+    ferryLanding => 'Ferry Landing',
+    flowerBed => 'Wildflower Bed',
+    plantNursery => 'Plant Nursery',
+    coniferGrove => 'Conifer Grove',
+    potteryStall => 'Pottery Stall',
+    leatherStall => 'Leather Stall',
+    toolStall => 'Tool Stall',
+    pyramidalHall => 'Pyramidal Hall',
+    domedPavilion => 'Domed Pavilion',
+    terracedShrine => 'Terraced Shrine',
+    fortifiedGate => 'Fortified Gate',
+    stoneRetreat => 'Stone Retreat',
+  };
+  int? get housingVariant => switch (this) {
+    cottage => 0,
+    chimneyCottage => 2,
+    clayCottage => 3,
+    rowHouse => 4,
+    gableCottage => 5,
+    courtyardHouse => 6,
+    _ => null,
+  };
+  static Tool homeTool(int variant) => switch (variant) {
+    2 => chimneyCottage,
+    3 => clayCottage,
+    4 => rowHouse,
+    5 => gableCottage,
+    6 => courtyardHouse,
+    _ => cottage,
   };
   bool get isLandscape => this == clear || this == plant || this == bridge;
   bool get isRoad =>
@@ -84,6 +207,54 @@ enum Tool {
     commons => Place.commons,
     mineralWorks => Place.mineralWorks,
     mushroomFarm => Place.mushroomFarm,
+    wellCourt => Place.wellCourt,
+    kennel => Place.kennel,
+    pasture => Place.pasture,
+    chickenCoop => Place.chickenCoop,
+    apiary => Place.apiary,
+    forge => Place.forge,
+    loadingYard => Place.loadingYard,
+    fountainSquare => Place.fountainSquare,
+    gatePlaza => Place.gatePlaza,
+    readingRoom => Place.readingRoom,
+    musicHall => Place.musicHall,
+    fishingWharf => Place.fishingWharf,
+    cargoWharf => Place.cargoWharf,
+    ruinCourt => Place.ruinCourt,
+    weaver => Place.weaver,
+    carpenter => Place.carpenter,
+    shadeGrove => Place.shadeGrove,
+    palmGrove => Place.palmGrove,
+    meadow => Place.meadow,
+    reedGarden => Place.reedGarden,
+    dryGarden => Place.dryGarden,
+    duckPond => Place.duckPond,
+    wetlandSanctuary => Place.wetlandSanctuary,
+    forum => Place.forum,
+    archive => Place.archive,
+    chapel => Place.chapel,
+    domedSanctuary => Place.domedSanctuary,
+    steppedShrine => Place.steppedShrine,
+    pagoda => Place.pagoda,
+    civicPalace => Place.civicPalace,
+    citadel => Place.citadel,
+    ancientColumn => Place.ancientColumn,
+    ceremonialGate => Place.ceremonialGate,
+    waysideChapel => Place.waysideChapel,
+    starShrine => Place.starShrine,
+    memorial => Place.memorial,
+    ferryLanding => Place.ferryLanding,
+    flowerBed => Place.flowerBed,
+    plantNursery => Place.plantNursery,
+    coniferGrove => Place.coniferGrove,
+    potteryStall => Place.potteryStall,
+    leatherStall => Place.leatherStall,
+    toolStall => Place.toolStall,
+    pyramidalHall => Place.pyramidalHall,
+    domedPavilion => Place.domedPavilion,
+    terracedShrine => Place.terracedShrine,
+    fortifiedGate => Place.fortifiedGate,
+    stoneRetreat => Place.stoneRetreat,
     _ => null,
   };
   String get purpose => switch (this) {
@@ -91,7 +262,7 @@ enum Tool {
     path => 'Extend the lane, one cell at a time.',
     remove => 'Leave a little history behind.',
     garden =>
-      '${Rules.gardenCapacity} work positions · earn coins while working.',
+      '${Rules.gardenCapacity} work positions · rotates crops with the season.',
     green =>
       '${Rules.greenCapacity} visitor spaces · social visits improve mood; evening gatherings.',
     workshop => '1 specialised job · 0.4 coin/s while working.',
@@ -116,6 +287,71 @@ enum Tool {
     mushroomFarm => '2 underground jobs · produces Provisions without surface seasons · 8 coins.',
     causeway => 'Raised road · ignores wet ground/weather/flood closures · Causeways beside both town entrances keep snowbound passes open · 3 coins/cell.',
     lanternRoad => 'Cavern road · 35% quicker travel · 2 coins/cell.',
+    wellCourt => '4 outdoor visitor spaces · social visits improve mood.',
+    kennel => '2 outdoor visitor spaces · meet the settlement dog.',
+    pasture =>
+      '1 livestock job · raises goats and pigs for regional Provisions.',
+    chickenCoop => '1 poultry job · keeps chickens for regional Provisions.',
+    apiary => '1 beekeeper · a staffed hive boosts Farms within 2 tiles in warm seasons.',
+    forge => '2 smiths · productive work generates regional Crafted Wares.',
+    loadingYard => '1 handler · staffed loading yard handles freight 50% faster at Markets within 2 tiles.',
+    chimneyCottage =>
+      'A chimney-roof home for one resident by a connected road.',
+    clayCottage => 'A clay-roof home for one resident by a connected road.',
+    rowHouse =>
+      'One resident per plot · adjoining Row Houses share a longhouse facade.',
+    fountainSquare =>
+      '6 outdoor seats · hosts evening gatherings and visiting storytellers.',
+    gatePlaza => '4 outdoor seats · attracts Wayfarers and visiting guides.',
+    readingRoom =>
+      '4 covered seats · attracts Lanternfolk and visiting librarians.',
+    musicHall => '8 covered seats · attracts Bellkin and visiting musicians.',
+    fishingWharf => '2 fishing jobs · build beside navigable water and a connected road to produce Provisions.',
+    cargoWharf => '1 harbour job · build beside water with an unbridged route to the open sea.',
+    ruinCourt => '4 outdoor seats · a gathering place around a ruined column.',
+    weaver => '1 weaver job · 0.35 coin/s and Crafted Wares through actual work · click to enter.',
+    carpenter => '1 carpenter job · 0.4 coin/s and Crafted Wares through actual work · click to enter.',
+    shadeGrove => 'Native tree plot · two nature-visit spaces · groves shelter rabbits and hawks.',
+    palmGrove =>
+      'Native palm plot · two nature-visit spaces · supports grove wildlife.',
+    meadow => 'Native meadow plants · two nature-visit spaces · pollination, compost and livestock grazing nearby.',
+    reedGarden => 'Native shoots · two nature-visit spaces · wet ground attracts snails; sanctuary keepers protect nearby crops.',
+    flowerBed => 'Native flowers and grasses · two nature-visit spaces · warm-season butterfly visits; enriches nearby working poultry yards.',
+    plantNursery => 'Native young plantings · two nature-visit spaces · mice and warm-season hornets; enriches nearby working ponds and dry gardens.',
+    pyramidalHall => '4 covered civic visitor spaces · completed visits support fellowship · click to enter.',
+    domedPavilion => '4 covered civic visitor spaces · completed visits support fellowship · click to enter.',
+    terracedShrine => '2 covered civic visitor spaces · completed visits support fellowship · click to enter.',
+    fortifiedGate => '4 outdoor civic visitor spaces · completed visits support fellowship · click to enter.',
+    stoneRetreat => '4 covered civic visitor spaces · completed visits support fellowship · click to enter.',
+    potteryStall => '1 artisan · actual work earns 0.35 coin/s and regional Crafted Wares · 2 covered visitor spaces · click to enter · 18 coins.',
+    leatherStall => '1 artisan · actual work earns 0.35 coin/s and regional Crafted Wares · 2 covered visitor spaces · click to enter · 18 coins.',
+    toolStall => '1 artisan · actual work earns 0.35 coin/s and regional Crafted Wares · 2 covered visitor spaces · click to enter · 18 coins.',
+    coniferGrove => 'Native conifers and bent trees · two nature-visit spaces · woodland visitors; a nearby staffed sanctuary can host elephants beside its water.',
+    dryGarden => 'Native cactus bed · two nature-visit spaces · beetle compost supports nearby Farms.',
+    duckPond => 'One keeper job and three nature-visit spaces · needs adjacent water · actual work produces Provisions.',
+    wetlandSanctuary => 'One keeper job and four nature-visit spaces · needs three water cells within two tiles · protects nearby wet gardens.',
+    forum => '6 civic visitor spaces · completed visits support fellowship.',
+    archive => '1 archivist + 3 visitor spaces · 30 seconds of actual research supports heritage visits within 6 tiles · click to enter.',
+    chapel => '4 civic visitor spaces · completed visits support fellowship.',
+    domedSanctuary =>
+      '4 civic visitor spaces · completed visits support fellowship.',
+    steppedShrine =>
+      '2 civic visitor spaces · completed visits support fellowship.',
+    pagoda => '4 civic visitor spaces · completed visits support fellowship.',
+    civicPalace => '1 steward + 6 visitor spaces · a working steward supports civic visits within 4 tiles · click to enter.',
+    citadel => '8 civic visitor spaces · completed visits support fellowship.',
+    ancientColumn =>
+      '2 civic visitor spaces · completed visits support fellowship.',
+    ceremonialGate =>
+      '4 civic visitor spaces · completed visits support fellowship.',
+    waysideChapel =>
+      '2 civic visitor spaces · completed visits support fellowship.',
+    starShrine =>
+      '2 civic visitor spaces · completed visits support fellowship.',
+    memorial => '2 civic visitor spaces · completed visits support fellowship.',
+    ferryLanding => '1 dockkeeper · includes a road approach · pair two landings using Ferries · 2 passengers per boat · click for the landing room.',
+    gableCottage => 'One resident per plot · native house exterior · click to inspect the home.',
+    courtyardHouse => 'One resident per plot · native house exterior · click to inspect the home.',
   };
 }
 
@@ -134,7 +370,55 @@ enum Place {
   lumberCamp,
   commons,
   mineralWorks,
-  mushroomFarm;
+  mushroomFarm,
+  wellCourt,
+  kennel,
+  pasture,
+  chickenCoop,
+  apiary,
+  forge,
+  loadingYard,
+  fountainSquare,
+  gatePlaza,
+  readingRoom,
+  musicHall,
+  fishingWharf,
+  cargoWharf,
+  ruinCourt,
+  weaver,
+  carpenter,
+  shadeGrove,
+  palmGrove,
+  meadow,
+  reedGarden,
+  dryGarden,
+  duckPond,
+  wetlandSanctuary,
+  forum,
+  archive,
+  chapel,
+  domedSanctuary,
+  steppedShrine,
+  pagoda,
+  civicPalace,
+  citadel,
+  ancientColumn,
+  ceremonialGate,
+  waysideChapel,
+  starShrine,
+  memorial,
+  ferryLanding,
+  flowerBed,
+  plantNursery,
+  coniferGrove,
+  potteryStall,
+  leatherStall,
+  toolStall,
+  pyramidalHall,
+  domedPavilion,
+  terracedShrine,
+  fortifiedGate,
+  stoneRetreat;
 
   String get label => switch (this) {
     garden => 'Farm',
@@ -150,35 +434,221 @@ enum Place {
     commons => 'Commons',
     mineralWorks => 'Mineral Works',
     mushroomFarm => 'Mushroom Farm',
+    wellCourt => 'Well Court',
+    kennel => 'Dog Kennel',
+    pasture => 'Livestock Pen',
+    chickenCoop => 'Chicken Coop',
+    apiary => 'Apiary',
+    forge => 'Forge',
+    loadingYard => 'Loading Yard',
+    fountainSquare => 'Fountain Square',
+    gatePlaza => 'Gate Plaza',
+    readingRoom => 'Reading Room',
+    musicHall => 'Music Hall',
+    fishingWharf => 'Fishing Wharf',
+    cargoWharf => 'Cargo Wharf',
+    ruinCourt => 'Ruin Court',
+    weaver => 'Weaver’s House',
+    carpenter => 'Carpenter’s Shop',
+    shadeGrove => 'Shade Grove',
+    palmGrove => 'Palm Grove',
+    meadow => 'Meadow',
+    reedGarden => 'Reed Garden',
+    dryGarden => 'Dry Garden',
+    duckPond => 'Duck Pond',
+    wetlandSanctuary => 'Hippo Sanctuary',
+    forum => 'Forum',
+    archive => 'Archive',
+    chapel => 'Chapel',
+    domedSanctuary => 'Domed Sanctuary',
+    steppedShrine => 'Stepped Shrine',
+    pagoda => 'Tiered Shrine',
+    civicPalace => 'Civic Palace',
+    citadel => 'Citadel Hall',
+    ancientColumn => 'Ancient Column',
+    ceremonialGate => 'Ceremonial Gate',
+    waysideChapel => 'Wayside Chapel',
+    starShrine => 'Star Chapel',
+    memorial => 'Memorial Garden',
+    ferryLanding => 'Ferry Landing',
+    flowerBed => 'Wildflower Bed',
+    plantNursery => 'Plant Nursery',
+    coniferGrove => 'Conifer Grove',
+    potteryStall => 'Pottery Stall',
+    leatherStall => 'Leather Stall',
+    toolStall => 'Tool Stall',
+    pyramidalHall => 'Pyramidal Hall',
+    domedPavilion => 'Domed Pavilion',
+    terracedShrine => 'Terraced Shrine',
+    fortifiedGate => 'Fortified Gate',
+    stoneRetreat => 'Stone Retreat',
   };
   int get workCapacity => switch (this) {
-    garden || mushroomFarm || mineralWorks => Rules.gardenCapacity,
-    workshop || lumberCamp => 1,
-    market || watchpost || inn => 1,
-    firehouse => 2,
+    garden ||
+    mushroomFarm ||
+    mineralWorks ||
+    fishingWharf => Rules.gardenCapacity,
+    workshop ||
+    lumberCamp ||
+    pasture ||
+    chickenCoop ||
+    apiary ||
+    loadingYard ||
+    weaver ||
+    carpenter ||
+    potteryStall ||
+    leatherStall ||
+    toolStall ||
+    duckPond ||
+    wetlandSanctuary ||
+    archive ||
+    civicPalace ||
+    ferryLanding => 1,
+    market || watchpost || inn || cargoWharf => 1,
+    firehouse || forge => 2,
     _ => 0,
   };
   int get visitorCapacity => switch (this) {
-    green => Rules.greenCapacity,
-    hall => 8,
+    green || fountainSquare => Rules.greenCapacity,
+    hall || musicHall => 8,
     commons => 12,
-    market => 3,
-    inn => 4,
+    market || cargoWharf => 3,
+    inn || wellCourt || gatePlaza || readingRoom || ruinCourt => 4,
+    kennel ||
+    shadeGrove ||
+    palmGrove ||
+    meadow ||
+    reedGarden ||
+    dryGarden ||
+    flowerBed ||
+    plantNursery ||
+    coniferGrove ||
+    potteryStall ||
+    leatherStall ||
+    toolStall => 2,
+    forum => 6,
+    pyramidalHall => 4,
+    domedPavilion => 4,
+    terracedShrine => 2,
+    fortifiedGate => 4,
+    stoneRetreat => 4,
+    archive => 3,
+    chapel => 4,
+    domedSanctuary => 4,
+    steppedShrine => 2,
+    pagoda => 4,
+    civicPalace => 6,
+    citadel => 8,
+    ancientColumn => 2,
+    ceremonialGate => 4,
+    waysideChapel => 2,
+    starShrine => 2,
+    memorial => 2,
+    duckPond => 3,
+    wetlandSanctuary => 4,
     _ => 0,
   };
   int get income => switch (this) {
     garden || mushroomFarm => Rules.workIncomePerSecond,
     mineralWorks => 300,
-    workshop => 400,
+    workshop || carpenter => 400,
+    weaver || potteryStall || leatherStall || toolStall => 350,
     market || firehouse || watchpost => 100,
-    inn => 150,
+    inn || pasture || cargoWharf => 150,
+    fishingWharf => 225,
+    chickenCoop => 125,
+    apiary || loadingYard => 100,
+    forge => 325,
     lumberCamp => 200,
+    ferryLanding => 100,
+    archive => 200,
+    civicPalace => 150,
+    duckPond => 160,
+    wetlandSanctuary => 100,
     _ => 0,
   };
+  bool get civicVenue => const [
+    pyramidalHall,
+    domedPavilion,
+    terracedShrine,
+    fortifiedGate,
+    stoneRetreat,
+    forum,
+    archive,
+    chapel,
+    domedSanctuary,
+    steppedShrine,
+    pagoda,
+    civicPalace,
+    citadel,
+    ancientColumn,
+    ceremonialGate,
+    waysideChapel,
+    starShrine,
+    memorial,
+  ].contains(this);
+  bool get habitatPlant => [
+    shadeGrove,
+    palmGrove,
+    meadow,
+    reedGarden,
+    dryGarden,
+    flowerBed,
+    plantNursery,
+    coniferGrove,
+  ].contains(this);
+  bool get natureVenue =>
+      habitatPlant || this == duckPond || this == wetlandSanctuary;
   bool get protective => this == firehouse || this == watchpost;
-  double get workDuration => protective
+  bool get coveredLeisure =>
+      this == hall ||
+      this == commons ||
+      this == readingRoom ||
+      this == musicHall ||
+      this == potteryStall ||
+      this == leatherStall ||
+      this == toolStall ||
+      this == pyramidalHall ||
+      this == domedPavilion ||
+      this == terracedShrine ||
+      this == stoneRetreat ||
+      const [
+        forum,
+        archive,
+        chapel,
+        domedSanctuary,
+        steppedShrine,
+        pagoda,
+        civicPalace,
+        citadel,
+        waysideChapel,
+        starShrine,
+      ].contains(this);
+  bool get eveningGathering =>
+      this == green || this == fountainSquare || this == ruinCourt;
+  bool get craftsWares => [
+    workshop,
+    forge,
+    weaver,
+    carpenter,
+    potteryStall,
+    leatherStall,
+    toolStall,
+  ].contains(this);
+  bool get producesProvisions => switch (this) {
+    garden ||
+    mushroomFarm ||
+    pasture ||
+    chickenCoop ||
+    fishingWharf ||
+    duckPond => true,
+    _ => false,
+  };
+  double get workDuration => this == ferryLanding
       ? 60
-      : this == market || this == inn
+      : protective
+      ? 60
+      : this == market || this == inn || this == cargoWharf
       ? 35
       : Rules.workDuration;
 }
@@ -206,6 +676,15 @@ class Cell {
 }
 
 class Lot {
+  static const homeTokens = [
+    'cottage0',
+    'cottage1',
+    'cottage2',
+    'cottage3',
+    'cottage4',
+    'cottage5',
+    'cottage6',
+  ];
   final Terrain terrain;
   final BridgeAxis? bridge;
   final int grass;
@@ -261,6 +740,9 @@ int variation(int seed, Cell c, int salt) {
 class Landscape {
   final int seed, width, height;
   final GenerationInfo? generation;
+  final List<LandParcel> parcels;
+  final List<Cell> villageRoots;
+  final int baseWidth, baseHeight;
   final List<Lot> lots;
   final int nextCottageId;
   Landscape(
@@ -270,13 +752,113 @@ class Landscape {
     Iterable<Lot> lots, {
     this.nextCottageId = 1,
     this.generation,
-  }) : lots = List.unmodifiable(lots);
-  Cell get arrival => Cell(0, height ~/ 2);
-  bool contains(Cell c) => c.x >= 0 && c.y >= 0 && c.x < width && c.y < height;
-  Lot at(Cell c) => lots[c.y * width + c.x];
+    LandParcel? parcel,
+    List<LandParcel>? parcels,
+    Iterable<Cell> villageRoots = const [],
+    int? baseWidth,
+    int? baseHeight,
+  }) : lots = List.unmodifiable(lots),
+       villageRoots = List.unmodifiable(villageRoots),
+       parcels = List.unmodifiable(parcels ?? [?parcel]),
+       baseWidth = baseWidth ?? parcel?.start ?? width,
+       baseHeight = baseHeight ?? height;
+  LandParcel? get parcel => parcels.lastOrNull;
+  // parcels are immutable; tile and route lookups share their derived bounds.
+  late final int left = parcels.fold(
+    0,
+    (value, p) => p.start < value ? p.start : value,
+  );
+  late final int top = parcels.fold(
+    0,
+    (value, p) => p.top < value ? p.top : value,
+  );
+  int get right => left + width;
+  int get bottom => top + height;
+  int indexOf(Cell cell) => (cell.y - top) * width + cell.x - left;
+  Cell cellAtIndex(int index) =>
+      Cell(left + index % width, top + index ~/ width);
+  EnvironmentPreset? biomeAt(Cell cell) =>
+      parcels.where((p) => p.contains(cell.x, cell.y)).firstOrNull?.biome ??
+      generation?.preset;
+  LandParcel adjoining(LandDirection direction, EnvironmentPreset biome) =>
+      switch (direction) {
+        LandDirection.east => LandParcel.area(
+          right,
+          top,
+          LandParcel.span,
+          height,
+          biome,
+          direction,
+        ),
+        LandDirection.west => LandParcel.area(
+          left - LandParcel.span,
+          top,
+          LandParcel.span,
+          height,
+          biome,
+          direction,
+        ),
+        LandDirection.south => LandParcel.area(
+          left,
+          bottom,
+          width,
+          LandParcel.span,
+          biome,
+          direction,
+        ),
+        LandDirection.north => LandParcel.area(
+          left,
+          top - LandParcel.span,
+          width,
+          LandParcel.span,
+          biome,
+          direction,
+        ),
+      };
+  bool canExpand(LandDirection direction) => direction.horizontal
+      ? width + LandParcel.span <= LandParcel.maxWidth
+      : height + LandParcel.span <= LandParcel.maxHeight;
+  Landscape appendParcel(
+    LandParcel addition,
+    List<Lot> terrain, {
+    int? counter,
+    Iterable<Cell> roots = const [],
+  }) {
+    final west = addition.start < left ? addition.start : left;
+    final north = addition.top < top ? addition.top : top;
+    final w = width + (addition.direction.horizontal ? LandParcel.span : 0);
+    final h = height + (addition.direction.horizontal ? 0 : LandParcel.span);
+    return Landscape(
+      seed,
+      w,
+      h,
+      [
+        for (var y = north; y < north + h; y++)
+          for (var x = west; x < west + w; x++)
+            contains(Cell(x, y))
+                ? at(Cell(x, y))
+                : terrain[(y - addition.top) * addition.width +
+                      x -
+                      addition.start],
+      ],
+      nextCottageId: counter == null || nextCottageId > counter
+          ? nextCottageId
+          : counter,
+      generation: generation,
+      parcels: [...parcels, addition],
+      villageRoots: [...villageRoots, ...roots],
+      baseWidth: baseWidth,
+      baseHeight: baseHeight,
+    )..closeRoads(closures);
+  }
+
+  Cell get arrival => Cell(0, baseHeight ~/ 2);
+  bool contains(Cell c) =>
+      c.x >= left && c.x < right && c.y >= top && c.y < bottom;
+  Lot at(Cell c) => lots[indexOf(c)];
   Iterable<Cell> get cells sync* {
-    for (var y = 0; y < height; y++) {
-      for (var x = 0; x < width; x++) {
+    for (var y = top; y < bottom; y++) {
+      for (var x = left; x < right; x++) {
         yield Cell(x, y);
       }
     }
@@ -301,8 +883,25 @@ class Landscape {
     ]);
   }
 
+  Map<Cell, (Cell, double)> _ferryLinks = const {};
+  bool Function(Cell)? waterOccupied;
+  double? ferryCost(Cell from, Cell to) =>
+      _ferryLinks[from]?.$1 == to ? _ferryLinks[from]!.$2 : null;
+  bool setFerryLinks(Map<Cell, (Cell, double)> next) {
+    if (next.length == _ferryLinks.length &&
+        next.entries.every((e) => _ferryLinks[e.key] == e.value)) {
+      return false;
+    }
+    _ferryLinks = Map.unmodifiable(next);
+    _activePaths = null;
+    _access.clear();
+    _arrivalOrigins.clear();
+    return true;
+  }
+
   Set<Cell>? _activePaths;
   final Map<Cell, Cell?> _access = {};
+  final Map<Cell, Cell> _arrivalOrigins = {};
   Set<Cell> get activePaths => _activePaths ??= _connected();
   // temporary hazards never enter concrete terrain saves or construction history.
   Set<Cell> closures = const {};
@@ -310,9 +909,53 @@ class Landscape {
     closures = Set.unmodifiable(cells);
     _activePaths = null;
     _access.clear();
+    _arrivalOrigins.clear();
   }
 
   late final Set<Cell> completeBridgeCells = _completeBridges();
+  bool navigableWater(Cell c) =>
+      contains(c) && at(c).terrain == Terrain.water && at(c).bridge == null;
+
+  late final Set<Cell> oceanWater = Set.unmodifiable(
+    _coastalWater(underBridges: true).keys,
+  );
+  late final Map<Cell, Cell?> _sailingCourse = _coastalWater(
+    underBridges: false,
+  );
+  bool reachesSea(Cell c) => _sailingCourse.containsKey(c);
+
+  Map<Cell, Cell?> _coastalWater({required bool underBridges}) {
+    if (generation?.preset != EnvironmentPreset.saltCoast) return {};
+    bool eligible(Cell c) =>
+        contains(c) &&
+        at(c).terrain == Terrain.water &&
+        (underBridges || navigableWater(c));
+    final course = <Cell, Cell?>{
+      for (var x = left; x < right; x++)
+        if (eligible(Cell(x, top))) Cell(x, top): null,
+    };
+    final queue = Queue<Cell>.of(course.keys);
+    while (queue.isNotEmpty) {
+      final current = queue.removeFirst();
+      for (final next in current.neighbours) {
+        if (!eligible(next) || course.containsKey(next)) continue;
+        course[next] = current;
+        queue.add(next);
+      }
+    }
+    return course;
+  }
+
+  Cell? berth(Cell shore, {bool sailing = false}) =>
+      shore.neighbours.where(sailing ? reachesSea : navigableWater).firstOrNull;
+
+  Iterable<Cell> courseToSea(Cell berth) sync* {
+    for (Cell? cell = berth; cell != null; cell = _sailingCourse[cell]) {
+      if (!reachesSea(cell)) return;
+      yield cell;
+    }
+  }
+
   late final Set<Cell> floodRisk = {
     for (final c in cells.where((c) => at(c).terrain == Terrain.water))
       for (var dy = -2; dy <= 2; dy++)
@@ -361,19 +1004,55 @@ class Landscape {
             : lot.terrain.roadAllowed);
   }
 
-  bool roadStep(Cell from, Cell to) =>
+  bool physicalRoadStep(Cell from, Cell to) =>
       contains(from) &&
       roadCell(to) &&
       (from.x - to.x).abs() + (from.y - to.y).abs() == 1 &&
       _aligned(from, to) &&
       _aligned(to, from);
+  bool roadStep(Cell from, Cell to) =>
+      physicalRoadStep(from, to) ||
+      contains(from) && roadCell(to) && ferryCost(from, to) != null;
   bool _aligned(Cell c, Cell n) =>
       at(c).bridge == null ||
       (at(c).bridge == BridgeAxis.horizontal ? c.y == n.y : c.x == n.x);
-  Iterable<Cell> pathNeighbours(Cell c) => c.neighbours.where(
-    (n) => roadCell(n) && _aligned(n, c) && (!contains(c) || _aligned(c, n)),
-  );
-  Set<Cell> _connected() => pathComponent(arrival);
+  Iterable<Cell> pathNeighbours(Cell c, {bool ferries = true}) sync* {
+    yield* c.neighbours.where(
+      (n) => roadCell(n) && _aligned(n, c) && (!contains(c) || _aligned(c, n)),
+    );
+    final ferry = ferries ? _ferryLinks[c]?.$1 : null;
+    if (ferry != null && roadCell(c) && roadCell(ferry)) yield ferry;
+  }
+
+  Set<Cell> _connected() {
+    final connected = <Cell>{};
+    for (final root in [arrival, ...villageRoots]) {
+      if (!connected.contains(root)) connected.addAll(pathComponent(root));
+    }
+    return Set.unmodifiable(connected);
+  }
+
+  Cell arrivalFor(Cell home) {
+    // the main entrance is also the fallback when no other root is reachable.
+    if (villageRoots.isEmpty) return arrival;
+    return contains(home)
+        ? _arrivalOrigins.putIfAbsent(home, () => _findArrivalOrigin(home))
+        : _findArrivalOrigin(home);
+  }
+
+  Cell _findArrivalOrigin(Cell home) {
+    final access = localAccess(home);
+    if (access == null) return arrival;
+    final component = pathComponent(access);
+    final roots = [arrival, ...villageRoots].where(component.contains).toList();
+    roots.sort(
+      (a, b) => ((a.x - home.x).abs() + (a.y - home.y).abs()).compareTo(
+        (b.x - home.x).abs() + (b.y - home.y).abs(),
+      ),
+    );
+    return roots.firstOrNull ?? arrival;
+  }
+
   Set<Cell> pathComponent(Cell start) {
     final result = <Cell>{};
     final queue = Queue<Cell>()..add(start);
@@ -424,14 +1103,22 @@ class Landscape {
   });
   bool occupied(Cell c) =>
       at(c).path || at(c).cottage != null || at(c).place != null;
-  Landscape withCounter(int counter) => Landscape(
-    seed,
-    width,
-    height,
-    lots,
-    nextCottageId: counter,
-    generation: generation,
-  )..closeRoads(closures);
+  Landscape withCounter(int counter) =>
+      Landscape(
+          seed,
+          width,
+          height,
+          lots,
+          nextCottageId: counter,
+          generation: generation,
+          parcels: parcels,
+          villageRoots: villageRoots,
+          baseWidth: baseWidth,
+          baseHeight: baseHeight,
+        )
+        ..closeRoads(closures)
+        ..setFerryLinks(_ferryLinks)
+        ..waterOccupied = waterOccupied;
   Cell? localAccess(Cell home, {Cell? from}) {
     for (final n in pathNeighbours(home)) {
       if (from == null || pathRoute(from, n) != null) return n;
@@ -478,15 +1165,22 @@ class Landscape {
 
   Landscape replace(Cell c, Lot lot, {bool allocateCottage = false}) {
     final next = lots.toList();
-    next[c.y * width + c.x] = lot;
+    next[indexOf(c)] = lot;
     return Landscape(
-      seed,
-      width,
-      height,
-      next,
-      nextCottageId: nextCottageId + (allocateCottage ? 1 : 0),
-      generation: generation,
-    )..closeRoads(closures);
+        seed,
+        width,
+        height,
+        next,
+        nextCottageId: nextCottageId + (allocateCottage ? 1 : 0),
+        generation: generation,
+        parcels: parcels,
+        villageRoots: villageRoots,
+        baseWidth: baseWidth,
+        baseHeight: baseHeight,
+      )
+      ..closeRoads(closures)
+      ..setFerryLinks(_ferryLinks)
+      ..waterOccupied = waterOccupied;
   }
 
   Map<String, Object> toJson() => {
@@ -494,6 +1188,32 @@ class Landscape {
     'nextCottageId': nextCottageId,
     'seed': seed,
     if (generation != null) 'generation': generation!.toJson(),
+    if (parcels.length == 1 && parcel!.legacy) 'parcel': parcel!.toJson(),
+    if (parcels.isNotEmpty && !(parcels.length == 1 && parcel!.legacy))
+      'expansion': {
+        'version': 2,
+        'baseWidth': baseWidth,
+        'baseHeight': baseHeight,
+        'parcels': parcels
+            .map(
+              (p) => LandParcel.area(
+                p.start,
+                p.top,
+                p.width,
+                p.height,
+                p.biome,
+                p.direction,
+              ).toJson(),
+            )
+            .toList(),
+      },
+    if (villageRoots.isNotEmpty)
+      'villageRoots': {
+        'version': 1,
+        'cells': [
+          for (final root in villageRoots) [root.x, root.y],
+        ],
+      },
     'width': width,
     'height': height,
     'lots': [
@@ -520,7 +1240,12 @@ class Landscape {
     }
 
     final seed = integer('seed', 0, 2147483646);
-    final w = integer('width', 16, 80), h = integer('height', 12, 60);
+    final expanded = d.containsKey('expansion');
+    final w = integer('width', 16, expanded ? LandParcel.maxWidth : 80),
+        h = integer('height', 12, expanded ? LandParcel.maxHeight : 60);
+    final layout = decodeExpansion(d, w, h);
+    final left = layout.$1.fold<int>(0, (n, p) => p.start < n ? p.start : n),
+        top = layout.$1.fold<int>(0, (n, p) => p.top < n ? p.top : n);
     final legacy = d['schema'] == 1;
     final modern = [3, 4, 5, 6].contains(d['schema']);
     final nextId = legacy ? 1 : integer('nextCottageId', 1, 1000000000);
@@ -546,7 +1271,9 @@ class Landscape {
           !Scenery.values.any((s) => s.name == row[1]) ||
           !Trace.values.any((t) => t.name == row[2]) ||
           row[3] is! bool ||
-          ![null, 'cottage0', 'cottage1'].contains(row[4])) {
+          (row[4] != null &&
+              !(modern ? Lot.homeTokens : const ['cottage0', 'cottage1'])
+                  .contains(row[4]))) {
         throw const FormatException('Invalid terrain or content identifier.');
       }
       final extended = modern && row.length == 11;
@@ -574,15 +1301,11 @@ class Landscape {
                 orElse: () => throw const FormatException('Invalid road kind.'),
               )
             : RoadKind.dirt,
-        cottage: row[4] == null
-            ? null
-            : row[4] == 'cottage0'
-            ? 0
-            : 1,
+        cottage: row[4] == null ? null : Lot.homeTokens.indexOf(row[4]),
         cottageId: row[4] == null
             ? null
             : legacy
-            ? 'legacy-${lots.length % w}-${lots.length ~/ w}'
+            ? 'legacy-${left + lots.length % w}-${top + lots.length ~/ w}'
             : row[5] is String
             ? row[5]
             : null,
@@ -656,10 +1379,36 @@ class Landscape {
     final generation = d.containsKey('generation')
         ? GenerationInfo.decode(d['generation'])
         : null;
-    if (generation != null && (generation.seed != seed || w != 40 || h != 30)) {
+    if (generation != null &&
+        (generation.seed != seed || layout.$2 != 40 || layout.$3 != 30)) {
       throw const FormatException(
         'Generation metadata does not match this world.',
       );
+    }
+    final villageRoots = <Cell>[];
+    if (d['villageRoots'] != null) {
+      final raw = d['villageRoots'];
+      if (raw is! Map ||
+          raw['version'] != 1 ||
+          raw['cells'] is! List ||
+          raw['cells'].length > 10) {
+        throw const FormatException('Invalid village arrival points.');
+      }
+      for (final value in raw['cells']) {
+        if (value is! List ||
+            value.length != 2 ||
+            value.any((n) => n is! int)) {
+          throw const FormatException('Invalid village arrival point.');
+        }
+        final root = Cell(value[0], value[1]);
+        if (!layout.$1.any((p) => p.contains(root.x, root.y)) ||
+            villageRoots.contains(root)) {
+          throw const FormatException(
+            'Village arrival outside purchased land or duplicated.',
+          );
+        }
+        villageRoots.add(root);
+      }
     }
     final result = Landscape(
       seed,
@@ -668,6 +1417,10 @@ class Landscape {
       lots,
       nextCottageId: nextId,
       generation: generation,
+      parcels: layout.$1,
+      villageRoots: villageRoots,
+      baseWidth: layout.$2,
+      baseHeight: layout.$3,
     );
     if (!result.roadCell(result.arrival)) {
       throw const FormatException('The arrival path is missing.');
@@ -702,7 +1455,7 @@ class Placement {
     return Rules.cost(
       lot.place?.name ??
           (lot.cottage != null
-              ? 'cottage'
+              ? Tool.homeTool(lot.cottage!).name
               : lot.road == RoadKind.stone
               ? 'stoneRoad'
               : lot.road == RoadKind.gardenPath
@@ -719,7 +1472,8 @@ class Placement {
       if (c == cell ||
           c == movingFrom ||
           ((before.at(c).path || after!.at(c).path) &&
-              (before.roadMask(c) != after!.roadMask(c) ||
+              (before.at(c).path != after!.at(c).path ||
+                  before.roadMask(c) != after!.roadMask(c) ||
                   before.activePaths.contains(c) !=
                       after!.activePaths.contains(c))) ||
           ((before.at(c).cottage != null || before.at(c).place != null) &&
@@ -731,7 +1485,7 @@ class Placement {
 }
 
 Tool? buildingTool(Lot lot) => lot.cottage != null
-    ? Tool.cottage
+    ? Tool.homeTool(lot.cottage!)
     : lot.place == null
     ? null
     : Tool.values.firstWhere((t) => t.place == lot.place);
@@ -769,6 +1523,21 @@ Placement evaluateMove(Landscape world, Cell from, Cell to) {
   );
 }
 
+int nearbyWater(Landscape world, Cell cell, int range) {
+  var water = 0;
+  for (var y = -range; y <= range; y++) {
+    for (var x = -range + y.abs(); x <= range - y.abs(); x++) {
+      final c = Cell(cell.x + x, cell.y + y);
+      if (world.contains(c) &&
+          world.at(c).terrain == Terrain.water &&
+          !world.at(c).path) {
+        water++;
+      }
+    }
+  }
+  return water;
+}
+
 int nearbyTimber(Landscape world, Cell cell) {
   var count = 0;
   final queue = <(Cell, int)>[(cell, 0)], seen = <Cell>{cell};
@@ -778,6 +1547,14 @@ int nearbyTimber(Landscape world, Cell cell) {
     for (final at in current.neighbours) {
       if (!world.contains(at) || !seen.add(at)) continue;
       final lot = world.at(at);
+      if ([
+        Place.shadeGrove,
+        Place.palmGrove,
+        Place.coniferGrove,
+      ].contains(lot.place)) {
+        count++;
+        continue;
+      }
       if (lot.terrain == Terrain.rock ||
           lot.terrain == Terrain.water ||
           lot.cottage != null ||
@@ -946,6 +1723,31 @@ Placement evaluate(
   if (tool == Tool.lumberCamp && nearbyTimber(world, c) == 0) {
     return no('A Lumber Camp needs standing woodland within 3 cells.');
   }
+  if (tool == Tool.duckPond &&
+      !c.neighbours.any(
+        (cell) =>
+            world.contains(cell) &&
+            world.at(cell).terrain == Terrain.water &&
+            !world.at(cell).path,
+      )) {
+    return no('A Duck Pond needs adjacent water and a connected road.');
+  }
+  if (tool == Tool.wetlandSanctuary && nearbyWater(world, c, 2) < 3) {
+    return no(
+      'A Hippo Sanctuary needs at least three water cells within two tiles.',
+    );
+  }
+  if (tool == Tool.ferryLanding && world.berth(c) == null) {
+    return no(
+      'A Ferry Landing needs adjacent unbridged water and a road on its bank.',
+    );
+  }
+  if (tool == Tool.fishingWharf && world.berth(c) == null) {
+    return no('A Fishing Wharf needs adjoining water with a clear berth.');
+  }
+  if (tool == Tool.cargoWharf && world.berth(c, sailing: true) == null) {
+    return no('A Cargo Wharf needs a clear water route to the open sea.');
+  }
   final environment = world.generation?.preset;
   if ([Tool.mineralWorks, Tool.mushroomFarm, Tool.lanternRoad].contains(tool) &&
       environment != EnvironmentPreset.caverns) {
@@ -962,6 +1764,32 @@ Placement evaluate(
       'Underground farming needs Mushroom Farms; Workshops and trade also support a town.',
     );
   }
+  if (environment == EnvironmentPreset.caverns &&
+      [
+        Tool.shadeGrove,
+        Tool.palmGrove,
+        Tool.meadow,
+        Tool.reedGarden,
+        Tool.dryGarden,
+        Tool.flowerBed,
+        Tool.plantNursery,
+        Tool.coniferGrove,
+        Tool.duckPond,
+        Tool.wetlandSanctuary,
+        Tool.ferryLanding,
+        Tool.ancientColumn,
+        Tool.ceremonialGate,
+        Tool.memorial,
+        Tool.wellCourt,
+        Tool.kennel,
+        Tool.pasture,
+        Tool.chickenCoop,
+        Tool.apiary,
+        Tool.loadingYard,
+        Tool.fishingWharf,
+      ].contains(tool)) {
+    return no('${tool.label} needs outdoor ground.');
+  }
   if (tool == Tool.garden &&
       environment == EnvironmentPreset.tundra &&
       c.y < 11) {
@@ -969,8 +1797,50 @@ Placement evaluate(
       'The northern frost shelf cannot support a Farm. Use the sheltered southern ground.',
     );
   }
+  if (tool == Tool.ferryLanding) {
+    final local = world.localAccess(c);
+    final apron =
+        local ??
+        c.neighbours
+            .where(
+              (n) =>
+                  world.contains(n) &&
+                  world.at(n).terrain.roadAllowed &&
+                  !world.occupied(n) &&
+                  world.at(n).scenery != Scenery.oak,
+            )
+            .firstOrNull;
+    if (apron == null) {
+      return no('Leave clear land beside the landing for a road approach.');
+    }
+    var next = world.replace(
+      c,
+      Lot(
+        grass: old.grass,
+        terrain: old.terrain,
+        trace: Trace.pad,
+        place: Place.ferryLanding,
+        placeId: 'ferryLanding-${world.nextCottageId}',
+      ),
+      allocateCottage: true,
+    );
+    if (local == null) {
+      final lot = world.at(apron);
+      next = next.replace(
+        apron,
+        Lot(grass: lot.grass, terrain: lot.terrain, path: true),
+      );
+    }
+    return Placement(
+      world,
+      next,
+      c,
+      'Place Ferry Landing with a road approach',
+      apron,
+    );
+  }
   final access = world.access(c);
-  if (access == null) {
+  if (access == null && !(tool.isRoad && world.villageRoots.contains(c))) {
     return no(
       tool.isRoad
           ? 'Extend a path connected to the arrival lane.'
@@ -980,6 +1850,9 @@ Placement evaluate(
   final replacement = old.scenery == Scenery.vegetables
       ? ' · replaces plants'
       : '';
+  final housing = tool == Tool.cottage
+      ? variation(world.seed, c, 4) % 2
+      : tool.housingVariant;
   return Placement(
     world,
     world.replace(
@@ -990,8 +1863,8 @@ Placement evaluate(
         path: tool.isRoad,
         road: tool.roadKind,
         trace: tool.isRoad ? Trace.none : Trace.pad,
-        cottage: tool == Tool.cottage ? variation(world.seed, c, 4) % 2 : null,
-        cottageId: tool == Tool.cottage ? 'home-${world.nextCottageId}' : null,
+        cottage: housing,
+        cottageId: housing == null ? null : 'home-${world.nextCottageId}',
         place: tool.place,
         placeId: tool.place == null
             ? null
@@ -1092,7 +1965,19 @@ class LandscapeSession {
     return _commit(checked.after!, 0);
   }
 
+  bool _safeFerryWater(Landscape next) =>
+      world.waterOccupied == null ||
+      next.cells.every(
+        (c) =>
+            next.at(c).bridge == null ||
+            world.at(c).bridge != null ||
+            !(world.waterOccupied?.call(c) ?? false),
+      );
   bool _commit(Landscape next, int price) {
+    if (!_safeFerryWater(next)) {
+      historyError = 'Wait for the ferry to clear this crossing.';
+      return false;
+    }
     _undo.add(ConstructionEdit(world, next, price));
     if (_undo.length > historyLimit) _undo.removeAt(0);
     _redo.clear();
@@ -1117,6 +2002,10 @@ class LandscapeSession {
       return false;
     }
     if (!canUndo) return false;
+    if (!_safeFerryWater(_undo.last.before)) {
+      historyError = 'Wait for the ferry to clear this crossing.';
+      return false;
+    }
     final edit = _undo.removeLast();
     if (edit.repairs.isNotEmpty) {
       if (edit.repairs.any(
@@ -1150,6 +2039,10 @@ class LandscapeSession {
     }
     if (!canRedo) return false;
     final edit = _redo.last;
+    if (!_safeFerryWater(edit.after)) {
+      historyError = 'Wait for the ferry to clear this crossing.';
+      return false;
+    }
     if (money < edit.paid) {
       historyError =
           'Redo needs ${Rules.coins(edit.paid)} coins. The grant and farm work can help.';
@@ -1179,6 +2072,125 @@ class LandscapeSession {
     }
     money -= edit.paid;
     _undo.add(edit);
+    revision++;
+    return true;
+  }
+
+  bool purchaseParcel(
+    Landscape expected,
+    LandParcel parcel,
+    List<Lot> terrain,
+    int price, {
+    int? counter,
+    Iterable<Cell> villageRoots = const [],
+  }) {
+    if (counter != null &&
+        (counter < world.nextCottageId || counter > 1000000000)) {
+      return false;
+    }
+    if (villageRoots.any(
+          (root) =>
+              !parcel.contains(root.x, root.y) ||
+              world.villageRoots.contains(root),
+        ) ||
+        {...villageRoots}.length != villageRoots.length ||
+        world.villageRoots.length + villageRoots.length > 10) {
+      return false;
+    }
+    if (!identical(world, expected) ||
+        stroke != null ||
+        !world.canExpand(parcel.direction) ||
+        !parcel.sameArea(world.adjoining(parcel.direction, parcel.biome)) ||
+        terrain.length != parcel.width * parcel.height ||
+        price < 0 ||
+        money < price) {
+      return false;
+    }
+    Landscape extend(Landscape old) => old.appendParcel(
+      parcel,
+      terrain,
+      counter: counter,
+      roots: villageRoots,
+    );
+    ConstructionEdit extendEdit(ConstructionEdit edit) => ConstructionEdit(
+      extend(edit.before),
+      extend(edit.after),
+      edit.paid,
+      edit.repairs,
+    );
+    final next = extend(world);
+    final undo = _undo.map(extendEdit).toList();
+    final redo = _redo.map(extendEdit).toList();
+    world = next;
+    _undo
+      ..clear()
+      ..addAll(undo);
+    _redo
+      ..clear()
+      ..addAll(redo);
+    money -= price;
+    revision++;
+    return true;
+  }
+
+  bool installCommunity(
+    Landscape expected,
+    Map<Cell, Lot> patch,
+    int counter, {
+    Iterable<Cell> roots = const [],
+    int price = 0,
+  }) {
+    if (!identical(world, expected) ||
+        stroke != null ||
+        money < price ||
+        price < 0 ||
+        patch.keys.any((cell) => !world.contains(cell)) ||
+        counter < world.nextCottageId ||
+        counter > 1000000000) {
+      return false;
+    }
+    final histories = [..._undo, ..._redo];
+    // preserve earlier player edits and their Undo/Redo instead of replacing history.
+    if (histories.any(
+      (edit) => [edit.before, edit.after].any(
+        (old) => patch.keys.any(
+          (cell) =>
+              !old.contains(cell) ||
+              !identical(old.at(cell), expected.at(cell)),
+        ),
+      ),
+    )) {
+      return false;
+    }
+    Landscape merge(Landscape old) => Landscape(
+      old.seed,
+      old.width,
+      old.height,
+      [for (final cell in old.cells) patch[cell] ?? old.at(cell)],
+      nextCottageId: old.nextCottageId > counter ? old.nextCottageId : counter,
+      generation: old.generation,
+      parcels: old.parcels,
+      baseWidth: old.baseWidth,
+      baseHeight: old.baseHeight,
+      villageRoots: [...old.villageRoots, ...roots],
+    )..closeRoads(old.closures);
+    ConstructionEdit mergeEdit(ConstructionEdit edit) => ConstructionEdit(
+      merge(edit.before),
+      merge(edit.after),
+      edit.paid,
+      edit.repairs,
+    );
+    final next = merge(world),
+        undo = _undo.map(mergeEdit).toList(),
+        redo = _redo.map(mergeEdit).toList();
+    world = next;
+    _undo
+      ..clear()
+      ..addAll(undo);
+    _redo
+      ..clear()
+      ..addAll(redo);
+    money -= price;
     revision++;
     return true;
   }
@@ -1391,6 +2403,9 @@ Placement evaluateBridge(Landscape world, Cell start, Cell end) {
     return no('Drag straight from one land bank to the other.');
   }
   final cells = cardinalStroke(start, end).toList();
+  if (cells.any((cell) => world.waterOccupied?.call(cell) ?? false)) {
+    return no('Wait for the ferry to clear this crossing.');
+  }
   if (cells.length < 3 || cells.length > 8) {
     return no('Cross 1–6 water cells, with land at both ends.');
   }
@@ -1426,7 +2441,7 @@ Placement evaluateBridge(Landscape world, Cell start, Cell end) {
   for (final c in cells) {
     final old = world.at(c);
     if (old.path) continue;
-    lots[c.y * world.width + c.x] = Lot(
+    lots[world.indexOf(c)] = Lot(
       grass: old.grass,
       terrain: old.terrain,
       path: true,
@@ -1440,6 +2455,10 @@ Placement evaluateBridge(Landscape world, Cell start, Cell end) {
     lots,
     nextCottageId: world.nextCottageId,
     generation: world.generation,
+    parcels: world.parcels,
+    baseWidth: world.baseWidth,
+    baseHeight: world.baseHeight,
+    villageRoots: world.villageRoots,
   );
   if (!next.roadCell(cells[1])) {
     return no('This span needs both complete land approaches.');

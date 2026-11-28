@@ -1,15 +1,135 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
 
 import 'model.dart';
 import 'climate.dart';
+import 'housing_appearance.dart';
+import 'habitat_art.dart';
+import 'outdoor_animals.dart';
 
 // shared runtime composition: world, relocation ghosts and catalogue thumbnails.
 class BuildArt {
   final Map<String, Sprite> art;
   Season season = Season.summer;
   BuildArt(this.art);
+  static const commonsSprites = [
+    'court-well',
+    'court-table',
+    'court-stool',
+    'court-shrub',
+    'yard-kennel',
+    'yard-dog',
+    'yard-fence',
+    'yard-gate',
+    'yard-goat',
+    'yard-pig',
+    'yard-fork',
+    'yard-nest',
+    'yard-chicken',
+  ];
+  static const workSprites = [
+    'stall-pottery',
+    'stall-leather',
+    'stall-tools',
+    'weaver-house',
+    'carpenter-shop',
+    'plot-wheat',
+    'plot-corn',
+    'plot-cabbage',
+    'plot-greens',
+    'plot-scarecrow',
+    'plot-watering-can',
+    'plot-wheelbarrow',
+    'plot-button-mushroom',
+    'hive-bee',
+    'forge-anvil',
+    'forge-boiler',
+    'forge-tongs',
+    'yard-gravel',
+    'yard-horse',
+    'yard-llama',
+  ];
+  static const ferrySprites = [
+    'ferry-hull',
+    'ferry-anchor',
+    'ferry-barrel',
+    'ferry-crate',
+    'coast-rdl',
+    'coast-url',
+    'coast-udl',
+    'coast-wave',
+    'coast-urd',
+    'coast-ur',
+    'coast-dl',
+    'ferry-landing',
+  ];
+  static const civicSprites = [
+    'landmark-pyramid',
+    'landmark-pavilion',
+    'landmark-terrace',
+    'landmark-fortified-gate',
+    'landmark-retreat',
+    'cottage5',
+    'cottage6',
+    'civic-forum',
+    'civic-archive',
+    'civic-chapel',
+    'civic-dome',
+    'civic-stepped',
+    'civic-tiered',
+    'civic-palace',
+    'civic-citadel',
+    'civic-column',
+    'civic-gate',
+    'civic-cross-chapel',
+    'civic-star-chapel',
+    'civic-memorial',
+    'civic-bell',
+    'civic-torch',
+    'civic-ladder',
+    'civic-hatch',
+  ];
+  static const cultureSprites = [
+    'cottage2',
+    'cottage3',
+    'cottage4',
+    'row-house-left',
+    'row-house-right',
+    'town-silhouette',
+    'fountain-square',
+    'gate-arch',
+    'gate-sign',
+    'music-bellhouse',
+    'music-harp',
+    'music-flute',
+    'music-table',
+    'reading-hearth',
+    'reading-bookcase',
+    'reading-lantern',
+  ];
+  static const coastSprites = [
+    'shore-crab',
+    'shore-waterlily',
+    'shore-cane',
+    'shore-willow',
+    'sea-surface',
+    'shore-bend',
+    'shore-corner',
+    'wharf-deck',
+    'fishing-skiff',
+    'sailing-ship',
+    'arctic-ground',
+    'glacier',
+    'swamp-ground',
+    'cave-entrance',
+    'ruin-column',
+  ];
+  static final habitatSprites = [
+    ...HabitatPlant.sprites,
+    ...OutdoorAnimal.habitatSprites,
+  ];
   static const roadArt = {
     5: 0,
     10: 2,
@@ -29,7 +149,14 @@ class BuildArt {
     Cell c,
     Color tint, {
     double opacity = 1,
+    int quarterTurns = 0,
   }) {
+    if (quarterTurns != 0) {
+      canvas.save();
+      canvas.translate(c.x * 12.0 + 6, c.y * 12.0 + 6);
+      canvas.rotate(quarterTurns * math.pi / 2);
+      canvas.translate(-c.x * 12.0 - 6, -c.y * 12.0 - 6);
+    }
     art[name]?.render(
       canvas,
       position: Vector2(c.x * 12.0, c.y * 12.0),
@@ -42,11 +169,12 @@ class BuildArt {
           BlendMode.srcIn,
         ),
     );
+    if (quarterTurns != 0) canvas.restore();
   }
 
   void ground(Canvas canvas, Landscape scene, Cell c) {
     final lot = scene.at(c), x = c.x * 12.0, y = c.y * 12.0;
-    final environment = scene.generation?.preset;
+    final environment = scene.biomeAt(c);
     if (environment == EnvironmentPreset.caverns) {
       final rock = lot.terrain == Terrain.rock;
       canvas.drawRect(
@@ -77,18 +205,49 @@ class BuildArt {
       }
       return;
     }
-    if (environment == EnvironmentPreset.tundra) {
+    if (environment == EnvironmentPreset.tundra &&
+        lot.terrain != Terrain.water) {
+      final glacier = lot.terrain == Terrain.rock;
       canvas.drawRect(
         Rect.fromLTWH(x, y, 12, 12),
         Paint()
-          ..color = lot.terrain == Terrain.marsh
-              ? const Color(0xff77969c)
-              : const Color(0xff82928f),
+          ..color = glacier
+              ? const Color(0xff637f8e)
+              : lot.terrain == Terrain.marsh
+              ? const Color(0xff6f8d96)
+              : const Color(0xff7e9091),
       );
-      frame(canvas, 'grass${lot.grass}', c, const Color(0xffc2d0c9));
-      if (lot.terrain == Terrain.rock) {
-        frame(canvas, 'boulder', c, const Color(0xffd1d7cf));
-      }
+      frame(
+        canvas,
+        glacier ? 'glacier' : 'arctic-ground',
+        c,
+        glacier ? const Color(0xff95acb8) : const Color(0xff9aa9a8),
+      );
+      return;
+    }
+    final coastal = environment == EnvironmentPreset.saltCoast;
+    final wetlands = environment == EnvironmentPreset.wetlands;
+    if (scene.oceanWater.contains(c)) {
+      _sea(canvas, scene, c);
+      return;
+    }
+    if ((coastal || wetlands) && lot.terrain == Terrain.marsh) {
+      canvas.drawRect(
+        Rect.fromLTWH(x, y, 12, 12),
+        Paint()..color = const Color(0xff3e574d),
+      );
+      final edge = c.neighbours.any(
+        (n) => scene.contains(n) && scene.at(n).terrain == Terrain.water,
+      );
+      final roll = variation(scene.seed, c, 623) % 19;
+      final (cover, tint) = lot.path || lot.place != null
+          ? ('swamp-ground', const Color(0xff557263))
+          : edge && roll < 7
+          ? ('shore-cane', const Color(0xffb5ae79))
+          : roll == 8 || roll == 9
+          ? ('shore-willow', const Color(0xff92ad86))
+          : ('swamp-ground', const Color(0xff58756a));
+      frame(canvas, cover, c, tint);
       return;
     }
     if (lot.terrain == Terrain.water) {
@@ -96,7 +255,18 @@ class BuildArt {
         Rect.fromLTWH(x, y, 12, 12),
         Paint()..color = const Color(0xff294d57),
       );
-      frame(canvas, 'water', c, const Color(0xff3b6670));
+      final lily =
+          lot.bridge == null &&
+          c.neighbours.any(
+            (n) => scene.contains(n) && scene.at(n).terrain == Terrain.marsh,
+          ) &&
+          variation(scene.seed, c, 761) % 9 < 2;
+      frame(
+        canvas,
+        lily ? 'shore-waterlily' : 'water',
+        c,
+        lily ? const Color(0xff94bba0) : const Color(0xff3b6670),
+      );
       // stepped shore edges are compositions, not invented source atlas masks.
       for (final n in c.neighbours) {
         if (!scene.contains(n) || scene.at(n).terrain == Terrain.water) {
@@ -159,6 +329,62 @@ class BuildArt {
       }
       if (lot.terrain == Terrain.rock) {
         frame(canvas, 'boulder', c, const Color(0xffa0aaa1));
+      }
+    }
+  }
+
+  static String coastFrame(int banks, {bool wave = false}) => switch (banks) {
+    1 => 'coast-rdl',
+    2 => 'coast-udl',
+    3 => 'coast-dl',
+    4 => 'coast-url',
+    6 => 'shore-corner',
+    8 => 'coast-urd',
+    9 => 'shore-bend',
+    12 => 'coast-ur',
+    _ => wave ? 'coast-wave' : 'sea-surface',
+  };
+  void _sea(Canvas canvas, Landscape scene, Cell c) {
+    final x = c.x * 12.0, y = c.y * 12.0;
+    final neighbours = [
+      Cell(c.x, c.y - 1),
+      Cell(c.x + 1, c.y),
+      Cell(c.x, c.y + 1),
+      Cell(c.x - 1, c.y),
+    ];
+    var banks = 0;
+    for (var i = 0; i < 4; i++) {
+      if (scene.contains(neighbours[i]) &&
+          scene.at(neighbours[i]).terrain != Terrain.water) {
+        banks |= 1 << i;
+      }
+    }
+    final shore = banks != 0;
+    const water = Color(0xff254857);
+    canvas.drawRect(
+      Rect.fromLTWH(x, y, 12, 12),
+      Paint()
+        ..color = shore ? const Color(0xff777861) : const Color(0xff1b3b48),
+    );
+    frame(
+      canvas,
+      coastFrame(
+        banks,
+        wave: banks == 0 && variation(scene.seed, c, 1139) % 7 == 0,
+      ),
+      c,
+      water,
+    );
+    if (![0, 1, 2, 3, 4, 6, 8, 9, 12].contains(banks)) {
+      // rare opposing/multi-bank channels retain full-size water art with native bank edges.
+      for (var i = 0; i < 4; i++) {
+        if (banks & (1 << i) == 0) continue;
+        canvas.drawRect(switch (i) {
+          0 => Rect.fromLTWH(x, y, 12, 2),
+          1 => Rect.fromLTWH(x + 10, y, 2, 12),
+          2 => Rect.fromLTWH(x, y + 10, 12, 2),
+          _ => Rect.fromLTWH(x, y, 2, 12),
+        }, Paint()..color = const Color(0xff777861));
       }
     }
   }
@@ -272,9 +498,9 @@ class BuildArt {
     if (groundOnly) return;
     frame(
       canvas,
-      'cottage$variant',
+      housingFrame(scene, c, variant),
       c,
-      const Color(0xffe29a60),
+      HousingAppearance.colour(scene.seed, scene.cottageKey(c)),
       opacity: opacity,
     );
     if (access == null && opacity == 1) {
@@ -289,6 +515,131 @@ class BuildArt {
     }
   }
 
+  static String housingFrame(Landscape scene, Cell cell, int variant) {
+    if (variant != Tool.rowHouse.housingVariant) return 'cottage$variant';
+    bool rowHouseAt(int x) {
+      final at = Cell(x, cell.y);
+      return scene.contains(at) && scene.at(at).cottage == variant;
+    }
+
+    var start = cell.x;
+    while (rowHouseAt(start - 1)) {
+      start--;
+    }
+    if ((cell.x - start).isOdd) return 'row-house-right';
+    return rowHouseAt(cell.x + 1) ? 'row-house-left' : 'cottage$variant';
+  }
+
+  static const exteriors = <Place, (String, Color)>{
+    Place.pyramidalHall: ('landmark-pyramid', Color(0xffd2bd90)),
+    Place.domedPavilion: ('landmark-pavilion', Color(0xffb4c6b4)),
+    Place.terracedShrine: ('landmark-terrace', Color(0xffc7ad91)),
+    Place.fortifiedGate: ('landmark-fortified-gate', Color(0xffb8bfba)),
+    Place.stoneRetreat: ('landmark-retreat', Color(0xffa4b5c1)),
+    Place.potteryStall: ('stall-pottery', Color(0xffcfb38c)),
+    Place.leatherStall: ('stall-leather', Color(0xffc49d7f)),
+    Place.toolStall: ('stall-tools', Color(0xffabc0b7)),
+    Place.ferryLanding: ('ferry-landing', Color(0xffa9b5aa)),
+    Place.forum: ('civic-forum', Color(0xffc7bb92)),
+    Place.archive: ('civic-archive', Color(0xffa8bcb7)),
+    Place.chapel: ('civic-chapel', Color(0xffc8ad94)),
+    Place.domedSanctuary: ('civic-dome', Color(0xffa7bbae)),
+    Place.steppedShrine: ('civic-stepped', Color(0xffc8bb9b)),
+    Place.pagoda: ('civic-tiered', Color(0xffc7bb92)),
+    Place.civicPalace: ('civic-palace', Color(0xffa8bcb7)),
+    Place.citadel: ('civic-citadel', Color(0xffc8ad94)),
+    Place.ancientColumn: ('civic-column', Color(0xffa7bbae)),
+    Place.ceremonialGate: ('civic-gate', Color(0xffc8bb9b)),
+    Place.waysideChapel: ('civic-cross-chapel', Color(0xffc7bb92)),
+    Place.starShrine: ('civic-star-chapel', Color(0xffa8bcb7)),
+    Place.memorial: ('civic-memorial', Color(0xffc8ad94)),
+    Place.workshop: ('workshop', Color(0xffb5beb6)),
+    Place.lumberCamp: ('workshop', Color(0xffa7be83)),
+    Place.mineralWorks: ('workshop', Color(0xffa5bac5)),
+    Place.forge: ('workshop', Color(0xffe5a775)),
+    Place.duckPond: ('shore-waterlily', Color(0xffafd0bb)),
+    Place.wetlandSanctuary: ('yard-gate', Color(0xff9fbca8)),
+    Place.weaver: ('weaver-house', Color(0xffc0a3c4)),
+    Place.carpenter: ('carpenter-shop', Color(0xffdfb77e)),
+    Place.market: ('market', Color(0xffdbab78)),
+    Place.hall: ('hall', Color(0xffc4b0ca)),
+    Place.commons: ('hall', Color(0xffe1cba4)),
+    Place.firehouse: ('firehouse', Color(0xffd49d82)),
+    Place.watchpost: ('watchpost', Color(0xffd5c38e)),
+    Place.refuge: ('refuge-gate', Color(0xffb9c9a1)),
+    Place.inn: ('inn', Color(0xffc5b9a0)),
+    Place.wellCourt: ('court-well', Color(0xffafd0c9)),
+    Place.kennel: ('yard-kennel', Color(0xffc98e68)),
+    Place.pasture: ('yard-fence', Color(0xffbd9d70)),
+    Place.chickenCoop: ('yard-gate', Color(0xffdfae78)),
+    Place.loadingYard: ('yard-gravel', Color(0xff9a9690)),
+    Place.fountainSquare: ('fountain-square', Color(0xffa8d7d5)),
+    Place.gatePlaza: ('gate-arch', Color(0xffdad1ab)),
+    Place.readingRoom: ('hall', Color(0xffe2c496)),
+    Place.musicHall: ('music-bellhouse', Color(0xffd9c2d9)),
+    Place.fishingWharf: ('wharf-deck', Color(0xffb4a374)),
+    Place.cargoWharf: ('wharf-deck', Color(0xffdfba82)),
+    Place.ruinCourt: ('ruin-column', Color(0xffc1b8ab)),
+  };
+
+  static const contents = <Place, List<(String, String)>>{
+    Place.potteryStall: [('stall-urn', 'Urn'), ('stall-pot', 'Pot')],
+    Place.leatherStall: [('stall-hide', 'Stretched hide')],
+    Place.toolStall: [('stall-knife', 'Knife'), ('stall-bucket', 'Bucket')],
+    Place.weaver: [
+      ('craft-loom', 'Loom'),
+      ('craft-mannequin', 'Fitting stand'),
+      ('craft-shears', 'Shears'),
+    ],
+    Place.carpenter: [
+      ('craft-saw', 'Saw'),
+      ('craft-hammer', 'Hammer'),
+      ('craft-nails', 'Nails'),
+    ],
+    Place.mineralWorks: [
+      ('craft-pickaxe', 'Pickaxe'),
+      ('craft-shovel', 'Shovel'),
+    ],
+    Place.inn: [
+      ('room-cooking-fire', 'Kitchen fire'),
+      ('room-goblet', 'Tableware'),
+      ('craft-broom', 'Broom'),
+    ],
+    Place.wellCourt: [
+      ('court-table', 'Table'),
+      ('court-stool', 'Stool'),
+      ('court-shrub', 'Shrub'),
+    ],
+    Place.pasture: [('yard-fork', 'Pitchfork'), ('yard-gate', 'Gate')],
+    Place.chickenCoop: [('yard-nest', 'Nest')],
+    Place.garden: [
+      ('craft-hoe', 'Hoe'),
+      ('craft-rake', 'Rake'),
+      ('craft-shovel', 'Shovel'),
+      ('plot-scarecrow', 'Scarecrow'),
+      ('plot-watering-can', 'Watering can'),
+      ('plot-wheelbarrow', 'Wheelbarrow'),
+    ],
+    Place.forge: [
+      ('forge-anvil', 'Anvil'),
+      ('forge-boiler', 'Boiler'),
+      ('forge-tongs', 'Tongs'),
+    ],
+    Place.gatePlaza: [('gate-sign', 'Signpost')],
+    Place.readingRoom: [
+      ('reading-bookcase', 'Bookcase'),
+      ('reading-hearth', 'Hearth'),
+      ('reading-lantern', 'Lantern'),
+    ],
+    Place.musicHall: [
+      ('music-table', 'Long table'),
+      ('music-harp', 'Harp'),
+      ('music-flute', 'Flute'),
+    ],
+    Place.fishingWharf: [('fishing-rod', 'Fishing rod')],
+    Place.cargoWharf: [('ship-helm', 'Helm'), ('ship-mast', 'Mast')],
+  };
+
   void place(
     Canvas canvas,
     Landscape scene,
@@ -296,199 +647,119 @@ class BuildArt {
     double opacity = 1,
     double? harvestAge,
     bool gatheringActive = false,
+    bool working = false,
   }) {
-    final lot = scene.at(c), x = c.x * 12.0, y = c.y * 12.0;
-    canvas.save();
+    final place = scene.at(c).place;
+    final x = c.x * 12.0, y = c.y * 12.0;
+    final bounds = Rect.fromLTWH(x, y, 12, 12);
+    final paving = switch (place) {
+      Place.garden || Place.mushroomFarm => const Color(0xff6c6144),
+      Place.pasture || Place.chickenCoop => const Color(0xff5e533c),
+      Place.loadingYard => const Color(0xff504d4b),
+      Place.fountainSquare => const Color(0xff4c665f),
+      Place.gatePlaza => const Color(0xff5a6552),
+      Place.readingRoom => const Color(0xff584737),
+      Place.musicHall => const Color(0xff514657),
+      Place.fishingWharf || Place.cargoWharf => const Color(0xff405753),
+      Place.ruinCourt => const Color(0xff55584d),
+      _ => const Color(0xff456347),
+    };
     canvas.drawRect(
-      Rect.fromLTWH(x + .5, y + .5, 11, 11),
-      Paint()
-        ..color =
-            (lot.place == Place.garden
-                    ? const Color(0xff6c6144)
-                    : const Color(0xff456347))
-                .withValues(alpha: opacity),
+      bounds.deflate(.5),
+      Paint()..color = paving.withValues(alpha: opacity),
     );
-    if ([
-      Place.workshop,
-      Place.lumberCamp,
-      Place.market,
-      Place.hall,
-      Place.firehouse,
-      Place.watchpost,
-      Place.inn,
-      Place.commons,
-      Place.mineralWorks,
-    ].contains(lot.place)) {
+    final exterior = exteriors[place];
+    if (place?.habitatPlant == true) {
       frame(
         canvas,
-        [Place.lumberCamp, Place.mineralWorks].contains(lot.place)
-            ? 'workshop'
-            : lot.place == Place.commons
-            ? 'hall'
-            : lot.place!.name,
+        HabitatPlant.sprite(place!, scene.at(c).placeId!, scene.seed),
         c,
-        lot.place == Place.firehouse
-            ? const Color(0xffd49d82)
-            : lot.place == Place.watchpost
-            ? const Color(0xffd5c38e)
-            : lot.place == Place.inn
-            ? const Color(0xffc5b9a0)
-            : lot.place == Place.workshop
-            ? const Color(0xffb5beb6)
-            : lot.place == Place.market
-            ? const Color(0xffdbab78)
-            : const Color(0xffc4b0ca),
+        HabitatPlant.tint(place),
         opacity: opacity,
       );
-      if (lot.place == Place.lumberCamp) {
-        art['oak']?.render(
-          canvas,
-          position: Vector2(x + 6, y - 1),
-          size: Vector2.all(7),
-          overridePaint: Paint()
-            ..filterQuality = FilterQuality.none
-            ..colorFilter = ColorFilter.mode(
-              const Color(0xffa4b878).withValues(alpha: opacity),
-              BlendMode.srcIn,
-            ),
+    } else if (exterior != null) {
+      frame(canvas, exterior.$1, c, exterior.$2, opacity: opacity);
+    } else if (place == Place.apiary) {
+      for (var i = 0; i < 3; i++) {
+        canvas.drawRect(
+          Rect.fromLTWH(x + 2 + i * .5, y + 9 - i * 2, 8.0 - i, 1.5),
+          Paint()..color = const Color(0xffc6a167).withValues(alpha: opacity),
         );
       }
-      if (lot.place == Place.mineralWorks) {
-        art['boulder']?.render(
-          canvas,
-          position: Vector2(x + 6, y + 6),
-          size: Vector2.all(6),
-          overridePaint: Paint()
-            ..filterQuality = FilterQuality.none
-            ..colorFilter = ColorFilter.mode(
-              const Color(0xffa1b6c2).withValues(alpha: opacity),
-              BlendMode.srcIn,
-            ),
-        );
-      }
-      if (lot.place == Place.commons) {
-        art['visitor-torch']?.render(
-          canvas,
-          position: Vector2(x + 7, y + 5),
-          size: Vector2.all(6),
-          overridePaint: Paint()
-            ..filterQuality = FilterQuality.none
-            ..colorFilter = ColorFilter.mode(
-              const Color(0xffe2c18b).withValues(alpha: opacity),
-              BlendMode.srcIn,
-            ),
-        );
-      }
-      if (lot.place == Place.market) {
-        for (var i = 0; i < 4; i++) {
-          canvas.drawRect(
-            Rect.fromLTWH(x + 1 + i * 2, y + 3, 2, 2),
-            Paint()
-              ..color =
-                  (i.isEven ? const Color(0xffbf7e65) : const Color(0xffe6cf94))
-                      .withValues(alpha: opacity),
-          );
-        }
-      }
-    } else if (lot.place == Place.refuge) {
-      frame(canvas, 'hall', c, const Color(0xffa8bd99), opacity: opacity);
-      frame(
-        canvas,
-        'refuge-gate',
-        c,
-        const Color(0xffd4c39a),
-        opacity: opacity,
+      canvas.drawRect(
+        Rect.fromLTWH(x + 5, y + 9, 2, 1),
+        Paint()..color = const Color(0xff433d34).withValues(alpha: opacity),
       );
-    } else if ([Place.garden, Place.mushroomFarm].contains(lot.place)) {
+    } else if (place == Place.garden || place == Place.mushroomFarm) {
       for (final row in [3.0, 7.0]) {
         canvas.drawRect(
           Rect.fromLTWH(x + 1, y + row, 10, 2),
           Paint()..color = const Color(0xff493e2e).withValues(alpha: opacity),
         );
       }
-      frame(
-        canvas,
-        lot.place == Place.mushroomFarm ? 'mushroom' : 'vegetables',
-        c,
-        lot.place == Place.mushroomFarm
-            ? const Color(0xffbaa3be)
-            : const Color(0xffb8c578),
-        opacity: opacity,
-      );
-      final age = harvestAge;
-      if (age != null && age < 1) {
-        canvas.drawCircle(
-          Offset(x + 6, y + 5),
-          2 + age * 4,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = .5
-            ..color = const Color(0xffe4ce88).withValues(alpha: opacity),
-        );
-      }
+      final (crop, tint) = place == Place.mushroomFarm
+          ? (
+              'plot-button-mushroom',
+              working ? const Color(0xffe9bad4) : const Color(0xffbaa3be),
+            )
+          : switch (season) {
+              Season.spring => ('plot-greens', const Color(0xffbbd887)),
+              Season.summer => ('plot-corn', const Color(0xffecce79)),
+              Season.autumn => ('plot-wheat', const Color(0xffe8b26c)),
+              Season.winter => ('plot-cabbage', const Color(0xffb9d3aa)),
+            };
+      frame(canvas, crop, c, tint, opacity: opacity);
     } else {
-      final sprite = art[season == Season.winter ? 'oak-winter' : 'oak'];
-      sprite?.render(
-        canvas,
-        position: Vector2(x + 1, y + 1),
-        size: Vector2.all(7),
-        overridePaint: Paint()
-          ..filterQuality = FilterQuality.none
-          ..colorFilter = ColorFilter.mode(
-            (season == Season.autumn
-                    ? const Color(0xffc59a5f)
-                    : season == Season.winter
-                    ? const Color(0xffbec9be)
-                    : const Color(0xffa4b878))
-                .withValues(alpha: opacity),
-            BlendMode.srcIn,
-          ),
+      final (tree, tint) = switch (season) {
+        Season.autumn => ('oak', const Color(0xffc59a5f)),
+        Season.winter => ('oak-winter', const Color(0xffbec9be)),
+        _ => ('oak', const Color(0xffa4b878)),
+      };
+      frame(canvas, tree, c, tint, opacity: opacity);
+    }
+    if (gatheringActive || harvestAge != null && harvestAge < 1) {
+      canvas.drawRect(
+        bounds.inflate(.5),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = .5
+          ..color = const Color(0xffeed088).withValues(alpha: opacity),
       );
-      for (final by in [3.0, 8.0]) {
-        canvas.drawRect(
-          Rect.fromLTWH(x + 8, y + by, 3, 1),
-          Paint()..color = const Color(0xffceb88a).withValues(alpha: opacity),
-        );
-      }
-      if (gatheringActive) {
-        canvas.drawRect(
-          Rect.fromLTWH(x, y, 12, 12).inflate(.5),
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = .5
-            ..color = const Color(0xffeed088),
-        );
-      }
     }
     if (scene.access(c) == null && opacity == 1) {
       canvas.drawRect(
-        Rect.fromLTWH(x + 9, y, 3, 2),
-        Paint()..color = const Color(0xffe2c477),
+        bounds.deflate(.2),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = .5
+          ..color = const Color(0xffe2c477),
       );
     }
-    canvas.restore();
   }
 
   static String frameFor(Tool tool) => switch (tool) {
-    Tool.cottage => 'cottage0',
-    Tool.garden => 'vegetables',
-    Tool.green => 'oak',
-    Tool.workshop => 'workshop',
-    Tool.lumberCamp => 'workshop',
-    Tool.market => 'market',
-    Tool.hall => 'hall',
-    Tool.commons => 'hall',
-    Tool.mineralWorks => 'workshop',
-    Tool.mushroomFarm => 'mushroom',
-    Tool.firehouse => 'firehouse',
-    Tool.watchpost => 'watchpost',
-    Tool.refuge => 'refuge-gate',
-    Tool.inn => 'inn',
+    Tool.shadeGrove => 'habitat-tree',
+    Tool.palmGrove => 'habitat-palm-a',
+    Tool.meadow => 'habitat-clover',
+    Tool.reedGarden => 'habitat-leafy-shoot',
+    Tool.dryGarden => 'habitat-cactus',
+    Tool.flowerBed => 'habitat-red-flower',
+    Tool.plantNursery => 'habitat-young-plant',
+    Tool.coniferGrove => 'habitat-tall-conifer',
+    Tool.cottage ||
+    Tool.chimneyCottage ||
+    Tool.clayCottage ||
+    Tool.rowHouse ||
+    Tool.gableCottage ||
+    Tool.courtyardHouse => 'cottage${tool.housingVariant}',
+    Tool.garden => 'plot-corn',
+    Tool.green || Tool.plant => 'oak',
+    Tool.mushroomFarm => 'plot-button-mushroom',
+    Tool.apiary => 'hive-bee',
     Tool.repair => 'workshop',
     Tool.remove || Tool.clear => 'clear',
-    Tool.plant => 'oak',
     Tool.bridge => 'bridge-h',
-    _ => 'road2',
+    _ => exteriors[tool.place]?.$1 ?? 'road2',
   };
   static final Map<Tool, Landscape> samples = {
     for (final tool in Tool.values)
@@ -503,8 +774,8 @@ class BuildArt {
                 : x == 1 && y == 1 && !tool.isRoad && tool != Tool.remove
                 ? Lot(
                     trace: Trace.pad,
-                    cottage: tool == Tool.cottage ? 0 : null,
-                    cottageId: tool == Tool.cottage ? 'home-1' : null,
+                    cottage: tool.housingVariant,
+                    cottageId: tool.housingVariant == null ? null : 'home-1',
                     place: tool.place,
                     placeId: tool.place == null
                         ? null
@@ -532,8 +803,8 @@ class BuildArt {
       frame(canvas, 'clear', c, const Color(0xffb7c78d));
     } else if (tool.isRoad) {
       road(canvas, scene, c);
-    } else if (tool == Tool.cottage) {
-      cottage(canvas, scene, c, 0);
+    } else if (tool.housingVariant != null) {
+      cottage(canvas, scene, c, tool.housingVariant!);
     } else if (tool == Tool.remove) {
       frame(canvas, 'clear', c, const Color(0xff9fad97));
     } else {

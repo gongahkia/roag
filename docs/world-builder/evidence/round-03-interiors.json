@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-23",
+  "scope": "First Round 3 slice: 21 selected furnishings in three newly enterable existing venues. Remaining 125 selections pending.",
+  "acceptedExportSha256": "0e9f350376d6ecacec05334aa13f77b4dc8f61c5b44a5afe507d306bdcc7dceb",
+  "acceptedCount": 146,
+  "implementedCount": 21,
+  "model": "15 focused tests passed; full suite 398 passed. Survival and Creative compare exact save encoding and 300 matched .05-second updates while projecting interiors against a control without projections.",
+  "browser": "Survival and Creative passed: open Reading Room, Music Hall, Market; all 21 labels; Escape return; unchanged paused save; exact reload; no page/HTTP errors. Disposable fresh browser contexts only. Empty-room fixtures; live venue attendance uses the existing shared projection, not a new simulation.",
+  "visual": "Reviewed all three Survival rooms and Creative Market at 1320x940. Props occupy separate native cells, with common nearest-neighbour zoom.",
+  "static": "flutter analyze clean; dart format clean for both changed Dart files; assets.py --check passed; all 161 old and 21 new bindings verified; 9 storage codec checks pass; git diff --check and six README hashes unchanged.",
+  "build": "Normal local release make settlement-build with Flutter 3.50.0, Sudo disabled. Existing server on 37612 reused; served main.dart.js bytes equal rebuilt output.",
+  "releaseSha256": "765566780a0c2ff34c3adebdd4469b7e9c76f8a32f1cee087a0b56b804f06b2f",
+  "url": "http://127.0.0.1:37612/roag/settlement/",
+  "artifacts": "/var/tmp/roag-round3-interiors",
+  "logs": [
+    "/var/tmp/roag-round3-full-tests.log",
+    "/var/tmp/roag-round3-browser.log",
+    "/var/tmp/roag-round3-build.log",
+    "/var/tmp/roag-round3-analyze-final.log"
+  ],
+  "correctedDuringVerification": [
+    "Initial test creation used a wrong working-directory-relative path; no test file was written until corrected.",
+    "Initial analysis found two missing braces in the new test; corrected and final analysis clean.",
+    "Picker rebuild rejected now-integrated recommendations; it now skips only accepted, bound selections and still rejects other unavailable recommendations. Rebuild passes with 79 unused recommendations.",
+    "Attempted server start reported existing port in use; existing server retained and served release hash checked."
+  ],
+  "limits": "No new recipes, food inventories, animal behaviours, planting mechanics, landmarks or resident tool poses in this slice. No Firefox, Safari, touch or new performance profiling. No private saves, README changes, commit, deployment or unrelated cleanup."
+}

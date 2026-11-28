@@ -48,7 +48,7 @@ void main() {
       expect(lot.path, t.isRoad);
       expect(lot.road, t.roadKind);
       expect(lot.place, t.place);
-      expect(lot.cottage != null, t == Tool.cottage);
+      expect(lot.cottage, t.housingVariant);
       if (!t.isRoad) expect(scene.access(cell), isNotNull);
     }
     expect(

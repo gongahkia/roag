@@ -4,17 +4,23 @@ import 'dart:math' as math;
 import 'climate.dart';
 import 'colony.dart';
 import 'model.dart';
+import 'parcel_fields.dart';
+import 'prepared_terrain.dart';
 import 'region_geometry.dart';
 import 'residents.dart';
 import 'rules.dart';
 import 'world_generation.dart';
 import 'discoveries.dart';
+import 'local_development.dart';
+import 'local_village.dart';
+export 'local_village.dart';
 export 'discoveries.dart';
 
 export 'region_geometry.dart';
 part 'regional_trade.dart';
 part 'regional_progression.dart';
 part 'regional_discoveries.dart';
+part 'frontier.dart';
 
 enum TradeGood {
   provisions('Provisions'),
@@ -51,6 +57,8 @@ class RegionalTown {
   String? landmark;
   double provisionBenefitUntil = 0;
   List<double>? camera;
+  bool selfGrowing = false;
+  double nextGrowthAt = 0;
   RegionalTown(
     this.siteId,
     this.name,
@@ -67,8 +75,10 @@ class RegionalTown {
   List<bool> get townRequirements => [
     colony.people.length >= 8,
     colony.people.values.fold<double>(0, (n, r) => n + r.workedSeconds) >= 120,
-    colony.places(Place.green).any((p) => colony.placeAccess(p.key) != null) ||
-        colony.places(Place.hall).any((p) => colony.placeAccess(p.key) != null),
+    [Place.green, Place.hall, Place.wellCourt, Place.fountainSquare].any(
+      (place) =>
+          colony.places(place).any((p) => colony.placeAccess(p.key) != null),
+    ),
     deliveries > 0 || colony.workEarned >= 20000,
   ];
   bool get protected => colony.people.values.any(colony.ready);
@@ -109,6 +119,7 @@ class RegionalTown {
     'landmark': landmark,
     'provisionBenefitUntil': provisionBenefitUntil,
     'camera': camera,
+    if (selfGrowing) 'village': {'version': 1, 'nextGrowthAt': nextGrowthAt},
   };
 }
 
@@ -128,10 +139,35 @@ class SettlementRegion {
   String activeId;
   int nextFact = 1;
   double nextRegionalAt = 0;
+  PreparedTerrain? _preparedTerrain;
+  Future<void>? _preparingTerrain;
+  int get preparedTerrainBytes => _preparedTerrain?.fieldBytes ?? 0;
+  ParcelFields? preparedFields(Landscape world) =>
+      _preparedTerrain?.fieldsFor(world);
+  Future<void> prepareTerrain({void Function(double)? progress}) {
+    if (_preparedTerrain != null) {
+      progress?.call(1);
+      return Future.value();
+    }
+    return _preparingTerrain ??= _prepareTerrain(progress);
+  }
+
+  Future<void> _prepareTerrain(void Function(double)? progress) async {
+    try {
+      _preparedTerrain = await PreparedTerrain.generate(
+        geography,
+        progress: progress,
+      );
+    } finally {
+      _preparingTerrain = null;
+    }
+  }
+
   bool profile = false;
   int activeModelUs = 0, backgroundModelUs = 0, tradeUs = 0, schedulingUs = 0;
   ProgressionMode progression = ProgressionMode.legacy;
   final Set<Discovery> discoveries = {};
+  final List<FrontierFind> frontier = [];
   final Set<String> discoveryMilestones = {};
   DiscoveryOffer? pendingDiscovery;
   int discoveryRng = 1;
@@ -219,7 +255,7 @@ class SettlementRegion {
     town.colony.productionBonus = (place) =>
         1 +
         (place == Place.garden && discoveries.contains(Discovery.harvest) ||
-                place == Place.workshop && discoveries.contains(Discovery.craft)
+                place.craftsWares && discoveries.contains(Discovery.craft)
             ? .15
             : 0);
     town.colony.damageMultiplier = () =>
@@ -237,8 +273,8 @@ class SettlementRegion {
     town.colony.onFreightExit = _freightExit;
     town.colony.onProductiveWork = (id, kind, seconds) {
       final good = switch (kind) {
-        Place.garden || Place.mushroomFarm => TradeGood.provisions,
-        Place.workshop => TradeGood.wares,
+        final place when place.producesProvisions => TradeGood.provisions,
+        final place when place.craftsWares => TradeGood.wares,
         Place.lumberCamp || Place.mineralWorks => TradeGood.materials,
         _ => null,
       };
@@ -309,6 +345,7 @@ class SettlementRegion {
       if (clock + 1e-9 >= nextRegionalAt) {
         nextRegionalAt = clock + 1;
         _progress();
+        growVillages();
         _discoveryTick();
       }
       if (watch != null) schedulingUs += watch.elapsedMicroseconds;
@@ -353,8 +390,10 @@ class SettlementRegion {
         !tradeRoutes.values.any((route) => route.deliveries > 0)) {
       return 'Complete an automatic delivery to reveal the farther environments.';
     }
-    if (!freeBuild && capital.colony.session.money < 2000) {
-      return 'Exploration costs 2 coins from the founding town.';
+    final development = localExpansionIssue(capital, explorationImprovements);
+    if (development != null) return development;
+    if (!freeBuild && capital.colony.session.money < discoveryPrice) {
+      return 'Exploration costs ${Rules.coins(discoveryPrice)} coins from the founding town.';
     }
     return null;
   }
@@ -362,7 +401,7 @@ class SettlementRegion {
   bool discover(String id) {
     if (discoveryIssue(id) != null) return false;
     if (!freeBuild) {
-      capital.colony.session.money -= 2000;
+      capital.colony.session.money -= discoveryPrice;
     }
     discovered.add(id);
     remember(
@@ -376,12 +415,12 @@ class SettlementRegion {
   String? foundingIssue(String id) {
     if (towns.containsKey(id)) return 'This settlement is already founded.';
     if (!discovered.contains(id)) return 'Discover this site first.';
-    final shaft = geography
+    final approach = geography
         .neighbours(id)
-        .where((e) => e.terrain == 'shaft')
+        .where((e) => e.terrain == 'shaft' || e.terrain == 'sea')
         .firstOrNull;
-    if (shaft != null && connectionReason(shaft) != null) {
-      return connectionReason(shaft);
+    if (approach != null && connectionReason(approach) != null) {
+      return connectionReason(approach);
     }
     if (geography.path('site-00', id, known: discovered) == null) {
       return 'A discovered travel connection is required.';
@@ -406,27 +445,9 @@ class SettlementRegion {
               ? 'River'
               : 'Wayfarer'} ${towns.length + 1}',
     );
-    final c =
-        Colony(
-            LandscapeSession(
-              WorldGeneration.create(site.terrainSeed, site.environment),
-            ),
-          )
-          ..clock = clock
-          ..remainder = capital.colony.remainder
-          ..speed = speed
-          ..incidentMode = capital.colony.incidentMode;
+    final c = _regionalColony(site);
     c.session.money = foundingAllocation;
     c.session.unlimited = freeBuild;
-    // A newly arrived expedition shares the date, not the capital's weather RNG.
-    c.climate = Climate(
-      c.world.seed,
-      calendar: capital.colony.climate.calendar,
-      environment: site.environment,
-    );
-    c.nextIncidentAt = clock + 3 * Rules.day;
-    c.nextSpecialAt = clock + 12;
-    c.nextVisitorAt = clock + 18;
     if (!freeBuild) {
       capital.colony.session.money -= foundingCost;
       capital.foundingSpent += foundingCost;
@@ -492,6 +513,7 @@ class SettlementRegion {
     'projects': projects.toList(),
     'trade': tradeJson(),
     'discoveries': discoveriesJson(),
+    if (frontier.isNotEmpty) 'frontier': frontierJson(),
   });
   factory SettlementRegion.decode(String text) {
     final raw = jsonDecode(text);
@@ -560,6 +582,20 @@ class SettlementRegion {
         stage: stage,
       );
       if (town.name != value['name']) bad();
+      if (value['village'] != null) {
+        final village = value['village'];
+        if (value['site'] == 'site-00' ||
+            village is! Map ||
+            village['version'] != 1) {
+          bad();
+        }
+        town.selfGrowing = true;
+        town.nextGrowthAt = number(
+          village['nextGrowthAt'],
+          0,
+          c.clock + Rules.day + .001,
+        );
+      }
       for (final (key, target) in [
         ('stock', town.stock),
         ('supplied', town.supplied),
@@ -604,8 +640,16 @@ class SettlementRegion {
         final camera = value['camera'];
         if (camera is! List || camera.length != 3) bad();
         town.camera = [
-          number(camera[0], -1000, 10000),
-          number(camera[1], -1000, 10000),
+          number(
+            camera[0],
+            math.min(-1000, (c.world.left - 16) * 12 - 30).toDouble(),
+            10000,
+          ),
+          number(
+            camera[1],
+            math.min(-1000, (c.world.top - 16) * 12 - 30).toDouble(),
+            10000,
+          ),
           number(camera[2], 2, 6),
         ];
       }
@@ -668,6 +712,14 @@ class SettlementRegion {
       region.discoveryRng =
           1 + (region.capital.colony.world.seed + 67867967) % 2147483646;
       region.nextDiscoveryAt = region.clock + 3 * Rules.day;
+    }
+    if (raw['frontier'] != null) region.restoreFrontier(raw['frontier']);
+    for (final town in towns.values.where((t) => t.selfGrowing)) {
+      if (!region.frontier.any(
+        (f) => f.villageSite == town.siteId && f.claimed,
+      )) {
+        bad();
+      }
     }
     return region;
   }

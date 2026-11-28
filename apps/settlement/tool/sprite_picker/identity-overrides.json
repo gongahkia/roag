@@ -1,0 +1,34 @@
+{
+  "urizen-onebit-r14-c003": {
+    "name": "Mouse",
+    "confidence": "owner-confirmed (2026-11-23)"
+  },
+  "urizen-onebit-r14-c015": {
+    "name": "Dolphin / fish",
+    "confidence": "owner-confirmed (2026-11-23); species intentionally open"
+  },
+  "urizen-onebit-r01-c031": {
+    "name": "Windmill A",
+    "confidence": "owner-confirmed (2026-11-23)"
+  },
+  "urizen-onebit-r01-c032": {
+    "name": "Windmill B",
+    "confidence": "owner-confirmed (2026-11-23)"
+  },
+  "urizen-onebit-r14-c009": {
+    "name": "Elephant",
+    "confidence": "owner-confirmed (2026-11-23)"
+  },
+  "urizen-onebit-r15-c007": {
+    "name": "Butterfly",
+    "confidence": "owner-confirmed (2026-11-23)"
+  },
+  "urizen-onebit-r15-c015": {
+    "name": "Butterfly",
+    "confidence": "owner-confirmed (2026-11-23)"
+  },
+  "urizen-onebit-r15-c004": {
+    "name": "Hornet",
+    "confidence": "owner-confirmed (2026-11-23)"
+  }
+}

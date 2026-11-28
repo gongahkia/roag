@@ -298,6 +298,9 @@ extension Emergence on Colony {
       }
       e.floodSource = start;
     } else {
+      final spider =
+          e.kind == IncidentKind.caveBats &&
+          kind(e.target) == Place.mineralWorks;
       e.animal =
           Resident(
               'animal-${int.parse(e.id.split('-').last)}',
@@ -307,14 +310,14 @@ extension Emergence on Colony {
             ..bodyId = e.kind == IncidentKind.groveCat
                 ? 'cat-body-v1'
                 : e.kind == IncidentKind.caveBats
-                ? 'bat-body-v1'
+                ? (spider ? 'cave-spider-body-v1' : 'bat-body-v1')
                 : e.kind == IncidentKind.raiders
                 ? 'hood-v1'
                 : 'merchant-body-v1'
             ..name = e.kind == IncidentKind.groveCat
                 ? 'Grove cat'
                 : e.kind == IncidentKind.caveBats
-                ? 'Cavern bats'
+                ? (spider ? 'Cavern spider' : 'Cavern bats')
                 : e.kind == IncidentKind.raiders
                 ? 'Road brigand'
                 : 'Caravan traveller'

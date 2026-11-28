@@ -62,6 +62,7 @@ class RegionalShipment {
     ShipmentState.cancelled,
     ShipmentState.lost,
   ].contains(state);
+  bool get maritime => originMarket.startsWith('cargoWharf-');
   String get target => returning ? origin : destination;
   Map<String, Object> toJson() => {
     'id': id,
@@ -89,16 +90,107 @@ class RegionalShipment {
 }
 
 extension RegionalCommerce on SettlementRegion {
+  static const offshoreSite = 'site-13';
+
+  String? harbour(RegionalTown town, {bool staffed = false}) {
+    final colony = town.colony;
+    return colony
+        .places(Place.cargoWharf)
+        .where(
+          (dock) =>
+              colony.placeAccess(dock.key) != null &&
+              colony.workSourceAvailable(dock.key) &&
+              (!staffed || colony.staffed(dock.key)),
+        )
+        .firstOrNull
+        ?.key;
+  }
+
+  String? chartHarbourIssue(String origin) {
+    final town = towns[origin];
+    if (town == null ||
+        geography.site(origin).environment != EnvironmentPreset.saltCoast) {
+      return 'An established Salt Coast settlement is needed.';
+    }
+    if (geography.sites.any((site) => site.id == offshoreSite)) {
+      return 'The offshore harbour is already charted.';
+    }
+    if (harbour(town) == null) {
+      return 'Build a connected Cargo Wharf with a clear route to sea.';
+    }
+    return null;
+  }
+
+  bool chartHarbour(String origin) {
+    if (chartHarbourIssue(origin) != null) return false;
+    final seed = seedNumber(geography.seedText);
+    final x = List.generate(
+      41,
+      (n) => 930 - n,
+    ).firstWhere((x) => !geography.sites.any((s) => s.x == x && s.y == 35));
+    final port = RegionalSite(
+      offshoreSite,
+      x,
+      35,
+      EnvironmentPreset.saltCoast,
+      '${1 + (seed + 14 * 104729 + 906883) % 2147483646}',
+    );
+    final from = int.parse(origin.split('-').last);
+    geography = RegionalGeography(
+      geography.seedText,
+      List.unmodifiable([...geography.sites, port]),
+      List.unmodifiable([
+        ...geography.connections,
+        RegionalConnection('link-$from-13', origin, port.id, 75, 'sea'),
+      ]),
+      version: geography.version,
+    );
+    discovered.add(port.id);
+    remember(
+      'harbour-charted',
+      port.id,
+      'Charted the offshore harbour from ${towns[origin]!.name}.',
+    );
+    return true;
+  }
+
+  RegionalConnection? seaLane(String a, String b) => geography
+      .neighbours(a)
+      .where((edge) => edge.terrain == 'sea' && edge.other(a) == b)
+      .firstOrNull;
+
+  List<String>? freightPath(String a, String b, {bool open = true}) {
+    final lane = seaLane(a, b);
+    if (lane != null) {
+      return open && connectionReason(lane) != null ? null : [lane.id];
+    }
+    return geography.path(
+      a,
+      b,
+      known: discovered,
+      closed: {
+        if (open) ...closedConnections,
+        for (final edge in geography.connections)
+          if (edge.terrain == 'sea') edge.id,
+      },
+    );
+  }
+
+  String? _tradeVenue(RegionalTown town, bool maritime) =>
+      maritime ? harbour(town, staffed: true) : market(town);
+
   Cell _freightEntry(
     RegionalTown town,
     List<String> path, {
     bool departing = false,
+    String? venue,
   }) {
     if (path.isNotEmpty) {
       final edge = geography.connections.firstWhere(
         (e) => e.id == (departing ? path.first : path.last),
       );
       if (edge.terrain == 'shaft') return const Cell(1, 15);
+      if (edge.terrain == 'sea') return town.colony.placeAccess(venue)!;
     }
     return town.colony.world.arrival;
   }
@@ -134,6 +226,15 @@ extension RegionalCommerce on SettlementRegion {
 
   String? connectionReason(RegionalConnection edge) {
     if (!discovered.contains(edge.a) || !discovered.contains(edge.b)) {
+      return null;
+    }
+    if (edge.terrain == 'sea') {
+      for (final site in [edge.a, edge.b]) {
+        final town = towns[site];
+        if (town != null && harbour(town) == null) {
+          return '${town.name} needs a connected Cargo Wharf with an open-sea approach.';
+        }
+      }
       return null;
     }
     if (edge.terrain == 'shaft') {
@@ -183,12 +284,7 @@ extension RegionalCommerce on SettlementRegion {
       math.max(weatherAt(edge.a).travel, weatherAt(edge.b).travel) *
       (discoveries.contains(Discovery.routes) ? .8 : 1);
   double? journey(String a, String b) {
-    final route = geography.path(
-      a,
-      b,
-      known: discovered,
-      closed: closedConnections,
-    );
+    final route = freightPath(a, b);
     if (route == null) return null;
     return route.fold<double>(0, (n, id) {
       final edge = geography.connections.firstWhere((e) => e.id == id);
@@ -200,8 +296,8 @@ extension RegionalCommerce on SettlementRegion {
     if (a == b || !towns.containsKey(a) || !towns.containsKey(b)) {
       return 'Choose two different founded settlements.';
     }
-    if (geography.path(a, b, known: discovered) == null) {
-      return 'Discover a connected regional path first.';
+    if (freightPath(a, b, open: false) == null) {
+      return 'Discover a land route or a direct sea lane between these towns.';
     }
     final pair = [a, b]..sort();
     if (tradeRoutes.containsKey('trade-${pair[0]}-${pair[1]}')) {
@@ -262,8 +358,12 @@ extension RegionalCommerce on SettlementRegion {
     if (journey(route.a, route.b) == null) {
       return 'Waiting for an open regional connection';
     }
-    if (market(towns[route.a]!) == null || market(towns[route.b]!) == null) {
-      return 'Needs staffed, arrival-connected Markets in both towns';
+    final maritime = seaLane(route.a, route.b) != null;
+    if (_tradeVenue(towns[route.a]!, maritime) == null ||
+        _tradeVenue(towns[route.b]!, maritime) == null) {
+      return maritime
+          ? 'Needs staffed Cargo Wharves at both harbours'
+          : 'Needs staffed, arrival-connected Markets in both towns';
     }
     return 'Ready · automatically exchanges surplus for needed supply';
   }
@@ -293,14 +393,15 @@ extension RegionalCommerce on SettlementRegion {
       return;
     }
     if (journey(route.a, route.b) == null) return;
+    final maritime = seaLane(route.a, route.b) != null;
     final directions = [(route.a, route.b), (route.b, route.a)];
     for (var offset = 0; offset < 6; offset++) {
       final slot = (route.cursor + offset) % 6;
       final (from, to) = directions[slot ~/ 3];
       final good = TradeGood.values[slot % 3];
       final source = towns[from]!, destination = towns[to]!;
-      final originMarket = market(source),
-          destinationMarket = market(destination);
+      final originMarket = _tradeVenue(source, maritime),
+          destinationMarket = _tradeVenue(destination, maritime);
       if (originMarket == null ||
           destinationMarket == null ||
           source.colony.visits.length >= 4 ||
@@ -331,17 +432,17 @@ extension RegionalCommerce on SettlementRegion {
         originMarket,
         destinationMarket,
       );
-      final localPath = geography.path(
-        from,
-        to,
-        known: discovered,
-        closed: closedConnections,
-      )!;
+      final localPath = freightPath(from, to)!;
       if (source.colony.startFreight(
             id,
             originMarket,
             exporting: true,
-            entry: _freightEntry(source, localPath, departing: true),
+            entry: _freightEntry(
+              source,
+              localPath,
+              departing: true,
+              venue: originMarket,
+            ),
           ) ==
           null) {
         continue;
@@ -353,7 +454,7 @@ extension RegionalCommerce on SettlementRegion {
       remember(
         'dispatch',
         from,
-        '${good.label} reserved for ${destination.name}; collecting at the Market.',
+        '${good.label} reserved for ${destination.name}; collecting at the ${maritime ? 'Cargo Wharf' : 'Market'}.',
       );
       return;
     }
@@ -376,7 +477,9 @@ extension RegionalCommerce on SettlementRegion {
     }
     if (exporting && s.state == ShipmentState.loading) {
       s.collected = true;
-      s.reason = 'Collected · walking to the departure road';
+      s.reason = s.maritime
+          ? 'Collected · preparing to sail'
+          : 'Collected · walking to the departure road';
       return;
     }
     if (!exporting && s.state == ShipmentState.unloading) {
@@ -396,7 +499,8 @@ extension RegionalCommerce on SettlementRegion {
       route.value += s.price;
       s.state = ShipmentState.delivered;
       s.finished = clock;
-      s.reason = 'Delivered at the staffed Market';
+      s.reason =
+          'Delivered at the staffed ${s.maritime ? 'Cargo Wharf' : 'Market'}';
       remember(
         'delivery',
         s.destination,
@@ -416,7 +520,9 @@ extension RegionalCommerce on SettlementRegion {
       s.state = ShipmentState.transit;
       s.departed = clock;
       s.node = s.origin;
-      s.reason = 'Travelling between settlements';
+      s.reason = s.maritime
+          ? 'Sailing between harbours'
+          : 'Travelling between settlements';
       _routeFromNode(s);
     } else if (!exporting && s.state == ShipmentState.unloading && !served) {
       s.returning = true;
@@ -426,7 +532,9 @@ extension RegionalCommerce on SettlementRegion {
       s.leg = 0;
       s.progress = 0;
       s.blockedSince = -1;
-      s.reason = 'Returning undelivered cargo along the regional roads';
+      s.reason = s.maritime
+          ? 'Sailing home with undelivered cargo'
+          : 'Returning undelivered cargo along the regional roads';
       _routeFromNode(s);
     }
   }
@@ -445,7 +553,7 @@ extension RegionalCommerce on SettlementRegion {
     s.state = finalState;
     s.finished = clock;
     s.reason = finalState == ShipmentState.returned
-        ? 'Cargo returned to the origin Market'
+        ? 'Cargo returned to the origin ${s.maritime ? 'Cargo Wharf' : 'Market'}'
         : finalState == ShipmentState.cancelled
         ? 'Reservation cancelled; goods and escrow restored'
         : 'Cargo lost after a prolonged Standard-mode interruption; buyer escrow refunded';
@@ -456,12 +564,9 @@ extension RegionalCommerce on SettlementRegion {
   }
 
   void _routeFromNode(RegionalShipment s) {
-    final route = geography.path(
-      s.node,
-      s.target,
-      known: discovered,
-      closed: closedConnections,
-    );
+    final route = s.maritime && s.node == s.target
+        ? <String>[]
+        : freightPath(s.node, s.target);
     if (route != null) {
       s.path = route;
       s.leg = 0;
@@ -487,7 +592,12 @@ extension RegionalCommerce on SettlementRegion {
       if (!s.collected && clock - s.created > 60) {
         _refund(s, ShipmentState.cancelled, restore: true);
       } else if (s.collected) {
-        _blocked(s, 'Collected cargo is waiting for a legal departure road');
+        _blocked(
+          s,
+          s.maritime
+              ? 'Collected cargo is waiting for a clear departure berth'
+              : 'Collected cargo is waiting for a legal departure road',
+        );
       }
       return;
     }
@@ -497,27 +607,39 @@ extension RegionalCommerce on SettlementRegion {
           .where((v) => v.freight == s.id)
           .firstOrNull;
       if (v == null) {
-        _blocked(s, 'Waiting for a local caravan arrival');
+        _blocked(
+          s,
+          s.maritime
+              ? 'Waiting for the vessel to berth'
+              : 'Waiting for a local caravan arrival',
+        );
         return;
       }
       if (clock - s.departed > 240 && !s.returning && !v.completed) {
         town.colony.retireFreight(s.id);
       }
       if (v.actor.activity != Activity.socialising && !v.actor.moving) {
-        _blocked(s, 'Waiting for legal Market access and a present vendor');
+        _blocked(
+          s,
+          s.maritime
+              ? 'Waiting for cargo handlers at the wharf'
+              : 'Waiting for legal Market access and a present vendor',
+        );
       } else {
         s.blockedSince = -1;
-        s.reason = 'Caravan approaching the destination Market';
+        s.reason = s.maritime
+            ? 'Unloading at the Cargo Wharf'
+            : 'Caravan approaching the destination Market';
       }
       return;
     }
     if (s.path.isEmpty && s.node != s.target) _routeFromNode(s);
     if (s.node == s.target && s.leg >= s.path.length) {
-      final town = towns[s.target]!, venue = market(town);
+      final town = towns[s.target]!, venue = _tradeVenue(town, s.maritime);
       if (venue == null || town.colony.visits.length >= 4) {
         _blocked(
           s,
-          'At the destination · waiting for a staffed, connected Market',
+          'At the destination · waiting for a staffed, connected ${s.maritime ? 'Cargo Wharf' : 'Market'}',
         );
         return;
       }
@@ -525,12 +647,16 @@ extension RegionalCommerce on SettlementRegion {
             s.id,
             venue,
             exporting: false,
-            entry: _freightEntry(town, s.path),
+            entry: s.maritime
+                ? town.colony.placeAccess(venue)
+                : _freightEntry(town, s.path),
           ) !=
           null) {
         if (!s.returning) s.destinationMarket = venue;
         s.state = ShipmentState.unloading;
-        s.reason = 'Arrived at the entry road · walking to the Market';
+        s.reason = s.maritime
+            ? 'Berthed at the Cargo Wharf'
+            : 'Arrived at the entry road · walking to the Market';
         s.blockedSince = -1;
       }
       return;
@@ -562,6 +688,8 @@ extension RegionalCommerce on SettlementRegion {
     s.blockedSince = -1;
     s.reason = s.returning
         ? 'Returning cargo through the region'
+        : s.maritime
+        ? 'Sailing between harbours'
         : 'Travelling through ${edge.terrain}';
     s.progress += dt / edgeWeather(edge);
     if (s.progress >= edge.seconds - 1e-9) {
@@ -708,7 +836,7 @@ extension RegionalCommerce on SettlementRegion {
           tradeRoutes.containsKey(d['id']) ||
           !towns.containsKey(d['payer']) ||
           d['enabled'] is! bool ||
-          geography.path(d['a'], d['b'], known: discovered) == null) {
+          freightPath(d['a'], d['b'], open: false) == null) {
         bad();
       }
       final route =
@@ -775,6 +903,19 @@ extension RegionalCommerce on SettlementRegion {
         d['originMarket'],
         d['destinationMarket'],
       );
+      final maritime = seaLane(relation.a, relation.b) != null;
+      if (s.maritime != maritime ||
+          s.destinationMarket.startsWith('cargoWharf-') != maritime ||
+          (d['path'] as List).any(
+            (id) =>
+                (geography.connections
+                        .firstWhere((edge) => edge.id == id)
+                        .terrain ==
+                    'sea') !=
+                maritime,
+          )) {
+        bad();
+      }
       s.state = ShipmentState.values.firstWhere(
         (v) => v.name == d['state'],
         orElse: () => throw const FormatException('Invalid shipment state.'),
@@ -823,6 +964,7 @@ extension RegionalCommerce on SettlementRegion {
       for (final v in t.colony.visits.values.where((v) => v.freight != null)) {
         final s = shipments[v.freight];
         if (s == null || !ids.add(v.freight!)) bad();
+        if (v.seaFreight != s.maritime) bad();
         if (s.terminal && !v.leaving) bad();
         if (v.exporting &&
             (t.siteId != s.origin ||

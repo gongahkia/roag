@@ -196,3 +196,156 @@ class GenerationInfo {
     );
   }
 }
+
+enum LandDirection {
+  east('East'),
+  south('South'),
+  west('West'),
+  north('North');
+
+  final String label;
+  const LandDirection(this.label);
+  bool get horizontal => this == east || this == west;
+}
+
+class LandParcel {
+  static const span = 16, maxWidth = 120, maxHeight = 110;
+  static const biomes = [
+    EnvironmentPreset.plains,
+    EnvironmentPreset.woodlands,
+    EnvironmentPreset.wetlands,
+    EnvironmentPreset.tundra,
+  ];
+  final int start, top, width, height;
+  final EnvironmentPreset biome;
+  final LandDirection direction;
+  final bool legacy;
+  const LandParcel(this.start, this.biome, {this.height = 30})
+    : top = 0,
+      width = span,
+      direction = LandDirection.east,
+      legacy = true;
+  const LandParcel.area(
+    this.start,
+    this.top,
+    this.width,
+    this.height,
+    this.biome,
+    this.direction,
+  ) : legacy = false;
+  bool sameArea(LandParcel other) =>
+      start == other.start &&
+      top == other.top &&
+      width == other.width &&
+      height == other.height &&
+      direction == other.direction;
+  int get right => start + width;
+  int get bottom => top + height;
+  bool contains(int x, int y) =>
+      x >= start && x < right && y >= top && y < bottom;
+  Map<String, Object> toJson() => legacy
+      ? {'version': 1, 'start': start, 'width': span, 'biome': biome.name}
+      : {
+          'start': start,
+          'top': top,
+          'width': width,
+          'height': height,
+          'biome': biome.name,
+          'direction': direction.name,
+        };
+  factory LandParcel.decode(dynamic value, int width) {
+    if (value is! Map ||
+        value['version'] != 1 ||
+        value['start'] is! int ||
+        value['start'] < 16 ||
+        value['start'] + span != width ||
+        value['width'] != span ||
+        !biomes.any((b) => b.name == value['biome'])) {
+      throw const FormatException('Invalid adjoining parcel.');
+    }
+    return LandParcel(
+      value['start'],
+      biomes.firstWhere((b) => b.name == value['biome']),
+    );
+  }
+}
+
+(List<LandParcel>, int, int) decodeExpansion(Map data, int width, int height) {
+  Never bad() => throw const FormatException('Invalid expansion layout.');
+  if (!data.containsKey('expansion')) {
+    if (!data.containsKey('parcel')) return (<LandParcel>[], width, height);
+    final old = LandParcel.decode(data['parcel'], width);
+    return (
+      [LandParcel(old.start, old.biome, height: height)],
+      old.start,
+      height,
+    );
+  }
+  final value = data['expansion'];
+  if (data.containsKey('parcel') ||
+      value is! Map ||
+      value['version'] != 2 ||
+      value['baseWidth'] is! int ||
+      value['baseHeight'] is! int ||
+      value['baseWidth'] < 16 ||
+      value['baseWidth'] > 80 ||
+      value['baseHeight'] < 12 ||
+      value['baseHeight'] > 60 ||
+      value['parcels'] is! List ||
+      value['parcels'].isEmpty ||
+      value['parcels'].length > 12) {
+    bad();
+  }
+  final result = <LandParcel>[];
+  var left = 0,
+      top = 0,
+      w = value['baseWidth'] as int,
+      h = value['baseHeight'] as int;
+  for (final raw in value['parcels']) {
+    if (raw is! Map ||
+        !['start', 'top', 'width', 'height'].every((k) => raw[k] is int) ||
+        !LandParcel.biomes.any((b) => b.name == raw['biome']) ||
+        !LandDirection.values.any((d) => d.name == raw['direction'])) {
+      bad();
+    }
+    final side = LandDirection.values.firstWhere(
+      (d) => d.name == raw['direction'],
+    );
+    final x = side == LandDirection.west
+        ? left - 16
+        : side == LandDirection.east
+        ? left + w
+        : left;
+    final y = side == LandDirection.north
+        ? top - 16
+        : side == LandDirection.south
+        ? top + h
+        : top;
+    if (raw['start'] != x ||
+        raw['top'] != y ||
+        raw['width'] != (side.horizontal ? 16 : w) ||
+        raw['height'] != (side.horizontal ? h : 16)) {
+      bad();
+    }
+    result.add(
+      LandParcel.area(
+        x,
+        y,
+        raw['width'],
+        raw['height'],
+        LandParcel.biomes.firstWhere((b) => b.name == raw['biome']),
+        side,
+      ),
+    );
+    if (side == LandDirection.west) left = x;
+    if (side == LandDirection.north) top = y;
+    if (side.horizontal) {
+      w += 16;
+    } else {
+      h += 16;
+    }
+    if (w > LandParcel.maxWidth || h > LandParcel.maxHeight) bad();
+  }
+  if (w != width || h != height) bad();
+  return (result, value['baseWidth'], value['baseHeight']);
+}

@@ -71,14 +71,18 @@ class Incident {
   );
   String get title => switch (kind) {
     IncidentKind.fire => 'Fire',
-    IncidentKind.wildlife => 'Rabbit disturbance',
+    IncidentKind.wildlife =>
+      animal?.bodyId == 'marsh-snake-body-v1'
+          ? 'Marsh snake disturbance'
+          : 'Rabbit disturbance',
     IncidentKind.flood => 'Storm surge',
     IncidentKind.raiders => 'Road brigand',
     IncidentKind.caravan => 'Stranded caravan',
     IncidentKind.coldSnap => 'Cold front',
     IncidentKind.caveObstruction => 'Loose cavern stone',
     IncidentKind.groveCat => 'Grove cat',
-    IncidentKind.caveBats => 'Cavern bats',
+    IncidentKind.caveBats =>
+      animal?.bodyId == 'cave-spider-body-v1' ? 'Cavern spider' : 'Cavern bats',
   };
   String get phaseLabel => state != 'grazing'
       ? state
@@ -96,7 +100,7 @@ class Incident {
       : kind == IncidentKind.groveCat
       ? 'A peaceful cat walks to a shared woodland Park. Residents actually socialising beside it can receive a small temporary visitor benefit. It returns along the roads; it creates no population, labour or income.'
       : kind == IncidentKind.caveBats
-      ? 'Bats follow an underground route to a resource workplace. Damage occurs only after arrival, up to 8 points. A trained reachable Watchpost guard or nearby Lantern Road drives them away. Repair after they leave.'
+      ? '${animal?.bodyId == 'cave-spider-body-v1' ? 'A spider follows' : 'Bats follow'} an underground route to a resource workplace. Damage occurs only after arrival, up to 8 points. A trained reachable Watchpost guard or nearby Lantern Road drives the disturbance away. Repair after it leaves.'
       : kind == IncidentKind.flood
       ? 'Rising water from the marked bank: ordinary roads close for 45 seconds; Stone Roads and complete bridges remain passable. Exposed buildings can take up to 18 damage. Refuges shelter reachable residents. Water recedes; damage needs Repair.'
       : kind == IncidentKind.raiders
@@ -107,7 +111,7 @@ class Incident {
       ? state == 'warning'
             ? 'Smoke warning: prepare connected Firehouses and Refuges. Responders travel automatically.'
             : 'Fire is damaging nearby buildings. Staffed responders must reach it; repair only after it is safe.'
-      : 'A rabbit is following the roads towards a Farm. A staffed Watchpost can send a guard; crops are affected only after arrival.';
+      : '${animal?.bodyId == 'marsh-snake-body-v1' ? 'A marsh snake' : 'A rabbit'} is following the roads towards a Farm. A staffed Watchpost can send a guard; farm work is affected only after arrival.';
   Map<String, Object?> toJson() => {
     'id': id,
     'kind': kind.name,
@@ -356,7 +360,9 @@ extension Preparedness on Colony {
       final c = queue.removeFirst();
       if (!seen.add(c)) continue;
       if (world.roadCell(c) && !threatened(c)) return c;
-      queue.addAll(world.pathNeighbours(c).where((n) => !seen.contains(n)));
+      queue.addAll(
+        world.pathNeighbours(c, ferries: false).where((n) => !seen.contains(n)),
+      );
     }
     return null;
   }
@@ -626,14 +632,23 @@ extension Preparedness on Colony {
           : 22.0;
       e.fires.add(FireSite(target, buildingCell(target)!, heat));
     } else if (kind == IncidentKind.wildlife) {
+      final farm = world.places[target]!;
+      final snake =
+          [
+            EnvironmentPreset.wetlands,
+            EnvironmentPreset.saltCoast,
+          ].contains(world.biomeAt(farm)) &&
+          farm.neighbours.any(
+            (c) => world.contains(c) && world.at(c).terrain == Terrain.marsh,
+          );
       e.animal =
           Resident(
               'animal-${nextIncidentId - 1}',
               world.arrival,
               Activity.emergencyWaiting,
             )
-            ..bodyId = 'rabbit-body-v1'
-            ..name = 'Wild rabbit'
+            ..bodyId = snake ? 'marsh-snake-body-v1' : 'rabbit-body-v1'
+            ..name = snake ? 'Marsh snake' : 'Wild rabbit'
             ..trait = Trait.sociable
             ..arrived = true;
     } else {
@@ -1019,7 +1034,8 @@ extension Preparedness on Colony {
         } else if (e.animal != null && e.state != 'retreating') {
           final animal = e.animal!;
           if ((r.x - animal.x).abs() + (r.y - animal.y).abs() <= 1.1 &&
-              (r.cell == animal.cell || world.roadStep(r.cell, animal.cell))) {
+              (r.cell == animal.cell ||
+                  world.physicalRoadStep(r.cell, animal.cell))) {
             e.shoo += dt * (status(r.workId)?.output ?? 1);
             e.responders.add(id);
             r.dutyAt = clock;

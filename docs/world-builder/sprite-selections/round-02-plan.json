@@ -1,0 +1,1337 @@
+{
+  "version": 1,
+  "date": "2026-11-22",
+  "shortlistSha256": "2cafe8413eceb0028b1d131b01f644d68ca3d898eba9210af9c96b162aedf3e1",
+  "selectedCount": 91,
+  "slices": [
+    {
+      "number": 1,
+      "title": "Village crafts and furnished interiors",
+      "status": "complete",
+      "sprites": [
+        {
+          "id": "urizen-onebit-r20-c033",
+          "name": "Loom",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            430,
+            261,
+            12,
+            12
+          ],
+          "bindings": [
+            "craft-loom"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r20-c031",
+          "name": "Mannequin",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            404,
+            261,
+            12,
+            12
+          ],
+          "bindings": [
+            "craft-mannequin"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r31-c006",
+          "name": "Scissors",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            79,
+            404,
+            12,
+            12
+          ],
+          "bindings": [
+            "craft-shears"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r31-c011",
+          "name": "Saw",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            144,
+            404,
+            12,
+            12
+          ],
+          "bindings": [
+            "craft-saw"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r31-c005",
+          "name": "Hammer",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            66,
+            404,
+            12,
+            12
+          ],
+          "bindings": [
+            "craft-hammer"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r31-c004",
+          "name": "Nails",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            53,
+            404,
+            12,
+            12
+          ],
+          "bindings": [
+            "craft-nails"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r25-c030",
+          "name": "Chimney",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            391,
+            326,
+            12,
+            12
+          ],
+          "bindings": [
+            "craft-chimney"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r31-c010",
+          "name": "Broom",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            131,
+            404,
+            12,
+            12
+          ],
+          "bindings": [
+            "craft-broom"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r31-c007",
+          "name": "Hoe",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            92,
+            404,
+            12,
+            12
+          ],
+          "bindings": [
+            "craft-hoe"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r31-c008",
+          "name": "Rake",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            105,
+            404,
+            12,
+            12
+          ],
+          "bindings": [
+            "craft-rake"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r20-c028",
+          "name": "Sign",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            365,
+            261,
+            12,
+            12
+          ],
+          "bindings": [
+            "craft-sign"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r20-c029",
+          "name": "Hanging sign",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            378,
+            261,
+            12,
+            12
+          ],
+          "bindings": [
+            "craft-hanging-sign"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r31-c000",
+          "name": "Shovel",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            1,
+            404,
+            12,
+            12
+          ],
+          "bindings": [
+            "craft-shovel"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r31-c001",
+          "name": "Pickaxe",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            14,
+            404,
+            12,
+            12
+          ],
+          "bindings": [
+            "craft-pickaxe"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r36-c001",
+          "name": "Double bed",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            14,
+            469,
+            12,
+            12
+          ],
+          "bindings": [
+            "room-double-bed"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r36-c004",
+          "name": "Cabinet",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            53,
+            469,
+            12,
+            12
+          ],
+          "bindings": [
+            "room-cabinet"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r36-c013",
+          "name": "Closet",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            170,
+            469,
+            12,
+            12
+          ],
+          "bindings": [
+            "room-closet"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r36-c016",
+          "name": "Wooden chair A",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            209,
+            469,
+            12,
+            12
+          ],
+          "bindings": [
+            "room-chair-a"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r36-c017",
+          "name": "Wooden chair B",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            222,
+            469,
+            12,
+            12
+          ],
+          "bindings": [
+            "room-chair-b"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r36-c007",
+          "name": "Slotted cabinet candidate",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            92,
+            469,
+            12,
+            12
+          ],
+          "bindings": [
+            "room-pantry"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r36-c003",
+          "name": "Bookcase-like cabinet",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            40,
+            469,
+            12,
+            12
+          ],
+          "bindings": [
+            "room-bookcase"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r36-c008",
+          "name": "Filled box A",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            105,
+            469,
+            12,
+            12
+          ],
+          "bindings": [
+            "room-crate-a"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r36-c010",
+          "name": "Filled box B",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            131,
+            469,
+            12,
+            12
+          ],
+          "bindings": [
+            "room-crate-b"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r36-c020",
+          "name": "Basket",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            261,
+            469,
+            12,
+            12
+          ],
+          "bindings": [
+            "room-basket"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r42-c002",
+          "name": "Cooking fire",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            27,
+            547,
+            12,
+            12
+          ],
+          "bindings": [
+            "room-cooking-fire"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r25-c037",
+          "name": "Goblet",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            482,
+            326,
+            12,
+            12
+          ],
+          "bindings": [
+            "room-goblet"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r36-c021",
+          "name": "Sofa left end",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            274,
+            469,
+            12,
+            12
+          ],
+          "bindings": [
+            "room-sofa-left"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r36-c023",
+          "name": "Sofa right end",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            300,
+            469,
+            12,
+            12
+          ],
+          "bindings": [
+            "room-sofa-right"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r36-c022",
+          "name": "Sofa middle segment",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            287,
+            469,
+            12,
+            12
+          ],
+          "bindings": [
+            "room-sofa-middle"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r42-c007",
+          "name": "Candle",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            92,
+            547,
+            12,
+            12
+          ],
+          "bindings": [
+            "room-candle"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r02-c037",
+          "name": "Pointed-roof building",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            482,
+            27,
+            12,
+            12
+          ],
+          "bindings": [
+            "carpenter-shop"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r01-c033",
+          "name": "Round-roof hut",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            430,
+            14,
+            12,
+            12
+          ],
+          "bindings": [
+            "weaver-house"
+          ]
+        }
+      ],
+      "verification": "docs/world-builder/evidence/round-02-crafts.json"
+    },
+    {
+      "number": 2,
+      "title": "Wildlife, inhabitants and habitats",
+      "status": "complete",
+      "sprites": [
+        {
+          "id": "urizen-onebit-r16-c009",
+          "name": "Duck",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            118,
+            209,
+            12,
+            12
+          ],
+          "bindings": [
+            "habitat-duck"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r16-c008",
+          "name": "Rooster",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            105,
+            209,
+            12,
+            12
+          ],
+          "bindings": [
+            "habitat-rooster"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r16-c004",
+          "name": "Young rabbit",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            53,
+            209,
+            12,
+            12
+          ],
+          "bindings": [
+            "habitat-young-rabbit"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r16-c001",
+          "name": "Cow",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            14,
+            209,
+            12,
+            12
+          ],
+          "bindings": [
+            "habitat-cow"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r14-c006",
+          "name": "Hawk",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            79,
+            183,
+            12,
+            12
+          ],
+          "bindings": [
+            "habitat-hawk"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r15-c001",
+          "name": "Winged insect candidate",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            14,
+            196,
+            12,
+            12
+          ],
+          "bindings": [
+            "habitat-butterfly"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r15-c006",
+          "name": "Snail-like creature",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            79,
+            196,
+            12,
+            12
+          ],
+          "bindings": [
+            "habitat-snail"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r15-c008",
+          "name": "Beetle-like insect",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            105,
+            196,
+            12,
+            12
+          ],
+          "bindings": [
+            "habitat-beetle"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r14-c004",
+          "name": "Hippo",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            53,
+            183,
+            12,
+            12
+          ],
+          "bindings": [
+            "habitat-hippo"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r15-c104",
+          "name": "Small capped humanoid",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            1353,
+            196,
+            12,
+            12
+          ],
+          "bindings": [
+            "person-hearthling-body-v1-cream",
+            "person-hearthling-body-v1-teal",
+            "person-hearthling-body-v1-clay",
+            "person-hearthling-body-v1-lilac"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r04-c104",
+          "name": "Wide-eared humanoid",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            1353,
+            53,
+            12,
+            12
+          ],
+          "bindings": [
+            "person-mossling-body-v1-cream",
+            "person-mossling-body-v1-teal",
+            "person-mossling-body-v1-clay",
+            "person-mossling-body-v1-lilac"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r09-c104",
+          "name": "Rounded-cap humanoid",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            1353,
+            118,
+            12,
+            12
+          ],
+          "bindings": [
+            "person-glenfolk-body-v1-cream",
+            "person-glenfolk-body-v1-teal",
+            "person-glenfolk-body-v1-clay",
+            "person-glenfolk-body-v1-lilac"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r07-c104",
+          "name": "Slender horned humanoid",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            1353,
+            92,
+            12,
+            12
+          ],
+          "bindings": [
+            "person-reedkin-body-v1-cream",
+            "person-reedkin-body-v1-teal",
+            "person-reedkin-body-v1-clay",
+            "person-reedkin-body-v1-lilac"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r05-c104",
+          "name": "Flat-headed humanoid",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            1353,
+            66,
+            12,
+            12
+          ],
+          "bindings": [
+            "person-claykin-body-v1-cream",
+            "person-claykin-body-v1-teal",
+            "person-claykin-body-v1-clay",
+            "person-claykin-body-v1-lilac"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r08-c104",
+          "name": "Squat wide-headed humanoid",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            1353,
+            105,
+            12,
+            12
+          ],
+          "bindings": [
+            "person-burrowfolk-body-v1-cream",
+            "person-burrowfolk-body-v1-teal",
+            "person-burrowfolk-body-v1-clay",
+            "person-burrowfolk-body-v1-lilac"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r28-c104",
+          "name": "Spiked-headed humanoid",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            1353,
+            365,
+            12,
+            12
+          ],
+          "bindings": [
+            "person-thistlefolk-body-v1-cream",
+            "person-thistlefolk-body-v1-teal",
+            "person-thistlefolk-body-v1-clay",
+            "person-thistlefolk-body-v1-lilac"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r23-c104",
+          "name": "Golem-like figure",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            1353,
+            300,
+            12,
+            12
+          ],
+          "bindings": [
+            "person-ironbound-body-v1-cream",
+            "person-ironbound-body-v1-teal",
+            "person-ironbound-body-v1-clay",
+            "person-ironbound-body-v1-lilac"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r08-c005",
+          "name": "Palm A",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            66,
+            105,
+            12,
+            12
+          ],
+          "bindings": [
+            "habitat-palm-a"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r08-c006",
+          "name": "Palm B",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            79,
+            105,
+            12,
+            12
+          ],
+          "bindings": [
+            "habitat-palm-b"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r09-c000",
+          "name": "Cactus",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            1,
+            118,
+            12,
+            12
+          ],
+          "bindings": [
+            "habitat-cactus"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r09-c003",
+          "name": "Grass clump A",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            40,
+            118,
+            12,
+            12
+          ],
+          "bindings": [
+            "habitat-grass-a"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r09-c005",
+          "name": "Grass clump C",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            66,
+            118,
+            12,
+            12
+          ],
+          "bindings": [
+            "habitat-grass-c"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r09-c004",
+          "name": "Grass clump B",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            53,
+            118,
+            12,
+            12
+          ],
+          "bindings": [
+            "habitat-grass-b"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r08-c004",
+          "name": "Poplar",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            53,
+            105,
+            12,
+            12
+          ],
+          "bindings": [
+            "habitat-poplar"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r08-c000",
+          "name": "Tree variant",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            1,
+            105,
+            12,
+            12
+          ],
+          "bindings": [
+            "habitat-tree"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r09-c011",
+          "name": "Leafy shoot",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            144,
+            118,
+            12,
+            12
+          ],
+          "bindings": [
+            "habitat-leafy-shoot"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r09-c014",
+          "name": "Clover-like sprig",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            183,
+            118,
+            12,
+            12
+          ],
+          "bindings": [
+            "habitat-clover"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r09-c010",
+          "name": "Forked shoot",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            131,
+            118,
+            12,
+            12
+          ],
+          "bindings": [
+            "habitat-forked-shoot"
+          ]
+        }
+      ],
+      "verification": "docs/world-builder/evidence/round-02-habitats.json"
+    },
+    {
+      "number": 3,
+      "title": "Civic buildings, ruins and discoveries",
+      "status": "complete",
+      "sprites": [
+        {
+          "id": "urizen-onebit-r01-c026",
+          "name": "House exterior A",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            339,
+            14,
+            12,
+            12
+          ],
+          "bindings": [
+            "cottage5"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r01-c027",
+          "name": "House exterior B",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            352,
+            14,
+            12,
+            12
+          ],
+          "bindings": [
+            "cottage6"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r02-c036",
+          "name": "Classical hall candidate",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            469,
+            27,
+            12,
+            12
+          ],
+          "bindings": [
+            "civic-forum"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r02-c038",
+          "name": "Rounded-roof building",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            495,
+            27,
+            12,
+            12
+          ],
+          "bindings": [
+            "civic-archive"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r02-c030",
+          "name": "Church exterior",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            391,
+            27,
+            12,
+            12
+          ],
+          "bindings": [
+            "civic-chapel"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r02-c031",
+          "name": "Mosque exterior",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            404,
+            27,
+            12,
+            12
+          ],
+          "bindings": [
+            "civic-dome"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r02-c040",
+          "name": "Stepped shrine-like building",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            521,
+            27,
+            12,
+            12
+          ],
+          "bindings": [
+            "civic-stepped"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r02-c039",
+          "name": "Tiered-roof building",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            508,
+            27,
+            12,
+            12
+          ],
+          "bindings": [
+            "civic-tiered"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r02-c032",
+          "name": "Palace exterior A",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            417,
+            27,
+            12,
+            12
+          ],
+          "bindings": [
+            "civic-palace"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r02-c028",
+          "name": "Castle exterior",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            365,
+            27,
+            12,
+            12
+          ],
+          "bindings": [
+            "civic-citadel"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r03-c026",
+          "name": "Antique column",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            339,
+            40,
+            12,
+            12
+          ],
+          "bindings": [
+            "civic-column"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r03-c031",
+          "name": "Red gateway candidate",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            404,
+            40,
+            12,
+            12
+          ],
+          "bindings": [
+            "civic-gate"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r25-c032",
+          "name": "Cross chapel",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            417,
+            326,
+            12,
+            12
+          ],
+          "bindings": [
+            "civic-cross-chapel"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r25-c033",
+          "name": "Star chapel",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            430,
+            326,
+            12,
+            12
+          ],
+          "bindings": [
+            "civic-star-chapel"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r25-c034",
+          "name": "Star gravestone",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            443,
+            326,
+            12,
+            12
+          ],
+          "bindings": [
+            "civic-memorial"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r25-c036",
+          "name": "Bell",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            469,
+            326,
+            12,
+            12
+          ],
+          "bindings": [
+            "civic-bell"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r42-c004",
+          "name": "Torch",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            53,
+            547,
+            12,
+            12
+          ],
+          "bindings": [
+            "civic-torch"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r40-c000",
+          "name": "Ladder",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            1,
+            521,
+            12,
+            12
+          ],
+          "bindings": [
+            "civic-ladder"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r40-c002",
+          "name": "Wooden hatch",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            27,
+            521,
+            12,
+            12
+          ],
+          "bindings": [
+            "civic-hatch"
+          ]
+        }
+      ],
+      "verification": "docs/world-builder/evidence/round-02-civic.json"
+    },
+    {
+      "number": 4,
+      "title": "Coastlines and passenger ferries",
+      "status": "complete",
+      "sprites": [
+        {
+          "id": "urizen-onebit-r40-c018",
+          "name": "Raised-stern boat hull",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            235,
+            521,
+            12,
+            12
+          ],
+          "bindings": [
+            "ferry-hull"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r40-c019",
+          "name": "Anchor-like fitting",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            248,
+            521,
+            12,
+            12
+          ],
+          "bindings": [
+            "ferry-anchor"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r36-c012",
+          "name": "Barrel variant",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            157,
+            469,
+            12,
+            12
+          ],
+          "bindings": [
+            "ferry-barrel"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r36-c009",
+          "name": "Lattice crate candidate",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            118,
+            469,
+            12,
+            12
+          ],
+          "bindings": [
+            "ferry-crate"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r41-c001",
+          "name": "Shore join RDL",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            14,
+            534,
+            12,
+            12
+          ],
+          "bindings": [
+            "coast-rdl"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r41-c007",
+          "name": "Shore join URL",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            92,
+            534,
+            12,
+            12
+          ],
+          "bindings": [
+            "coast-url"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r41-c005",
+          "name": "Shore join UDL",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            66,
+            534,
+            12,
+            12
+          ],
+          "bindings": [
+            "coast-udl"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r41-c004",
+          "name": "Wave tile",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            53,
+            534,
+            12,
+            12
+          ],
+          "bindings": [
+            "coast-wave"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r41-c003",
+          "name": "Shore join URD",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            40,
+            534,
+            12,
+            12
+          ],
+          "bindings": [
+            "coast-urd"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r41-c006",
+          "name": "Shore join UR",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            79,
+            534,
+            12,
+            12
+          ],
+          "bindings": [
+            "coast-ur"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r41-c002",
+          "name": "Shore join DL",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            27,
+            534,
+            12,
+            12
+          ],
+          "bindings": [
+            "coast-dl"
+          ]
+        },
+        {
+          "id": "urizen-onebit-r40-c013",
+          "name": "Bridge art variant",
+          "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+          "rect": [
+            170,
+            521,
+            12,
+            12
+          ],
+          "bindings": [
+            "ferry-landing"
+          ]
+        }
+      ]
+    }
+  ]
+}

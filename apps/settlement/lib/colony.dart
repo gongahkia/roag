@@ -1,6 +1,9 @@
 import 'dart:convert';
 import 'dart:collection';
+import 'dart:ui' show Offset;
 import 'dart:math' as math;
+
+import 'appearance.dart';
 
 import 'model.dart';
 import 'reasons.dart';
@@ -14,11 +17,16 @@ import 'climate.dart';
 import 'peoples.dart';
 import 'condition.dart';
 import 'society.dart';
+import 'habitat_art.dart';
+import 'outdoor_animals.dart';
 export 'society.dart';
 part 'visitors.dart';
 part 'incidents.dart';
 part 'preparedness_codec.dart';
 part 'emergence.dart';
+part 'habitats.dart';
+part 'civic_life.dart';
+part 'ferries.dart';
 
 class Gathering {
   final String id, green;
@@ -52,6 +60,16 @@ class PlanningRequest {
 
 class Colony extends Residents {
   Society society = Society();
+  final List<PassengerFerry> ferries = [];
+  int nextFerryId = 1;
+  int natureVisits = 0;
+  double lastNatureVisit = -1;
+  final Set<String> natureObserved = {};
+  Landscape? _habitatWorld;
+  List<MapEntry<String, Cell>> _plantSites = [];
+  final Map<Cell, List<MapEntry<String, Cell>>> _nearPlants = {};
+  final Map<Cell, (int, int, int)> _habitatTerrain = {};
+
   double mitigationFraction = 0;
   double Function(Place)? productionBonus;
   double Function()? damageMultiplier, visitorInterval;
@@ -263,13 +281,26 @@ class Colony extends Residents {
     (p) => world.at(p.value).place!.workCapacity > 0,
   );
   Iterable<MapEntry<String, Cell>> get venues => world.places.entries.where(
-    (p) => world.at(p.value).place!.visitorCapacity > 0,
+    (p) =>
+        world.at(p.value).place != Place.cargoWharf &&
+        world.at(p.value).place!.visitorCapacity > 0,
   );
   int capacity(String? id) => socialCapacity(id);
   bool staffed(String? id) =>
       usable(id) &&
-      (![Place.market, Place.inn].contains(kind(id)) ||
-          id != null && workers(id) > 0);
+      (![
+            Place.archive,
+            Place.civicPalace,
+            Place.market,
+            Place.inn,
+            Place.cargoWharf,
+            Place.duckPond,
+            Place.wetlandSanctuary,
+            Place.potteryStall,
+            Place.leatherStall,
+            Place.toolStall,
+          ].contains(kind(id)) ||
+          id != null && workers(id) > 0 && workSourceAvailable(id));
   void _enqueue(Resident r, bool plan) {
     if (!r.active || !_queued.add(r.homeId)) return;
     planning.add(PlanningRequest(r.homeId, navigation.revision, plan));
@@ -291,6 +322,10 @@ class Colony extends Residents {
         continue;
       }
       if (r.moving) continue;
+      if (r.ferryRide != null) {
+        r.replanAfterEdge = true;
+        continue;
+      }
       _planningRevision = request.revision;
       if (incident?.animal?.homeId == r.homeId) {
         _planAnimal(r);
@@ -332,10 +367,30 @@ class Colony extends Residents {
 
   @override
   bool go(Resident r, Cell target, Activity activity) {
+    if (r.ferryRide != null) {
+      r.replanAfterEdge = true;
+      return false;
+    }
     _countsDirty = true;
     final result = super.go(r, target, activity);
     _countsDirty = true;
     return result;
+  }
+
+  @override
+  void advanceTravel(Resident r, double dt) {
+    if (r.ferryRide != null) return;
+    super.advanceTravel(r, dt);
+  }
+
+  @override
+  double moveSegment(Resident r, Cell target, double dt, double speed) {
+    if (world.ferryCost(r.cell, target) != null) {
+      r.segmentSpeed = 0;
+      r.segmentGarden = false;
+      return -1;
+    }
+    return super.moveSegment(r, target, dt, speed);
   }
 
   @override
@@ -493,6 +548,7 @@ class Colony extends Residents {
         next.closeRoads({});
       }
     }
+    syncFerryGraph(next);
     if (!identical(next, world)) {
       navigation.invalidate(
         next,
@@ -519,6 +575,19 @@ class Colony extends Residents {
           !visits.containsKey(id) &&
           incident?.animal?.homeId != id,
     );
+    late final availablePeople = {
+      ...newPeople?.call() ?? const <String>{},
+      for (final kind in PeopleKind.habitat)
+        if (kind.attractedBy.any(
+          (type) => places(type).any(
+            (p) => placeAccess(p.key) != null && workSourceAvailable(p.key),
+          ),
+        ))
+          kind.id,
+      for (final kind in PeopleKind.culture)
+        if (places(kind.preferredVenue!).any((p) => placeAccess(p.key) != null))
+          kind.id,
+    };
     for (final r in people.values) {
       if (!known.contains(r.homeId)) {
         r.bornAt = clock;
@@ -527,7 +596,7 @@ class Colony extends Residents {
           r.peopleKind = PeopleKind.arrival(
             world.seed,
             r.homeId,
-            unlocked: newPeople?.call() ?? {},
+            unlocked: availablePeople,
             environment: world.generation?.preset,
           );
           r.bodyId = r.peopleKind.body(r.homeId);
@@ -543,6 +612,23 @@ class Colony extends Residents {
       }
     }
     _syncJobs();
+    for (final r in actors) {
+      if (r.destination != null &&
+              !world.places.containsKey(r.destination) &&
+              !world.cottages.containsKey(r.destination) ||
+          r.activity == Activity.workTravel &&
+              (r.workId == null || r.destination != r.workId)) {
+        r.destination = null;
+        r.activity = Activity.returning;
+        if (r.ferryRide == null) {
+          if (r.route.isNotEmpty) {
+            r.replanAfterEdge = true;
+          } else {
+            plan(r);
+          }
+        }
+      }
+    }
     _tickEvent();
     // invalidate occupied activities before the immediate post-edit checkpoint.
     for (final r in people.values) {
@@ -574,6 +660,7 @@ class Colony extends Residents {
     }
     _reconcileVisitors();
     _reconcileSafety();
+    pruneFerryPassengers();
     _problems();
   }
 
@@ -638,9 +725,16 @@ class Colony extends Residents {
         );
         if (preference != 0) return preference;
       }
+      if (r.peopleKind.preferredJobs.isNotEmpty) {
+        final preferred =
+            (r.peopleKind.preferredJobs.contains(kind(a.$1)) ? 0 : 1).compareTo(
+              r.peopleKind.preferredJobs.contains(kind(b.$1)) ? 0 : 1,
+            );
+        if (preferred != 0) return preferred;
+      }
       if (r.peopleKind == PeopleKind.imp) {
-        final preferred = (kind(a.$1) == Place.workshop ? 0 : 1).compareTo(
-          kind(b.$1) == Place.workshop ? 0 : 1,
+        final preferred = (kind(a.$1)?.craftsWares == true ? 0 : 1).compareTo(
+          kind(b.$1)?.craftsWares == true ? 0 : 1,
         );
         if (preferred != 0) return preferred;
       }
@@ -652,6 +746,12 @@ class Colony extends Residents {
           kind(b.$1) == preferredKind ? 0 : 1,
         );
         if (preference != 0) return preference;
+      }
+      if (r.peopleKind == PeopleKind.wayfarer) {
+        final preferred = (kind(a.$1) == Place.market ? 0 : 1).compareTo(
+          kind(b.$1) == Place.market ? 0 : 1,
+        );
+        if (preferred != 0) return preferred;
       }
       final protection = (kind(a.$1)?.protective == true ? 0 : 1).compareTo(
         kind(b.$1)?.protective == true ? 0 : 1,
@@ -683,12 +783,24 @@ class Colony extends Residents {
         : _timber.putIfAbsent(cell, () => nearbyTimber(world, cell));
   }
 
-  bool workSourceAvailable(String? id) => kind(id) == Place.mineralWorks
-      ? world.generation?.preset == EnvironmentPreset.caverns &&
-            world.places[id]!.neighbours.any(
-              (c) => world.contains(c) && world.at(c).terrain == Terrain.rock,
-            )
-      : kind(id) != Place.lumberCamp || id != null && timberCount(id) > 0;
+  bool workSourceAvailable(String? id) => switch (kind(id)) {
+    Place.mineralWorks =>
+      world.generation?.preset == EnvironmentPreset.caverns &&
+          world.places[id]!.neighbours.any(
+            (c) => world.contains(c) && world.at(c).terrain == Terrain.rock,
+          ),
+    Place.lumberCamp => timberCount(id!) > 0,
+    Place.duckPond => world.places[id]!.neighbours.any(
+      (c) =>
+          world.contains(c) &&
+          world.at(c).terrain == Terrain.water &&
+          !world.at(c).path,
+    ),
+    Place.wetlandSanctuary => nearbyWater(world, world.places[id]!, 2) >= 3,
+    Place.fishingWharf => world.berth(world.places[id]!) != null,
+    Place.cargoWharf => world.berth(world.places[id]!, sailing: true) != null,
+    _ => true,
+  };
 
   bool shopAvailable(Resident r) => places(Place.market).any(
     (p) =>
@@ -697,13 +809,75 @@ class Colony extends Residents {
         occupancy(p.key) < world.at(p.value).place!.visitorCapacity &&
         workers(p.key) > 0,
   );
+
+  bool pollinated(String? id) {
+    final cell = world.places[id];
+    if (cell == null ||
+        kind(id) != Place.garden ||
+        (season != Season.spring && season != Season.summer) ||
+        climate.covered(clock) ||
+        placeAccess(id) == null) {
+      return false;
+    }
+    return _workingPlaceNear(cell, Place.apiary, Rules.pollinationRange);
+  }
+
+  double freightServiceRate(String? market) {
+    final cell = world.places[market];
+    return cell != null &&
+            kind(market) == Place.market &&
+            placeAccess(market) != null &&
+            _workingPlaceNear(cell, Place.loadingYard, Rules.loadingYardRange)
+        ? Rules.loadingYardRate
+        : 1.0;
+  }
+
+  bool _workingPlaceNear(Cell cell, Place place, int range) {
+    for (var dy = -range; dy <= range; dy++) {
+      final width = range - dy.abs();
+      for (var dx = -width; dx <= width; dx++) {
+        final nearby = Cell(cell.x + dx, cell.y + dy);
+        if (!world.contains(nearby)) continue;
+        final lot = world.at(nearby);
+        if (lot.place == place &&
+            placeAccess(lot.placeId) != null &&
+            workers(lot.placeId!) > 0) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  double workMultiplier(String? id) =>
+      (switch (kind(id)) {
+        Place.garden =>
+          climate.farmMultiplier(
+                clock,
+                harvest:
+                    special?.kind == SpecialKind.harvest &&
+                    special!.active(clock),
+              ) *
+              (pollinated(id) ? 1 + Rules.pollinationBonus : 1),
+        Place.lumberCamp => weather.farm * (season == Season.winter ? .90 : 1),
+        _ => 1,
+      }) *
+      habitatMultiplier(id);
+
   bool _seekSocial(Resident r, {bool shopping = false}) {
     final candidates = <(String, double)>[];
     for (final p in venues) {
       if (shopping && kind(p.key) != Place.market) continue;
       final access = placeAccess(p.key);
       if (access == null) continue;
-      if ([Place.market, Place.inn].contains(kind(p.key)) &&
+      if ([
+            Place.archive,
+            Place.civicPalace,
+            Place.market,
+            Place.inn,
+            Place.duckPond,
+            Place.wetlandSanctuary,
+          ].contains(kind(p.key)) &&
           (!staffed(p.key) || r.workId == p.key)) {
         continue;
       }
@@ -724,21 +898,27 @@ class Colony extends Residents {
       return false;
     }
     int preference(String id) {
+      final place = kind(id);
       if (r.peopleKind == PeopleKind.rootkin && kind(id) == Place.green) {
         return 0;
       }
       if (climate.covered(clock) && kind(id) == Place.inn) return 0;
       if (visits.values.any(
-        (v) => v.role == VisitorRole.storyteller && !v.leaving && v.venue == id,
+        (v) => v.role.hosts && !v.leaving && v.venue == id,
       )) {
         return -1;
       }
-      if ((climate.covered(clock) || r.peopleKind == PeopleKind.djinn) &&
-          [Place.hall, Place.commons].contains(kind(id))) {
+      if (r.peopleKind.preferredVenue != null &&
+          r.peopleKind.preferredVenue == place) {
+        return 0;
+      }
+      if (climate.covered(clock) && place?.coveredLeisure == true ||
+          r.peopleKind == PeopleKind.djinn &&
+              (place == Place.hall || place == Place.commons)) {
         return 0;
       }
       if (season == Season.summer &&
-          kind(id) == Place.green &&
+          place?.eveningGathering == true &&
           !climate.covered(clock)) {
         return 0;
       }
@@ -786,12 +966,7 @@ class Colony extends Residents {
     return false;
   }
 
-  bool get storytelling => visits.values.any(
-    (v) =>
-        v.role == VisitorRole.storyteller &&
-        !v.leaving &&
-        v.actor.activity == Activity.socialising,
-  );
+  bool get guestHosting => visits.values.any((v) => v.hosting);
 
   void _decideNow(Resident r) {
     if (!homeUsable(r)) {
@@ -822,7 +997,7 @@ class Colony extends Residents {
       }
       return;
     }
-    if (storytelling &&
+    if (guestHosting &&
         clock - r.lastSocial > climate.socialRepeat(clock) &&
         (r.workId == null || clock - r.lastWork < Rules.workRetryAfter) &&
         _seekSocial(r)) {
@@ -1010,7 +1185,10 @@ class Colony extends Residents {
       if (r.exposureUntil > clock) 'Incident exposure': r.sheltered ? -2 : -8,
       'Garden path': r.gardenDay == day ? Rules.gardenPathBenefit : 0,
       'Gathering': r.eventBenefitUntil > clock ? Rules.gatheringBenefit : 0,
-      if (r.visitorBenefitUntil > clock) 'Traveller story': 4,
+      if (r.visitorBenefitUntil > clock) 'Guest activity': 4,
+      if (r.natureBenefitUntil > clock) 'Nature visit': Rules.natureBenefit,
+      if (r.heritageBenefitUntil > clock)
+        'Civic fellowship': r.heritageStrength,
       if ((regionalMood?.call() ?? 0) > 0) 'Regional supply': regionalMood!(),
       if (requests.mood(r.homeId, clock) > 0)
         'Kept promise': Rules.requestBenefit,
@@ -1159,9 +1337,11 @@ class Colony extends Residents {
     super.update(dt);
     _countsDirty = true;
     _planBatch();
+    updateFerries(dt);
     _updateVisitors(dt);
     _updateSafety(dt);
     for (final r in people.values) {
+      if (r.ferryRide != null) continue;
       if (r.safetyRole != null) {
         _safetyPersonStep(r, dt);
         continue;
@@ -1181,16 +1361,7 @@ class Colony extends Residents {
         if (!workingBefore.contains(r.homeId)) continue;
         final duration = kind(r.workId)!.workDuration;
         final productive = math.min(dt, duration - r.workProgress);
-        final bonus = kind(r.workId) == Place.garden
-            ? climate.farmMultiplier(
-                clock,
-                harvest:
-                    special?.kind == SpecialKind.harvest &&
-                    special!.active(clock),
-              )
-            : kind(r.workId) == Place.lumberCamp
-            ? weather.farm * (season == Season.winter ? .90 : 1)
-            : 1.0;
+        final bonus = workMultiplier(r.workId);
         r.earned += _earn(
           productive *
               kind(r.workId)!.income *
@@ -1230,7 +1401,7 @@ class Colony extends Residents {
             decide(r);
             continue;
           }
-          if (phase != 'Night' && storytelling && _seekSocial(r)) continue;
+          if (phase != 'Night' && guestHosting && _seekSocial(r)) continue;
           if (phase != 'Night' &&
               r.tradeDay != day &&
               shopAvailable(r) &&
@@ -1255,11 +1426,13 @@ class Colony extends Residents {
           continue;
         }
         if (!socialBefore.contains(r.homeId)) continue;
-        _attendStory(r, dt);
+        _attendGuest(r, dt);
         r.socialProgress += dt;
         if (r.socialProgress >= Rules.socialDuration) {
           r.lastSocial = clock;
           if (r.destination != null) session.condition(r.destination!).uses++;
+          completeNatureVisit(r);
+          completeCivicVisit(r);
           final helped = _requestExperience(r, social: true);
           if (kind(r.destination) == Place.market) {
             r.lastShopping = clock;
@@ -1321,7 +1494,7 @@ class Colony extends Residents {
             placeAccess(event!.green) != r.cell) {
           goHome(r);
         } else if (event!.state == 'active') {
-          _attendStory(r, dt);
+          _attendGuest(r, dt);
           r.socialProgress += dt;
           if (r.socialProgress >= Rules.socialDuration) r.lastSocial = clock;
         }
@@ -1334,6 +1507,7 @@ class Colony extends Residents {
     _tickEvent();
     _problems();
     society.update(this);
+    pruneFerryPassengers();
   }
 
   void _considerGathering() {
@@ -1511,11 +1685,18 @@ class Colony extends Residents {
 
   Map<String, Object?> _personJson(Resident r) => {
     'id': r.homeId,
+    if (r.ferryRide != null) 'ferryRide': r.ferryRide,
     'active': r.active,
     'palette': r.palette,
     'bodyId': r.bodyId,
     'people': r.peopleKind.id,
     'visitorBenefitUntil': r.visitorBenefitUntil,
+    if (r.natureBenefitUntil >= 0) 'natureBenefitUntil': r.natureBenefitUntil,
+    if (r.heritageBenefitUntil >= 0)
+      'heritage': {
+        'until': r.heritageBenefitUntil,
+        'strength': r.heritageStrength,
+      },
     'safetyRole': r.safetyRole,
     'safetyTarget': r.safetyTarget,
     'safetyIncident': r.safetyIncident,
@@ -1565,6 +1746,8 @@ class Colony extends Residents {
     'schema': 6,
     'colony': {
       if (society.initialised) 'society': society.toJson(),
+      if (natureVisits > 0) 'habitats': habitatsJson(),
+      if (ferries.isNotEmpty || nextFerryId > 1) 'ferries': ferriesJson(),
       if (mitigationFraction > 0) 'mitigationFraction': mitigationFraction,
       'emergence': emergenceJson(),
       'preparedness': preparednessJson(),
@@ -1676,6 +1859,8 @@ class Colony extends Residents {
         .999999999,
       );
     }
+    colony.restoreFerries(d['ferries']);
+    colony.restoreHabitats(d['habitats']);
     if (d['society'] != null) {
       colony.society = Society.decode(d['society'], colony.clock);
     }
@@ -1758,6 +1943,27 @@ class Colony extends Residents {
           colony.clock + 75,
         );
       }
+      if (row.containsKey('natureBenefitUntil')) {
+        r.natureBenefitUntil = number(
+          row,
+          'natureBenefitUntil',
+          -1,
+          colony.clock + Rules.natureDuration,
+        );
+      }
+      if (row.containsKey('heritage')) {
+        final heritage = row['heritage'];
+        if (heritage is! Map) {
+          throw const FormatException('Invalid civic fellowship.');
+        }
+        r.heritageBenefitUntil = number(
+          heritage,
+          'until',
+          0,
+          colony.clock + Rules.heritageDuration,
+        );
+        r.heritageStrength = integer(heritage, 'strength', 3, 6);
+      }
       if (row.containsKey('name')) {
         if (row['name'] is! String ||
             !RegExp(r'^[A-Za-z ]{1,48}$').hasMatch(row['name'])) {
@@ -1786,8 +1992,9 @@ class Colony extends Residents {
       if (row.containsKey('segmentGarden')) {
         r.segmentGarden = flag(row, 'segmentGarden');
       }
-      r.x = number(row, 'x', 0, world.width.toDouble());
-      r.y = number(row, 'y', 0, world.height.toDouble());
+      r.ferryRide = identity(row['ferryRide']);
+      r.x = number(row, 'x', world.left.toDouble(), world.right.toDouble());
+      r.y = number(row, 'y', world.top.toDouble(), world.bottom.toDouble());
       r.timer = number(row, 'timer');
       r.arrived = flag(row, 'arrived');
       r.destination = identity(row['destination']);
@@ -1846,7 +2053,8 @@ class Colony extends Residents {
       var previous = r.cell;
       for (final entry in path) {
         final c = cell(entry);
-        if (!world.roadStep(previous, c)) {
+        if (!world.roadStep(previous, c) &&
+            !colony.ferryStepFor(r.ferryRide, previous, c)) {
           throw const FormatException('Invalid path edge.');
         }
         r.route.add(c);
@@ -2123,6 +2331,13 @@ class Colony extends Residents {
     colony._countsDirty = true;
     colony.validatePreparedness();
     colony._problems();
+    if (colony.natureVisits == 0 &&
+        colony.people.values.any((p) => p.natureBenefitUntil >= 0)) {
+      throw const FormatException(
+        'Nature benefit is missing its visit history.',
+      );
+    }
+    colony.validateFerryPassengers();
     return colony;
   }
 }

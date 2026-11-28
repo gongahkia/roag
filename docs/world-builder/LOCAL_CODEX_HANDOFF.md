@@ -1,0 +1,343 @@
+# ROAG Settlement · local Codex handoff
+
+Updated 28 November 2026 (Asia/Singapore). This is a continuation prompt and current
+orientation, not a replacement for executable repository evidence or AGENTS.md.
+
+## Assignment and immediate priority
+
+Round 3 accepted content, 23 November: the owner exported 146 selections.
+`round-03-export.json` preserves the exact attachment; `round-03.json` contains
+its ordered IDs. All source rectangles and pixel hashes match the catalogue.
+The owner supplied mouse, dolphin/fish, elephant, hornet, butterfly and windmill
+identity corrections, stored in picker overrides. The two windmills were not
+selected and are excluded from implementation.
+
+Round 3 now integrates **75 of 146 selections**. Batches 1–5 add shared interiors,
+living habitats, work-tool stances, working craft stalls and five civic venues.
+Batch 6 adds eight selected produce drawings to native Market interiors:
+mushroom, carrot, apple, cherries, pumpkin, pear, cabbage and strawberry.
+They are authored provision displays, not new inventories, recipes or stock
+meters. Existing furnishings, jobs, trade and accounting remain unchanged.
+All prior frame records and actor atlas remain unchanged; both 1,200-tick
+before/after outcomes are byte-identical. All 428 tests, analysis, formatting,
+assets/storage and Survival/Creative browser checks pass. The Sudo-disabled
+local release is updated. See [evidence/round-03-market-produce.json](evidence/round-03-market-produce.json).
+All 161 earlier selected bindings remain integrated.
+
+**71 Round 3 selections remain pending**: 54 other resident stances and 17 food
+and regional-art selections. Do not infer animation ordering or combat mechanics
+from unknown held props. Camp/terrain drawings remain geography scope; no desert
+biome exists. Continue from [ROUND_3_CONTENT.md](ROUND_3_CONTENT.md) and
+[sprite-selections/round-03-plan.json](sprite-selections/round-03-plan.json),
+not the unused catalogue or unselected recommendations. The owner wants batches;
+this turn completed the eight Market provision displays.
+
+The old picker server was cancelled by the T3 restart; do not restart it writing
+to the accepted `round-03.json`. Keep any later review shortlist separate.
+The picker builder now skips accepted recommendations already integrated and
+retains strict rejection of unexpectedly unavailable recommendations. An updated,
+source-verified unused review build is under `/var/tmp/roag-sprite-round3-labelled`.
+
+Performance continuation update, 23 November. The first authored small-world
+baseline and optimisation tranche are recorded in
+[BROWSER_PERFORMANCE.md](BROWSER_PERFORMANCE.md). The release caches the
+construction catalogue and expansion labels, with matched two-mode browser
+measurements and exact fixed-tick replay outcomes. Use that report and its
+evidence before repeating the initial investigation below. Substantial
+software-rendering costs remain, and the exact player save is still unverified.
+
+Population benchmark continuation: [GENERATED_WORLD_BENCHMARK.md](GENERATED_WORLD_BENCHMARK.md)
+records two normal-release Creative sweeps with 50–600 arrived residents on
+generated expanded terrain. The 1,000-resident growth fixture contains 600 arrived
+and 400 queued residents; its browser run is partial after pause automation timed
+out. It does not establish a mature 1,000-resident capacity.
+
+Further optimisation: [LARGE_WORLD_PERFORMANCE.md](LARGE_WORLD_PERFORMANCE.md)
+records bounded navigation caching, cached map bounds and arrival origins. All
+391 tests and 38 replay/route JSON comparisons pass. Two matched release runs
+improve the growth-case p95 from 500–1,467 ms to 133–167 ms on SwiftShader. A fully
+arrived 1,000-resident after-only fixture now passes a 30-second browser sample;
+software-rendered frame pacing remains poor. The packaged local release is
+updated; no commit or deployment was made.
+
+World preparation: [WORLD_PREPARATION.md](WORLD_PREPARATION.md) records preparation
+of all regional founding maps and four-biome adjoining terrain before new-world
+play. A responsive progress dialog also rebuilds this derived cache on app load;
+cache data stays out of saves. Purchases still apply current edges, village IDs,
+prices and history. 396 tests, 51 generation comparisons and 28 prior replay files
+pass. Browser checks cover both modes, westward expansion and exact expanded-save
+reload. Expansion now saves after its final reconciliation to preserve live NPC
+timers. The local packaged release is updated; no deployment or commit.
+
+Continue as the owner's local engineering/design collaborator in
+`/home/gongahkia/coding/projects/roag`. Inspect the repository, preserve existing
+work, then proceed with the next authorised work below. Do not require the old
+chat transcript to understand the task.
+
+The owner reports that the game **really slows the browser down with about two
+villages and two explored tiles**. This is a user report, not a profiled diagnosis.
+Clarify in the reproduction whether these are discovered local villages on one
+expanded map or separately founded regional towns, and whether “tiles” means land
+parcels or regional sites. Start with available evidence and useful authored
+reproductions rather than blocking all progress on that clarification.
+
+The owner wants optimisation after the selected sprite backlog is complete.
+**That condition is now met: the original 70 selections and all 91 Round 2
+selections are integrated.** Begin performance reproduction, profiling and measured
+fixes next. No new sprite batch or extra gameplay feature needs to precede this.
+The unused catalogue is not a commitment to implement every available drawing.
+
+First deliverable: establish a reproducible small-town browser baseline, identify
+the dominant measured costs, then implement and verify the smallest coherent
+optimisation tranche. Continue through implementation and local verification;
+do not stop at a list of speculative optimisations.
+
+## Read this much first
+
+1. Applicable `AGENTS.md`; `apps/settlement/pubspec.yaml` and lockfile; root
+   `Makefile`; the relevant release/serve/test scripts.
+2. `PROJECT_VISION.md`, `ROADMAP.md`, `ENGINEERING_GUIDE.md` in this directory.
+3. `ROUND_2_CONTENT.md` and `evidence/round-02-ferries.json` for the latest scope,
+   verification and limitations. Read `FRONTIER_LIFE.md` for local villages and
+   `SPRITE_CONTENT_TRANCHES.md` for the original 70 as needed.
+4. Relevant source and profiling tools listed below. Older goal reports describe
+   historical checkpoints; their counts and performance results are not current
+   browser measurements. Inspect narrowly rather than loading every old report.
+
+Start with `git status --short --branch`. The branch at handoff is
+`codex/clickable-interiors`. There are many modified and untracked files containing
+completed work from earlier sessions; untracked does not mean disposable. Preserve
+them. Do not reset, clean, overwrite, stash away, commit or deploy this state as
+part of onboarding. This handoff does not authorise unrelated cleanup.
+
+## Product intent and standing constraints
+
+- Active game: Dart/Flutter/Flame under `apps/settlement/`. Root Lua/LÖVE,
+  poker/card/dice/Boggle systems are retained history, not the current engine.
+- Fantasy settlement-building roguelite: construct, connect and watch autonomous
+  inhabitants work, socialise, travel and react. SimCity/RollerCoaster Tycoon-style
+  readable consequences, Townscaper-inspired building, and RimWorld-inspired
+  contextual events. These references are directions, not claims of equivalent
+  implementations. No dungeon-crawling or tactical-puzzle pivot.
+- Exactly two player modes: **Survival** and **Creative**. Sudo is a separate,
+  disposable developer console, not a third player mode. Normal releases disable it.
+- Build outward from a persistent town into adjoining biomes and districts; keep
+  the founding hub. Discovered villages can share that expanded map and connect
+  by roads. Regional towns and freight also exist. Avoid mandatory micromanagement.
+- Preserve honest causality: actual work earns income; actual journeys deliver
+  people/freight; services and protection require real attendance/access. Preserve
+  identities, accounting, deterministic choices and saved historical outcomes.
+- Common native art cell is **12×12**, rendered with nearest-neighbour integer
+  zoom. Never shrink actors or props to fit on top of another exterior sprite.
+  Actors may use ordinary ground/path foreground layering. People/animals can
+  disappear inside a home/venue and reappear later. Props belong in the HUD or
+  separate zoomed interiors. Actors and props use separate interior floor cells.
+- Preserve bitmap typography (BigBlue), stable house/resident recolouring, night
+  sleep indicators, automatic mandatory three-card discovery choices and coin
+  celebrations/reveals. No “Choose later” discovery action.
+- Existing saves, seeds/concrete terrain, identities, selections and paid/free
+  Undo/Redo remain compatible. Construction history must not rewind earned money,
+  simulation time, completed discoveries, incidents or delivered freight.
+- **Never modify any README.md**, even temporarily. Record initial/final hashes.
+  Keep canonical art/catalogue, licences/credits and historical systems intact.
+- Public hosting was removed at the owner's request; the combined Pages workflow
+  was disabled. Work locally. No republishing or re-enabling deployment without a
+  new explicit request. Do not commit without instruction.
+- Use disposable authored saves and fresh browser contexts. Never overwrite the
+  private player profile or use it for destructive/debug tests. An offered save
+  can be copied/exported for reproduction; preserve original bytes.
+- Follow repository communication/verification rules; report uncertainty and
+  unavailable checks. Do not claim a speed improvement from intuition or tests
+  that never render the game. Do not delegate to subagents unless authorised.
+
+## What is implemented
+
+The established game includes road/cottage construction, drag brushes, relocation,
+Undo/Redo, persistence/import/export; autonomous residents, peoples, visitors,
+jobs, production/income, happiness, social services and civic concerns; seasonal
+weather, incidents, staffed protection, damage/repair; seeded terrain and bridges;
+regional development, multiple towns, real freight, discovery choices and exotic
+biomes (including Tundra, Deep Forest and Caverns).
+
+More recent work includes:
+
+- Survival/Creative simplification with legacy rules preserved and separate Sudo.
+- Original 70-sprite tranche: husbandry/pets, farms/workshops/hauling,
+  inhabitants/culture/housing, working fishing/harbour freight and biome finds.
+- Repeated adjoining land purchases in all four directions, rising costs,
+  connected local-improvement gates in Survival, animated reveals/coin effects.
+- Seeded ruins/treasure, organically varied discovered local villages (eight
+  street families), real homes/services/residents and bounded natural growth.
+  Old regional village saves remain supported.
+- Live clickable houses, cargo decks and many work/social/civic interiors;
+  native furnishings and actual current attendance, click/Escape/Back return.
+  These are read-only views, not a separate indoor movement simulation.
+- Round 2: **32** craft/furnished-room sprites; **28** wildlife/inhabitant/habitat
+  sprites; **19** civic/ruins/discovery sprites; **12** coast/passenger-ferry
+  sprites. All four slices complete. Weaver/Carpenter jobs, native house variants,
+  keeper habitats, civic services, actual Archive/Palace work, fellowship,
+  charters and restorable themed ruins connect the art to existing systems.
+- Latest ferry slice: terrain-aware shore joins/waves; 12-coin Ferry Landings
+  (free Creative), road aprons and free pairing; real two-person boarding,
+  sailing, disembarkation and empty repositioning. Real dockkeeper required.
+  Wind/snow and pause hold departures. Clickable native decks show the manifest;
+  riders are hidden outdoors. Interrupted journeys can physically return without
+  delivery credit. Bridges cannot be constructed/restored beneath a ferry.
+  Missing approach roads hold riders until repaired; no teleport rescue.
+  Limits: eight local connections and 128 water steps per course. Existing
+  freight/fishing remain separate; no ship collision model.
+
+## Sprite completion and evidence
+
+Accepted files must remain unchanged:
+
+- `sprite-selections/round-01.json`: 70/70 bound;
+  SHA-256 `e8a12b535ff16ed12149d1ceb5a19418bb88c4a6f464264d920e1a52ed3701a6`.
+- `sprite-selections/round-02.json`: 91/91 bound;
+  SHA-256 `2cafe8413eceb0028b1d131b01f644d68ca3d898eba9210af9c96b162aedf3e1`.
+- `sprite-selections/round-02-plan.json`: all four slices `complete`, with source
+  IDs, rectangles and runtime bindings. Verify source IDs against the manifest;
+  “bound” alone is not a substitute for each slice's gameplay/visual evidence.
+
+Fresh audit on 23 November: 11,887 catalogue records; 7,115 occupied; 227 distinct
+bound crops; 6,850 unbound, five exact-pixel variants and 33 silhouette matches.
+Unused entries include UI icons, variants and fragments, not 6,850 promised game
+features. If the owner later selects more, use a new shortlist rather than
+rewriting accepted selections. The temporary picker defaults to Round 2's file;
+pass a new `--selection` when serving a future round.
+
+Latest recorded verification (not automatically rerun by this handoff):
+**388** model/widget tests passed; after final cosmetic polish, **27** focused
+ferry/interior/coast regressions passed. Analysis, 119-file formatting, deterministic
+asset checks (208 ordinary crops and 29 actor bodies × four palettes), catalogue
+audit, nine storage codec checks and local Sudo-disabled release build passed.
+Both modes passed local Chromium construction and visual/interaction checks at
+1320×940 and 800×640, including in-flight reload/return and actual remote work.
+Post-polish browser checks skipped unchanged construction checks; their earlier
+full two-mode results are retained separately. See the ferry evidence JSON for
+hashes, exact scope, corrections and artifact paths.
+
+The evidence artifacts currently live under
+`/home/gongahkia/.codex/visualizations/2026/11/22/01a2012f-649d-75f3-a776-b9a2d52f9da7/roag-round2-ferries`.
+These are machine-local paths; historical scratch files may disappear.
+Safari, Firefox, touch and human natural pacing/balance remain unverified.
+
+## Performance work: reproduce, measure, then optimise
+
+The exact private player report remains unverified. Authored fixtures have now
+been profiled in the reports above; continue from their evidence. Treat rendering,
+model ticks, navigation, Flutter/HUD rebuilds, save/encode/packing, allocation/GC,
+asset loading and background-town work as investigation areas, not established
+causes. There is already terrain raster caching, viewport filtering and actor
+atlas batching; inspect their behaviour before inventing parallel systems.
+
+1. Build a normal **release** baseline at 1×. Reproduce the owner's small case
+   using a copied save if available, otherwise deterministic authored fixtures:
+   one starter town; one map with two discovered villages and two bought parcels;
+   and two founded regional towns. Record population, world dimensions, actual
+   village/town counts, exploration state, weather, speed, viewport, browser,
+   graphics backend and fixture hashes. Keep variables matched when comparing.
+2. Measure idle, pan/zoom, dragging construction, opening views, autosave, active
+   journeys and settlement switching. Compare paused versus 1×, and only then
+   higher speeds. Record frame-time distributions (p50/p95/p99), long tasks,
+   physical input-to-visible feedback, achieved simulated time/wall time, CPU,
+   memory/GC where available, startup/reload and storage costs. Separate model,
+   presentation, paint/raster and save costs; internal stopwatch timings do not
+   cover all browser work. Check profile instrumentation overhead separately.
+3. Reuse/adapt `tool/goal12_performance.cjs`, `goal12_fastforward.cjs`,
+   `goal12_replay.dart`, `goal11_performance.dart`, `scaling_browser.cjs`, and
+   the local-village/ferry fixture patterns. Inspect scripts before running:
+   older default URLs, fixtures, labels and Sudo assumptions can be stale.
+   `?profile=1` exposes `window.settlementMetrics`; normal mode is still the
+   end-user acceptance target. Sudo is useful only as a separate diagnostic copy.
+4. Profile one case at a time without concurrent owned builds/tests/browsers.
+   Report shared-host load and software rendering. Capture a pre-change baseline
+   and authoritative replay checkpoints before edits; do not lose the comparison
+   by overwriting the only pre-change executable/results.
+5. Explain the measured bottleneck and strategy, implement the smallest coherent
+   fix, and rerun the same cases. Prefer eliminating repeated work, correcting
+   cache invalidation, spatial indexing, bounded allocations and UI/save work
+   where measurements justify them. Do not cap population, shrink sprites,
+   remove features, stop background towns, alter economic outcomes, reduce
+   simulation fidelity or change tick semantics to manufacture faster results.
+   Major fidelity/architecture tradeoffs require a concrete proposal first.
+6. Test exact before/after authoritative outcomes for fixed inputs/ticks, save
+   continuation and legacy compatibility. Preserve 50 ms fixed ticks, RNG,
+   event/trade accounting, ferry manifests, access/history and construction
+   responsiveness. Broaden with required model, release, asset and both-mode
+   visual checks appropriate to changed code. State measured gains and remaining
+   costs; a 20× button or VM benchmark is not proof of rendered speed.
+7. Record reproduction, hardware/browser, commands, before/after metrics, replay
+   evidence and limits in a non-README report; update the roadmap. Validate the
+   small reported case before focusing exclusively on 500–761-person stress tests.
+
+Useful source owners: `settlement_game.dart`, `build_art.dart` and
+`resident_presentation.dart` for rendering/presentation; `main.dart` for HUD and
+save cadence; `region.dart` for shared-clock active/background scheduling;
+`colony.dart`, `navigation.dart`, `society.dart`, `habitats.dart`, `civic_life.dart`
+and `ferries.dart` for model work; `web/platform.js` for storage packing/JS bridge.
+All are under `apps/settlement/` (`lib/` unless otherwise indicated).
+
+## Other remaining work, after the performance priority
+
+These are future design/work streams, not permission to implement everything now:
+
+- Human Survival pacing, prices, clarity, meaningful discovery variety and fun.
+- Editable furnishings/creating interior items; interior walking; more entry
+  targets. Many venue interiors already exist, so audit coverage before claiming
+  every building lacks one. Read-only decks/houses are already implemented.
+- Richer scale navigation and kingdom/area zoom (the owner's Caves-of-Qud-style
+  direction), biome transitions and more procedural terrain depth. A regional
+  map exists; a full nested kingdom/local system does not.
+- Independent persistent animal populations, deeper relationships, cohort labour
+  and inter-town migration. Current habitat fauna are not a complete population
+  simulation. More work/play metrics, contextual events and maritime events can
+  be proposed after performance is under control.
+- Goal 13 consolidation: dependency/usage map, catalogue media-ownership failure,
+  reviewed archival/removal proposals, separate CI validation from publication,
+  broader browser/touch/accessibility/audio checks and durable documentation.
+  Historical classic catalogue tests have a known ownership assertion failure;
+  do not weaken it or delete assets to make it pass. Destructive cleanup requires
+  a concrete reviewed scope; this task is not blanket deletion authorisation.
+
+## Local tooling and commands
+
+This host is Linux/Bash despite the guide's generic macOS default. Current local
+SDK: `/var/tmp/roag-goal09-tools/sdk/flutter/bin/{flutter,dart}` (Flutter 3.50.0 /
+Dart 3.14.x); Flame 1.38.2, material_ui 1.11.0. Honour release.sh's pinned SDK checks
+and the lockfile; do not upgrade dependencies incidentally.
+
+Use a writable `TMPDIR=/var/tmp/roag-round2-tools-tmp`; `/tmp` has had quota issues.
+Playwright is available via `NODE_PATH=/var/tmp/roag-goal09-tools/node_modules` and
+Chromium at `/usr/bin/chromium`. Verify these paths rather than assuming permanence.
+The existing release was served at `http://127.0.0.1:37612/roag/settlement/`; verify
+it is alive. Use the existing server if appropriate, otherwise start a loopback
+server with the documented deployment prefix. Do not kill unrelated processes.
+
+From the root:
+
+```sh
+TMPDIR=/var/tmp/roag-round2-tools-tmp make settlement-build FLUTTER_BIN=/var/tmp/roag-goal09-tools/sdk/flutter/bin/flutter
+SETTLEMENT_PORT=37612 make settlement-serve
+python3 -B apps/settlement/tool/assets.py --check
+python3 -B apps/settlement/tool/audit_unused_sprites.py
+```
+
+From `apps/settlement/`, with that SDK on a command-local PATH or using absolute
+executables (do not edit system configuration):
+
+```sh
+flutter pub get --enforce-lockfile
+flutter analyze
+dart format --output=none --set-exit-if-changed lib test tool
+flutter test --no-pub --concurrency=2 --reporter expanded
+node tool/storage_codec_test.cjs
+flutter test --no-pub tool/round2_ferries_fixture.dart
+NODE_PATH=/var/tmp/roag-goal09-tools/node_modules node tool/round2_ferries_browser.cjs Survival Creative
+```
+
+Set `TMPDIR` on SDK commands as needed. Verify harness dependencies/default output
+locations; regenerate disposable fixtures. Browser readiness must include the
+loaded game canvas, not just the Flutter shell. All new implementation should
+remain reviewable in this existing worktree with concise evidence and a clear
+handoff; do not declare it complete until required verification passes.

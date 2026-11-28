@@ -110,6 +110,20 @@ enum Discovery {
     'Reachable shared services contribute up to six additional points to the community-relations target. Cooperation still depends on actual access.',
     DiscoveryCategory.regional,
     'regional-monument',
+  ),
+  archive(
+    'Scribes’ Charter',
+    'Build Archives. Actual archivist research supports completed civic visits near the Archive. A researched Archive is needed to interpret buried archive ruins.',
+    DiscoveryCategory.building,
+    'civic-archive',
+    tool: Tool.archive,
+  ),
+  civicPalace(
+    'Civic Stewardship',
+    'Build a Civic Palace. A working steward supports completed civic visits nearby; assignment alone grants no benefit.',
+    DiscoveryCategory.building,
+    'civic-palace',
+    tool: Tool.civicPalace,
   );
 
   final String label, description, icon;

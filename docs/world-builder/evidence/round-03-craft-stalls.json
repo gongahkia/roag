@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-23",
+  "scope": "Fourth Round 3 batch: three awning exteriors, five interior fittings and one selected short-blade work stance.",
+  "acceptedCount": 146,
+  "implementedCount": 62,
+  "remainingCount": 84,
+  "behaviour": "Pottery, Leather and Tool Stalls: 18 coins in Survival, free Creative, one real job, two covered visitor places gated by a working artisan. Base income 0.35 coin/s; actual productive time generates existing regional Crafted Wares through its existing progress, stock and accounting path. No new raw inventory or recipe system.",
+  "model": "416 full-suite tests pass, including seven new tests. Each type independently produces Wares through actual work in each mode; no workers means no income/production; relocating, Undo and Redo retain IDs without rewinding earnings, production, clock or treasury; exact saves and matched 200-tick continuation; disconnection stops work, goods and attendance; native source/loader/interior checks. Existing work-pose tests extend to the appended stance and new workplace mappings.",
+  "legacy": {
+    "ticksPerMode": 1200,
+    "dt": 0.05,
+    "byteExactEncodedStateMatches": {
+      "survival": "1831b8695f9211f27641bd44febd174dc4fa04fe7ca7a5f41c860b3b52e59c67",
+      "creative": "fdec3a03ef18ccbe4c574f4ff486eec01c3c657e69c3846a1203a5adf81e00da"
+    }
+  },
+  "assets": "All prior source bindings retained; all 62 implemented Round 3 IDs bound. All old atlas pixels and old frame records unchanged. New source crops are native 12x12; blade appended with four palettes/two facings.",
+  "browser": {
+    "Survival": {
+      "mode": "Survival",
+      "passed": true,
+      "releaseSha256": "ea873fead0fba7ab03f867edd4f2e2385d640bad7bf8ddb1946c164b336a8ce8",
+      "worker": "Ida Lake",
+      "body": "plain-v1",
+      "wares": 4,
+      "errors": []
+    },
+    "Creative": {
+      "mode": "Creative",
+      "passed": true,
+      "releaseSha256": "ea873fead0fba7ab03f867edd4f2e2385d640bad7bf8ddb1946c164b336a8ce8",
+      "worker": "Ida Lake",
+      "body": "plain-v1",
+      "wares": 4,
+      "errors": []
+    }
+  },
+  "browserCoverage": "Both modes construct six instances through the three new player tools, verify 108 paid coins / free Creative, Undo/Redo, a real plain-body blade worker without overwriting identity, all three native interiors and fittings, actual work earnings and positive stock/production, no unrelated Materials/Provisions production, exact reload, and road-cut production stop. No page/HTTP errors. Fresh disposable contexts.",
+  "visual": "Reviewed Survival exteriors, blade worker and pottery room; Creative tool room. Native sprite scale, separate prop/actor cells and unchanged other body art confirmed.",
+  "checks": [
+    "flutter analyze clean",
+    "Dart formatter clean",
+    "assets.py --check passed",
+    "nine storage checks passed",
+    "README hashes and exact accepted export/ordered IDs unchanged",
+    "git diff --check clean"
+  ],
+  "correctedVerificationIssues": [
+    "The first new tests found that craft stalls were absent from the explicit staffed-venue list; added all three. Their visitor access now requires actual present work, and all seven new tests pass.",
+    "Initial fixture did not reach a plain-body leatherworker because other body styles filled the first three jobs. Added ordinary extra leather-stall openings to the disposable fixture and browser construction flow; existing bodies/names/palettes were not changed. Fixture then passed. The earlier premature commentary claim was corrected.",
+    "Removed one unused test import reported by initial analysis. Final analysis is clean."
+  ],
+  "commands": [
+    "flutter test --no-pub test/craft_stalls_test.dart test/work_appearance_test.dart test/round2_crafts_test.dart",
+    "flutter test --no-pub --concurrency=2 --reporter expanded",
+    "CRAFT_STALLS_OUT=/var/tmp/roag-round3-craft-stalls flutter test --no-pub tool/craft_stalls_fixture.dart",
+    "NODE_PATH=/var/tmp/roag-goal09-tools/node_modules node apps/settlement/tool/craft_stalls_browser.cjs Survival",
+    "NODE_PATH=/var/tmp/roag-goal09-tools/node_modules node apps/settlement/tool/craft_stalls_browser.cjs Creative",
+    "make settlement-build FLUTTER_BIN=/var/tmp/roag-goal09-tools/sdk/flutter/bin/flutter"
+  ],
+  "release": {
+    "url": "http://127.0.0.1:37612/roag/settlement/",
+    "mainDartJsSha256": "ea873fead0fba7ab03f867edd4f2e2385d640bad7bf8ddb1946c164b336a8ce8",
+    "servedBytesMatchBuild": true,
+    "sudo": false
+  },
+  "artifacts": "/var/tmp/roag-round3-craft-stalls",
+  "limits": [
+    "Generic Wares, not separate clay/hide/metal/water inputs or detailed recipes. Displayed supplies are furnishings, not stock meters.",
+    "54 resident stances and 30 food/landmark/regional drawings remain pending.",
+    "No frame-rate improvement or capacity claim. Firefox, Safari and touch not checked.",
+    "No private saves, README edits, commit, deployment or unrelated cleanup."
+  ]
+}

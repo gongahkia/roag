@@ -17,6 +17,26 @@ abstract final class Appearance {
     2 => 'hood-v1',
     _ => 'cap-v1',
   };
+  static const cultureBodies = [
+    'wayfarer-body-v1',
+    'lanternfolk-body-v1',
+    'bellkin-body-v1',
+    'guide-body-v1',
+    'librarian-body-v1',
+    'musician-body-v1',
+    'marsh-snake-body-v1',
+    'cave-spider-body-v1',
+  ];
+  static const habitatBodies = [
+    'hearthling-body-v1',
+    'mossling-body-v1',
+    'glenfolk-body-v1',
+    'reedkin-body-v1',
+    'claykin-body-v1',
+    'burrowfolk-body-v1',
+    'thistlefolk-body-v1',
+    'ironbound-body-v1',
+  ];
   static const renderBodies = [
     ...worldBodies,
     'rabbit-body-v1',
@@ -24,6 +44,8 @@ abstract final class Appearance {
     'rootkin-body-v1',
     'cat-body-v1',
     'bat-body-v1',
+    ...cultureBodies,
+    ...habitatBodies,
   ];
   static String resolveBody(String id) =>
       renderBodies.contains(id) ? id : 'plain-v1';
@@ -39,6 +61,22 @@ abstract final class Appearance {
         'rootkin-body-v1' => 'Branch crown and rooted feet',
         'cat-body-v1' => 'Pointed ears and curled tail',
         'bat-body-v1' => 'Broad bat wings',
+        'wayfarer-body-v1' => 'Broad-brimmed hat',
+        'lanternfolk-body-v1' => 'Pale hood and robes',
+        'bellkin-body-v1' => 'Tall coat and layered silhouette',
+        'guide-body-v1' => 'Traveller’s robes',
+        'librarian-body-v1' => 'High-collared traveller',
+        'musician-body-v1' => 'Patterned performer’s clothes',
+        'marsh-snake-body-v1' => 'Coiled marsh snake',
+        'cave-spider-body-v1' => 'Eight-legged cavern spider',
+        'hearthling-body-v1' => 'Small capped figure',
+        'mossling-body-v1' => 'Wide ears and a small frame',
+        'glenfolk-body-v1' => 'Rounded cap',
+        'reedkin-body-v1' => 'Slender horned silhouette',
+        'claykin-body-v1' => 'Flat-headed silhouette',
+        'burrowfolk-body-v1' => 'Broad head and low stance',
+        'thistlefolk-body-v1' => 'Spiked crown',
+        'ironbound-body-v1' => 'Golem-like segmented figure',
         'longhair-v1' => 'Long hair',
         'hood-v1' => 'Hood',
         'cap-v1' => 'Cap',
