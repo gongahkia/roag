@@ -546,6 +546,9 @@ class BuildArt {
   };
 
   static const exteriors = <Place, (String, Color)>{
+    Place.apothecary: ('weaver-house', Color(0xffa6c6a3)),
+    Place.alchemist: ('civic-archive', Color(0xffb6a2d0)),
+    Place.jeweller: ('stall-tools', Color(0xffdfc18c)),
     Place.bakehouse: ('carpenter-shop', Color(0xffd4af81)),
     Place.communityKitchen: ('inn', Color(0xffc59b8b)),
     Place.foodStall: ('stall-pottery', Color(0xffa4c18a)),

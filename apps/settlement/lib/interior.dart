@@ -12,6 +12,9 @@ class InteriorTarget {
   final String id;
   const InteriorTarget(this.kind, this.id);
   static const buildings = {
+    Place.apothecary,
+    Place.alchemist,
+    Place.jeweller,
     Place.bakehouse,
     Place.communityKitchen,
     Place.foodStall,
@@ -176,18 +179,20 @@ class InteriorTarget {
 class InteriorObject {
   final String sprite, label;
   final Cell cell;
-  const InteriorObject(this.sprite, this.label, this.cell);
+  final String? emptySprite;
+  const InteriorObject(this.sprite, this.label, this.cell, {this.emptySprite});
 }
 
 class InteriorPlan {
   final InteriorKind kind;
-  final int variant;
+  final int variant, serviceStock;
   final Place? place;
   final Season season;
   final bool celebrating;
   const InteriorPlan(
     this.kind, {
     this.variant = 0,
+    this.serviceStock = 0,
     this.place,
     this.season = Season.summer,
     this.celebrating = false,
@@ -199,6 +204,7 @@ class InteriorPlan {
             Appearance.identityHash('${colony.world.seed}:${target.id}:room') %
             houseLayouts.length,
         place: colony.kind(target.id),
+        serviceStock: colony.servicePortions?.call(target.id) ?? 0,
         season: colony.season,
         celebrating:
             colony.kind(target.id) == Place.festivalGarden &&
@@ -228,7 +234,10 @@ class InteriorPlan {
       deckObjects,
       ferryObjects,
     ])
-      for (final object in list) object.sprite,
+      for (final object in list) ...[
+        object.sprite,
+        if (object.emptySprite != null) object.emptySprite!,
+      ],
   };
   static const homeDetails = [
     InteriorObject('civic-detail-r29-c027', 'Low seat', Cell(2, 1)),
@@ -279,6 +288,51 @@ class InteriorPlan {
     ],
   ];
   static const buildingObjects = {
+    Place.apothecary: [
+      InteriorObject(
+        'specialist-r04-c026',
+        'Care bottle 1',
+        Cell(2, 2),
+        emptySprite: 'specialist-r04-c027',
+      ),
+      InteriorObject(
+        'specialist-r04-c028',
+        'Care bottle 2',
+        Cell(4, 2),
+        emptySprite: 'specialist-r04-c029',
+      ),
+      InteriorObject(
+        'specialist-r04-c030',
+        'Care bottle 3',
+        Cell(6, 2),
+        emptySprite: 'specialist-r04-c031',
+      ),
+      InteriorObject(
+        'specialist-r04-c032',
+        'Care bottle 4',
+        Cell(8, 2),
+        emptySprite: 'specialist-r04-c033',
+      ),
+      InteriorObject('court-table', 'Preparation table', Cell(2, 4)),
+      InteriorObject('room-cabinet', 'Care supplies', Cell(8, 4)),
+    ],
+    Place.alchemist: [
+      InteriorObject('specialist-r13-c029', 'Alchemy table', Cell(3, 2)),
+      InteriorObject('specialist-r14-c032', 'Laboratory book', Cell(7, 2)),
+      InteriorObject('room-crate-a', 'Materials crate', Cell(2, 4)),
+      InteriorObject('room-crate-b', 'Wares crate', Cell(8, 4)),
+    ],
+    Place.jeweller: [
+      InteriorObject('specialist-r22-c000', 'Mineral sample 1', Cell(1, 1)),
+      InteriorObject('specialist-r22-c001', 'Mineral sample 2', Cell(2, 1)),
+      InteriorObject('specialist-r22-c002', 'Mineral sample 3', Cell(3, 1)),
+      InteriorObject('specialist-r22-c003', 'Mineral sample 4', Cell(4, 1)),
+      InteriorObject('specialist-r22-c004', 'Mineral sample 5', Cell(5, 1)),
+      InteriorObject('specialist-r22-c005', 'Mineral sample 6', Cell(6, 1)),
+      InteriorObject('specialist-r22-c006', 'Mineral sample 7', Cell(7, 1)),
+      InteriorObject('court-table', 'Jeweller workbench', Cell(2, 4)),
+      InteriorObject('room-crate-b', 'Wares crate', Cell(8, 4)),
+    ],
     Place.foodStall: [
       InteriorObject('food-r19-c016', 'Provision display 1', Cell(1, 1)),
       InteriorObject('food-r20-c001', 'Provision display 2', Cell(2, 1)),
@@ -649,6 +703,14 @@ class InteriorPlan {
     InteriorObject('ferry-crate', 'Supplies crate', Cell(6, 7)),
     InteriorObject('ship-helm', 'Ferry helm', Cell(4, 11)),
   ];
+  String objectSprite(InteriorObject object) {
+    if (place != Place.apothecary || object.emptySprite == null) {
+      return object.sprite;
+    }
+    final index = buildingObjects[place]!.indexOf(object);
+    return index < serviceStock ? object.sprite : object.emptySprite!;
+  }
+
   bool festivalVisible(String sprite) => switch (sprite) {
     'festival-r28-c026' || 'festival-r28-c027' => celebrating,
     'festival-r26-c026' || 'festival-r27-c027' => season == Season.spring,

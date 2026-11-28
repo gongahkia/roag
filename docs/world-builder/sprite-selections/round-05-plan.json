@@ -1009,7 +1009,9 @@
       ],
       "rgbaSha256": "6401555310c2aae96c55fd2ae12e3fbd95298650fa1af10a1adb4445d397b53b",
       "tranche": "Specialist crafts and apothecaries",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "specialist-r04-c026",
+      "use": "Native care-stock full/empty projection"
     },
     {
       "id": "urizen-onebit-r04-c027",
@@ -1023,7 +1025,9 @@
       ],
       "rgbaSha256": "276d414468a90b4ff7efd628447bcb82aaa511259d45e746b4ff8317568617c1",
       "tranche": "Specialist crafts and apothecaries",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "specialist-r04-c027",
+      "use": "Native care-stock full/empty projection"
     },
     {
       "id": "urizen-onebit-r04-c028",
@@ -1037,7 +1041,9 @@
       ],
       "rgbaSha256": "1cad2042aff8235a206d88891b8fd577593871eea7ab43d6a4d1d1c092ab587d",
       "tranche": "Specialist crafts and apothecaries",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "specialist-r04-c028",
+      "use": "Native care-stock full/empty projection"
     },
     {
       "id": "urizen-onebit-r04-c029",
@@ -1051,7 +1057,9 @@
       ],
       "rgbaSha256": "d195c7f4aa82f5674b9ec54bb5ea2a9895eafbb452f7a875c8208bd8c636086c",
       "tranche": "Specialist crafts and apothecaries",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "specialist-r04-c029",
+      "use": "Native care-stock full/empty projection"
     },
     {
       "id": "urizen-onebit-r04-c030",
@@ -1065,7 +1073,9 @@
       ],
       "rgbaSha256": "3f81a5dccea002f247a671c479a0e936cc171576923b8cd3e89eab9bd25341cb",
       "tranche": "Specialist crafts and apothecaries",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "specialist-r04-c030",
+      "use": "Native care-stock full/empty projection"
     },
     {
       "id": "urizen-onebit-r04-c031",
@@ -1079,7 +1089,9 @@
       ],
       "rgbaSha256": "5c0daab54b2985540266be6d3e1653a46a47f9a1f6c1e5c01f8f803c089e17fa",
       "tranche": "Specialist crafts and apothecaries",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "specialist-r04-c031",
+      "use": "Native care-stock full/empty projection"
     },
     {
       "id": "urizen-onebit-r04-c032",
@@ -1093,7 +1105,9 @@
       ],
       "rgbaSha256": "a44ce32d6836a5d35fab792c15e60b217e665b7bef74805ad206f95e35b23aab",
       "tranche": "Specialist crafts and apothecaries",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "specialist-r04-c032",
+      "use": "Native care-stock full/empty projection"
     },
     {
       "id": "urizen-onebit-r04-c033",
@@ -1107,7 +1121,9 @@
       ],
       "rgbaSha256": "c871f3d91f54ca1f041f09dbfa4c05ab41d9784a00e2aa870c692c2ddb294fc9",
       "tranche": "Specialist crafts and apothecaries",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "specialist-r04-c033",
+      "use": "Native care-stock full/empty projection"
     },
     {
       "id": "urizen-onebit-r13-c029",
@@ -1121,7 +1137,9 @@
       ],
       "rgbaSha256": "78b17c1c96f22e6a5243f868266b82e251a47e6e8e4d348b56e0ed5161f4f322",
       "tranche": "Specialist crafts and apothecaries",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "specialist-r13-c029",
+      "use": "Native specialist workshop furnishing or mineral sample; Materials and Wares are authoritative inventories"
     },
     {
       "id": "urizen-onebit-r14-c032",
@@ -1135,7 +1153,9 @@
       ],
       "rgbaSha256": "f3258ae2b64bc7ed50eef9d8fef8bbf43f55109ce9709c066bc8622fa968f835",
       "tranche": "Specialist crafts and apothecaries",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "specialist-r14-c032",
+      "use": "Native specialist workshop furnishing or mineral sample; Materials and Wares are authoritative inventories"
     },
     {
       "id": "urizen-onebit-r22-c000",
@@ -1149,7 +1169,9 @@
       ],
       "rgbaSha256": "a0dfcb3425e78a23c7d0ed39d4238c888e56d3261817f9ef2dae1f13c445d92f",
       "tranche": "Specialist crafts and apothecaries",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "specialist-r22-c000",
+      "use": "Native specialist workshop furnishing or mineral sample; Materials and Wares are authoritative inventories"
     },
     {
       "id": "urizen-onebit-r22-c001",
@@ -1163,7 +1185,9 @@
       ],
       "rgbaSha256": "7eb66a1561b16d67db2ddc7e66716ca31c393a8a32ecd5d17939f5f7359c9463",
       "tranche": "Specialist crafts and apothecaries",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "specialist-r22-c001",
+      "use": "Native specialist workshop furnishing or mineral sample; Materials and Wares are authoritative inventories"
     },
     {
       "id": "urizen-onebit-r22-c002",
@@ -1177,7 +1201,9 @@
       ],
       "rgbaSha256": "0ca8fa0aba4c121dbb617811a6be5fc1279c403b879a106b3910e35d69f3fb6d",
       "tranche": "Specialist crafts and apothecaries",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "specialist-r22-c002",
+      "use": "Native specialist workshop furnishing or mineral sample; Materials and Wares are authoritative inventories"
     },
     {
       "id": "urizen-onebit-r22-c003",
@@ -1191,7 +1217,9 @@
       ],
       "rgbaSha256": "fd16deb149f50f5c84d6b46c0ae170985f9e7c1c3cac88b0df30a406e30ccd80",
       "tranche": "Specialist crafts and apothecaries",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "specialist-r22-c003",
+      "use": "Native specialist workshop furnishing or mineral sample; Materials and Wares are authoritative inventories"
     },
     {
       "id": "urizen-onebit-r22-c004",
@@ -1205,7 +1233,9 @@
       ],
       "rgbaSha256": "d6eb29e91573a59412363edbbb2257d6e60a7aa9f0757d135123b635475ae231",
       "tranche": "Specialist crafts and apothecaries",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "specialist-r22-c004",
+      "use": "Native specialist workshop furnishing or mineral sample; Materials and Wares are authoritative inventories"
     },
     {
       "id": "urizen-onebit-r22-c005",
@@ -1219,7 +1249,9 @@
       ],
       "rgbaSha256": "d063fe49106f9e1c3fe498314c9a9d4006a390166c802663b97f48a9753e6d83",
       "tranche": "Specialist crafts and apothecaries",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "specialist-r22-c005",
+      "use": "Native specialist workshop furnishing or mineral sample; Materials and Wares are authoritative inventories"
     },
     {
       "id": "urizen-onebit-r22-c006",
@@ -1233,7 +1265,9 @@
       ],
       "rgbaSha256": "77426d39b7762ab07bee087f2b73c82dd94dfbf443a2815fd77ea2e08f32fe6e",
       "tranche": "Specialist crafts and apothecaries",
-      "status": "pending"
+      "status": "implemented",
+      "binding": "specialist-r22-c006",
+      "use": "Native specialist workshop furnishing or mineral sample; Materials and Wares are authoritative inventories"
     },
     {
       "id": "urizen-onebit-r09-c009",

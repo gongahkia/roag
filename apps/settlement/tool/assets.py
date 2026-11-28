@@ -12,6 +12,24 @@ from asset_catalog import Png, encode_rgba_png
 APP = ROOT / 'apps/settlement'
 SOURCE = 'assets/urizen/urizen_onebit_tileset__v2d0.png'
 FRAMES = {
+    'specialist-r04-c026': (4, 26),
+    'specialist-r04-c027': (4, 27),
+    'specialist-r04-c028': (4, 28),
+    'specialist-r04-c029': (4, 29),
+    'specialist-r04-c030': (4, 30),
+    'specialist-r04-c031': (4, 31),
+    'specialist-r04-c032': (4, 32),
+    'specialist-r04-c033': (4, 33),
+    'specialist-r13-c029': (13, 29),
+    'specialist-r14-c032': (14, 32),
+    'specialist-r22-c000': (22, 0),
+    'specialist-r22-c001': (22, 1),
+    'specialist-r22-c002': (22, 2),
+    'specialist-r22-c003': (22, 3),
+    'specialist-r22-c004': (22, 4),
+    'specialist-r22-c005': (22, 5),
+    'specialist-r22-c006': (22, 6),
+
     'food-r17-c011': (17, 11),
     'food-r17-c012': (17, 12),
     'food-r17-c014': (17, 14),

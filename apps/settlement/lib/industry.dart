@@ -23,10 +23,13 @@ class TownIndustry {
     Place.communityKitchen,
     Place.foodStall,
   };
-  static bool processor(Place? kind) => foods.contains(kind);
-  static bool service(Place? kind) => foods.contains(kind);
-  static TradeGood input(Place kind) => TradeGood.provisions;
-  static double duration(Place kind) => 8;
+  static const crafts = {Place.alchemist, Place.jeweller};
+  static bool processor(Place? kind) => service(kind) || crafts.contains(kind);
+  static bool service(Place? kind) =>
+      foods.contains(kind) || kind == Place.apothecary;
+  static TradeGood input(Place kind) =>
+      crafts.contains(kind) ? TradeGood.materials : TradeGood.provisions;
+  static double duration(Place kind) => crafts.contains(kind) ? 12 : 8;
   final Map<String, IndustryBatch> batches = {};
 
   int portions(String id) => batches[id]?.portions ?? 0;
@@ -37,7 +40,9 @@ class TownIndustry {
   double budget(RegionalTown town, String id, Place kind) {
     final b = batches[id];
     final inputs = town.stock[input(kind)]! + (b?.reserved == true ? 1 : 0);
-    final room = 4 - (b?.portions ?? 0);
+    final room = crafts.contains(kind)
+        ? 24 - town.stock[TradeGood.wares]!
+        : 4 - (b?.portions ?? 0);
     return math.max(
       0,
       math.min(inputs, room) * duration(kind) - (b?.progress ?? 0),
@@ -68,7 +73,12 @@ class TownIndustry {
       if (b.progress >= duration(kind) - 1e-9) {
         b.progress = 0;
         b.completed++;
-        b.portions++;
+        if (crafts.contains(kind)) {
+          town.stock[TradeGood.wares] = town.stock[TradeGood.wares]! + 1;
+          town.produced[TradeGood.wares] = town.produced[TradeGood.wares]! + 1;
+        } else {
+          b.portions++;
+        }
       }
     }
   }
@@ -92,16 +102,26 @@ class TownIndustry {
     }
     b.portions--;
     b.served++;
-    person.mealBenefitUntil = colony.clock + 75;
+    if (b.kind == Place.apothecary) {
+      person.careBenefitUntil = colony.clock + 75;
+    } else {
+      person.mealBenefitUntil = colony.clock + 75;
+    }
   }
 
   String describe(RegionalTown town, String id) {
     final kind = town.colony.kind(id);
     if (!processor(kind)) return '';
     final b = batches[id];
+    if (crafts.contains(kind)) {
+      return 'Materials: ${town.stock[TradeGood.materials]} · Wares: ${town.stock[TradeGood.wares]}/24 · '
+          'Completed batches: ${b?.completed ?? 0} · Input units used: ${b?.consumed ?? 0}. '
+          'One Material becomes one Ware after twelve productive seconds; a full store holds work.\n';
+    }
+    final label = kind == Place.apothecary ? 'Care visits' : 'Completed meals';
     return 'Provisions: ${town.stock[input(kind!)]} · Prepared servings: ${b?.portions ?? 0}/4 · '
-        'Completed meals: ${b?.served ?? 0} · Input units used: ${b?.consumed ?? 0}. '
-        'Meals require a present worker and an actual six-second visit.\n';
+        '$label: ${b?.served ?? 0} · Input units used: ${b?.consumed ?? 0}. '
+        'Service requires a present worker and an actual six-second visit.\n';
   }
 
   Map<String, Object> toJson() => {
@@ -118,9 +138,15 @@ class TownIndustry {
       bad();
     }
     final consumed = <TradeGood, int>{for (final g in TradeGood.values) g: 0};
+    var crafted = 0;
     for (final entry in (raw['batches'] as Map).entries) {
       final d = entry.value;
-      if (entry.key is! String || d is! Map || d.length != 6) bad();
+      if (entry.key is! String ||
+          entry.key.length > 64 ||
+          d is! Map ||
+          d.length != 6) {
+        bad();
+      }
       final kinds = Place.values.where(
         (p) => p.name == d['kind'] && processor(p),
       );
@@ -155,13 +181,17 @@ class TownIndustry {
       b.progress = progress.toDouble();
       if (b.consumed < b.completed ||
           b.consumed > b.completed + 1 ||
-          b.served + b.portions != b.completed ||
+          (service(kind)
+              ? b.served + b.portions != b.completed
+              : b.served != 0 || b.portions != 0) ||
           b.reserved != (b.progress > 0)) {
         bad();
       }
+      if (crafts.contains(kind)) crafted += b.completed;
       consumed[input(kind)] = consumed[input(kind)]! + b.consumed;
       batches[entry.key] = b;
     }
+    if (crafted > town.produced[TradeGood.wares]!) bad();
     for (final g in TradeGood.values) {
       if (consumed[g]! > town.produced[g]!) bad();
     }

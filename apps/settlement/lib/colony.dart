@@ -296,6 +296,7 @@ class Colony extends Residents {
         Place.bakehouse,
         Place.communityKitchen,
         Place.foodStall,
+        Place.apothecary,
       ].contains(kind(id))
       ? usable(id) &&
             id != null &&
@@ -801,7 +802,10 @@ class Colony extends Residents {
   bool workSourceAvailable(String? id) => switch (kind(id)) {
     Place.bakehouse ||
     Place.communityKitchen ||
-    Place.foodStall => industryAvailable?.call(id!, kind(id)!) ?? false,
+    Place.foodStall ||
+    Place.apothecary ||
+    Place.alchemist ||
+    Place.jeweller => industryAvailable?.call(id!, kind(id)!) ?? false,
     Place.mineralWorks =>
       world.generation?.preset == EnvironmentPreset.caverns &&
           world.places[id]!.neighbours.any(
@@ -889,6 +893,7 @@ class Colony extends Residents {
             Place.bakehouse,
             Place.communityKitchen,
             Place.foodStall,
+            Place.apothecary,
           ].contains(kind(p.key)) &&
           (!staffed(p.key) || r.workId == p.key)) {
         continue;

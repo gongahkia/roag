@@ -1766,6 +1766,11 @@ class _LandscapePageState extends State<LandscapePage> {
               Tool.communityKitchen,
               Tool.foodStall,
             ],
+            'Specialist workshops': [
+              Tool.apothecary,
+              Tool.alchemist,
+              Tool.jeweller,
+            ],
             'Farming and crafts': [
               Tool.windmill,
               Tool.apiary,

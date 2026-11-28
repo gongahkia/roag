@@ -88,7 +88,10 @@ enum Tool {
   festivalGarden,
   bakehouse,
   communityKitchen,
-  foodStall;
+  foodStall,
+  apothecary,
+  alchemist,
+  jeweller;
 
   String get label => switch (this) {
     cottage => 'Cottage',
@@ -171,6 +174,9 @@ enum Tool {
     windmill => 'Windmill',
     bakehouse => 'Bakehouse',
     communityKitchen => 'Community Kitchen',
+    apothecary => 'Apothecary',
+    alchemist => 'Alchemy Workshop',
+    jeweller => 'Jeweller',
     foodStall => 'Food Stall',
     festivalGarden => 'Festival Garden',
   };
@@ -268,6 +274,9 @@ enum Tool {
     windmill => Place.windmill,
     bakehouse => Place.bakehouse,
     communityKitchen => Place.communityKitchen,
+    apothecary => Place.apothecary,
+    alchemist => Place.alchemist,
+    jeweller => Place.jeweller,
     foodStall => Place.foodStall,
     festivalGarden => Place.festivalGarden,
     _ => null,
@@ -340,6 +349,9 @@ enum Tool {
     stoneRetreat => '4 covered civic visitor spaces · completed visits support fellowship · click to enter.',
     bakehouse => '1 cook · uses Provisions through actual work · meals require staff and arrived diners · click to enter.',
     communityKitchen => '1 cook · uses Provisions through actual work · meals require staff and arrived diners · click to enter.',
+    apothecary => '1 apothecary · Provisions become care servings through work · arrived visits grant brief comfort · click to enter.',
+    alchemist => '1 alchemist · consumes Materials to craft Wares through actual work · click to enter.',
+    jeweller => '1 jeweller · consumes Materials to craft Wares through actual work · click to enter.',
     foodStall => '1 cook · uses Provisions through actual work · meals require staff and arrived diners · click to enter.',
     festivalGarden => '8 outdoor visitor spaces · seasonal planting and evening gatherings · click to enter.',
     windmill => '1 miller · actual work earns 0.25 coin/s and Provisions · two exterior styles · click to enter.',
@@ -443,7 +455,10 @@ enum Place {
   festivalGarden,
   bakehouse,
   communityKitchen,
-  foodStall;
+  foodStall,
+  apothecary,
+  alchemist,
+  jeweller;
 
   String get label => switch (this) {
     garden => 'Farm',
@@ -510,6 +525,9 @@ enum Place {
     windmill => 'Windmill',
     bakehouse => 'Bakehouse',
     communityKitchen => 'Community Kitchen',
+    apothecary => 'Apothecary',
+    alchemist => 'Alchemy Workshop',
+    jeweller => 'Jeweller',
     foodStall => 'Food Stall',
     festivalGarden => 'Festival Garden',
   };
@@ -537,14 +555,17 @@ enum Place {
     windmill ||
     bakehouse ||
     communityKitchen ||
-    foodStall => 1,
+    foodStall ||
+    apothecary ||
+    alchemist ||
+    jeweller => 1,
     market || watchpost || inn || cargoWharf => 1,
     firehouse || forge => 2,
     _ => 0,
   };
   int get visitorCapacity => switch (this) {
     communityKitchen => 4,
-    bakehouse || foodStall => 2,
+    bakehouse || foodStall || apothecary => 2,
     green || fountainSquare => Rules.greenCapacity,
     hall || musicHall || festivalGarden => 8,
     commons => 12,
@@ -588,6 +609,9 @@ enum Place {
     garden || mushroomFarm => Rules.workIncomePerSecond,
     bakehouse || communityKitchen => 200,
     foodStall => 150,
+    apothecary => 175,
+    alchemist => 300,
+    jeweller => 350,
     windmill => 250,
     mineralWorks => 300,
     workshop || carpenter => 400,
@@ -640,6 +664,7 @@ enum Place {
       habitatPlant || this == duckPond || this == wetlandSanctuary;
   bool get protective => this == firehouse || this == watchpost;
   bool get coveredLeisure =>
+      this == apothecary ||
       this == bakehouse ||
       this == communityKitchen ||
       this == foodStall ||

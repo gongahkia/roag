@@ -386,7 +386,7 @@ class InteriorPainter extends CustomPainter {
         'reading-lantern' => const Color(0xfff0d599),
         _ => const Color(0xffc7ad7e),
       };
-      frame(canvas, object.sprite, object.cell, tint);
+      frame(canvas, plan.objectSprite(object), object.cell, tint);
     }
     canvas.restore();
   }

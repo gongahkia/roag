@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-28",
+  "scope": "17 specialist crops; one supplied care service and two Materials-to-Wares workshops",
+  "acceptedRound5": 91,
+  "implementedSoFar": 77,
+  "remaining": 14,
+  "tests": {
+    "specialist": 12,
+    "foodRegression": 9,
+    "background": "Same full town checkpoints after 1200 ticks with capital foreground versus background",
+    "legacy": "Four original before states byte-identical",
+    "analysis": "clean",
+    "format": "10 files clean",
+    "assets": "406 source crops, unchanged actor atlas and old frame records"
+  },
+  "browser": {
+    "Survival": {
+      "mode": "Survival",
+      "passed": true,
+      "releaseSha256": "b5a7be1962befabf9b2f775eceaca19b4dc3bd481182182c7572e01e9c91c069",
+      "consumed": 7,
+      "served": 2,
+      "careVerifiedAt": 35.8500000000001,
+      "produced": 4,
+      "errors": []
+    },
+    "Creative": {
+      "mode": "Creative",
+      "passed": true,
+      "releaseSha256": "b5a7be1962befabf9b2f775eceaca19b4dc3bd481182182c7572e01e9c91c069",
+      "consumed": 5,
+      "served": 1,
+      "careVerifiedAt": 36.10000000000009,
+      "produced": 3,
+      "errors": []
+    }
+  },
+  "releaseSha256": "b5a7be1962befabf9b2f775eceaca19b4dc3bd481182182c7572e01e9c91c069",
+  "artifacts": "/var/tmp/roag-round5/specialists",
+  "visualScreenshots": [
+    "/home/gongahkia/.t3/userdata/browser-artifacts/browser-screenshot-127-0-0-1-mwzvqabr-bb5c7a08.png",
+    "/home/gongahkia/.t3/userdata/browser-artifacts/browser-screenshot-127-0-0-1-mwzvqp2t-00c81161.png"
+  ],
+  "corrections": [
+    "Invalid authored forest fixture correctly rejected; added oak scenery and preflight decode assertion.",
+    "Separated verification of live care from later craft outputs; benefits correctly expire after 75 seconds."
+  ],
+  "limits": "Fourteen frontier crops remain pending at this commit. No private saves, README edits, push or deployment."
+}

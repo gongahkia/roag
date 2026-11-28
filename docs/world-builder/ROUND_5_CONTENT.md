@@ -50,3 +50,42 @@ selection exports and README hashes are unchanged. See `evidence/round-05-food.j
 Machine-local logs, authored fixtures and screenshots are under
 `/var/tmp/roag-round5`. Source-committed evidence records results and release hashes.
 No README files or private saves are changed. No push or deployment is authorised.
+
+## Specialist work and care · 17/17
+
+Apothecary (18 coins, one worker, two covered visitor spaces), Alchemy Workshop
+(22 coins, one worker) and Jeweller (20 coins, one worker) reuse approved native
+architecture. The care room uses all eight full/empty bottle crops: four separate
+bottle cells show the actual 0–4 serving stock. The laboratory uses its approved
+table and book; the jeweller displays seven separate mineral samples. Samples are
+not seven unimplemented resource types. These rooms do not introduce combat,
+health points, mana, individual recipes or animated source sequences.
+
+Care reserves one Provisions unit and uses eight effective productive seconds,
+then requires a present worker and an arrived six-second visit. One shared +3
+comfort benefit lasts 75 seconds. Both crafts reserve one Materials unit and
+produce one actual Crafted Ware after twelve effective productive seconds,
+holding at the existing town stock cap of 24. Input reservations, output counts
+and partial progress survive history and saves. No work/input or full storage
+means no additional production pay. This extends the same authoritative batch
+ledger as food, with strict per-good input and Wares-output checks.
+
+Twelve specialist tests pass, including a combined five-workplace chain supplied
+by a real Windmill/Lumber Camp, final-Material competition, capacity, corrupted
+saves, relocation/history and matched foreground/background production. The nine
+food regressions also pass. Analysis/format/assets are clean; four old replay
+states remain byte-identical. Both modes pass release-browser construction,
+seventeen crop/room coverage, live care, crafting, supply conservation, exact
+paused reload and road disconnection. Shared Incognito inspection covers real
+apothecary workers/visitors, four stock bottles and separate native cells at
+1280×800 and 800×640; laboratory and mineral-room screenshots were inspected.
+
+Verification corrections: the first authored browser fixture had forest terrain
+without its required oak scenery, so strict terrain decoding correctly refused
+it and protected the saved copy. The fixture now carries scenery and an explicit
+encode/decode assertion; the harness checks the visible resident count before
+building. A later assertion incorrectly required an earlier care timer to remain
+active until the final workshop's first output. The harness now records the live
+care benefit at arrival, then checks crafting separately. No gameplay change or
+weakened save validation was needed. The final complete runs pass; prior failed
+logs remain in `/var/tmp/roag-round5`. See `evidence/round-05-specialists.json`.
