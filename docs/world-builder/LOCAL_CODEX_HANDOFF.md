@@ -10,10 +10,29 @@ tranche proposal and requested all three tranches, browser/visual verification,
 then a measured performance improvement and a fresh unused-art proposal. This
 new instruction supersedes the earlier Round 4 cap and performance-first ordering
 below. All **91/91** approved Round 5 crops are implemented: food/hospitality (60),
-specialist work (17) and frontier ecology (14). Content E2E/visual checks pass;
-measured optimisation and final broad verification are next. Follow `ROUND_5_CONTENT.md` and
-`sprite-selections/round-05-plan.json` for current scope. Atomic local commits
-are authorised; no push/deploy, README edits or private-save testing.
+specialist work (17) and frontier ecology (14). All 482 tests, both-mode content
+E2Es, native visual checks, analysis, formatting, assets and storage checks pass.
+The static atlas and covered-world render skip retain all 16 complete replay
+states. The six-case release matrix records median startup 8.14→5.94 seconds and
+238→3 image requests; frame pacing remains variable, with no overall throughput
+or memory gain established. See `ROUND_5_CONTENT.md`, `ROUND_5_PERFORMANCE.md` and
+their evidence. The packaged local release has Sudo disabled.
+
+There are now **438 approved selections across Rounds 1–5**, with none pending.
+The fresh unused audit leaves 6,561 unbound catalogue records. A **93-crop future
+proposal** groups wild regions (25), cavern logistics (34) and textiles/household
+life (34); see `NEXT_THREE_CONTENT_TRANCHES.md` and
+`sprite-selections/round-06-proposal.json`. It is not an approved backlog. Keep
+future terrain generation versioned, mine freight accounted for and full-native
+garment props separate from identity-stable residents. Owner selection is needed
+before further content implementation. Performance, controls, onboarding and
+sustained Survival playtesting remain priorities.
+
+Atomic local commits are authorised; no push/deploy, README edits or private-save
+testing. Local test artifacts and interrupted/crashed-run logs are retained under
+`/var/tmp/roag-round5`. One Chromium crash has no confirmed cause; its unchanged
+retry passed. Shared preview twice stopped producing frames, so final visual
+inspection used isolated Chromium screenshots.
 
 
 Round 4 is complete: **40/40 approved sprites integrated**, in three tranches.

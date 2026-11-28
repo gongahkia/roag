@@ -1,0 +1,29 @@
+{
+  "catalogue_records": 11887,
+  "catalogue_schema": 5,
+  "excluded_blank_guide_annotation": 4772,
+  "occupied_by_pack": {
+    "godot-node-icons": {
+      "bound_source": 4,
+      "silhouette_matches_bound": 16,
+      "unbound": 633
+    },
+    "input-prompts": {
+      "unbound": 786
+    },
+    "urizen": {
+      "bound_source": 500,
+      "exact_pixels_already_bound": 6,
+      "silhouette_matches_bound": 28,
+      "unbound": 5142
+    }
+  },
+  "occupied_by_status": {
+    "bound_source": 504,
+    "exact_pixels_already_bound": 6,
+    "silhouette_matches_bound": 44,
+    "unbound": 6561
+  },
+  "occupied_records": 7115,
+  "settlement_source_crops": 504
+}

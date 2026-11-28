@@ -1,6 +1,6 @@
 # ROAG Settlement · Roadmap and verified status
 
-Status reviewed on 23 November 2026 (Singapore time). Implementation reports and
+Status reviewed on 28 November 2026 (Singapore time). Implementation reports and
 executable repository state determine completion; the owner's handoff determines
 product intent. [PROJECT_VISION.md](PROJECT_VISION.md) holds that intent and
 [ENGINEERING_GUIDE.md](ENGINEERING_GUIDE.md) maps the current code and workflow.
@@ -9,6 +9,25 @@ product intent. [PROJECT_VISION.md](PROJECT_VISION.md) holds that intent and
 22 November 2026; its URL returns 404 and the combined Settlement build/deploy
 workflow is disabled. Continue locally. Do not republish without a new explicit
 request. Historical release verification remains recorded in Goal 12.
+
+## Current content and performance checkpoint
+
+All **438 accepted selections across Rounds 1–5** are implemented. Round 5 adds
+60 food/hospitality crops, 17 specialist crops and 14 frontier crops through real
+supplied services, accountable crafting, woodland work and bounded fauna. All
+482 tests and six final-release content E2Es pass; all 16 matched authoritative
+states are byte-identical after the rendering optimisation. The native static
+atlas reduces startup image requests 238→3; six matched small-world cases record
+median startup 8.14→5.94 seconds. Frame pacing remains variable; overall simulation
+throughput and memory gains are not established. See [Round 5 content](ROUND_5_CONTENT.md)
+and [release performance evidence](ROUND_5_PERFORMANCE.md).
+
+The unused-art re-audit proposes **93 crops across three future tranches**: wild
+regions/biome identity (25), cavern industry/logistics (34), and textiles/household
+life (34). [Scope and selection boundaries](NEXT_THREE_CONTENT_TRANCHES.md).
+These are unapproved candidates. Next priorities remain measured performance,
+controls, onboarding, balance and sustained Survival playtesting. The sections
+below retain the historical first-performance-tranche evidence.
 
 ## Immediate priority · browser performance
 
