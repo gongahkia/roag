@@ -69,6 +69,7 @@ class Resident {
   double visitorBenefitUntil = -1,
       natureBenefitUntil = -1,
       heritageBenefitUntil = -1;
+  double mealBenefitUntil = -1, careBenefitUntil = -1;
   int heritageStrength = 0;
   final String homeId;
   bool active = true;

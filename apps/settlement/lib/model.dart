@@ -85,7 +85,10 @@ enum Tool {
   fortifiedGate,
   stoneRetreat,
   windmill,
-  festivalGarden;
+  festivalGarden,
+  bakehouse,
+  communityKitchen,
+  foodStall;
 
   String get label => switch (this) {
     cottage => 'Cottage',
@@ -166,6 +169,9 @@ enum Tool {
     fortifiedGate => 'Fortified Gate',
     stoneRetreat => 'Stone Retreat',
     windmill => 'Windmill',
+    bakehouse => 'Bakehouse',
+    communityKitchen => 'Community Kitchen',
+    foodStall => 'Food Stall',
     festivalGarden => 'Festival Garden',
   };
   int? get housingVariant => switch (this) {
@@ -260,6 +266,9 @@ enum Tool {
     fortifiedGate => Place.fortifiedGate,
     stoneRetreat => Place.stoneRetreat,
     windmill => Place.windmill,
+    bakehouse => Place.bakehouse,
+    communityKitchen => Place.communityKitchen,
+    foodStall => Place.foodStall,
     festivalGarden => Place.festivalGarden,
     _ => null,
   };
@@ -329,6 +338,9 @@ enum Tool {
     terracedShrine => '2 covered civic visitor spaces · completed visits support fellowship · click to enter.',
     fortifiedGate => '4 outdoor civic visitor spaces · completed visits support fellowship · click to enter.',
     stoneRetreat => '4 covered civic visitor spaces · completed visits support fellowship · click to enter.',
+    bakehouse => '1 cook · uses Provisions through actual work · meals require staff and arrived diners · click to enter.',
+    communityKitchen => '1 cook · uses Provisions through actual work · meals require staff and arrived diners · click to enter.',
+    foodStall => '1 cook · uses Provisions through actual work · meals require staff and arrived diners · click to enter.',
     festivalGarden => '8 outdoor visitor spaces · seasonal planting and evening gatherings · click to enter.',
     windmill => '1 miller · actual work earns 0.25 coin/s and Provisions · two exterior styles · click to enter.',
     potteryStall => '1 artisan · actual work earns 0.35 coin/s and regional Crafted Wares · 2 covered visitor spaces · click to enter · 18 coins.',
@@ -428,7 +440,10 @@ enum Place {
   fortifiedGate,
   stoneRetreat,
   windmill,
-  festivalGarden;
+  festivalGarden,
+  bakehouse,
+  communityKitchen,
+  foodStall;
 
   String get label => switch (this) {
     garden => 'Farm',
@@ -493,6 +508,9 @@ enum Place {
     fortifiedGate => 'Fortified Gate',
     stoneRetreat => 'Stone Retreat',
     windmill => 'Windmill',
+    bakehouse => 'Bakehouse',
+    communityKitchen => 'Community Kitchen',
+    foodStall => 'Food Stall',
     festivalGarden => 'Festival Garden',
   };
   int get workCapacity => switch (this) {
@@ -516,12 +534,17 @@ enum Place {
     archive ||
     civicPalace ||
     ferryLanding ||
-    windmill => 1,
+    windmill ||
+    bakehouse ||
+    communityKitchen ||
+    foodStall => 1,
     market || watchpost || inn || cargoWharf => 1,
     firehouse || forge => 2,
     _ => 0,
   };
   int get visitorCapacity => switch (this) {
+    communityKitchen => 4,
+    bakehouse || foodStall => 2,
     green || fountainSquare => Rules.greenCapacity,
     hall || musicHall || festivalGarden => 8,
     commons => 12,
@@ -563,6 +586,8 @@ enum Place {
   };
   int get income => switch (this) {
     garden || mushroomFarm => Rules.workIncomePerSecond,
+    bakehouse || communityKitchen => 200,
+    foodStall => 150,
     windmill => 250,
     mineralWorks => 300,
     workshop || carpenter => 400,
@@ -615,6 +640,9 @@ enum Place {
       habitatPlant || this == duckPond || this == wetlandSanctuary;
   bool get protective => this == firehouse || this == watchpost;
   bool get coveredLeisure =>
+      this == bakehouse ||
+      this == communityKitchen ||
+      this == foodStall ||
       this == hall ||
       this == commons ||
       this == readingRoom ||

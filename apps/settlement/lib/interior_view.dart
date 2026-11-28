@@ -173,6 +173,7 @@ class InteriorView extends StatelessWidget {
                 ),
                 child: Text(
                   '${colony.session.conditions[target.id]?.label ?? 'Operational'} · ${colony.placeAccess(target.id) == null ? 'Needs a connected road' : 'Connected'} · Productive work: ${(colony.session.conditions[target.id]?.productive ?? 0).toStringAsFixed(1)}s\n'
+                  '${colony.industryDescription?.call(target.id) ?? ''}'
                   '${target.attendees(colony).isEmpty ? 'No one is inside right now; assigned workers must physically arrive.' : target.attendees(colony).map((person) => '${person.name} · ${person.activity.label}').join(' · ')}',
                   style: const TextStyle(fontSize: 11, height: 1.5),
                 ),

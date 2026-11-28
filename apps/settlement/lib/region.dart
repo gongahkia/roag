@@ -21,6 +21,7 @@ part 'regional_trade.dart';
 part 'regional_progression.dart';
 part 'regional_discoveries.dart';
 part 'frontier.dart';
+part 'industry.dart';
 
 enum TradeGood {
   provisions('Provisions'),
@@ -52,6 +53,7 @@ class RegionalTown {
   final Map<TradeGood, double> productionProgress = {
     for (final g in TradeGood.values) g: 0,
   };
+  final TownIndustry industry = TownIndustry();
   int foundingSpent = 0, importsSpent = 0, exportsEarned = 0, projectsSpent = 0;
   int deliveries = 0;
   String? landmark;
@@ -111,6 +113,7 @@ class RegionalTown {
     'productionProgress': {
       for (final g in TradeGood.values) g.name: productionProgress[g],
     },
+    if (industry.batches.isNotEmpty) 'industry': industry.toJson(),
     'foundingSpent': foundingSpent,
     'importsSpent': importsSpent,
     'exportsEarned': exportsEarned,
@@ -271,7 +274,20 @@ class SettlementRegion {
     };
     town.colony.onFreightServed = _freightServed;
     town.colony.onFreightExit = _freightExit;
+    town.colony.industryAvailable = (id, kind) =>
+        town.industry.available(town, id, kind);
+    town.colony.industryBudget = (id, kind) => TownIndustry.processor(kind)
+        ? town.industry.budget(town, id, kind)
+        : double.infinity;
+    town.colony.servicePortions = town.industry.portions;
+    town.colony.onServiceVisit = (id, p) =>
+        town.industry.serve(town.colony, id, p);
+    town.colony.industryDescription = (id) => town.industry.describe(town, id);
     town.colony.onProductiveWork = (id, kind, seconds) {
+      if (TownIndustry.processor(kind)) {
+        town.industry.work(town, id, kind, seconds);
+        return;
+      }
       final good = switch (kind) {
         final place when place.producesProvisions => TradeGood.provisions,
         final place when place.craftsWares => TradeGood.wares,
@@ -619,6 +635,9 @@ class SettlementRegion {
             town.supplied[g]! > 32) {
           bad();
         }
+      }
+      if (value.containsKey('industry')) {
+        town.industry.restore(value['industry'], town);
       }
       town.foundingSpent = integer(value['foundingSpent']);
       town.importsSpent = integer(value['importsSpent']);

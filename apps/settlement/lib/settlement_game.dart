@@ -581,7 +581,7 @@ class SettlementGame extends FlameGame {
           'Residents gather around the remains of the old column.\n',
         _ => '',
       };
-      return '${place.label} · $condition\n${colony.habitatDetails(id)}${colony.civicDetails(id)}${colony.ferryDetails(id)}${preparednessInfo(id)}$work$farm$visits$trade$regional$animals${place.coveredLeisure ? 'Covered; preferred in rain.\n' : ''}${place.workCapacity > 0 ? '${colony.people.values.where((r) => r.workIssue != Reason.none).length} residents seeking reachable work.\n' : ''}${access == null ? 'Restore a path to the arrival lane.' : 'Residents follow their routines automatically.'}';
+      return '${place.label} · $condition\n${colony.industryDescription?.call(id) ?? ''}${colony.habitatDetails(id)}${colony.civicDetails(id)}${colony.ferryDetails(id)}${preparednessInfo(id)}$work$farm$visits$trade$regional$animals${place.coveredLeisure ? 'Covered; preferred in rain.\n' : ''}${place.workCapacity > 0 ? '${colony.people.values.where((r) => r.workIssue != Reason.none).length} residents seeking reachable work.\n' : ''}${access == null ? 'Restore a path to the arrival lane.' : 'Residents follow their routines automatically.'}';
     }
     if (lot.cottage != null) {
       return '${buildingTool(lot)!.label} · one resident\n${conditionInfo(lot.cottageId!)}\n${access == null ? 'Disconnected. Restore a path to the arrival lane.' : 'Connected. Inspect its resident for work and leisure needs.'}';

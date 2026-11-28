@@ -5,6 +5,16 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
+The owner has subsequently approved **Round 5: 91 crops** from the three-major-
+tranche proposal and requested all three tranches, browser/visual verification,
+then a measured performance improvement and a fresh unused-art proposal. This
+new instruction supersedes the earlier Round 4 cap and performance-first ordering
+below. Food/hospitality is implemented (60 crops); specialist work (17) and
+frontier ecology (14) remain in progress. Follow `ROUND_5_CONTENT.md` and
+`sprite-selections/round-05-plan.json` for current scope. Atomic local commits
+are authorised; no push/deploy, README edits or private-save testing.
+
+
 Round 4 is complete: **40/40 approved sprites integrated**, in three tranches.
 Sixteen civic/home furnishings reuse native room projections. One staffed
 Windmill has two identity-stable exteriors and produces income/Provisions only

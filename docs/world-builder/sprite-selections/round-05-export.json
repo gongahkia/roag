@@ -1,0 +1,1353 @@
+{
+  "date": "2026-11-28",
+  "status": "proposal-not-accepted",
+  "audit": {
+    "catalogue_records": 11887,
+    "catalogue_schema": 5,
+    "excluded_blank_guide_annotation": 4772,
+    "occupied_by_pack": {
+      "godot-node-icons": {
+        "bound_source": 4,
+        "silhouette_matches_bound": 16,
+        "unbound": 633
+      },
+      "input-prompts": {
+        "unbound": 786
+      },
+      "urizen": {
+        "bound_source": 409,
+        "exact_pixels_already_bound": 5,
+        "silhouette_matches_bound": 23,
+        "unbound": 5239
+      }
+    },
+    "occupied_by_status": {
+      "bound_source": 413,
+      "exact_pixels_already_bound": 5,
+      "silhouette_matches_bound": 39,
+      "unbound": 6658
+    },
+    "occupied_records": 7115,
+    "settlement_source_crops": 413
+  },
+  "candidateCount": 91,
+  "groups": {
+    "Food, kitchens and hospitality": 60,
+    "Specialist crafts and apothecaries": 17,
+    "Frontier outposts and ecology": 14
+  },
+  "sprites": [
+    {
+      "id": "urizen-onebit-r17-c011",
+      "catalogueName": "Food / small consumable tile R17 C011",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        144,
+        222,
+        12,
+        12
+      ],
+      "rgbaSha256": "943f3c4f94d8b56478bc0531dd2ff3e2793e0d12fcbb222e9bf6519aee380fbc",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r17-c012",
+      "catalogueName": "Food / small consumable tile R17 C012",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        157,
+        222,
+        12,
+        12
+      ],
+      "rgbaSha256": "329bb473141fd52d917cb2ce96d7caf5a67774d7898640adec0af9daaa18c77f",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r17-c014",
+      "catalogueName": "Food / small consumable tile R17 C014",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        183,
+        222,
+        12,
+        12
+      ],
+      "rgbaSha256": "8dad87e0dff0d2d48e25d5b72b059555151f6f12f308b980590552644705ed13",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r17-c015",
+      "catalogueName": "Food / small consumable tile R17 C015",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        196,
+        222,
+        12,
+        12
+      ],
+      "rgbaSha256": "536585800855ecdfdc4b66123c4506a6f1e920c2c6406b6c406dd8682ad0a478",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r17-c016",
+      "catalogueName": "Food / small consumable tile R17 C016",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        209,
+        222,
+        12,
+        12
+      ],
+      "rgbaSha256": "99578e8d4d7607a71c323f6682fd61a3a0e561e27b7aea37910be117b7605d46",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r17-c018",
+      "catalogueName": "Food / small consumable tile R17 C018",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        235,
+        222,
+        12,
+        12
+      ],
+      "rgbaSha256": "6df060a060ea38b8d6cdfe4af7f51eb8abb6e377226cace2bd017e814deaa421",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r17-c020",
+      "catalogueName": "Food / small consumable tile R17 C020",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        261,
+        222,
+        12,
+        12
+      ],
+      "rgbaSha256": "bcd8188243e4d3ae52c7c628b07e57cb9579035b2a189eb268f3c5094c55b60f",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r17-c021",
+      "catalogueName": "Food / small consumable tile R17 C021",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        274,
+        222,
+        12,
+        12
+      ],
+      "rgbaSha256": "0f9dead71fc22112f97565f9babea226a9ccd977979619e1a56bef75a3b19c90",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r17-c022",
+      "catalogueName": "Food / small consumable tile R17 C022",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        287,
+        222,
+        12,
+        12
+      ],
+      "rgbaSha256": "e6c729fb851d6f0d22184956e1336675a427328decbff73b046f75a0ca872fb6",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r17-c023",
+      "catalogueName": "Food / small consumable tile R17 C023",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        300,
+        222,
+        12,
+        12
+      ],
+      "rgbaSha256": "ea6f37d9319fdb956e7e281bd0eb4aaaa160c80ee5dc9918fc09a922c6c0d54c",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r18-c000",
+      "catalogueName": "Food / small consumable tile R18 C000",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        235,
+        12,
+        12
+      ],
+      "rgbaSha256": "57a488b9390e53edf0fdbe893c5096d704c69c18043e301fa2d6e6e3ab1a3cae",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r18-c001",
+      "catalogueName": "Food / small consumable tile R18 C001",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        14,
+        235,
+        12,
+        12
+      ],
+      "rgbaSha256": "371d957622b1a66dfe0b4f633129f34dd4ea1014c64150e8a80e76fea4580d9e",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r18-c002",
+      "catalogueName": "Food / small consumable tile R18 C002",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        27,
+        235,
+        12,
+        12
+      ],
+      "rgbaSha256": "c82c54a1acbd19b86b1845160f2fac6b981390fa1c1c784e051d69dd48d2761f",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r18-c003",
+      "catalogueName": "Food / small consumable tile R18 C003",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        40,
+        235,
+        12,
+        12
+      ],
+      "rgbaSha256": "85006233f09edfcff55301313d507fb378a32fc48143d0805cba34bc1df26197",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r18-c004",
+      "catalogueName": "Food / small consumable tile R18 C004",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        53,
+        235,
+        12,
+        12
+      ],
+      "rgbaSha256": "fc72c364ad998b44add591f5ac529a655a53f13aeb2bfc02af422691ebd8260b",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r18-c005",
+      "catalogueName": "Food / small consumable tile R18 C005",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        235,
+        12,
+        12
+      ],
+      "rgbaSha256": "08a6fef93e3dea0bb7cc44992ab69e3836f09f0d0a972b723db40782bbd15df7",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r18-c006",
+      "catalogueName": "Food / small consumable tile R18 C006",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        79,
+        235,
+        12,
+        12
+      ],
+      "rgbaSha256": "08f85a3d79dfc29394a63b02642c048a74ebe663067251afbaa4c21f9f1b5d95",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r18-c007",
+      "catalogueName": "Food / small consumable tile R18 C007",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        92,
+        235,
+        12,
+        12
+      ],
+      "rgbaSha256": "00aa7495211cee2ebe73d6bb0725284437260631586e7e513bc6f3b40db74d42",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r18-c008",
+      "catalogueName": "Food / small consumable tile R18 C008",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        105,
+        235,
+        12,
+        12
+      ],
+      "rgbaSha256": "59f2018e472ef7632e62e2c417dfd6e591204427af4c261f27b8a949ef96505c",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r18-c010",
+      "catalogueName": "Food / small consumable tile R18 C010",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        131,
+        235,
+        12,
+        12
+      ],
+      "rgbaSha256": "5f83e5581e6111a8c7c2a8a76c7c94026850f9b67f929a3f192feb9978370bfe",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r18-c011",
+      "catalogueName": "Food / small consumable tile R18 C011",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        144,
+        235,
+        12,
+        12
+      ],
+      "rgbaSha256": "4e754558d1774bbe315e2eda55297861d897aefd6cc4ad2b2a56ce0533591009",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r18-c012",
+      "catalogueName": "Food / small consumable tile R18 C012",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        157,
+        235,
+        12,
+        12
+      ],
+      "rgbaSha256": "763475bbee387ef1180f04749e3daff85cdd768855299a2284ad49fda5032397",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r18-c013",
+      "catalogueName": "Food / small consumable tile R18 C013",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        170,
+        235,
+        12,
+        12
+      ],
+      "rgbaSha256": "2feb9f509ada59f76a71ba8f355ac3dad0ccee4a411c0c5c82bb1cdbe14d5e79",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r18-c016",
+      "catalogueName": "Food / small consumable tile R18 C016",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        209,
+        235,
+        12,
+        12
+      ],
+      "rgbaSha256": "178c5d32360cead380e7ba995f6c7fce528137797db94c13ffe77f3a95897228",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r18-c017",
+      "catalogueName": "Food / small consumable tile R18 C017",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        222,
+        235,
+        12,
+        12
+      ],
+      "rgbaSha256": "76af0336fb694f1e023cb05a674d9d34004972e24484415e4831bd30af5bc2f9",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r18-c018",
+      "catalogueName": "Food / small consumable tile R18 C018",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        235,
+        235,
+        12,
+        12
+      ],
+      "rgbaSha256": "ddf3036ea741a7d27ee66ab62e477c83f2592fd6c4c1f116bb2496d86ba1f017",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r18-c019",
+      "catalogueName": "Food / small consumable tile R18 C019",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        248,
+        235,
+        12,
+        12
+      ],
+      "rgbaSha256": "08aeecdecacf0a47884b72a9a8fb928a6621cc2369e3f58fbc205a60a8cb2ea0",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r19-c000",
+      "catalogueName": "Food / small consumable tile R19 C000",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        248,
+        12,
+        12
+      ],
+      "rgbaSha256": "2940e2ba3902760fc150fd88360a3d4a8e880bd883a3be1af7148f15d0dc509b",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r19-c001",
+      "catalogueName": "Food / small consumable tile R19 C001",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        14,
+        248,
+        12,
+        12
+      ],
+      "rgbaSha256": "86f5efed703fad444e6667c4e01219047bb28e05ef59c2b05dc6a7ff45dea59a",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r19-c002",
+      "catalogueName": "Food / small consumable tile R19 C002",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        27,
+        248,
+        12,
+        12
+      ],
+      "rgbaSha256": "e0d17c559b27b6066fe46121930ef8fe578ec7e7a1b6aac2c987d88968c0f316",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r19-c006",
+      "catalogueName": "Food / small consumable tile R19 C006",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        79,
+        248,
+        12,
+        12
+      ],
+      "rgbaSha256": "ba35fef6cfef5da094e74b689cefad56f6dfd01d90c21dea779cd71f5703a5b5",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r19-c007",
+      "catalogueName": "Food / small consumable tile R19 C007",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        92,
+        248,
+        12,
+        12
+      ],
+      "rgbaSha256": "172946e5a40131d02bf370afce3bed1f2ad60ac5870be4512c9adb32a71a44b6",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r19-c008",
+      "catalogueName": "Food / small consumable tile R19 C008",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        105,
+        248,
+        12,
+        12
+      ],
+      "rgbaSha256": "f940d7541a63c99378d6efee7c8b506b2ee686cc6855c0cbd22b8ca545c4f6ed",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r19-c009",
+      "catalogueName": "Food / small consumable tile R19 C009",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        118,
+        248,
+        12,
+        12
+      ],
+      "rgbaSha256": "e82af7185fac9cc076d409566aebf7084fc52ea800239600abb364c1fc3a322b",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r19-c010",
+      "catalogueName": "Food / small consumable tile R19 C010",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        131,
+        248,
+        12,
+        12
+      ],
+      "rgbaSha256": "2d809789d92fb1d1b41866c1478fe3483102f5d4a44c7c231265ca451e10d8ad",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r19-c011",
+      "catalogueName": "Food / small consumable tile R19 C011",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        144,
+        248,
+        12,
+        12
+      ],
+      "rgbaSha256": "63ba138270c1fdcadab8cc3b5ae77ae975718f5dc8a2893baf9a39d881ab6734",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r19-c012",
+      "catalogueName": "Food / small consumable tile R19 C012",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        157,
+        248,
+        12,
+        12
+      ],
+      "rgbaSha256": "beeb13ff3dac6c0fc41754d980699d4c5ecf70e6af2224d53200ab47cffea206",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r19-c013",
+      "catalogueName": "Food / small consumable tile R19 C013",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        170,
+        248,
+        12,
+        12
+      ],
+      "rgbaSha256": "8ed64cbe5c27d60ee32b1ae277f123cda0c79ab0a7d1f6fc4e264b169569ad28",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r19-c014",
+      "catalogueName": "Food / small consumable tile R19 C014",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        183,
+        248,
+        12,
+        12
+      ],
+      "rgbaSha256": "573ffa7fe178828693e9c2089e35e9b2ae6b02f296def54c4303624a8e7f2d5b",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r19-c015",
+      "catalogueName": "Food / small consumable tile R19 C015",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        196,
+        248,
+        12,
+        12
+      ],
+      "rgbaSha256": "5dd4ccdab2ae29257f62d005c11ca32b683d0ecc727370174caf646b2173a46e",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r19-c016",
+      "catalogueName": "Food / small consumable tile R19 C016",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        209,
+        248,
+        12,
+        12
+      ],
+      "rgbaSha256": "f44e375504d80b5bd0341a0ed51d9211ab1e1bb00fda0cbe2e57576dc9bdc3e6",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r20-c001",
+      "catalogueName": "Food / small consumable tile R20 C001",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        14,
+        261,
+        12,
+        12
+      ],
+      "rgbaSha256": "c473a10318049547a6ec3f8d6d7596459ce0c24c4e5f396c99f350b39b82a916",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r20-c002",
+      "catalogueName": "Food / small consumable tile R20 C002",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        27,
+        261,
+        12,
+        12
+      ],
+      "rgbaSha256": "a7c20148dd010673061a3451cc81afea8baac288145ad3ce6a8021e88a2807ed",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r20-c003",
+      "catalogueName": "Food / small consumable tile R20 C003",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        40,
+        261,
+        12,
+        12
+      ],
+      "rgbaSha256": "c16533732736f3b47705801bc58b5df7f14a54c2305660c5dfcc6d7066591646",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r20-c004",
+      "catalogueName": "Food / small consumable tile R20 C004",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        53,
+        261,
+        12,
+        12
+      ],
+      "rgbaSha256": "1342bab6bf5629a382aac938670820090d082bfe16131260c02b04e0cb4f49ae",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r20-c005",
+      "catalogueName": "Food / small consumable tile R20 C005",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        261,
+        12,
+        12
+      ],
+      "rgbaSha256": "6eccf5e305acfdd761a615d7baa27d062030b1a793548752ede5e7a1f0657ada",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r20-c006",
+      "catalogueName": "Food / small consumable tile R20 C006",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        79,
+        261,
+        12,
+        12
+      ],
+      "rgbaSha256": "38a0f5364e5b2348f402dec4c6dc6fd2f140931e15be74bcbcd53b341663f0fc",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r20-c007",
+      "catalogueName": "Food / small consumable tile R20 C007",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        92,
+        261,
+        12,
+        12
+      ],
+      "rgbaSha256": "8bd3fdeb709d516bf57838b5d67ca1773535ec890669bef94c402913141b840a",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r20-c008",
+      "catalogueName": "Food / small consumable tile R20 C008",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        105,
+        261,
+        12,
+        12
+      ],
+      "rgbaSha256": "ecd428bf259d842afd260e11ad2562a1ac8cf092efa5be0a15577f797ab2b118",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r20-c009",
+      "catalogueName": "Food / small consumable tile R20 C009",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        118,
+        261,
+        12,
+        12
+      ],
+      "rgbaSha256": "3b83241124be332f8ad751279430d91d2935d6e36f7a9a7bea48246d00f67b5b",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r20-c010",
+      "catalogueName": "Food / small consumable tile R20 C010",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        131,
+        261,
+        12,
+        12
+      ],
+      "rgbaSha256": "4b2fdc3fe46b88c78d52d19e9a370834481123dcbd75c6e4ac75f348ef1ffad7",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r20-c011",
+      "catalogueName": "Food / small consumable tile R20 C011",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        144,
+        261,
+        12,
+        12
+      ],
+      "rgbaSha256": "7d4564a93b49065f675a9dc6deac750f361ef315a7cafbc84d45fa8cd2b5e308",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r20-c012",
+      "catalogueName": "Food / small consumable tile R20 C012",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        157,
+        261,
+        12,
+        12
+      ],
+      "rgbaSha256": "8dc26cedde17ce455041cdb80d2b5581ce4052fc09b28e52b9940bea02cd16b3",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r20-c013",
+      "catalogueName": "Food / small consumable tile R20 C013",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        170,
+        261,
+        12,
+        12
+      ],
+      "rgbaSha256": "5ad303ba4ecb9aaab8298d7f9dc8480b5d24339be71cd625c108a679db0e7dea",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r20-c014",
+      "catalogueName": "Food / small consumable tile R20 C014",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        183,
+        261,
+        12,
+        12
+      ],
+      "rgbaSha256": "ef24f0b5cbdc5b4eabead2e5d303275932c55ff9846fc84999c0fbb0642f0f55",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r20-c015",
+      "catalogueName": "Food / small consumable tile R20 C015",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        196,
+        261,
+        12,
+        12
+      ],
+      "rgbaSha256": "30837a8db33626e443b7a749578ec3c20fe6794c2488ecc9d90e8be208cee185",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r20-c016",
+      "catalogueName": "Food / small consumable tile R20 C016",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        209,
+        261,
+        12,
+        12
+      ],
+      "rgbaSha256": "8f9ef39b730372779ffc81afa3d8edd96e744f1ddc430b1091f6f3045038e841",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r20-c017",
+      "catalogueName": "Food / small consumable tile R20 C017",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        222,
+        261,
+        12,
+        12
+      ],
+      "rgbaSha256": "8982e7648bbf395b9e2c137cd3eed6d974eded11356916563b9d18378a91dd8f",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r20-c018",
+      "catalogueName": "Food / small consumable tile R20 C018",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        235,
+        261,
+        12,
+        12
+      ],
+      "rgbaSha256": "00364ae4181f0f883f022901d381e9bd4a97ead08e478e1469583938f17ee503",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r20-c019",
+      "catalogueName": "Food / small consumable tile R20 C019",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        248,
+        261,
+        12,
+        12
+      ],
+      "rgbaSha256": "b8035d350ae669b6442ad02af15e7804c8ef22834e4c6ac7449a71d9c81fd5d0",
+      "tranche": "Food, kitchens and hospitality",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r04-c026",
+      "catalogueName": "potion / magic",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        339,
+        53,
+        12,
+        12
+      ],
+      "rgbaSha256": "6401555310c2aae96c55fd2ae12e3fbd95298650fa1af10a1adb4445d397b53b",
+      "tranche": "Specialist crafts and apothecaries",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r04-c027",
+      "catalogueName": "potion / magic / empty",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        352,
+        53,
+        12,
+        12
+      ],
+      "rgbaSha256": "276d414468a90b4ff7efd628447bcb82aaa511259d45e746b4ff8317568617c1",
+      "tranche": "Specialist crafts and apothecaries",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r04-c028",
+      "catalogueName": "potion / stamina",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        365,
+        53,
+        12,
+        12
+      ],
+      "rgbaSha256": "1cad2042aff8235a206d88891b8fd577593871eea7ab43d6a4d1d1c092ab587d",
+      "tranche": "Specialist crafts and apothecaries",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r04-c029",
+      "catalogueName": "potion / stamina / empty",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        378,
+        53,
+        12,
+        12
+      ],
+      "rgbaSha256": "d195c7f4aa82f5674b9ec54bb5ea2a9895eafbb452f7a875c8208bd8c636086c",
+      "tranche": "Specialist crafts and apothecaries",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r04-c030",
+      "catalogueName": "potion / health",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        391,
+        53,
+        12,
+        12
+      ],
+      "rgbaSha256": "3f81a5dccea002f247a671c479a0e936cc171576923b8cd3e89eab9bd25341cb",
+      "tranche": "Specialist crafts and apothecaries",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r04-c031",
+      "catalogueName": "potion / health / empty",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        404,
+        53,
+        12,
+        12
+      ],
+      "rgbaSha256": "5c0daab54b2985540266be6d3e1653a46a47f9a1f6c1e5c01f8f803c089e17fa",
+      "tranche": "Specialist crafts and apothecaries",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r04-c032",
+      "catalogueName": "potion / mana",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        417,
+        53,
+        12,
+        12
+      ],
+      "rgbaSha256": "a44ce32d6836a5d35fab792c15e60b217e665b7bef74805ad206f95e35b23aab",
+      "tranche": "Specialist crafts and apothecaries",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r04-c033",
+      "catalogueName": "potion / mana / empty",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        430,
+        53,
+        12,
+        12
+      ],
+      "rgbaSha256": "c871f3d91f54ca1f041f09dbfa4c05ab41d9784a00e2aa870c692c2ddb294fc9",
+      "tranche": "Specialist crafts and apothecaries",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r13-c029",
+      "catalogueName": "magic / alchemisttable",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        378,
+        170,
+        12,
+        12
+      ],
+      "rgbaSha256": "78b17c1c96f22e6a5243f868266b82e251a47e6e8e4d348b56e0ed5161f4f322",
+      "tranche": "Specialist crafts and apothecaries",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r14-c032",
+      "catalogueName": "book / clear",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        417,
+        183,
+        12,
+        12
+      ],
+      "rgbaSha256": "f3258ae2b64bc7ed50eef9d8fef8bbf43f55109ce9709c066bc8622fa968f835",
+      "tranche": "Specialist crafts and apothecaries",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r22-c000",
+      "catalogueName": "mineral / geode",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        287,
+        12,
+        12
+      ],
+      "rgbaSha256": "a0dfcb3425e78a23c7d0ed39d4238c888e56d3261817f9ef2dae1f13c445d92f",
+      "tranche": "Specialist crafts and apothecaries",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r22-c001",
+      "catalogueName": "mineral / diamond",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        14,
+        287,
+        12,
+        12
+      ],
+      "rgbaSha256": "7eb66a1561b16d67db2ddc7e66716ca31c393a8a32ecd5d17939f5f7359c9463",
+      "tranche": "Specialist crafts and apothecaries",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r22-c002",
+      "catalogueName": "mineral / crystal; index=0",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        27,
+        287,
+        12,
+        12
+      ],
+      "rgbaSha256": "0ca8fa0aba4c121dbb617811a6be5fc1279c403b879a106b3910e35d69f3fb6d",
+      "tranche": "Specialist crafts and apothecaries",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r22-c003",
+      "catalogueName": "mineral / crystal; index=1",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        40,
+        287,
+        12,
+        12
+      ],
+      "rgbaSha256": "fd16deb149f50f5c84d6b46c0ae170985f9e7c1c3cac88b0df30a406e30ccd80",
+      "tranche": "Specialist crafts and apothecaries",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r22-c004",
+      "catalogueName": "Mineral / gem tile R22 C004",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        53,
+        287,
+        12,
+        12
+      ],
+      "rgbaSha256": "d6eb29e91573a59412363edbbb2257d6e60a7aa9f0757d135123b635475ae231",
+      "tranche": "Specialist crafts and apothecaries",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r22-c005",
+      "catalogueName": "Mineral / gem tile R22 C005",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        287,
+        12,
+        12
+      ],
+      "rgbaSha256": "d063fe49106f9e1c3fe498314c9a9d4006a390166c802663b97f48a9753e6d83",
+      "tranche": "Specialist crafts and apothecaries",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r22-c006",
+      "catalogueName": "Mineral / gem tile R22 C006",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        79,
+        287,
+        12,
+        12
+      ],
+      "rgbaSha256": "77426d39b7762ab07bee087f2b73c82dd94dfbf443a2815fd77ea2e08f32fe6e",
+      "tranche": "Specialist crafts and apothecaries",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r09-c009",
+      "catalogueName": "Plant / growth tile R09 C009",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        118,
+        118,
+        12,
+        12
+      ],
+      "rgbaSha256": "10befb203b65d4123c291c8ad82f520f64cc1ecfb5a225e2beed255dfbda8013",
+      "tranche": "Frontier outposts and ecology",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r09-c013",
+      "catalogueName": "Plant / growth tile R09 C013",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        170,
+        118,
+        12,
+        12
+      ],
+      "rgbaSha256": "7e9307b71b7f944bc94b614240fb058f46a394b874cd95aa939134ea34219d41",
+      "tranche": "Frontier outposts and ecology",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r09-c020",
+      "catalogueName": "Plant / growth tile R09 C020",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        261,
+        118,
+        12,
+        12
+      ],
+      "rgbaSha256": "ade7faf125b764ed7f8fffde4a72646b71021ab8d3ff8e50c1d9a7409cc301ad",
+      "tranche": "Frontier outposts and ecology",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r10-c000",
+      "catalogueName": "Plant / growth tile R10 C000",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        131,
+        12,
+        12
+      ],
+      "rgbaSha256": "1b5a096ad9781ea7ad3637f015401d488a3639450a53e7e2437a83287ee722f1",
+      "tranche": "Frontier outposts and ecology",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r14-c012",
+      "catalogueName": "Animal / small creature tile R14 C012",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        157,
+        183,
+        12,
+        12
+      ],
+      "rgbaSha256": "4774b9768d457d2c374f145c8703fe8152b6076a32d64ecb33b063c16c1de258",
+      "tranche": "Frontier outposts and ecology",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r14-c014",
+      "catalogueName": "Animal / small creature tile R14 C014",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        183,
+        183,
+        12,
+        12
+      ],
+      "rgbaSha256": "5a934878598d3c1d28627d8431131e93e25662b61e086eed196d36d3b3edd3df",
+      "tranche": "Frontier outposts and ecology",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r14-c024",
+      "catalogueName": "Animal / small creature tile R14 C024",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        313,
+        183,
+        12,
+        12
+      ],
+      "rgbaSha256": "cc42c9fee5d3328ab4be866621270f991b66a2a7d76162fdebdccd8bbdf1f6aa",
+      "tranche": "Frontier outposts and ecology",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r15-c000",
+      "catalogueName": "Animal / small creature tile R15 C000",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        196,
+        12,
+        12
+      ],
+      "rgbaSha256": "b7a1e935eab5b1a02fafa3de7821eff974881a406c7a3f553eeded16278f1c26",
+      "tranche": "Frontier outposts and ecology",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r15-c005",
+      "catalogueName": "Animal / small creature tile R15 C005",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        196,
+        12,
+        12
+      ],
+      "rgbaSha256": "9b5e519cbc0aac4bb03ece340bebd53adc3278aab8ed25b95ee829f88b782199",
+      "tranche": "Frontier outposts and ecology",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r15-c009",
+      "catalogueName": "Animal / small creature tile R15 C009",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        118,
+        196,
+        12,
+        12
+      ],
+      "rgbaSha256": "361037501b920b0db5a734b8ff0063ee104768b46c870337a797871a508daf58",
+      "tranche": "Frontier outposts and ecology",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r15-c010",
+      "catalogueName": "Animal / small creature tile R15 C010",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        131,
+        196,
+        12,
+        12
+      ],
+      "rgbaSha256": "85ffcbc69f81302e2d32495885e5239f86cceb9547735e61c2c79c859c0f4b65",
+      "tranche": "Frontier outposts and ecology",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r15-c011",
+      "catalogueName": "Animal / small creature tile R15 C011",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        144,
+        196,
+        12,
+        12
+      ],
+      "rgbaSha256": "a60bdb58f9982d6d5fc05064786e92e2d55c28cd991ee74be493d1400f8987b8",
+      "tranche": "Frontier outposts and ecology",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r33-c016",
+      "catalogueName": "overworld / village; index=1",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        209,
+        430,
+        12,
+        12
+      ],
+      "rgbaSha256": "23e52935eb4f1e6bb335e3621141ef44a364c5532bfe3f06a644edfa200a7a08",
+      "tranche": "Frontier outposts and ecology",
+      "status": "candidate-not-approved"
+    },
+    {
+      "id": "urizen-onebit-r33-c017",
+      "catalogueName": "overworld / village; index=0",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        222,
+        430,
+        12,
+        12
+      ],
+      "rgbaSha256": "34695164b0322d69ed20c56bafd773c1dd704d33b97960945330f5c88339506a",
+      "tranche": "Frontier outposts and ecology",
+      "status": "candidate-not-approved"
+    }
+  ],
+  "heldForReview": [
+    {
+      "id": "urizen-onebit-r08-c023",
+      "reason": "Modular tree component: needs composition review"
+    },
+    {
+      "id": "urizen-onebit-r08-c024",
+      "reason": "Modular tree component: needs composition review"
+    },
+    {
+      "id": "urizen-onebit-r09-c023",
+      "reason": "Modular tree component: needs composition review"
+    },
+    {
+      "id": "urizen-onebit-r09-c024",
+      "reason": "Modular tree component: needs composition review"
+    },
+    {
+      "id": "urizen-onebit-r10-c023",
+      "reason": "Modular tree component: needs composition review"
+    },
+    {
+      "id": "urizen-onebit-r10-c024",
+      "reason": "Modular tree component: needs composition review"
+    },
+    {
+      "id": "urizen-onebit-r15-c012",
+      "reason": "Swirl-like drawing: identity is uncertain; not counted as fauna"
+    },
+    {
+      "id": "urizen-onebit-r15-c013",
+      "reason": "Swirl-like drawing: identity is uncertain; not counted as fauna"
+    },
+    {
+      "id": "urizen-onebit-r15-c014",
+      "reason": "Swirl-like drawing: identity is uncertain; not counted as fauna"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-28",
+  "scope": "60 food crops; actual supplied cook work and arrived meals",
+  "acceptedRound5": 91,
+  "implementedSoFar": 60,
+  "remaining": 31,
+  "verification": {
+    "fullTests": 454,
+    "focusedTests": 9,
+    "analysis": "No issues found",
+    "format": "13 files clean",
+    "assets": "389 source crops; 29 actor bodies; 65 work stances x 4 palettes verified",
+    "storageCodecChecks": 9,
+    "legacyReplays": "four authoritative states byte-identical before/after",
+    "preservation": "README hashes, old frame records, entire actor atlas and previous selection files unchanged",
+    "browser": {
+      "Survival": {
+        "mode": "Survival",
+        "passed": true,
+        "releaseSha256": "366931d2f67e6a718836c3bd572a0706b8ed10721078e1d040eac9b663a235ef",
+        "consumed": 1,
+        "served": 1,
+        "produced": 1,
+        "errors": []
+      },
+      "Creative": {
+        "mode": "Creative",
+        "passed": true,
+        "releaseSha256": "366931d2f67e6a718836c3bd572a0706b8ed10721078e1d040eac9b663a235ef",
+        "consumed": 1,
+        "served": 1,
+        "produced": 1,
+        "errors": []
+      }
+    },
+    "visual": "Shared Incognito at 1280x800 and 800x640; real worker/diners separate from all native props; counters reflect actual input/servings",
+    "nativeBrowserSaveComparison": "Parsed JSON exactly equal; differing numeric encoding means raw cross-runtime text hashes differ. Browser-only exact reload passes."
+  },
+  "release": {
+    "sha256": "366931d2f67e6a718836c3bd572a0706b8ed10721078e1d040eac9b663a235ef",
+    "sudo": false,
+    "localOnly": true
+  },
+  "artifacts": "/var/tmp/roag-round5",
+  "visualScreenshot": "/home/gongahkia/.t3/userdata/browser-artifacts/browser-screenshot-localhost-mwzv3eay-95e42c7c.png",
+  "notes": [
+    "An existing external symbol font fallback was observed in shared preview; no claim of fully offline behaviour.",
+    "Early focused test/analysis corrections and preview focus/fixture seeding adjustments are retained in local logs. Final checks pass."
+  ],
+  "excluded": "31 accepted crops still pending at this commit; no unused-catalogue implementation, README edits, private-save edits, push or deployment"
+}

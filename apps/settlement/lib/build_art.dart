@@ -546,6 +546,9 @@ class BuildArt {
   };
 
   static const exteriors = <Place, (String, Color)>{
+    Place.bakehouse: ('carpenter-shop', Color(0xffd4af81)),
+    Place.communityKitchen: ('inn', Color(0xffc59b8b)),
+    Place.foodStall: ('stall-pottery', Color(0xffa4c18a)),
     Place.festivalGarden: ('festival-r27-c029', Color(0xffb9c997)),
     Place.windmill: ('windmill-a', Color(0xffd0ba8e)),
     Place.pyramidalHall: ('landmark-pyramid', Color(0xffd2bd90)),

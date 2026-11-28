@@ -84,6 +84,11 @@ class Colony extends Residents {
   double get societyOutput => society.output(societyMechanics?.call() ?? false);
   void Function(String building, Place kind, double effectiveSeconds)?
   onProductiveWork;
+  bool Function(String id, Place kind)? industryAvailable;
+  double Function(String id, Place kind)? industryBudget;
+  int Function(String id)? servicePortions;
+  void Function(String id, Resident person)? onServiceVisit;
+  String Function(String id)? industryDescription;
   int Function()? regionalMood;
   void Function(String shipment, bool exporting)? onFreightServed;
   void Function(String shipment, bool exporting, bool served)? onFreightExit;
@@ -287,21 +292,30 @@ class Colony extends Residents {
   );
   int capacity(String? id) => socialCapacity(id);
   bool staffed(String? id) =>
-      usable(id) &&
-      (![
-            Place.archive,
-            Place.civicPalace,
-            Place.market,
-            Place.inn,
-            Place.cargoWharf,
-            Place.duckPond,
-            Place.wetlandSanctuary,
-            Place.potteryStall,
-            Place.leatherStall,
-            Place.toolStall,
-            Place.windmill,
-          ].contains(kind(id)) ||
-          id != null && workers(id) > 0 && workSourceAvailable(id));
+      [
+        Place.bakehouse,
+        Place.communityKitchen,
+        Place.foodStall,
+      ].contains(kind(id))
+      ? usable(id) &&
+            id != null &&
+            workers(id) > 0 &&
+            (servicePortions?.call(id) ?? 0) > 0
+      : usable(id) &&
+            (![
+                  Place.archive,
+                  Place.civicPalace,
+                  Place.market,
+                  Place.inn,
+                  Place.cargoWharf,
+                  Place.duckPond,
+                  Place.wetlandSanctuary,
+                  Place.potteryStall,
+                  Place.leatherStall,
+                  Place.toolStall,
+                  Place.windmill,
+                ].contains(kind(id)) ||
+                id != null && workers(id) > 0 && workSourceAvailable(id));
   void _enqueue(Resident r, bool plan) {
     if (!r.active || !_queued.add(r.homeId)) return;
     planning.add(PlanningRequest(r.homeId, navigation.revision, plan));
@@ -785,6 +799,9 @@ class Colony extends Residents {
   }
 
   bool workSourceAvailable(String? id) => switch (kind(id)) {
+    Place.bakehouse ||
+    Place.communityKitchen ||
+    Place.foodStall => industryAvailable?.call(id!, kind(id)!) ?? false,
     Place.mineralWorks =>
       world.generation?.preset == EnvironmentPreset.caverns &&
           world.places[id]!.neighbours.any(
@@ -868,6 +885,14 @@ class Colony extends Residents {
   bool _seekSocial(Resident r, {bool shopping = false}) {
     final candidates = <(String, double)>[];
     for (final p in venues) {
+      if ([
+            Place.bakehouse,
+            Place.communityKitchen,
+            Place.foodStall,
+          ].contains(kind(p.key)) &&
+          (!staffed(p.key) || r.workId == p.key)) {
+        continue;
+      }
       if (shopping && kind(p.key) != Place.market) continue;
       final access = placeAccess(p.key);
       if (access == null) continue;
@@ -1187,6 +1212,8 @@ class Colony extends Residents {
       'Garden path': r.gardenDay == day ? Rules.gardenPathBenefit : 0,
       'Gathering': r.eventBenefitUntil > clock ? Rules.gatheringBenefit : 0,
       if (r.visitorBenefitUntil > clock) 'Guest activity': 4,
+      if (r.mealBenefitUntil > clock) 'Prepared meal': 4,
+      if (r.careBenefitUntil > clock) 'Care visit': 3,
       if (r.natureBenefitUntil > clock) 'Nature visit': Rules.natureBenefit,
       if (r.heritageBenefitUntil > clock)
         'Civic fellowship': r.heritageStrength,
@@ -1361,8 +1388,29 @@ class Colony extends Residents {
         }
         if (!workingBefore.contains(r.homeId)) continue;
         final duration = kind(r.workId)!.workDuration;
-        final productive = math.min(dt, duration - r.workProgress);
         final bonus = workMultiplier(r.workId);
+        final factor =
+            bonus *
+            (status(r.workId)?.output ?? 1) *
+            (productionBonus?.call(kind(r.workId)!) ?? 1) *
+            societyOutput;
+        final budget =
+            industryBudget?.call(r.workId!, kind(r.workId)!) ?? double.infinity;
+        final productive = math.min(
+          math.min(dt, duration - r.workProgress),
+          budget.isFinite
+              ? (factor > 0 ? budget / factor : 0.0)
+              : double.infinity,
+        );
+        if (productive <= 0) {
+          // supplied workplaces finish an idle shift without earning work credit.
+          r.workProgress += dt;
+          if (r.workProgress >= duration - 1e-9) {
+            r.workProgress = 0;
+            goHome(r);
+          }
+          continue;
+        }
         r.earned += _earn(
           productive *
               kind(r.workId)!.income *
@@ -1434,6 +1482,7 @@ class Colony extends Residents {
           if (r.destination != null) session.condition(r.destination!).uses++;
           completeNatureVisit(r);
           completeCivicVisit(r);
+          onServiceVisit?.call(r.destination!, r);
           final helped = _requestExperience(r, social: true);
           if (kind(r.destination) == Place.market) {
             r.lastShopping = clock;
@@ -1692,6 +1741,8 @@ class Colony extends Residents {
     'bodyId': r.bodyId,
     'people': r.peopleKind.id,
     'visitorBenefitUntil': r.visitorBenefitUntil,
+    if (r.mealBenefitUntil >= 0) 'mealBenefitUntil': r.mealBenefitUntil,
+    if (r.careBenefitUntil >= 0) 'careBenefitUntil': r.careBenefitUntil,
     if (r.natureBenefitUntil >= 0) 'natureBenefitUntil': r.natureBenefitUntil,
     if (r.heritageBenefitUntil >= 0)
       'heritage': {
@@ -1941,6 +1992,22 @@ class Colony extends Residents {
           row,
           'visitorBenefitUntil',
           -1,
+          colony.clock + 75,
+        );
+      }
+      if (row.containsKey('mealBenefitUntil')) {
+        r.mealBenefitUntil = number(
+          row,
+          'mealBenefitUntil',
+          0,
+          colony.clock + 75,
+        );
+      }
+      if (row.containsKey('careBenefitUntil')) {
+        r.careBenefitUntil = number(
+          row,
+          'careBenefitUntil',
+          0,
           colony.clock + 75,
         );
       }
