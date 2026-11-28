@@ -26,6 +26,12 @@ also slows. After heap samples are higher, with no attribution established.
 Performance and human playability remain the next priorities. Hardware rendering,
 other browser engines and the private player save remain unverified.
 
+The post-Round-6 re-audit proposes three further **unapproved** tranches: managed
+soils/waterworks (30 crops), adaptable homes/community rooms (40), and caravans/
+field scholarship (23). The 93 candidates are source-verified and currently unused.
+[Scope, art limits and selection boundaries](NEXT_THREE_CONTENT_TRANCHES_ROUND_7.md).
+This planning work does not supersede the performance/playability priority.
+
 The following Round 5 checkpoint is retained as historical context.
 
 

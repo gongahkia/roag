@@ -5,6 +5,18 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
+Post-Round-6 unused-art analysis is complete. The fresh audit records 6,465 unbound
+occupied records (5,046 Urizen), after 597 bound source crops and duplicate/mask
+filtering. `NEXT_THREE_CONTENT_TRANCHES_ROUND_7.md` proposes 93 **unapproved** crops:
+managed soils/waterworks (30), adaptable homes/community rooms (40), and caravans/
+field scholarship (23). `sprite-selections/round-07-proposal.json` retains every
+source ID/rectangle/hash and interpretation confidence. These are separate from
+all 531 approved selections. No accepted Round 7 list or runtime bindings were
+created. The exportable review is `round7-three-tranches.html` in the existing
+local visualization directory. Owner selection is needed before implementation;
+performance and sustained Survival playability remain priorities.
+
+
 The owner approved **all 93 Round 6 candidates** and requested thorough
 implementation, atomic local commits and continuing benchmarks. All **93/93** are
 implemented: 25 biome/river crops, 34 mine/logistics crops and 34 textile crops.

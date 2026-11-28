@@ -1,0 +1,57 @@
+{
+  "catalogue_records": 11887,
+  "catalogue_schema": 5,
+  "excluded_blank_guide_annotation": 4772,
+  "occupied_by_pack": {
+    "godot-node-icons": {
+      "bound_source": 4,
+      "silhouette_matches_bound": 16,
+      "unbound": 633
+    },
+    "input-prompts": {
+      "unbound": 786
+    },
+    "urizen": {
+      "bound_source": 593,
+      "exact_pixels_already_bound": 7,
+      "silhouette_matches_bound": 30,
+      "unbound": 5046
+    }
+  },
+  "occupied_by_status": {
+    "bound_source": 597,
+    "exact_pixels_already_bound": 7,
+    "silhouette_matches_bound": 46,
+    "unbound": 6465
+  },
+  "occupied_records": 7115,
+  "settlement_source_crops": 597,
+  "unboundByType": {
+    "structure": 187,
+    "terrain": 85,
+    "actor": 3260,
+    "fragment": 318,
+    "vehicle": 47,
+    "prop": 265,
+    "item": 512,
+    "unresolved": 5,
+    "effect": 49,
+    "symbol": 169,
+    "vegetation": 2,
+    "glyph": 147,
+    "ui_icon": 633,
+    "input_prompt": 786
+  },
+  "shortlistGroups": {
+    "Managed soils and waterworks": 30,
+    "Adaptable homes and community rooms": 40,
+    "Caravans and field scholarship": 23
+  },
+  "candidateCount": 93,
+  "verification": "Every candidate is currently unbound, disjoint from accepted IDs, and matches canonical source rectangle and RGBA hash.",
+  "visuallyReviewedDistinctCrops": 277,
+  "shortlistExactDuplicateGroups": 0,
+  "baseCommit": "b0194e0b5e1f14b7c6449f43440d336c5be374d6",
+  "heldFragmentExclusionVerified": true,
+  "runtimeReleaseSha256": "5a1fbad5dd226e133cb9ed42fb0e552a807374209f91ed7bc7b2e78fd287e5fb"
+}
