@@ -36,9 +36,10 @@ retain their previous production path.
 
 Fifteen native cardinal track forms, two cart orientations and the depot exterior
 are live world art. Four cave-wall variants, five mine-room walls, six floors and
-a nailed hatch retain native cells. Six model tests pass, including both modes,
+a nailed hatch retain native cells. Eight model tests pass, including both modes,
 real production/delivery conservation, exact resumed saves, road cuts, Undo/Redo
-and malformed checkpoints. Atlas raster and biome checks also pass; analysis is
+and malformed checkpoints. Background-town outcomes match active-town outcomes,
+and temporary closures invalidate cached mining routes. Atlas raster and biome checks also pass; analysis is
 clean, and all twelve old content replay checkpoints remain byte-identical.
 The isolated `build/round6-mines` release is available for browser verification.
 
@@ -58,9 +59,16 @@ lumber-to-Materials-to-Wares-to-fitting chain, actual attendance, inventory
 conservation, exact resumed saves, no-input behavior, disconnection and Undo/Redo.
 
 All **93/93** accepted crops are integrated; total approved selections are **531**.
-The full **496-test** suite passes, as do analysis, formatting, all-513 native atlas
+The full **498-test** suite passes, as do analysis, formatting, all-513 native atlas
 pixel/padding checks, nine storage-codec checks and sixteen byte-identical old
 replay checkpoints. Source frame records, actor atlas and README hashes are
-retained. The final release has Sudo disabled. Final browser/visual and matched
-performance checks are next; completion requires those results.
+retained. The final release has Sudo disabled. All four new release-browser scenarios pass
+in Survival and Creative, including actual mining delivery, actual fitting visits,
+exact reload and retained records after disconnection. Native interiors and the
+all-known regional map were visually inspected. Four matched before/after release
+pairs and a reverse-order regional Creative repeat are complete; see
+[ROUND_6_PERFORMANCE.md](ROUND_6_PERFORMANCE.md) and
+`evidence/round-06-complete.json`. A repeated Creative room slowdown remains
+unresolved, including a slower map in the repeat. Content completion does not
+establish uniform browser performance or human balance.
 No README edits, private-save access, public deployment or push is authorised.

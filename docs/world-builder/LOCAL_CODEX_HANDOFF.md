@@ -5,6 +5,43 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
+The owner approved **all 93 Round 6 candidates** and requested thorough
+implementation, atomic local commits and continuing benchmarks. All **93/93** are
+implemented: 25 biome/river crops, 34 mine/logistics crops and 34 textile crops.
+There are **531 approved selections** across Rounds 1–6, with none pending.
+`round-06.json` records approval; `round-06-plan.json` and `ROUND_6_CONTENT.md`
+record scope. Commits 054dc4e4, 246ab013, 37652cc2, 4aa3e7a7 and 1cd5e396 record
+approval, the three content tranches and release regression tooling.
+
+All **498 tests**, analysis, formatting, native atlas/storage checks and sixteen
+byte-identical old replay checkpoints pass. The four new mine/textile browser
+scenarios pass in Survival and Creative, including real delivery/attendance,
+exact reloads and interrupted connections. Native room/outdoor screenshots and
+the all-known regional map were inspected. Shared preview twice stopped producing
+frames; final visual inspection used isolated Chromium. Regional-map checks now
+use its actual dialog/site semantics because its painted title/seed are absent
+from Flutter's accessibility tree. Normal local release SHA is
+`5a1fbad5dd226e133cb9ed42fb0e552a807374209f91ed7bc7b2e78fd287e5fb`, with Sudo disabled.
+
+Final performance evidence is complete in `ROUND_6_PERFORMANCE.md` and
+`evidence/round-06-complete.json`, with raw artifacts in `/var/tmp/roag-round6`.
+Four paired normal cases alternate before/after order and distinguish local
+villages from independently founded towns in both modes. Primary map p95 is
+similar; regional Creative rooms regress 66.6→116.7 ms p95. A reverse-order repeat
+also has slower after rooms and map. The cause remains unresolved; similar script
+totals do not prove a cause. After heap samples are higher in all primary pairs.
+No general FPS, memory or throughput improvement is established. Prioritise
+measured performance and human playability before optional content expansion.
+
+The first local biome sample overlapped shared-preview navigation; it is excluded
+in favour of `biome-clean`. A wrapper ended with signal 143 after all 498 tests
+passed; confirmed stopped, then resumed missing analysis/packaging successfully.
+All 93 source bindings, previous accepted selections, source frame records, actor
+atlas and README hashes pass preservation checks. No unrelated unused art,
+README edits, private-save access, push or deployment is authorised. New mine
+carts retain fixed routes and wait for their original connection to be restored;
+this limitation and hardware/browser/balance verification limits are documented.
+
 The owner has subsequently approved **Round 5: 91 crops** from the three-major-
 tranche proposal and requested all three tranches, browser/visual verification,
 then a measured performance improvement and a fresh unused-art proposal. This

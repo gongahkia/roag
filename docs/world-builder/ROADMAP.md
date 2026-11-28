@@ -12,6 +12,23 @@ request. Historical release verification remains recorded in Goal 12.
 
 ## Current content and performance checkpoint
 
+Round 6 is complete: **93/93 approved crops** (25 biome/river, 34 mine/logistics,
+34 textiles), bringing accepted selections to **531**. All 498 tests and both-mode
+new-content browser flows pass; all sixteen old authoritative checkpoints remain
+byte-identical. Connected mine carts deliver recorded Materials, while Tailor and
+Wardrobe services use actual work, supplies and visits. Native art, identities,
+old saves, accounting/history and local-only hosting are retained.
+[Round 6 scope](ROUND_6_CONTENT.md), [performance evidence](ROUND_6_PERFORMANCE.md).
+
+The four-case primary release matrix has similar map p95, but regional Creative
+rooms regress in both the primary pair and reverse-order repeat; the repeat map
+also slows. After heap samples are higher, with no attribution established.
+Performance and human playability remain the next priorities. Hardware rendering,
+other browser engines and the private player save remain unverified.
+
+The following Round 5 checkpoint is retained as historical context.
+
+
 All **438 accepted selections across Rounds 1–5** are implemented. Round 5 adds
 60 food/hospitality crops, 17 specialist crops and 14 frontier crops through real
 supplied services, accountable crafting, woodland work and bounded fauna. All

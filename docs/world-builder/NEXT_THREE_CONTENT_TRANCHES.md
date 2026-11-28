@@ -1,5 +1,9 @@
 # Remaining art · three proposed content tranches
 
+Subsequent owner decision: all 93 candidates below were approved as Round 6.
+Implementation and verification are recorded in [ROUND_6_CONTENT.md](ROUND_6_CONTENT.md).
+The original proposal below is retained as historical design context.
+
 Fresh audit after all 91 Round 5 selections: **7,115 occupied catalogue records**,
 504 bound source crops, 6 exact-pixel variants, 44 silhouette matches and **6,561
 unbound records**. Of the unbound set, 5,142 are Urizen artwork; 633 are Godot UI

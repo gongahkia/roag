@@ -1679,5 +1679,15 @@
       "rgbaSha256": "6cad5f7abc71ec79dc3ee101236d02bde96c9be981a9e0cc7a27a90bb9948fe6",
       "binding": "textile-r47-c005"
     }
-  ]
+  ],
+  "verification": {
+    "tests": 498,
+    "modes": [
+      "Survival",
+      "Creative"
+    ],
+    "legacyReplayStates": 16,
+    "releaseSha256": "5a1fbad5dd226e133cb9ed42fb0e552a807374209f91ed7bc7b2e78fd287e5fb",
+    "performance": "Measured; regional Creative slowdown remains unresolved. See ROUND_6_PERFORMANCE.md."
+  }
 }
