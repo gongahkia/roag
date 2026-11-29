@@ -409,6 +409,7 @@ class _LandscapePageState extends State<LandscapePage> {
     pointer = e.pointer;
     last = e.localPosition;
     panning = pan;
+    game.cameraGesture = pan;
     final cell = game.pick(e.localPosition);
     if (!space &&
         e.buttons == kSecondaryMouseButton &&
@@ -506,6 +507,7 @@ class _LandscapePageState extends State<LandscapePage> {
     pointer = null;
     last = null;
     panning = false;
+    game.cameraGesture = false;
     final committed = session.finishStroke();
     game.clearPreview();
     if (committed && stroke != null) {
@@ -557,6 +559,7 @@ class _LandscapePageState extends State<LandscapePage> {
     pointer = null;
     last = null;
     panning = false;
+    game.cameraGesture = false;
     contextBuilding = null;
     contextAnchor = null;
     if (cancelMove) game.movingFrom = null;

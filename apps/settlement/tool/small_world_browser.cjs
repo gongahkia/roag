@@ -97,7 +97,7 @@ async function run(browser, name) {
       if (m && start) {
         for (const key of ['clock', 'modelCalls', 'routeSearches', 'cacheHits', 'expansions',
           'fieldsBuilt', 'cacheEvictions', 'activeModelUs', 'backgroundModelUs', 'tradeUs', 'regionalSchedulingUs',
-          'worldRenders', 'coveredRenders']) {
+          'worldRenders', 'coveredRenders', 'terrainViewBuilds', 'terrainViewHits']) {
           if (typeof m[key] === 'number' && typeof start[key] === 'number') {
             deltas[key] = m[key] - start[key];
           }
@@ -323,9 +323,19 @@ async function run(browser, name) {
       await page.keyboard.down('Space');
       await page.mouse.move(cx - 180, cy);
       await page.mouse.down();
+      const rasterBuilds = await page.evaluate(() => window.settlementMetrics?.terrainViewBuilds);
       for (let j = 0; j < 3; j++) {
         await page.mouse.move(cx + 170, cy + 100, { steps: 12 });
         await page.mouse.move(cx - 180, cy, { steps: 12 });
+      }
+      await twoFrames();
+      const held = await page.evaluate(() => ({
+        builds: window.settlementMetrics?.terrainViewBuilds,
+        gesture: window.settlementMetrics?.cameraGesture,
+      }));
+      if (typeof rasterBuilds === 'number') {
+        timers.heldPanRasterBuilds = held.builds - rasterBuilds;
+        if (held.gesture === true) assert.equal(timers.heldPanRasterBuilds, 0);
       }
       await page.mouse.up();
       await page.keyboard.up('Space');
@@ -372,8 +382,11 @@ async function run(browser, name) {
     await page.getByText(metadata.interiorLabel || /(?:Cottage|House) interior$/).waitFor();
     if (diagnostic && await page.evaluate(() => typeof window.settlementMetrics?.worldRenders === 'number')) {
       await page.waitForFunction(() => window.settlementMetrics.interiorVisible === true);
+      if (await page.evaluate(() => typeof window.settlementMetrics.cameraGesture === 'boolean')) {
+        await page.waitForFunction(() => window.settlementMetrics.terrainViewPixelBytes === 0);
+      }
     }
-    const interior = await sample('interior', 2200);
+    const interior = await sample('interior', Number(process.env.SETTLEMENT_INTERIOR_MS || 2200));
     if (diagnostic && typeof interior.worldRenders === 'number') {
       assert.equal(interior.worldRenders, 0);
       assert(interior.coveredRenders > 0);

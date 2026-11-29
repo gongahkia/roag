@@ -82,6 +82,19 @@ void main() {
         );
       }
     }
+    cache.clear();
+    const pan = Offset(3.125, 9.875);
+    for (var i = 0; i < 3; i++) {
+      await frame(image, pan, 4, cache: cache);
+    }
+    for (final zoom in [3, 12, 2, 8, 6, 4]) {
+      for (final allow in [true, false, true, true]) {
+        expect(
+          await frame(image, pan, zoom, cache: cache, allow: allow),
+          await frame(image, pan, zoom),
+        );
+      }
+    }
     expect(cache.hits, greaterThan(10));
     cache.clear();
     expect(cache.pixelBytes, 0);

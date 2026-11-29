@@ -41,6 +41,7 @@ class SettlementGame extends FlameGame {
   final void Function()? onState, onCheckpoint;
   SpeechDirector speech = SpeechDirector();
   bool inspectMode = false, reducedMotion = false, menuVisible = false;
+  bool cameraGesture = false;
   bool discoveryVisible = false;
   bool interiorVisible = false;
   double parcelRevealAge = 3;
@@ -64,6 +65,7 @@ class SettlementGame extends FlameGame {
     'worldRenders': worldRenders,
     'coveredRenders': coveredRenders,
     'interiorVisible': interiorVisible,
+    'cameraGesture': cameraGesture,
     'terrainViewPixelBytes': terrainView.pixelBytes,
     'terrainViewHits': terrainView.hits,
     'terrainViewBuilds': terrainView.builds,
@@ -400,6 +402,7 @@ class SettlementGame extends FlameGame {
     speech = SpeechDirector();
     presentation = ResidentPresentation();
     inspectMode = false;
+    cameraGesture = false;
     dialogueOpen = false;
     movingFrom = null;
     _pulses.clear();
@@ -743,6 +746,7 @@ class SettlementGame extends FlameGame {
   void render(Canvas canvas) {
     // the opaque room covers this canvas; the engine still advances every town.
     if (interiorVisible) {
+      if (terrainView.pixelBytes > 0) terrainView.clear();
       if (profile) coveredRenders++;
       return;
     }
@@ -1225,7 +1229,7 @@ class _LandscapeLayer extends Component {
             imageOrigin,
             game.camera.visibleWorldRect,
             scale,
-            allowBuild: stroke == null,
+            allowBuild: stroke == null && !game.cameraGesture,
           )) {
         canvas.drawImage(_sceneImage!, imageOrigin, paint);
       }
