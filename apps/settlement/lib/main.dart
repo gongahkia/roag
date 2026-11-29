@@ -818,6 +818,11 @@ class _LandscapePageState extends State<LandscapePage> {
           builder: (_) => FrontierDialog(
             region,
             selected: frontierFind,
+            art: game.art,
+            onChanged: () {
+              save();
+              setState(() {});
+            },
             restore: (find) {
               if (!region.restoreRuin(find)) return false;
               save();

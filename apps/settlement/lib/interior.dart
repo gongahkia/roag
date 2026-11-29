@@ -1,4 +1,5 @@
 import 'appearance.dart';
+import 'ruin_art.dart';
 import 'mine_art.dart';
 import 'climate.dart';
 import 'colony.dart';
@@ -245,6 +246,7 @@ class InteriorPlan {
   int get height => ship ? 15 : 9;
   static final sprites = {
     ...MineArt.sprites,
+    ...RuinArt.sprites,
     ...RoomArt.sprites,
     ...JourneyArt.props.keys,
     'interior-floor',

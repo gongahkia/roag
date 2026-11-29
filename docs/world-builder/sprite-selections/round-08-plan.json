@@ -2,8 +2,8 @@
   "round": 8,
   "approval": "Owner requested all three earlier content systems plus all three environment/inhabitant concepts, with atomic local commits. Manifests identify 88 earlier crops plus six neutral bodies, 94 unique IDs; no second 88-ID environment list exists.",
   "approved": 94,
-  "implemented": 30,
-  "pending": 64,
+  "implemented": 60,
+  "pending": 34,
   "featureGroups": [
     "Working frontiers",
     "Regional craft commissions",
@@ -501,11 +501,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "fd0976832b8d83d2194fc0e88b0c82af01a563178f84cd665a66af282488389f",
-      "foregroundMaskSha256": "0eaa49f21a3f3b7dffde3ff2014e216043ca3ab2630d6ad136a6cd3228d7a6ad"
+      "foregroundMaskSha256": "0eaa49f21a3f3b7dffde3ff2014e216043ca3ab2630d6ad136a6cd3228d7a6ad",
+      "binding": "ruin-r00-c000",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r00-c001",
@@ -518,11 +520,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "1efada8252cbac39efd763b186840a6f4fcadfbc2b2acfb25001a33fdb829fd6",
-      "foregroundMaskSha256": "d11077318894839d2e7457900d5d494e180607c39d2718d9c0dd14848b119de8"
+      "foregroundMaskSha256": "d11077318894839d2e7457900d5d494e180607c39d2718d9c0dd14848b119de8",
+      "binding": "ruin-r00-c001",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r00-c002",
@@ -535,11 +539,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "15b4460c5812ea9df690ebbcf85a2e736dc5b8664989c6259f157e6a9c2d21d7",
-      "foregroundMaskSha256": "13e8b382ee318ea7dc8ad963a4b5afdc94791b3065c25ec038a39adb44e32435"
+      "foregroundMaskSha256": "13e8b382ee318ea7dc8ad963a4b5afdc94791b3065c25ec038a39adb44e32435",
+      "binding": "ruin-r00-c002",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r00-c003",
@@ -552,11 +558,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "209c897a870a3a542e91ee9d28fa9f2b0a3deba1f3abc4560389081c94005d1a",
-      "foregroundMaskSha256": "0e18b61c618db72d0926db798331a66daf3b7967507e72baaa2e9d01f7679b92"
+      "foregroundMaskSha256": "0e18b61c618db72d0926db798331a66daf3b7967507e72baaa2e9d01f7679b92",
+      "binding": "ruin-r00-c003",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r00-c004",
@@ -569,11 +577,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "69df1e3523047e6e5741a47699d86f3e0127806c45a086359ce8425113f2145e",
-      "foregroundMaskSha256": "21e8b9553c9484cb5d81908f13648a4a304b5cffa62646af3d7808db232b8288"
+      "foregroundMaskSha256": "21e8b9553c9484cb5d81908f13648a4a304b5cffa62646af3d7808db232b8288",
+      "binding": "ruin-r00-c004",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r00-c005",
@@ -586,11 +596,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "950dd01342d9cb1f71daee53bd2b7b5c0152a8ce4d8848d6d20e1c867e8efc6f",
-      "foregroundMaskSha256": "9364dc5d6634467e0b4d087eaca4153b970f09681f4298559149c4ccd58d2e60"
+      "foregroundMaskSha256": "9364dc5d6634467e0b4d087eaca4153b970f09681f4298559149c4ccd58d2e60",
+      "binding": "ruin-r00-c005",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r00-c006",
@@ -603,11 +615,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "e6c23009e5a6f80660c184ac4b8d1f1f32eecf111f1dfcfd6db67e36379f967a",
-      "foregroundMaskSha256": "6df4f739abb0aa35a8b9e90a260f887a7b0a96c5f9b2186d7b1413d948e4aca5"
+      "foregroundMaskSha256": "6df4f739abb0aa35a8b9e90a260f887a7b0a96c5f9b2186d7b1413d948e4aca5",
+      "binding": "ruin-r00-c006",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r00-c007",
@@ -620,11 +634,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "e242c7767c1353ae8642e721ee84f28af650b54e8f8c0714aea4f26897868926",
-      "foregroundMaskSha256": "17a54ba811ae450cbac200a1acb52473da6d7fd80f18ceafefc9562b59a176a9"
+      "foregroundMaskSha256": "17a54ba811ae450cbac200a1acb52473da6d7fd80f18ceafefc9562b59a176a9",
+      "binding": "ruin-r00-c007",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r00-c008",
@@ -637,11 +653,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "d17b195e49af68284e95f666cceeac924db6cd403829da4dae0a83b62e6f4f9c",
-      "foregroundMaskSha256": "a425f7a153c6ac197ba1ed1525583864dce70f0c0a09f3c71fc3dab38db151f0"
+      "foregroundMaskSha256": "a425f7a153c6ac197ba1ed1525583864dce70f0c0a09f3c71fc3dab38db151f0",
+      "binding": "ruin-r00-c008",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r00-c009",
@@ -654,11 +672,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "1801df2d33465826b62c2adc07ddbde0f09348df6696e9ba7398ff6dfebe3745",
-      "foregroundMaskSha256": "871d486795ad1504b50c4c91d0e2163d15d7d895eb698184340f000235335836"
+      "foregroundMaskSha256": "871d486795ad1504b50c4c91d0e2163d15d7d895eb698184340f000235335836",
+      "binding": "ruin-r00-c009",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r00-c010",
@@ -671,11 +691,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "69b90e7bb3fb4bbaf3d8b97850aecaee0ece4bd3bfa64a8020455a2ece48188a",
-      "foregroundMaskSha256": "b452e8a3f314a83159f183e429b6a957722ef38e91c272cc12de3207873ea744"
+      "foregroundMaskSha256": "b452e8a3f314a83159f183e429b6a957722ef38e91c272cc12de3207873ea744",
+      "binding": "ruin-r00-c010",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r00-c024",
@@ -688,11 +710,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "dafa6c01de4c5875c9a25981bd6e498ad0896111b02d09fd3bed8214b5e4132b",
-      "foregroundMaskSha256": "ed467bc47443fb8a301cc662cd35a2ef137c6aa712607c4cbe4c1d1c33cbb990"
+      "foregroundMaskSha256": "ed467bc47443fb8a301cc662cd35a2ef137c6aa712607c4cbe4c1d1c33cbb990",
+      "binding": "ruin-r00-c024",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r02-c000",
@@ -705,11 +729,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "4a9938989659d43e26c72f961d78ca07318d381e7ef234b6f4c6b83bff7243dc",
-      "foregroundMaskSha256": "b2360b1afb0e1850efa1b71a31dbf94bfc031d3a49119c6b940be150b34b22b0"
+      "foregroundMaskSha256": "b2360b1afb0e1850efa1b71a31dbf94bfc031d3a49119c6b940be150b34b22b0",
+      "binding": "ruin-r02-c000",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r02-c001",
@@ -722,11 +748,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "eda9aca383de064c074b94cbecfc41bf5e9fd1949ea5c8ed4910dcdd7ef81592",
-      "foregroundMaskSha256": "2a7d44962582828cf95b01055e03620e62dce539f41881714b7a6de7161fd7d0"
+      "foregroundMaskSha256": "2a7d44962582828cf95b01055e03620e62dce539f41881714b7a6de7161fd7d0",
+      "binding": "ruin-r02-c001",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r02-c002",
@@ -739,11 +767,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "f97228226ea7d35eae0d52063f0cf278db02911b5a692fd8f27a408a7685d5e5",
-      "foregroundMaskSha256": "5d708b3452b7dcf9f445a6cc2b35838214d07a98931aa5f66f07940ebd73c73c"
+      "foregroundMaskSha256": "5d708b3452b7dcf9f445a6cc2b35838214d07a98931aa5f66f07940ebd73c73c",
+      "binding": "ruin-r02-c002",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r02-c003",
@@ -756,11 +786,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "49b72c98351236902864f5fcc21f0fe185166738b6658bcf88318878292e2193",
-      "foregroundMaskSha256": "09d2c1239565623b895f9f4e03e817a09efa47d757151a6246a4316a1016e5a1"
+      "foregroundMaskSha256": "09d2c1239565623b895f9f4e03e817a09efa47d757151a6246a4316a1016e5a1",
+      "binding": "ruin-r02-c003",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r02-c004",
@@ -773,11 +805,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "23bcef63b464885c292e53b83b3438d128fd38f09bdbba4f5c60871760591593",
-      "foregroundMaskSha256": "3fb9c1c36ae2fed0b72585dae10aead8b2fe96ceee5b3491b0a8691f8d95b622"
+      "foregroundMaskSha256": "3fb9c1c36ae2fed0b72585dae10aead8b2fe96ceee5b3491b0a8691f8d95b622",
+      "binding": "ruin-r02-c004",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r02-c005",
@@ -790,11 +824,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "342f3bc94e584c3d3e7be440cb64138cbb886459cb189ca9b3b0323c0bf2862d",
-      "foregroundMaskSha256": "c10f5ff3059c5b6ef7638dae0b6a4492c37a8588fa3b1f255aafb6e0625d4a38"
+      "foregroundMaskSha256": "c10f5ff3059c5b6ef7638dae0b6a4492c37a8588fa3b1f255aafb6e0625d4a38",
+      "binding": "ruin-r02-c005",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r02-c006",
@@ -807,11 +843,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "f3d51f54c8fa29a91dc3089786d21bf2977ab77349354dbb9e60649e0e778130",
-      "foregroundMaskSha256": "d671564b7ac1c9b8d0c2873e0c12af87748d77521e388fcf0c50c6408ee01c71"
+      "foregroundMaskSha256": "d671564b7ac1c9b8d0c2873e0c12af87748d77521e388fcf0c50c6408ee01c71",
+      "binding": "ruin-r02-c006",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r02-c007",
@@ -824,11 +862,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "3acec43391242be96a15b02a6251ecc7a20894be66dd7424dc32fc3bd2a46cd5",
-      "foregroundMaskSha256": "4a9811c89d53b2a72d824aca33e6e76789243f774307cee85dcbdfe5205bfc21"
+      "foregroundMaskSha256": "4a9811c89d53b2a72d824aca33e6e76789243f774307cee85dcbdfe5205bfc21",
+      "binding": "ruin-r02-c007",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r03-c007",
@@ -841,11 +881,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "33ce2ac8472cd1adae61506be7c4fa0656060da8c10c8739ab5ee62bc335a6f6",
-      "foregroundMaskSha256": "1931b9804a64fd2df593b55b99207c1f556b8be733ff3c1a9764168eefaa8a57"
+      "foregroundMaskSha256": "1931b9804a64fd2df593b55b99207c1f556b8be733ff3c1a9764168eefaa8a57",
+      "binding": "ruin-r03-c007",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r03-c008",
@@ -858,11 +900,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "4581b80df438386e28100890972e638a49a8f74a599fd44dfdbcac41169adc9c",
-      "foregroundMaskSha256": "d72dab423110ed79e92befd449faea901d6b93ed382610d69b8c87000c4e6ebb"
+      "foregroundMaskSha256": "d72dab423110ed79e92befd449faea901d6b93ed382610d69b8c87000c4e6ebb",
+      "binding": "ruin-r03-c008",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r03-c009",
@@ -875,11 +919,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "30718e1e334d1a2a66009b546c716f50ee401ac2bbb4a3dae95f705d4fcda0bd",
-      "foregroundMaskSha256": "a48163c7a0a734896214b73004f975bf67beb002d20331e4c0ca6e4db4a65df6"
+      "foregroundMaskSha256": "a48163c7a0a734896214b73004f975bf67beb002d20331e4c0ca6e4db4a65df6",
+      "binding": "ruin-r03-c009",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r03-c010",
@@ -892,11 +938,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "73776c8520d59fd466ab2043a33a3eb7f02b0682adad207f9cc2f1b368aadaa8",
-      "foregroundMaskSha256": "ed372923cd691942509e44593850b48f2c07ebbb6d13c24afda794d4dd4f3b4c"
+      "foregroundMaskSha256": "ed372923cd691942509e44593850b48f2c07ebbb6d13c24afda794d4dd4f3b4c",
+      "binding": "ruin-r03-c010",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r03-c011",
@@ -909,11 +957,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "4da2b1baa5bfdd18e3407e87495abc3d73eade91f3bc7673ad82dd3861d31052",
-      "foregroundMaskSha256": "a81463f39ad2fcf5275c54c27041aeb141401928c3ae9350088f105b797830ff"
+      "foregroundMaskSha256": "a81463f39ad2fcf5275c54c27041aeb141401928c3ae9350088f105b797830ff",
+      "binding": "ruin-r03-c011",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r03-c012",
@@ -926,11 +976,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "0f5a04273ad763c6a74fb68b0c7c51b24323e07e23a4253ffb6eb8ffd2960664",
-      "foregroundMaskSha256": "daf7db5dcdd3669544f32fb898cabf1d6b898c37413e77e4a45d1eaa5a2b0e0e"
+      "foregroundMaskSha256": "daf7db5dcdd3669544f32fb898cabf1d6b898c37413e77e4a45d1eaa5a2b0e0e",
+      "binding": "ruin-r03-c012",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r03-c013",
@@ -943,11 +995,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "90edb6fb81fc3eb0763cb634d9b7f43047c1f7698a9c6a10f3bc050d4d72dc96",
-      "foregroundMaskSha256": "7197bb6f7c69d5c4ed296b57fc279900eda825824728aa0b08cd8fc361b7e438"
+      "foregroundMaskSha256": "7197bb6f7c69d5c4ed296b57fc279900eda825824728aa0b08cd8fc361b7e438",
+      "binding": "ruin-r03-c013",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r39-c005",
@@ -960,11 +1014,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "2757f8188d5d26cef9e5eb20717a644583efc5ec9970493d2259c440e47b9514",
-      "foregroundMaskSha256": "b0b73cf57f39d500056804603aa45d13aff105301d4b6c5b92686a488c59565a"
+      "foregroundMaskSha256": "b0b73cf57f39d500056804603aa45d13aff105301d4b6c5b92686a488c59565a",
+      "binding": "ruin-r39-c005",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r39-c007",
@@ -977,11 +1033,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "bcdfb95bce74994a2812d68de1abacc256ac2d2e5e980ccf36ea3ad481551044",
-      "foregroundMaskSha256": "df3a01b03a937809a4e7d768a5cd8da915a48848efc2a6c01ff7893d357e9faa"
+      "foregroundMaskSha256": "df3a01b03a937809a4e7d768a5cd8da915a48848efc2a6c01ff7893d357e9faa",
+      "binding": "ruin-r39-c007",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r39-c008",
@@ -994,11 +1052,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Restoration and memorial landscapes",
       "rgbaSha256": "d8936fd64582fddb043aa5069ee7ced67bfe12aa2333b33fe2156007c7d9680c",
-      "foregroundMaskSha256": "f0b559ab152e0d4340e92457c3366f5f92c0aec40e1101c13e3cd159da5c12bc"
+      "foregroundMaskSha256": "f0b559ab152e0d4340e92457c3366f5f92c0aec40e1101c13e3cd159da5c12bc",
+      "binding": "ruin-r39-c008",
+      "implementation": "Seeded native survey assemblies and supplied productive Archive conservation into ordinary Ruin Court construction."
     },
     {
       "id": "urizen-onebit-r04-c034",

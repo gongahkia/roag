@@ -198,6 +198,9 @@ extension FrontierExploration on SettlementRegion {
       return 'Explore the ruins first; exploration rewards are collected once.';
     }
     if (ruinRestored(find)) return 'This site is already restored.';
+    if (active.conservation.orders.containsKey(find.id)) {
+      return 'Conservation was chosen for this site; its paid work and record are retained.';
+    }
     final c = active.colony;
     if (c.session.stroke != null) {
       return 'Finish the current construction first.';

@@ -37,13 +37,32 @@ including a legitimately reserved next ordinary batch. One command used root pat
 from the app directory; its corrected invocation completed asset generation.
 
 The normal Sudo-disabled tranche release is frozen at `build/round8-crafts`.
-Browser progress measurements and both-mode UI verification are running serially
-via `/var/tmp/roag-round8/crafts-verify.py`; inspect logs/PIDs before retrying.
-No release-browser completion claim is made yet. Raw artifacts: `/var/tmp/roag-round8`.
+Both-mode release UI checks pass, including actual work, proposal requests, native furnishing edits and exact reloads. The first UI attempt used text locators for semantic buttons; corrected button locators pass. Two matched Creative macro checks complete; local running p95 stays about 83 ms, while regional p95 varies 150→83 ms across samples. Shared-host/software-renderer differences preclude a general gain claim. Raw artifacts: `/var/tmp/roag-round8`.
+
+## Layered ruins and remembrance · 30/30 implemented
+
+Six seeded five-fragment native surveys extend explored ruins. Viewing is pure;
+no generator or simulation RNG changes. Conservation is an alternative to existing
+restoration: researched/reachable Archive, one Material and one Ware reserved once,
+24 productive seconds, then ordinary paid/free Ruin Court construction. Pending
+field reports retain priority. Site blockage, insufficient construction funds or
+lost access holds work and retains inputs. Completed courts use existing bounded
+visits; fragments add no reward. Construction Undo/Redo and the conservation record
+remain distinct, so undo does not offer another exploration payout or commission.
+
+Five focused tests and clean app analysis pass; all 36 old full replay checkpoints
+match exactly. Native atlas/assets/storage checks and normal release packaging
+pass. The first test compile omitted extension imports and used an unsupported
+helper argument; corrected. An identity assertion originally disallowed legitimate
+local village growth; it now checks every existing resident without prohibiting
+newcomers. A root-level analysis included archived standalone evidence imports;
+required app analysis passes after correcting new numeric painter types/lints.
+Both-mode release survey/conservation flows and two Survival macro checks are
+running against frozen `build/round8-ruins`; no completion claim for those yet.
 
 ## Remaining work
 
-Layered ruins/remembrance (30), Working Frontiers (28), and the three new
+Working Frontiers (28) and the three new
 environments/inhabitant pairs (six new bodies) remain pending. New generation,
 inhabitant entry/recruitment, access rules and save/version compatibility must be
 implemented and tested; binding art alone is not completion. Final full suite,

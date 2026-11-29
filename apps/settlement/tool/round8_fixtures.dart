@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:roag_settlement/world_creation.dart';
 
 import '../test/craft_commissions_test.dart' show craftTown;
+import '../test/ruin_conservation_test.dart' show conservationTown;
 
 void main() {
   test('export combined content fixtures', () {
@@ -23,7 +24,11 @@ void main() {
       ]) {
         expect(town.rooms.commission(town.colony.world, owner, kind), isTrue);
       }
-      values[mode.label] = {'crafts': region.encode(), 'craftOwner': owner};
+      values[mode.label] = {
+        'crafts': region.encode(),
+        'craftOwner': owner,
+        'ruins': conservationTown(mode).encode(),
+      };
     }
     File('${out.path}/fixtures.json').writeAsStringSync(jsonEncode(values));
   });

@@ -27,6 +27,7 @@ part 'frontier.dart';
 part 'industry.dart';
 part 'mine_logistics.dart';
 part 'waterworks.dart';
+part 'ruin_conservation.dart';
 
 enum TradeGood {
   provisions('Provisions'),
@@ -61,6 +62,7 @@ class RegionalTown {
   final FieldJournal journal = FieldJournal();
   final RoomFurnishings rooms = RoomFurnishings();
   final Waterworks water = Waterworks();
+  final RuinConservation conservation = RuinConservation();
   final TownIndustry industry = TownIndustry();
   final MineLogistics mine = MineLogistics();
   int foundingSpent = 0, importsSpent = 0, exportsEarned = 0, projectsSpent = 0;
@@ -129,6 +131,7 @@ class RegionalTown {
         rooms.redoStack.isNotEmpty)
       'rooms': rooms.toJson(),
     if (water.credits.isNotEmpty) 'water': water.toJson(),
+    if (conservation.orders.isNotEmpty) 'conservation': conservation.toJson(),
     if (industry.batches.isNotEmpty) 'industry': industry.toJson(),
     if (mine.loads.isNotEmpty) 'mine': mine.toJson(),
     'foundingSpent': foundingSpent,
@@ -312,8 +315,10 @@ class SettlementRegion {
                 ) >
                 0);
     town.colony.industryAvailable = (id, kind) => kind == Place.archive
-        ? town.journal.pending == null ||
-              town.journal.budget(town.stock[TradeGood.wares]! > 0) > 0
+        ? town.journal.pending != null
+              ? town.journal.budget(town.stock[TradeGood.wares]! > 0) > 0
+              : town.conservation.pending == null ||
+                    town.conservation.budget(this, town) > 0
         : commissioning(kind)
         ? town.rooms.budget(
                 town.stock[TradeGood.materials]! > 0 &&
@@ -331,6 +336,8 @@ class SettlementRegion {
     town.colony.industryBudget = (id, kind) =>
         kind == Place.archive && town.journal.pending != null
         ? town.journal.budget(town.stock[TradeGood.wares]! > 0)
+        : kind == Place.archive && town.conservation.pending != null
+        ? town.conservation.budget(this, town)
         : commissioning(kind)
         ? town.rooms.budget(
             town.stock[TradeGood.materials]! > 0 &&
@@ -384,6 +391,10 @@ class SettlementRegion {
           }
           town.stock[TradeGood.wares] = town.stock[TradeGood.wares]! - 1;
         });
+        return;
+      }
+      if (kind == Place.archive && town.conservation.pending != null) {
+        town.conservation.work(this, town, seconds);
         return;
       }
       if (commissioning(kind)) {
@@ -806,7 +817,12 @@ class SettlementRegion {
           town.produced[TradeGood.wares]!,
         );
       }
-      final roomInputs = town.rooms.orders.where((o) => o.reserved).length;
+      if (value.containsKey('conservation')) {
+        town.conservation.restore(value['conservation'], town);
+      }
+      final roomInputs =
+          town.rooms.orders.where((o) => o.reserved).length +
+          town.conservation.orders.values.where((o) => o.reserved).length;
       for (final g in TradeGood.values) {
         final used =
             town.industry.batches.values
@@ -935,6 +951,19 @@ class SettlementRegion {
       region.nextDiscoveryAt = region.clock + 3 * Rules.day;
     }
     if (raw['frontier'] != null) region.restoreFrontier(raw['frontier']);
+    for (final town in towns.values) {
+      for (final o in town.conservation.orders.values) {
+        if (!region.frontier.any(
+          (f) =>
+              f.id == o.find &&
+              f.site == town.siteId &&
+              f.claimed &&
+              f.kind == FrontierKind.ruins,
+        )) {
+          bad();
+        }
+      }
+    }
     for (final town in towns.values.where((t) => t.selfGrowing)) {
       if (!region.frontier.any(
         (f) => f.villageSite == town.siteId && f.claimed,

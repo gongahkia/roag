@@ -1,5 +1,9 @@
 import 'dart:async';
 
+import 'package:flame/components.dart' show Sprite;
+
+import 'ruin_view.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'region.dart';
@@ -13,6 +17,8 @@ class FrontierAction {
 
 class FrontierDialog extends StatefulWidget {
   final SettlementRegion region;
+  final Map<String, Sprite> art;
+  final VoidCallback? onChanged;
   final FrontierFind? selected;
   final bool Function(FrontierFind) explore;
   final bool Function(FrontierFind)? restore;
@@ -20,6 +26,8 @@ class FrontierDialog extends StatefulWidget {
     this.region, {
     super.key,
     this.selected,
+    this.art = const {},
+    this.onChanged,
     required this.explore,
     this.restore,
   });
@@ -153,6 +161,26 @@ class _FrontierDialogState extends State<FrontierDialog> {
                             : 'Show on map',
                       ),
                     ),
+                    if (find.claimed && find.kind == FrontierKind.ruins)
+                      TextButton(
+                        onPressed: () async {
+                          final started = await showDialog<bool>(
+                            context: context,
+                            builder: (_) => RuinView(
+                              region: region,
+                              find: find,
+                              art: widget.art,
+                              onChanged: () {
+                                widget.onChanged?.call();
+                              },
+                            ),
+                          );
+                          if (context.mounted && started == true) {
+                            Navigator.pop(context);
+                          }
+                        },
+                        child: const Text('Survey ruins'),
+                      ),
                     if (find.villageSite != null)
                       FilledButton(
                         onPressed: () => Navigator.pop(
