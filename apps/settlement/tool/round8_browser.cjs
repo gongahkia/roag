@@ -49,14 +49,14 @@ const sha = createHash('sha256').update(fs.readFileSync(path.join(process.env.SE
    await waitState(s => town(s).rooms.orders.every(o => o.complete)); await btn('Ⅱ').click();
    assert.equal((await state()).history.filter(h => h.kind === 'craft-commission').length, 4);
    await page.mouse.click(...await point(2, 14)); await btn('Furnish room').click();
-   await page.getByText('Local craft proposals', {exact: true}).click();
+   await btn(/^Local craft proposals/).click();
    const request = btn(/^Request /); assert.equal(await request.count(), 3);
    await request.first().click(); assert.equal(town(await state()).rooms.orders.length, 5);
    await shot('proposals'); await btn('Done furnishing').click(); await page.keyboard.press('Escape');
    await btn('4×').click(); await waitState(s => town(s).rooms.orders.every(o => o.complete)); await btn('Ⅱ').click();
    await page.mouse.click(...await point(2, 14)); await btn('Furnish room').click();
    await btn('Use empty layout').click();
-   await page.getByText('Choose completed furnishing', {exact: true}).click();
+   await btn('Choose completed furnishing').click();
    await page.getByRole('menuitem', {name: 'Fantasy vessel 1 #2', exact: true}).click();
    await btn('Room cell 2, 1').click();
    const owner = fixtures[mode].craftOwner;
