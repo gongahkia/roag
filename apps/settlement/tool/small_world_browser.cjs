@@ -31,6 +31,7 @@ async function run(browser, name) {
   await context.addInitScript(({ key, fixture }) => {
     if (!localStorage.getItem(key)) localStorage.setItem(key, fixture);
   }, { key, fixture });
+  if(process.env.SETTLEMENT_CPU_CANVAS==='1') await context.route('**/flutter_bootstrap.js',async route=>{const response=await route.fetch(),body=await response.text();assert(body.includes('_flutter.loader.load({'));await route.fulfill({response,body:body.replace('_flutter.loader.load({','_flutter.loader.load({ config: {canvasKitForceCpuOnly: true},')});});
   const page = await context.newPage();
   page.setDefaultTimeout(20000);
   const cdp = await context.newCDPSession(page);
@@ -56,7 +57,7 @@ async function run(browser, name) {
     await page.locator('#loading').waitFor({ state: 'detached' });
     const semantics = page.locator('flt-semantics-placeholder');
     if (await semantics.count()) await semantics.press('Enter');
-    await button(/^Region ·/).waitFor();
+    await button(/^Region ·/).waitFor({timeout:180000});
     await world.waitFor();
     await twoFrames();
     await page.getByText('Preparing world', { exact: true })
@@ -433,7 +434,7 @@ async function main() {
   try {
     const cdp = await browser.newBrowserCDPSession();
     const gpu = (await cdp.send('SystemInfo.getInfo')).gpu;
-    const result = { browser: browser.version(), viewport, diagnostic: diagnostic ?? null,
+    const result = { browser: browser.version(), viewport, canvasBackend:process.env.SETTLEMENT_CPU_CANVAS==='1'?'CanvasKit CPU':'CanvasKit WebGL', diagnostic: diagnostic ?? null,
       pauseMethod: process.env.SETTLEMENT_PAUSE_KEY ? 'keyboard Enter' : 'pointer click',
       profileScope: process.env.SETTLEMENT_PROFILE_RUNNING_ONLY ? 'paused and 1x' : 'all phases',
       hostLoad: require('node:os').loadavg(), measuredAt: new Date().toISOString(),

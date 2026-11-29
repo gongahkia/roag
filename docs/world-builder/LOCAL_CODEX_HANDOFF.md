@@ -5,17 +5,74 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
-The owner approved all **93 Round 7 candidates** on 29 November and requested
-thorough implementation, atomic local commits and continuing browser benchmarks.
-`round-07.json` records acceptance; `round-07-plan.json` tracks implementation.
-Work is in progress in three tranches: managed soils/waterworks (30), editable
-rooms/furnishing commissions (40), and caravans/field scholarship (23). The
-proposal is now accepted only for these 93 crops; all other unused art remains
-outside scope. The original normal release is frozen under
-`/var/tmp/roag-round7-implementation/before-release`; eight additional Round 6
-mechanic replay checkpoints join the sixteen existing authoritative baselines.
-Keep the known Creative-room regression visible; no uniform performance gain is
-established. No private saves, README edits, push or deployment are authorised.
+Round 7: **93/93 approved sprites implemented**, bringing accepted selections to
+624. Local commits: 2b3299d2 approval, 6cba6e1a waterworks (30), f890e0d7 editable
+rooms/commissions (40), e4e86cdc caravans/field scholarship (23), c4cb1acc geometry
+cache, 69e0b1aa UI/E2E tooling. All **510 tests**, clean analysis, 606 native atlas
+checks, nine storage checks and **24 byte-identical authoritative replay files**
+pass. Twelve complete geometry benchmark checkpoints also match before/after.
+Support-decision microbenchmark median improves 17.1% with beds and 95.5% without;
+this is not a whole-game FPS gain. See ROUND_7_CONTENT.md and ROUND_7_PERFORMANCE.md.
+
+**Verification remains in progress; do not claim this task complete yet.** Five
+new release browser cases pass at cache-stage SHA 5ae772264808751abe364c511c8f227c9c65fcd592e47ed2445624c55e0ea417.
+Creative journey reaches a written report but Chromium crashes on reload. An
+isolated retry also crashes. Crucially, the preserved pre-Round-7 release crashes
+in the normal small-world benchmark too. No matching coredump or kernel OOM
+entry was found using diagnose-crash; the cause is unverified. Shared T3 preview
+failed twice with “The browser is not producing screenshot frames”; its owned
+incognito tab/server were closed and tests use disposable Chromium contexts.
+No private saves/profile or system settings were read/changed.
+
+Normal packaged release now has SHA
+0f77e13c9bb6d2c7e21d6180a4cc11f1325e6aad401bf1dc75621d0013e487ea,
+Sudo false. It includes visual polish (matching room-editor tint, readable journal
+icons and town names). Full final model/replay checks pass for this source. Its
+browser testing remains pending. Raw artifacts are in
+`/var/tmp/roag-round7-implementation`. `final-checks.exit` is 0.
+The original release is frozen in `before-release` (SHA 5a1fbad5...). Normal
+tranche samples before/water/rooms have different host load and are not evidence
+of a content-caused regression or gain.
+
+A controlled CanvasKit CPU comparison is running via
+`run-cpu-browser-work.py`, PID recorded in `cpu-browser-checks.pid`; progress and
+per-step outcomes are in `cpu-browser-checks.log/json/exit`. It runs four alternating
+before/after cases, two diagnostic trace/allocation cases, then all six new UI
+flows. Artifacts: `cpu-matched`, `cpu-diagnostics`, `cpu-release-browser`.
+The opt-in `SETTLEMENT_CPU_CANVAS=1` harness intercepts bootstrap configuration
+using the pinned SDK's canvasKitForceCpuOnly option. It does not change the normal
+packaged app. Results must be labelled CPU CanvasKit, separately from Vulkan
+SwiftShader. Both harness edits are currently uncommitted; check running jobs
+before restarting. Do not run heavy tests or other browsers during sampling.
+
+The old normal coordinator was stopped after its owned child finished; it is no
+longer needed. `final-browser` has the five passing cache-stage cases;
+`creative-journey-retry` retains the failing reload evidence. The harness now
+writes checkpoint JSON before reload, enabling exact failure reproduction.
+Finish these measurements, investigate any remaining failures, inspect final
+screenshots, write final evidence/reports and make atomic local commits. Preserve
+README hashes, old frame/source records, actor atlas and accepted exports. No
+push/deploy, destructive cleanup, private saves or Sudo work.
+
+The additional unused-art audit is complete in commit 51e030f3: 6,370 unbound
+records, with an **unapproved 88-crop future proposal** (boundaries 28, restoration
+30, commissions 30). All 88 RGBA/foreground-mask hashes are distinct and unbound;
+189 crops were visually reviewed. See NEXT_THREE_CONTENT_TRANCHES_ROUND_8.md and
+round-08-proposal.json. These are not an implementation backlog.
+
+**Latest owner steering:** finish the preceding Round 7 work FIRST, then implement
+an initial “Opening landscape” loading screen that absorbs the existing Preparing
+world stage. Show a coarse patchwork minimap filling in using existing sprites,
+with truthful preparation progress; preserve deterministic generation and hidden
+future geography. Also make adjoining-land requirements explicit as a point-form
+checklist. Clarify manual purchase versus automatic unlock if needed; do not
+silently auto-spend funds. The owner asks whether to progressively expose house,
+road and customisation types, preferring one upgrade from three rather than a skill
+tree. Recommendation already communicated: reuse Survival's existing discovery
+choices, keep Creative fully available; inspect/make a design recommendation
+before changing progression rules. No loading/land/progression code has changed
+yet. Relevant files: main.dart onReady/prepareWorld; WorldPreparationDialog;
+land_expansion_dialog.dart; LocalDevelopment; discoveries/toolAvailable.
 
 
 
