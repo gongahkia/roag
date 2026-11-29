@@ -11,6 +11,8 @@ import 'model.dart';
 import 'biome_art.dart';
 import 'mine_art.dart';
 import 'water_art.dart';
+import 'field_journal.dart';
+import 'caravan_presentation.dart';
 import 'residents.dart';
 import 'colony.dart';
 import 'rules.dart';
@@ -146,6 +148,7 @@ class SettlementGame extends FlameGame {
       'bridge-v',
       ...BiomeArt.sprites,
       ...WaterArt.sprites,
+      ...JourneyArt.sprites,
       ...MineArt.sprites,
       ...BuildArt.commonsSprites,
       ...BuildArt.workSprites,
@@ -1032,6 +1035,21 @@ class _LandscapeLayer extends Component {
             ),
         );
       }
+    }
+    for (final pose in caravanPoses(game.colony, game.region)) {
+      if (!visible.overlaps(pose.bounds)) continue;
+      game.art[pose.sprite]?.render(
+        canvas,
+        position: Vector2(pose.position.dx, pose.position.dy),
+        size: Vector2.all(12),
+        overridePaint: Paint()
+          ..filterQuality = FilterQuality.none
+          ..isAntiAlias = false
+          ..colorFilter = const ColorFilter.mode(
+            Color(0xffd3bd87),
+            BlendMode.srcIn,
+          ),
+      );
     }
     for (final vessel in vesselPoses(game.colony, game.region)) {
       if (!visible.overlaps(vessel.bounds)) continue;

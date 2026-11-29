@@ -13,6 +13,7 @@ import 'housing_appearance.dart';
 import 'model.dart';
 import 'room_layout.dart';
 import 'room_editor.dart';
+import 'field_journal_view.dart';
 import 'residents.dart';
 
 class InteriorView extends StatelessWidget {
@@ -169,6 +170,18 @@ class InteriorView extends StatelessWidget {
                       ),
                   ],
                 ),
+              ),
+            if (colony.journal != null &&
+                [Place.readingRoom, Place.archive].contains(plan.place))
+              TextButton(
+                onPressed: () => showDialog<void>(
+                  context: context,
+                  builder: (_) => FieldJournalView(
+                    journal: colony.journal!,
+                    onChanged: onChanged ?? () {},
+                  ),
+                ),
+                child: const Text('Field journal'),
               ),
             if (colony.rooms != null &&
                 RoomArt.editable(colony.world, target.id))
@@ -424,6 +437,7 @@ class InteriorPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant InteriorPainter old) =>
+      old.plan.studyDisplay != plan.studyDisplay ||
       old.plan.roomRevision != plan.roomRevision ||
       old.plan.owner != plan.owner ||
       old.plan.kind != plan.kind ||

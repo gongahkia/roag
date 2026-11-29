@@ -1,8 +1,8 @@
 {
   "round": 7,
   "approved": 93,
-  "implemented": 70,
-  "pending": 23,
+  "implemented": 93,
+  "pending": 0,
   "approval": "Owner approved all 93 candidates on 29 November 2026.",
   "sprites": [
     {
@@ -1416,13 +1416,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "vehicle",
       "tranche": "Caravans and field scholarship",
       "displayName": "transport / carriage",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "5f72da876f9bb9e37e6ce21e5fd759d96b95cec02a0e99160d45f2bb3f766e7a",
-      "contentRole": "vehicle-projection"
+      "contentRole": "vehicle-projection",
+      "runtime": "journey-r29-c031"
     },
     {
       "id": "urizen-onebit-r29-c032",
@@ -1435,13 +1436,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "vehicle",
       "tranche": "Caravans and field scholarship",
       "displayName": "transport / wagon",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "efffa7dec097608de2e5cbce85add32805c5d464f0799f58899330f8e486aedf",
-      "contentRole": "vehicle-projection"
+      "contentRole": "vehicle-projection",
+      "runtime": "journey-r29-c032"
     },
     {
       "id": "urizen-onebit-r24-c030",
@@ -1454,13 +1456,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Caravans and field scholarship",
       "displayName": "science / globe",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "7314f8d2f51e81786b5c4c5b825e519bafd7da19478d85fd052e4edca8010f54",
-      "contentRole": "scholarship-prop"
+      "contentRole": "scholarship-prop",
+      "runtime": "journey-r24-c030"
     },
     {
       "id": "urizen-onebit-r24-c031",
@@ -1473,13 +1476,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Caravans and field scholarship",
       "displayName": "science / telescope",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "5108965afc0e0870bf827ff21d1fae1acedeff51b63564ee129f5825a1612f7d",
-      "contentRole": "scholarship-prop"
+      "contentRole": "scholarship-prop",
+      "runtime": "journey-r24-c031"
     },
     {
       "id": "urizen-onebit-r37-c001",
@@ -1492,13 +1496,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Caravans and field scholarship",
       "displayName": "book",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "bedbe5c5c19cbd9ca4dbedf381e7a8e9a12f266de1a4f84fff3afbf7f69711de",
-      "contentRole": "scholarship-prop"
+      "contentRole": "scholarship-prop",
+      "runtime": "journey-r37-c001"
     },
     {
       "id": "urizen-onebit-r14-c028",
@@ -1511,13 +1516,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Caravans and field scholarship",
       "displayName": "scroll / magic; index=0",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "86d11d88d672d6858f22aa3c9d8c580a154f005352fcab4592974f913d61e2b0",
-      "contentRole": "scholarship-prop"
+      "contentRole": "scholarship-prop",
+      "runtime": "journey-r14-c028"
     },
     {
       "id": "urizen-onebit-r14-c029",
@@ -1530,13 +1536,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Caravans and field scholarship",
       "displayName": "scroll / magic; index=1",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "585ca4d528a393b6714d8bf2f7c33d27554641d62d9dc659f55f04a1e736a2be",
-      "contentRole": "scholarship-prop"
+      "contentRole": "scholarship-prop",
+      "runtime": "journey-r14-c029"
     },
     {
       "id": "urizen-onebit-r14-c030",
@@ -1549,13 +1556,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Caravans and field scholarship",
       "displayName": "scroll / magic; index=2",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "4fde11d1c965c5a121c8154cc82f8834e1f3da72be0bbc22f637b7bf07510d5f",
-      "contentRole": "scholarship-prop"
+      "contentRole": "scholarship-prop",
+      "runtime": "journey-r14-c030"
     },
     {
       "id": "urizen-onebit-r14-c031",
@@ -1568,13 +1576,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Caravans and field scholarship",
       "displayName": "scroll / curled",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "5fcb77915eae6931a69d93e17caa52e1b6b508c6c634caac8a4ec1e9fdb4b1cd",
-      "contentRole": "scholarship-prop"
+      "contentRole": "scholarship-prop",
+      "runtime": "journey-r14-c031"
     },
     {
       "id": "urizen-onebit-r14-c037",
@@ -1587,13 +1596,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Caravans and field scholarship",
       "displayName": "book / magic; index=0",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "80f0a8e0e73afc1edce15de83f06263484e5eabdf557095acd429b4a1447db56",
-      "contentRole": "scholarship-prop"
+      "contentRole": "scholarship-prop",
+      "runtime": "journey-r14-c037"
     },
     {
       "id": "urizen-onebit-r14-c038",
@@ -1606,13 +1616,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Caravans and field scholarship",
       "displayName": "book / magic; index=1",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "2cc992f130e8db57892077e6ed38b2106c89c0c6eadce4b51baf5dfa64b40300",
-      "contentRole": "scholarship-prop"
+      "contentRole": "scholarship-prop",
+      "runtime": "journey-r14-c038"
     },
     {
       "id": "urizen-onebit-r23-c029",
@@ -1625,13 +1636,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "symbol",
       "tranche": "Caravans and field scholarship",
       "displayName": "Waystation banner 1",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "cd542ce40c21dae74c445255759d2449d8a4003002e4d6bf5115f80c211c52e4",
-      "contentRole": "wayfinding-banner"
+      "contentRole": "wayfinding-banner",
+      "runtime": "journey-r23-c029"
     },
     {
       "id": "urizen-onebit-r23-c030",
@@ -1644,13 +1656,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "symbol",
       "tranche": "Caravans and field scholarship",
       "displayName": "Waystation banner 2",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "22d28f39bc1232051d82472620452beb344310616fe6f3a513e555ab551ddaab",
-      "contentRole": "wayfinding-banner"
+      "contentRole": "wayfinding-banner",
+      "runtime": "journey-r23-c030"
     },
     {
       "id": "urizen-onebit-r23-c031",
@@ -1663,13 +1676,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "symbol",
       "tranche": "Caravans and field scholarship",
       "displayName": "Waystation banner 3",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "c3dac98321d6df829d0b3bd01dac18c98b54c20f601ee34e7fea5e40d7d60490",
-      "contentRole": "wayfinding-banner"
+      "contentRole": "wayfinding-banner",
+      "runtime": "journey-r23-c031"
     },
     {
       "id": "urizen-onebit-r23-c032",
@@ -1682,13 +1696,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "symbol",
       "tranche": "Caravans and field scholarship",
       "displayName": "Waystation banner 4",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "41f35075976a94176d34b6c34664c66cdf6d4644156f044678cd37e38f6ae56a",
-      "contentRole": "wayfinding-banner"
+      "contentRole": "wayfinding-banner",
+      "runtime": "journey-r23-c032"
     },
     {
       "id": "urizen-onebit-r23-c033",
@@ -1701,13 +1716,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "symbol",
       "tranche": "Caravans and field scholarship",
       "displayName": "Waystation banner 5",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "7e4d2d684ab307b6d56e41807b602123d146fbd99dcc3d819c4f2a4ffea75249",
-      "contentRole": "wayfinding-banner"
+      "contentRole": "wayfinding-banner",
+      "runtime": "journey-r23-c033"
     },
     {
       "id": "urizen-onebit-r23-c034",
@@ -1720,13 +1736,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "symbol",
       "tranche": "Caravans and field scholarship",
       "displayName": "Waystation banner 6",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "b7d2a36451f37e4eb3bf3b56600444683b42f70b90a8e6fcbc64c5a35249bed7",
-      "contentRole": "wayfinding-banner"
+      "contentRole": "wayfinding-banner",
+      "runtime": "journey-r23-c034"
     },
     {
       "id": "urizen-onebit-r19-c029",
@@ -1739,13 +1756,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Caravans and field scholarship",
       "displayName": "Travel-container silhouette 1",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "9058ae0c408a3c75ef63c52b12061327c3fd43551f654f0b70f1f18c8b4660fd",
-      "contentRole": "container-prop"
+      "contentRole": "container-prop",
+      "runtime": "journey-r19-c029"
     },
     {
       "id": "urizen-onebit-r19-c030",
@@ -1758,13 +1776,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Caravans and field scholarship",
       "displayName": "Travel-container silhouette 2",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "83459ca80f9659d77813c592c66daf7a2fac2919845b9e1f0619262153bc9ec6",
-      "contentRole": "container-prop"
+      "contentRole": "container-prop",
+      "runtime": "journey-r19-c030"
     },
     {
       "id": "urizen-onebit-r19-c031",
@@ -1777,13 +1796,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Caravans and field scholarship",
       "displayName": "Travel-container silhouette 3",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "e1d9f40d80ea35ee06b2f3758a0519e211f42041a053c89a6f7aa70e90af9a90",
-      "contentRole": "container-prop"
+      "contentRole": "container-prop",
+      "runtime": "journey-r19-c031"
     },
     {
       "id": "urizen-onebit-r19-c032",
@@ -1796,13 +1816,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Caravans and field scholarship",
       "displayName": "Travel-container silhouette 4",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "c7b1d4708ff8e12fef19beaa2a9ef531de2ff6a10e39abf9cbdfdcf84abb6a1b",
-      "contentRole": "container-prop"
+      "contentRole": "container-prop",
+      "runtime": "journey-r19-c032"
     },
     {
       "id": "urizen-onebit-r22-c026",
@@ -1815,13 +1836,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Caravans and field scholarship",
       "displayName": "Hanging lantern candidate",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "065de8ad5da3aaed70928b57d2e7f40fd525afec0c2677139840deaa4b4ad773",
-      "contentRole": "light-prop"
+      "contentRole": "light-prop",
+      "runtime": "journey-r22-c026"
     },
     {
       "id": "urizen-onebit-r22-c027",
@@ -1834,13 +1856,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Caravans and field scholarship",
       "displayName": "light / brazier",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "d4c32da487f3625a89ef88fe53797459131fa8f556a8b02a2775ab46bdaea3e9",
-      "contentRole": "light-prop"
+      "contentRole": "light-prop",
+      "runtime": "journey-r22-c027"
     }
   ]
 }

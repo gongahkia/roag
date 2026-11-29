@@ -50,3 +50,28 @@ input conservation, both modes, exact reload/continuation, layout histories,
 identity preservation and invalid/cross-room placement. The cut/resume test first
 forgot that its helper pauses simulation; explicitly resuming resolves that test
 setup error. Eight previous replay checkpoints remain byte-identical.
+
+## Caravans and field scholarship · 23/23
+
+Carriage and wagon forms project real overland freight carriers after cargo is
+collected. They retain separate native 12×12 vehicle and actor cells, use the
+carrier's actual position and disappear when no recorded cargo is being carried.
+They create no actors, transport clock or deliveries. Maritime cargo retains its
+existing vessel presentation.
+
+Reading Rooms and Archives expose an optional Field Journal. Collection records
+future actual deliveries only, one receipt per origin/destination direction,
+bounded at 128. A staffed Archive consumes one Ware at the start of twelve
+productive seconds to write each report. The journal shows the delivered good,
+quantity, journey duration, recorded route legs and shipment identity. Copied or
+repeated deliveries give no new report, currency, mood benefit or discovery. No
+unseen concrete terrain is revealed. Cancelling/returning cargo gives no receipt.
+Paid progress and receipts survive interruption, background-town work and reload.
+
+The globe/telescope, seven book/scroll forms, six banners, four travel containers
+and two lights appear as native study displays and in the journal collection.
+Fantasy scrolls keep their identity without a combat or spell system. Edited rooms
+use their own commissioned layout rather than gaining overlapping study props.
+Three targeted tests pass in both modes with actual regional deliveries, native
+vehicle poses, zero-sum trade ledgers and exact save continuations. Full release,
+visual and performance verification is recorded separately when complete.

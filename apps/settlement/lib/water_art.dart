@@ -41,7 +41,8 @@ abstract final class WaterArt {
     }
     if (lot.terrain == Terrain.marsh) return crop(6, 17 + v % 2);
     if (lot.terrain == Terrain.forest ||
-        lot.terrain == Terrain.ground && biome == EnvironmentPreset.deepForest) {
+        lot.terrain == Terrain.ground &&
+            biome == EnvironmentPreset.deepForest) {
       return crop(6, 19 + v % 2);
     }
     if (lot.terrain == Terrain.ground &&

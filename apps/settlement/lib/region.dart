@@ -5,6 +5,7 @@ import 'climate.dart';
 import 'colony.dart';
 import 'model.dart';
 import 'room_layout.dart';
+import 'field_journal.dart';
 import 'interior.dart';
 import 'parcel_fields.dart';
 import 'prepared_terrain.dart';
@@ -57,6 +58,7 @@ class RegionalTown {
   final Map<TradeGood, double> productionProgress = {
     for (final g in TradeGood.values) g: 0,
   };
+  final FieldJournal journal = FieldJournal();
   final RoomFurnishings rooms = RoomFurnishings();
   final Waterworks water = Waterworks();
   final TownIndustry industry = TownIndustry();
@@ -120,6 +122,7 @@ class RegionalTown {
     'productionProgress': {
       for (final g in TradeGood.values) g.name: productionProgress[g],
     },
+    if (journal.used) 'journal': journal.toJson(),
     if (rooms.orders.isNotEmpty ||
         rooms.layouts.isNotEmpty ||
         rooms.undoStack.isNotEmpty ||
@@ -289,6 +292,7 @@ class SettlementRegion {
     town.colony.onFreightServed = _freightServed;
     town.colony.onFreightExit = _freightExit;
     town.colony.rooms = town.rooms;
+    town.colony.journal = town.journal;
     town.rooms.defaultCells = (id) => InteriorPlan.forTarget(
       InteriorTarget(
         id.startsWith('home-') ? InteriorKind.house : InteriorKind.building,
@@ -297,7 +301,10 @@ class SettlementRegion {
       town.colony,
       defaults: true,
     ).objects.map((o) => o.cell).toList();
-    town.colony.industryAvailable = (id, kind) => kind == Place.carpenter
+    town.colony.industryAvailable = (id, kind) => kind == Place.archive
+        ? town.journal.pending == null ||
+              town.journal.budget(town.stock[TradeGood.wares]! > 0) > 0
+        : kind == Place.carpenter
         ? town.rooms.pending == null ||
               town.rooms.budget(
                     town.stock[TradeGood.materials]! > 0 &&
@@ -310,7 +317,9 @@ class SettlementRegion {
         ? (!town.mine.enabled(town) || town.mine.budget(town, id) > 0)
         : town.industry.available(town, id, kind);
     town.colony.industryBudget = (id, kind) =>
-        kind == Place.carpenter && town.rooms.pending != null
+        kind == Place.archive && town.journal.pending != null
+        ? town.journal.budget(town.stock[TradeGood.wares]! > 0)
+        : kind == Place.carpenter && town.rooms.pending != null
         ? town.rooms.budget(
             town.stock[TradeGood.materials]! > 0 &&
                 town.stock[TradeGood.wares]! > 0,
@@ -345,6 +354,15 @@ class SettlementRegion {
         ? 'Mine loads created: ${town.mine.loads.values.fold<int>(0, (n, b) => n + b.created)} · delivered: ${town.mine.loads.values.fold<int>(0, (n, b) => n + b.delivered)}. Materials in storage: ${town.stock[TradeGood.materials]}/24. Connected tracks and a present loader are required. Broken connections retain their loads.\n'
         : town.industry.describe(town, id);
     town.colony.onProductiveWork = (id, kind, seconds) {
+      if (kind == Place.archive && town.journal.pending != null) {
+        town.journal.work(seconds, () {
+          if (town.stock[TradeGood.wares]! <= 0) {
+            throw StateError('Missing report input.');
+          }
+          town.stock[TradeGood.wares] = town.stock[TradeGood.wares]! - 1;
+        });
+        return;
+      }
       if (kind == Place.carpenter && town.rooms.pending != null) {
         town.rooms.work(seconds, () {
           if (town.stock[TradeGood.materials]! <= 0 ||
@@ -743,6 +761,30 @@ class SettlementRegion {
       }
       if (value.containsKey('water')) town.water.restore(value['water'], town);
       if (value.containsKey('mine')) town.mine.restore(value['mine'], town);
+      if (value.containsKey('journal')) {
+        town.journal.restore(
+          value['journal'],
+          known,
+          geography.connections.map((e) => e.id).toSet(),
+          town.siteId,
+          c.clock,
+          town.produced[TradeGood.wares]!,
+        );
+      }
+      final roomInputs = town.rooms.orders.where((o) => o.reserved).length;
+      for (final g in TradeGood.values) {
+        final used =
+            town.industry.batches.values
+                .where((b) => TownIndustry.input(b.kind) == g)
+                .fold<int>(0, (n, b) => n + b.consumed) +
+            (g == TradeGood.materials || g == TradeGood.wares
+                ? roomInputs
+                : 0) +
+            (g == TradeGood.wares
+                ? town.journal.reports.values.where((r) => r.reserved).length
+                : 0);
+        if (used > town.produced[g]!) bad();
+      }
       town.foundingSpent = integer(value['foundingSpent']);
       town.importsSpent = integer(value['importsSpent']);
       town.exportsEarned = integer(value['exportsEarned']);
@@ -829,6 +871,27 @@ class SettlementRegion {
       }
     }
     region.restoreTrade(raw['trade']);
+    for (final town in towns.values) {
+      for (final report in town.journal.reports.values) {
+        if (int.parse(report.shipment.split('-').last) >= region.nextShipment ||
+            !towns.containsKey(report.origin) ||
+            !towns.containsKey(report.destination)) {
+          bad();
+        }
+        final shipment = region.shipments[report.shipment];
+        if (shipment != null &&
+            (shipment.state != ShipmentState.delivered ||
+                shipment.origin != report.origin ||
+                shipment.destination != report.destination ||
+                shipment.good.name != report.good ||
+                shipment.quantity != report.quantity ||
+                shipment.departed != report.departed ||
+                shipment.finished != report.delivered)) {
+          bad();
+        }
+      }
+    }
+
     if (raw['discoveries'] != null) {
       region.restoreDiscoveries(raw['discoveries']);
     } else {

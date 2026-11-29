@@ -499,6 +499,20 @@ extension RegionalCommerce on SettlementRegion {
       route.value += s.price;
       s.state = ShipmentState.delivered;
       s.finished = clock;
+      for (final town in [source, destination]) {
+        town.journal.record(
+          FieldReport(
+            s.id,
+            s.origin,
+            s.destination,
+            s.good.name,
+            s.quantity,
+            s.departed,
+            s.finished,
+            List.unmodifiable(s.path),
+          ),
+        );
+      }
       s.reason =
           'Delivered at the staffed ${s.maritime ? 'Cargo Wharf' : 'Market'}';
       remember(

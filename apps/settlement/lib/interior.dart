@@ -4,6 +4,7 @@ import 'climate.dart';
 import 'colony.dart';
 import 'model.dart';
 import 'room_layout.dart';
+import 'field_journal.dart';
 import 'resident_presentation.dart';
 import 'residents.dart';
 
@@ -197,7 +198,7 @@ class InteriorPlan {
   final int variant, serviceStock;
   final Place? place;
   final Season season;
-  final bool celebrating;
+  final bool celebrating, studyDisplay;
   final RoomFurnishings? furnishings;
   final String? owner;
   final int roomRevision;
@@ -208,6 +209,7 @@ class InteriorPlan {
     this.place,
     this.season = Season.summer,
     this.celebrating = false,
+    this.studyDisplay = false,
     this.furnishings,
     this.owner,
     this.roomRevision = 0,
@@ -218,6 +220,10 @@ class InteriorPlan {
     bool defaults = false,
   }) => InteriorPlan(
     target.kind,
+    studyDisplay:
+        !defaults &&
+        (colony.journal?.enabled ?? false) &&
+        [Place.readingRoom, Place.archive].contains(colony.kind(target.id)),
     furnishings: defaults ? null : colony.rooms,
     owner: target.id,
     roomRevision: defaults ? 0 : colony.rooms?.revision ?? 0,
@@ -240,6 +246,7 @@ class InteriorPlan {
   static final sprites = {
     ...MineArt.sprites,
     ...RoomArt.sprites,
+    ...JourneyArt.props.keys,
     'interior-floor',
     'interior-wall',
     'interior-window',
@@ -328,7 +335,7 @@ class InteriorPlan {
       InteriorObject('textile-r27-c000', 'Garment display 16', Cell(7, 2)),
     ],
     Place.washPlace: [
-      InteriorObject('water-r32-c007', 'Prepared communal wash', Cell(3, 2)),
+      InteriorObject('water-r32-c007', 'Communal washtub', Cell(3, 2)),
       InteriorObject('water-r32-c006', 'Water vessel', Cell(7, 2)),
     ],
     Place.wardrobe: [
@@ -807,7 +814,22 @@ class InteriorPlan {
       owner == null ? null : furnishings?.finish(owner!, type);
   List<InteriorObject> get objects {
     final layout = furnishings?.layouts[owner];
-    if (layout == null) return defaultObjects;
+    if (layout == null) {
+      if (!studyDisplay) return defaultObjects;
+      final used = defaultObjects.map((o) => o.cell).toSet(),
+          cells = <Cell>[
+            for (var y = 1; y < 8; y++)
+              for (var x = 1; x < 10; x++)
+                if (RoomArt.inside(Cell(x, y)) && !used.contains(Cell(x, y)))
+                  Cell(x, y),
+          ],
+          props = JourneyArt.props.entries.toList();
+      return [
+        ...defaultObjects,
+        for (var i = 0; i < props.length; i++)
+          InteriorObject(props[i].key, props[i].value, cells[i]),
+      ];
+    }
     return [
       if (!layout.empty) ...defaultObjects,
       for (final e in layout.items.entries)
