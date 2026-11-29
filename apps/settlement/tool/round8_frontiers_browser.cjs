@@ -9,10 +9,16 @@ const sha = createHash('sha256').update(fs.readFileSync(path.join(process.env.SE
  for (const mode of (process.argv.slice(2).length ? process.argv.slice(2) : ['Survival', 'Creative'])) {
   for (const preset of (process.env.ROUND8_CASES?.split(',') || ['sunlands','emberlands','tidalIsles','islesFerry'])) {
   const browser = await chromium.launch({executablePath: '/usr/bin/chromium', headless: true, args: ['--no-sandbox', '--disable-gpu']});
-  const page = await browser.newPage({viewport: {width: 1320, height: 940}}), errors = [];
+  const page = await browser.newPage({viewport: {width: 1320, height: 940}}), errors = [], loadedImages = new Set(), consoleErrors = [];
   page.setDefaultTimeout(30000);
   page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => {if (m.type() === 'error' || /exception|unable to load asset|failed to decode/i.test(m.text())) consoleErrors.push(m.text());});
   page.on('response', r => {if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`);});
+  page.on('response', r => {
+   if (r.ok() && new URL(r.url()).pathname.endsWith('.png')) {
+    r.finished().then(() => loadedImages.add(new URL(r.url()).pathname.split('/').pop())).catch(() => {});
+   }
+  });
   await page.route('**/flutter_bootstrap.js', async route => {
    const response = await route.fetch(), body = await response.text();
    assert(body.includes('_flutter.loader.load({'));
@@ -62,7 +68,19 @@ const sha = createHash('sha256').update(fs.readFileSync(path.join(process.env.SE
    assert(people.every(r => /^(sunfolk|dunefolk|emberkin|cinderwings|tidefolk|coilfolk)-v1$/.test(r.people)));
    await shot('landscape');
    await page.mouse.click(...await point(2,14));
-   await page.getByText(/Cottage interior$/).waitFor(); await shot('native-home'); await page.keyboard.press('Escape');
+   await page.getByText(/Cottage interior$/).waitFor();
+   const owner = people.find(r => r.id === 'home-1'); assert(owner);
+   const portrait = `person-${owner.bodyId}-${['cream','teal','clay','lilac'][owner.palette]}.png`;
+   const imageDeadline = Date.now() + 30000;
+   while (!loadedImages.has(portrait)) {assert(Date.now() < imageDeadline, `Portrait did not load: ${portrait}`);await page.waitForTimeout(50);}
+   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve)))));
+   await shot('native-home');
+   if (process.env.ROUND8_VISUAL_ONLY === '1') {
+    assert.deepEqual(errors, []); assert.deepEqual(consoleErrors, []);
+    fs.writeFileSync(path.join(out, `${mode}-${preset}-visual.json`), JSON.stringify({mode,preset,sha,portrait,passed:true,errors,consoleErrors},null,2));
+    console.log('PASS',mode,preset,'loaded native portrait'); continue;
+   }
+   await page.keyboard.press('Escape');
    await btn('4×').click();
    await waitState(s => preset==='islesFerry' ? town(s).colony.colony.ferries?.routes?.[0]?.delivered > 0 :
      town(s).colony.colony.workEarned > 1000 && town(s).produced.provisions > 0 && (preset!=='emberlands'||town(s).produced.materials>0));

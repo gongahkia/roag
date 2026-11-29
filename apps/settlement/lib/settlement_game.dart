@@ -1222,14 +1222,16 @@ class _LandscapeLayer extends Component {
       final ratio = PlatformDispatcher.instance.views.first.devicePixelRatio;
       final pixelScale = game.camera.viewfinder.zoom * ratio;
       final scale = pixelScale.round();
-      if ((pixelScale - scale).abs() > 1e-6 ||
+      // gestures keep the original terrain path, without raster builds or cached sampling.
+      if (game.cameraGesture ||
+          (pixelScale - scale).abs() > 1e-6 ||
           !game.terrainView.draw(
             canvas,
             _sceneImage!,
             imageOrigin,
             game.camera.visibleWorldRect,
             scale,
-            allowBuild: stroke == null && !game.cameraGesture,
+            allowBuild: stroke == null,
           )) {
         canvas.drawImage(_sceneImage!, imageOrigin, paint);
       }

@@ -267,6 +267,29 @@ async function run(browser, name) {
         includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true });
     }
 
+    if (process.env.SETTLEMENT_INTERIOR_ONLY === '1') {
+      const initial = await state(), w = await world.boundingBox();
+      const [x, y] = metadata.interiorCell || metadata.home;
+      await page.mouse.click(w.x + w.width / 2 + (x + .5 - Math.max(9, (w.width / 2 - 24) / 48)) * 48,
+        w.y + w.height / 2 + (y - 15) * 48);
+      await page.getByText(metadata.interiorLabel || /(?:Cottage|House) interior$/).waitFor();
+      await page.waitForTimeout(1000);
+      await twoFrames();
+      const opened = await state(); assert.equal(opened.clock, initial.clock);
+      if (diagnostic) {
+        await page.waitForFunction(() => window.settlementMetrics.interiorVisible === true);
+        if (await page.evaluate(() => typeof window.settlementMetrics.cameraGesture === 'boolean')) {
+          await page.waitForFunction(() => window.settlementMetrics.terrainViewPixelBytes === 0);
+          timers.roomTerrainPixelBytes = 0;
+        }
+      }
+      const interior = await sample('interior', Number(process.env.SETTLEMENT_INTERIOR_MS || 30000));
+      assert.deepEqual(await state(), opened, 'Paused room changed its authoritative input');
+      if (diagnostic) {assert.equal(interior.worldRenders, 0);assert(interior.coveredRenders > 0);}
+      await finishDiagnostics(); assert.deepEqual(errors, []);
+      return {name, fixtureSha256: sha(fixture), bundleSha256: await main, metadata, startupMs,
+        interior, interiorOnly: true, ...timers};
+    }
     const sampleDuration = Number(process.env.SETTLEMENT_IDLE_MS || 9000);
     const paused = await sample('paused', 4000);
     const start = await state();
@@ -323,7 +346,11 @@ async function run(browser, name) {
       await page.keyboard.down('Space');
       await page.mouse.move(cx - 180, cy);
       await page.mouse.down();
+      if (await page.evaluate(() => typeof window.settlementMetrics?.cameraGesture === 'boolean')) {
+        await page.waitForFunction(() => window.settlementMetrics.cameraGesture === true);
+      }
       const rasterBuilds = await page.evaluate(() => window.settlementMetrics?.terrainViewBuilds);
+      const rasterHits = await page.evaluate(() => window.settlementMetrics?.terrainViewHits);
       for (let j = 0; j < 3; j++) {
         await page.mouse.move(cx + 170, cy + 100, { steps: 12 });
         await page.mouse.move(cx - 180, cy, { steps: 12 });
@@ -331,13 +358,16 @@ async function run(browser, name) {
       await twoFrames();
       const held = await page.evaluate(() => ({
         builds: window.settlementMetrics?.terrainViewBuilds,
+        hits: window.settlementMetrics?.terrainViewHits,
         gesture: window.settlementMetrics?.cameraGesture,
       }));
       if (typeof rasterBuilds === 'number') {
         timers.heldPanRasterBuilds = held.builds - rasterBuilds;
+        timers.heldPanRasterHits = held.hits - rasterHits;
         if (typeof held.gesture === 'boolean') {
           assert.equal(held.gesture, true);
           assert.equal(timers.heldPanRasterBuilds, 0);
+          assert.equal(timers.heldPanRasterHits, 0);
         }
       }
       await page.mouse.up();
