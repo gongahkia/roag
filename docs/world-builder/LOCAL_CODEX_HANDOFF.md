@@ -28,16 +28,28 @@ ROUND_7_PERFORMANCE.md and evidence/round-07-complete.json for exact scope and
 failures. All content browser jobs are stopped. Raw artifacts remain in
 `/var/tmp/roag-round7-implementation`.
 
-The loading/checklist follow-up is now in progress in the worktree. It reuses the
-native terrain atlas in a full-screen DOM patchwork, keeps truthful terrain
-progress visible through boot/preparation, and lists all applicable land gates
-without changing purchase rules. The land dialog pauses simulation, so its new
-checklist has no polling timer. Do not build over the current packaged release
-until `/var/tmp/roag-loading/baseline.exit` confirms the queued opening profiles
-are finished; the coordinator first freezes it in `before-release`. New loading
-and land tests/source are uncommitted and not yet verified. A potential further
-optimisation is stopping hidden game rendering during preparation; measure the
-opening profile before changing engine lifecycle. No such change has been made.
+The loading/checklist follow-up is **complete**. A full-screen illustrative native
+terrain patchwork covers boot and all preparation, with actual percentage progress
+and reduced-motion support. Flame's engine is paused behind it, and the hidden
+Flutter progress dialog no longer rebuilds. Matched CPU-renderer opening samples
+improve 60.246→4.376 s Survival and 76.598→4.918 s Creative. This is an opening gain,
+not whole-game FPS evidence. All 513 tests, clean analysis/formatting, 606 native
+atlas checks, nine storage checks and 24 byte-identical replay files pass. Both
+modes pass creation/reload, responsive illustration, land requirements and
+free/paid purchases in isolated CPU CanvasKit browsers. Final normal packaged
+release (Sudo false):
+c0d0136bec065334434c4e1193eb2bf0474975bbaadf13a0ad83f9a56cd84ccb.
+All owned verification jobs/servers are stopped. Raw artifacts: `/var/tmp/roag-loading`.
+See LOADING_AND_LAND_UX.md and evidence/loading-land-complete.json, including the
+corrected JS tear-off compilation issue and canonical-JSON test fixture issue.
+No private saves, README edits, push or deployment. Land requirements use the
+existing backend and manual purchase; the paused dialog needs no polling timer.
+
+Progression remains a **design recommendation**, answering the owner's question:
+use existing one-of-three discovery offers for themed build bundles; retain
+Creative's full catalogue and explicitly grandfather existing saves. No research
+currency, skill tree, tool gate or discovery RNG changes were implemented. The
+new-world starter/pacing/versioning proposal is in LOADING_AND_LAND_UX.md.
 
 The additional unused-art audit is complete in commit 51e030f3: 6,370 unbound
 records, with an **unapproved 88-crop future proposal** (boundaries 28, restoration
@@ -55,8 +67,7 @@ silently auto-spend funds. The owner asks whether to progressively expose house,
 road and customisation types, preferring one upgrade from three rather than a skill
 tree. Recommendation already communicated: reuse Survival's existing discovery
 choices, keep Creative fully available; inspect/make a design recommendation
-before changing progression rules. No loading/land/progression code has changed
-yet. Relevant files: main.dart onReady/prepareWorld; WorldPreparationDialog;
+before changing progression rules. Loading and land UI are complete as recorded above; progression rules remain unchanged. Relevant files: main.dart onReady/prepareWorld; WorldPreparationDialog;
 land_expansion_dialog.dart; LocalDevelopment; discoveries/toolAvailable.
 
 

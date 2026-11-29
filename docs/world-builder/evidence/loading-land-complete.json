@@ -1,0 +1,181 @@
+{
+  "status": "complete-with-renderer-limits",
+  "releaseSha256": "c0d0136bec065334434c4e1193eb2bf0474975bbaadf13a0ad83f9a56cd84ccb",
+  "sudoEnabled": false,
+  "tests": {
+    "fullPassed": 513,
+    "focusedPassed": 18,
+    "focusedAnalysisAndPackageRerunAfterInteropFix": true,
+    "analysis": "clean",
+    "format": "clean",
+    "storageChecks": 9,
+    "nativeAtlasCrops": 606,
+    "authoritativeReplayMatches": 24
+  },
+  "openingPairs": [
+    {
+      "mode": "Survival",
+      "beforeMs": 60246,
+      "afterMs": 4376,
+      "reductionPercent": 92.74,
+      "before": {
+        "mode": "Survival",
+        "openingMs": 60246,
+        "sampledSelfUs": {
+          "other": 1123904,
+          "CanvasKit": 57246157,
+          "application": 1921855
+        },
+        "fixtureSha256": "32bef87cc1d62a5fa0fe152b47297d4d2cf13d5012cc4de751fec008bd586b98",
+        "bundleSha256": "0f77e13c9bb6d2c7e21d6180a4cc11f1325e6aad401bf1dc75621d0013e487ea",
+        "browser": "158.0.8127.88",
+        "canvasBackend": "CanvasKit CPU, GPU disabled",
+        "hostLoad": [
+          5.96,
+          8.3,
+          7.98
+        ],
+        "viewport": {
+          "width": 1320,
+          "height": 940
+        },
+        "exactPausedSave": true,
+        "errors": []
+      },
+      "after": {
+        "mode": "Survival",
+        "openingMs": 4376,
+        "sampledSelfUs": {
+          "other": 1673176,
+          "CanvasKit": 1365423,
+          "application": 1391601
+        },
+        "fixtureSha256": "32bef87cc1d62a5fa0fe152b47297d4d2cf13d5012cc4de751fec008bd586b98",
+        "bundleSha256": "c0d0136bec065334434c4e1193eb2bf0474975bbaadf13a0ad83f9a56cd84ccb",
+        "browser": "158.0.8127.88",
+        "canvasBackend": "CanvasKit CPU, GPU disabled",
+        "hostLoad": [
+          5.62,
+          5.19,
+          6.47
+        ],
+        "viewport": {
+          "width": 1320,
+          "height": 940
+        },
+        "exactPausedSave": true,
+        "errors": []
+      }
+    },
+    {
+      "mode": "Creative",
+      "beforeMs": 76598,
+      "afterMs": 4918,
+      "reductionPercent": 93.58,
+      "before": {
+        "mode": "Creative",
+        "openingMs": 76598,
+        "sampledSelfUs": {
+          "other": 1397318,
+          "CanvasKit": 73085671,
+          "application": 2173714
+        },
+        "fixtureSha256": "3d6b9d464730cf1b3d766c1f14acfd876471560bb1496a1f85c7bb7efde10c38",
+        "bundleSha256": "0f77e13c9bb6d2c7e21d6180a4cc11f1325e6aad401bf1dc75621d0013e487ea",
+        "browser": "158.0.8127.88",
+        "canvasBackend": "CanvasKit CPU, GPU disabled",
+        "hostLoad": [
+          4.58,
+          7.48,
+          7.71
+        ],
+        "viewport": {
+          "width": 1320,
+          "height": 940
+        },
+        "exactPausedSave": true,
+        "errors": []
+      },
+      "after": {
+        "mode": "Creative",
+        "openingMs": 4918,
+        "sampledSelfUs": {
+          "other": 1922740,
+          "CanvasKit": 1419143,
+          "application": 1624908
+        },
+        "fixtureSha256": "3d6b9d464730cf1b3d766c1f14acfd876471560bb1496a1f85c7bb7efde10c38",
+        "bundleSha256": "c0d0136bec065334434c4e1193eb2bf0474975bbaadf13a0ad83f9a56cd84ccb",
+        "browser": "158.0.8127.88",
+        "canvasBackend": "CanvasKit CPU, GPU disabled",
+        "hostLoad": [
+          5.97,
+          5.27,
+          6.49
+        ],
+        "viewport": {
+          "width": 1320,
+          "height": 940
+        },
+        "exactPausedSave": true,
+        "errors": []
+      }
+    }
+  ],
+  "ui": {
+    "results": [
+      {
+        "mode": "Survival",
+        "exactAuthoredRoomReload": true,
+        "newWorld": true,
+        "landChecklist": true,
+        "creativeFreePurchase": false,
+        "openingMs": 3898,
+        "canvasBackend": "CanvasKit CPU, GPU disabled"
+      },
+      {
+        "mode": "Creative",
+        "exactAuthoredRoomReload": true,
+        "newWorld": true,
+        "landChecklist": true,
+        "creativeFreePurchase": true,
+        "openingMs": 4475,
+        "canvasBackend": "CanvasKit CPU, GPU disabled"
+      }
+    ],
+    "paidSurvivalPurchase": true,
+    "reducedMotion": true,
+    "phoneIllustration": true,
+    "errors": []
+  },
+  "artifacts": "/var/tmp/roag-loading",
+  "failuresResolved": [
+    {
+      "check": "initial release compilation",
+      "reason": "Dart forbids tear-offs of external JS interop functions",
+      "resolution": "Use closures; focused tests, analysis and release build rerun successfully",
+      "log": "/var/tmp/roag-loading/package-interop-failure.log"
+    },
+    {
+      "check": "initial browser reload assertion",
+      "reason": "Raw Dart numeric spellings (0.0) compared against existing browser codec canonical JSON numbers (0); all decoded values matched",
+      "resolution": "Canonicalise only the authored test input before strict export comparison; no save codec or game changes",
+      "log": "/var/tmp/roag-loading/ui.log"
+    }
+  ],
+  "limits": [
+    "One profiled opening sample per mode/version, shared host with load recorded in raw summaries.",
+    "CPU CanvasKit with GPU disabled; hardware-rendered speed unverified.",
+    "Opening-time improvement only; no general gameplay FPS, memory or stability gain claimed.",
+    "Earlier normal software-WebGL crashes remain unresolved; see Round 7 report.",
+    "Safari, Firefox, touch and sustained human balance/playability unverified."
+  ],
+  "preservation": {
+    "readmesUnchanged": 6,
+    "priorAcceptedExportsUnchanged": 6,
+    "actorAtlasUnchanged": true,
+    "privateSavesUsed": false,
+    "pushOrDeployment": false,
+    "terrainAndProgressionRulesChanged": false
+  }
+}
