@@ -57,6 +57,17 @@ records, with an **unapproved 88-crop future proposal** (boundaries 28, restorat
 189 crops were visually reviewed. See NEXT_THREE_CONTENT_TRANCHES_ROUND_8.md and
 round-08-proposal.json. These are not an implementation backlog.
 
+A fresh 29 November terrain/content refinement now visually reviews **316 unique
+unbound crops**, including all 55 terrain-classified Urizen entries and the full
+88-crop shortlist. The candidate JSON remains unchanged and unapproved. Metadata
+shows 3,260/4,951 unused Urizen entries are actors; 34/55 terrain entries are modern
+roads. The recommendation is three deeper uses of existing biomes: working
+frontiers (28), layered ruins/remembrance (30), and regional craft commissions
+(30). Suggested implementation order: crafts, restoration, gates. See the expanded
+NEXT_THREE_CONTENT_TRANCHES_ROUND_8.md and evidence/round-08-tranche-review.json.
+This refinement changes proposal documents only; the runtime/build remains as above.
+
+
 **Latest owner steering:** finish the preceding Round 7 work FIRST, then implement
 an initial “Opening landscape” loading screen that absorbs the existing Preparing
 world stage. Show a coarse patchwork minimap filling in using existing sprites,
