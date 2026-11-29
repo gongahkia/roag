@@ -27,9 +27,76 @@ class LandExpansionDialog extends StatefulWidget {
 class _LandExpansionDialogState extends State<LandExpansionDialog> {
   late LandDirection direction = widget.initialDirection;
   EnvironmentPreset biome = EnvironmentPreset.woodlands;
+
+  List<({String label, bool met})> checklist() {
+    final region = widget.region, town = region.active;
+    final c = town.colony, world = c.world;
+    final village = town.stage.index >= DevelopmentStage.village.index;
+    final development =
+        !region.freeBuild && region.progression == ProgressionMode.discovery
+        ? LocalDevelopment.of(town)
+        : const LocalDevelopment(0, 0);
+    final villageNeeds = village || region.freeBuild
+        ? const <bool>[]
+        : town.villageRequirements;
+    return [
+      if (!region.freeBuild) ...[
+        (label: village ? 'Village reached' : 'Reach Village', met: village),
+        if (!village) ...[
+          (
+            label: 'Four residents · ${c.people.length}/4',
+            met: villageNeeds[0],
+          ),
+          (
+            label:
+                'Earn 3 coins from work · ${(c.workEarned / 1000).toStringAsFixed(3)}/3',
+            met: villageNeeds[1],
+          ),
+          (label: 'A staffed, road-connected Market', met: villageNeeds[2]),
+        ],
+        if (region.progression == ProgressionMode.discovery) ...[
+          (
+            label:
+                'Connected improved tiles · ${development.tiles}/${region.parcelImprovements}',
+            met: development.tiles >= region.parcelImprovements,
+          ),
+          (
+            label: 'Different improvement types · ${development.kinds}/3',
+            met: development.kinds >= 3,
+          ),
+        ],
+        (
+          label:
+              '${Rules.coins(region.parcelPrice)} coins from ${town.name} · ${(c.session.money / 1000).toStringAsFixed(3)} available',
+          met: c.session.money >= region.parcelPrice,
+        ),
+      ],
+      if (!world.canExpand(direction))
+        (
+          label:
+              'Choose an edge with space; the ${direction.label.toLowerCase()} edge is full.',
+          met: false,
+        ),
+      if (world.generation?.preset == EnvironmentPreset.caverns)
+        (
+          label: 'Visit a surface settlement to add adjoining land.',
+          met: false,
+        ),
+      if (!region.biomeKnown(biome))
+        (
+          label:
+              'Discover ${biome.label} through Seasonal Discoveries or the Region map.',
+          met: false,
+        ),
+      if (c.session.stroke != null)
+        (label: 'Finish the current construction stroke.', met: false),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final region = widget.region, world = region.active.colony.world;
+    final requirements = checklist();
     final issue = region.expansionIssue(biome, direction: direction);
     return AlertDialog(
       title: const Text('Unlock adjoining land'),
@@ -40,8 +107,40 @@ class _LandExpansionDialogState extends State<LandExpansionDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Text(
+                region.freeBuild
+                    ? 'Creative · no development or payment required'
+                    : 'Requirements',
+                style: const TextStyle(color: Color(0xffead39b)),
+              ),
+              const SizedBox(height: 8),
+              for (final requirement in requirements)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Text(
+                    '${requirement.met ? '✓ Met' : '○ Needed'} · ${requirement.label}',
+                    style: TextStyle(
+                      color: requirement.met
+                          ? const Color(0xffb5c998)
+                          : const Color(0xffe7bc97),
+                    ),
+                  ),
+                ),
+              if (!region.freeBuild &&
+                  region.progression == ProgressionMode.discovery) ...[
+                const SizedBox(height: 8),
+                const Text(
+                  'Types: housing, work, social or safety. Only usable, road-connected buildings count. Upgraded roads add improved tiles; dirt paths do not.',
+                  style: TextStyle(fontSize: 12),
+                ),
+              ],
+              const SizedBox(height: 12),
+              Text(
+                region.freeBuild ? 'Choose Unlock land to extend this town.' : 'When the requirements are met, choose Unlock land. Payment happens only when you confirm.',
+              ),
+              const SizedBox(height: 16),
               SizedBox(
-                height: 156,
+                height: 112,
                 width: double.infinity,
                 child: CustomPaint(
                   painter: _ParcelPreview(
@@ -60,7 +159,9 @@ class _LandExpansionDialogState extends State<LandExpansionDialog> {
                   for (final side in LandDirection.values)
                     DropdownMenuItem(value: side, child: Text(side.label)),
                 ],
-                onChanged: (value) => setState(() => direction = value!),
+                onChanged: (value) => setState(() {
+                  direction = value!;
+                }),
               ),
               const SizedBox(height: 12),
               DropdownButtonFormField<EnvironmentPreset>(
@@ -73,7 +174,9 @@ class _LandExpansionDialogState extends State<LandExpansionDialog> {
                       child: Text(candidate.label),
                     ),
                 ],
-                onChanged: (value) => setState(() => biome = value!),
+                onChanged: (value) => setState(() {
+                  biome = value!;
+                }),
               ),
               const SizedBox(height: 12),
               Text(switch (biome) {
@@ -88,27 +191,6 @@ class _LandExpansionDialogState extends State<LandExpansionDialog> {
               const Text(
                 'Extend your existing roads into this land. It shares this town’s residents, services and seasonal weather.',
               ),
-              const SizedBox(height: 10),
-              if (!region.freeBuild &&
-                  region.progression == ProgressionMode.discovery)
-                Text(
-                  LocalDevelopment.of(region.active)
-                      .progress(region.parcelImprovements),
-                ),
-              const SizedBox(height: 10),
-              Text(
-                region.freeBuild
-                    ? 'Creative · unlock freely'
-                    : '${Rules.coins(region.parcelPrice)} coins from ${region.active.name}',
-              ),
-              if (issue != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 10),
-                  child: Text(
-                    issue,
-                    style: const TextStyle(color: Color(0xffe7bc97)),
-                  ),
-                ),
             ],
           ),
         ),

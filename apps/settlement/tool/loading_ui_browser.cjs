@@ -1,0 +1,165 @@
+// Disposable local contexts: boot illustration, both new-world modes and land purchases.
+const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
+const {chromium} = require('playwright');
+const out = process.env.LOADING_OUT, url = process.env.SETTLEMENT_URL;
+const fixtures = JSON.parse(fs.readFileSync(process.env.LOADING_FIXTURES));
+fs.mkdirSync(out, {recursive: true});
+assert(['127.0.0.1', 'localhost'].includes(new URL(url).hostname));
+(async () => {
+  const browser = await chromium.launch({executablePath: '/usr/bin/chromium', headless: true,
+    args: ['--no-sandbox', '--disable-gpu']});
+  const errors = [], results = [];
+  let lastPage;
+  async function context(fixture, options = {}) {
+    const context = await browser.newContext({viewport: {width: 1320, height: 940}, ...options});
+    if (fixture) await context.addInitScript(fixture => {
+      if (!localStorage.getItem('roag.settlement.landscape.v1'))
+        localStorage.setItem('roag.settlement.landscape.v1', fixture);
+    }, fixture);
+    const page = await context.newPage();
+    lastPage = page;
+    page.setDefaultTimeout(30000);
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
+    await page.route('**/flutter_bootstrap.js', async route => {
+      const response = await route.fetch(), body = await response.text();
+      assert(body.includes('_flutter.loader.load({'));
+      await route.fulfill({response, body: body.replace('_flutter.loader.load({',
+        '_flutter.loader.load({ config: {canvasKitForceCpuOnly: true},')});
+    });
+    return {context, page};
+  }
+  async function ready(page) {
+    await page.locator('#loading').waitFor({state: 'detached', timeout: 180000});
+    const placeholder = page.locator('flt-semantics-placeholder');
+    if (await placeholder.count()) await placeholder.press('Enter');
+    await page.getByRole('button', {name: /^Region ·/}).waitFor({timeout: 180000});
+  }
+  const state = page => page.evaluate(() => JSON.parse(window.settlementPlatform.load()));
+  const town = s => s.towns.find(t => t.site === s.active);
+  try {
+    // Hold bootstrap to inspect real DOM artwork without spending simulation time.
+    for (const reducedMotion of ['no-preference', 'reduce']) {
+      const {context: ctx, page} = await context(null, {reducedMotion});
+      await page.unroute('**/flutter_bootstrap.js');
+      await page.route('**/flutter_bootstrap.js', r => r.fulfill({body: '', contentType: 'text/javascript'}));
+      await page.goto(url);
+      await page.waitForLoadState('networkidle');
+      assert.equal(await page.locator('#loading-progress').isVisible(), false);
+      if (reducedMotion === 'reduce') {
+        const first = await page.locator('#loading canvas').evaluate(c => c.toDataURL());
+        await page.waitForTimeout(600);
+        assert.equal(await page.locator('#loading canvas').evaluate(c => c.toDataURL()), first);
+      }
+      await page.evaluate(() => window.settlementPlatform.loadingProgress(.52));
+      assert.equal(await page.locator('#loading-progress').evaluate(p => p.value), .52);
+      await page.screenshot({path: path.join(out, `patchwork-${reducedMotion}.png`)});
+      await page.setViewportSize({width: 390, height: 844});
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+      await page.screenshot({path: path.join(out, `patchwork-${reducedMotion}-phone.png`)});
+      await page.evaluate(() => {
+        window.settlementPlatform.loadingProgress(.2);
+        if (document.querySelector('progress').value !== .52) throw Error('Regressing progress');
+        window.settlementPlatform.hideLoading();
+        window.settlementPlatform.loadingProgress(.9);
+      });
+      assert.equal(await page.locator('#loading').count(), 0);
+      await page.evaluate(() => window.settlementPlatform.showLoading());
+      assert.equal(await page.locator('#loading').count(), 1);
+      await page.evaluate(() => window.settlementPlatform.hideLoading());
+      await ctx.close();
+    }
+    for (const mode of ['Survival', 'Creative']) {
+      // match the existing browser codec's JSON number representation before reload.
+      const fixture = JSON.stringify(JSON.parse(fixtures[mode].room));
+      const {context: ctx, page} = await context(fixture);
+      const btn = name => page.getByRole('button', {name, exact: typeof name === 'string'});
+      const began = Date.now();
+      await page.goto(url);
+      await ready(page);
+      const openingMs = Date.now() - began;
+      assert(await page.evaluate(() => window.settlementPlatform.load()) === fixture, 'Opening changed the authored export');
+      await page.reload(); await ready(page);
+      assert(await page.evaluate(() => window.settlementPlatform.load()) === fixture, 'Reload changed the canonical authored export');
+      await btn(/^Landscape menu/).click();
+      assert.equal(await page.getByRole('menuitem', {name: 'Sudo / Debug view', exact: true}).count(), 0);
+      await page.getByRole('menuitem', {name: 'New landscape…', exact: true}).click();
+      const dialog = page.getByRole('alertdialog');
+      await dialog.getByRole('button', {name: /^Mode/}).click();
+      await page.getByRole('menuitem', {name: mode, exact: true}).click();
+      await dialog.getByRole('textbox', {name: 'World seed', exact: true}).fill('202');
+      await btn('Create world').click();
+      await page.locator('#loading').waitFor({state: 'visible'});
+      await page.screenshot({path: path.join(out, `${mode}-creating.png`)});
+      await ready(page);
+      await btn('Start building').click();
+      await btn('Ⅱ').click();
+      const before = await state(page);
+      assert.equal(before.discoveries.mode, mode === 'Creative' ? 'freeBuild' : 'discovery');
+      await btn('Expand land').click();
+      const unlock = btn(/^Unlock land ·/);
+      if (mode === 'Survival') {
+        assert.equal(await unlock.isEnabled(), false);
+        for (const text of ['Requirements', 'Needed · Reach Village', 'Four residents',
+          'Earn 3 coins from work', 'A staffed, road-connected Market', 'Connected improved tiles',
+          'Different improvement types', 'coins from First Hearth']) {
+          await page.getByText(text, {exact: false}).first().waitFor();
+        }
+      } else {
+        assert.equal(await unlock.isEnabled(), true);
+        assert.equal(await page.getByText(/Connected improved tiles/).count(), 0);
+      }
+      await page.screenshot({path: path.join(out, `${mode}-requirements.png`)});
+      await page.setViewportSize({width: 800, height: 640});
+      await page.screenshot({path: path.join(out, `${mode}-requirements-narrow.png`)});
+      if (mode === 'Creative') {
+        await unlock.click();
+        const bought = await state(page);
+        assert.equal(town(bought).colony.expansion.parcels.length, 1);
+        assert.equal(town(bought).colony.colony.money, town(before).colony.colony.money);
+      } else {
+        await btn('Keep building').click();
+        assert.deepEqual(await state(page), before);
+      }
+      const saved = await page.evaluate(() => window.settlementPlatform.load());
+      await page.reload(); await ready(page);
+      assert.equal(await page.evaluate(() => window.settlementPlatform.load()), saved);
+      results.push({mode, exactAuthoredRoomReload: true, newWorld: true, landChecklist: true,
+        creativeFreePurchase: mode === 'Creative', openingMs, canvasBackend: 'CanvasKit CPU, GPU disabled'});
+      await ctx.close();
+      console.log('PASS', mode, 'loading and requirements');
+    }
+    // A developed Survival town enables the existing paid transaction.
+    const fixture = fs.readFileSync(process.env.LOADING_DEVELOPED_FIXTURE, 'utf8');
+    const {context: ctx, page} = await context(fixture);
+    await page.goto(url); await ready(page);
+    const before = await state(page), money = town(before).colony.colony.money;
+    const parcels = town(before).colony.expansion.parcels.length;
+    let price = 40000;
+    for (let i = 0; i < parcels; i++) price = Math.ceil(price * 1.5 / 1000) * 1000;
+    await page.getByRole('button', {name: 'Expand land', exact: true}).click();
+    const unlock = page.getByRole('button', {name: /^Unlock land ·/});
+    assert.equal(await unlock.isEnabled(), true);
+    await page.screenshot({path: path.join(out, 'Survival-ready-requirements.png')});
+    await unlock.click();
+    const bought = await state(page);
+    assert.equal(town(bought).colony.expansion.parcels.length, parcels + 1);
+    assert.equal(town(bought).colony.colony.money, money - price);
+    for (const old of town(before).colony.colony.residents)
+      assert(town(bought).colony.colony.residents.some(r => r.id === old.id && r.bodyId === old.bodyId && r.palette === old.palette));
+    const saved = await page.evaluate(() => window.settlementPlatform.load());
+    await page.reload(); await ready(page);
+    assert.equal(await page.evaluate(() => window.settlementPlatform.load()), saved);
+    await ctx.close();
+    assert.deepEqual(errors, []);
+    fs.writeFileSync(path.join(out, 'ui-results.json'), JSON.stringify({results, paidSurvivalPurchase: true,
+      reducedMotion: true, phoneIllustration: true, errors}, null, 2));
+  } catch (e) {
+    if (lastPage && !lastPage.isClosed()) {
+      await lastPage.screenshot({path: path.join(out, 'failed.png')}).catch(() => {});
+      fs.writeFileSync(path.join(out, 'failed-aria.txt'), await lastPage.locator('body').ariaSnapshot().catch(() => ''));
+      fs.writeFileSync(path.join(out, 'failed-save.json'), await lastPage.evaluate(() => window.settlementPlatform?.load()).catch(() => '') || '');
+    }
+    throw e;
+  } finally { await browser.close(); }
+})().catch(e => { console.error(e); process.exitCode = 1; });
