@@ -1,0 +1,127 @@
+{
+  "status": "complete-with-browser-performance-limitations",
+  "implemented": 93,
+  "approvedTotal": 624,
+  "tests": 510,
+  "authoritativeReplayMatches": 24,
+  "geometryCheckpointMatches": 12,
+  "nativeAtlasCrops": 606,
+  "preservation": {
+    "readmes": 6,
+    "oldSourceFrameRecords": 889,
+    "actorAtlasUnchanged": true,
+    "priorAcceptedExports": [
+      "docs/world-builder/sprite-selections/round-01.json",
+      "docs/world-builder/sprite-selections/round-02.json",
+      "docs/world-builder/sprite-selections/round-03.json",
+      "docs/world-builder/sprite-selections/round-04.json",
+      "docs/world-builder/sprite-selections/round-05.json",
+      "docs/world-builder/sprite-selections/round-06.json"
+    ]
+  },
+  "releaseSha256": "0f77e13c9bb6d2c7e21d6180a4cc11f1325e6aad401bf1dc75621d0013e487ea",
+  "artifactRoot": "/var/tmp/roag-round7-implementation",
+  "browserLimit": "Six final-release CPU CanvasKit UI workflows pass (per-record GPU compositor settings). Normal software-WebGL crashes also reproduced on pre-Round-7 control; cause unverified. Three CPU macro pairs complete, fourth regional Survival after unavailable; before allocation/GC diagnostic crashed. No general FPS or memory improvement established.",
+  "browserFlows": [
+    {
+      "artifact": "/var/tmp/roag-round7-implementation/cpu-release-browser/Survival-water-browser.json",
+      "mode": "Survival",
+      "kind": "water",
+      "passed": true,
+      "sha": "0f77e13c9bb6d2c7e21d6180a4cc11f1325e6aad401bf1dc75621d0013e487ea",
+      "canvasBackend": "CanvasKit CPU",
+      "performance": {
+        "seconds": 10.342,
+        "frames": 90,
+        "p95": 133.40000000000873,
+        "achievedSpeed": 0.5028040997872466
+      },
+      "errors": []
+    },
+    {
+      "artifact": "/var/tmp/roag-round7-implementation/cpu-release-browser/Survival-room-browser.json",
+      "mode": "Survival",
+      "kind": "room",
+      "passed": true,
+      "sha": "0f77e13c9bb6d2c7e21d6180a4cc11f1325e6aad401bf1dc75621d0013e487ea",
+      "canvasBackend": "CanvasKit CPU",
+      "performance": {
+        "seconds": 9.817,
+        "frames": 130,
+        "p95": 100,
+        "achievedSpeed": 0.7334216155650033
+      },
+      "errors": []
+    },
+    {
+      "artifact": "/var/tmp/roag-round7-implementation/cpu-no-gpu-journeys/Survival-journey-browser.json",
+      "mode": "Survival",
+      "kind": "journey",
+      "passed": true,
+      "sha": "0f77e13c9bb6d2c7e21d6180a4cc11f1325e6aad401bf1dc75621d0013e487ea",
+      "canvasBackend": "CanvasKit CPU, GPU disabled",
+      "performance": {
+        "seconds": 10.135,
+        "frames": 94,
+        "p95": 133.3000000000029,
+        "achievedSpeed": 0.5328071040948424
+      },
+      "errors": []
+    },
+    {
+      "artifact": "/var/tmp/roag-round7-implementation/cpu-no-gpu-creative/Creative-water-browser.json",
+      "mode": "Creative",
+      "kind": "water",
+      "passed": true,
+      "sha": "0f77e13c9bb6d2c7e21d6180a4cc11f1325e6aad401bf1dc75621d0013e487ea",
+      "canvasBackend": "CanvasKit CPU, GPU disabled",
+      "performance": {
+        "seconds": 10.348,
+        "frames": 97,
+        "p95": 133.39999999999418,
+        "achievedSpeed": 0.5411673753383526
+      },
+      "errors": []
+    },
+    {
+      "artifact": "/var/tmp/roag-round7-implementation/cpu-no-gpu-creative/Creative-room-browser.json",
+      "mode": "Creative",
+      "kind": "room",
+      "passed": true,
+      "sha": "0f77e13c9bb6d2c7e21d6180a4cc11f1325e6aad401bf1dc75621d0013e487ea",
+      "canvasBackend": "CanvasKit CPU, GPU disabled",
+      "performance": {
+        "seconds": 10.023,
+        "frames": 116,
+        "p95": 100,
+        "achievedSpeed": 0.6485084306097454
+      },
+      "errors": []
+    },
+    {
+      "artifact": "/var/tmp/roag-round7-implementation/cpu-no-gpu-journeys/Creative-journey-browser.json",
+      "mode": "Creative",
+      "kind": "journey",
+      "passed": true,
+      "sha": "0f77e13c9bb6d2c7e21d6180a4cc11f1325e6aad401bf1dc75621d0013e487ea",
+      "canvasBackend": "CanvasKit CPU, GPU disabled",
+      "performance": {
+        "seconds": 9.941,
+        "frames": 118,
+        "p95": 100,
+        "achievedSpeed": 0.668946786037774
+      },
+      "errors": []
+    }
+  ],
+  "performance": {
+    "bedDecisionReductionPercent": 17.1,
+    "emptyBedDecisionReductionPercent": 95.5,
+    "matchedBrowserCases": [
+      "local-Survival",
+      "local-Creative",
+      "regional-Creative"
+    ],
+    "afterOnlyDiagnostic": "/var/tmp/roag-round7-implementation/diagnostic-summary.json"
+  }
+}

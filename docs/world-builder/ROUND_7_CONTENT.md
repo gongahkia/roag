@@ -75,3 +75,35 @@ use their own commissioned layout rather than gaining overlapping study props.
 Three targeted tests pass in both modes with actual regional deliveries, native
 vehicle poses, zero-sum trade ledgers and exact save continuations. Full release,
 visual and performance verification is recorded separately when complete.
+
+## Final release verification
+
+All 93 approved crops are implemented; no approved Round 7 selections remain.
+There are 624 accepted selections across all seven rounds, 690 bound source crops
+and 606 native ordinary atlas crops. All **510 Flutter tests**, clean analysis,
+formatting, deterministic asset checks, native atlas checks and nine storage checks
+pass. Twenty-four full authoritative old replay checkpoints and twelve complete
+water-geometry benchmark checkpoints match byte for byte. Prior accepted exports,
+889 old source frame records, actor atlas and six README hashes are preserved.
+
+All six final-release browser workflows pass: waterworks, furnishing commissions
+and actual journey-earned journal reports in both Survival and Creative. Checks
+include real production/attendance/delivery, conservation ledgers, invalid/valid
+room edits, layout history, paid work held across broken connections, and exact
+reloads before/after further simulation. Native room/editor/waterworks/journal
+screenshots were inspected. Final release SHA:
+`0f77e13c9bb6d2c7e21d6180a4cc11f1325e6aad401bf1dc75621d0013e487ea`;
+Sudo is disabled. `evidence/round-07-complete.json` identifies every pass artifact.
+
+These final UI flows use explicit CPU CanvasKit test configuration; four also
+disable the GPU compositor. Normal packaged renderer configuration is unchanged.
+Five earlier cache-stage default-renderer cases pass, but software-WebGL crashes
+also occur in the old control and remain unresolved. The first CPU journey run
+with GPU compositing timed out; its saved checkpoint showed real delivery and
+reserved report work progressing. Both GPU-disabled journey retries completed.
+No model change was made to hide this renderer-dependent slowdown. Missing or
+failed normal/trace comparisons remain recorded in ROUND_7_PERFORMANCE.md.
+Hardware rendering, Safari/Firefox, touch and sustained human balance/playability
+remain unverified. No private save, push, deployment or unrelated unused sprite
+implementation was performed. The fresh **unapproved** 88-crop future proposal is
+in NEXT_THREE_CONTENT_TRANCHES_ROUND_8.md.

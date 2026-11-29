@@ -14,45 +14,30 @@ pass. Twelve complete geometry benchmark checkpoints also match before/after.
 Support-decision microbenchmark median improves 17.1% with beds and 95.5% without;
 this is not a whole-game FPS gain. See ROUND_7_CONTENT.md and ROUND_7_PERFORMANCE.md.
 
-**Verification remains in progress; do not claim this task complete yet.** Five
-new release browser cases pass at cache-stage SHA 5ae772264808751abe364c511c8f227c9c65fcd592e47ed2445624c55e0ea417.
-Creative journey reaches a written report but Chromium crashes on reload. An
-isolated retry also crashes. Crucially, the preserved pre-Round-7 release crashes
-in the normal small-world benchmark too. No matching coredump or kernel OOM
-entry was found using diagnose-crash; the cause is unverified. Shared T3 preview
-failed twice with “The browser is not producing screenshot frames”; its owned
-incognito tab/server were closed and tests use disposable Chromium contexts.
-No private saves/profile or system settings were read/changed.
+**Round 7 content verification is complete, with performance limits recorded.**
+All six final-build browser workflows pass in Survival/Creative using explicitly
+labelled CPU CanvasKit contexts (per-record compositor configuration). The normal
+Sudo-disabled packaged release SHA is
+0f77e13c9bb6d2c7e21d6180a4cc11f1325e6aad401bf1dc75621d0013e487ea.
+Five cache-stage default-renderer cases also pass, but Chromium software-WebGL
+crashes occur in the preserved old control too; cause unverified. No matching
+core/kernel OOM record was found. Three matched CPU macro pairs complete; regional
+Survival after and the before allocation/GC diagnostic remain unavailable. No
+general FPS, memory or throughput gain is established. See ROUND_7_CONTENT.md,
+ROUND_7_PERFORMANCE.md and evidence/round-07-complete.json for exact scope and
+failures. All content browser jobs are stopped. Raw artifacts remain in
+`/var/tmp/roag-round7-implementation`.
 
-Normal packaged release now has SHA
-0f77e13c9bb6d2c7e21d6180a4cc11f1325e6aad401bf1dc75621d0013e487ea,
-Sudo false. It includes visual polish (matching room-editor tint, readable journal
-icons and town names). Full final model/replay checks pass for this source. Its
-browser testing remains pending. Raw artifacts are in
-`/var/tmp/roag-round7-implementation`. `final-checks.exit` is 0.
-The original release is frozen in `before-release` (SHA 5a1fbad5...). Normal
-tranche samples before/water/rooms have different host load and are not evidence
-of a content-caused regression or gain.
-
-A controlled CanvasKit CPU comparison is running via
-`run-cpu-browser-work.py`, PID recorded in `cpu-browser-checks.pid`; progress and
-per-step outcomes are in `cpu-browser-checks.log/json/exit`. It runs four alternating
-before/after cases, two diagnostic trace/allocation cases, then all six new UI
-flows. Artifacts: `cpu-matched`, `cpu-diagnostics`, `cpu-release-browser`.
-The opt-in `SETTLEMENT_CPU_CANVAS=1` harness intercepts bootstrap configuration
-using the pinned SDK's canvasKitForceCpuOnly option. It does not change the normal
-packaged app. Results must be labelled CPU CanvasKit, separately from Vulkan
-SwiftShader. Both harness edits are currently uncommitted; check running jobs
-before restarting. Do not run heavy tests or other browsers during sampling.
-
-The old normal coordinator was stopped after its owned child finished; it is no
-longer needed. `final-browser` has the five passing cache-stage cases;
-`creative-journey-retry` retains the failing reload evidence. The harness now
-writes checkpoint JSON before reload, enabling exact failure reproduction.
-Finish these measurements, investigate any remaining failures, inspect final
-screenshots, write final evidence/reports and make atomic local commits. Preserve
-README hashes, old frame/source records, actor atlas and accepted exports. No
-push/deploy, destructive cleanup, private saves or Sudo work.
+The loading/checklist follow-up is now in progress in the worktree. It reuses the
+native terrain atlas in a full-screen DOM patchwork, keeps truthful terrain
+progress visible through boot/preparation, and lists all applicable land gates
+without changing purchase rules. The land dialog pauses simulation, so its new
+checklist has no polling timer. Do not build over the current packaged release
+until `/var/tmp/roag-loading/baseline.exit` confirms the queued opening profiles
+are finished; the coordinator first freezes it in `before-release`. New loading
+and land tests/source are uncommitted and not yet verified. A potential further
+optimisation is stopping hidden game rendering during preparation; measure the
+opening profile before changing engine lifecycle. No such change has been made.
 
 The additional unused-art audit is complete in commit 51e030f3: 6,370 unbound
 records, with an **unapproved 88-crop future proposal** (boundaries 28, restoration

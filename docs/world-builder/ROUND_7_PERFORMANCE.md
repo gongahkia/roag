@@ -58,7 +58,7 @@ was raised to 180 seconds without changing timed sampling windows. Unrelated
 shared-host CPU jobs remain a confounder. Never compare these CPU results with
 normal WebGL results as if only game code changed.
 
-Completed Creative pairs alternate before/after order. Map p95 improves in the
+Three completed pairs include both play modes; Creative pairs alternate before/after order. Map p95 improves in the
 local case but regresses in the regional case; room results are also mixed. There
 is **no established overall FPS, memory or simulation-throughput gain**. The
 local case has two discovered villages and two explored finds on one expanded
@@ -66,13 +66,18 @@ map; the regional case has two independently founded towns.
 
 | CPU CanvasKit case | Startup ms before → after | Map p95 ms | Paused room p95 ms | Running room p95 ms | Achieved 1× speed |
 |---|---:|---:|---:|---:|---:|
+| local Survival | 51401 → 51298 | 100.0 → 100.0 | 100.0 → 116.7 | 100.1 → 116.7 | .568 → .588 |
 | local Creative | 147384 → 79971 | 283.3 → 150.0 | 83.4 → 100.1 | 100.0 → 100.1 | .228 → .385 |
 | regional Creative | 94442 → 81037 | 133.3 → 150.1 | 116.6 → 100.0 | 166.7 → 100.1 | .462 → .400 |
 
 Raw summaries retain fixture/bundle hashes, pause/pan/drag/construction, storage,
 asset loads, founded-town switching, map/interior frames and heap samples in
 `/var/tmp/roag-round7-implementation/cpu-matched`. These are individual samples,
-not repeated confidence intervals. Startup includes future-terrain preparation.
+not repeated confidence intervals. The local Survival pair is in `cpu-retries`.
+Regional Survival has only a completed before sample; its after readiness attempt
+failed and no fourth matched pair is claimed. Startup includes future-terrain
+preparation. Exact Flutter widget-build time and Dart save-encoding attribution
+remain unmeasured; DOM/CDP metrics do not substitute for them.
 
 One **after-only** regional Creative trace/profile/allocation capture completed;
 the before diagnostic crashed, so matched allocation/GC claims are unavailable.
