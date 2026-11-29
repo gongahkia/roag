@@ -75,13 +75,14 @@ Gate records survive removal/Undo/relocation; only a present matching pier close
 its recorded approach. Hazard and gate closures are combined, so weather endings
 retain gates. Native sources alone create no new simulation graph or population.
 
-Five focused tests, clean analysis, all 36 byte-identical old replay files, atlas,
+Six focused tests, clean analysis, all 36 byte-identical old replay files, atlas,
 assets/storage checks and normal release build pass. Test setup initially omitted
 required gate approaches and rebuilt a road starting at its disconnected end;
 corrected fixtures exercise full valid construction. A nullable UI expression was
-corrected after analysis. One matched Creative macro and both-mode gate release
-flows are running against frozen `build/round8-gates`; inspect gates-verify-resume
-logs/PID rather than the stale first-attempt exit file.
+corrected after analysis. Both-mode release flows pass against the gate-stage and
+final releases. The additional history regression checks that restoring a closed
+gate leaves it open when a traveller already has a committed route through it.
+Wide-gate viewport culling includes the second native half.
 
 ## Three inhabited environments · 6/6 new bodies implemented
 
@@ -122,14 +123,72 @@ compiles/imports and the base-native-village codec/initial casting paths were
 corrected before this passing run. Some initial CLI calls used the wrong working
 directory; their corrected app-scoped commands pass.
 
-The normal release is frozen at `build/round8-frontiers`. Four matched macro cases
-and eight new-environment/ferry browser flows run serially via frontiers-verify.py
-(resumed PID in frontiers-verify-resume.pid). Their final acceptance and visual
-review remain pending. Do not rely on the stale first-attempt exit file.
+The pre-optimisation normal release is frozen at `build/round8-frontiers`. All
+four macro cases and eight new-environment/ferry browser flows pass on that build.
+The first Creative Emberlands pause timed out after its click had already taken
+effect; durable speed was checked before retrying. Remaining Creative flows pass
+serially after the harness resolves pending offers and checks saved pause state.
+Final release acceptance and measured optimisation are recorded below.
 
-## Remaining verification and performance work
+## Final content acceptance
 
-All **94/94** unique approved sources have implementation bindings; accepted total
-is **718** across eight rounds. Browser/visual validation, final measured render
-optimisation, after/before replay and preservation checks, and final documentation
-remain required. No README edits, private saves, push/deployment or Sudo changes.
+All **94/94** unique approved sources are implemented across the six authorised
+feature groups, with **718 accepted selections** across eight rounds. The final
+normal Sudo-disabled release is frozen at `apps/settlement/build/round8-final`:
+
+`6fbcc94951f0344c901515c73ade0cb4344bf00aaeab78f8e22dab81332bd182`
+
+- **553 full tests pass** (baseline 513), plus clean app analysis and formatting
+  of all 193 Dart files in lib/test/tool. One new craft test needed indentation
+  formatting; its eight focused regressions and the format check then pass.
+- All **36 old and 28 new complete replay checkpoints** match byte-for-byte.
+  The new set covers seven work/travel/content scenarios in both modes at
+  500 and 3,000 fixed ticks, including actual supplied work and island journeys.
+- All **694 native atlas crops**, deterministic asset generation and **nine
+  storage checks** pass. All 982 prior source-frame records are identical;
+  every old actor-atlas pixel row remains unchanged. Six README and seven prior
+  accepted-export hashes match their baseline. The enlarged actor PNG is
+  intentionally different as a whole because six rows of bodies append.
+- All **14 final-release browser workflows** pass in disposable CPU CanvasKit
+  contexts: crafts, conservation, gates and four native-environment/ferry cases
+  in each of Survival and Creative. They exercise actual work/delivery,
+  proposals, furnishing placement/Undo/Redo, gate controls, native identities,
+  new-world creation/loading and exact canonical reloads. No page/asset errors
+  are recorded. No private profile or player save was used.
+- Visual review of final-release screenshots covers native furnishings, the
+  conservation checklist/survey, wide-gate state, new-world patchwork, the three
+  terrain palettes, native homes/actors, surface work and a ferry at sea. No
+  visible text overflow or native-scale regression was found at 1320×940.
+
+The source audit now reports **784 bound crops**, eight exact-pixel duplicates,
+50 matching silhouettes and **6,273 unbound occupied records**. That remaining
+catalogue is available for selection, not an approved implementation backlog.
+
+The model suite also generates a Sunlands stress fixture through normal paid/free
+construction with **96 actual arrived residents** and 80 additional workplaces;
+actual work and canonical reload pass. It is an authored benchmark, not a balanced
+starter world. Matched release measurements and the retained render optimisation
+are recorded in [ROUND_8_PERFORMANCE.md](ROUND_8_PERFORMANCE.md).
+
+Reproduction from `apps/settlement`, using the pinned SDK and writable TMPDIR:
+
+```sh
+flutter analyze --no-pub
+dart format --output=none --set-exit-if-changed lib test tool
+flutter test --no-pub --concurrency=2 --reporter expanded
+python3 -B tool/assets.py --check
+python3 -B tool/runtime_atlas_test.py
+node tool/storage_codec_test.cjs
+ROUND8_OUT=/absolute/disposable/output flutter test --no-pub tool/round8_fixtures.dart
+SETTLEMENT_SUDO=false bash tool/release.sh /roag/settlement/
+```
+
+The committed `round8*_browser.cjs` harnesses require ROUND8_OUT, SETTLEMENT_URL,
+SETTLEMENT_BUILD_DIR and the local Playwright NODE_PATH; serve the frozen release
+with `tool/serve.py`. `round8_content_replay.dart` takes the same fixtures plus
+ROUND8_REPLAY_OUT. `round8_performance_fixtures.dart` writes the stress fixture
+under ROUND8_PERF_OUT. Raw baseline/final fixtures, hashes, logs, complete saves,
+replays and screenshots remain in `/var/tmp/roag-round8`.
+
+Hardware GPU, other browser engines, touch and human pacing/balance are unverified.
+No README edits, private-save writes, push/deployment or Sudo changes were made.
