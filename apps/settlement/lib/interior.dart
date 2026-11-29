@@ -3,6 +3,7 @@ import 'mine_art.dart';
 import 'climate.dart';
 import 'colony.dart';
 import 'model.dart';
+import 'room_layout.dart';
 import 'resident_presentation.dart';
 import 'residents.dart';
 
@@ -54,6 +55,7 @@ class InteriorTarget {
     Place.tailor,
     Place.wardrobe,
     Place.washPlace,
+    Place.hall,
   };
   Cell? location(Colony colony) => switch (kind) {
     InteriorKind.house => colony.world.cottages[id],
@@ -196,6 +198,9 @@ class InteriorPlan {
   final Place? place;
   final Season season;
   final bool celebrating;
+  final RoomFurnishings? furnishings;
+  final String? owner;
+  final int roomRevision;
   const InteriorPlan(
     this.kind, {
     this.variant = 0,
@@ -203,30 +208,38 @@ class InteriorPlan {
     this.place,
     this.season = Season.summer,
     this.celebrating = false,
+    this.furnishings,
+    this.owner,
+    this.roomRevision = 0,
   });
-  factory InteriorPlan.forTarget(InteriorTarget target, Colony colony) =>
-      InteriorPlan(
-        target.kind,
-        variant:
-            Appearance.identityHash('${colony.world.seed}:${target.id}:room') %
-            houseLayouts.length,
-        place: colony.kind(target.id),
-        serviceStock: colony.servicePortions?.call(target.id) ?? 0,
-        season: colony.season,
-        celebrating:
-            colony.kind(target.id) == Place.festivalGarden &&
-            colony.event?.green == target.id &&
-            colony.event?.state == 'active' &&
-            target
-                .attendees(colony)
-                .any((p) => p.activity == Activity.gathering),
-      );
+  factory InteriorPlan.forTarget(
+    InteriorTarget target,
+    Colony colony, {
+    bool defaults = false,
+  }) => InteriorPlan(
+    target.kind,
+    furnishings: defaults ? null : colony.rooms,
+    owner: target.id,
+    roomRevision: defaults ? 0 : colony.rooms?.revision ?? 0,
+    variant:
+        Appearance.identityHash('${colony.world.seed}:${target.id}:room') %
+        houseLayouts.length,
+    place: colony.kind(target.id),
+    serviceStock: colony.servicePortions?.call(target.id) ?? 0,
+    season: colony.season,
+    celebrating:
+        colony.kind(target.id) == Place.festivalGarden &&
+        colony.event?.green == target.id &&
+        colony.event?.state == 'active' &&
+        target.attendees(colony).any((p) => p.activity == Activity.gathering),
+  );
   bool get ship =>
       kind == InteriorKind.shipDeck || kind == InteriorKind.ferryDeck;
   int get width => ship ? 9 : 11;
   int get height => ship ? 15 : 9;
   static final sprites = {
     ...MineArt.sprites,
+    ...RoomArt.sprites,
     'interior-floor',
     'interior-wall',
     'interior-window',
@@ -790,7 +803,24 @@ class InteriorPlan {
     'festival-r27-c032' => season == Season.winter,
     _ => true,
   };
-  List<InteriorObject> get objects => switch (kind) {
+  String? finish(String type) =>
+      owner == null ? null : furnishings?.finish(owner!, type);
+  List<InteriorObject> get objects {
+    final layout = furnishings?.layouts[owner];
+    if (layout == null) return defaultObjects;
+    return [
+      if (!layout.empty) ...defaultObjects,
+      for (final e in layout.items.entries)
+        for (final p in RoomArt.byId[furnishings!.order(e.key)!.kind]!.pieces)
+          InteriorObject(
+            p.$1,
+            RoomArt.byId[furnishings!.order(e.key)!.kind]!.label,
+            Cell(e.value.x + p.$2.x, e.value.y + p.$2.y),
+          ),
+    ];
+  }
+
+  List<InteriorObject> get defaultObjects => switch (kind) {
     InteriorKind.house => houseLayouts[variant % houseLayouts.length],
     InteriorKind.shipDeck => deckObjects,
     InteriorKind.ferryDeck => ferryObjects,

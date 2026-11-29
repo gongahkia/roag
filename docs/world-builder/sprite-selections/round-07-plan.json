@@ -1,8 +1,8 @@
 {
   "round": 7,
   "approved": 93,
-  "implemented": 30,
-  "pending": 63,
+  "implemented": 70,
+  "pending": 23,
   "approval": "Owner approved all 93 candidates on 29 November 2026.",
   "sprites": [
     {
@@ -616,13 +616,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "wall / brick; index=0",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "986b691203d70c67a4996b77e9b9a41bba42c873eed22877a5824990b73bd64c",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r03-c000"
     },
     {
       "id": "urizen-onebit-r03-c001",
@@ -635,13 +636,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "wall / brick; index=1",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "6381cde6049c1e15558adcf83a4445928bb562444564e089dc9662d89c18ce8c",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r03-c001"
     },
     {
       "id": "urizen-onebit-r03-c002",
@@ -654,13 +656,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "wall / brick; index=2",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "5c6ac6de77a4a76e779552f1569ba92491ef842e9f860d1ecc1cac5b377437e8",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r03-c002"
     },
     {
       "id": "urizen-onebit-r03-c003",
@@ -673,13 +676,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "wall / brick / window; index=0",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "95bf5bd81881eebf50b89b9876a7eb5a82b65d650f8f2947b887c5d9b9416307",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r03-c003"
     },
     {
       "id": "urizen-onebit-r03-c004",
@@ -692,13 +696,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "wall / brick / window; index=1",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "07f894f80044482aafb4fccb893aa2770fa7ce7f6376977ab9f58e5616a3c190",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r03-c004"
     },
     {
       "id": "urizen-onebit-r03-c005",
@@ -711,13 +716,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "wall / brick / fortified",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "f27ae7594d7ef0ddcad19fb8d074d935dbb22cb824db8b893f775fcb57bd4a91",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r03-c005"
     },
     {
       "id": "urizen-onebit-r03-c006",
@@ -730,13 +736,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "wall / brick / crumbled",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "77b984f0d5f756ef3d970b1e1d28f57676eb0a14fc57e1c9b831fa4966f5b5de",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r03-c006"
     },
     {
       "id": "urizen-onebit-r03-c016",
@@ -749,13 +756,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "Arched masonry opening 1",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "38cae31677f6cb3267693940d4dc3521d6aadfc3088ccabb2e6427abd3d97ff5",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r03-c016"
     },
     {
       "id": "urizen-onebit-r03-c017",
@@ -768,13 +776,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "Arched masonry opening 2",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "938d227ddb1af9281c5c46664868e771677ed1a4ca76ff4e3081f77c1b2f73ec",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r03-c017"
     },
     {
       "id": "urizen-onebit-r03-c018",
@@ -787,13 +796,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "Arched masonry opening 3",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "1501e82fa27e21952cad0d83167d57657ee7cd17562a4f7a1efb0a5592720019",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r03-c018"
     },
     {
       "id": "urizen-onebit-r04-c001",
@@ -806,13 +816,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "wall / plank / left",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "cb3cb5450f605d19c1c074b7e65b9d548b1bedc441d10fd1923bffe40788ab34",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r04-c001"
     },
     {
       "id": "urizen-onebit-r04-c002",
@@ -825,13 +836,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "wall / plank",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "c03302f8f2dafa8ce7ca40895d7c6ba9762e8b0622827fd701b3ce975e85f92f",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r04-c002"
     },
     {
       "id": "urizen-onebit-r04-c003",
@@ -844,13 +856,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "Timber window frame 1",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "fa6fae24d7ea7541629e9fdb415ab5273a6dec582326c7325cfe327f88aa084c",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r04-c003"
     },
     {
       "id": "urizen-onebit-r04-c008",
@@ -863,13 +876,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "Timber window frame 2",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "fd26b70a91667add1daf54a5f043621cd7904896b20cff78a4be1709f0665017",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r04-c008"
     },
     {
       "id": "urizen-onebit-r04-c009",
@@ -882,13 +896,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "Timber window frame 3",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "bc3142e716e5d10b1ba31ebc055ceaae0c3c94909804ed935394dd69f18aea4b",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r04-c009"
     },
     {
       "id": "urizen-onebit-r04-c013",
@@ -901,13 +916,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "Timber window frame 4",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "48dad1633d39307c534504c952c19eebd8a253f8cc9d2bcb4ae24a31767c82bc",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r04-c013"
     },
     {
       "id": "urizen-onebit-r04-c014",
@@ -920,13 +936,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "Timber window frame 5",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "be044ac837ba2f513f79b75ac33d9964fffafd0b60dfa31ebbc6522955df6717",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r04-c014"
     },
     {
       "id": "urizen-onebit-r04-c015",
@@ -939,13 +956,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "Timber window frame 6",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "f049401deb583317be613f5f6fe8dd2888005eea6090c80602c881ab1afc887b",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r04-c015"
     },
     {
       "id": "urizen-onebit-r01-c000",
@@ -958,13 +976,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "door / open",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "5ae6b7b1a30d8471a689b9f85a672787cf4bfc480ede68e5f10b5d921d10bc0f",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r01-c000"
     },
     {
       "id": "urizen-onebit-r01-c001",
@@ -977,13 +996,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "door / open / empty",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "d04470827b059aed62a2445e23b6d241cf2e9552360c926a4a103459e40b1a05",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r01-c001"
     },
     {
       "id": "urizen-onebit-r01-c004",
@@ -996,13 +1016,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "door / closed",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "81335ca25359ae14ad5864d01df1d7f4109f74668dae5bce1bdaeeaaaf166a1c",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r01-c004"
     },
     {
       "id": "urizen-onebit-r01-c005",
@@ -1015,13 +1036,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "door / closed / window",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "a003fdcd8976e61896c4a7dfdc1a6a1c5f358c2af8d8038ecdb9d28962e06079",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r01-c005"
     },
     {
       "id": "urizen-onebit-r05-c008",
@@ -1034,13 +1056,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "floor / parquet",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "917948d945f3d2e08caff5981559ad7461c9ad431a8c4fdc843943732ca6796e",
-      "contentRole": "architecture-variant"
+      "contentRole": "architecture-variant",
+      "runtime": "home-r05-c008"
     },
     {
       "id": "urizen-onebit-r35-c000",
@@ -1053,13 +1076,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "furniture / longtable; orientation=L",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "031973fa3142a625e36920328827439cd80f9bb544babf0f3461d2b74af3d7a7",
-      "contentRole": "modular-table"
+      "contentRole": "modular-table",
+      "runtime": "home-r35-c000"
     },
     {
       "id": "urizen-onebit-r35-c001",
@@ -1072,13 +1096,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "furniture / longtable; orientation=H",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "37dcef28e5a5f877bb9ce5c1efee63faa15f09e89bd40e29d61c56910d0d8d8f",
-      "contentRole": "modular-table"
+      "contentRole": "modular-table",
+      "runtime": "home-r35-c001"
     },
     {
       "id": "urizen-onebit-r35-c002",
@@ -1091,13 +1116,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "furniture / longtable; orientation=R",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "cd5ec75f72c32dece824d5df6ab9007e0499029b36770a1b111010714258f35c",
-      "contentRole": "modular-table"
+      "contentRole": "modular-table",
+      "runtime": "home-r35-c002"
     },
     {
       "id": "urizen-onebit-r35-c003",
@@ -1110,13 +1136,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "furniture / longtable / showcase; orientation=L",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "7ecb02c78d0bbc9ad4c3bf1665b014d8a9334a620b7eab7cc1d2e07bcde5459b",
-      "contentRole": "modular-table"
+      "contentRole": "modular-table",
+      "runtime": "home-r35-c003"
     },
     {
       "id": "urizen-onebit-r35-c004",
@@ -1129,13 +1156,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "furniture / longtable / showcase; orientation=H",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "aa7a943b17126211edf641bb4c24918294fa2f8975f5b0d6351e67fd0548a0c8",
-      "contentRole": "modular-table"
+      "contentRole": "modular-table",
+      "runtime": "home-r35-c004"
     },
     {
       "id": "urizen-onebit-r35-c007",
@@ -1148,13 +1176,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "furniture / longtable / showcase; orientation=R",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "e668cab1cb679faffff2f43898d8443918b8a30f5a8190aa66b7fed8905976da",
-      "contentRole": "modular-table"
+      "contentRole": "modular-table",
+      "runtime": "home-r35-c007"
     },
     {
       "id": "urizen-onebit-r35-c008",
@@ -1167,13 +1196,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "furniture / longtable; orientation=RD",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "e2ce8c185690bec44a442f764b78a7d89b2dd452189151fd5810a4f99b1c4d3c",
-      "contentRole": "modular-table"
+      "contentRole": "modular-table",
+      "runtime": "home-r35-c008"
     },
     {
       "id": "urizen-onebit-r35-c009",
@@ -1186,13 +1216,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "furniture / longtable; orientation=DL",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "d8d0b58510cb353dffaf16ddde9125ec073bb88278092e666d18f75cb6d358d1",
-      "contentRole": "modular-table"
+      "contentRole": "modular-table",
+      "runtime": "home-r35-c009"
     },
     {
       "id": "urizen-onebit-r35-c010",
@@ -1205,13 +1236,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "furniture / longtable; orientation=D; index=0",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "cc9c756f05eb59daf17ea9131124f2e1d0535c05cf970fc1a3cbe982111e101c",
-      "contentRole": "modular-table"
+      "contentRole": "modular-table",
+      "runtime": "home-r35-c010"
     },
     {
       "id": "urizen-onebit-r35-c011",
@@ -1224,13 +1256,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "furniture / longtable; orientation=D; index=1",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "2be16091658248191804e638e03b20f821212f6334fe5278b6f2f3e3b6c20657",
-      "contentRole": "modular-table"
+      "contentRole": "modular-table",
+      "runtime": "home-r35-c011"
     },
     {
       "id": "urizen-onebit-r35-c012",
@@ -1243,13 +1276,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "furniture / longtable; orientation=UR",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "c0ec2a5f1bba7c71ea4bed05d855e605f3849521b674f5bc0b32305d20487487",
-      "contentRole": "modular-table"
+      "contentRole": "modular-table",
+      "runtime": "home-r35-c012"
     },
     {
       "id": "urizen-onebit-r35-c013",
@@ -1262,13 +1296,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "furniture / longtable; orientation=UL",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "2e10f0a4365aab75cc082ff9e6454b9b068d4e913be3f6b0f1c4dc350205a76c",
-      "contentRole": "modular-table"
+      "contentRole": "modular-table",
+      "runtime": "home-r35-c013"
     },
     {
       "id": "urizen-onebit-r35-c014",
@@ -1281,13 +1316,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "furniture / longtable; orientation=V",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "6194e02d22b8faa43bc353fecaf05d051af40a73572a7cb527a3a606c4e84e8d",
-      "contentRole": "modular-table"
+      "contentRole": "modular-table",
+      "runtime": "home-r35-c014"
     },
     {
       "id": "urizen-onebit-r35-c017",
@@ -1300,13 +1336,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "fragment",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "Small wooden table 1",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "70a92a10a16a09694071b0be44e8b2cea268aadf96a617a9d9d8eadfbeaf79fc",
-      "contentRole": "modular-table"
+      "contentRole": "modular-table",
+      "runtime": "home-r35-c017"
     },
     {
       "id": "urizen-onebit-r35-c019",
@@ -1319,13 +1356,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "fragment",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "Small wooden table 2",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "c64e1fdced1d3da36007826602d8aa1021bc265eea26a97f91e5ce57d67181f0",
-      "contentRole": "modular-table"
+      "contentRole": "modular-table",
+      "runtime": "home-r35-c019"
     },
     {
       "id": "urizen-onebit-r35-c020",
@@ -1338,13 +1376,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "fragment",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "Timber slab / tabletop candidate",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "e9cb4bf61f3119c38dcc2e4340966ae7ac390cbab0b602264584957c73bd4953",
-      "contentRole": "modular-table"
+      "contentRole": "modular-table",
+      "runtime": "home-r35-c020"
     },
     {
       "id": "urizen-onebit-r36-c018",
@@ -1357,13 +1396,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Adaptable homes and community rooms",
       "displayName": "Tall-backed furnishing candidate",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "d678f3384fd35bec905a3084961bb53ca69f757b2deea795b722a27a19540c72",
-      "contentRole": "furniture"
+      "contentRole": "furniture",
+      "runtime": "home-r36-c018"
     },
     {
       "id": "urizen-onebit-r29-c031",

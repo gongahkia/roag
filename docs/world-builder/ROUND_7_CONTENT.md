@@ -25,3 +25,28 @@ byte-identical. The first Creative visit completed at 186.75 seconds; the initia
 175-second fixture bound was too short. A failed command named a nonexistent
 `industry_test.dart`; the corrected run uses the real `food_services_test.dart`.
 Release browser and final preservation checks remain pending.
+
+## Adaptable rooms and furnishing commissions · 40/40
+
+Seven wall treatments, eight window treatments, seven door/opening treatments and
+parquet are commissioned finishes. Seventeen table/furnishing crops form explicit
+native assemblies or single-cell furniture. Homes, Inns, Community Halls, Kitchens,
+Reading Rooms, Archives and Carpenters support editing. Existing unedited room
+layouts and resident art remain unchanged. Weathered masonry is a deliberate
+finish choice, rather than a simulated collapse.
+
+Every commission consumes one Material and one Ware when actual Carpenter work
+starts, then requires twelve productive seconds. The separate furnishing counter
+never advances housing IDs. Completed pieces belong to the commissioned room.
+Placement/moves/removal protect native bounds, resident slots and the doorway;
+finishes apply to fixed room surfaces. An explicit empty-layout option replaces
+default presentation without creating inventory or resale proceeds. No decorative
+item mints income or stacks a mood reward.
+
+Optional versioned records preserve paid work, inventory, layouts and bounded
+layout-only Undo/Redo. Construction changes never refund commissions; broken roads
+hold work. Four model tests cover all forty source crops, partial reservations,
+input conservation, both modes, exact reload/continuation, layout histories,
+identity preservation and invalid/cross-room placement. The cut/resume test first
+forgot that its helper pauses simulation; explicitly resuming resolves that test
+setup error. Eight previous replay checkpoints remain byte-identical.

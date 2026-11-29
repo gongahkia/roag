@@ -2636,6 +2636,10 @@ class _LandscapePageState extends State<LandscapePage> {
                               colony: colony,
                               art: game.art,
                               onExit: closeInterior,
+                              onChanged: () {
+                                setState(() {});
+                                save();
+                              },
                               onLocateResident: () {
                                 final target = interior!;
                                 final resident = target.occupant(colony);

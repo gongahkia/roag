@@ -4,6 +4,8 @@ import 'dart:math' as math;
 import 'climate.dart';
 import 'colony.dart';
 import 'model.dart';
+import 'room_layout.dart';
+import 'interior.dart';
 import 'parcel_fields.dart';
 import 'prepared_terrain.dart';
 import 'region_geometry.dart';
@@ -55,6 +57,7 @@ class RegionalTown {
   final Map<TradeGood, double> productionProgress = {
     for (final g in TradeGood.values) g: 0,
   };
+  final RoomFurnishings rooms = RoomFurnishings();
   final Waterworks water = Waterworks();
   final TownIndustry industry = TownIndustry();
   final MineLogistics mine = MineLogistics();
@@ -117,6 +120,11 @@ class RegionalTown {
     'productionProgress': {
       for (final g in TradeGood.values) g.name: productionProgress[g],
     },
+    if (rooms.orders.isNotEmpty ||
+        rooms.layouts.isNotEmpty ||
+        rooms.undoStack.isNotEmpty ||
+        rooms.redoStack.isNotEmpty)
+      'rooms': rooms.toJson(),
     if (water.credits.isNotEmpty) 'water': water.toJson(),
     if (industry.batches.isNotEmpty) 'industry': industry.toJson(),
     if (mine.loads.isNotEmpty) 'mine': mine.toJson(),
@@ -280,12 +288,34 @@ class SettlementRegion {
     };
     town.colony.onFreightServed = _freightServed;
     town.colony.onFreightExit = _freightExit;
-    town.colony.industryAvailable = (id, kind) => kind == Place.mineDepot
+    town.colony.rooms = town.rooms;
+    town.rooms.defaultCells = (id) => InteriorPlan.forTarget(
+      InteriorTarget(
+        id.startsWith('home-') ? InteriorKind.house : InteriorKind.building,
+        id,
+      ),
+      town.colony,
+      defaults: true,
+    ).objects.map((o) => o.cell).toList();
+    town.colony.industryAvailable = (id, kind) => kind == Place.carpenter
+        ? town.rooms.pending == null ||
+              town.rooms.budget(
+                    town.stock[TradeGood.materials]! > 0 &&
+                        town.stock[TradeGood.wares]! > 0,
+                  ) >
+                  0
+        : kind == Place.mineDepot
         ? town.mine.depotWork(town, id)
         : kind == Place.mineralWorks
         ? (!town.mine.enabled(town) || town.mine.budget(town, id) > 0)
         : town.industry.available(town, id, kind);
-    town.colony.industryBudget = (id, kind) => kind == Place.washPlace
+    town.colony.industryBudget = (id, kind) =>
+        kind == Place.carpenter && town.rooms.pending != null
+        ? town.rooms.budget(
+            town.stock[TradeGood.materials]! > 0 &&
+                town.stock[TradeGood.wares]! > 0,
+          )
+        : kind == Place.washPlace
         ? math.min(
             town.industry.budget(town, id, kind),
             town.water.budget(town, id),
@@ -315,6 +345,18 @@ class SettlementRegion {
         ? 'Mine loads created: ${town.mine.loads.values.fold<int>(0, (n, b) => n + b.created)} · delivered: ${town.mine.loads.values.fold<int>(0, (n, b) => n + b.delivered)}. Materials in storage: ${town.stock[TradeGood.materials]}/24. Connected tracks and a present loader are required. Broken connections retain their loads.\n'
         : town.industry.describe(town, id);
     town.colony.onProductiveWork = (id, kind, seconds) {
+      if (kind == Place.carpenter && town.rooms.pending != null) {
+        town.rooms.work(seconds, () {
+          if (town.stock[TradeGood.materials]! <= 0 ||
+              town.stock[TradeGood.wares]! <= 0) {
+            throw StateError('Missing furnishing inputs.');
+          }
+          for (final g in [TradeGood.materials, TradeGood.wares]) {
+            town.stock[g] = town.stock[g]! - 1;
+          }
+        });
+        return;
+      }
       if (kind == Place.mineralWorks && town.mine.enabled(town)) {
         town.mine.work(town, id, seconds);
         return;
@@ -682,6 +724,22 @@ class SettlementRegion {
       }
       if (value.containsKey('industry')) {
         town.industry.restore(value['industry'], town);
+      }
+      town.rooms.defaultCells = (id) => InteriorPlan.forTarget(
+        InteriorTarget(
+          id.startsWith('home-') ? InteriorKind.house : InteriorKind.building,
+          id,
+        ),
+        town.colony,
+        defaults: true,
+      ).objects.map((o) => o.cell).toList();
+      if (value.containsKey('rooms')) {
+        town.rooms.restore(
+          value['rooms'],
+          town.colony.world,
+          town.produced[TradeGood.materials]!,
+          town.produced[TradeGood.wares]!,
+        );
       }
       if (value.containsKey('water')) town.water.restore(value['water'], town);
       if (value.containsKey('mine')) town.mine.restore(value['mine'], town);

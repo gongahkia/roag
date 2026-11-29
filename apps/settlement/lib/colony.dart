@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import 'appearance.dart';
 
 import 'model.dart';
+import 'room_layout.dart';
 import 'reasons.dart';
 import 'residents.dart';
 import 'rules.dart';
@@ -84,6 +85,7 @@ class Colony extends Residents {
   double get societyOutput => society.output(societyMechanics?.call() ?? false);
   void Function(String building, Place kind, double effectiveSeconds)?
   onProductiveWork;
+  RoomFurnishings? rooms;
   bool Function(String id, Place kind)? industryAvailable;
   double Function(String id, Place kind)? industryBudget;
   int Function(String id)? servicePortions;
@@ -812,6 +814,7 @@ class Colony extends Residents {
     Place.tailor ||
     Place.alchemist ||
     Place.jeweller => industryAvailable?.call(id!, kind(id)!) ?? false,
+    Place.carpenter => industryAvailable?.call(id!, Place.carpenter) ?? true,
     Place.mineDepot => industryAvailable?.call(id!, Place.mineDepot) ?? false,
     Place.mineralWorks =>
       (industryAvailable?.call(id!, Place.mineralWorks) ?? true) &&

@@ -11,6 +11,8 @@ import 'interior.dart';
 import 'mine_art.dart';
 import 'housing_appearance.dart';
 import 'model.dart';
+import 'room_layout.dart';
+import 'room_editor.dart';
 import 'residents.dart';
 
 class InteriorView extends StatelessWidget {
@@ -18,6 +20,7 @@ class InteriorView extends StatelessWidget {
   final Colony colony;
   final Map<String, Sprite> art;
   final VoidCallback onExit;
+  final VoidCallback? onChanged;
   final VoidCallback? onLocateResident;
   final void Function(int) onSpeed;
   const InteriorView({
@@ -26,6 +29,7 @@ class InteriorView extends StatelessWidget {
     required this.colony,
     required this.art,
     required this.onExit,
+    this.onChanged,
     this.onLocateResident,
     required this.onSpeed,
   });
@@ -165,6 +169,20 @@ class InteriorView extends StatelessWidget {
                       ),
                   ],
                 ),
+              ),
+            if (colony.rooms != null &&
+                RoomArt.editable(colony.world, target.id))
+              TextButton(
+                onPressed: () => showDialog<void>(
+                  context: context,
+                  builder: (_) => RoomEditor(
+                    colony: colony,
+                    target: target,
+                    art: art,
+                    onChanged: onChanged ?? () {},
+                  ),
+                ),
+                child: const Text('Furnish room'),
               ),
             if (building)
               Padding(
@@ -358,7 +376,7 @@ class InteriorPainter extends CustomPainter {
           canvas,
           [Place.mineralWorks, Place.mineDepot].contains(plan.place)
               ? MineArt.floor(cell)
-              : 'interior-floor',
+              : plan.finish('floor') ?? 'interior-floor',
           cell,
           const Color(0xff65523c),
         );
@@ -367,15 +385,15 @@ class InteriorPainter extends CustomPainter {
           final window = house && y == 0 && (x == 2 || x == 8);
           final door = house && x == plan.width ~/ 2 && y == plan.height - 1;
           final sprite = window
-              ? 'interior-window'
+              ? plan.finish('window') ?? 'interior-window'
               : door
               ? (plan.place == Place.mineDepot
                     ? MineArt.crop(1, 54)
-                    : 'interior-door')
+                    : plan.finish('door') ?? 'interior-door')
               : house
               ? ([Place.mineralWorks, Place.mineDepot].contains(plan.place)
                     ? MineArt.wall(cell)
-                    : 'interior-wall')
+                    : plan.finish('wall') ?? 'interior-wall')
               : 'yard-fence';
           final tint = window
               ? const Color(0xffa7bfc0)
@@ -406,6 +424,8 @@ class InteriorPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant InteriorPainter old) =>
+      old.plan.roomRevision != plan.roomRevision ||
+      old.plan.owner != plan.owner ||
       old.plan.kind != plan.kind ||
       old.plan.variant != plan.variant ||
       old.plan.place != plan.place ||
