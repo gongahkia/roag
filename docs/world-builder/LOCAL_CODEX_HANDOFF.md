@@ -5,16 +5,29 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
-**Latest owner direction:** prioritise new environments and inhabitants over the
-construction-led Round 8 proposal. That earlier 88-crop set is deferred, not an
-approved next implementation batch. The new proposal is Sunlands/oasis peoples,
-Emberlands/ash peoples and Tidal Isles/coastal peoples. See
-NEW_ENVIRONMENTS_AND_INHABITANTS.md and
-sprite-selections/environment-inhabitants-concepts.json. Six unused neutral body
-candidates are verified, with explicitly authored working names. The plan reuses
-integrated terrain art and calls for actual new geography/local rules/communities;
-it does not pretend unused crop count limits possible new environments. This is
-a direction/concept pass; no new biomes or peoples have been implemented yet.
+**Active assignment: combined Round 8 implementation.** The owner now requests all
+six groups: Working Frontiers, Regional Craft Commissions, Layered Ruins and
+Remembrance, Sunlands/oasis peoples, Emberlands/ash peoples and Tidal Isles/coastal
+peoples, procedurally integrated with atomic local commits. The source manifests
+contain 88 earlier crops plus six new neutral bodies, **94 unique IDs**. The user
+referred to another 88/94 set; the count mismatch was explained and the six-group
+scope confirmed. No second 88-ID environment shortlist exists. Track source IDs
+accurately; do not count the first 88 twice. round-08.json records the combined
+selection; round-08-plan.json tracks pending work. No runtime implementation is
+complete yet.
+
+Baseline coordinator `/var/tmp/roag-round8/baseline.py` is running; check its PID,
+logs and exit files before restarting. The normal c0d0136b release is frozen in
+`before-release`. Fresh complete old/Round 7 replays precede matched four-case CPU
+CanvasKit browser baselines with GPU disabled. Wait for `baseline-models-ready`
+before changing model sources; avoid owned builds/tests during browser samples.
+The matrix distinguishes two local discovered villages on one map from two
+separately founded regional towns. Baseline full suite is expected to be 513 tests;
+report actual results. The new round8_legacy.dart captures twelve complete Round 7
+water/furnishing/journey checkpoints at 800/4000 ticks. Older replay tools remain.
+Preservation snapshots retain README/export/actor hashes and the pre-change source
+manifest. No private saves, README edits, push/deploy or Sudo changes.
+
 
 
 Round 7: **93/93 approved sprites implemented**, bringing accepted selections to

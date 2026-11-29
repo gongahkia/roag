@@ -430,11 +430,13 @@ async function run(browser, name) {
 async function main() {
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_BIN || '/usr/bin/chromium',
-    headless: true, args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+    headless: true, args: ['--no-sandbox', ...(process.env.SETTLEMENT_CPU_NO_GPU === '1'
+      ? ['--disable-gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'])] });
   try {
     const cdp = await browser.newBrowserCDPSession();
     const gpu = (await cdp.send('SystemInfo.getInfo')).gpu;
-    const result = { browser: browser.version(), viewport, canvasBackend:process.env.SETTLEMENT_CPU_CANVAS==='1'?'CanvasKit CPU':'CanvasKit WebGL', diagnostic: diagnostic ?? null,
+    const result = { browser: browser.version(), viewport, canvasBackend:process.env.SETTLEMENT_CPU_CANVAS==='1'?'CanvasKit CPU':'CanvasKit WebGL',
+      gpuCompositor: process.env.SETTLEMENT_CPU_NO_GPU === '1' ? 'disabled' : 'SwiftShader', diagnostic: diagnostic ?? null,
       pauseMethod: process.env.SETTLEMENT_PAUSE_KEY ? 'keyboard Enter' : 'pointer click',
       profileScope: process.env.SETTLEMENT_PROFILE_RUNNING_ONLY ? 'paused and 1x' : 'all phases',
       hostLoad: require('node:os').loadavg(), measuredAt: new Date().toISOString(),
