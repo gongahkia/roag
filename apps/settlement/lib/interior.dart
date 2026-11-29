@@ -53,6 +53,7 @@ class InteriorTarget {
     Place.mineDepot,
     Place.tailor,
     Place.wardrobe,
+    Place.washPlace,
   };
   Cell? location(Colony colony) => switch (kind) {
     InteriorKind.house => colony.world.cottages[id],
@@ -312,6 +313,10 @@ class InteriorPlan {
       InteriorObject('textile-r26-c019', 'Garment display 14', Cell(5, 2)),
       InteriorObject('textile-r26-c020', 'Garment display 15', Cell(6, 2)),
       InteriorObject('textile-r27-c000', 'Garment display 16', Cell(7, 2)),
+    ],
+    Place.washPlace: [
+      InteriorObject('water-r32-c007', 'Prepared communal wash', Cell(3, 2)),
+      InteriorObject('water-r32-c006', 'Water vessel', Cell(7, 2)),
     ],
     Place.wardrobe: [
       InteriorObject('textile-r27-c001', 'Garment display 1', Cell(1, 1)),

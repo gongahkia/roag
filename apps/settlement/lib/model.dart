@@ -97,7 +97,11 @@ enum Tool {
   mineTrack,
   mineDepot,
   tailor,
-  wardrobe;
+  wardrobe,
+  cultivatedBed,
+  trough,
+  cistern,
+  washPlace;
 
   String get label => switch (this) {
     mineTrack => 'Mine Track',
@@ -188,6 +192,10 @@ enum Tool {
     mineDepot => 'Mine Depot',
     tailor => 'Tailor',
     wardrobe => 'Wardrobe',
+    cultivatedBed => 'Cultivated Bed',
+    trough => 'Straight Trough',
+    cistern => 'Cistern',
+    washPlace => 'Wash Place',
     jeweller => 'Jeweller',
     foodStall => 'Food Stall',
     festivalGarden => 'Festival Garden',
@@ -233,6 +241,10 @@ enum Tool {
     mineDepot => Place.mineDepot,
     tailor => Place.tailor,
     wardrobe => Place.wardrobe,
+    cultivatedBed => Place.cultivatedBed,
+    trough => Place.trough,
+    cistern => Place.cistern,
+    washPlace => Place.washPlace,
     garden => Place.garden,
     green => Place.green,
     workshop => Place.workshop,
@@ -307,6 +319,10 @@ enum Tool {
     _ => null,
   };
   String get purpose => switch (this) {
+    cultivatedBed => 'Maintained ground within two cells of farms or pens; a supplied straight trough gives bounded support.',
+    trough => 'Straight water line only; connect to a staffed waterside Cistern. No bends or junctions.',
+    cistern => '1 worker · adjacent water · one Material prepares maintenance after eight productive seconds.',
+    washPlace => '1 attendant · supplied water and one Ware prepare a wash · real visits share the care benefit.',
     tailor => '1 tailor · consumes Materials to make Wares through actual work · native garment samples · click to enter.',
     wardrobe => '1 attendant · Wares support fittings after work and arrived visits · comfort shares the care benefit · click to enter.',
     mineTrack => 'Connected cavern tracks · actual mine carts carry recorded Materials loads · 2 coins/cell.',
@@ -494,7 +510,11 @@ enum Place {
   rangerLodge,
   mineDepot,
   tailor,
-  wardrobe;
+  wardrobe,
+  cultivatedBed,
+  trough,
+  cistern,
+  washPlace;
 
   String get label => switch (this) {
     garden => 'Farm',
@@ -568,6 +588,10 @@ enum Place {
     mineDepot => 'Mine Depot',
     tailor => 'Tailor',
     wardrobe => 'Wardrobe',
+    cultivatedBed => 'Cultivated Bed',
+    trough => 'Straight Trough',
+    cistern => 'Cistern',
+    washPlace => 'Wash Place',
     jeweller => 'Jeweller',
     foodStall => 'Food Stall',
     festivalGarden => 'Festival Garden',
@@ -604,14 +628,16 @@ enum Place {
     rangerLodge ||
     mineDepot ||
     tailor ||
-    wardrobe => 1,
+    wardrobe ||
+    cistern ||
+    washPlace => 1,
     market || watchpost || inn || cargoWharf => 1,
     firehouse || forge => 2,
     _ => 0,
   };
   int get visitorCapacity => switch (this) {
     communityKitchen => 4,
-    bakehouse || foodStall || apothecary || wardrobe => 2,
+    bakehouse || foodStall || apothecary || wardrobe || washPlace => 2,
     green || fountainSquare => Rules.greenCapacity,
     hall || musicHall || festivalGarden => 8,
     commons => 12,
@@ -662,7 +688,8 @@ enum Place {
     rangerLodge => 200,
     mineDepot => 100,
     tailor => 300,
-    wardrobe => 150,
+    wardrobe || washPlace => 150,
+    cistern => 100,
     windmill => 250,
     mineralWorks => 300,
     workshop || carpenter => 400,
@@ -715,6 +742,7 @@ enum Place {
       habitatPlant || this == duckPond || this == wetlandSanctuary;
   bool get protective => this == firehouse || this == watchpost;
   bool get coveredLeisure =>
+      this == washPlace ||
       this == wardrobe ||
       this == apothecary ||
       this == bakehouse ||
@@ -1841,6 +1869,32 @@ Placement evaluate(
   }
   if (world.occupied(c)) return no('This ground is occupied.');
   if (old.scenery == Scenery.oak) return no('A tree occupies this ground.');
+  if (tool == Tool.cistern &&
+      !c.neighbours.any(
+        (n) =>
+            world.contains(n) &&
+            world.at(n).terrain == Terrain.water &&
+            !world.at(n).path,
+      )) {
+    return no('A Cistern needs adjacent open water and a connected path.');
+  }
+  if (tool == Tool.trough) {
+    final seen = <Cell>{c}, queue = <Cell>[c];
+    for (var i = 0; i < queue.length; i++) {
+      for (final n in queue[i].neighbours) {
+        if (world.contains(n) &&
+            world.at(n).place == Place.trough &&
+            seen.add(n)) {
+          queue.add(n);
+        }
+      }
+    }
+    if (seen.any((n) => n.x != c.x) && seen.any((n) => n.y != c.y)) {
+      return no(
+        'Troughs support straight runs only; leave a gap between lines.',
+      );
+    }
+  }
   if (tool == Tool.lumberCamp && nearbyTimber(world, c) == 0) {
     return no('A Lumber Camp needs standing woodland within 3 cells.');
   }

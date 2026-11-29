@@ -6,6 +6,7 @@ import 'package:flame/components.dart';
 import 'model.dart';
 import 'biome_art.dart';
 import 'mine_art.dart';
+import 'water_art.dart';
 import 'appearance.dart';
 import 'climate.dart';
 import 'housing_appearance.dart';
@@ -253,7 +254,10 @@ class BuildArt {
           ? ('shore-cane', const Color(0xffb5ae79))
           : roll == 8 || roll == 9
           ? ('shore-willow', const Color(0xff92ad86))
-          : ('swamp-ground', const Color(0xff58756a));
+          : (
+              WaterArt.surface(scene, c) ?? 'swamp-ground',
+              const Color(0xff58756a),
+            );
       frame(canvas, cover, c, tint);
       return;
     }
@@ -270,7 +274,11 @@ class BuildArt {
           variation(scene.seed, c, 761) % 9 < 2;
       frame(
         canvas,
-        lily ? 'shore-waterlily' : (BiomeArt.river(scene, c)?.$1 ?? 'water'),
+        lily
+            ? 'shore-waterlily'
+            : (BiomeArt.river(scene, c)?.$1 ??
+                  WaterArt.surface(scene, c) ??
+                  'water'),
         c,
         lily ? const Color(0xff94bba0) : const Color(0xff3b6670),
         quarterTurns: lily ? 0 : (BiomeArt.river(scene, c)?.$2 ?? 0),
@@ -304,7 +312,9 @@ class BuildArt {
       }
       frame(
         canvas,
-        BiomeArt.ground(scene, c) ?? 'grass${lot.grass}',
+        WaterArt.surface(scene, c) ??
+            BiomeArt.ground(scene, c) ??
+            'grass${lot.grass}',
         c,
         wet
             ? const Color(0xff647462)
@@ -577,6 +587,10 @@ class BuildArt {
   static const exteriors = <Place, (String, Color)>{
     Place.foragingCamp: ('frontier-r33-c016', Color(0xffb4c68b)),
     Place.rangerLodge: ('frontier-r33-c017', Color(0xffa0b9af)),
+    Place.cultivatedBed: ('water-r06-c002', Color(0xffb29c6c)),
+    Place.trough: ('water-r32-c004', Color(0xff91b9bc)),
+    Place.cistern: ('water-r32-c006', Color(0xff91b9bc)),
+    Place.washPlace: ('water-r32-c007', Color(0xffb2c4c1)),
     Place.mineDepot: ('mine-r02-c069', Color(0xffc3b390)),
     Place.tailor: ('weaver-house', Color(0xffc6aacb)),
     Place.wardrobe: ('weaver-house', Color(0xffb0c0d0)),
@@ -745,7 +759,13 @@ class BuildArt {
     } else if (exterior != null) {
       frame(
         canvas,
-        place == Place.windmill ? windmillFrame(scene, c) : exterior.$1,
+        place == Place.cultivatedBed
+            ? WaterArt.crop(6, 2 + variation(scene.seed, c, 9135) % 13)
+            : place == Place.trough
+            ? WaterArt.trough(scene, c)
+            : place == Place.windmill
+            ? windmillFrame(scene, c)
+            : exterior.$1,
         c,
         exterior.$2,
         opacity: opacity,

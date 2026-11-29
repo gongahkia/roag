@@ -24,14 +24,17 @@ class TownIndustry {
     Place.foodStall,
   };
   static const crafts = {Place.alchemist, Place.jeweller, Place.tailor};
-  static bool processor(Place? kind) => service(kind) || crafts.contains(kind);
+  static bool processor(Place? kind) => buffered(kind) || crafts.contains(kind);
+  static bool buffered(Place? kind) => service(kind) || kind == Place.cistern;
   static bool service(Place? kind) =>
       foods.contains(kind) ||
       kind == Place.apothecary ||
-      kind == Place.wardrobe;
-  static TradeGood input(Place kind) => kind == Place.wardrobe
+      kind == Place.wardrobe ||
+      kind == Place.washPlace;
+  static TradeGood input(Place kind) =>
+      (kind == Place.wardrobe || kind == Place.washPlace)
       ? TradeGood.wares
-      : crafts.contains(kind)
+      : (crafts.contains(kind) || kind == Place.cistern)
       ? TradeGood.materials
       : TradeGood.provisions;
   static double duration(Place kind) => crafts.contains(kind) ? 12 : 8;
@@ -107,7 +110,9 @@ class TownIndustry {
     }
     b.portions--;
     b.served++;
-    if (b.kind == Place.apothecary || b.kind == Place.wardrobe) {
+    if (b.kind == Place.apothecary ||
+        b.kind == Place.wardrobe ||
+        b.kind == Place.washPlace) {
       person.careBenefitUntil = colony.clock + 75;
     } else {
       person.mealBenefitUntil = colony.clock + 75;
@@ -126,12 +131,17 @@ class TownIndustry {
           'Completed batches: ${b?.completed ?? 0} · Input units used: ${b?.consumed ?? 0}. '
           'One Material becomes one Ware after twelve productive seconds; a full store holds work.\n';
     }
-    final label = kind == Place.wardrobe
+    if (kind == Place.cistern) {
+      return 'Materials: ${town.stock[TradeGood.materials]} · Ready maintenance: ${b?.portions ?? 0}/4 · Used charges: ${b?.served ?? 0}. Each charge supports twenty productive seconds through a staffed straight line.\n';
+    }
+    final label = kind == Place.washPlace
+        ? 'Wash visits'
+        : kind == Place.wardrobe
         ? 'Wardrobe fittings'
         : kind == Place.apothecary
         ? 'Care visits'
         : 'Completed meals';
-    return '${kind == Place.wardrobe ? 'Garments shown are display samples. Wares' : 'Provisions'}: ${town.stock[input(kind!)]} · Prepared servings: ${b?.portions ?? 0}/4 · '
+    return '${input(kind!) == TradeGood.wares ? 'Wares' : 'Provisions'}: ${town.stock[input(kind)]} · Prepared servings: ${b?.portions ?? 0}/4 · '
         '$label: ${b?.served ?? 0} · Input units used: ${b?.consumed ?? 0}. '
         'Service requires a present worker and an actual six-second visit.\n';
   }
@@ -193,7 +203,7 @@ class TownIndustry {
       b.progress = progress.toDouble();
       if (b.consumed < b.completed ||
           b.consumed > b.completed + 1 ||
-          (service(kind)
+          (buffered(kind)
               ? b.served + b.portions != b.completed
               : b.served != 0 || b.portions != 0) ||
           b.reserved != (b.progress > 0)) {

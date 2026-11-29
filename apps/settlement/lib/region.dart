@@ -23,6 +23,7 @@ part 'regional_discoveries.dart';
 part 'frontier.dart';
 part 'industry.dart';
 part 'mine_logistics.dart';
+part 'waterworks.dart';
 
 enum TradeGood {
   provisions('Provisions'),
@@ -54,6 +55,7 @@ class RegionalTown {
   final Map<TradeGood, double> productionProgress = {
     for (final g in TradeGood.values) g: 0,
   };
+  final Waterworks water = Waterworks();
   final TownIndustry industry = TownIndustry();
   final MineLogistics mine = MineLogistics();
   int foundingSpent = 0, importsSpent = 0, exportsEarned = 0, projectsSpent = 0;
@@ -115,6 +117,7 @@ class RegionalTown {
     'productionProgress': {
       for (final g in TradeGood.values) g.name: productionProgress[g],
     },
+    if (water.credits.isNotEmpty) 'water': water.toJson(),
     if (industry.batches.isNotEmpty) 'industry': industry.toJson(),
     if (mine.loads.isNotEmpty) 'mine': mine.toJson(),
     'foundingSpent': foundingSpent,
@@ -282,7 +285,20 @@ class SettlementRegion {
         : kind == Place.mineralWorks
         ? (!town.mine.enabled(town) || town.mine.budget(town, id) > 0)
         : town.industry.available(town, id, kind);
-    town.colony.industryBudget = (id, kind) => TownIndustry.processor(kind)
+    town.colony.industryBudget = (id, kind) => kind == Place.washPlace
+        ? math.min(
+            town.industry.budget(town, id, kind),
+            town.water.budget(town, id),
+          )
+        : kind == Place.cistern &&
+              !town.colony.world.places[id]!.neighbours.any(
+                (n) =>
+                    town.colony.world.contains(n) &&
+                    town.colony.world.at(n).terrain == Terrain.water &&
+                    !town.colony.world.at(n).path,
+              )
+        ? 0
+        : TownIndustry.processor(kind)
         ? town.industry.budget(town, id, kind)
         : kind == Place.mineralWorks && town.mine.enabled(town)
         ? town.mine.budget(town, id)
@@ -304,6 +320,10 @@ class SettlementRegion {
         return;
       }
       if (TownIndustry.processor(kind)) {
+        if (kind == Place.washPlace &&
+            town.water.spend(town, id, seconds) < seconds - 1e-6) {
+          throw StateError('Missing wash water.');
+        }
         town.industry.work(town, id, kind, seconds);
         return;
       }
@@ -320,7 +340,9 @@ class SettlementRegion {
       final abundance = kind == Place.lumberCamp
           ? 1 + math.min(12, town.colony.timberCount(id)) / 24
           : 1.0;
-      var progress = town.productionProgress[good]! + seconds * abundance;
+      var progress =
+          town.productionProgress[good]! +
+          (seconds + town.water.support(town, id, kind, seconds)) * abundance;
       while (progress >= duration - 1e-9 && town.stock[good]! < 24) {
         progress = math.max(0, progress - duration);
         town.stock[good] = town.stock[good]! + 1;
@@ -661,6 +683,7 @@ class SettlementRegion {
       if (value.containsKey('industry')) {
         town.industry.restore(value['industry'], town);
       }
+      if (value.containsKey('water')) town.water.restore(value['water'], town);
       if (value.containsKey('mine')) town.mine.restore(value['mine'], town);
       town.foundingSpent = integer(value['foundingSpent']);
       town.importsSpent = integer(value['importsSpent']);

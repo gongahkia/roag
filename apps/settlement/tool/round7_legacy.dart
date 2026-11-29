@@ -25,9 +25,10 @@ void main() {
               isTrue,
             );
           }
-          if (tick == 400 || tick == 1200)
+          if (tick == 400 || tick == 1200) {
             File('${out.path}/$mode-$kind-$tick.json')
                 .writeAsStringSync(r.encode());
+          }
         }
       }
     }

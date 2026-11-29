@@ -3,6 +3,486 @@
   "source_sha256": "f5d927e5e9877a3c088bc488aa64d50f85ce09fd73ded3c1fd25ad715b3ac617",
   "extraction": "RGB <= 8 keyed transparent; source pixels otherwise retained. Renderer applies semantic tint.",
   "frames": {
+    "water-r06-c002": {
+      "id": "urizen-onebit-r06-c002",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        27,
+        79,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r06-c002.png",
+      "sha256": "79aff630b07a99a12208468180a4fb57ad440cebe5b969dc5c070b004b92255d"
+    },
+    "water-r06-c003": {
+      "id": "urizen-onebit-r06-c003",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        40,
+        79,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r06-c003.png",
+      "sha256": "33dc69b5b74926803eca6ffbe18ac96a196de6c42413c73d85796c4a8ccf63a5"
+    },
+    "water-r06-c004": {
+      "id": "urizen-onebit-r06-c004",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        53,
+        79,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r06-c004.png",
+      "sha256": "4c31bf8aeb257937a7545266ccea2410be822d4737b1a805a2aa9e9845004822"
+    },
+    "water-r06-c005": {
+      "id": "urizen-onebit-r06-c005",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        79,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r06-c005.png",
+      "sha256": "d2deecf3c79994e4d44a2aa35aa41f7a1ee469f17b098f55ed8f9ee599b90e22"
+    },
+    "water-r06-c006": {
+      "id": "urizen-onebit-r06-c006",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        79,
+        79,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r06-c006.png",
+      "sha256": "cc4c904b45327faed3148f896bfeb294159ff30e8a493c1e433105b0e7481711"
+    },
+    "water-r06-c007": {
+      "id": "urizen-onebit-r06-c007",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        92,
+        79,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r06-c007.png",
+      "sha256": "51f4965d1ef6bb67086ae516729c6e029d8d762db704ae3056a360e25db9dc62"
+    },
+    "water-r06-c008": {
+      "id": "urizen-onebit-r06-c008",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        105,
+        79,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r06-c008.png",
+      "sha256": "9ddf97515cbfe4a25629b0e0909e938a26f946a8eb5c782407ff6d282aa01aa8"
+    },
+    "water-r06-c009": {
+      "id": "urizen-onebit-r06-c009",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        118,
+        79,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r06-c009.png",
+      "sha256": "e7bb82c381c30bf507ba67bf79cfa4d5af8cdd2a43cf5e2ae0e574b9dfe7bfb5"
+    },
+    "water-r06-c010": {
+      "id": "urizen-onebit-r06-c010",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        131,
+        79,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r06-c010.png",
+      "sha256": "d645a13bd01678915488487a83b76c6c45e1c176ddfba458913349d279b145f2"
+    },
+    "water-r06-c011": {
+      "id": "urizen-onebit-r06-c011",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        144,
+        79,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r06-c011.png",
+      "sha256": "d098e3afb7f49f08a9aa41820e78fc66370a1835cc3da1867347783ab5ca9795"
+    },
+    "water-r06-c012": {
+      "id": "urizen-onebit-r06-c012",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        157,
+        79,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r06-c012.png",
+      "sha256": "99809c5fd46fd2a036d1651bc4f04edc8661363d1190ac04514cd7f5d1c9ef5b"
+    },
+    "water-r06-c013": {
+      "id": "urizen-onebit-r06-c013",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        170,
+        79,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r06-c013.png",
+      "sha256": "8280ad89682f8ea0133139733dbe52b46e2f9b12ff115663c17cfce36306f358"
+    },
+    "water-r06-c014": {
+      "id": "urizen-onebit-r06-c014",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        183,
+        79,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r06-c014.png",
+      "sha256": "ea4dd6299224eabd1988c95ad05a67f43bf8122d59e49db9a0b1ebcfae9e29a3"
+    },
+    "water-r06-c015": {
+      "id": "urizen-onebit-r06-c015",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        196,
+        79,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r06-c015.png",
+      "sha256": "10662f5feb73958b0e65079ab62fa47912e581974aaf4616b92094851c143049"
+    },
+    "water-r06-c016": {
+      "id": "urizen-onebit-r06-c016",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        209,
+        79,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r06-c016.png",
+      "sha256": "c66a7d71b936e98c7dd61a26b417fd0c00c41ce242cf6418e20f678983ac6e35"
+    },
+    "water-r06-c017": {
+      "id": "urizen-onebit-r06-c017",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        222,
+        79,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r06-c017.png",
+      "sha256": "37ec37efbd467a86d1e7d113a7bdc0d84b265e3d435207556de97d15448bcdbf"
+    },
+    "water-r06-c018": {
+      "id": "urizen-onebit-r06-c018",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        235,
+        79,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r06-c018.png",
+      "sha256": "47a7411dcc4c4d3fe790e45df50c116cd53392ac21aa4e02e1891e0122bcec61"
+    },
+    "water-r06-c019": {
+      "id": "urizen-onebit-r06-c019",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        248,
+        79,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r06-c019.png",
+      "sha256": "0b9efd02668aac2f44895110d722c66ef7be650be8a826bf165b935eb09ace20"
+    },
+    "water-r06-c020": {
+      "id": "urizen-onebit-r06-c020",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        261,
+        79,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r06-c020.png",
+      "sha256": "435c21e5d58add79b37f7c20e27caca922d9f200a3db284f8446b6284704760a"
+    },
+    "water-r07-c000": {
+      "id": "urizen-onebit-r07-c000",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        92,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r07-c000.png",
+      "sha256": "b2114d1497f7cec0a78c0b44eccf489b03e38892917866dbe5fddd6cd1c25af3"
+    },
+    "water-r07-c001": {
+      "id": "urizen-onebit-r07-c001",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        14,
+        92,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r07-c001.png",
+      "sha256": "af0b4f274026873b642648298c7ce2bae2ebfd63b124e94f8536b51c3fdacd92"
+    },
+    "water-r07-c002": {
+      "id": "urizen-onebit-r07-c002",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        27,
+        92,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r07-c002.png",
+      "sha256": "9090fef56c8a087408193771b617c3c17d6faa0f75bf41f66ef009673b6e0980"
+    },
+    "water-r32-c000": {
+      "id": "urizen-onebit-r32-c000",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        417,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r32-c000.png",
+      "sha256": "3f52c764eac864385a8262f220b834a47b0cac7195b7be9197cdb96307246cce"
+    },
+    "water-r32-c001": {
+      "id": "urizen-onebit-r32-c001",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        14,
+        417,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r32-c001.png",
+      "sha256": "adb138f982670e4573cb82ba1f1fef6a3a71c9376d760d424f01cd4f407ad7b9"
+    },
+    "water-r32-c002": {
+      "id": "urizen-onebit-r32-c002",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        27,
+        417,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r32-c002.png",
+      "sha256": "07eb7b0e49b045e503c68843d5fa784c88058c1f2d1d259af31691a2bd23c082"
+    },
+    "water-r32-c003": {
+      "id": "urizen-onebit-r32-c003",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        40,
+        417,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r32-c003.png",
+      "sha256": "d8b51ed5bd31da88407b49e6e6cd574e3652e5ab8f0a57556cc7c1c81c1e178e"
+    },
+    "water-r32-c004": {
+      "id": "urizen-onebit-r32-c004",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        53,
+        417,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r32-c004.png",
+      "sha256": "0dd23e5ed75bd6e23e4dac0f97237fb3edb130db82cb67593811fbe503238c22"
+    },
+    "water-r32-c005": {
+      "id": "urizen-onebit-r32-c005",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        417,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r32-c005.png",
+      "sha256": "32122920c28d52336f7516aba2bdb0aed7bfcc989a305e3f497ba979fd0b8be8"
+    },
+    "water-r32-c006": {
+      "id": "urizen-onebit-r32-c006",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        79,
+        417,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r32-c006.png",
+      "sha256": "7a7359efb6e63485a745c32747c434216ff5ff208c527624e9e5b35f143db50b"
+    },
+    "water-r32-c007": {
+      "id": "urizen-onebit-r32-c007",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        92,
+        417,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/water-r32-c007.png",
+      "sha256": "937a518b32e0429ef8584f938b2ce30630a7bd03a6da00cb3a9baf6d5feebb6c"
+    },
     "textile-r26-c006": {
       "id": "urizen-onebit-r26-c006",
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
@@ -15293,7 +15773,7 @@
   "runtime_atlas": {
     "file": "images/world-props-atlas.png",
     "width": 512,
-    "height": 222,
+    "height": 236,
     "padding": 1,
     "frames": {
       "arctic-ground": [
@@ -18272,110 +18752,290 @@
         12,
         12
       ],
-      "weaver-house": [
+      "water-r06-c002": [
         393,
         195,
         12,
         12
       ],
-      "wharf-deck": [
+      "water-r06-c003": [
         407,
         195,
         12,
         12
       ],
-      "windmill-a": [
+      "water-r06-c004": [
         421,
         195,
         12,
         12
       ],
-      "windmill-b": [
+      "water-r06-c005": [
         435,
         195,
         12,
         12
       ],
-      "workshop": [
+      "water-r06-c006": [
         449,
         195,
         12,
         12
       ],
-      "yard-chicken": [
+      "water-r06-c007": [
         463,
         195,
         12,
         12
       ],
-      "yard-dog": [
+      "water-r06-c008": [
         477,
         195,
         12,
         12
       ],
-      "yard-fence": [
+      "water-r06-c009": [
         491,
         195,
         12,
         12
       ],
-      "yard-fork": [
+      "water-r06-c010": [
         1,
         209,
         12,
         12
       ],
-      "yard-gate": [
+      "water-r06-c011": [
         15,
         209,
         12,
         12
       ],
-      "yard-goat": [
+      "water-r06-c012": [
         29,
         209,
         12,
         12
       ],
-      "yard-gravel": [
+      "water-r06-c013": [
         43,
         209,
         12,
         12
       ],
-      "yard-horse": [
+      "water-r06-c014": [
         57,
         209,
         12,
         12
       ],
-      "yard-kennel": [
+      "water-r06-c015": [
         71,
         209,
         12,
         12
       ],
-      "yard-llama": [
+      "water-r06-c016": [
         85,
         209,
         12,
         12
       ],
-      "yard-nest": [
+      "water-r06-c017": [
         99,
         209,
         12,
         12
       ],
-      "yard-pig": [
+      "water-r06-c018": [
         113,
         209,
         12,
         12
+      ],
+      "water-r06-c019": [
+        127,
+        209,
+        12,
+        12
+      ],
+      "water-r06-c020": [
+        141,
+        209,
+        12,
+        12
+      ],
+      "water-r07-c000": [
+        155,
+        209,
+        12,
+        12
+      ],
+      "water-r07-c001": [
+        169,
+        209,
+        12,
+        12
+      ],
+      "water-r07-c002": [
+        183,
+        209,
+        12,
+        12
+      ],
+      "water-r32-c000": [
+        197,
+        209,
+        12,
+        12
+      ],
+      "water-r32-c001": [
+        211,
+        209,
+        12,
+        12
+      ],
+      "water-r32-c002": [
+        225,
+        209,
+        12,
+        12
+      ],
+      "water-r32-c003": [
+        239,
+        209,
+        12,
+        12
+      ],
+      "water-r32-c004": [
+        253,
+        209,
+        12,
+        12
+      ],
+      "water-r32-c005": [
+        267,
+        209,
+        12,
+        12
+      ],
+      "water-r32-c006": [
+        281,
+        209,
+        12,
+        12
+      ],
+      "water-r32-c007": [
+        295,
+        209,
+        12,
+        12
+      ],
+      "weaver-house": [
+        309,
+        209,
+        12,
+        12
+      ],
+      "wharf-deck": [
+        323,
+        209,
+        12,
+        12
+      ],
+      "windmill-a": [
+        337,
+        209,
+        12,
+        12
+      ],
+      "windmill-b": [
+        351,
+        209,
+        12,
+        12
+      ],
+      "workshop": [
+        365,
+        209,
+        12,
+        12
+      ],
+      "yard-chicken": [
+        379,
+        209,
+        12,
+        12
+      ],
+      "yard-dog": [
+        393,
+        209,
+        12,
+        12
+      ],
+      "yard-fence": [
+        407,
+        209,
+        12,
+        12
+      ],
+      "yard-fork": [
+        421,
+        209,
+        12,
+        12
+      ],
+      "yard-gate": [
+        435,
+        209,
+        12,
+        12
+      ],
+      "yard-goat": [
+        449,
+        209,
+        12,
+        12
+      ],
+      "yard-gravel": [
+        463,
+        209,
+        12,
+        12
+      ],
+      "yard-horse": [
+        477,
+        209,
+        12,
+        12
+      ],
+      "yard-kennel": [
+        491,
+        209,
+        12,
+        12
+      ],
+      "yard-llama": [
+        1,
+        223,
+        12,
+        12
+      ],
+      "yard-nest": [
+        15,
+        223,
+        12,
+        12
+      ],
+      "yard-pig": [
+        29,
+        223,
+        12,
+        12
       ]
     },
-    "sha256": "474ae4bfeb20963b54081f3a67235dfaa12d4f1191fc16fea4b5ba87e1b63647"
+    "sha256": "f058b8b7127889383e212be658567119e5be038b6c13988c4193801f2ee8f242"
   },
   "resident_atlas": {
     "file": "images/resident-atlas.png",

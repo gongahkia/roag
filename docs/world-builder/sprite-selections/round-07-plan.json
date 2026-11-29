@@ -1,8 +1,8 @@
 {
   "round": 7,
   "approved": 93,
-  "implemented": 0,
-  "pending": 93,
+  "implemented": 30,
+  "pending": 63,
   "approval": "Owner approved all 93 candidates on 29 November 2026.",
   "sprites": [
     {
@@ -16,13 +16,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Stepped earth texture 1",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "b508c6486427979eac486fcf1a2743fb628cae5c3db8844a1f9a6207be61cfc6",
-      "contentRole": "surface-variant"
+      "contentRole": "surface-variant",
+      "runtime": "water-r06-c002"
     },
     {
       "id": "urizen-onebit-r06-c003",
@@ -35,13 +36,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Stepped earth texture 2",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "6e701d23039a4241e82c28a83ff5218427eb15d68817adabf3b358c48b6d696d",
-      "contentRole": "surface-variant"
+      "contentRole": "surface-variant",
+      "runtime": "water-r06-c003"
     },
     {
       "id": "urizen-onebit-r06-c004",
@@ -54,13 +56,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Stepped earth texture 3",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "b011ae2bd3e4ed242c4a3bcbbbc4a0a2416cf8aa31c359ac31e54b08251628ef",
-      "contentRole": "surface-variant"
+      "contentRole": "surface-variant",
+      "runtime": "water-r06-c004"
     },
     {
       "id": "urizen-onebit-r06-c005",
@@ -73,13 +76,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Stepped earth texture 4",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "2fec7c64b2ab37d8b69e4782a11da4322a6ab1dd711568464e0e955ce7bde916",
-      "contentRole": "surface-variant"
+      "contentRole": "surface-variant",
+      "runtime": "water-r06-c005"
     },
     {
       "id": "urizen-onebit-r06-c006",
@@ -92,13 +96,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Speckled soil texture 1",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "0bf920f1412993804c945dc50ebb7e769d36276828cd494990297e96989c43f5",
-      "contentRole": "surface-variant"
+      "contentRole": "surface-variant",
+      "runtime": "water-r06-c006"
     },
     {
       "id": "urizen-onebit-r06-c007",
@@ -111,13 +116,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Speckled soil texture 2",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "9ebc9f5679e026c95f28978534357f16c2a4bde7b8a3c29eaac202d7685fb354",
-      "contentRole": "surface-variant"
+      "contentRole": "surface-variant",
+      "runtime": "water-r06-c007"
     },
     {
       "id": "urizen-onebit-r06-c008",
@@ -130,13 +136,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Speckled soil texture 3",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "ff0c3597e5db8f04c402a6a923865fc6c11e1b3f5a064e93d929cd417da4c7a8",
-      "contentRole": "surface-variant"
+      "contentRole": "surface-variant",
+      "runtime": "water-r06-c008"
     },
     {
       "id": "urizen-onebit-r06-c009",
@@ -149,13 +156,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Speckled soil texture 4",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "84107b599ea2b180d488e87391bb93ddd36574955417f41acea19a0c524ff070",
-      "contentRole": "surface-variant"
+      "contentRole": "surface-variant",
+      "runtime": "water-r06-c009"
     },
     {
       "id": "urizen-onebit-r06-c010",
@@ -168,13 +176,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Speckled soil texture 5",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "ddeb39e7e4ab44f2d81b3050edd0036bde61dce41f2971f13a2e65abc60a8df3",
-      "contentRole": "surface-variant"
+      "contentRole": "surface-variant",
+      "runtime": "water-r06-c010"
     },
     {
       "id": "urizen-onebit-r06-c011",
@@ -187,13 +196,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Speckled soil texture 6",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "fec9e9f514061515647e4f08fb0eb3831d784cc32cdd0e9337a6bfce579fcd31",
-      "contentRole": "surface-variant"
+      "contentRole": "surface-variant",
+      "runtime": "water-r06-c011"
     },
     {
       "id": "urizen-onebit-r06-c012",
@@ -206,13 +216,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Speckled soil texture 7",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "667ecb36a1063f9bbefad4f5f768f1d541245c942817b4f66f80db80252a742e",
-      "contentRole": "surface-variant"
+      "contentRole": "surface-variant",
+      "runtime": "water-r06-c012"
     },
     {
       "id": "urizen-onebit-r06-c013",
@@ -225,13 +236,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Speckled soil texture 8",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "f6cdf2bdcc09f8c872df71afa4c6b2b55dfc9db77f4a978387606003204a5b5b",
-      "contentRole": "surface-variant"
+      "contentRole": "surface-variant",
+      "runtime": "water-r06-c013"
     },
     {
       "id": "urizen-onebit-r06-c014",
@@ -244,13 +256,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Speckled soil texture 9",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "0153c35beb24ecf213b2871eccc21b316200495510b9f5a5c010b0b47c3bf07a",
-      "contentRole": "surface-variant"
+      "contentRole": "surface-variant",
+      "runtime": "water-r06-c014"
     },
     {
       "id": "urizen-onebit-r06-c015",
@@ -263,13 +276,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Blue pool texture 1",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "7862df49d513280daed26c831a9d8f353e2bd72a20bd56510f8f2b0ce0059a35",
-      "contentRole": "surface-variant"
+      "contentRole": "surface-variant",
+      "runtime": "water-r06-c015"
     },
     {
       "id": "urizen-onebit-r06-c016",
@@ -282,13 +296,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Blue pool texture 2",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "ad979089832444cf6f99ec40caba6055f79027204f8c18efa5524968227a5fb0",
-      "contentRole": "surface-variant"
+      "contentRole": "surface-variant",
+      "runtime": "water-r06-c016"
     },
     {
       "id": "urizen-onebit-r06-c017",
@@ -301,13 +316,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Diagonal silt texture 1",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "b9be5af62fda276421c2222506bc3c557283352d161436e288e7559aaee6f1f2",
-      "contentRole": "surface-variant"
+      "contentRole": "surface-variant",
+      "runtime": "water-r06-c017"
     },
     {
       "id": "urizen-onebit-r06-c018",
@@ -320,13 +336,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Diagonal silt texture 2",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "26d8e2b87a31d1aebd675de697bad1bd514e27f896d884bc4b9c476ec968b0c4",
-      "contentRole": "surface-variant"
+      "contentRole": "surface-variant",
+      "runtime": "water-r06-c018"
     },
     {
       "id": "urizen-onebit-r06-c019",
@@ -339,13 +356,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Moss texture 1",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "c5c2d382bff060530dfd1ecbeab935215d4f9cdc2bf4eb85cd4173898e8717ce",
-      "contentRole": "surface-variant"
+      "contentRole": "surface-variant",
+      "runtime": "water-r06-c019"
     },
     {
       "id": "urizen-onebit-r06-c020",
@@ -358,13 +376,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Moss texture 2",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "891eeb562c95469cba458d2f3e4aec369e5c3ea34279bd54a718e02730d31e28",
-      "contentRole": "surface-variant"
+      "contentRole": "surface-variant",
+      "runtime": "water-r06-c020"
     },
     {
       "id": "urizen-onebit-r07-c000",
@@ -377,13 +396,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Dry grit texture 1",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "361e78a576138c6e9971539e4e47c04d68f4821283de4ba9abb1cdb6b757d5b8",
-      "contentRole": "surface-variant"
+      "contentRole": "surface-variant",
+      "runtime": "water-r07-c000"
     },
     {
       "id": "urizen-onebit-r07-c001",
@@ -396,13 +416,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Dry grit texture 2",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "faadca9e4bdc63d1fe2002deddf710cf2daa45829dce14058d190f6be522c5f0",
-      "contentRole": "surface-variant"
+      "contentRole": "surface-variant",
+      "runtime": "water-r07-c001"
     },
     {
       "id": "urizen-onebit-r07-c002",
@@ -415,13 +436,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Dry grit texture 3",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "cac5a07b4bfd2e3b595825ef1739c0a9879a12e16b0e331d24579a67da3c0f1a",
-      "contentRole": "surface-variant"
+      "contentRole": "surface-variant",
+      "runtime": "water-r07-c002"
     },
     {
       "id": "urizen-onebit-r32-c000",
@@ -434,13 +456,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "water / trough; orientation=U",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "673332393cc5586a7ea8a7a5bea0f964fec9402def3d401a1f1cfc0da955a954",
-      "contentRole": "water-network-piece"
+      "contentRole": "water-network-piece",
+      "runtime": "water-r32-c000"
     },
     {
       "id": "urizen-onebit-r32-c001",
@@ -453,13 +476,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "water / trough; orientation=V",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "472a4700e8b71ea3677aa0b96feb62c164dddbcff450cc003f33ee58c69b06d3",
-      "contentRole": "water-network-piece"
+      "contentRole": "water-network-piece",
+      "runtime": "water-r32-c001"
     },
     {
       "id": "urizen-onebit-r32-c002",
@@ -472,13 +496,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "water / trough; orientation=D",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "f0faba669d7537c5d8e84a1959ee7d919f27815b918a56a8f24937df90b17e03",
-      "contentRole": "water-network-piece"
+      "contentRole": "water-network-piece",
+      "runtime": "water-r32-c002"
     },
     {
       "id": "urizen-onebit-r32-c003",
@@ -491,13 +516,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "water / trough; orientation=L",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "98896c4d83f6ad8e01d26eeb291571fcec38a445e7aa7105c425614b7ede1c90",
-      "contentRole": "water-network-piece"
+      "contentRole": "water-network-piece",
+      "runtime": "water-r32-c003"
     },
     {
       "id": "urizen-onebit-r32-c004",
@@ -510,13 +536,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "water / trough; orientation=H",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "4d95d17be3317731541cf9c2ea90635f07081a161396171dbdba4d2fe61758aa",
-      "contentRole": "water-network-piece"
+      "contentRole": "water-network-piece",
+      "runtime": "water-r32-c004"
     },
     {
       "id": "urizen-onebit-r32-c005",
@@ -529,13 +556,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "water / trough; orientation=R",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "32d714fc9d49cdfd5d9585ae5e88425ec683d56919a13c15b61a4da5927eabb9",
-      "contentRole": "water-network-piece"
+      "contentRole": "water-network-piece",
+      "runtime": "water-r32-c005"
     },
     {
       "id": "urizen-onebit-r32-c006",
@@ -548,13 +576,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "terrain",
       "tranche": "Managed soils and waterworks",
       "displayName": "Round water-vessel candidate",
       "displayIdentity": "visual-inference",
       "rgbaSha256": "01b9b5bfba6b0001c42122f7d6c0159bd0800efd7fb964eb92010900a8f7d25c",
-      "contentRole": "water-service-prop"
+      "contentRole": "water-service-prop",
+      "runtime": "water-r32-c006"
     },
     {
       "id": "urizen-onebit-r32-c007",
@@ -567,13 +596,14 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "prop",
       "tranche": "Managed soils and waterworks",
       "displayName": "washtub",
       "displayIdentity": "catalogue-label",
       "rgbaSha256": "338a3ac7796a321ee90205d867b0d3ba241a93a12a44f7122868624e0375ff3c",
-      "contentRole": "water-service-prop"
+      "contentRole": "water-service-prop",
+      "runtime": "water-r32-c007"
     },
     {
       "id": "urizen-onebit-r03-c000",
