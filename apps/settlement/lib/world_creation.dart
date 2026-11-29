@@ -156,7 +156,16 @@ class _WorldCreationDialogState extends State<WorldCreationDialog> {
 
 class WorldPreparationDialog extends StatefulWidget {
   final SettlementRegion Function() create;
-  const WorldPreparationDialog({required this.create, super.key});
+  final ValueChanged<double>? onProgress;
+  final VoidCallback? onFailure;
+  final bool browserOverlay;
+  const WorldPreparationDialog({
+    required this.create,
+    this.onProgress,
+    this.onFailure,
+    this.browserOverlay = false,
+    super.key,
+  });
   @override
   State<WorldPreparationDialog> createState() => _WorldPreparationDialogState();
 }
@@ -172,51 +181,62 @@ class _WorldPreparationDialogState extends State<WorldPreparationDialog> {
 
   Future<void> prepare() async {
     try {
+      widget.onProgress?.call(0);
       final next = widget.create();
       await next.prepareTerrain(
         progress: (value) {
           if (!mounted || (value * 100).floor() == (progress * 100).floor()) {
             return;
           }
-          setState(() => progress = value);
+          widget.onProgress?.call(value);
+          if (widget.browserOverlay) {
+            progress = value;
+          } else {
+            setState(() => progress = value);
+          }
         },
       );
       if (mounted) Navigator.pop(context, next);
     } catch (_) {
-      if (mounted) setState(() => failed = true);
+      if (mounted) {
+        widget.onFailure?.call();
+        setState(() => failed = true);
+      }
     }
   }
 
   @override
   Widget build(BuildContext context) => PopScope(
     canPop: false,
-    child: AlertDialog(
-      title: const Text('Preparing world'),
-      content: SizedBox(
-        width: 360,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              failed
-                  ? 'World preparation could not finish. Your current settlement is unchanged.'
-                  : 'Preparing unexplored land… ${(progress * 100).floor()}%',
+    child: widget.browserOverlay && !failed
+        ? const SizedBox.shrink()
+        : AlertDialog(
+            title: const Text('Preparing world'),
+            content: SizedBox(
+              width: 360,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    failed
+                        ? 'World preparation could not finish. Your current settlement is unchanged.'
+                        : 'Preparing unexplored land… ${(progress * 100).floor()}%',
+                  ),
+                  if (!failed) ...[
+                    const SizedBox(height: 16),
+                    LinearProgressIndicator(value: progress),
+                  ],
+                ],
+              ),
             ),
-            if (!failed) ...[
-              const SizedBox(height: 16),
-              LinearProgressIndicator(value: progress),
+            actions: [
+              if (failed)
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Return to settlement'),
+                ),
             ],
-          ],
-        ),
-      ),
-      actions: [
-        if (failed)
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Return to settlement'),
           ),
-      ],
-    ),
   );
 }

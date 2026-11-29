@@ -1,0 +1,30 @@
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  background: #111d19;
+  color: #e5d8b6;
+  font: 14px/1.5 BigBlue, monospace;
+}
+#loading .landscape-loading {
+  box-sizing: border-box;
+  width: min(560px, calc(100% - 32px));
+  margin: 24px 0;
+  padding: 28px;
+  border: 1px solid #52644c;
+  border-radius: 20px;
+  background: #202a25;
+}
+#loading h1 { margin: 0 0 20px; font-size: clamp(20px, 4vw, 28px); line-height: 1.3; }
+#loading canvas { display: block; width: min(100%, 480px); height: auto; margin: auto; image-rendering: pixelated; background: #18251f; border-radius: 4px; }
+#loading .loading-status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 20px; }
+#loading progress { display: block; width: 100%; height: 6px; margin: 14px 0; border: 0; accent-color: #c9c38a; background: #38473b; }
+#loading progress::-webkit-progress-bar { background: #38473b; }
+#loading progress::-webkit-progress-value { background: #c9c38a; }
+#loading progress::-moz-progress-bar { background: #c9c38a; }
+#loading progress[hidden] { display: none; }
+#loading p { margin: 12px 0 0; color: #a6b49d; font-size: 12px; }
+@media (max-width: 480px) { #loading .landscape-loading { padding: 20px; } }

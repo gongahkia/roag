@@ -100,6 +100,7 @@ void main() {
     ).createRegion();
     await tester.runAsync(() => region.prepareTerrain());
     SettlementRegion? result;
+    final progress = <double>[];
     await tester.pumpWidget(
       MaterialApp(
         home: Builder(
@@ -107,7 +108,11 @@ void main() {
             onPressed: () async {
               result = await showDialog<SettlementRegion>(
                 context: context,
-                builder: (_) => WorldPreparationDialog(create: () => region),
+                builder: (_) => WorldPreparationDialog(
+                  create: () => region,
+                  browserOverlay: true,
+                  onProgress: progress.add,
+                ),
               );
             },
             child: const Text('Prepare'),
@@ -118,10 +123,13 @@ void main() {
     await tester.tap(find.text('Prepare'));
     await tester.pumpAndSettle();
     expect(result, same(region));
+    expect(progress.first, 0);
+    expect(progress.last, 1);
     expect(find.text('Preparing world'), findsNothing);
   });
 
   testWidgets('preparation failure leaves a return path', (tester) async {
+    var failed = false;
     await tester.pumpWidget(
       MaterialApp(
         home: Builder(
@@ -130,6 +138,8 @@ void main() {
               context: context,
               builder: (_) => WorldPreparationDialog(
                 create: () => throw StateError('fixture'),
+                browserOverlay: true,
+                onFailure: () => failed = true,
               ),
             ),
             child: const Text('Prepare'),
@@ -140,6 +150,7 @@ void main() {
     await tester.tap(find.text('Prepare'));
     await tester.pumpAndSettle();
     expect(find.text('Return to settlement'), findsOneWidget);
+    expect(failed, isTrue);
     await tester.tap(find.text('Return to settlement'));
     await tester.pumpAndSettle();
     expect(find.text('Preparing world'), findsNothing);

@@ -153,7 +153,6 @@ class _LandscapePageState extends State<LandscapePage> {
         if (mounted) setState(() => preview = p);
       },
       onReady: () {
-        browser.hideLoading();
         if (needsMigrationSave && migrationSafe) {
           save();
           needsMigrationSave = false;
@@ -163,6 +162,7 @@ class _LandscapePageState extends State<LandscapePage> {
           final loaded = region;
           preparingTerrain = true;
           game.suspended = true;
+          game.pauseEngine();
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (mounted) unawaited(prepareWorld(() => loaded));
           });
@@ -201,15 +201,26 @@ class _LandscapePageState extends State<LandscapePage> {
   ) async {
     preparingTerrain = true;
     game.suspended = true;
+    // the opaque browser loader owns drawing until preparation finishes.
+    game.pauseEngine();
+    browser.showLoading();
     try {
       return await showDialog<SettlementRegion>(
         context: context,
         barrierDismissible: false,
-        builder: (_) => WorldPreparationDialog(create: create),
+        animationStyle: AnimationStyle.noAnimation,
+        builder: (_) => WorldPreparationDialog(
+          create: create,
+          browserOverlay: true,
+          onProgress: (value) => browser.loadingProgress(value),
+          onFailure: () => browser.hideLoading(),
+        ),
       );
     } finally {
       preparingTerrain = false;
       game.suspended = !browserActive;
+      if (mounted) game.resumeEngine();
+      browser.hideLoading();
     }
   }
 
@@ -2394,11 +2405,14 @@ class _LandscapePageState extends State<LandscapePage> {
                                               'Opening the landscape…',
                                             ),
                                           ),
-                                          errorBuilder: (_, error) => Center(
-                                            child: Text(
-                                              'Could not open the landscape. Reload to try again.\n$error',
-                                            ),
-                                          ),
+                                          errorBuilder: (_, error) {
+                                            browser.hideLoading();
+                                            return Center(
+                                              child: Text(
+                                                'Could not open the landscape. Reload to try again.\n$error',
+                                              ),
+                                            );
+                                          },
                                         ),
                                       ),
                                     ),

@@ -54,7 +54,7 @@ async function run(browser, name) {
     requestAnimationFrame(() => requestAnimationFrame(() => resolve(performance.now())));
   }));
   const ready = async () => {
-    await page.locator('#loading').waitFor({ state: 'detached' });
+    await page.locator('#loading').waitFor({ state: 'detached', timeout: 180000 });
     const semantics = page.locator('flt-semantics-placeholder');
     if (await semantics.count()) await semantics.press('Enter');
     await button(/^Region ·/).waitFor({timeout:180000});

@@ -36,6 +36,10 @@ external void _sound(JSString kind);
 external void _mute(JSBoolean value);
 @JS('settlementPlatform.hideLoading')
 external void hideLoading();
+@JS('settlementPlatform.showLoading')
+external void showLoading();
+@JS('settlementPlatform.loadingProgress')
+external void loadingProgress(double value);
 @JS('settlementPlatform.watchActivity')
 external void _watchActivity(JSFunction callback);
 @JS('settlementPlatform.unwatchActivity')

@@ -56,7 +56,12 @@
     },
     unregisterDebug() { delete window.settlementDebug; },
     reportMetrics(text) { window.settlementMetrics = JSON.parse(text); },
-    hideLoading() { document.getElementById('loading')?.remove(); },
+    showLoading() { window.settlementLoading?.start(); },
+    loadingProgress(value) { window.settlementLoading?.update(value); },
+    hideLoading() {
+      window.settlementLoading?.finish();
+      document.getElementById('loading')?.remove();
+    },
     watchActivity(callback) {
       stopWatching?.();
       const update=()=>callback(!document.hidden && document.hasFocus());
