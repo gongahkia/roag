@@ -335,9 +335,15 @@ async function run(browser, name) {
       }));
       if (typeof rasterBuilds === 'number') {
         timers.heldPanRasterBuilds = held.builds - rasterBuilds;
-        if (held.gesture === true) assert.equal(timers.heldPanRasterBuilds, 0);
+        if (typeof held.gesture === 'boolean') {
+          assert.equal(held.gesture, true);
+          assert.equal(timers.heldPanRasterBuilds, 0);
+        }
       }
       await page.mouse.up();
+      if (typeof held.gesture === 'boolean') {
+        await page.waitForFunction(() => window.settlementMetrics.cameraGesture === false);
+      }
       await page.keyboard.up('Space');
       await page.mouse.move(cx, cy);
       await page.mouse.wheel(0, -90);
