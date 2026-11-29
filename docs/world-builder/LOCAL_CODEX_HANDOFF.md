@@ -5,44 +5,52 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
-Round 8 progress: **94/94 unique sources implemented across all six authorised
-feature groups**. Atomic local commits cover crafts, ruins, boundaries and new
-inhabited environments. Full suite **550 tests**, clean analysis, assets/atlas/
-storage checks and all **36 old complete replay checkpoints** pass; 28 new full
-Round 8 checkpoints are frozen for optimisation. Prior source records and every
-old actor atlas rectangle/pixel row remain unchanged; six bodies append after
-old work poses. Site 13 stays the harbour; new environments use sites 14–16.
+Round 8 content is **complete: 94/94 unique sources across all six authorised
+feature groups**, 718 accepted selections total. Atomic local commits cover real
+supplied crafts, ruin conservation, boundaries/gates and three inhabited procedural
+environments. The count is the earlier 88 plus six new bodies, not two disjoint
+88/94-ID sets. All **553 tests**, clean analysis/formatting, 694 native atlas crops,
+nine storage checks and assets/source audits pass. All **36 old plus 28 new complete
+replay checkpoints** match byte-for-byte. All **14 final-release content browser
+flows pass in Survival/Creative**, including work, ferry deliveries, stable native
+identities, exact reloads and new-world loading. Final screenshots were reviewed.
+See ROUND_8_CONTENT.md. No private player save/profile was used.
 
-Current frozen normal build: `apps/settlement/build/round8-frontiers`. Four matched
-macro samples and eight new environment/ferry UI flows are running serially via
-`/var/tmp/roag-round8/frontiers-verify.py` (resumed PID file:
-frontiers-verify-resume.pid). Initial first-attempt full-suite failure was the
-all-catalogue exhaustion fixture needing explicit new-frontier opt-in; corrected,
-all 550 pass. Existing craft/ruin/gate browser flows pass in both modes on their
-respective frozen releases; final new-environment/visual acceptance remains.
+Final normal Sudo-disabled release is frozen at `apps/settlement/build/round8-final`:
+`6fbcc94951f0344c901515c73ade0cb4344bf00aaeab78f8e22dab81332bd182`.
+Pre-optimisation same-content control: `build/round8-frontiers`, SHA 9ae728ca1de650723469b106ef5a266992a9e958f66702b4e7cbcd34399264c8.
+Original pre-content control remains `/var/tmp/roag-round8/before-release`.
+All 982 prior source-frame records and every old actor-atlas pixel row are intact.
+The six native bodies append after all old work poses. The 13 protected README/
+prior accepted-export hashes match. Site 13 stays the harbour; new sites are 14–16.
 
-The per-sprite tint-cache experiment was measured in both orders and rejected;
-its source/patch/tests are archived under /var/tmp/roag-round8/rejected-tint*. Do
-not reapply add-tint-cache.py. The current optimisation is TerrainViewCache: one
-bounded screen-resolution viewport raster over the existing native terrain image.
-Two pilot pairs improve mean frame time 6.7% and 27.0%; pixel tests pass, including
-origins, alpha borders, fractional pans and integer effective scales up to 12.
-Final full acceptance remains pending; see ROUND_8_PERFORMANCE.md. Cache pixels
-are bounded at 32 MiB, with original rendering during construction/movement,
-fractional physical scale or over-budget requests. Simulation is unchanged.
+**Final performance matrix is running serially**, owned launcher PID recorded in
+`/var/tmp/roag-round8/final-browser-verify.pid` (2812926). Read
+`final-browser-verify.log`, per-case logs and final-browser-checks.exit before
+retrying anything. Its UI phases already pass. Both local full macro pairs pass;
+Survival running mean 96.95→102.24 ms (regression), p95 150→133.4 ms; Creative mean
+124.65→107.83 ms, p95 166.7→150 ms. Survival paused/construction means improve.
+Regional pairs, four environmental/stress pairs and local/regional CPU/heap/GC
+profiles remain pending. No general FPS/throughput/memory gain is established yet.
+Run `/var/tmp/roag-round8/summarize-final.py` after cases finish; it validates matched
+fixture hashes/metadata and collects metrics. Inspect the final logs rather than
+stale first-attempt exit files. Do not run owned builds/tests/other browsers during
+performance samples. The final format initially found one new test's indentation;
+corrected, focused tests and formatting pass, packaging resumed successfully.
 
-Current final-source full checks/package are about to run; inspect owned PIDs/logs
-before retrying. Prior full 553-test run was for the rejected tint candidate;
-current terrain-cache focused tests pass. Gate-history safety and loading of the
-two new overview icons are committed. Five pre-optimisation native browser flows
-pass; remaining three Creative cases are running in frontiers-browser-remaining
-(PID file in that directory). Earlier pause failures were harness races/timeouts;
-the last click had already taken effect, verified before retry. The harness now
-checks durable speed before repeating it. A 96-resident generated Sunlands stress
-fixture with actual arrivals/work/reload passes; inputs are in content-perf-inputs.
-Do not run owned builds/tests/browsers during performance samples. Frozen builds,
-64 replay checkpoints and preservation snapshots remain under /var/tmp/roag-round8.
-No private-save use, README edits, push/deploy or Sudo changes.
+The rejected per-sprite tint cache is archived under rejected-tint*; do not reapply
+add-tint-cache.py. The current committed TerrainViewCache retains one bounded
+screen-resolution terrain viewport raster over the existing native image, capped
+at 32 MiB of pixels. Movement/construction/unsupported scale/budget uses the original
+path. Pixel tests pass for source/origin changes, alpha borders, fractional pans,
+integer effective scales 2–12 and budget limits. Earlier pilots improved means
+6.7% and 27.0%, but final mixed measurements must take precedence. Simulation,
+resident fidelity and background towns are unchanged. A separate generated
+Sunlands stress fixture has 96 actual arrived residents and 80 additional workplaces,
+with real work and exact reload. Inputs: content-perf-inputs. Remaining tasks:
+finish measurements/profiles, record honest results/limits, update ROADMAP and
+ROUND_8_PERFORMANCE, write final evidence and commit the final handoff. No README
+edits, private-save writes, push/deploy or Sudo changes.
 
 Round 7: **93/93 approved sprites implemented**, bringing accepted selections to
 624. Local commits: 2b3299d2 approval, 6cba6e1a waterworks (30), f890e0d7 editable
