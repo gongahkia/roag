@@ -302,16 +302,27 @@ class SettlementRegion {
       town.colony,
       defaults: true,
     ).objects.map((o) => o.cell).toList();
+    bool commissioning(Place kind) =>
+        town.rooms.pendingFor(kind) != null &&
+        (kind == Place.carpenter ||
+            town.rooms.budget(
+                  town.stock[TradeGood.materials]! > 0 &&
+                      town.stock[TradeGood.wares]! > 0,
+                  workshop: kind,
+                ) >
+                0);
     town.colony.industryAvailable = (id, kind) => kind == Place.archive
         ? town.journal.pending == null ||
               town.journal.budget(town.stock[TradeGood.wares]! > 0) > 0
+        : commissioning(kind)
+        ? town.rooms.budget(
+                town.stock[TradeGood.materials]! > 0 &&
+                    town.stock[TradeGood.wares]! > 0,
+                workshop: kind,
+              ) >
+              0
         : kind == Place.carpenter
-        ? town.rooms.pending == null ||
-              town.rooms.budget(
-                    town.stock[TradeGood.materials]! > 0 &&
-                        town.stock[TradeGood.wares]! > 0,
-                  ) >
-                  0
+        ? true
         : kind == Place.mineDepot
         ? town.mine.depotWork(town, id)
         : kind == Place.mineralWorks
@@ -320,10 +331,11 @@ class SettlementRegion {
     town.colony.industryBudget = (id, kind) =>
         kind == Place.archive && town.journal.pending != null
         ? town.journal.budget(town.stock[TradeGood.wares]! > 0)
-        : kind == Place.carpenter && town.rooms.pending != null
+        : commissioning(kind)
         ? town.rooms.budget(
             town.stock[TradeGood.materials]! > 0 &&
                 town.stock[TradeGood.wares]! > 0,
+            workshop: kind,
           )
         : kind == Place.washPlace
         ? math.min(
@@ -349,9 +361,10 @@ class SettlementRegion {
     town.colony.onServiceVisit = (id, p) =>
         town.industry.serve(town.colony, id, p);
     town.colony.industryDescription = (id) {
-      if (town.rooms.pending case final order?
-          when town.colony.kind(id) == Place.carpenter) {
-        return 'Room commission: ${RoomArt.byId[order.kind]!.label} · ${order.progress.toStringAsFixed(1)}/12 productive seconds. Materials: ${town.stock[TradeGood.materials]} · Wares: ${town.stock[TradeGood.wares]}. Paid inputs stay reserved during interruptions.\n';
+      if (town.colony.kind(id) case final kind?
+          when town.rooms.pendingFor(kind) != null) {
+        final order = town.rooms.pendingFor(kind)!;
+        return 'Local commission: ${RoomArt.byId[order.kind]!.label} · ${order.progress.toStringAsFixed(1)}/12 productive ${kind.label} seconds. Materials: ${town.stock[TradeGood.materials]} · Wares: ${town.stock[TradeGood.wares]}. Paid inputs stay reserved during interruptions.\n';
       }
       if (town.journal.pending case final report?
           when town.colony.kind(id) == Place.archive) {
@@ -373,7 +386,8 @@ class SettlementRegion {
         });
         return;
       }
-      if (kind == Place.carpenter && town.rooms.pending != null) {
+      if (commissioning(kind)) {
+        final order = town.rooms.pendingFor(kind)!;
         town.rooms.work(seconds, () {
           if (town.stock[TradeGood.materials]! <= 0 ||
               town.stock[TradeGood.wares]! <= 0) {
@@ -382,7 +396,18 @@ class SettlementRegion {
           for (final g in [TradeGood.materials, TradeGood.wares]) {
             town.stock[g] = town.stock[g]! - 1;
           }
-        });
+        }, workshop: kind);
+        if (order.complete && order.kind.startsWith('craft-')) {
+          final owner =
+              town.colony.people[order.owner]?.name ??
+              town.colony.kind(order.owner)?.label ??
+              'a local room';
+          remember(
+            'craft-commission',
+            town.siteId,
+            '${RoomArt.byId[order.kind]!.label} completed for $owner through actual ${kind.label} work.',
+          );
+        }
         return;
       }
       if (kind == Place.mineralWorks && town.mine.enabled(town)) {

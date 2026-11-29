@@ -30,42 +30,39 @@ SettlementRegion furnishingTown(PlayMode mode) {
 }
 
 void main() {
-  test(
-    'all forty native crops have usable finishes or explicit table footprints',
-    () {
-      expect(RoomArt.sprites, hasLength(40));
-      final r = furnishingTown(PlayMode.creative),
-          c = r.capital.colony,
-          s = r.capital.rooms,
-          owner = c.world.cottages.keys.first;
-      final counter = c.world.nextCottageId;
-      for (final k in RoomArt.kinds) {
-        expect(s.commission(c.world, owner, k.id), isTrue);
-        var consumed = 0;
-        s.work(12, () => consumed++);
-        expect(consumed, 1);
-        final id = s.orders.last.id;
-        expect(s.emptyRoom(c.world, owner, true), isTrue);
-        expect(s.place(c.world, owner, id, const Cell(2, 1)), isTrue);
-        final plan = InteriorPlan.forTarget(
-          InteriorTarget(InteriorKind.house, owner),
-          c,
+  test('all seventy native crops have usable finishes, furnishings or craft footprints', () {
+    expect(RoomArt.sprites, hasLength(70));
+    final r = furnishingTown(PlayMode.creative),
+        c = r.capital.colony,
+        s = r.capital.rooms,
+        owner = c.world.cottages.keys.first;
+    final counter = c.world.nextCottageId;
+    for (final k in RoomArt.kinds) {
+      expect(s.commission(c.world, owner, k.id), isTrue);
+      var consumed = 0;
+      s.work(12, () => consumed++, workshop: k.workshop);
+      expect(consumed, 1);
+      final id = s.orders.last.id;
+      expect(s.emptyRoom(c.world, owner, true), isTrue);
+      expect(s.place(c.world, owner, id, const Cell(2, 1)), isTrue);
+      final plan = InteriorPlan.forTarget(
+        InteriorTarget(InteriorKind.house, owner),
+        c,
+      );
+      if (k.finish == null) {
+        expect(
+          plan.objects.map((o) => o.sprite),
+          containsAll(k.pieces.map((p) => p.$1)),
         );
-        if (k.finish == null) {
-          expect(
-            plan.objects.map((o) => o.sprite),
-            containsAll(k.pieces.map((p) => p.$1)),
-          );
-          expect(s.place(c.world, owner, id, const Cell(4, 5)), isFalse);
-          expect(s.remove(c.world, owner, id), isTrue);
-        } else {
-          expect(plan.finish(k.finish!), k.pieces.single.$1);
-        }
+        expect(s.place(c.world, owner, id, const Cell(4, 5)), isFalse);
+        expect(s.remove(c.world, owner, id), isTrue);
+      } else {
+        expect(plan.finish(k.finish!), k.pieces.single.$1);
       }
-      expect(c.world.nextCottageId, counter);
-      expect(s.orders.map((o) => o.id).toSet().length, RoomArt.kinds.length);
-    },
-  );
+    }
+    expect(c.world.nextCottageId, counter);
+    expect(s.orders.map((o) => o.id).toSet().length, RoomArt.kinds.length);
+  });
   test('part-paid commissions resume without reserving twice and reject cross-room ownership', () {
     final r = furnishingTown(PlayMode.survival),
         t = r.capital,

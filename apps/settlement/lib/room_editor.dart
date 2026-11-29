@@ -75,8 +75,44 @@ class _RoomEditorState extends State<RoomEditor> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
-                'Commission: one Material + one Ware, then twelve productive Carpenter seconds. Furnishings change appearance and give no additional mood bonus.',
+              Text(
+                'Commission: one Material + one Ware, then twelve productive ${RoomArt.byId[kind]!.workshop.label} seconds. Display items give no additional mood bonus.',
+              ),
+              ExpansionTile(
+                title: const Text('Local craft proposals'),
+                subtitle: const Text(
+                  'Seeded household proposals · completed work brings new proposals',
+                ),
+                children: [
+                  for (final proposal in store.proposals(
+                    widget.colony.world,
+                    owner,
+                  ))
+                    ListTile(
+                      title: Text(proposal.label),
+                      subtitle: Text(
+                        'Made by ${proposal.workshop.label} · one Material + one Ware',
+                      ),
+                      trailing: TextButton(
+                        onPressed:
+                            store.orders.any(
+                              (o) =>
+                                  o.owner == owner &&
+                                  o.kind == proposal.id &&
+                                  !o.complete,
+                            )
+                            ? null
+                            : () => edit(
+                                () => store.requestCraft(
+                                  widget.colony.world,
+                                  owner,
+                                  proposal.id,
+                                ),
+                              ),
+                        child: Text('Request ${proposal.label}'),
+                      ),
+                    ),
+                ],
               ),
               Wrap(
                 spacing: 8,
@@ -86,7 +122,14 @@ class _RoomEditorState extends State<RoomEditor> {
                     value: kind,
                     items: [
                       for (final k in RoomArt.kinds)
-                        DropdownMenuItem(value: k.id, child: Text(k.label)),
+                        DropdownMenuItem(
+                          value: k.id,
+                          child: Text(
+                            k.id.startsWith('craft-')
+                                ? '${k.label} · ${k.workshop.label}'
+                                : k.label,
+                          ),
+                        ),
                     ],
                     onChanged: (v) => setState(() => kind = v!),
                   ),
@@ -99,7 +142,7 @@ class _RoomEditorState extends State<RoomEditor> {
                 ],
               ),
               Text(
-                '${store.orders.where((o) => !o.complete).length} town commissions waiting · ${store.pending == null ? 'No pending work' : '${RoomArt.byId[store.pending!.kind]!.label}: ${store.pending!.progress.toStringAsFixed(1)}/12s'}',
+                '${store.orders.where((o) => !o.complete).length} town commissions waiting · ${store.pending == null ? 'No pending work' : '${RoomArt.byId[store.pending!.kind]!.label}: ${store.pending!.progress.toStringAsFixed(1)}/12s at ${RoomArt.byId[store.pending!.kind]!.workshop.label}'}',
               ),
               Wrap(
                 spacing: 8,

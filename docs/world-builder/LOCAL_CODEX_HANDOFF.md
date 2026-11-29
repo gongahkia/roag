@@ -5,6 +5,16 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
+Round 8 progress: **30/94 sprites implemented** (regional crafts). Twelve focused
+tests, clean analysis, native 636-crop atlas/storage checks, release compilation and
+all 36 byte-identical old/Round 7 replay checkpoints pass. Browser checks remain
+running via `/var/tmp/roag-round8/crafts-verify.py` (resumed PID in
+crafts-verify-resume.pid); its frozen build is `apps/settlement/build/round8-crafts`.
+Check crafts-checks.exit and logs before repeating. All four baseline browser cases
+and 513 baseline tests pass; baseline-models-ready is set. Model editing may resume
+after crafts-build-ready (already set); do not run owned builds/tests during its
+browser samples. See ROUND_8_CONTENT.md for scope/failures and pending work.
+
 **Active assignment: combined Round 8 implementation.** The owner now requests all
 six groups: Working Frontiers, Regional Craft Commissions, Layered Ruins and
 Remembrance, Sunlands/oasis peoples, Emberlands/ash peoples and Tidal Isles/coastal

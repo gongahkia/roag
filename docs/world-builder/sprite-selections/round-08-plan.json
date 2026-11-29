@@ -2,8 +2,8 @@
   "round": 8,
   "approval": "Owner requested all three earlier content systems plus all three environment/inhabitant concepts, with atomic local commits. Manifests identify 88 earlier crops plus six neutral bodies, 94 unique IDs; no second 88-ID environment list exists.",
   "approved": 94,
-  "implemented": 0,
-  "pending": 94,
+  "implemented": 30,
+  "pending": 64,
   "featureGroups": [
     "Working frontiers",
     "Regional craft commissions",
@@ -1011,11 +1011,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "3abfb6e4b803becf1f5f8d22b9bddc16f5c673bd7c125a73b3fe3e0aa6a73184",
-      "foregroundMaskSha256": "210252ee9ef2f8d3f5185d8eafea5cd83ebbc3abe6836d76f3266d544b34a200"
+      "foregroundMaskSha256": "210252ee9ef2f8d3f5185d8eafea5cd83ebbc3abe6836d76f3266d544b34a200",
+      "runtime": "craft-r04-c034",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r04-c035",
@@ -1028,11 +1030,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "b1403cc2d33c80f0a9ebd5d78224f580fb1110c7f198f468fae2038608a5c0e7",
-      "foregroundMaskSha256": "05a00b8d3be32462395e7e70851db525a53e186ce9bbadb8cffba102d3d5013d"
+      "foregroundMaskSha256": "05a00b8d3be32462395e7e70851db525a53e186ce9bbadb8cffba102d3d5013d",
+      "runtime": "craft-r04-c035",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r04-c036",
@@ -1045,11 +1049,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "c47c09f61e215b0a531f6e802d5e059058cb14c6bd0cb663199d86241cc7b826",
-      "foregroundMaskSha256": "41dc7415fe55157119e7c0bc9663149562edac77bd3a5acbd9281d169f508efe"
+      "foregroundMaskSha256": "41dc7415fe55157119e7c0bc9663149562edac77bd3a5acbd9281d169f508efe",
+      "runtime": "craft-r04-c036",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r04-c037",
@@ -1062,11 +1068,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "96d806b5ef81cb796ffa58037d22441850eeb7d99684ff24462513e89626d9a8",
-      "foregroundMaskSha256": "19a74cfc91e11fcf4575ced8951e0e6b68f3be5408bdc7553f1474f4d34e5381"
+      "foregroundMaskSha256": "19a74cfc91e11fcf4575ced8951e0e6b68f3be5408bdc7553f1474f4d34e5381",
+      "runtime": "craft-r04-c037",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r04-c038",
@@ -1079,11 +1087,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "8ae58510cd28e27fb271ed06dbabb595d716a1627202fbc56df6af626e7da131",
-      "foregroundMaskSha256": "8ea73072f99e624d53ab7009e37c0b47b2aa5aeb7797162230ebfca1b81cabe6"
+      "foregroundMaskSha256": "8ea73072f99e624d53ab7009e37c0b47b2aa5aeb7797162230ebfca1b81cabe6",
+      "runtime": "craft-r04-c038",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r04-c039",
@@ -1096,11 +1106,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "36841267ad53822e2b36aff9dcf2767dafea9eddf3ad3d6e03ddc5ba7f8375b1",
-      "foregroundMaskSha256": "9cbf5cc39ae9bee99382a6bf252b8d315a24257fab3d775d6c3f012fa680a032"
+      "foregroundMaskSha256": "9cbf5cc39ae9bee99382a6bf252b8d315a24257fab3d775d6c3f012fa680a032",
+      "runtime": "craft-r04-c039",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r04-c040",
@@ -1113,11 +1125,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "b7940b1dba15f3722e776358846fc449ecb8ca65c63417fec9ed4b6624d09347",
-      "foregroundMaskSha256": "0c688ef9343e8c4f4d095e2b68d8856c911ed4c697aff5073c7b26222eee14f2"
+      "foregroundMaskSha256": "0c688ef9343e8c4f4d095e2b68d8856c911ed4c697aff5073c7b26222eee14f2",
+      "runtime": "craft-r04-c040",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r04-c041",
@@ -1130,11 +1144,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "c63a16dc47698b00233cf0d0f01fac095fc162c73f3f0030a98c56e971ae1456",
-      "foregroundMaskSha256": "9ff114f05bd38165d0e13518436e13f2593bd35c61c17bf3dd113d6f95847756"
+      "foregroundMaskSha256": "9ff114f05bd38165d0e13518436e13f2593bd35c61c17bf3dd113d6f95847756",
+      "runtime": "craft-r04-c041",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r04-c042",
@@ -1147,11 +1163,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "bb67790c7aa9953a5a5247e61afa928d8e7d76e928f15a3759143c0bc65a3f0e",
-      "foregroundMaskSha256": "8db91ed93aac7c54133ce60d2538ed9a2c6f67acdc7ae9bfac60c621b72d225e"
+      "foregroundMaskSha256": "8db91ed93aac7c54133ce60d2538ed9a2c6f67acdc7ae9bfac60c621b72d225e",
+      "runtime": "craft-r04-c042",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r04-c043",
@@ -1164,11 +1182,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "395ef19dd0f9af70eabd333f68d4203f77a3380eae2acfb0b23a468d7b33d808",
-      "foregroundMaskSha256": "05019ba8f3041dd43e9c68b928cdaf5eddf980fb7cf9dc730fcdc89703d282ed"
+      "foregroundMaskSha256": "05019ba8f3041dd43e9c68b928cdaf5eddf980fb7cf9dc730fcdc89703d282ed",
+      "runtime": "craft-r04-c043",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r04-c044",
@@ -1181,11 +1201,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "dea3fb717e4f22bdc27f938bd0c9e2f67d2be70da00a223e92f8c127c3c244d9",
-      "foregroundMaskSha256": "89c840faf88909a11c02ff6372d7842094579971281fc30a56415d287b3632ce"
+      "foregroundMaskSha256": "89c840faf88909a11c02ff6372d7842094579971281fc30a56415d287b3632ce",
+      "runtime": "craft-r04-c044",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r04-c045",
@@ -1198,11 +1220,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "d459bf788b2117332375f1275bccbfff10e341432357c8f0c468f05eb63bd1ad",
-      "foregroundMaskSha256": "9faacec0e046815fcc2300f7357cd4a70146e3d66c8cc1cd3698bb59e121f056"
+      "foregroundMaskSha256": "9faacec0e046815fcc2300f7357cd4a70146e3d66c8cc1cd3698bb59e121f056",
+      "runtime": "craft-r04-c045",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r04-c046",
@@ -1215,11 +1239,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "88c2caef5e747e48a132a6bfa22a369ca8c522b35c7bad930c01cabd1a8de9df",
-      "foregroundMaskSha256": "6808ddaddc84caf338d5e5e318eab69c0fa983f10b7ecca4152a7cb74f334fd3"
+      "foregroundMaskSha256": "6808ddaddc84caf338d5e5e318eab69c0fa983f10b7ecca4152a7cb74f334fd3",
+      "runtime": "craft-r04-c046",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r04-c047",
@@ -1232,11 +1258,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "2a9111a6415c2770989079052a986857669e31fe9b33bf3eb30fdc294036f69c",
-      "foregroundMaskSha256": "7abb02922ca5e3f75562c54b3434023adf5fe62782a8b2ef74bc617be7e4e4fc"
+      "foregroundMaskSha256": "7abb02922ca5e3f75562c54b3434023adf5fe62782a8b2ef74bc617be7e4e4fc",
+      "runtime": "craft-r04-c047",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r23-c000",
@@ -1249,11 +1277,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "0351ea43b03a4a114223923c1221bf306aeb9bef32c8cbab16d4dcd89ddca952",
-      "foregroundMaskSha256": "697ab71e00816d0a12e0cfa12a735a9f90f671310605e635f6fb417cfa3907e9"
+      "foregroundMaskSha256": "697ab71e00816d0a12e0cfa12a735a9f90f671310605e635f6fb417cfa3907e9",
+      "runtime": "craft-r23-c000",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r23-c001",
@@ -1266,11 +1296,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "d59959386b8c8c0aaa88f15d2b4ef5a6b49c03e9abfccdad0bd1b4009b1bfff6",
-      "foregroundMaskSha256": "89dac20860734960404126c2ec30235deee4831d3ed90bf1e6b8922cebbf30a5"
+      "foregroundMaskSha256": "89dac20860734960404126c2ec30235deee4831d3ed90bf1e6b8922cebbf30a5",
+      "runtime": "craft-r23-c001",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r23-c003",
@@ -1283,11 +1315,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "3e71c06224860af1dd02ccc0aa49929e369607de916893ff272fa82350bee3c0",
-      "foregroundMaskSha256": "0cfa2b5796d41b8627c5694ebf9b63f86674ff06198811538f4d12f1f2ce0258"
+      "foregroundMaskSha256": "0cfa2b5796d41b8627c5694ebf9b63f86674ff06198811538f4d12f1f2ce0258",
+      "runtime": "craft-r23-c003",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r23-c004",
@@ -1300,11 +1334,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "a6e8f330eeb285416062b8daddd8df3e25a7bb4decdb33eb84e691c3becd72c9",
-      "foregroundMaskSha256": "579e35bd4366db312d2899833a22973d4e42ab18b1f65c16aa89b7ee9a6da2f0"
+      "foregroundMaskSha256": "579e35bd4366db312d2899833a22973d4e42ab18b1f65c16aa89b7ee9a6da2f0",
+      "runtime": "craft-r23-c004",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r23-c005",
@@ -1317,11 +1353,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "4b550870e0a04621787aa55d243ba0c9bac0249853f33eb2225c17d93413d57f",
-      "foregroundMaskSha256": "81de43ac0e491bbde05e358688adf2aa0aa1b9468ef4cd24422597eaf1ac66d5"
+      "foregroundMaskSha256": "81de43ac0e491bbde05e358688adf2aa0aa1b9468ef4cd24422597eaf1ac66d5",
+      "runtime": "craft-r23-c005",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r23-c006",
@@ -1334,11 +1372,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "5b8d5dd57d8596c775a3fa3508e88375aedf0549f4f1ba930dc3e685e2c96e82",
-      "foregroundMaskSha256": "298c096bd17ff83d43221125838bc95e33c83ca372f19f2cbbe1353d6e81b28c"
+      "foregroundMaskSha256": "298c096bd17ff83d43221125838bc95e33c83ca372f19f2cbbe1353d6e81b28c",
+      "runtime": "craft-r23-c006",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r23-c007",
@@ -1351,11 +1391,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "3b7779bc9792f40f258b99dd87ef42900f37015ddac93880ae4b945b23930a82",
-      "foregroundMaskSha256": "7f8a6a766f719845ba0dc3dc8d4dd7f381fad2b003f714331e6dfcd70cdd6e6e"
+      "foregroundMaskSha256": "7f8a6a766f719845ba0dc3dc8d4dd7f381fad2b003f714331e6dfcd70cdd6e6e",
+      "runtime": "craft-r23-c007",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r43-c002",
@@ -1368,11 +1410,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "e61432dfe6534cb04f7a36bbdad990e8bdc9e9919ef28edd6c23cd7e22dc177a",
-      "foregroundMaskSha256": "1f34ad25ab88131c72e6993da1a1d9848eaaf4190a5d5922e7c5eae926bf8ae1"
+      "foregroundMaskSha256": "1f34ad25ab88131c72e6993da1a1d9848eaaf4190a5d5922e7c5eae926bf8ae1",
+      "runtime": "craft-r43-c002",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r43-c003",
@@ -1385,11 +1429,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "d01da24d5e4060c9dcda4969ad8fe9e64befc5063945b0e874b323e5fa56f276",
-      "foregroundMaskSha256": "2db322706c9ab990417927bdecdb0d4a4114c5a0ca91484f10e85100dc390913"
+      "foregroundMaskSha256": "2db322706c9ab990417927bdecdb0d4a4114c5a0ca91484f10e85100dc390913",
+      "runtime": "craft-r43-c003",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r43-c004",
@@ -1402,11 +1448,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "f19257f473712fb741bea764ff2fcd5a8d530c1945cc26b168d226c9f8e895c2",
-      "foregroundMaskSha256": "8a0205d1219408c9b9e62acbe61d57fa5e76e58d2486e5ca66957f8d47a26440"
+      "foregroundMaskSha256": "8a0205d1219408c9b9e62acbe61d57fa5e76e58d2486e5ca66957f8d47a26440",
+      "runtime": "craft-r43-c004",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r43-c005",
@@ -1419,11 +1467,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "18cb4acbe3959690e09830d12925031f7630bfa3e1f97068edd5c353ae5e6f2b",
-      "foregroundMaskSha256": "4c4e0dd56609ae4422cb6abf3455e08b0ca7b32a2270f383576a7b9fa64d4f79"
+      "foregroundMaskSha256": "4c4e0dd56609ae4422cb6abf3455e08b0ca7b32a2270f383576a7b9fa64d4f79",
+      "runtime": "craft-r43-c005",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r43-c011",
@@ -1436,11 +1486,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "245ea923f54a498c4a62db4b3dadffb674b5bc0e3042f963c8b840eac5ead0b8",
-      "foregroundMaskSha256": "147ff35d50a89ec9277b5e5317b136c12639a39fa507917a2d2963a975bdd606"
+      "foregroundMaskSha256": "147ff35d50a89ec9277b5e5317b136c12639a39fa507917a2d2963a975bdd606",
+      "runtime": "craft-r43-c011",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r43-c012",
@@ -1453,11 +1505,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "3610d29fce63944a1bb048dc8ba93609e755f66e699978c481c911803895543a",
-      "foregroundMaskSha256": "1748d7783079ac4d1e99cb9ad65422f01aa9d5c59de98d4f1542293d5da08b9d"
+      "foregroundMaskSha256": "1748d7783079ac4d1e99cb9ad65422f01aa9d5c59de98d4f1542293d5da08b9d",
+      "runtime": "craft-r43-c012",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r43-c013",
@@ -1470,11 +1524,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "b371314bea5cc06fd451be1f126dba25b9f8a3f4db8ce9f5da275bcd43a8cf34",
-      "foregroundMaskSha256": "93b5ebf7a1065db7666f966555f6ec617a0f9c3665e742eadca452dad4507b8e"
+      "foregroundMaskSha256": "93b5ebf7a1065db7666f966555f6ec617a0f9c3665e742eadca452dad4507b8e",
+      "runtime": "craft-r43-c013",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r43-c014",
@@ -1487,11 +1543,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "35f0bc9f120b39f10f5652aa6b82bc606fc5bcd288072215a08a860b8b09c24b",
-      "foregroundMaskSha256": "01a8be6b869865937b36dad4da7d8b4c4a0f2192889bf5e37937e43e73a21e1e"
+      "foregroundMaskSha256": "01a8be6b869865937b36dad4da7d8b4c4a0f2192889bf5e37937e43e73a21e1e",
+      "runtime": "craft-r43-c014",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r44-c013",
@@ -1504,11 +1562,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "item",
       "tranche": "Material crafts and town commissions",
       "rgbaSha256": "7b618e42b25bf5765bda44a7b5763b9d2d5dc525e0b0f94a0b105b8dae6c84b7",
-      "foregroundMaskSha256": "09531cef3c1197bbba27c77a35cd8d2b6636f7f8eb7ff558938346557a582f0c"
+      "foregroundMaskSha256": "09531cef3c1197bbba27c77a35cd8d2b6636f7f8eb7ff558938346557a582f0c",
+      "runtime": "craft-r44-c013",
+      "contentRole": "paid native commission and seeded household proposal"
     },
     {
       "id": "urizen-onebit-r29-c104",

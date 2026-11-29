@@ -1,13 +1,27 @@
 import 'model.dart';
+import 'craft_commissions.dart';
 
 class FurnishingKind {
   final String id, label;
   final String? finish;
+  final Place workshop;
   final List<(String, Cell)> pieces;
-  const FurnishingKind(this.id, this.label, this.pieces, {this.finish});
+  const FurnishingKind(
+    this.id,
+    this.label,
+    this.pieces, {
+    this.finish,
+    this.workshop = Place.carpenter,
+  });
 }
 
 abstract final class RoomArt {
+  static const workshops = {
+    Place.carpenter,
+    Place.alchemist,
+    Place.jeweller,
+    Place.tailor,
+  };
   static String crop(int r, int c) =>
       'home-r${r.toString().padLeft(2, '0')}-c${c.toString().padLeft(3, '0')}';
   static final kinds = <FurnishingKind>[
@@ -71,6 +85,10 @@ abstract final class RoomArt {
     FurnishingKind('high-back', 'Tall-backed furnishing', [
       (crop(36, 18), const Cell(0, 0)),
     ]),
+    for (final design in CraftArt.designs)
+      FurnishingKind('craft-${design.id}', design.label, [
+        (design.sprite, const Cell(0, 0)),
+      ], workshop: design.workshop),
   ];
   static final byId = {for (final k in kinds) k.id: k};
   static final sprites = {
@@ -96,6 +114,9 @@ abstract final class RoomArt {
         Place.readingRoom,
         Place.archive,
         Place.carpenter,
+        Place.alchemist,
+        Place.jeweller,
+        Place.tailor,
       ].contains(w.places[id] == null ? null : w.at(w.places[id]!).place);
   static bool inside(Cell p) =>
       p.x > 0 &&
@@ -146,7 +167,41 @@ class RoomFurnishings {
   final List<Map<String, RoomLayout>> undoStack = [], redoStack = [];
   List<Cell> Function(String)? defaultCells;
   void Function()? onChanged;
+  final Map<Place, FurnishingOrder?> _pendingByWorkshop = {};
   FurnishingOrder? get pending => orders.where((o) => !o.complete).firstOrNull;
+  FurnishingOrder? pendingFor(Place workshop) {
+    if (!RoomArt.workshops.contains(workshop)) return null;
+    if (!_pendingByWorkshop.containsKey(workshop)) {
+      _pendingByWorkshop[workshop] = orders
+          .where(
+            (o) => !o.complete && RoomArt.byId[o.kind]!.workshop == workshop,
+          )
+          .firstOrNull;
+    }
+    return _pendingByWorkshop[workshop];
+  }
+
+  List<FurnishingKind> proposals(Landscape world, String owner) => [
+    for (final design in CraftArt.proposals(
+      world,
+      owner,
+      orders
+          .where(
+            (o) =>
+                o.owner == owner && o.complete && o.kind.startsWith('craft-'),
+          )
+          .length,
+    ))
+      RoomArt.byId['craft-${design.id}']!,
+  ];
+  bool requestCraft(Landscape world, String owner, String kind) {
+    if (!proposals(world, owner).any((p) => p.id == kind) ||
+        orders.any((o) => o.owner == owner && o.kind == kind && !o.complete)) {
+      return false;
+    }
+    return commission(world, owner, kind);
+  }
+
   FurnishingOrder? order(String id) =>
       orders.where((o) => o.id == id).firstOrNull;
   bool commission(Landscape w, String owner, String kind) {
@@ -157,17 +212,26 @@ class RoomFurnishings {
       return false;
     }
     orders.add(FurnishingOrder('furnishing-${next++}', owner, kind));
+    _pendingByWorkshop.remove(RoomArt.byId[kind]!.workshop);
     onChanged?.call();
     return true;
   }
 
-  double budget(bool supplied) => pending == null
-      ? 0
-      : pending!.reserved || supplied
-      ? 12 - pending!.progress
-      : 0;
-  void work(double seconds, void Function() consume) {
-    final p = pending;
+  double budget(bool supplied, {Place workshop = Place.carpenter}) {
+    final order = pendingFor(workshop);
+    return order == null
+        ? 0
+        : order.reserved || supplied
+        ? 12 - order.progress
+        : 0;
+  }
+
+  void work(
+    double seconds,
+    void Function() consume, {
+    Place workshop = Place.carpenter,
+  }) {
+    final p = pendingFor(workshop);
     if (p == null || seconds <= 0 || seconds > 12 - p.progress + 1e-6) {
       throw StateError('Invalid furnishing work.');
     }
@@ -179,6 +243,7 @@ class RoomFurnishings {
     if (p.progress >= 12 - 1e-9) {
       p.progress = 12;
       p.complete = true;
+      _pendingByWorkshop.remove(workshop);
       revision++;
     }
   }
@@ -292,6 +357,7 @@ class RoomFurnishings {
     for (final e in all.entries) e.key: e.value.toJson(),
   };
   void restore(dynamic raw, Landscape w, int materials, int wares) {
+    _pendingByWorkshop.clear();
     Never bad() =>
         throw const FormatException('Invalid room furnishings checkpoint.');
     if (raw is! Map ||
@@ -307,7 +373,7 @@ class RoomFurnishings {
     bool owner(dynamic id) {
       if (id is! String) return false;
       final m = RegExp(
-        r'^(home|inn|hall|communityKitchen|readingRoom|archive|carpenter)-([1-9][0-9]*)$',
+        r'^(home|inn|hall|communityKitchen|readingRoom|archive|carpenter|alchemist|jeweller|tailor)-([1-9][0-9]*)$',
       ).firstMatch(id);
       return m != null && int.parse(m[2]!) < w.nextCottageId;
     }
