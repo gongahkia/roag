@@ -1,0 +1,25 @@
+{
+  "status": "verification-in-progress",
+  "implemented": 93,
+  "approvedTotal": 624,
+  "tests": 510,
+  "authoritativeReplayMatches": 24,
+  "geometryCheckpointMatches": 12,
+  "nativeAtlasCrops": 606,
+  "preservation": {
+    "readmes": 6,
+    "oldSourceFrameRecords": 889,
+    "actorAtlasUnchanged": true,
+    "priorAcceptedExports": [
+      "docs/world-builder/sprite-selections/round-01.json",
+      "docs/world-builder/sprite-selections/round-02.json",
+      "docs/world-builder/sprite-selections/round-03.json",
+      "docs/world-builder/sprite-selections/round-04.json",
+      "docs/world-builder/sprite-selections/round-05.json",
+      "docs/world-builder/sprite-selections/round-06.json"
+    ]
+  },
+  "releaseSha256": "0f77e13c9bb6d2c7e21d6180a4cc11f1325e6aad401bf1dc75621d0013e487ea",
+  "artifactRoot": "/var/tmp/roag-round7-implementation",
+  "browserLimit": "Software WebGL crashes reproduced in the pre-Round-7 release as well as the new release; no matching core or kernel OOM record; cause unverified. CPU CanvasKit comparisons and final UI verification pending."
+}
