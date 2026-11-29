@@ -6,6 +6,7 @@ import 'package:roag_settlement/boundary_art.dart';
 import 'package:roag_settlement/colony.dart';
 import 'package:roag_settlement/model.dart';
 import 'package:roag_settlement/region.dart';
+import 'package:roag_settlement/residents.dart';
 import 'package:roag_settlement/rules.dart';
 import 'package:roag_settlement/world_creation.dart';
 
@@ -51,6 +52,33 @@ void main() {
       }
     }
     expect(seen.length, greaterThanOrEqualTo(21));
+  });
+  test('Undo restores a removed closed gate open when a traveller has committed to its approach', () {
+    final r = gateTown(PlayMode.creative),
+        c = r.active.colony,
+        root = const Cell(5, 13),
+        id = c.world.at(root).placeId!;
+    expect(c.toggleGate(id), isTrue);
+    paint(c, Tool.remove, root);
+    final person = c.people.values.first;
+    person
+      ..arrived = true
+      ..cell = const Cell(6, 14)
+      ..x = 6.5
+      ..y = 14.5
+      ..activity = Activity.returning
+      ..destination = person.homeId;
+    person.route.addAll([
+      const Cell(6, 13),
+      const Cell(6, 12),
+      const Cell(7, 12),
+      const Cell(8, 12),
+    ]);
+    expect(c.session.undo(), isTrue);
+    c.reconcile(c.session.world);
+    expect(c.gates[id]!.closed, isFalse);
+    expect(c.world.roadCell(const Cell(6, 13)), isTrue);
+    expect(SettlementRegion.decode(r.encode()).encode(), r.encode());
   });
   for (final mode in PlayMode.values) {
     test(

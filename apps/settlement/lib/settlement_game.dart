@@ -145,6 +145,8 @@ class SettlementGame extends FlameGame {
       'clear',
       'water',
       'boulder',
+      'atlas-desert',
+      'atlas-volcano',
       'bridge-h',
       'bridge-v',
       ...BiomeArt.sprites,
@@ -1407,7 +1409,14 @@ class _LandscapeLayer extends Component {
           game.parcelRevealAge < game.parcelRevealDelay(c, parcel) + .65) {
         continue;
       }
-      if (!visible.overlaps(Rect.fromLTWH(c.x * 12.0, c.y * 12.0, 12, 12))) {
+      if (!visible.overlaps(
+        Rect.fromLTWH(
+          c.x * 12.0,
+          c.y * 12.0,
+          scene.at(c).place == Place.wideFrontierGate ? 24 : 12,
+          12,
+        ),
+      )) {
         continue;
       }
       actorsThrough((c.y + 1) * 12.0);

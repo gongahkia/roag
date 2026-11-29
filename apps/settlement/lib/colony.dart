@@ -562,6 +562,23 @@ class Colony extends Residents {
   @override
   void reconcile(Landscape next, {bool restored = false, bool reset = false}) {
     if (!identical(next, world)) {
+      // restoring construction must not close a gate through a committed traveller.
+      for (final e in gates.entries) {
+        if (e.value.closed &&
+            next.places[e.key] == e.value.root &&
+            actors.any(
+              (r) =>
+                  r.cell == e.value.entrance ||
+                  r.route.contains(e.value.entrance),
+            )) {
+          e.value.closed = false;
+          remember(
+            'frontier-gate',
+            'A restored frontier gate was left open for committed travellers.',
+            e.value.root,
+          );
+        }
+      }
       final before = world.completeBridgeCells.length,
           after = next.completeBridgeCells.length;
       if (before != after) {
