@@ -390,6 +390,7 @@ async function run(browser, name) {
       await page.waitForFunction(() => window.settlementMetrics.interiorVisible === true);
       if (await page.evaluate(() => typeof window.settlementMetrics.cameraGesture === 'boolean')) {
         await page.waitForFunction(() => window.settlementMetrics.terrainViewPixelBytes === 0);
+        timers.roomTerrainPixelBytes = await page.evaluate(() => window.settlementMetrics.terrainViewPixelBytes);
       }
     }
     const interior = await sample('interior', Number(process.env.SETTLEMENT_INTERIOR_MS || 2200));
