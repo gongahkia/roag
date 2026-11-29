@@ -5,6 +5,16 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
+Loading-screen visual follow-up is complete: full-opacity game sprite masks
+(grass/oak/boulder/water/dirt) fill each patch at native integer 2× scale; the
+illustration disclaimer is removed. Desktop/phone, progress, reduced motion and
+cleanup browser checks pass; normal packaging passes. The game bundle stays
+byte-identical to ff466fc5. Current preview serves build/site/settlement at
+http://127.0.0.1:37612/roag/settlement/, PID 3145931 (replaces the earlier preview
+PID below). Evidence: /var/tmp/roag-loading-sprites-result.json. See the follow-up
+section in LOADING_AND_LAND_UX.md. Frozen Round 8 builds are preserved.
+
+
 Round 8 is **complete: 94/94 unique approved sources across all six authorised
 feature groups**, 718 accepted selections total. Working Frontiers, Regional Craft
 Commissions, Layered Ruins and Remembrance, Sunlands/oasis peoples, Emberlands/ash

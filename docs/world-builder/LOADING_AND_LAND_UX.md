@@ -118,3 +118,26 @@ host load, browser/backend, complete opening time and CPU samples while requirin
 an exact paused save. `tool/loading_ui_browser.cjs` covers reduced motion, loader
 lifecycle, desktop/phone illustration, both new-world modes, authored room reloads,
 blocked fresh Survival, free Creative land and a developed Survival purchase.
+
+## Sprite visibility follow-up · 29 November 2026
+
+The loader now uses full 24×24 patches drawn from the game's 12×12 grass, oak,
+boulder, water and dirt sprites at integer 2× scale, with terrain colours and
+nearest-neighbour rendering. Small faded atlas symbols were replaced; source
+masks are prepared once when the shared atlas loads. The visible illustration
+footer and its unused CSS were removed, and the canvas label is simply
+“Patchwork landscape”. Progress, reduced motion and lifecycle behaviour remain.
+
+Browser checks in a separate incognito preview verified desktop and 390×844
+layouts, 200 sprite draws at completion, 12×12 source / 24×24 destination,
+full opacity, disabled smoothing, monotonic progress, reduced-motion stability
+and finish/restart cleanup. The resize tool initially reported a desktop draw
+error; the subsequent DOM metrics and screenshot confirmed the 390×844 layout.
+The normal Sudo-disabled release build passes. Its game bundle is byte-identical
+to ff466fc5; no simulation/save change or full model-suite rerun was needed.
+An initial release invocation used the repository root and failed to find the
+script; rerunning from apps/settlement passed. Browser capture artifacts remain
+under the T3 browser-artifacts directory; CLI evidence is
+/var/tmp/roag-loading-sprites-result.json and roag-loading-sprites-build.log.
+The local preview now serves build/site/settlement; frozen Round 8 artifacts stay
+unchanged. README files and private saves remain untouched.

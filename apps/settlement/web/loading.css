@@ -26,5 +26,4 @@
 #loading progress::-webkit-progress-value { background: #c9c38a; }
 #loading progress::-moz-progress-bar { background: #c9c38a; }
 #loading progress[hidden] { display: none; }
-#loading p { margin: 12px 0 0; color: #a6b49d; font-size: 12px; }
 @media (max-width: 480px) { #loading .landscape-loading { padding: 20px; } }
