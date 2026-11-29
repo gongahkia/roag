@@ -28,7 +28,7 @@ class TerrainViewCache {
     final needed = visible.intersect(bounds);
     if (needed.isEmpty || scale < 2 || scale > 24) return false;
     final candidate = (source, origin, visible, scale);
-    if (_candidate == candidate) {
+    if (_candidate == candidate && allowBuild) {
       _quietFrames++;
     } else {
       _candidate = candidate;

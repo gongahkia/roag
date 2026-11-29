@@ -94,6 +94,8 @@ void main() {
     }
     expect(cache.builds, 0);
     await frame(a, const Offset(0, 0), 4, cache: cache);
+    expect(cache.builds, 0);
+    await frame(a, const Offset(0, 0), 4, cache: cache);
     expect(cache.builds, 1);
     expect(
       await frame(
