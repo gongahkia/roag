@@ -26,17 +26,30 @@ class WorldDraft {
   final String seed;
   final EnvironmentPreset preset;
   final PlayMode mode;
-  const WorldDraft(this.seed, this.preset, [this.mode = PlayMode.survival]);
+  final bool frontiers;
+  const WorldDraft(
+    this.seed,
+    this.preset, [
+    this.mode = PlayMode.survival,
+    this.frontiers = false,
+  ]);
 
-  SettlementRegion createRegion() => SettlementRegion.fromColony(
-    Colony(LandscapeSession(WorldGeneration.create(seed, preset)))
-      ..incidentMode = mode == PlayMode.creative
-          ? IncidentMode.peaceful
-          : IncidentMode.standard,
-    progression: mode == PlayMode.creative
-        ? ProgressionMode.freeBuild
-        : ProgressionMode.discovery,
-  );
+  SettlementRegion createRegion() {
+    final r = SettlementRegion.fromColony(
+      Colony(
+          LandscapeSession(WorldGeneration.create(seed, preset)),
+          nativeFrontier: preset.newFrontier,
+        )
+        ..incidentMode = mode == PlayMode.creative
+            ? IncidentMode.peaceful
+            : IncidentMode.standard,
+      progression: mode == PlayMode.creative
+          ? ProgressionMode.freeBuild
+          : ProgressionMode.discovery,
+    );
+    if (frontiers || preset.newFrontier) r.enableFrontiers();
+    return r;
+  }
 }
 
 // draft controls do not hold or modify the active colony.
@@ -143,7 +156,7 @@ class _WorldCreationDialogState extends State<WorldCreationDialog> {
         onPressed: () {
           try {
             final text = canonicalSeed(seed.text);
-            Navigator.pop(context, WorldDraft(text, preset, mode));
+            Navigator.pop(context, WorldDraft(text, preset, mode, true));
           } on FormatException catch (e) {
             setState(() => error = e.message);
           }

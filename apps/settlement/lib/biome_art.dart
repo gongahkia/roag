@@ -17,9 +17,16 @@ abstract final class BiomeArt {
       return crop(5, [9, 14, 20][v % 3]);
     }
     if (lot.terrain == Terrain.ground && !lot.path) {
-      if (biome == EnvironmentPreset.saltCoast) return crop(5, 2);
+      if ([
+        EnvironmentPreset.saltCoast,
+        EnvironmentPreset.sunlands,
+        EnvironmentPreset.tidalIsles,
+      ].contains(biome)) {
+        return crop(5, 2);
+      }
       if (biome == EnvironmentPreset.highlands ||
-          biome == EnvironmentPreset.frontier) {
+          biome == EnvironmentPreset.frontier ||
+          biome == EnvironmentPreset.emberlands) {
         return crop(5, 17);
       }
     }

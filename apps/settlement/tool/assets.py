@@ -692,8 +692,10 @@ HABITAT_COLORS = {name: colors for name, colors in zip(HABITAT_BODIES, [
     ('d5ac87','94bca6','d29b85','bea9d1'), ('aac38c','88bda1','c8aa85','b0accd'),
     ('c2a3ca','97bdb8','c99bb3','bba8dc'), ('bdc7c6','96b4bf','c1a69c','adaec9'),
 ])}
-EXTRA_BODIES = {**LIVING_BODIES, **INCIDENT_BODIES, **ECOLOGY_BODIES, **CULTURE_BODIES, **HABITAT_BODIES}
-EXTRA_COLORS = {**LIVING_COLORS, **INCIDENT_COLORS, **ECOLOGY_COLORS, **CULTURE_COLORS, **HABITAT_COLORS}
+FRONTIER_BODIES = {'sunfolk-body-v1':(29,104),'dunefolk-body-v1':(10,104),'emberkin-body-v1':(6,104),'cinderwings-body-v1':(19,104),'tidefolk-body-v1':(12,104),'coilfolk-body-v1':(14,104)}
+FRONTIER_COLORS = {body:('e0bf87','9ac4b9','dba38b','bcb1d9') for body in FRONTIER_BODIES}
+EXTRA_BODIES = {**LIVING_BODIES, **INCIDENT_BODIES, **ECOLOGY_BODIES, **CULTURE_BODIES, **HABITAT_BODIES, **FRONTIER_BODIES}
+EXTRA_COLORS = {**LIVING_COLORS, **INCIDENT_COLORS, **ECOLOGY_COLORS, **CULTURE_COLORS, **HABITAT_COLORS, **FRONTIER_COLORS}
 
 def living_crop(png, body, palette):
     row, col = EXTRA_BODIES[body]
@@ -711,7 +713,7 @@ def living_crop(png, body, palette):
 def resident_atlas(png, living=False, incidents=False, ecology=False, culture=False):
     # bake the existing four-direction outline at 4x; original colour pixels stay intact.
     bodies = [*BODIES, *(LIVING_BODIES if living else {}), *(INCIDENT_BODIES if incidents else {}),
-              *(ECOLOGY_BODIES if ecology else {}), *(CULTURE_BODIES if culture else {}), *(HABITAT_BODIES if culture else {}), *(WORK_POSES if culture else {})]
+              *(ECOLOGY_BODIES if ecology else {}), *(CULTURE_BODIES if culture else {}), *(HABITAT_BODIES if culture else {}), *(WORK_POSES if culture else {}), *(FRONTIER_BODIES if culture else {})]
     cell, width, height = 52, 416, (len(bodies) + 1) * 52
     atlas = bytearray(width * height * 4)
     frames = []

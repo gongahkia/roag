@@ -1420,9 +1420,14 @@ class _LandscapeLayer extends Component {
         frame(
           canvas,
           [
-                EnvironmentPreset.pineUplands,
-                EnvironmentPreset.tundra,
+                EnvironmentPreset.sunlands,
+                EnvironmentPreset.tidalIsles,
               ].contains(scene.biomeAt(c))
+              ? 'habitat-palm-a'
+              : [
+                  EnvironmentPreset.pineUplands,
+                  EnvironmentPreset.tundra,
+                ].contains(scene.biomeAt(c))
               ? 'spruce'
               : game.colony.season == Season.winter
               ? 'oak-winter'
@@ -1701,7 +1706,10 @@ class _LandscapeLayer extends Component {
   }
 
   final _atlasRects = List<Rect>.generate(
-    (Appearance.renderBodies.length + WorkAppearance.poses.length) * 8,
+    (Appearance.renderBodies.length +
+            WorkAppearance.poses.length +
+            Appearance.frontierBodies.length) *
+        8,
     (i) => Rect.fromLTWH(
       i % 8 * 52.0,
       (i ~/ 8 + (i >= 32 ? 1 : 0)) * 52.0,
@@ -1731,7 +1739,11 @@ class _LandscapeLayer extends Component {
       colors.add(color);
       final work = WorkAppearance.index(r, game.colony.world);
       final body = work == null
-          ? Appearance.renderBodies.indexOf(resolved)
+          ? Appearance.frontierBodies.contains(resolved)
+                ? Appearance.renderBodies.length +
+                      WorkAppearance.poses.length +
+                      Appearance.frontierBodies.indexOf(resolved)
+                : Appearance.renderBodies.indexOf(resolved)
           : Appearance.renderBodies.length + work;
       final index =
           (body * 4 + r.palette.clamp(0, 3)) * 2 + (pose.facing < 0 ? 1 : 0);

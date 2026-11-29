@@ -1,4 +1,5 @@
 import 'model.dart';
+import 'frontier_generation.dart';
 
 // all arithmetic stays below JavaScript's exact-integer limit. No render/event RNG.
 class _Stream {
@@ -12,6 +13,7 @@ class _Stream {
 
 abstract final class WorldGeneration {
   static Landscape create(String input, EnvironmentPreset preset) {
+    if (preset.newFrontier) return FrontierGeneration.create(input, preset).$1;
     if (preset.index >= EnvironmentPreset.tundra.index) {
       return _exotic(input, preset);
     }

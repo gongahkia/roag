@@ -77,10 +77,54 @@ enum PeopleKind {
     'ironbound-v1',
     'Ironbound',
     'An authored golem-like community, attracted by Forges or Mineral Works. Prefers mineral and metal work and covered leisure.',
+  ),
+  sunfolk(
+    'sunfolk-v1',
+    'Sunfolk',
+    'An authored oasis community. Individual jobs and traits remain independent; no movement or hazard immunity.',
+  ),
+  dunefolk(
+    'dunefolk-v1',
+    'Dunefolk',
+    'An authored oasis community. Individual jobs and traits remain independent; no movement or hazard immunity.',
+  ),
+  emberkin(
+    'emberkin-v1',
+    'Emberkin',
+    'An authored caldera community. Individual jobs and traits remain independent; no movement or hazard immunity.',
+  ),
+  cinderwings(
+    'cinderwings-v1',
+    'Cinderwings',
+    'An authored caldera community. Individual jobs and traits remain independent; no movement or hazard immunity.',
+  ),
+  tidefolk(
+    'tidefolk-v1',
+    'Tidefolk',
+    'An authored island community. Individual jobs and traits remain independent; no movement or hazard immunity.',
+  ),
+  coilfolk(
+    'coilfolk-v1',
+    'Coilfolk',
+    'An authored island community. Individual jobs and traits remain independent; no movement or hazard immunity.',
   );
 
   final String id, label, effect;
   const PeopleKind(this.id, this.label, this.effect);
+  static const frontier = [
+    sunfolk,
+    dunefolk,
+    emberkin,
+    cinderwings,
+    tidefolk,
+    coilfolk,
+  ];
+  EnvironmentPreset? get homeland => switch (this) {
+    sunfolk || dunefolk => EnvironmentPreset.sunlands,
+    emberkin || cinderwings => EnvironmentPreset.emberlands,
+    tidefolk || coilfolk => EnvironmentPreset.tidalIsles,
+    _ => null,
+  };
   static const habitat = [
     hearthling,
     mossling,
@@ -103,6 +147,12 @@ enum PeopleKind {
     _ => const [],
   };
   List<Place> get preferredJobs => switch (this) {
+    sunfolk => const [Place.market],
+    dunefolk => const [Place.workshop],
+    emberkin => const [Place.mineralWorks],
+    cinderwings => const [Place.market],
+    tidefolk => const [Place.ferryLanding, Place.fishingWharf],
+    coilfolk => const [Place.carpenter],
     hearthling => const [Place.carpenter],
     mossling => const [Place.garden],
     glenfolk => const [Place.apiary],
@@ -115,6 +165,12 @@ enum PeopleKind {
   };
   static const culture = [wayfarer, lanternfolk, bellkin];
   Place? get preferredVenue => switch (this) {
+    sunfolk => Place.wellCourt,
+    dunefolk => Place.hall,
+    emberkin => Place.hall,
+    cinderwings => Place.starShrine,
+    tidefolk => Place.palmGrove,
+    coilfolk => Place.musicHall,
     wayfarer => Place.gatePlaza,
     lanternfolk => Place.readingRoom,
     bellkin => Place.musicHall,
@@ -128,6 +184,12 @@ enum PeopleKind {
     _ => null,
   };
   String body(String identity) => switch (this) {
+    sunfolk => 'sunfolk-body-v1',
+    dunefolk => 'dunefolk-body-v1',
+    emberkin => 'emberkin-body-v1',
+    cinderwings => 'cinderwings-body-v1',
+    tidefolk => 'tidefolk-body-v1',
+    coilfolk => 'coilfolk-body-v1',
     human => Appearance.assignBody(identity),
     imp => 'imp-body-v1',
     djinn => 'djinn-body-v1',
@@ -162,6 +224,7 @@ enum PeopleKind {
       'bat-body-v1',
       ...Appearance.cultureBodies,
       ...Appearance.habitatBodies,
+      ...Appearance.frontierBodies,
     ].contains(body),
     imp => body == 'imp-body-v1',
     djinn => body == 'djinn-body-v1',
@@ -184,6 +247,14 @@ enum PeopleKind {
     n ^= n >> 13;
     n = n * 32749 % 2147483647;
     n ^= n >> 16;
+    final natives = frontier.where((p) => p.homeland == environment).toList();
+    if (natives.isNotEmpty) {
+      return natives[Appearance.identityHash(identity) % natives.length];
+    }
+    final welcomed = frontier.where((p) => unlocked.contains(p.id)).toList();
+    if (welcomed.isNotEmpty && n % 100 < 55) {
+      return welcomed[n ~/ 100 % welcomed.length];
+    }
     final roll = n % 100;
     final newcomers = habitat.where((p) => unlocked.contains(p.id)).toList();
     if (newcomers.isNotEmpty && roll < 65) {
@@ -212,6 +283,30 @@ enum PeopleKind {
   String newName(String identity) {
     final h = Appearance.identityHash(identity);
     final cultureNames = switch (this) {
+      sunfolk => (
+        ['Sol', 'Neri', 'Aru', 'Dara'],
+        ['Spring', 'Palm', 'Dawn', 'Glass'],
+      ),
+      dunefolk => (
+        ['Safa', 'Tali', 'Ona', 'Rami'],
+        ['Dune', 'Well', 'Ochre', 'Sand'],
+      ),
+      emberkin => (
+        ['Flint', 'Cora', 'Tarn', 'Vela'],
+        ['Basalt', 'Cairn', 'Ash', 'Cinder'],
+      ),
+      cinderwings => (
+        ['Miri', 'Senn', 'Luma', 'Orra'],
+        ['Shelter', 'Ember', 'Slate', 'Glow'],
+      ),
+      tidefolk => (
+        ['Rill', 'Nima', 'Sio', 'Neri'],
+        ['Tide', 'Lagoon', 'Reef', 'Shore'],
+      ),
+      coilfolk => (
+        ['Vela', 'Ari', 'Pella', 'Ena'],
+        ['Shell', 'Current', 'Reed', 'Isle'],
+      ),
       wayfarer => (
         ['Ari', 'Sedge', 'Cora', 'Tess'],
         ['Ford', 'Vale', 'Wren', 'Hill'],

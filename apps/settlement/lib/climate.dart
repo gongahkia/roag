@@ -97,22 +97,33 @@ class Climate {
     Season.autumn: [40, 35, 25, 0],
     Season.winter: [35, 10, 20, 35],
   };
-  List<int> weightsFor(Season season) => [
-    for (var i = 0; i < 4; i++)
-      weights[season]![i] +
-          (i == 1 && environment == EnvironmentPreset.river ? 5 : 0) +
-          (environment == EnvironmentPreset.pineUplands &&
-                  (i == 3 && season == Season.winter || i == 2)
-              ? 15
-              : 0) +
-          (environment == EnvironmentPreset.saltCoast && (i == 1 || i == 2)
-              ? 15
-              : 0) +
-          (environment == EnvironmentPreset.tundra && i == 3
-              ? (season == Season.winter ? 60 : 20)
-              : 0) +
-          (environment == EnvironmentPreset.deepForest && i == 1 ? 20 : 0),
-  ];
+  List<int> weightsFor(Season season) =>
+      environment == EnvironmentPreset.sunlands
+      ? [80, 5, 15, 0]
+      : environment == EnvironmentPreset.emberlands
+      ? [65, 10, 25, 0]
+      : [
+          for (var i = 0; i < 4; i++)
+            weights[season]![i] +
+                (i == 1 && environment == EnvironmentPreset.river ? 5 : 0) +
+                (environment == EnvironmentPreset.pineUplands &&
+                        (i == 3 && season == Season.winter || i == 2)
+                    ? 15
+                    : 0) +
+                ([
+                          EnvironmentPreset.saltCoast,
+                          EnvironmentPreset.tidalIsles,
+                        ].contains(environment) &&
+                        (i == 1 || i == 2)
+                    ? 15
+                    : 0) +
+                (environment == EnvironmentPreset.tundra && i == 3
+                    ? (season == Season.winter ? 60 : 20)
+                    : 0) +
+                (environment == EnvironmentPreset.deepForest && i == 1
+                    ? 20
+                    : 0),
+        ];
   WeatherKind scheduled(int absoluteDay) {
     if (fixedWeather != null) return fixedWeather!;
     if (environment == EnvironmentPreset.caverns) return WeatherKind.clear;

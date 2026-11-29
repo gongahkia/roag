@@ -323,9 +323,10 @@ class RegionalGeography {
       }
       if (raw['terrain'] == 'sea' &&
           pair.any(
-            (id) =>
-                sites.firstWhere((s) => s.id == id).environment !=
-                EnvironmentPreset.saltCoast,
+            (id) => ![
+              EnvironmentPreset.saltCoast,
+              EnvironmentPreset.tidalIsles,
+            ].contains(sites.firstWhere((s) => s.id == id).environment),
           )) {
         bad();
       }

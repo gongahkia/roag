@@ -109,8 +109,11 @@ extension RegionalCommerce on SettlementRegion {
   String? chartHarbourIssue(String origin) {
     final town = towns[origin];
     if (town == null ||
-        geography.site(origin).environment != EnvironmentPreset.saltCoast) {
-      return 'An established Salt Coast settlement is needed.';
+        ![
+          EnvironmentPreset.saltCoast,
+          EnvironmentPreset.tidalIsles,
+        ].contains(geography.site(origin).environment)) {
+      return 'An established Salt Coast or Tidal Isles settlement is needed.';
     }
     if (geography.sites.any((site) => site.id == offshoreSite)) {
       return 'The offshore harbour is already charted.';

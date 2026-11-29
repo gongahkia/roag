@@ -40,7 +40,7 @@ void choose(SettlementRegion r, Discovery d) {
 
 void main() {
   test('exhaustion gracefully offers two, then one, then no choices without blocking core construction', () {
-    final r = discoveryRegion();
+    final r = discoveryRegion()..enableFrontiers();
     choose(r, Discovery.caverns);
     for (final d in Discovery.values.where(
       (d) =>

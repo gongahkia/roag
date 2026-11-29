@@ -110,7 +110,12 @@ class _LandscapePageState extends State<LandscapePage> {
   void initState() {
     super.initState();
     HardwareKeyboard.instance.addHandler(hardwareKey);
-    region = const WorldDraft('202', EnvironmentPreset.plains).createRegion();
+    region = const WorldDraft(
+      '202',
+      EnvironmentPreset.plains,
+      PlayMode.survival,
+      true,
+    ).createRegion();
     try {
       final saved = browser.loadLocal();
       introduction = saved.isEmpty;
@@ -915,6 +920,7 @@ class _LandscapePageState extends State<LandscapePage> {
             available: [
               for (final p in EnvironmentPreset.values)
                 if (p.index < EnvironmentPreset.pineUplands.index ||
+                    p.newFrontier ||
                     region.discoveries.any((d) => d.environment == p) ||
                     !region.freeBuild &&
                         region.discovered.any(
@@ -1543,15 +1549,15 @@ class _LandscapePageState extends State<LandscapePage> {
                               : 'Open interior',
                         ),
                       ),
-                    if (person == null && lot != null &&
+                    if (person == null &&
+                        lot != null &&
                         [
                           Place.frontierGate,
                           Place.wideFrontierGate,
                         ].contains(lot.place))
                       TextButton(
                         onPressed: () {
-                          final id = lot.placeId!,
-                              issue = colony.gateIssue(id);
+                          final id = lot.placeId!, issue = colony.gateIssue(id);
                           if (issue != null) {
                             tell(issue);
                             return;

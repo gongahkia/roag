@@ -37,6 +37,15 @@ abstract final class Appearance {
     'thistlefolk-body-v1',
     'ironbound-body-v1',
   ];
+  static const frontierBodies = [
+    'sunfolk-body-v1',
+    'dunefolk-body-v1',
+    'emberkin-body-v1',
+    'cinderwings-body-v1',
+    'tidefolk-body-v1',
+    'coilfolk-body-v1',
+  ];
+  // legacy atlas rows remain ahead of the static work poses; new bodies append after poses.
   static const renderBodies = [
     ...worldBodies,
     'rabbit-body-v1',
@@ -48,11 +57,19 @@ abstract final class Appearance {
     ...habitatBodies,
   ];
   static String resolveBody(String id) =>
-      renderBodies.contains(id) ? id : 'plain-v1';
+      renderBodies.contains(id) || frontierBodies.contains(id)
+      ? id
+      : 'plain-v1';
   static String sprite(String body, int palette) =>
       'person-${resolveBody(body)}-${palettes[palette.clamp(0, 3)]}';
   static String description(String body, int palette) =>
       '${switch (resolveBody(body)) {
+        'sunfolk-body-v1' => 'Broad sun-crowned silhouette',
+        'dunefolk-body-v1' => 'Small pale silhouette',
+        'emberkin-body-v1' => 'Compact horned silhouette',
+        'cinderwings-body-v1' => 'Broad side projections',
+        'tidefolk-body-v1' => 'Slender coastal silhouette',
+        'coilfolk-body-v1' => 'Curled lower silhouette',
         'imp-body-v1' => 'Horns and tail',
         'djinn-body-v1' => 'Crest and curled lower silhouette',
         'merchant-body-v1' => 'Travelling pack',

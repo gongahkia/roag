@@ -375,7 +375,7 @@ enum Tool {
     repair => 'Repair damaged, safe buildings · 1–5 coins each · drag for one transaction.',
     lumberCamp => '1 forestry job · needs woodland within 3 cells · produces regional Materials through actual work.',
     commons => '12 covered social places · shared access supports community cooperation · 18 coins.',
-    mineralWorks => '2 jobs beside cavern rock · produces regional Materials through actual work · 16 coins.',
+    mineralWorks => '2 jobs beside Cavern or Emberlands rock · produces regional Materials through actual work · 16 coins.',
     mushroomFarm => '2 underground jobs · produces Provisions without surface seasons · 8 coins.',
     causeway => 'Raised road · ignores wet ground/weather/flood closures · Causeways beside both town entrances keep snowbound passes open · 3 coins/cell.',
     lanternRoad => 'Cavern road · 35% quicker travel · 2 coins/cell.',
@@ -1109,7 +1109,12 @@ class Landscape {
   bool reachesSea(Cell c) => _sailingCourse.containsKey(c);
 
   Map<Cell, Cell?> _coastalWater({required bool underBridges}) {
-    if (generation?.preset != EnvironmentPreset.saltCoast) return {};
+    if (![
+      EnvironmentPreset.saltCoast,
+      EnvironmentPreset.tidalIsles,
+    ].contains(generation?.preset)) {
+      return {};
+    }
     bool eligible(Cell c) =>
         contains(c) &&
         at(c).terrain == Terrain.water &&
@@ -1575,7 +1580,8 @@ class Landscape {
       if (raw is! Map ||
           raw['version'] != 1 ||
           raw['cells'] is! List ||
-          raw['cells'].length > 10) {
+          raw['cells'].length >
+              (generation?.preset.newFrontier == true ? 13 : 10)) {
         throw const FormatException('Invalid village arrival points.');
       }
       for (final value in raw['cells']) {
@@ -1585,7 +1591,14 @@ class Landscape {
           throw const FormatException('Invalid village arrival point.');
         }
         final root = Cell(value[0], value[1]);
-        if (!layout.$1.any((p) => p.contains(root.x, root.y)) ||
+        final native =
+            generation?.preset.newFrontier == true &&
+            generation!.version >= 6 &&
+            root.x >= 0 &&
+            root.y >= 0 &&
+            root.x < layout.$2 &&
+            root.y < layout.$3;
+        if ((!native && !layout.$1.any((p) => p.contains(root.x, root.y))) ||
             villageRoots.contains(root)) {
           throw const FormatException(
             'Village arrival outside purchased land or duplicated.',
@@ -1959,15 +1972,24 @@ Placement evaluate(
     return no('A Cargo Wharf needs a clear water route to the open sea.');
   }
   final environment = world.generation?.preset;
+  if (tool == Tool.garden && !frontierFarmSuitable(world, c)) {
+    return no(
+      'This frontier Farm needs water within ${world.biomeAt(c) == EnvironmentPreset.sunlands ? 4 : 3} cells.',
+    );
+  }
   if ([Tool.mineralWorks, Tool.mushroomFarm, Tool.lanternRoad].contains(tool) &&
-      environment != EnvironmentPreset.caverns) {
-    return no('${tool.label} belongs in Underground Caverns.');
+      environment != EnvironmentPreset.caverns &&
+      !(tool == Tool.mineralWorks &&
+          environment == EnvironmentPreset.emberlands)) {
+    return no(
+      '${tool.label} belongs in Underground Caverns${tool == Tool.mineralWorks ? ' or Emberlands' : ''}.',
+    );
   }
   if (tool == Tool.mineralWorks &&
       !c.neighbours.any(
         (n) => world.contains(n) && world.at(n).terrain == Terrain.rock,
       )) {
-    return no('Mineral Works need adjoining cavern rock.');
+    return no('Mineral Works need adjoining rock.');
   }
   if (tool == Tool.garden && environment == EnvironmentPreset.caverns) {
     return no(
@@ -2758,4 +2780,12 @@ bool boundaryAccess(Landscape w, Cell cell) {
     }
   }
   return false;
+}
+
+bool frontierFarmSuitable(Landscape world, Cell cell) {
+  final p = world.biomeAt(cell);
+  if (p != EnvironmentPreset.sunlands && p != EnvironmentPreset.emberlands) {
+    return true;
+  }
+  return nearbyWater(world, cell, p == EnvironmentPreset.sunlands ? 4 : 3) > 0;
 }

@@ -13,6 +13,8 @@ import 'region_geometry.dart';
 import 'residents.dart';
 import 'rules.dart';
 import 'world_generation.dart';
+import 'frontier_generation.dart';
+import 'peoples.dart';
 import 'discoveries.dart';
 import 'local_development.dart';
 import 'local_village.dart';
@@ -189,6 +191,7 @@ class SettlementRegion {
   bool profile = false;
   int activeModelUs = 0, backgroundModelUs = 0, tradeUs = 0, schedulingUs = 0;
   ProgressionMode progression = ProgressionMode.legacy;
+  int contentVersion = 0;
   final Set<Discovery> discoveries = {};
   final List<FrontierFind> frontier = [];
   final Set<String> discoveryMilestones = {};
@@ -241,6 +244,7 @@ class SettlementRegion {
     if (colony.world.generation?.preset == EnvironmentPreset.caverns) {
       region.discovered.add('site-01');
     }
+    region._seedNativeCommunity(town);
     region.progression = progression;
     region.discoveryRng = 1 + (colony.world.seed + 67867967) % 2147483646;
     region.nextDiscoveryAt = colony.clock + 3 * Rules.day;
@@ -291,6 +295,10 @@ class SettlementRegion {
       if (discoveries.contains(Discovery.stonefolk) || freeBuild)
         'stonefolk-v1',
       if (discoveries.contains(Discovery.rootkin) || freeBuild) 'rootkin-v1',
+      if (contentVersion > 0)
+        for (final p in PeopleKind.frontier)
+          if (freeBuild || discoveries.any((d) => d.environment == p.homeland))
+            p.id,
     };
     town.colony.onFreightServed = _freightServed;
     town.colony.onFreightExit = _freightExit;
@@ -621,6 +629,7 @@ class SettlementRegion {
     final town = RegionalTown(id, title, c);
     towns[id] = town;
     _wireTown(town);
+    _seedNativeCommunity(town);
     remember(
       'founding',
       id,
@@ -668,6 +677,7 @@ class SettlementRegion {
   String encode() => jsonEncode({
     'schema': schema,
     'regionalVersion': 1,
+    if (contentVersion > 0) 'contentVersion': contentVersion,
     'geography': geography.toJson(),
     'active': activeId,
     'discovered': discovered.toList(),
@@ -943,6 +953,10 @@ class SettlementRegion {
       }
     }
 
+    if (raw.containsKey('contentVersion')) {
+      if (raw['contentVersion'] != 1) bad();
+      region.contentVersion = 1;
+    }
     if (raw['discoveries'] != null) {
       region.restoreDiscoveries(raw['discoveries']);
     } else {

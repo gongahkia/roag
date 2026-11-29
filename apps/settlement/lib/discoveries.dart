@@ -16,7 +16,7 @@ enum Discovery {
   ),
   mineralWorks(
     'Stonecraft',
-    'Build Mineral Works beside cavern rock. Actual workers produce Materials for regional trade and projects.',
+    'Build Mineral Works beside Cavern or Emberlands rock. Actual workers produce Materials for regional trade and projects.',
     DiscoveryCategory.building,
     'workshop',
     tool: Tool.mineralWorks,
@@ -124,6 +124,27 @@ enum Discovery {
     DiscoveryCategory.building,
     'civic-palace',
     tool: Tool.civicPalace,
+  ),
+  sunlands(
+    'Oasis Agreements',
+    'Reveal the Sunlands: actual spring farming, native oasis communities and new arrivals.',
+    DiscoveryCategory.biome,
+    'atlas-desert',
+    environment: EnvironmentPreset.sunlands,
+  ),
+  emberlands(
+    'Caldera Compacts',
+    'Reveal cooled Emberlands: scarce watered farmland, surface mineral work and ash communities.',
+    DiscoveryCategory.biome,
+    'atlas-volcano',
+    environment: EnvironmentPreset.emberlands,
+  ),
+  tidalIsles(
+    'Island Invitations',
+    'Reveal Tidal Isles: inhabited islands, passenger ferry routes and coastal communities.',
+    DiscoveryCategory.biome,
+    'water',
+    environment: EnvironmentPreset.tidalIsles,
   );
 
   final String label, description, icon;

@@ -239,6 +239,7 @@ extension FrontierExploration on SettlementRegion {
               _preparedTerrain?.foundingLand(site) ??
                   WorldGeneration.create(site.terrainSeed, site.environment),
             ),
+            nativeFrontier: site.environment.newFrontier,
           )
           ..clock = clock
           ..remainder = capital.colony.remainder
@@ -424,7 +425,9 @@ extension FrontierExploration on SettlementRegion {
   }
 
   Map<String, Object> frontierJson() => {
-    'version': frontier.any((f) => f.ruinTheme != null)
+    'version': frontier.any((f) => f.parcel == -1)
+        ? 4
+        : frontier.any((f) => f.ruinTheme != null)
         ? 3
         : frontier.any((f) => f.localVillage != null)
         ? 2
@@ -434,7 +437,7 @@ extension FrontierExploration on SettlementRegion {
   void restoreFrontier(dynamic raw) {
     Never bad() => throw const FormatException('Invalid frontier discoveries.');
     if (raw is! Map ||
-        ![1, 2, 3].contains(raw['version']) ||
+        ![1, 2, 3, 4].contains(raw['version']) ||
         raw['finds'] is! List ||
         raw['finds'].length > 960) {
       bad();
@@ -452,9 +455,25 @@ extension FrontierExploration on SettlementRegion {
       }
       final world = towns[value['site']]!.colony.world,
           index = value['parcel'] as int;
-      if (index < 0 || index >= world.parcels.length) bad();
+      final native =
+          index == -1 &&
+          raw['version'] == 4 &&
+          world.generation?.preset.newFrontier == true &&
+          value['kind'] == 'village' &&
+          value['local'] != null;
+      if (!native && (index < 0 || index >= world.parcels.length)) bad();
+      final area = native
+          ? LandParcel.area(
+              0,
+              0,
+              world.baseWidth,
+              world.baseHeight,
+              world.generation!.preset,
+              LandDirection.east,
+            )
+          : world.parcels[index];
       final cell = Cell(value['cell'][0], value['cell'][1]);
-      if (!world.parcels[index].contains(cell.x, cell.y)) bad();
+      if (!area.contains(cell.x, cell.y)) bad();
       final kind = FrontierKind.values
           .where((k) => k.name == value['kind'])
           .firstOrNull;
@@ -464,7 +483,7 @@ extension FrontierExploration on SettlementRegion {
         bad();
       }
       if (value.containsKey('ruinTheme')) {
-        if (raw['version'] != 3 ||
+        if (raw['version'] < 3 ||
             kind != FrontierKind.ruins ||
             value['ruinTheme'] is! String) {
           bad();
@@ -498,7 +517,7 @@ extension FrontierExploration on SettlementRegion {
         find.localVillage = LocalVillage.decode(
           value['local'],
           world,
-          world.parcels[index],
+          area,
           clock,
         );
         for (final id in find.localVillage!.homes) {

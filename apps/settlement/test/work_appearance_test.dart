@@ -37,7 +37,10 @@ void main() {
       final atlas = manifest['culture_atlas']['frames'] as List;
       expect(
         atlas.length,
-        (Appearance.renderBodies.length + WorkAppearance.poses.length) * 8,
+        (Appearance.renderBodies.length +
+                WorkAppearance.poses.length +
+                Appearance.frontierBodies.length) *
+            8,
       );
       for (var i = 0; i < WorkAppearance.poses.length; i++) {
         for (var palette = 0; palette < 4; palette++) {

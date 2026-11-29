@@ -206,6 +206,17 @@ class _RegionMapDialogState extends State<RegionMapDialog> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (region.contentVersion == 0)
+            TextButton(
+              onPressed: () => changed(
+                () {
+                  region.enableFrontiers();
+                  return true;
+                }(),
+                'New frontier expeditions enabled; existing land and offers retained.',
+              ),
+              child: const Text('Enable new frontier expeditions'),
+            ),
           Text(
             town?.name ?? (known ? _siteLabel(site) : 'Uncharted trail'),
             style: const TextStyle(fontSize: 17, color: Color(0xffeadfbd)),
@@ -279,7 +290,10 @@ class _RegionMapDialogState extends State<RegionMapDialog> {
                 onPressed: () => rename(town),
                 child: const Text('Rename settlement'),
               ),
-              if (site.environment == EnvironmentPreset.saltCoast &&
+              if ([
+                    EnvironmentPreset.saltCoast,
+                    EnvironmentPreset.tidalIsles,
+                  ].contains(site.environment) &&
                   !region.geography.sites.any(
                     (s) => s.id == RegionalCommerce.offshoreSite,
                   )) ...[
@@ -851,6 +865,9 @@ class _RegionalPainter extends CustomPainter {
           : !known
           ? null
           : switch (site.environment) {
+              EnvironmentPreset.sunlands => 'atlas-desert',
+              EnvironmentPreset.emberlands => 'atlas-volcano',
+              EnvironmentPreset.tidalIsles => 'water',
               EnvironmentPreset.pineUplands ||
               EnvironmentPreset.tundra => 'spruce',
               EnvironmentPreset.woodlands ||

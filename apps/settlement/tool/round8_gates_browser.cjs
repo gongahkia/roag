@@ -45,12 +45,14 @@ const sha = createHash('sha256').update(fs.readFileSync(path.join(process.env.SE
    await page.goto(url + 'round8-fixture');
    await page.evaluate(fixture => window.settlementPlatform.save(fixture), fixtures[mode].gates);
    await page.goto(url); await ready();
+   await btn('Inspect (I)').click();
    await page.mouse.click(...await point(5, 13));
    await btn('Close frontier gate').click();
    let saved = await raw(), data = JSON.parse(saved);
    assert(Object.values(town(data).colony.colony.gates.states)[0][4]);
    await shot('closed');
    await page.reload(); await ready(); assert(await raw() === saved, 'Closed gate changed on reload');
+   await btn('Inspect (I)').click();
    await page.mouse.click(...await point(5, 13)); await btn('Open frontier gate').click();
    assert.equal(Object.values(town(await state()).colony.colony.gates.states)[0][4], false);
    await shot('open');

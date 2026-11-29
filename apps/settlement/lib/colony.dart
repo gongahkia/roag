@@ -447,7 +447,7 @@ class Colony extends Residents {
   bool migrated = false;
   Gathering? event;
   final Map<String, double> tended = {};
-  Colony(this.session)
+  Colony(this.session, {bool nativeFrontier = false})
     : eventRng = 1 + (session.world.seed + 4098) % 2147483646,
       super(session.world, initialise: false) {
     incidentMode = world.generation == null
@@ -473,6 +473,21 @@ class Colony extends Residents {
     navigation = Navigation(world, rain: raining, weatherCost: weather.travel);
     specialRng = 1 + (world.seed + 8938) % 2147483646;
     super.reconcile(world, restored: true);
+    if (nativeFrontier) {
+      if (world.generation?.preset.newFrontier != true) {
+        throw ArgumentError('Native founding needs a frontier preset.');
+      }
+      for (final r in people.values) {
+        r.peopleKind = PeopleKind.arrival(
+          world.seed,
+          r.homeId,
+          environment: world.generation!.preset,
+        );
+        r.bodyId = r.peopleKind.body(r.homeId);
+        r.name = r.peopleKind.newName(r.homeId);
+        r.palette = variation(world.seed, world.cottages[r.homeId]!, 8) % 4;
+      }
+    }
     _syncJobs();
   }
   int get day => (clock / Rules.day).floor() + 1;
@@ -809,6 +824,7 @@ class Colony extends Residents {
   }
 
   bool workSourceAvailable(String? id) => switch (kind(id)) {
+    Place.garden => frontierFarmSuitable(world, world.places[id]!),
     Place.bakehouse ||
     Place.communityKitchen ||
     Place.foodStall ||
@@ -824,7 +840,10 @@ class Colony extends Residents {
     Place.mineDepot => industryAvailable?.call(id!, Place.mineDepot) ?? false,
     Place.mineralWorks =>
       (industryAvailable?.call(id!, Place.mineralWorks) ?? true) &&
-          world.generation?.preset == EnvironmentPreset.caverns &&
+          [
+            EnvironmentPreset.caverns,
+            EnvironmentPreset.emberlands,
+          ].contains(world.generation?.preset) &&
           world.places[id]!.neighbours.any(
             (c) => world.contains(c) && world.at(c).terrain == Terrain.rock,
           ),

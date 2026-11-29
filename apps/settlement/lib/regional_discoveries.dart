@@ -10,9 +10,9 @@ extension SeasonalDiscoveries on SettlementRegion {
 
   bool eligibleDiscovery(Discovery d, {bool existingOffer = false}) {
     if (discoveries.contains(d)) return false;
+    if (d.environment?.newFrontier == true && contentVersion == 0) return false;
     if (!existingOffer && !freeBuild && d.environment != null) {
-      final id =
-          'site-${d.environment!.index - EnvironmentPreset.tundra.index + 10}';
+      final id = NewFrontierContent.environmentSite(d.environment!);
       if (discovered.contains(id)) return false;
     }
     if ([
@@ -21,7 +21,10 @@ extension SeasonalDiscoveries on SettlementRegion {
       Discovery.lanternRoad,
     ].contains(d)) {
       return discovered.any(
-        (id) => geography.site(id).environment == EnvironmentPreset.caverns,
+        (id) =>
+            geography.site(id).environment == EnvironmentPreset.caverns ||
+            d == Discovery.mineralWorks &&
+                geography.site(id).environment == EnvironmentPreset.emberlands,
       );
     }
     return true;
@@ -108,7 +111,9 @@ extension SeasonalDiscoveries on SettlementRegion {
   }
 
   void _revealEnvironment(EnvironmentPreset environment) {
-    final index = environment.index - EnvironmentPreset.tundra.index + 10;
+    final index = environment.newFrontier
+        ? 14 + environment.index - EnvironmentPreset.sunlands.index
+        : environment.index - EnvironmentPreset.tundra.index + 10;
     final id = 'site-$index';
     // keep shaft anchors on standard surface terrain without reshaping legacy towns.
     final parent =
@@ -122,8 +127,10 @@ extension SeasonalDiscoveries on SettlementRegion {
       final seed = seedNumber(geography.seedText);
       final site = RegionalSite(
         id,
-        75 + (index - 10) * 220,
-        75,
+        environment.newFrontier
+            ? 170 + (index - 14) * 280
+            : 75 + (index - 10) * 220,
+        environment.newFrontier ? 940 : 75,
         environment,
         '${1 + (seed + (index + 1) * 104729 + 906883) % 2147483646}',
       );
@@ -141,6 +148,12 @@ extension SeasonalDiscoveries on SettlementRegion {
                 ? 'shaft'
                 : environment == EnvironmentPreset.tundra
                 ? 'pass'
+                : environment == EnvironmentPreset.emberlands
+                ? 'pass'
+                : environment == EnvironmentPreset.tidalIsles
+                ? 'crossing'
+                : environment == EnvironmentPreset.sunlands
+                ? 'road'
                 : 'forest',
           ),
         ]),
@@ -227,12 +240,54 @@ extension SeasonalDiscoveries on SettlementRegion {
     earlyDiscovery = raw['early'];
     // Concrete expansion geography is authoritative; never regenerate a save.
     for (final d in discoveries.where((d) => d.environment != null)) {
-      final id =
-          'site-${d.environment!.index - EnvironmentPreset.tundra.index + 10}';
+      final id = NewFrontierContent.environmentSite(d.environment!);
       if (!discovered.contains(id) ||
           geography.site(id).environment != d.environment) {
         bad();
       }
     }
+  }
+}
+
+extension NewFrontierContent on SettlementRegion {
+  static String environmentSite(EnvironmentPreset env) =>
+      'site-${env.newFrontier ? 14 + env.index - EnvironmentPreset.sunlands.index : env.index - EnvironmentPreset.tundra.index + 10}';
+  void enableFrontiers() {
+    if (contentVersion == 1) return;
+    final known = Set<String>.of(discovered);
+    contentVersion = 1;
+    for (final p in EnvironmentPreset.values.where((p) => p.newFrontier)) {
+      _revealEnvironment(p);
+    }
+    if (!freeBuild) {
+      discovered.removeWhere(
+        (id) =>
+            !known.contains(id) && geography.site(id).environment.newFrontier,
+      );
+    }
+    remember(
+      'new-frontiers',
+      activeId,
+      'New frontier expeditions enabled. Existing towns and offers are retained; future seasonal choices can reveal three inhabited environments.',
+    );
+  }
+
+  void _seedNativeCommunity(RegionalTown town) {
+    final w = town.colony.world, p = w.generation?.preset;
+    if (p == null || !p.newFrontier) return;
+    final village = FrontierGeneration.create(w.generation!.seedText, p).$2
+      ..nextGrowthAt = clock + Rules.day;
+    if (!w.villageRoots.contains(village.root) ||
+        village.homes.any((id) => !w.cottages.containsKey(id))) {
+      throw StateError('Native community does not match generated terrain.');
+    }
+    frontier.add(
+      FrontierFind(town.siteId, -1, village.root, FrontierKind.village)
+        ..localVillage = village,
+    );
+    for (final r in town.colony.people.values) {
+      r.bornAt = clock;
+    }
+    _arriveLocalVillage(town.colony, village.homes);
   }
 }

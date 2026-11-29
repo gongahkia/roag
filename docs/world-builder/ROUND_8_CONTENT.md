@@ -83,11 +83,53 @@ corrected after analysis. One matched Creative macro and both-mode gate release
 flows are running against frozen `build/round8-gates`; inspect gates-verify-resume
 logs/PID rather than the stale first-attempt exit file.
 
-## Remaining work
+## Three inhabited environments · 6/6 new bodies implemented
 
-The three new environments/inhabitant pairs (six new bodies) remain pending. New generation,
-inhabitant entry/recruitment, access rules and save/version compatibility must be
-implemented and tested; binding art alone is not completion. Final full suite,
-Survival/Creative release flows, visual checks, matched performance, authoritative
-replays and all preservation checks remain required. No README edits, private-save
-use, push/deployment or changes to Sudo/local-only hosting.
+Generation version six is exclusive to Sunlands, Emberlands and Tidal Isles.
+Existing preset generation and concrete saves retain their outputs. The new
+worlds include a viable four-home founding pocket and a seeded distant local
+community using existing village layouts, housing, actual work and bounded growth.
+Sunlands farms require water within four cells; Emberlands farms within three,
+with real rock-adjacent surface Mineral Works. Cooled terrain has no invented lava,
+flight or heat immunity. Tidal Isles has disconnected inhabited islands, varied
+small islands/shore fringes, staffed passenger ferries, ocean access and cargo
+harbour charting. Ordinary roads, bridges, work, visits and freight do the work.
+
+Sunfolk/Dunefolk, Emberkin/Cinderwings and Tidefolk/Coilfolk retain stable bodies,
+individual names, palettes and preferences. Native founding is explicit; decoding
+an existing resident never assigns a new species. Welcomed newcomers outside their
+homelands require corresponding charters/Creative. The six full source bodies append
+**after** every old actor/work-pose atlas slot. Every prior source-frame record,
+actor atlas rectangle and old actor atlas pixel row is preserved. New PNG height
+is greater; the whole old actor PNG hash is intentionally no longer equal.
+
+A versioned explicit frontier opt-in adds hidden prepared sites 14/15/16; site 13
+remains reserved for the offshore harbour. Fresh UI worlds enable the new offer
+pool; older saves keep the old pool until opting in on the Region map. Their
+existing pending choice/terrain/residents are retained. New destinations use the
+existing one-of-three seasonal system. New presets can also be chosen at creation.
+The four adjoining parcel biomes and their packed preparation format stay intact.
+Base-map native villages use frontier metadata version four; prior versions remain
+accepted. No per-sprite simulation engine or independent population graph is added.
+
+**550 full tests pass**, including nineteen environment/source/identity/accounting,
+water eligibility, surface mining, actual ferry deliveries and native background
+founding checks. App analysis, atlas/assets/storage and all **36 old replay files**
+pass unchanged; **28 new complete Round 8 checkpoints** are frozen for the render
+optimisation. The full catalogue-exhaustion fixture needed explicit opt-in to
+exercise new discoveries; its two/one/zero-choice assertions remain. New-test
+compiles/imports and the base-native-village codec/initial casting paths were
+corrected before this passing run. Some initial CLI calls used the wrong working
+directory; their corrected app-scoped commands pass.
+
+The normal release is frozen at `build/round8-frontiers`. Four matched macro cases
+and eight new-environment/ferry browser flows run serially via frontiers-verify.py
+(resumed PID in frontiers-verify-resume.pid). Their final acceptance and visual
+review remain pending. Do not rely on the stale first-attempt exit file.
+
+## Remaining verification and performance work
+
+All **94/94** unique approved sources have implementation bindings; accepted total
+is **718** across eight rounds. Browser/visual validation, final measured render
+optimisation, after/before replay and preservation checks, and final documentation
+remain required. No README edits, private saves, push/deployment or Sudo changes.

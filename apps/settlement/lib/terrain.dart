@@ -108,8 +108,30 @@ enum EnvironmentPreset {
     0,
     0,
     0,
+  ),
+  sunlands(
+    'Sunlands',
+    'Arid frontier · spring-fed oases, sparse cacti and inhabited water-side hamlets. Farms need water within four cells; connect the distant oasis by road.',
+    0,
+    0,
+    0,
+  ),
+  emberlands(
+    'Emberlands',
+    'Cooled volcanic shelves · habitable pockets and mineral districts. Farms need water within three cells. Surface Mineral Works need adjacent rock; trade brings varied supplies. No active lava.',
+    0,
+    0,
+    0,
+  ),
+  tidalIsles(
+    'Tidal Isles',
+    'An inhabited archipelago · separate islands and ocean channels. Connect island communities by staffed passenger ferry or a complete bridge; bodies do not confer swimming.',
+    0,
+    0,
+    0,
   );
 
+  bool get newFrontier => index >= EnvironmentPreset.sunlands.index;
   final String label, description;
   final int forestPercent, wetThreshold, rockThreshold;
   final bool hasRiver;

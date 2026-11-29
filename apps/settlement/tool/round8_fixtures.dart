@@ -4,6 +4,11 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roag_settlement/world_creation.dart';
+import 'package:roag_settlement/model.dart';
+import 'package:roag_settlement/region.dart';
+
+import '../test/colony_test.dart' show ordinaryClimate, paint;
+import '../test/new_frontiers_test.dart' show islesFerryTown;
 
 import '../test/craft_commissions_test.dart' show craftTown;
 import '../test/ruin_conservation_test.dart' show conservationTown;
@@ -30,6 +35,19 @@ void main() {
         'craftOwner': owner,
         'ruins': conservationTown(mode).encode(),
         'gates': gateTown(mode).encode(),
+        for (final p in EnvironmentPreset.values.where((p) => p.newFrontier))
+          p.name: () {
+            final r = WorldDraft('202', p, mode).createRegion()..setSpeed(0);
+            final c = ordinaryClimate(r.active.colony);
+            c.session.money = 1000000;
+            if (p == EnvironmentPreset.emberlands) {
+              r.discoveries.add(Discovery.mineralWorks);
+              paint(c, Tool.mineralWorks, const Cell(9, 16));
+              paint(c, Tool.cottage, const Cell(9, 14));
+            }
+            return r.encode();
+          }(),
+        'islesFerry': islesFerryTown(mode).encode(),
       };
     }
     File('${out.path}/fixtures.json').writeAsStringSync(jsonEncode(values));

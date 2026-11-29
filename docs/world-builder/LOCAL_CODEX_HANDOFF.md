@@ -5,40 +5,32 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
-Round 8 progress: **30/94 sprites implemented** (regional crafts). Twelve focused
-tests, clean analysis, native 636-crop atlas/storage checks, release compilation and
-all 36 byte-identical old/Round 7 replay checkpoints pass. Browser checks remain
-running via `/var/tmp/roag-round8/crafts-verify.py` (resumed PID in
-crafts-verify-resume.pid); its frozen build is `apps/settlement/build/round8-crafts`.
-Check crafts-checks.exit and logs before repeating. All four baseline browser cases
-and 513 baseline tests pass; baseline-models-ready is set. Model editing may resume
-after crafts-build-ready (already set); do not run owned builds/tests during its
-browser samples. See ROUND_8_CONTENT.md for scope/failures and pending work.
+Round 8 progress: **94/94 unique sources implemented across all six authorised
+feature groups**. Atomic local commits cover crafts, ruins, boundaries and new
+inhabited environments. Full suite **550 tests**, clean analysis, assets/atlas/
+storage checks and all **36 old complete replay checkpoints** pass; 28 new full
+Round 8 checkpoints are frozen for optimisation. Prior source records and every
+old actor atlas rectangle/pixel row remain unchanged; six bodies append after
+old work poses. Site 13 stays the harbour; new environments use sites 14–16.
 
-**Active assignment: combined Round 8 implementation.** The owner now requests all
-six groups: Working Frontiers, Regional Craft Commissions, Layered Ruins and
-Remembrance, Sunlands/oasis peoples, Emberlands/ash peoples and Tidal Isles/coastal
-peoples, procedurally integrated with atomic local commits. The source manifests
-contain 88 earlier crops plus six new neutral bodies, **94 unique IDs**. The user
-referred to another 88/94 set; the count mismatch was explained and the six-group
-scope confirmed. No second 88-ID environment shortlist exists. Track source IDs
-accurately; do not count the first 88 twice. round-08.json records the combined
-selection; round-08-plan.json tracks pending work. No runtime implementation is
-complete yet.
+Current frozen normal build: `apps/settlement/build/round8-frontiers`. Four matched
+macro samples and eight new environment/ferry UI flows are running serially via
+`/var/tmp/roag-round8/frontiers-verify.py` (resumed PID file:
+frontiers-verify-resume.pid). Initial first-attempt full-suite failure was the
+all-catalogue exhaustion fixture needing explicit new-frontier opt-in; corrected,
+all 550 pass. Existing craft/ruin/gate browser flows pass in both modes on their
+respective frozen releases; final new-environment/visual acceptance remains.
 
-Baseline coordinator `/var/tmp/roag-round8/baseline.py` is running; check its PID,
-logs and exit files before restarting. The normal c0d0136b release is frozen in
-`before-release`. Fresh complete old/Round 7 replays precede matched four-case CPU
-CanvasKit browser baselines with GPU disabled. Wait for `baseline-models-ready`
-before changing model sources; avoid owned builds/tests during browser samples.
-The matrix distinguishes two local discovered villages on one map from two
-separately founded regional towns. Baseline full suite is expected to be 513 tests;
-report actual results. The new round8_legacy.dart captures twelve complete Round 7
-water/furnishing/journey checkpoints at 800/4000 ticks. Older replay tools remain.
-Preservation snapshots retain README/export/actor hashes and the pre-change source
-manifest. No private saves, README edits, push/deploy or Sudo changes.
-
-
+Continue with measured render optimisation and final acceptance. CPU CanvasKit
+profile: 12.598/14.691 sampled seconds in WASM (~86%); actual model work ~42 ms over
+nine running seconds, navigation six fields/762 expansions, GC ten events/~22 ms.
+Paused frame time is similarly slow. First target: repeated native sprite tint
+painting, preserving pixels/order/scale and every simulation tick. Prepared draft
+cache script/tests are in /var/tmp/roag-round8; apply only after frontiers-build-ready
+(already set). Do not run owned builds/tests during frozen browser samples.
+Baseline release, four macro cases, preservation hashes and replay files remain
+under /var/tmp/roag-round8. No private-save use, README edits, push/deploy or Sudo
+changes. See ROUND_8_CONTENT.md for exact scope, pending checks and corrections.
 
 Round 7: **93/93 approved sprites implemented**, bringing accepted selections to
 624. Local commits: 2b3299d2 approval, 6cba6e1a waterworks (30), f890e0d7 editable

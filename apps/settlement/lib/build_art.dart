@@ -184,6 +184,35 @@ class BuildArt {
   void ground(Canvas canvas, Landscape scene, Cell c) {
     final lot = scene.at(c), x = c.x * 12.0, y = c.y * 12.0;
     final environment = scene.biomeAt(c);
+    if ([
+          EnvironmentPreset.sunlands,
+          EnvironmentPreset.emberlands,
+        ].contains(environment) &&
+        lot.terrain != Terrain.water) {
+      final arid = environment == EnvironmentPreset.sunlands;
+      canvas.drawRect(
+        Rect.fromLTWH(x, y, 12, 12),
+        Paint()
+          ..color = arid ? const Color(0xff746548) : const Color(0xff3c373e),
+      );
+      frame(
+        canvas,
+        lot.terrain == Terrain.rock
+            ? BiomeArt.ground(scene, c)!
+            : arid
+            ? BiomeArt.crop(5, 2)
+            : BiomeArt.crop(5, 17),
+        c,
+        arid ? const Color(0xffb8a173) : const Color(0xff7c6d71),
+      );
+      if (arid &&
+          !scene.occupied(c) &&
+          lot.terrain == Terrain.ground &&
+          variation(scene.seed, c, 20903) % 31 == 0) {
+        frame(canvas, 'habitat-cactus', c, const Color(0xff9bab76));
+      }
+      return;
+    }
     if (environment == EnvironmentPreset.caverns) {
       final rock = lot.terrain == Terrain.rock;
       canvas.drawRect(
