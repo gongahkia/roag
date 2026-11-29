@@ -24,50 +24,65 @@ All 982 prior source-frame records and every old actor-atlas pixel row are intac
 The six native bodies append after all old work poses. The 13 protected README/
 prior accepted-export hashes match. Site 13 stays the harbour; new sites are 14–16.
 
-**Active performance follow-up (108d9ae8 / c7c99527):** the completed viewport
-candidate matrix found 13 cache builds during one held pan, so main pointer
-start/end/cancel now supplies transient `game.cameraGesture`; new raster builds
-are disabled while held, and the terrain raster is released when a room covers
-the world. No model/save logic changes. Strengthened cached zoom-transition pixel
-checks passed before this follow-up. New browser assertions require zero held-pan
-builds, released gesture state, zero room cache pixels and zero world renders.
+**Active final acceptance · runtime frozen at 53836065.** The 6fb viewport
+candidate built 13 rasters during one held pan. Follow-up f35b859d suppresses held
+builds and frees the raster in rooms; all 553 tests, 64 complete replays and 14 UI
+flows pass on f35. Its controlled held build count is zero, but pan means remain
+mixed, so the final source uses **the original terrain renderer throughout a
+held camera gesture** (no cached sampling either). Main pointer start/end/cancel
+sets transient game.cameraGesture. New raster/gesture fields are absent from saves.
+No further production changes are planned unless correctness verification fails.
 
-Full final-source verification/package is running via
-`/var/tmp/roag-round8/gesture-verify.py`, PID file gesture-verify.pid (2948199).
-Analysis passes; the full 553-test run is in progress. It compares all 64 replays,
-checks assets/atlas/storage/format/audit and freezes **build/round8-gesture**.
-`gesture-browser-verify.py` waits for that build, PID file
- gesture-browser-verify.pid (2951578). It reruns all 14 UI flows in two independent
-browser groups, joins them, then runs performance samples **serially**: long
-fixed-CPU full regional Creative/local Survival pairs (including pan, 30s rooms
-and ordinary creation), followed by a fixed-CPU 96-resident pair. Check logs and
-exit files before retrying. Do not start owned builds/tests/other browsers during
-its performance phases. Existing normal/candidate builds must not be overwritten.
+The final normal build is **build/round8-complete**. Its source analysis, full
+553-test suite, formatting, assets/694 atlas crops/nine storage checks, source
+audit and **all 64 byte-identical replays pass**. Packaging passes. Do not yet
+claim final acceptance: UI/performance stages are active. Source/test/package
+coordinator: /var/tmp/roag-round8/complete-verify.py, PID file complete-verify.pid
+(3016191), complete-checks.exit=0. Browser/performance coordinator:
+complete-browser-verify.py, PID file complete-browser-verify.pid (3019815). It
+runs all 14 UI flows in two independent browser groups, joins both, then times
+long fixed-CPU full regional Creative/local Survival pairs and a 96-resident pair
+**serially**. Assertions require zero held-pan builds AND cache hits, released
+pointer state, zero room terrain pixels/world renders, real interior/background
+clock advancement, construction/reload and ordinary creation. Inspect logs/PIDs
+and exit files before retrying; never run owned heavy work/other browsers during
+its performance phases. Preserve every earlier frozen executable and input.
 
-The prior 6fbcc949 candidate completed all eight matched world pairs, four separate
-CPU/heap/GC profiles, two 30-second affinity repeats and original c0d0136b controls.
-Primary running p95 falls/holds in all eight, but means regress in two of four
-legacy cases. Four native Creative cases improve means 14.5–35.1%, including
-96 residents 77.01→64.28 ms. Longer CPU-0–3 repeats improve local Survival
-68.72→58.23 ms and regional Creative 71.64→57.61 ms (15.3/19.6%). Original pre-content
-controls under the same setup are 67.68/68.41 ms. Primary pan/interior results
-regress in several cases. A controlled interaction repeat records 13 pan raster
-builds, no world rendering in rooms, and room mean 97.61→107.64 ms; this motivates
-the active follow-up. Do not hide these earlier regressions or label candidate
-measurements with the future gesture build's hash. All prior jobs stopped.
-Raw final-measurements.json and all logs remain in /var/tmp/roag-round8.
+Eight extra native portrait visual checks pass on f35 with no console/page/asset
+errors (gesture-native-visual). An early screenshot lacked its lazily loaded
+portrait; waiting for its PNG response and three render frames shows the native
+resident in header and room. The native harness now waits for that readiness and
+also checks console exceptions in full flows. A 30s **identical paused room**
+probe passes with complete authoritative input unchanged and zero world renders;
+mean 109.09→99.77 ms, p95 166.6→133.3 ms (9ae→f35). Full-workflow room stages
+advance different simulation amounts first, so are not equal-state rendering
+benchmarks. No general room gain is established. Those visual/probe jobs stopped.
 
-The per-sprite tint cache was rejected and archived under rejected-tint*; do not
-reapply add-tint-cache.py. TerrainViewCache keeps one bounded screen-resolution
-viewport raster over the native source, with a 32 MiB pixel cap and original
-rendering fallback. Old source/actor atlas preservation checks pass; a separate
-Sunlands fixture has 96 actual arrived residents, real work and exact reload.
-New fields are transient and absent from saves. Once gesture verification passes,
-inspect its final screenshots, compare performance honestly, rerun preservation,
-write final durable evidence, update ROUND_8_CONTENT/PERFORMANCE, ROADMAP and this
-handoff, then make final atomic commits. Draft report/roadmap changes are currently
-uncommitted and still describe the 6fb candidate; complete them with final results.
-No README edits, private-save writes, push/deploy or Sudo changes.
+Earlier measured candidates remain evidence, not final-build measurements:
+6fb primary eight world pairs have lower/flat running p95 but two legacy mean
+regressions; four native Creative means improve 14.5–35.1%, including 96 residents
+77.01→64.28 ms. Two 30s CPU-0–3 repeats improve local Survival 68.72→58.23 ms and
+regional Creative 71.64→57.61 ms; original c0d0136b controls are 67.68/68.41 ms.
+Some pan/interior phases regress. f35 fresh pairs improve running means ~21–23%,
+held builds=0 and room pixels=0, but one pan still regresses; final fallback avoids
+that cached gesture path. Do not relabel 6fb/f35 results with the new final hash.
+The rejected tint-cache source/patch is archived under rejected-tint*; never
+reapply add-tint-cache.py. There is no tint cache in production.
+
+TerrainViewCache keeps one exact nearest-neighbour viewport raster over the native
+source, capped at 32 MiB of retained pixels, with original-renderer fallbacks.
+Strengthened source/origin/alpha/fractional-pan/integer-zoom-transition tests pass.
+All earlier source and actor-atlas preservation checks pass; final recheck remains.
+A generated Sunlands stress fixture contains 96 actual arrived individuals, real
+work and exact reload. Inputs are in content-perf-inputs. All artifacts are under
+/var/tmp/roag-round8. summarize-final.py collects matched hashes/metrics; extend
+its group list for complete-performance/complete-stress when those finish.
+Remaining: finish current checks, review final ready screenshots, consolidate
+honest candidate/final results in ROUND_8_PERFORMANCE, update ROUND_8_CONTENT's
+final build/hash, ROADMAP and this handoff, write durable round-08-complete.json,
+recheck preservation/clean diff and make final atomic commits. Draft report/roadmap
+changes remain uncommitted. No README edits, private-save writes, push/deployment
+or Sudo changes. Hardware GPU and human Survival pacing remain unverified.
 
 Round 7: **93/93 approved sprites implemented**, bringing accepted selections to
 624. Local commits: 2b3299d2 approval, 6cba6e1a waterworks (30), f890e0d7 editable
