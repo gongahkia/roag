@@ -50,6 +50,55 @@ void main() {
       expect(WaterArt.trough(w, const Cell(4, 11)), WaterArt.crop(32, 4));
     },
   );
+  test('water geometry caches survive repeated work and invalidate on construction and closures', () {
+    final r = waterTown(PlayMode.creative),
+        t = r.capital,
+        c = t.colony,
+        id = c.world.at(const Cell(5, 13)).placeId!,
+        source = c.world.at(const Cell(2, 11)).placeId!;
+    final saved = r.encode();
+    for (var i = 0; i < 100; i++) {
+      expect(t.water.support(t, id, Place.garden, .05), 0);
+    }
+    expect(t.water.sources(t, id), [source]);
+    expect(t.water.cacheBuilds, 1);
+    expect(r.encode(), saved);
+    c.world.closeRoads({const Cell(1, 15)});
+    expect(t.water.sources(t, id), isEmpty);
+    expect(t.water.cacheBuilds, 2);
+    c.world.closeRoads({});
+    expect(t.water.sources(t, id), [source]);
+    expect(t.water.cacheBuilds, 3);
+    paint(c, Tool.remove, const Cell(4, 13));
+    t.water.support(t, id, Place.garden, .05);
+    expect(t.water.cacheBuilds, 4);
+    expect(c.session.undo(), isTrue);
+    c.reconcile(c.session.world);
+    t.water.support(t, id, Place.garden, .05);
+    expect(t.water.cacheBuilds, 5);
+  });
+  test('cached source geometry keeps damage, repair and staffing live', () {
+    final r = waterTown(PlayMode.creative),
+        t = r.capital,
+        c = t.colony,
+        id = c.places(Place.garden).single.key,
+        source = c.places(Place.cistern).single.key;
+    c.session.condition(source).health = 0;
+    expect(t.water.sources(t, id), [source]);
+    expect(t.water.budget(t, id), 0);
+    c.session.condition(source).health = 100;
+    r.setSpeed(1);
+    for (var i = 0; i < 8000 && t.water.budget(t, id) == 0; i++) {
+      r.update(.05);
+    }
+    expect(t.water.budget(t, id), greaterThan(0));
+    final builds = t.water.cacheBuilds;
+    c.session.condition(source).health = 0;
+    expect(t.water.budget(t, id), 0);
+    c.session.condition(source).health = 100;
+    expect(t.water.budget(t, id), greaterThan(0));
+    expect(t.water.cacheBuilds, builds);
+  });
   for (final mode in PlayMode.values) {
     test(
       '${mode.label} actual maintenance and attended washing conserve supplies and replay',

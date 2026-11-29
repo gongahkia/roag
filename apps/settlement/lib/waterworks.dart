@@ -6,19 +6,34 @@ class Waterworks {
   Landscape? _world;
   Set<Cell>? _closures;
   final Map<String, List<String>> _sources = {};
-  List<String> sources(RegionalTown town, String id) {
-    final c = town.colony, w = c.world;
+  final Map<String, bool> _nearBed = {}, _washing = {};
+  List<Cell> _beds = const [];
+  int cacheBuilds = 0;
+  void _refresh(RegionalTown town) {
+    final w = town.colony.world;
     if (!identical(_world, w) || !identical(_closures, w.closures)) {
       _world = w;
       _closures = w.closures;
       _sources.clear();
+      _nearBed.clear();
+      _washing.clear();
+      _beds = town.colony
+          .places(Place.cultivatedBed)
+          .map((b) => b.value)
+          .toList();
+      cacheBuilds++;
     }
+  }
+
+  List<String> sources(RegionalTown town, String id) {
+    _refresh(town);
+    final c = town.colony, w = c.world;
     return _sources.putIfAbsent(id, () {
       final target = w.places[id];
       if (target == null) return [];
       final result = <String>[];
       for (final source in c.places(Place.cistern)) {
-        if (c.placeAccess(source.key) == null) continue;
+        if (w.access(source.value) == null) continue;
         final seen = <Cell>{}, queue = <Cell>[];
         for (final n in source.value.neighbours) {
           if (w.contains(n) && w.at(n).place == Place.trough && seen.add(n)) {
@@ -83,21 +98,24 @@ class Waterworks {
 
   double support(RegionalTown t, String id, Place kind, double seconds) {
     if (kind != Place.garden && kind != Place.pasture) return 0;
+    _refresh(t);
+    if (_beds.isEmpty) return 0;
     final c = t.colony, p = c.world.places[id]!;
-    if (c.pollinated(id) ||
-        c.habitatMultiplier(id) > 1 ||
-        !c
-            .places(Place.cultivatedBed)
-            .any(
-              (b) => (b.value.x - p.x).abs() + (b.value.y - p.y).abs() <= 2,
-            )) {
+    if (!_nearBed.putIfAbsent(
+          id,
+          () => _beds.any((b) => (b.x - p.x).abs() + (b.y - p.y).abs() <= 2),
+        ) ||
+        c.pollinated(id) ||
+        c.habitatMultiplier(id) > 1) {
       return 0;
     }
     // leave one preparation allowance when a wash place shares this line.
-    final sourceIds = sources(t, id);
-    final washing = c
-        .places(Place.washPlace)
-        .any((w) => sources(t, w.key).any(sourceIds.contains));
+    final washing = _washing.putIfAbsent(id, () {
+      final sourceIds = sources(t, id);
+      return c
+          .places(Place.washPlace)
+          .any((w) => sources(t, w.key).any(sourceIds.contains));
+    });
     return spend(
           t,
           id,
