@@ -7,7 +7,7 @@ assert(['127.0.0.1', 'localhost'].includes(new URL(url).hostname));
 const sha = createHash('sha256').update(fs.readFileSync(path.join(process.env.SETTLEMENT_BUILD_DIR, 'main.dart.js'))).digest('hex');
 (async () => {
  for (const mode of (process.argv.slice(2).length ? process.argv.slice(2) : ['Survival', 'Creative'])) {
-  for (const preset of ['sunlands','emberlands','tidalIsles','islesFerry']) {
+  for (const preset of (process.env.ROUND8_CASES?.split(',') || ['sunlands','emberlands','tidalIsles','islesFerry'])) {
   const browser = await chromium.launch({executablePath: '/usr/bin/chromium', headless: true, args: ['--no-sandbox', '--disable-gpu']});
   const page = await browser.newPage({viewport: {width: 1320, height: 940}}), errors = [];
   page.setDefaultTimeout(30000);
@@ -43,6 +43,15 @@ const sha = createHash('sha256').update(fs.readFileSync(path.join(process.env.SE
    }
    throw Error('Actual-work state wait timed out');
   }
+  async function pauseWorld() {
+   for(let attempt=0;attempt<10;attempt++) {
+    if(town(await state()).colony.colony.speed===0) return;
+    const choices=btn(/^Choose /); if(await choices.count()) await choices.first().click();
+    try {await btn('Ⅱ').click({timeout:2000,noWaitAfter:true});}
+    catch(e) {if(town(await state()).colony.colony.speed===0) return;if(!await choices.count()) throw e;}
+   }
+   throw Error('Could not pause after resolving discovery');
+  }
   const shot = stage => page.screenshot({path: path.join(out, `${mode}-${preset}-${stage}.png`)});
   try {
    await page.route('**/round8-fixture', r => r.fulfill({contentType: 'text/html', body: '<!doctype html><script src="platform.js"></script>'}));
@@ -57,7 +66,7 @@ const sha = createHash('sha256').update(fs.readFileSync(path.join(process.env.SE
    await btn('4×').click();
    await waitState(s => preset==='islesFerry' ? town(s).colony.colony.ferries?.routes?.[0]?.delivered > 0 :
      town(s).colony.colony.workEarned > 1000 && town(s).produced.provisions > 0 && (preset!=='emberlands'||town(s).produced.materials>0));
-   await btn('Ⅱ').click();
+   await pauseWorld();
    const final=await state(), actual=town(final).colony.colony.residents;
    for(const before of people) {
      const after=actual.find(r=>r.id===before.id);assert(after);assert.equal(after.name,before.name);assert.equal(after.bodyId,before.bodyId);assert.equal(after.palette,before.palette);
@@ -73,7 +82,7 @@ const sha = createHash('sha256').update(fs.readFileSync(path.join(process.env.SE
      await btn('Create world').click();await page.locator('#loading').waitFor({state:'visible'});await shot('new-world-patchwork');
      await ready();await btn('Start building').click();
      const choices=btn(/^Choose /);if(await choices.count()) await choices.first().click();
-     await btn('Ⅱ').click();
+     await pauseWorld();
      assert.equal(town(await state()).colony.generation.preset,'sunlands');await shot('new-world');
    }
    assert.deepEqual(errors,[]);

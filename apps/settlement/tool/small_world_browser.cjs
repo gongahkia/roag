@@ -276,6 +276,9 @@ async function run(browser, name) {
     if (diagnostic) timers.navigationCache = await page.evaluate(() => ({
       fields: window.settlementMetrics?.cachedFields,
       bytes: window.settlementMetrics?.cachedFieldBytes,
+      terrainViewPixelBytes:window.settlementMetrics?.terrainViewPixelBytes,
+      terrainViewHits:window.settlementMetrics?.terrainViewHits,
+      terrainViewBuilds:window.settlementMetrics?.terrainViewBuilds,
     }));
     if (diagnostic && process.env.SETTLEMENT_PROFILE_RUNNING_ONLY) await finishDiagnostics();
     if (process.env.SETTLEMENT_SAMPLE_ONLY) {

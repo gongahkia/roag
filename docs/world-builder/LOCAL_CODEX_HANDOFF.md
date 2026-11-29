@@ -21,16 +21,28 @@ all-catalogue exhaustion fixture needing explicit new-frontier opt-in; corrected
 all 550 pass. Existing craft/ruin/gate browser flows pass in both modes on their
 respective frozen releases; final new-environment/visual acceptance remains.
 
-Continue with measured render optimisation and final acceptance. CPU CanvasKit
-profile: 12.598/14.691 sampled seconds in WASM (~86%); actual model work ~42 ms over
-nine running seconds, navigation six fields/762 expansions, GC ten events/~22 ms.
-Paused frame time is similarly slow. First target: repeated native sprite tint
-painting, preserving pixels/order/scale and every simulation tick. Prepared draft
-cache script/tests are in /var/tmp/roag-round8; apply only after frontiers-build-ready
-(already set). Do not run owned builds/tests during frozen browser samples.
-Baseline release, four macro cases, preservation hashes and replay files remain
-under /var/tmp/roag-round8. No private-save use, README edits, push/deploy or Sudo
-changes. See ROUND_8_CONTENT.md for exact scope, pending checks and corrections.
+The per-sprite tint-cache experiment was measured in both orders and rejected;
+its source/patch/tests are archived under /var/tmp/roag-round8/rejected-tint*. Do
+not reapply add-tint-cache.py. The current optimisation is TerrainViewCache: one
+bounded screen-resolution viewport raster over the existing native terrain image.
+Two pilot pairs improve mean frame time 6.7% and 27.0%; pixel tests pass, including
+origins, alpha borders, fractional pans and integer effective scales up to 12.
+Final full acceptance remains pending; see ROUND_8_PERFORMANCE.md. Cache pixels
+are bounded at 32 MiB, with original rendering during construction/movement,
+fractional physical scale or over-budget requests. Simulation is unchanged.
+
+Current final-source full checks/package are about to run; inspect owned PIDs/logs
+before retrying. Prior full 553-test run was for the rejected tint candidate;
+current terrain-cache focused tests pass. Gate-history safety and loading of the
+two new overview icons are committed. Five pre-optimisation native browser flows
+pass; remaining three Creative cases are running in frontiers-browser-remaining
+(PID file in that directory). Earlier pause failures were harness races/timeouts;
+the last click had already taken effect, verified before retry. The harness now
+checks durable speed before repeating it. A 96-resident generated Sunlands stress
+fixture with actual arrivals/work/reload passes; inputs are in content-perf-inputs.
+Do not run owned builds/tests/browsers during performance samples. Frozen builds,
+64 replay checkpoints and preservation snapshots remain under /var/tmp/roag-round8.
+No private-save use, README edits, push/deploy or Sudo changes.
 
 Round 7: **93/93 approved sprites implemented**, bringing accepted selections to
 624. Local commits: 2b3299d2 approval, 6cba6e1a waterworks (30), f890e0d7 editable

@@ -25,6 +25,7 @@ import 'resident_presentation.dart';
 import 'outdoor_animals.dart';
 import 'special_event.dart';
 import 'build_art.dart';
+import 'terrain_view_cache.dart';
 import 'climate.dart';
 import 'region.dart';
 import 'vessel_presentation.dart';
@@ -55,6 +56,7 @@ class SettlementGame extends FlameGame {
   final List<int> modelMicros = [], presentationMicros = [];
   int modelCalls = 0;
   int worldRenders = 0, coveredRenders = 0;
+  final terrainView = TerrainViewCache();
   Map<String, Object> get metrics => {
     'modelMicros': modelMicros,
     'presentationMicros': presentationMicros,
@@ -62,6 +64,9 @@ class SettlementGame extends FlameGame {
     'worldRenders': worldRenders,
     'coveredRenders': coveredRenders,
     'interiorVisible': interiorVisible,
+    'terrainViewPixelBytes': terrainView.pixelBytes,
+    'terrainViewHits': terrainView.hits,
+    'terrainViewBuilds': terrainView.builds,
     'hazardTicks': colony.hazardTicks,
     'fireSitesVisited': colony.fireSitesVisited,
     'hazardUsLast': colony.hazardUsLast,
@@ -1210,7 +1215,20 @@ class _LandscapeLayer extends Component {
       }
       canvas.restore();
     } else {
-      canvas.drawImage(_sceneImage!, imageOrigin, paint);
+      final ratio = PlatformDispatcher.instance.views.first.devicePixelRatio;
+      final pixelScale = game.camera.viewfinder.zoom * ratio;
+      final scale = pixelScale.round();
+      if ((pixelScale - scale).abs() > 1e-6 ||
+          !game.terrainView.draw(
+            canvas,
+            _sceneImage!,
+            imageOrigin,
+            game.camera.visibleWorldRect,
+            scale,
+            allowBuild: stroke == null,
+          )) {
+        canvas.drawImage(_sceneImage!, imageOrigin, paint);
+      }
     }
     final visible = game.camera.visibleWorldRect.inflate(14);
     if (scene.generation?.preset != EnvironmentPreset.caverns) {
@@ -1877,6 +1895,7 @@ class _LandscapeLayer extends Component {
   @override
   void onRemove() {
     _sceneImage?.dispose();
+    game.terrainView.clear();
     for (final (_, label) in _expansionLabels.values) {
       label.dispose();
     }
