@@ -191,9 +191,9 @@ void main() {
       final owner = c.world.cottages.keys.first;
       s.commission(c.world, owner, 'craft-vessel-34');
       r.setSpeed(1);
-        for (var i = 0; i < 10000 && !s.orders.first.reserved; i++) {
-          r.update(.05);
-        }
+      for (var i = 0; i < 10000 && !s.orders.first.reserved; i++) {
+        r.update(.05);
+      }
       expect(s.orders.first.reserved, isTrue);
       expect(s.orders.first.complete, isFalse);
       paint(c, Tool.remove, const Cell(1, 15));
