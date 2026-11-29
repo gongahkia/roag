@@ -1,0 +1,1503 @@
+{
+  "round": 8,
+  "status": "unapproved-proposal",
+  "candidateCount": 88,
+  "sprites": [
+    {
+      "id": "urizen-onebit-r00-c026",
+      "name": "Fantasy buildings, potions and fences R00 C026",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        339,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "6dba5b52bfa5314b80b63c1bef6434e4491b6551273a0fd6ef4d0a3f82eac771",
+      "foregroundMaskSha256": "d833874fed4899ab54dc80912b37ca78a416ef180ef778c12f0836ce5827e6b0"
+    },
+    {
+      "id": "urizen-onebit-r00-c027",
+      "name": "Fantasy buildings, potions and fences R00 C027",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        352,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "7a97806fa4536138266dcbfe24a0985b811ab162dcb8734eb2f92a47ab4d6fa6",
+      "foregroundMaskSha256": "c3c6b4e78b59f94ec29650036748a6464562f00b3fba357cf83cc41aa95d5095"
+    },
+    {
+      "id": "urizen-onebit-r00-c028",
+      "name": "Fantasy buildings, potions and fences R00 C028",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        365,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "8c5b59d5a16c5984286d4b76495564f66e88bcefa9e46979a1448edfc6174662",
+      "foregroundMaskSha256": "080b0f93098c22f654bc215ef09081cfcb8d66a30f302dcf0bf9e9dc692048ea"
+    },
+    {
+      "id": "urizen-onebit-r00-c029",
+      "name": "Fantasy buildings, potions and fences R00 C029",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        378,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "b17d556b1b8ee78388449217246df54eec1ff7dd65d2ba3fbdb3d7dfbf30026b",
+      "foregroundMaskSha256": "0be523a84f13de1327a3c62bf044eb4126ad3d4e4e6c1814301c61f3ad00f824"
+    },
+    {
+      "id": "urizen-onebit-r00-c030",
+      "name": "Fantasy buildings, potions and fences R00 C030",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        391,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "1bed453b661f859e09a9b98d16a84770fea8389f9f429cd76622efeea00a9fb9",
+      "foregroundMaskSha256": "fe05a197e2a78c671e67705d37d3a7a5701bc9888e480e858255c3584f6921bd"
+    },
+    {
+      "id": "urizen-onebit-r00-c031",
+      "name": "Fantasy buildings, potions and fences R00 C031",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        404,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "52518628dde0fa70e42da9629e187def0cbeaae34ed419734c12e8b00a417d6a",
+      "foregroundMaskSha256": "e5426d14a38b1444fd17739f40efcaf9907ff1c0280b3dd123e11b3a05d5ae90"
+    },
+    {
+      "id": "urizen-onebit-r00-c032",
+      "name": "Fantasy buildings, potions and fences R00 C032",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        417,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "72f6123442d591d3c4db8bec58406bbee9cd7413244a237bbee0f84094068f70",
+      "foregroundMaskSha256": "6a9cf9e021e14909e16aeba45f8e45395f1b5d739a6407f16233f7944073640c"
+    },
+    {
+      "id": "urizen-onebit-r00-c033",
+      "name": "Fantasy buildings, potions and fences R00 C033",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        430,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "40df4ec07afca2117721fc36e4e49e1938081d73a6d1a44bbaa40cc3d29c9c7f",
+      "foregroundMaskSha256": "e41fb8e6404c733f732187debc268a393eae54427f7948e130adf6084b64f6ae"
+    },
+    {
+      "id": "urizen-onebit-r00-c034",
+      "name": "Fantasy buildings, potions and fences R00 C034",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        443,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "3fb766d06ae49fe59121449ac2efcde37a3c676c6032b0d8ee862601ea44581e",
+      "foregroundMaskSha256": "e3d5bc2ea7b32b7af83b5030689c6299cc5077966fd1ca6c171eaf16e51da9c4"
+    },
+    {
+      "id": "urizen-onebit-r00-c035",
+      "name": "Fantasy buildings, potions and fences R00 C035",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        456,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "c9061f3bbc2b1b83c450f7fa77c8f88fae987f577579e1cc184fc0e12fa25ad0",
+      "foregroundMaskSha256": "2db711c891486117ecf5ab76caf229c094743046957e824c569d6ae9d885d6c8"
+    },
+    {
+      "id": "urizen-onebit-r01-c002",
+      "name": "door / open / wide; orientation=L",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        27,
+        14,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "42f53a3f98ad0b20f759b5b8c782bb25213ba206941a10fa3ed026180a1d0a33",
+      "foregroundMaskSha256": "06c8fd9d833f83795d068cb021509bee987c2a1f4667d13142cba0d3f2cd0558"
+    },
+    {
+      "id": "urizen-onebit-r01-c003",
+      "name": "door / open / wide; orientation=R",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        40,
+        14,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "1665b4213d2570211edd3b0c40a54f2b3598e3f37120eab8226ecb80380186a5",
+      "foregroundMaskSha256": "44d614b524da233f89e645959302c91a0e6789775e10efb454f6ad176929a31b"
+    },
+    {
+      "id": "urizen-onebit-r01-c006",
+      "name": "door / closed / wide; orientation=L",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        79,
+        14,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "aa297f4446bdb21890065aed24c5e7fd81d999e3f17e5a4fc72f267978182e77",
+      "foregroundMaskSha256": "d10c7e9754d6d510aa44950ec72c07843b1153e65921c2be54ee80cf5e0382b4"
+    },
+    {
+      "id": "urizen-onebit-r01-c007",
+      "name": "door / closed / wide; orientation=R",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        92,
+        14,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "30a4f1313610d70d7c593a07d21b28dbafba87cce8ab40d6ba502cbad3ced454",
+      "foregroundMaskSha256": "bb456baf0b2211de305eeefd1dbe089551c23c88b95e18b158f00b0a2c09ecc4"
+    },
+    {
+      "id": "urizen-onebit-r01-c009",
+      "name": "door / open / dark",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        118,
+        14,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "62054d740b9efbd31d0b7276fb90759230956f58dd99bc2f1e822c306a1cb5cf",
+      "foregroundMaskSha256": "448a136ff5711de7481fd59faca3d057ab1ecabcd7c74a3f1c5e966360fe5040"
+    },
+    {
+      "id": "urizen-onebit-r01-c010",
+      "name": "door / closed / railing",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        131,
+        14,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "71eadc84a9a8a3d09a9a78a4bf809a44974d6438e6ef4da6c8d6488c3a1fda7b",
+      "foregroundMaskSha256": "f1ebfe4839b142e5d9f1241c3ea801df60a8e715d9dd8cf7935eaa1ef62ddabf"
+    },
+    {
+      "id": "urizen-onebit-r01-c011",
+      "name": "door / open / stairs",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        144,
+        14,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "2702a13619d8a30f572a1fdc885934b9fc7758aab1de751773b2d6e1ee8c2479",
+      "foregroundMaskSha256": "adeb749bbbd02f670f78d230d51804d69170bafecd0606a6a1a3be05ea4ed6ec"
+    },
+    {
+      "id": "urizen-onebit-r01-c012",
+      "name": "door / closed / bars",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        157,
+        14,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "8ad28a30f2cbd457ce7c4259dc623c6c0f067ad28587992a31a3c2813a92b320",
+      "foregroundMaskSha256": "59df8004f41b4115ab68617aa8044e17366d0015b713c670191fe673bfaa4748"
+    },
+    {
+      "id": "urizen-onebit-r02-c019",
+      "name": "Structural tile R02 C019",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        248,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "bb930f3dab82c84a6e7afa7bc28929a9c384faef4514ec499f9b6d4ad9594656",
+      "foregroundMaskSha256": "cc9f1b149745e32c85429d00e387397ff7501a0253b87d0a0b275d659e5fa833"
+    },
+    {
+      "id": "urizen-onebit-r02-c020",
+      "name": "Structural tile R02 C020",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        261,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "ba590fd9c673ae3a2203d76bfedb3f9e03c4ddbacfcc5511b4f202520ac06e61",
+      "foregroundMaskSha256": "98475a41e9476cad64df7c8a41a392df7d08abcf094670dcb7fba31d779dbe36"
+    },
+    {
+      "id": "urizen-onebit-r02-c026",
+      "name": "building / tower; index=1",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        339,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "c4444ef9259eb545f4caa0bce0baa9eb9bd31f81a4289894a2a9a688235f5997",
+      "foregroundMaskSha256": "e2fc5282efd0ef8b580b8a5e505884cbb5c5509822b22bc8491a4d0b85355e6e"
+    },
+    {
+      "id": "urizen-onebit-r02-c027",
+      "name": "building / tower; index=0",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        352,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "c6829756fd0b878cbe55e89d535ac3326a0e8a2b583291a4bba6bafae5ebd505",
+      "foregroundMaskSha256": "64fc01f7cb7b2f9de030405dbdca2e9c8256be55573c9caaaa1a8df09ed934fa"
+    },
+    {
+      "id": "urizen-onebit-r05-c026",
+      "name": "stockade / tower; orientation=U",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        339,
+        66,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "6ea851c1d19362c215be618bb677e2dc8108cef3553aa6f981a9f38f6129a92c",
+      "foregroundMaskSha256": "cec4782a5cd01aa91ca463190eea0f107b7bbb418d238cd4889ef8f773a39e91"
+    },
+    {
+      "id": "urizen-onebit-r05-c028",
+      "name": "stockade; orientation=H",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        365,
+        66,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "551fdf54802194e633137cd2c1d1f46132ad97ed17e728d0a76bf734c005c19d",
+      "foregroundMaskSha256": "cf66ae075847c34250609600e227b9a23cff150b8a3929b819ebf6593ecd313d"
+    },
+    {
+      "id": "urizen-onebit-r05-c029",
+      "name": "stockade; orientation=V",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        378,
+        66,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "987bf3486d8f557def970f220f7029da4793e50695324f8a14d8876f3dc832ac",
+      "foregroundMaskSha256": "9a82b786c114d1ac30655fb7bbbc34ce2754e28a9d84e608608b4a2ed3509db0"
+    },
+    {
+      "id": "urizen-onebit-r40-c006",
+      "name": "wall / bars",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        79,
+        521,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "1948353a31feedc244ef2d29d126cab9c70f8f99627b0c4cf92acc7b5e503e57",
+      "foregroundMaskSha256": "7923591549e37959d00eb29a03a73659cd57024852fe15dc1ba47db273a4c731"
+    },
+    {
+      "id": "urizen-onebit-r40-c007",
+      "name": "wall / fence / thin",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        92,
+        521,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "4c570479be3a5d94d570515582fe6e063a20890a6d5d635037f8de2de357fe3b",
+      "foregroundMaskSha256": "c6e11995d8121f3fe0ee5a2285ce3fceadb484bd1d0925cde5f74545c4210e8d"
+    },
+    {
+      "id": "urizen-onebit-r40-c009",
+      "name": "Bones, webs, architecture and ship parts R40 C009",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        118,
+        521,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Boundaries and gatehouses",
+      "rgbaSha256": "17f0f689e9f3d137384148665551a489b1cad91641a071a77ea38b3d4b7ee4eb",
+      "foregroundMaskSha256": "957eb19d2131441938fea57686893f6a40ddc0565dce5ae177bac4688962aeac"
+    },
+    {
+      "id": "urizen-onebit-r00-c000",
+      "name": "wall / dungeon / smooth; index=0",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        1,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "fd0976832b8d83d2194fc0e88b0c82af01a563178f84cd665a66af282488389f",
+      "foregroundMaskSha256": "0eaa49f21a3f3b7dffde3ff2014e216043ca3ab2630d6ad136a6cd3228d7a6ad"
+    },
+    {
+      "id": "urizen-onebit-r00-c001",
+      "name": "wall / dungeon / smooth; index=1",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        14,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "1efada8252cbac39efd763b186840a6f4fcadfbc2b2acfb25001a33fdb829fd6",
+      "foregroundMaskSha256": "d11077318894839d2e7457900d5d494e180607c39d2718d9c0dd14848b119de8"
+    },
+    {
+      "id": "urizen-onebit-r00-c002",
+      "name": "Structural tile R00 C002",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        27,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "15b4460c5812ea9df690ebbcf85a2e736dc5b8664989c6259f157e6a9c2d21d7",
+      "foregroundMaskSha256": "13e8b382ee318ea7dc8ad963a4b5afdc94791b3065c25ec038a39adb44e32435"
+    },
+    {
+      "id": "urizen-onebit-r00-c003",
+      "name": "wall / dungeon / dark",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        40,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "209c897a870a3a542e91ee9d28fa9f2b0a3deba1f3abc4560389081c94005d1a",
+      "foregroundMaskSha256": "0e18b61c618db72d0926db798331a66daf3b7967507e72baaa2e9d01f7679b92"
+    },
+    {
+      "id": "urizen-onebit-r00-c004",
+      "name": "Structural tile R00 C004",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        53,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "69df1e3523047e6e5741a47699d86f3e0127806c45a086359ce8425113f2145e",
+      "foregroundMaskSha256": "21e8b9553c9484cb5d81908f13648a4a304b5cffa62646af3d7808db232b8288"
+    },
+    {
+      "id": "urizen-onebit-r00-c005",
+      "name": "Structural tile R00 C005",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        66,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "950dd01342d9cb1f71daee53bd2b7b5c0152a8ce4d8848d6d20e1c867e8efc6f",
+      "foregroundMaskSha256": "9364dc5d6634467e0b4d087eaca4153b970f09681f4298559149c4ccd58d2e60"
+    },
+    {
+      "id": "urizen-onebit-r00-c006",
+      "name": "Structural tile R00 C006",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        79,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "e6c23009e5a6f80660c184ac4b8d1f1f32eecf111f1dfcfd6db67e36379f967a",
+      "foregroundMaskSha256": "6df4f739abb0aa35a8b9e90a260f887a7b0a96c5f9b2186d7b1413d948e4aca5"
+    },
+    {
+      "id": "urizen-onebit-r00-c007",
+      "name": "Structural tile R00 C007",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        92,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "e242c7767c1353ae8642e721ee84f28af650b54e8f8c0714aea4f26897868926",
+      "foregroundMaskSha256": "17a54ba811ae450cbac200a1acb52473da6d7fd80f18ceafefc9562b59a176a9"
+    },
+    {
+      "id": "urizen-onebit-r00-c008",
+      "name": "Structural tile R00 C008",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        105,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "d17b195e49af68284e95f666cceeac924db6cd403829da4dae0a83b62e6f4f9c",
+      "foregroundMaskSha256": "a425f7a153c6ac197ba1ed1525583864dce70f0c0a09f3c71fc3dab38db151f0"
+    },
+    {
+      "id": "urizen-onebit-r00-c009",
+      "name": "wall / dungeon / window; index=1",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        118,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "1801df2d33465826b62c2adc07ddbde0f09348df6696e9ba7398ff6dfebe3745",
+      "foregroundMaskSha256": "871d486795ad1504b50c4c91d0e2163d15d7d895eb698184340f000235335836"
+    },
+    {
+      "id": "urizen-onebit-r00-c010",
+      "name": "wall / dungeon / window; index=0",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        131,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "69b90e7bb3fb4bbaf3d8b97850aecaee0ece4bd3bfa64a8020455a2ece48188a",
+      "foregroundMaskSha256": "b452e8a3f314a83159f183e429b6a957722ef38e91c272cc12de3207873ea744"
+    },
+    {
+      "id": "urizen-onebit-r00-c024",
+      "name": "stairs / up",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        313,
+        1,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "dafa6c01de4c5875c9a25981bd6e498ad0896111b02d09fd3bed8214b5e4132b",
+      "foregroundMaskSha256": "ed467bc47443fb8a301cc662cd35a2ef137c6aa712607c4cbe4c1d1c33cbb990"
+    },
+    {
+      "id": "urizen-onebit-r02-c000",
+      "name": "wall / stone",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        1,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "4a9938989659d43e26c72f961d78ca07318d381e7ef234b6f4c6b83bff7243dc",
+      "foregroundMaskSha256": "b2360b1afb0e1850efa1b71a31dbf94bfc031d3a49119c6b940be150b34b22b0"
+    },
+    {
+      "id": "urizen-onebit-r02-c001",
+      "name": "Structural tile R02 C001",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        14,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "eda9aca383de064c074b94cbecfc41bf5e9fd1949ea5c8ed4910dcdd7ef81592",
+      "foregroundMaskSha256": "2a7d44962582828cf95b01055e03620e62dce539f41881714b7a6de7161fd7d0"
+    },
+    {
+      "id": "urizen-onebit-r02-c002",
+      "name": "wall / stone / window",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        27,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "f97228226ea7d35eae0d52063f0cf278db02911b5a692fd8f27a408a7685d5e5",
+      "foregroundMaskSha256": "5d708b3452b7dcf9f445a6cc2b35838214d07a98931aa5f66f07940ebd73c73c"
+    },
+    {
+      "id": "urizen-onebit-r02-c003",
+      "name": "Structural tile R02 C003",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        40,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "49b72c98351236902864f5fcc21f0fe185166738b6658bcf88318878292e2193",
+      "foregroundMaskSha256": "09d2c1239565623b895f9f4e03e817a09efa47d757151a6246a4316a1016e5a1"
+    },
+    {
+      "id": "urizen-onebit-r02-c004",
+      "name": "Structural tile R02 C004",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        53,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "23bcef63b464885c292e53b83b3438d128fd38f09bdbba4f5c60871760591593",
+      "foregroundMaskSha256": "3fb9c1c36ae2fed0b72585dae10aead8b2fe96ceee5b3491b0a8691f8d95b622"
+    },
+    {
+      "id": "urizen-onebit-r02-c005",
+      "name": "wall / block; index=0",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        66,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "342f3bc94e584c3d3e7be440cb64138cbb886459cb189ca9b3b0323c0bf2862d",
+      "foregroundMaskSha256": "c10f5ff3059c5b6ef7638dae0b6a4492c37a8588fa3b1f255aafb6e0625d4a38"
+    },
+    {
+      "id": "urizen-onebit-r02-c006",
+      "name": "wall / block; index=1",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        79,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "f3d51f54c8fa29a91dc3089786d21bf2977ab77349354dbb9e60649e0e778130",
+      "foregroundMaskSha256": "d671564b7ac1c9b8d0c2873e0c12af87748d77521e388fcf0c50c6408ee01c71"
+    },
+    {
+      "id": "urizen-onebit-r02-c007",
+      "name": "wall / block; index=2",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        92,
+        27,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "3acec43391242be96a15b02a6251ecc7a20894be66dd7424dc32fc3bd2a46cd5",
+      "foregroundMaskSha256": "4a9811c89d53b2a72d824aca33e6e76789243f774307cee85dcbdfe5205bfc21"
+    },
+    {
+      "id": "urizen-onebit-r03-c007",
+      "name": "Structural tile R03 C007",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        92,
+        40,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "33ce2ac8472cd1adae61506be7c4fa0656060da8c10c8739ab5ee62bc335a6f6",
+      "foregroundMaskSha256": "1931b9804a64fd2df593b55b99207c1f556b8be733ff3c1a9764168eefaa8a57"
+    },
+    {
+      "id": "urizen-onebit-r03-c008",
+      "name": "Structural tile R03 C008",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        105,
+        40,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "4581b80df438386e28100890972e638a49a8f74a599fd44dfdbcac41169adc9c",
+      "foregroundMaskSha256": "d72dab423110ed79e92befd449faea901d6b93ed382610d69b8c87000c4e6ebb"
+    },
+    {
+      "id": "urizen-onebit-r03-c009",
+      "name": "Structural tile R03 C009",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        118,
+        40,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "30718e1e334d1a2a66009b546c716f50ee401ac2bbb4a3dae95f705d4fcda0bd",
+      "foregroundMaskSha256": "a48163c7a0a734896214b73004f975bf67beb002d20331e4c0ca6e4db4a65df6"
+    },
+    {
+      "id": "urizen-onebit-r03-c010",
+      "name": "Structural tile R03 C010",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        131,
+        40,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "73776c8520d59fd466ab2043a33a3eb7f02b0682adad207f9cc2f1b368aadaa8",
+      "foregroundMaskSha256": "ed372923cd691942509e44593850b48f2c07ebbb6d13c24afda794d4dd4f3b4c"
+    },
+    {
+      "id": "urizen-onebit-r03-c011",
+      "name": "Structural tile R03 C011",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        144,
+        40,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "4da2b1baa5bfdd18e3407e87495abc3d73eade91f3bc7673ad82dd3861d31052",
+      "foregroundMaskSha256": "a81463f39ad2fcf5275c54c27041aeb141401928c3ae9350088f105b797830ff"
+    },
+    {
+      "id": "urizen-onebit-r03-c012",
+      "name": "Structural tile R03 C012",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        157,
+        40,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "0f5a04273ad763c6a74fb68b0c7c51b24323e07e23a4253ffb6eb8ffd2960664",
+      "foregroundMaskSha256": "daf7db5dcdd3669544f32fb898cabf1d6b898c37413e77e4a45d1eaa5a2b0e0e"
+    },
+    {
+      "id": "urizen-onebit-r03-c013",
+      "name": "Structural tile R03 C013",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        170,
+        40,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "structure",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "90edb6fb81fc3eb0763cb634d9b7f43047c1f7698a9c6a10f3bc050d4d72dc96",
+      "foregroundMaskSha256": "7197bb6f7c69d5c4ed296b57fc279900eda825824728aa0b08cd8fc361b7e438"
+    },
+    {
+      "id": "urizen-onebit-r39-c005",
+      "name": "gravestone / portrait",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        66,
+        508,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "prop",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "2757f8188d5d26cef9e5eb20717a644583efc5ec9970493d2259c440e47b9514",
+      "foregroundMaskSha256": "b0b73cf57f39d500056804603aa45d13aff105301d4b6c5b92686a488c59565a"
+    },
+    {
+      "id": "urizen-onebit-r39-c007",
+      "name": "gravestone",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        92,
+        508,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "prop",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "bcdfb95bce74994a2812d68de1abacc256ac2d2e5e980ccf36ea3ad481551044",
+      "foregroundMaskSha256": "df3a01b03a937809a4e7d768a5cd8da915a48848efc2a6c01ff7893d357e9faa"
+    },
+    {
+      "id": "urizen-onebit-r39-c008",
+      "name": "gravestone / cross",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        105,
+        508,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "prop",
+      "tranche": "Restoration and memorial landscapes",
+      "rgbaSha256": "d8936fd64582fddb043aa5069ee7ced67bfe12aa2333b33fe2156007c7d9680c",
+      "foregroundMaskSha256": "f0b559ab152e0d4340e92457c3366f5f92c0aec40e1101c13e3cd159da5c12bc"
+    },
+    {
+      "id": "urizen-onebit-r04-c034",
+      "name": "Fantasy buildings, potions and fences R04 C034",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        443,
+        53,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "3abfb6e4b803becf1f5f8d22b9bddc16f5c673bd7c125a73b3fe3e0aa6a73184",
+      "foregroundMaskSha256": "210252ee9ef2f8d3f5185d8eafea5cd83ebbc3abe6836d76f3266d544b34a200"
+    },
+    {
+      "id": "urizen-onebit-r04-c035",
+      "name": "Fantasy buildings, potions and fences R04 C035",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        456,
+        53,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "b1403cc2d33c80f0a9ebd5d78224f580fb1110c7f198f468fae2038608a5c0e7",
+      "foregroundMaskSha256": "05a00b8d3be32462395e7e70851db525a53e186ce9bbadb8cffba102d3d5013d"
+    },
+    {
+      "id": "urizen-onebit-r04-c036",
+      "name": "Fantasy buildings, potions and fences R04 C036",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        469,
+        53,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "c47c09f61e215b0a531f6e802d5e059058cb14c6bd0cb663199d86241cc7b826",
+      "foregroundMaskSha256": "41dc7415fe55157119e7c0bc9663149562edac77bd3a5acbd9281d169f508efe"
+    },
+    {
+      "id": "urizen-onebit-r04-c037",
+      "name": "Fantasy buildings, potions and fences R04 C037",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        482,
+        53,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "96d806b5ef81cb796ffa58037d22441850eeb7d99684ff24462513e89626d9a8",
+      "foregroundMaskSha256": "19a74cfc91e11fcf4575ced8951e0e6b68f3be5408bdc7553f1474f4d34e5381"
+    },
+    {
+      "id": "urizen-onebit-r04-c038",
+      "name": "Fantasy buildings, potions and fences R04 C038",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        495,
+        53,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "8ae58510cd28e27fb271ed06dbabb595d716a1627202fbc56df6af626e7da131",
+      "foregroundMaskSha256": "8ea73072f99e624d53ab7009e37c0b47b2aa5aeb7797162230ebfca1b81cabe6"
+    },
+    {
+      "id": "urizen-onebit-r04-c039",
+      "name": "Fantasy buildings, potions and fences R04 C039",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        508,
+        53,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "36841267ad53822e2b36aff9dcf2767dafea9eddf3ad3d6e03ddc5ba7f8375b1",
+      "foregroundMaskSha256": "9cbf5cc39ae9bee99382a6bf252b8d315a24257fab3d775d6c3f012fa680a032"
+    },
+    {
+      "id": "urizen-onebit-r04-c040",
+      "name": "Fantasy buildings, potions and fences R04 C040",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        521,
+        53,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "b7940b1dba15f3722e776358846fc449ecb8ca65c63417fec9ed4b6624d09347",
+      "foregroundMaskSha256": "0c688ef9343e8c4f4d095e2b68d8856c911ed4c697aff5073c7b26222eee14f2"
+    },
+    {
+      "id": "urizen-onebit-r04-c041",
+      "name": "Fantasy buildings, potions and fences R04 C041",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        534,
+        53,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "c63a16dc47698b00233cf0d0f01fac095fc162c73f3f0030a98c56e971ae1456",
+      "foregroundMaskSha256": "9ff114f05bd38165d0e13518436e13f2593bd35c61c17bf3dd113d6f95847756"
+    },
+    {
+      "id": "urizen-onebit-r04-c042",
+      "name": "Fantasy buildings, potions and fences R04 C042",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        547,
+        53,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "bb67790c7aa9953a5a5247e61afa928d8e7d76e928f15a3759143c0bc65a3f0e",
+      "foregroundMaskSha256": "8db91ed93aac7c54133ce60d2538ed9a2c6f67acdc7ae9bfac60c621b72d225e"
+    },
+    {
+      "id": "urizen-onebit-r04-c043",
+      "name": "Fantasy buildings, potions and fences R04 C043",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        560,
+        53,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "395ef19dd0f9af70eabd333f68d4203f77a3380eae2acfb0b23a468d7b33d808",
+      "foregroundMaskSha256": "05019ba8f3041dd43e9c68b928cdaf5eddf980fb7cf9dc730fcdc89703d282ed"
+    },
+    {
+      "id": "urizen-onebit-r04-c044",
+      "name": "Fantasy buildings, potions and fences R04 C044",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        573,
+        53,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "dea3fb717e4f22bdc27f938bd0c9e2f67d2be70da00a223e92f8c127c3c244d9",
+      "foregroundMaskSha256": "89c840faf88909a11c02ff6372d7842094579971281fc30a56415d287b3632ce"
+    },
+    {
+      "id": "urizen-onebit-r04-c045",
+      "name": "Fantasy buildings, potions and fences R04 C045",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        586,
+        53,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "d459bf788b2117332375f1275bccbfff10e341432357c8f0c468f05eb63bd1ad",
+      "foregroundMaskSha256": "9faacec0e046815fcc2300f7357cd4a70146e3d66c8cc1cd3698bb59e121f056"
+    },
+    {
+      "id": "urizen-onebit-r04-c046",
+      "name": "Fantasy buildings, potions and fences R04 C046",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        599,
+        53,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "88c2caef5e747e48a132a6bfa22a369ca8c522b35c7bad930c01cabd1a8de9df",
+      "foregroundMaskSha256": "6808ddaddc84caf338d5e5e318eab69c0fa983f10b7ecca4152a7cb74f334fd3"
+    },
+    {
+      "id": "urizen-onebit-r04-c047",
+      "name": "Fantasy buildings, potions and fences R04 C047",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        612,
+        53,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "2a9111a6415c2770989079052a986857669e31fe9b33bf3eb30fdc294036f69c",
+      "foregroundMaskSha256": "7abb02922ca5e3f75562c54b3434023adf5fe62782a8b2ef74bc617be7e4e4fc"
+    },
+    {
+      "id": "urizen-onebit-r23-c000",
+      "name": "material / wood",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        1,
+        300,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "0351ea43b03a4a114223923c1221bf306aeb9bef32c8cbab16d4dcd89ddca952",
+      "foregroundMaskSha256": "697ab71e00816d0a12e0cfa12a735a9f90f671310605e635f6fb417cfa3907e9"
+    },
+    {
+      "id": "urizen-onebit-r23-c001",
+      "name": "material / cloth",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        14,
+        300,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "d59959386b8c8c0aaa88f15d2b4ef5a6b49c03e9abfccdad0bd1b4009b1bfff6",
+      "foregroundMaskSha256": "89dac20860734960404126c2ec30235deee4831d3ed90bf1e6b8922cebbf30a5"
+    },
+    {
+      "id": "urizen-onebit-r23-c003",
+      "name": "material / thread",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        40,
+        300,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "3e71c06224860af1dd02ccc0aa49929e369607de916893ff272fa82350bee3c0",
+      "foregroundMaskSha256": "0cfa2b5796d41b8627c5694ebf9b63f86674ff06198811538f4d12f1f2ce0258"
+    },
+    {
+      "id": "urizen-onebit-r23-c004",
+      "name": "material / bandage",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        53,
+        300,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "a6e8f330eeb285416062b8daddd8df3e25a7bb4decdb33eb84e691c3becd72c9",
+      "foregroundMaskSha256": "579e35bd4366db312d2899833a22973d4e42ab18b1f65c16aa89b7ee9a6da2f0"
+    },
+    {
+      "id": "urizen-onebit-r23-c005",
+      "name": "material / ingot / long",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        66,
+        300,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "4b550870e0a04621787aa55d243ba0c9bac0249853f33eb2225c17d93413d57f",
+      "foregroundMaskSha256": "81de43ac0e491bbde05e358688adf2aa0aa1b9468ef4cd24422597eaf1ac66d5"
+    },
+    {
+      "id": "urizen-onebit-r23-c006",
+      "name": "Tableware, minerals and materials R23 C006",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        79,
+        300,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "5b8d5dd57d8596c775a3fa3508e88375aedf0549f4f1ba930dc3e685e2c96e82",
+      "foregroundMaskSha256": "298c096bd17ff83d43221125838bc95e33c83ca372f19f2cbbe1353d6e81b28c"
+    },
+    {
+      "id": "urizen-onebit-r23-c007",
+      "name": "Tableware, minerals and materials R23 C007",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        92,
+        300,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "3b7779bc9792f40f258b99dd87ef42900f37015ddac93880ae4b945b23930a82",
+      "foregroundMaskSha256": "7f8a6a766f719845ba0dc3dc8d4dd7f381fad2b003f714331e6dfcd70cdd6e6e"
+    },
+    {
+      "id": "urizen-onebit-r43-c002",
+      "name": "necklace / star",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        27,
+        560,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "e61432dfe6534cb04f7a36bbdad990e8bdc9e9919ef28edd6c23cd7e22dc177a",
+      "foregroundMaskSha256": "1f34ad25ab88131c72e6993da1a1d9848eaaf4190a5d5922e7c5eae926bf8ae1"
+    },
+    {
+      "id": "urizen-onebit-r43-c003",
+      "name": "necklace; index=0",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        40,
+        560,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "d01da24d5e4060c9dcda4969ad8fe9e64befc5063945b0e874b323e5fa56f276",
+      "foregroundMaskSha256": "2db322706c9ab990417927bdecdb0d4a4114c5a0ca91484f10e85100dc390913"
+    },
+    {
+      "id": "urizen-onebit-r43-c004",
+      "name": "necklace; index=1",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        53,
+        560,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "f19257f473712fb741bea764ff2fcd5a8d530c1945cc26b168d226c9f8e895c2",
+      "foregroundMaskSha256": "8a0205d1219408c9b9e62acbe61d57fa5e76e58d2486e5ca66957f8d47a26440"
+    },
+    {
+      "id": "urizen-onebit-r43-c005",
+      "name": "necklace / cross",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        66,
+        560,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "18cb4acbe3959690e09830d12925031f7630bfa3e1f97068edd5c353ae5e6f2b",
+      "foregroundMaskSha256": "4c4e0dd56609ae4422cb6abf3455e08b0ca7b32a2270f383576a7b9fa64d4f79"
+    },
+    {
+      "id": "urizen-onebit-r43-c011",
+      "name": "ring; index=0",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        144,
+        560,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "245ea923f54a498c4a62db4b3dadffb674b5bc0e3042f963c8b840eac5ead0b8",
+      "foregroundMaskSha256": "147ff35d50a89ec9277b5e5317b136c12639a39fa507917a2d2963a975bdd606"
+    },
+    {
+      "id": "urizen-onebit-r43-c012",
+      "name": "ring; index=1",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        157,
+        560,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "3610d29fce63944a1bb048dc8ba93609e755f66e699978c481c911803895543a",
+      "foregroundMaskSha256": "1748d7783079ac4d1e99cb9ad65422f01aa9d5c59de98d4f1542293d5da08b9d"
+    },
+    {
+      "id": "urizen-onebit-r43-c013",
+      "name": "ring; index=2",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        170,
+        560,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "b371314bea5cc06fd451be1f126dba25b9f8a3f4db8ce9f5da275bcd43a8cf34",
+      "foregroundMaskSha256": "93b5ebf7a1065db7666f966555f6ec617a0f9c3665e742eadca452dad4507b8e"
+    },
+    {
+      "id": "urizen-onebit-r43-c014",
+      "name": "ring; index=3",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        183,
+        560,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "35f0bc9f120b39f10f5652aa6b82bc606fc5bcd288072215a08a860b8b09c24b",
+      "foregroundMaskSha256": "01a8be6b869865937b36dad4da7d8b4c4a0f2192889bf5e37937e43e73a21e1e"
+    },
+    {
+      "id": "urizen-onebit-r44-c013",
+      "name": "ring; index=4",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        170,
+        573,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "candidate",
+      "suggested_type": "item",
+      "tranche": "Material crafts and town commissions",
+      "rgbaSha256": "7b618e42b25bf5765bda44a7b5763b9d2d5dc525e0b0f94a0b105b8dae6c84b7",
+      "foregroundMaskSha256": "09531cef3c1197bbba27c77a35cd8d2b6636f7f8eb7ff558938346557a582f0c"
+    }
+  ]
+}
