@@ -1543,6 +1543,30 @@ class _LandscapePageState extends State<LandscapePage> {
                               : 'Open interior',
                         ),
                       ),
+                    if (person == null && lot != null &&
+                        [
+                          Place.frontierGate,
+                          Place.wideFrontierGate,
+                        ].contains(lot.place))
+                      TextButton(
+                        onPressed: () {
+                          final id = lot.placeId!,
+                              issue = colony.gateIssue(id);
+                          if (issue != null) {
+                            tell(issue);
+                            return;
+                          }
+                          if (colony.toggleGate(id)) {
+                            save();
+                            setState(() {});
+                          }
+                        },
+                        child: Text(
+                          colony.gates[lot.placeId]?.closed == true
+                              ? 'Open frontier gate'
+                              : 'Close frontier gate',
+                        ),
+                      ),
                     if (person == null && game.cottageOccupant != null)
                       TextButton(
                         onPressed: game.inspectCottageOccupant,
@@ -1785,6 +1809,14 @@ class _LandscapePageState extends State<LandscapePage> {
               Tool.foodStall,
             ],
             'Frontier outposts': [Tool.foragingCamp, Tool.rangerLodge],
+            'Boundaries and gates': [
+              Tool.boundaryPanel,
+              Tool.stockade,
+              Tool.barFence,
+              Tool.boundaryTower,
+              Tool.frontierGate,
+              Tool.wideFrontierGate,
+            ],
             'Specialist workshops': [
               Tool.apothecary,
               Tool.alchemist,

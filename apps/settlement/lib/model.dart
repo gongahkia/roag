@@ -101,13 +101,25 @@ enum Tool {
   cultivatedBed,
   trough,
   cistern,
-  washPlace;
+  washPlace,
+  boundaryPanel,
+  stockade,
+  barFence,
+  boundaryTower,
+  frontierGate,
+  wideFrontierGate;
 
   String get label => switch (this) {
     mineTrack => 'Mine Track',
     cottage => 'Cottage',
     path => 'Path',
     remove => 'Remove',
+    boundaryPanel => 'Boundary Panel',
+    stockade => 'Stockade',
+    barFence => 'Bar Fence',
+    boundaryTower => 'Boundary Tower',
+    frontierGate => 'Frontier Gate',
+    wideFrontierGate => 'Wide Frontier Gate',
     garden => 'Farm',
     green => 'Park',
     workshop => 'Workshop',
@@ -238,6 +250,13 @@ enum Tool {
       ? RoadKind.lantern
       : RoadKind.dirt;
   Place? get place => switch (this) {
+    boundaryPanel => Place.boundaryPanel,
+    stockade => Place.stockade,
+    barFence => Place.barFence,
+    boundaryTower => Place.boundaryTower,
+    frontierGate => Place.frontierGate,
+    wideFrontierGate => Place.wideFrontierGate,
+
     mineDepot => Place.mineDepot,
     tailor => Place.tailor,
     wardrobe => Place.wardrobe,
@@ -319,6 +338,10 @@ enum Tool {
     _ => null,
   };
   String get purpose => switch (this) {
+    boundaryPanel || stockade || barFence || boundaryTower => 'Native boundary piece · build adjoining roads or a connected boundary chain. Blocks its own ground cell; no shelter or defence bonus.',
+    frontierGate => 'Gate beside an ordinary road on its right · inspect to open/close · closure requires safe return access · 4 coins.',
+    wideFrontierGate => 'Two native gate halves: one pier cell and its road cell on the right · inspect to open/close · 6 coins.',
+
     cultivatedBed => 'Maintained ground within two cells of farms or pens; a supplied straight trough gives bounded support.',
     trough => 'Straight water line only; connect to a staffed waterside Cistern. No bends or junctions.',
     cistern => '1 worker · adjacent water · one Material prepares maintenance after eight productive seconds.',
@@ -514,9 +537,21 @@ enum Place {
   cultivatedBed,
   trough,
   cistern,
-  washPlace;
+  washPlace,
+  boundaryPanel,
+  stockade,
+  barFence,
+  boundaryTower,
+  frontierGate,
+  wideFrontierGate;
 
   String get label => switch (this) {
+    boundaryPanel => 'Boundary Panel',
+    stockade => 'Stockade',
+    barFence => 'Bar Fence',
+    boundaryTower => 'Boundary Tower',
+    frontierGate => 'Frontier Gate',
+    wideFrontierGate => 'Wide Frontier Gate',
     garden => 'Farm',
     green => 'Park',
     workshop => 'Workshop',
@@ -2014,7 +2049,58 @@ Placement evaluate(
       apron,
     );
   }
+  if ([Tool.frontierGate, Tool.wideFrontierGate].contains(tool)) {
+    final entrance = Cell(c.x + 1, c.y);
+    if (!world.contains(entrance) ||
+        !world.at(entrance).path ||
+        world.at(entrance).bridge != null ||
+        world.at(entrance).terrain != Terrain.ground ||
+        world.access(entrance) == null ||
+        entrance == world.arrival ||
+        world.villageRoots.contains(entrance) ||
+        world.places.entries.any(
+          (e) =>
+              e.value.neighbours.contains(entrance) &&
+              [
+                Place.ferryLanding,
+                Place.cargoWharf,
+                Place.fishingWharf,
+              ].contains(world.at(e.value).place),
+        )) {
+      return no(
+        'A gate needs a connected ordinary dry road on its right, clear of arrival lanes and waterfront approaches.',
+      );
+    }
+    if (world.places.entries.any(
+      (e) =>
+          [
+            Place.frontierGate,
+            Place.wideFrontierGate,
+          ].contains(world.at(e.value).place) &&
+          Cell(e.value.x + 1, e.value.y) == entrance,
+    )) {
+      return no('Keep each gate approach separate.');
+    }
+  }
   final access = world.access(c);
+  if (access == null && boundaryTool(tool) && boundaryAccess(world, c)) {
+    return Placement(
+      world,
+      world.replace(
+        c,
+        Lot(
+          grass: old.grass,
+          terrain: old.terrain,
+          trace: Trace.pad,
+          place: tool.place,
+          placeId: '${tool.place!.name}-${world.nextCottageId}',
+        ),
+        allocateCottage: true,
+      ),
+      c,
+      'Build ${tool.label} on connected boundary',
+    );
+  }
   if (access == null && !(tool.isRoad && world.villageRoots.contains(c))) {
     return no(
       tool.isRoad
@@ -2647,4 +2733,29 @@ Placement evaluateBridge(Landscape world, Cell start, Cell end) {
     null,
     waterChanges * Rules.cost('bridge'),
   );
+}
+
+const boundaryPlaces = {
+  Place.boundaryPanel,
+  Place.stockade,
+  Place.barFence,
+  Place.boundaryTower,
+  Place.frontierGate,
+  Place.wideFrontierGate,
+};
+bool boundaryTool(Tool t) => boundaryPlaces.contains(t.place);
+bool boundaryAccess(Landscape w, Cell cell) {
+  final queue = <Cell>[cell], seen = <Cell>{cell};
+  for (var i = 0; i < queue.length && i < 256; i++) {
+    final c = queue[i];
+    if (w.access(c) != null) return true;
+    for (final n in c.neighbours) {
+      if (w.contains(n) &&
+          seen.add(n) &&
+          boundaryPlaces.contains(w.at(n).place)) {
+        queue.add(n);
+      }
+    }
+  }
+  return false;
 }

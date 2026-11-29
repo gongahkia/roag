@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flame/components.dart';
 
 import 'model.dart';
+import 'boundary_art.dart';
 import 'biome_art.dart';
 import 'mine_art.dart';
 import 'water_art.dart';
@@ -585,6 +586,12 @@ class BuildArt {
   };
 
   static const exteriors = <Place, (String, Color)>{
+    Place.boundaryPanel: ('boundary-r00-c026', Color(0xffc6ad82)),
+    Place.stockade: ('boundary-r05-c028', Color(0xffc6ad82)),
+    Place.barFence: ('boundary-r40-c006', Color(0xffc6ad82)),
+    Place.boundaryTower: ('boundary-r02-c026', Color(0xffc6ad82)),
+    Place.frontierGate: ('boundary-r01-c009', Color(0xffc6ad82)),
+    Place.wideFrontierGate: ('boundary-r01-c002', Color(0xffc6ad82)),
     Place.foragingCamp: ('frontier-r33-c016', Color(0xffb4c68b)),
     Place.rangerLodge: ('frontier-r33-c017', Color(0xffa0b9af)),
     Place.cultivatedBed: ('water-r06-c002', Color(0xffb29c6c)),
@@ -740,7 +747,27 @@ class BuildArt {
       Paint()..color = paving.withValues(alpha: opacity),
     );
     final exterior = exteriors[place];
-    if (place?.habitatPlant == true) {
+    if (boundaryPlaces.contains(place)) {
+      frame(
+        canvas,
+        BoundaryArt.frame(scene, c),
+        c,
+        const Color(0xffc6ad82),
+        opacity: opacity,
+      );
+      if (place == Place.wideFrontierGate) {
+        final entry = Cell(c.x + 1, c.y);
+        if (scene.contains(entry) && scene.at(entry).path) {
+          frame(
+            canvas,
+            BoundaryArt.crop(1, scene.closures.contains(entry) ? 7 : 3),
+            entry,
+            const Color(0xffc6ad82),
+            opacity: opacity,
+          );
+        }
+      }
+    } else if (place?.habitatPlant == true) {
       frame(
         canvas,
         HabitatPlant.sprite(place!, scene.at(c).placeId!, scene.seed),

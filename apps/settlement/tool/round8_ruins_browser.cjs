@@ -24,6 +24,8 @@ const sha = createHash('sha256').update(fs.readFileSync(path.join(process.env.SE
   async function ready() {
    await page.locator('#loading').waitFor({state: 'detached', timeout: 180000});
    const p = page.locator('flt-semantics-placeholder'); if (await p.count()) await p.press('Enter');
+   const choice = btn(/^Choose /);
+   if (await choice.count()) await choice.first().click();
    await btn(/^Region ·/).waitFor({timeout: 180000});
   }
   async function point(x, y) {

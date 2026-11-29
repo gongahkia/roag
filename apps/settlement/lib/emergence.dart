@@ -327,7 +327,10 @@ extension Emergence on Colony {
   }
 
   void _applyFlood(Incident e, {bool ending = false}) {
-    final closed = ending ? <Cell>{} : incidentClosures(e, world);
+    final closed = {
+      ...(ending ? <Cell>{} : incidentClosures(e, world)),
+      ...gateClosures(world),
+    };
     if (world.closures.length == closed.length &&
         world.closures.containsAll(closed)) {
       return;

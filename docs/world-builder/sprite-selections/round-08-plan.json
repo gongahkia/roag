@@ -2,8 +2,8 @@
   "round": 8,
   "approval": "Owner requested all three earlier content systems plus all three environment/inhabitant concepts, with atomic local commits. Manifests identify 88 earlier crops plus six neutral bodies, 94 unique IDs; no second 88-ID environment list exists.",
   "approved": 94,
-  "implemented": 60,
-  "pending": 34,
+  "implemented": 88,
+  "pending": 6,
   "featureGroups": [
     "Working frontiers",
     "Regional craft commissions",
@@ -25,11 +25,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "6dba5b52bfa5314b80b63c1bef6434e4491b6551273a0fd6ef4d0a3f82eac771",
-      "foregroundMaskSha256": "d833874fed4899ab54dc80912b37ca78a416ef180ef778c12f0836ce5827e6b0"
+      "foregroundMaskSha256": "d833874fed4899ab54dc80912b37ca78a416ef180ef778c12f0836ce5827e6b0",
+      "binding": "boundary-r00-c026",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r00-c027",
@@ -42,11 +44,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "7a97806fa4536138266dcbfe24a0985b811ab162dcb8734eb2f92a47ab4d6fa6",
-      "foregroundMaskSha256": "c3c6b4e78b59f94ec29650036748a6464562f00b3fba357cf83cc41aa95d5095"
+      "foregroundMaskSha256": "c3c6b4e78b59f94ec29650036748a6464562f00b3fba357cf83cc41aa95d5095",
+      "binding": "boundary-r00-c027",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r00-c028",
@@ -59,11 +63,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "8c5b59d5a16c5984286d4b76495564f66e88bcefa9e46979a1448edfc6174662",
-      "foregroundMaskSha256": "080b0f93098c22f654bc215ef09081cfcb8d66a30f302dcf0bf9e9dc692048ea"
+      "foregroundMaskSha256": "080b0f93098c22f654bc215ef09081cfcb8d66a30f302dcf0bf9e9dc692048ea",
+      "binding": "boundary-r00-c028",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r00-c029",
@@ -76,11 +82,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "b17d556b1b8ee78388449217246df54eec1ff7dd65d2ba3fbdb3d7dfbf30026b",
-      "foregroundMaskSha256": "0be523a84f13de1327a3c62bf044eb4126ad3d4e4e6c1814301c61f3ad00f824"
+      "foregroundMaskSha256": "0be523a84f13de1327a3c62bf044eb4126ad3d4e4e6c1814301c61f3ad00f824",
+      "binding": "boundary-r00-c029",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r00-c030",
@@ -93,11 +101,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "1bed453b661f859e09a9b98d16a84770fea8389f9f429cd76622efeea00a9fb9",
-      "foregroundMaskSha256": "fe05a197e2a78c671e67705d37d3a7a5701bc9888e480e858255c3584f6921bd"
+      "foregroundMaskSha256": "fe05a197e2a78c671e67705d37d3a7a5701bc9888e480e858255c3584f6921bd",
+      "binding": "boundary-r00-c030",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r00-c031",
@@ -110,11 +120,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "52518628dde0fa70e42da9629e187def0cbeaae34ed419734c12e8b00a417d6a",
-      "foregroundMaskSha256": "e5426d14a38b1444fd17739f40efcaf9907ff1c0280b3dd123e11b3a05d5ae90"
+      "foregroundMaskSha256": "e5426d14a38b1444fd17739f40efcaf9907ff1c0280b3dd123e11b3a05d5ae90",
+      "binding": "boundary-r00-c031",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r00-c032",
@@ -127,11 +139,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "72f6123442d591d3c4db8bec58406bbee9cd7413244a237bbee0f84094068f70",
-      "foregroundMaskSha256": "6a9cf9e021e14909e16aeba45f8e45395f1b5d739a6407f16233f7944073640c"
+      "foregroundMaskSha256": "6a9cf9e021e14909e16aeba45f8e45395f1b5d739a6407f16233f7944073640c",
+      "binding": "boundary-r00-c032",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r00-c033",
@@ -144,11 +158,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "40df4ec07afca2117721fc36e4e49e1938081d73a6d1a44bbaa40cc3d29c9c7f",
-      "foregroundMaskSha256": "e41fb8e6404c733f732187debc268a393eae54427f7948e130adf6084b64f6ae"
+      "foregroundMaskSha256": "e41fb8e6404c733f732187debc268a393eae54427f7948e130adf6084b64f6ae",
+      "binding": "boundary-r00-c033",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r00-c034",
@@ -161,11 +177,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "3fb766d06ae49fe59121449ac2efcde37a3c676c6032b0d8ee862601ea44581e",
-      "foregroundMaskSha256": "e3d5bc2ea7b32b7af83b5030689c6299cc5077966fd1ca6c171eaf16e51da9c4"
+      "foregroundMaskSha256": "e3d5bc2ea7b32b7af83b5030689c6299cc5077966fd1ca6c171eaf16e51da9c4",
+      "binding": "boundary-r00-c034",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r00-c035",
@@ -178,11 +196,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "c9061f3bbc2b1b83c450f7fa77c8f88fae987f577579e1cc184fc0e12fa25ad0",
-      "foregroundMaskSha256": "2db711c891486117ecf5ab76caf229c094743046957e824c569d6ae9d885d6c8"
+      "foregroundMaskSha256": "2db711c891486117ecf5ab76caf229c094743046957e824c569d6ae9d885d6c8",
+      "binding": "boundary-r00-c035",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r01-c002",
@@ -195,11 +215,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "42f53a3f98ad0b20f759b5b8c782bb25213ba206941a10fa3ed026180a1d0a33",
-      "foregroundMaskSha256": "06c8fd9d833f83795d068cb021509bee987c2a1f4667d13142cba0d3f2cd0558"
+      "foregroundMaskSha256": "06c8fd9d833f83795d068cb021509bee987c2a1f4667d13142cba0d3f2cd0558",
+      "binding": "boundary-r01-c002",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r01-c003",
@@ -212,11 +234,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "1665b4213d2570211edd3b0c40a54f2b3598e3f37120eab8226ecb80380186a5",
-      "foregroundMaskSha256": "44d614b524da233f89e645959302c91a0e6789775e10efb454f6ad176929a31b"
+      "foregroundMaskSha256": "44d614b524da233f89e645959302c91a0e6789775e10efb454f6ad176929a31b",
+      "binding": "boundary-r01-c003",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r01-c006",
@@ -229,11 +253,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "aa297f4446bdb21890065aed24c5e7fd81d999e3f17e5a4fc72f267978182e77",
-      "foregroundMaskSha256": "d10c7e9754d6d510aa44950ec72c07843b1153e65921c2be54ee80cf5e0382b4"
+      "foregroundMaskSha256": "d10c7e9754d6d510aa44950ec72c07843b1153e65921c2be54ee80cf5e0382b4",
+      "binding": "boundary-r01-c006",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r01-c007",
@@ -246,11 +272,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "30a4f1313610d70d7c593a07d21b28dbafba87cce8ab40d6ba502cbad3ced454",
-      "foregroundMaskSha256": "bb456baf0b2211de305eeefd1dbe089551c23c88b95e18b158f00b0a2c09ecc4"
+      "foregroundMaskSha256": "bb456baf0b2211de305eeefd1dbe089551c23c88b95e18b158f00b0a2c09ecc4",
+      "binding": "boundary-r01-c007",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r01-c009",
@@ -263,11 +291,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "62054d740b9efbd31d0b7276fb90759230956f58dd99bc2f1e822c306a1cb5cf",
-      "foregroundMaskSha256": "448a136ff5711de7481fd59faca3d057ab1ecabcd7c74a3f1c5e966360fe5040"
+      "foregroundMaskSha256": "448a136ff5711de7481fd59faca3d057ab1ecabcd7c74a3f1c5e966360fe5040",
+      "binding": "boundary-r01-c009",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r01-c010",
@@ -280,11 +310,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "71eadc84a9a8a3d09a9a78a4bf809a44974d6438e6ef4da6c8d6488c3a1fda7b",
-      "foregroundMaskSha256": "f1ebfe4839b142e5d9f1241c3ea801df60a8e715d9dd8cf7935eaa1ef62ddabf"
+      "foregroundMaskSha256": "f1ebfe4839b142e5d9f1241c3ea801df60a8e715d9dd8cf7935eaa1ef62ddabf",
+      "binding": "boundary-r01-c010",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r01-c011",
@@ -297,11 +329,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "2702a13619d8a30f572a1fdc885934b9fc7758aab1de751773b2d6e1ee8c2479",
-      "foregroundMaskSha256": "adeb749bbbd02f670f78d230d51804d69170bafecd0606a6a1a3be05ea4ed6ec"
+      "foregroundMaskSha256": "adeb749bbbd02f670f78d230d51804d69170bafecd0606a6a1a3be05ea4ed6ec",
+      "binding": "boundary-r01-c011",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r01-c012",
@@ -314,11 +348,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "8ad28a30f2cbd457ce7c4259dc623c6c0f067ad28587992a31a3c2813a92b320",
-      "foregroundMaskSha256": "59df8004f41b4115ab68617aa8044e17366d0015b713c670191fe673bfaa4748"
+      "foregroundMaskSha256": "59df8004f41b4115ab68617aa8044e17366d0015b713c670191fe673bfaa4748",
+      "binding": "boundary-r01-c012",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r02-c019",
@@ -331,11 +367,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "bb930f3dab82c84a6e7afa7bc28929a9c384faef4514ec499f9b6d4ad9594656",
-      "foregroundMaskSha256": "cc9f1b149745e32c85429d00e387397ff7501a0253b87d0a0b275d659e5fa833"
+      "foregroundMaskSha256": "cc9f1b149745e32c85429d00e387397ff7501a0253b87d0a0b275d659e5fa833",
+      "binding": "boundary-r02-c019",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r02-c020",
@@ -348,11 +386,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "ba590fd9c673ae3a2203d76bfedb3f9e03c4ddbacfcc5511b4f202520ac06e61",
-      "foregroundMaskSha256": "98475a41e9476cad64df7c8a41a392df7d08abcf094670dcb7fba31d779dbe36"
+      "foregroundMaskSha256": "98475a41e9476cad64df7c8a41a392df7d08abcf094670dcb7fba31d779dbe36",
+      "binding": "boundary-r02-c020",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r02-c026",
@@ -365,11 +405,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "c4444ef9259eb545f4caa0bce0baa9eb9bd31f81a4289894a2a9a688235f5997",
-      "foregroundMaskSha256": "e2fc5282efd0ef8b580b8a5e505884cbb5c5509822b22bc8491a4d0b85355e6e"
+      "foregroundMaskSha256": "e2fc5282efd0ef8b580b8a5e505884cbb5c5509822b22bc8491a4d0b85355e6e",
+      "binding": "boundary-r02-c026",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r02-c027",
@@ -382,11 +424,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "c6829756fd0b878cbe55e89d535ac3326a0e8a2b583291a4bba6bafae5ebd505",
-      "foregroundMaskSha256": "64fc01f7cb7b2f9de030405dbdca2e9c8256be55573c9caaaa1a8df09ed934fa"
+      "foregroundMaskSha256": "64fc01f7cb7b2f9de030405dbdca2e9c8256be55573c9caaaa1a8df09ed934fa",
+      "binding": "boundary-r02-c027",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r05-c026",
@@ -399,11 +443,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "6ea851c1d19362c215be618bb677e2dc8108cef3553aa6f981a9f38f6129a92c",
-      "foregroundMaskSha256": "cec4782a5cd01aa91ca463190eea0f107b7bbb418d238cd4889ef8f773a39e91"
+      "foregroundMaskSha256": "cec4782a5cd01aa91ca463190eea0f107b7bbb418d238cd4889ef8f773a39e91",
+      "binding": "boundary-r05-c026",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r05-c028",
@@ -416,11 +462,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "551fdf54802194e633137cd2c1d1f46132ad97ed17e728d0a76bf734c005c19d",
-      "foregroundMaskSha256": "cf66ae075847c34250609600e227b9a23cff150b8a3929b819ebf6593ecd313d"
+      "foregroundMaskSha256": "cf66ae075847c34250609600e227b9a23cff150b8a3929b819ebf6593ecd313d",
+      "binding": "boundary-r05-c028",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r05-c029",
@@ -433,11 +481,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "987bf3486d8f557def970f220f7029da4793e50695324f8a14d8876f3dc832ac",
-      "foregroundMaskSha256": "9a82b786c114d1ac30655fb7bbbc34ce2754e28a9d84e608608b4a2ed3509db0"
+      "foregroundMaskSha256": "9a82b786c114d1ac30655fb7bbbc34ce2754e28a9d84e608608b4a2ed3509db0",
+      "binding": "boundary-r05-c029",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r40-c006",
@@ -450,11 +500,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "1948353a31feedc244ef2d29d126cab9c70f8f99627b0c4cf92acc7b5e503e57",
-      "foregroundMaskSha256": "7923591549e37959d00eb29a03a73659cd57024852fe15dc1ba47db273a4c731"
+      "foregroundMaskSha256": "7923591549e37959d00eb29a03a73659cd57024852fe15dc1ba47db273a4c731",
+      "binding": "boundary-r40-c006",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r40-c007",
@@ -467,11 +519,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "4c570479be3a5d94d570515582fe6e063a20890a6d5d635037f8de2de357fe3b",
-      "foregroundMaskSha256": "c6e11995d8121f3fe0ee5a2285ce3fceadb484bd1d0925cde5f74545c4210e8d"
+      "foregroundMaskSha256": "c6e11995d8121f3fe0ee5a2285ce3fceadb484bd1d0925cde5f74545c4210e8d",
+      "binding": "boundary-r40-c007",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r40-c009",
@@ -484,11 +538,13 @@
         12
       ],
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
-      "status": "approved-pending",
+      "status": "implemented",
       "suggested_type": "structure",
       "tranche": "Boundaries and gatehouses",
       "rgbaSha256": "17f0f689e9f3d137384148665551a489b1cad91641a071a77ea38b3d4b7ee4eb",
-      "foregroundMaskSha256": "957eb19d2131441938fea57686893f6a40ddc0565dce5ae177bac4688962aeac"
+      "foregroundMaskSha256": "957eb19d2131441938fea57686893f6a40ddc0565dce5ae177bac4688962aeac",
+      "binding": "boundary-r40-c009",
+      "implementation": "Paid native boundary chains, gate piers and dry-road approaches, safe explicit gate closure on the authoritative road graph."
     },
     {
       "id": "urizen-onebit-r00-c000",

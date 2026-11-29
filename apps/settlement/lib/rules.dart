@@ -103,6 +103,13 @@ abstract final class Rules {
     'fishingWharf': 8000,
     'cargoWharf': 16000,
     'ruinCourt': 7000,
+    'boundaryPanel': 1000,
+    'stockade': 2000,
+    'barFence': 2000,
+    'boundaryTower': 4000,
+    'frontierGate': 4000,
+    'wideFrontierGate': 6000,
+
     'market': 14000,
     'hall': 12000,
     'stoneRoad': 2000,

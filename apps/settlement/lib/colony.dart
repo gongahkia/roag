@@ -29,6 +29,7 @@ part 'emergence.dart';
 part 'habitats.dart';
 part 'civic_life.dart';
 part 'ferries.dart';
+part 'frontier_gates.dart';
 
 class Gathering {
   final String id, green;
@@ -62,6 +63,7 @@ class PlanningRequest {
 
 class Colony extends Residents {
   Society society = Society();
+  final Map<String, GateState> gates = {};
   final List<PassengerFerry> ferries = [];
   int nextFerryId = 1;
   int natureVisits = 0;
@@ -566,9 +568,9 @@ class Colony extends Residents {
             IncidentKind.caveObstruction,
           ].contains(incident!.kind) &&
           ['flooding', 'disrupted'].contains(incident!.state)) {
-        next.closeRoads(incidentClosures(incident!, next));
+        applyRoadClosures(next, incidentClosures(incident!, next));
       } else {
-        next.closeRoads({});
+        applyRoadClosures(next, {});
       }
     }
     syncFerryGraph(next);
@@ -1821,6 +1823,11 @@ class Colony extends Residents {
     'schema': 6,
     'colony': {
       if (society.initialised) 'society': society.toJson(),
+      if (gates.isNotEmpty)
+        'gates': {
+          'version': 1,
+          'states': {for (final e in gates.entries) e.key: e.value.toJson()},
+        },
       if (natureVisits > 0) 'habitats': habitatsJson(),
       if (ferries.isNotEmpty || nextFerryId > 1) 'ferries': ferriesJson(),
       if (mitigationFraction > 0) 'mitigationFraction': mitigationFraction,
@@ -1946,6 +1953,10 @@ class Colony extends Residents {
       colony.nextIncidentAt = colony.clock + 450;
     }
     if (data['schema'] >= 6) colony.restoreEmergence(d['emergence']);
+    if (d.containsKey('gates')) {
+      colony.restoreGates(d['gates']);
+      colony.applyRoadClosures(world, world.closures);
+    }
     colony.climate = data['schema'] >= 4
         ? Climate.decode(
             d['climate'],

@@ -1,0 +1,69 @@
+// Real UI and work in authored local worlds, isolated CPU CanvasKit contexts.
+const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
+const {createHash} = require('node:crypto'), {chromium} = require('playwright');
+const out = process.env.ROUND8_OUT, url = process.env.SETTLEMENT_URL;
+const fixtures = JSON.parse(fs.readFileSync(path.join(out, 'fixtures.json')));
+assert(['127.0.0.1', 'localhost'].includes(new URL(url).hostname));
+const sha = createHash('sha256').update(fs.readFileSync(path.join(process.env.SETTLEMENT_BUILD_DIR, 'main.dart.js'))).digest('hex');
+(async () => {
+ for (const mode of (process.argv.slice(2).length ? process.argv.slice(2) : ['Survival', 'Creative'])) {
+  const browser = await chromium.launch({executablePath: '/usr/bin/chromium', headless: true, args: ['--no-sandbox', '--disable-gpu']});
+  const page = await browser.newPage({viewport: {width: 1320, height: 940}}), errors = [];
+  page.setDefaultTimeout(30000);
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('response', r => {if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`);});
+  await page.route('**/flutter_bootstrap.js', async route => {
+   const response = await route.fetch(), body = await response.text();
+   assert(body.includes('_flutter.loader.load({'));
+   await route.fulfill({response, body: body.replace('_flutter.loader.load({', '_flutter.loader.load({ config: {canvasKitForceCpuOnly: true},')});
+  });
+  const btn = name => page.getByRole('button', {name, exact: typeof name === 'string'});
+  const raw = () => page.evaluate(() => window.settlementPlatform.load());
+  const state = async () => JSON.parse(await raw());
+  const town = s => s.towns.find(t => t.site === s.active);
+  async function ready() {
+   await page.locator('#loading').waitFor({state: 'detached', timeout: 180000});
+   const p = page.locator('flt-semantics-placeholder'); if (await p.count()) await p.press('Enter');
+   await btn(/^Region ·/).waitFor({timeout: 180000});
+  }
+  async function point(x, y) {
+   const w = await page.getByRole('group', {name: 'Settlement world', exact: true}).boundingBox();
+   return [w.x + w.width / 2 + (x + .5 - Math.max(9, (w.width / 2 - 24) / 48)) * 48, w.y + w.height / 2 + (y - 15) * 48];
+  }
+  async function waitState(predicate) {
+   const until = Date.now() + 300000;
+   while (Date.now() < until) {
+    const s = await state(); if (predicate(s)) return s;
+    const choices = btn(/^Choose /); if (await choices.count()) await choices.first().click();
+    await page.waitForTimeout(200);
+   }
+   throw Error('Actual-work state wait timed out');
+  }
+  const shot = stage => page.screenshot({path: path.join(out, `${mode}-gates-${stage}.png`)});
+  try {
+   await page.route('**/round8-fixture', r => r.fulfill({contentType: 'text/html', body: '<!doctype html><script src="platform.js"></script>'}));
+   await page.goto(url + 'round8-fixture');
+   await page.evaluate(fixture => window.settlementPlatform.save(fixture), fixtures[mode].gates);
+   await page.goto(url); await ready();
+   await page.mouse.click(...await point(5, 13));
+   await btn('Close frontier gate').click();
+   let saved = await raw(), data = JSON.parse(saved);
+   assert(Object.values(town(data).colony.colony.gates.states)[0][4]);
+   await shot('closed');
+   await page.reload(); await ready(); assert(await raw() === saved, 'Closed gate changed on reload');
+   await page.mouse.click(...await point(5, 13)); await btn('Open frontier gate').click();
+   assert.equal(Object.values(town(await state()).colony.colony.gates.states)[0][4], false);
+   await shot('open');
+   await btn('4×').click(); await waitState(s => town(s).colony.colony.residents.every(r => r.arrived)); await btn('Ⅱ').click();
+   saved = await raw(); fs.writeFileSync(path.join(out, `${mode}-gates-final-state.json`), saved);
+   await page.reload(); await ready(); assert(await raw() === saved, 'Canonical export changed on reload');
+   assert.deepEqual(errors, []);
+   fs.writeFileSync(path.join(out, `${mode}-gates-browser.json`), JSON.stringify({mode, passed: true, sha, canvasBackend: 'CanvasKit CPU, GPU disabled', errors}, null, 2));
+   console.log('PASS', mode, 'frontier gates');
+  } catch (e) {
+   fs.writeFileSync(path.join(out, `${mode}-gates-failed.json`), await raw().catch(() => '') || '');
+   await shot('failed').catch(() => {}); fs.writeFileSync(path.join(out, `${mode}-gates-failed-aria.txt`), await page.locator('body').ariaSnapshot().catch(() => ''));
+   throw e;
+  } finally {await browser.close();}
+ }
+})().catch(e => {console.error(e); process.exitCode = 1;});

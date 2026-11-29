@@ -7,6 +7,7 @@ import 'package:roag_settlement/world_creation.dart';
 
 import '../test/craft_commissions_test.dart' show craftTown;
 import '../test/ruin_conservation_test.dart' show conservationTown;
+import '../test/frontier_gates_test.dart' show gateTown;
 
 void main() {
   test('export combined content fixtures', () {
@@ -28,6 +29,7 @@ void main() {
         'crafts': region.encode(),
         'craftOwner': owner,
         'ruins': conservationTown(mode).encode(),
+        'gates': gateTown(mode).encode(),
       };
     }
     File('${out.path}/fixtures.json').writeAsStringSync(jsonEncode(values));

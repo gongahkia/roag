@@ -57,13 +57,35 @@ helper argument; corrected. An identity assertion originally disallowed legitima
 local village growth; it now checks every existing resident without prohibiting
 newcomers. A root-level analysis included archived standalone evidence imports;
 required app analysis passes after correcting new numeric painter types/lints.
-Both-mode release survey/conservation flows and two Survival macro checks are
-running against frozen `build/round8-ruins`; no completion claim for those yet.
+Both-mode release survey/conservation flows and two Survival macro checks pass against frozen `build/round8-ruins`. The first browser readiness check was covered by an existing saved discovery offer; choosing that offer through its real button makes the flow pass. No private profiles were used.
+
+## Working Frontiers · 28/28 implemented
+
+Native panels, stockades, bars, tower motifs and narrow/wide gates extend ordinary
+paid construction and condition/repair/history. Seeded static variants retain
+source pixels. The wide gate uses one native pier cell plus its existing ordinary
+road cell to the right; open/closed paired halves remain 12×12 each. Boundary
+chains may extend through up to 256 connected pieces from a road. No shelter,
+elevation or defence bonus is inferred from art.
+
+Explicit gate closure uses the existing navigation graph. It refuses occupied or
+planned traveller routes, lost access for existing buildings/actors, arrival lanes,
+waterfront approaches and unsupported wet/bridge approaches. Opening stays possible.
+Gate records survive removal/Undo/relocation; only a present matching pier closes
+its recorded approach. Hazard and gate closures are combined, so weather endings
+retain gates. Native sources alone create no new simulation graph or population.
+
+Five focused tests, clean analysis, all 36 byte-identical old replay files, atlas,
+assets/storage checks and normal release build pass. Test setup initially omitted
+required gate approaches and rebuilt a road starting at its disconnected end;
+corrected fixtures exercise full valid construction. A nullable UI expression was
+corrected after analysis. One matched Creative macro and both-mode gate release
+flows are running against frozen `build/round8-gates`; inspect gates-verify-resume
+logs/PID rather than the stale first-attempt exit file.
 
 ## Remaining work
 
-Working Frontiers (28) and the three new
-environments/inhabitant pairs (six new bodies) remain pending. New generation,
+The three new environments/inhabitant pairs (six new bodies) remain pending. New generation,
 inhabitant entry/recruitment, access rules and save/version compatibility must be
 implemented and tested; binding art alone is not completion. Final full suite,
 Survival/Creative release flows, visual checks, matched performance, authoritative
