@@ -14,12 +14,14 @@ class RoomEditor extends StatefulWidget {
   final InteriorTarget target;
   final Map<String, Sprite> art;
   final VoidCallback onChanged;
+  final Color? wallColour;
   const RoomEditor({
     super.key,
     required this.colony,
     required this.target,
     required this.art,
     required this.onChanged,
+    this.wallColour,
   });
   @override
   State<RoomEditor> createState() => _RoomEditorState();
@@ -52,7 +54,7 @@ class _RoomEditorState extends State<RoomEditor> {
   void edit(bool Function() action) {
     final okay = action();
     setState(
-      () => notice = okay ? 'Saved room change.' : 'Cannot place there. Keep actor slots, doorway and furniture clear.',
+      () => notice = okay ? 'Room updated.' : 'Cannot place there. Keep actor slots, doorway and furniture clear.',
     );
     if (okay) widget.onChanged();
   }
@@ -74,7 +76,7 @@ class _RoomEditorState extends State<RoomEditor> {
             mainAxisSize: MainAxisSize.min,
             children: [
               const Text(
-                'Commission: one Material + one Ware, then twelve productive Carpenter seconds. Native furnishings are decorative; they do not stack mood rewards.',
+                'Commission: one Material + one Ware, then twelve productive Carpenter seconds. Furnishings change appearance and give no additional mood bonus.',
               ),
               Wrap(
                 spacing: 8,
@@ -112,7 +114,7 @@ class _RoomEditorState extends State<RoomEditor> {
                           DropdownMenuItem(
                             value: o.id,
                             child: Text(
-                              '${RoomArt.byId[o.kind]!.label} · ${o.id}',
+                              '${RoomArt.byId[o.kind]!.label} #${o.id.split('-').last}',
                             ),
                           ),
                       ],
@@ -181,7 +183,12 @@ class _RoomEditorState extends State<RoomEditor> {
                     children: [
                       Positioned.fill(
                         child: CustomPaint(
-                          painter: InteriorPainter(plan, widget.art, 4),
+                          painter: InteriorPainter(
+                            plan,
+                            widget.art,
+                            4,
+                            wallColour: widget.wallColour,
+                          ),
                         ),
                       ),
                       for (var y = 0; y < 9; y++)

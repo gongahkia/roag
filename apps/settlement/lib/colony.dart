@@ -88,6 +88,7 @@ class Colony extends Residents {
   onProductiveWork;
   RoomFurnishings? rooms;
   FieldJournal? journal;
+  String Function(String site)? regionalSiteName;
   bool Function(String id, Place kind)? industryAvailable;
   double Function(String id, Place kind)? industryBudget;
   int Function(String id)? servicePortions;

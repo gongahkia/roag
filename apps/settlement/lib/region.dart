@@ -293,6 +293,7 @@ class SettlementRegion {
     town.colony.onFreightExit = _freightExit;
     town.colony.rooms = town.rooms;
     town.colony.journal = town.journal;
+    town.colony.regionalSiteName = (id) => towns[id]?.name ?? id;
     town.rooms.defaultCells = (id) => InteriorPlan.forTarget(
       InteriorTarget(
         id.startsWith('home-') ? InteriorKind.house : InteriorKind.building,
@@ -347,12 +348,21 @@ class SettlementRegion {
     town.colony.servicePortions = town.industry.portions;
     town.colony.onServiceVisit = (id, p) =>
         town.industry.serve(town.colony, id, p);
-    town.colony.industryDescription = (id) =>
-        town.colony.kind(id) == Place.mineDepot ||
-            town.colony.kind(id) == Place.mineralWorks &&
-                town.mine.enabled(town)
-        ? 'Mine loads created: ${town.mine.loads.values.fold<int>(0, (n, b) => n + b.created)} · delivered: ${town.mine.loads.values.fold<int>(0, (n, b) => n + b.delivered)}. Materials in storage: ${town.stock[TradeGood.materials]}/24. Connected tracks and a present loader are required. Broken connections retain their loads.\n'
-        : town.industry.describe(town, id);
+    town.colony.industryDescription = (id) {
+      if (town.rooms.pending case final order?
+          when town.colony.kind(id) == Place.carpenter) {
+        return 'Room commission: ${RoomArt.byId[order.kind]!.label} · ${order.progress.toStringAsFixed(1)}/12 productive seconds. Materials: ${town.stock[TradeGood.materials]} · Wares: ${town.stock[TradeGood.wares]}. Paid inputs stay reserved during interruptions.\n';
+      }
+      if (town.journal.pending case final report?
+          when town.colony.kind(id) == Place.archive) {
+        return 'Field report: ${towns[report.origin]?.name} → ${towns[report.destination]?.name} · ${report.progress.toStringAsFixed(1)}/12 productive seconds. Wares: ${town.stock[TradeGood.wares]}. Writing requires a present archivist.\n';
+      }
+      return town.colony.kind(id) == Place.mineDepot ||
+              town.colony.kind(id) == Place.mineralWorks &&
+                  town.mine.enabled(town)
+          ? 'Mine loads created: ${town.mine.loads.values.fold<int>(0, (n, b) => n + b.created)} · delivered: ${town.mine.loads.values.fold<int>(0, (n, b) => n + b.delivered)}. Materials in storage: ${town.stock[TradeGood.materials]}/24. Connected tracks and a present loader are required. Broken connections retain their loads.\n'
+          : town.industry.describe(town, id);
+    };
     town.colony.onProductiveWork = (id, kind, seconds) {
       if (kind == Place.archive && town.journal.pending != null) {
         town.journal.work(seconds, () {

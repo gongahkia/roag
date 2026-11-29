@@ -178,6 +178,7 @@ class InteriorView extends StatelessWidget {
                   context: context,
                   builder: (_) => FieldJournalView(
                     journal: colony.journal!,
+                    siteName: colony.regionalSiteName,
                     onChanged: onChanged ?? () {},
                   ),
                 ),
@@ -192,6 +193,7 @@ class InteriorView extends StatelessWidget {
                     colony: colony,
                     target: target,
                     art: art,
+                    wallColour: houseColour,
                     onChanged: onChanged ?? () {},
                   ),
                 ),

@@ -7,10 +7,12 @@ import 'field_journal.dart';
 class FieldJournalView extends StatefulWidget {
   final FieldJournal journal;
   final VoidCallback onChanged;
+  final String Function(String)? siteName;
   const FieldJournalView({
     super.key,
     required this.journal,
     required this.onChanged,
+    this.siteName,
   });
   @override
   State<FieldJournalView> createState() => _FieldJournalViewState();
@@ -73,7 +75,7 @@ class _FieldJournalViewState extends State<FieldJournalView> {
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8),
                   child: Text(
-                    '${r.origin} → ${r.destination} · ${r.complete ? 'Written report' : '${r.progress.toStringAsFixed(1)}/12s'}\n${r.quantity} ${r.good} · ${(r.delivered - r.departed).toStringAsFixed(1)}s journey · ${r.path.join(' → ')} · ${r.shipment}',
+                    '${widget.siteName?.call(r.origin) ?? r.origin} → ${widget.siteName?.call(r.destination) ?? r.destination} · ${r.complete ? 'Written report' : '${r.progress.toStringAsFixed(1)}/12s'}\n${r.quantity} ${r.good} · ${(r.delivered - r.departed).toStringAsFixed(1)}s journey · ${r.path.length} recorded route ${r.path.length == 1 ? 'leg' : 'legs'} · Shipment #${r.shipment.split('-').last}',
                   ),
                 ),
               const SizedBox(height: 12),
@@ -92,6 +94,7 @@ class _FieldJournalViewState extends State<FieldJournalView> {
                             'assets/images/${p.key}.png',
                             width: 36,
                             height: 36,
+                            fit: BoxFit.contain,
                             filterQuality: FilterQuality.none,
                             color: const Color(0xffd4c598),
                             colorBlendMode: BlendMode.srcIn,

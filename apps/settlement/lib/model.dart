@@ -379,7 +379,7 @@ enum Tool {
     cargoWharf => '1 harbour job · build beside water with an unbridged route to the open sea.',
     ruinCourt => '4 outdoor seats · a gathering place around a ruined column.',
     weaver => '1 weaver job · 0.35 coin/s and Crafted Wares through actual work · click to enter.',
-    carpenter => '1 carpenter job · 0.4 coin/s and Crafted Wares through actual work · click to enter.',
+    carpenter => '1 carpenter job · Crafted Wares or supplied room commissions through actual work · enter homes and community rooms to furnish.',
     shadeGrove => 'Native tree plot · two nature-visit spaces · groves shelter rabbits and hawks.',
     palmGrove =>
       'Native palm plot · two nature-visit spaces · supports grove wildlife.',
@@ -410,7 +410,7 @@ enum Tool {
     duckPond => 'One keeper job and three nature-visit spaces · needs adjacent water · actual work produces Provisions.',
     wetlandSanctuary => 'One keeper job and four nature-visit spaces · needs three water cells within two tiles · protects nearby wet gardens.',
     forum => '6 civic visitor spaces · completed visits support fellowship.',
-    archive => '1 archivist + 3 visitor spaces · 30 seconds of actual research supports heritage visits within 6 tiles · click to enter.',
+    archive => '1 archivist + 3 visitor spaces · 30 seconds of actual research supports heritage visits within 6 tiles · optional Field Journal records completed freight journeys.',
     chapel => '4 civic visitor spaces · completed visits support fellowship.',
     domedSanctuary =>
       '4 civic visitor spaces · completed visits support fellowship.',
