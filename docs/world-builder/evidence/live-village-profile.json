@@ -1,0 +1,5013 @@
+{
+  "date": "2026-11-29",
+  "browser": "T3 internal browser; Electron 44.10.1 / Chrome 152.0.7977.169 on Linux",
+  "renderer": "Unmodified normal release bootstrap; no forced CPU renderer. Separate WebGL2 capability probe reported Intel Iris Xe / Mesa (not proof of the CanvasKit context's backend).",
+  "binarySha256": "ff466fc5f2fcc9d805249a3dff465a35c8b143aeb8d12d1b58c6f84ce0ab45d7",
+  "mode": "Survival",
+  "scope": "Five through eight populated local villages in ONE expanded town. No separately founded background towns.",
+  "method": "Isolated incognito copy of the played save; real UI land purchases and speed/camera controls. 1058x950 DPR1 after viewport lock. 12s samples except initial exploratory 20s samples; no benchmark timing assertions.",
+  "privacy": "No seed, map lots, resident identities, history entries or raw saves recorded. Original default-profile save compared exactly with the paused checkpoint.",
+  "originalVerification": {
+    "exactCheckpointPreserved": true,
+    "paused": true,
+    "population": 38,
+    "villages": 5
+  },
+  "limitations": [
+    "Visibility endpoints do not prove continuous T3 panel visibility. In-page blur/visibility transitions are recorded. Initial hidden-preview measurements are excluded from foreground comparisons.",
+    "The visible-5-paused run ended with T3 visible=false; visible-5-1x has no recorded T3 endpoint checks. Treat both as exploratory.",
+    "World growth was sequential real play, not identical seeded replays. No optimization was applied, so these are scaling/control measurements, not before/after optimization results.",
+    "Host memory pressure changed substantially; observed slow late runs cannot establish that village population caused the slowdown.",
+    "JavaScript heap readings exclude Wasm/native/GPU/process memory. Heap decreases are not verified GC events.",
+    "Long tasks and animation-frame intervals are browser proxies, not a CPU flame graph or exclusive GPU timings.",
+    "Metrics-bridge duration excludes Dart metrics encoding and Flutter UI rebuild/layout/paint. Semantics mutation counts are not widget rebuild counts.",
+    "Save-bridge timing includes dictionary packing and localStorage, but excludes Dart's snapshot encoding and validation encoding.",
+    "Rendering/Flutter UI work and GC are not separately timed by the current release; no exclusive bottleneck is established.",
+    "Creative, separate regional-town scaling, held-pointer panning, lower-RAM hardware and long-term memory/leak behavior were not tested in this live pass."
+  ],
+  "hiddenPreviewDiagnostics": [
+    {
+      "advancedSeconds": 0,
+      "delta": {
+        "activeModelUs": 0,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 0,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 0,
+        "fieldsBuilt": 0,
+        "hazardTicks": 0,
+        "modelCalls": 176,
+        "planned": 0,
+        "regionalSchedulingUs": 0,
+        "routeSearches": 0,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 142,
+        "tradeUs": 0,
+        "worldRenders": 142
+      },
+      "elapsedMs": 20000.30000000447,
+      "end": {
+        "activeModelUs": 0,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 0,
+        "cachedFieldBytes": 0,
+        "cachedFields": 0,
+        "cameraGesture": false,
+        "clock": 1480.1999999992015,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 0,
+        "fieldsBuilt": 0,
+        "fireSitesVisited": 0,
+        "hazardTicks": 0,
+        "hazardUsLast": 0,
+        "hazardUsMax": 0,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 1087,
+        "navigationRevision": 58,
+        "planned": 0,
+        "planningBacklog": 0,
+        "population": 38,
+        "regionalSchedulingUs": 0,
+        "routeSearches": 0,
+        "terrainViewBuilds": 1,
+        "terrainViewHits": 898,
+        "terrainViewPixelBytes": 4428288,
+        "towns": 1,
+        "tradeUs": 0,
+        "worldRenders": 901
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 143,
+        "max": 700,
+        "mean": 139.39580419580423,
+        "p50": 83.29999999998836,
+        "p95": 599.8999999999942
+      },
+      "framesOver33ms": 104,
+      "framesOver50ms": 85,
+      "heapBytes": {
+        "decreases": 5,
+        "end": 77053412,
+        "max": 82458749,
+        "min": 49033473,
+        "start": 67287029
+      },
+      "hidden": 0,
+      "label": "5-villages-paused",
+      "longTaskMs": {
+        "count": 0
+      },
+      "longTaskTotalMs": 0,
+      "maxBacklog": 0,
+      "metadata": {
+        "clock": 1480.1999999992015,
+        "height": 78,
+        "population": 38,
+        "speed": 0,
+        "towns": 1,
+        "villages": 5,
+        "visitedVillages": 1,
+        "width": 72
+      },
+      "metricsBridgeMs": {
+        "count": 34,
+        "max": 0.19999999552965164,
+        "mean": 0.05294117550639545,
+        "p50": 0.09999999403953552,
+        "p95": 0.10000000149011612
+      },
+      "modelUs": {
+        "count": 176,
+        "max": 101,
+        "mean": 7.954545454545454,
+        "p50": 0,
+        "p95": 100
+      },
+      "presentationUs": {
+        "count": 176,
+        "max": 500,
+        "mean": 134.11363636363637,
+        "p50": 100,
+        "p95": 299
+      },
+      "saveBridgeMs": {
+        "count": 0
+      },
+      "saveCharacters": [],
+      "semanticsMutationRecords": 0,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 800,
+        "width": 1280
+      }
+    },
+    {
+      "advancedSeconds": 9.39999999999145,
+      "delta": {
+        "activeModelUs": 80494,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 0,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 1584,
+        "fieldsBuilt": 8,
+        "hazardTicks": 0,
+        "modelCalls": 291,
+        "planned": 231,
+        "regionalSchedulingUs": 1300,
+        "routeSearches": 14,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 238,
+        "tradeUs": 2804,
+        "worldRenders": 238
+      },
+      "elapsedMs": 20000.19999999553,
+      "end": {
+        "activeModelUs": 80494,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 0,
+        "cachedFieldBytes": 539136,
+        "cachedFields": 8,
+        "cameraGesture": false,
+        "clock": 1489.599999999193,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 1584,
+        "fieldsBuilt": 8,
+        "fireSitesVisited": 0,
+        "hazardTicks": 0,
+        "hazardUsLast": 0,
+        "hazardUsMax": 200,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 1549,
+        "navigationRevision": 58,
+        "planned": 231,
+        "planningBacklog": 1,
+        "population": 38,
+        "regionalSchedulingUs": 1300,
+        "routeSearches": 14,
+        "terrainViewBuilds": 1,
+        "terrainViewHits": 1273,
+        "terrainViewPixelBytes": 4428288,
+        "towns": 1,
+        "tradeUs": 2804,
+        "worldRenders": 1276
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 235,
+        "max": 833.2999999999884,
+        "mean": 80.78170212765963,
+        "p50": 66.69999999998254,
+        "p95": 150.10000000000582
+      },
+      "framesOver33ms": 156,
+      "framesOver50ms": 131,
+      "heapBytes": {
+        "decreases": 12,
+        "end": 82283496,
+        "max": 85618661,
+        "min": 52574999,
+        "start": 60218022
+      },
+      "hidden": 0,
+      "label": "5-villages-1x",
+      "longTaskMs": {
+        "count": 0
+      },
+      "longTaskTotalMs": 0,
+      "maxBacklog": 3,
+      "metadata": {
+        "clock": 1480.2499999992015,
+        "height": 78,
+        "population": 38,
+        "speed": 1,
+        "towns": 1,
+        "villages": 5,
+        "visitedVillages": 1,
+        "width": 72
+      },
+      "metricsBridgeMs": {
+        "count": 52,
+        "max": 0.20000000298023224,
+        "mean": 0.048076923220203474,
+        "p50": 0,
+        "p95": 0.10000000149011612
+      },
+      "modelUs": {
+        "count": 291,
+        "max": 4401,
+        "mean": 305.106529209622,
+        "p50": 300,
+        "p95": 800
+      },
+      "presentationUs": {
+        "count": 291,
+        "max": 1000,
+        "mean": 122.03092783505154,
+        "p50": 100,
+        "p95": 201
+      },
+      "saveBridgeMs": {
+        "count": 4,
+        "max": 5.0999999940395355,
+        "mean": 4.374999998137355,
+        "p50": 4.399999998509884,
+        "p95": 5.0999999940395355
+      },
+      "saveCharacters": [
+        410962,
+        410923,
+        410445,
+        410111
+      ],
+      "semanticsMutationRecords": 146,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 800,
+        "width": 1280
+      }
+    },
+    {
+      "advancedSeconds": 41.699999999962074,
+      "delta": {
+        "activeModelUs": 284512,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 723,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 10890,
+        "fieldsBuilt": 55,
+        "hazardTicks": 0,
+        "modelCalls": 301,
+        "planned": 176,
+        "regionalSchedulingUs": 2100,
+        "routeSearches": 795,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 238,
+        "tradeUs": 4900,
+        "worldRenders": 238
+      },
+      "elapsedMs": 20000.29999999702,
+      "end": {
+        "activeModelUs": 415217,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 723,
+        "cachedFieldBytes": 4447872,
+        "cachedFields": 66,
+        "cameraGesture": false,
+        "clock": 1539.5499999991475,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 13068,
+        "fieldsBuilt": 66,
+        "fireSitesVisited": 0,
+        "hazardTicks": 0,
+        "hazardUsLast": 0,
+        "hazardUsMax": 200,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 2086,
+        "navigationRevision": 58,
+        "planned": 665,
+        "planningBacklog": 0,
+        "population": 38,
+        "regionalSchedulingUs": 4001,
+        "routeSearches": 818,
+        "terrainViewBuilds": 1,
+        "terrainViewHits": 1697,
+        "terrainViewPixelBytes": 4428288,
+        "towns": 1,
+        "tradeUs": 9804,
+        "worldRenders": 1700
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 234,
+        "max": 150.10000000000582,
+        "mean": 85.11538461538461,
+        "p50": 83.39999999999418,
+        "p95": 150
+      },
+      "framesOver33ms": 190,
+      "framesOver50ms": 173,
+      "heapBytes": {
+        "decreases": 13,
+        "end": 100317717,
+        "max": 100317717,
+        "min": 60091089,
+        "start": 78742982
+      },
+      "hidden": 0,
+      "label": "5-villages-4x",
+      "longTaskMs": {
+        "count": 0
+      },
+      "longTaskTotalMs": 0,
+      "maxBacklog": 3,
+      "metadata": {
+        "clock": 1497.9999999991853,
+        "height": 78,
+        "population": 38,
+        "speed": 4,
+        "towns": 1,
+        "villages": 5,
+        "visitedVillages": 1,
+        "width": 72
+      },
+      "metricsBridgeMs": {
+        "count": 63,
+        "max": 0.10000000149011612,
+        "mean": 0.0365079366971576,
+        "p50": 0,
+        "p95": 0.10000000149011612
+      },
+      "modelUs": {
+        "count": 301,
+        "max": 5301,
+        "mean": 978.78073089701,
+        "p50": 901,
+        "p95": 2201
+      },
+      "presentationUs": {
+        "count": 301,
+        "max": 600,
+        "mean": 133.5581395348837,
+        "p50": 100,
+        "p95": 300
+      },
+      "saveBridgeMs": {
+        "count": 6,
+        "max": 6.5,
+        "mean": 4.433333333581686,
+        "p50": 4.199999995529652,
+        "p95": 6.5
+      },
+      "saveCharacters": [
+        409767,
+        409173,
+        410741,
+        408438,
+        408050,
+        408649
+      ],
+      "semanticsMutationRecords": 326,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 800,
+        "width": 1280
+      }
+    }
+  ],
+  "runs": [
+    {
+      "advancedSeconds": 0,
+      "delta": {
+        "activeModelUs": 0,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 0,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 0,
+        "fieldsBuilt": 0,
+        "hazardTicks": 0,
+        "modelCalls": 434,
+        "planned": 0,
+        "regionalSchedulingUs": 0,
+        "routeSearches": 0,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 367,
+        "tradeUs": 0,
+        "worldRenders": 367
+      },
+      "elapsedMs": 20000.39999999851,
+      "end": {
+        "activeModelUs": 0,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 0,
+        "cachedFieldBytes": 0,
+        "cachedFields": 0,
+        "cameraGesture": false,
+        "clock": 1480.1999999992015,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 0,
+        "fieldsBuilt": 0,
+        "fireSitesVisited": 0,
+        "hazardTicks": 0,
+        "hazardUsLast": 0,
+        "hazardUsMax": 0,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 1229,
+        "navigationRevision": 58,
+        "planned": 0,
+        "planningBacklog": 0,
+        "population": 38,
+        "regionalSchedulingUs": 0,
+        "routeSearches": 0,
+        "terrainViewBuilds": 1,
+        "terrainViewHits": 1112,
+        "terrainViewPixelBytes": 4356352,
+        "towns": 1,
+        "tradeUs": 0,
+        "worldRenders": 1115
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 353,
+        "max": 183.40000000000146,
+        "mean": 56.51671388101983,
+        "p50": 50,
+        "p95": 133.3000000000029
+      },
+      "framesOver33ms": 212,
+      "framesOver50ms": 147,
+      "heapBytes": {
+        "decreases": 13,
+        "end": 90483520,
+        "max": 98939476,
+        "min": 70146216,
+        "start": 85254092
+      },
+      "hidden": 0,
+      "label": "visible-5-paused",
+      "longTaskMs": {
+        "count": 0
+      },
+      "longTaskTotalMs": 0,
+      "maxBacklog": 0,
+      "metadata": {
+        "clock": 1480.1999999992015,
+        "height": 78,
+        "population": 38,
+        "speed": 0,
+        "towns": 1,
+        "villages": 5,
+        "visitedVillages": 1,
+        "width": 72
+      },
+      "metricsBridgeMs": {
+        "count": 67,
+        "max": 0.19999999552965164,
+        "mean": 0.032835820940003466,
+        "p50": 0,
+        "p95": 0.10000000149011612
+      },
+      "modelUs": {
+        "count": 434,
+        "max": 101,
+        "mean": 8.758064516129032,
+        "p50": 0,
+        "p95": 100
+      },
+      "presentationUs": {
+        "count": 434,
+        "max": 1500,
+        "mean": 129.49769585253455,
+        "p50": 100,
+        "p95": 300
+      },
+      "saveBridgeMs": {
+        "count": 0
+      },
+      "saveCharacters": [],
+      "semanticsMutationRecords": 0,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtEnd": false
+    },
+    {
+      "advancedSeconds": 19.849999999981947,
+      "delta": {
+        "activeModelUs": 198873,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 95,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 4356,
+        "fieldsBuilt": 22,
+        "hazardTicks": 0,
+        "modelCalls": 1257,
+        "planned": 569,
+        "regionalSchedulingUs": 1199,
+        "routeSearches": 131,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 1181,
+        "tradeUs": 7201,
+        "worldRenders": 1181
+      },
+      "elapsedMs": 20000.39999999851,
+      "end": {
+        "activeModelUs": 201273,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 95,
+        "cachedFieldBytes": 1482624,
+        "cachedFields": 22,
+        "cameraGesture": false,
+        "clock": 1500.1499999991834,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 4356,
+        "fieldsBuilt": 22,
+        "fireSitesVisited": 0,
+        "hazardTicks": 0,
+        "hazardUsLast": 0,
+        "hazardUsMax": 0,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 2731,
+        "navigationRevision": 58,
+        "planned": 569,
+        "planningBacklog": 3,
+        "population": 38,
+        "regionalSchedulingUs": 1199,
+        "routeSearches": 131,
+        "terrainViewBuilds": 1,
+        "terrainViewHits": 2492,
+        "terrainViewPixelBytes": 4356352,
+        "towns": 1,
+        "tradeUs": 7300,
+        "worldRenders": 2495
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 1188,
+        "max": 50,
+        "mean": 16.821380471380476,
+        "p50": 16.69999999999709,
+        "p95": 16.799999999995634
+      },
+      "framesOver33ms": 4,
+      "framesOver50ms": 0,
+      "heapBytes": {
+        "decreases": 11,
+        "end": 142282529,
+        "max": 142282529,
+        "min": 89370452,
+        "start": 91924206
+      },
+      "hidden": 0,
+      "label": "visible-5-1x",
+      "longTaskMs": {
+        "count": 1,
+        "max": 54,
+        "mean": 54,
+        "p50": 54,
+        "p95": 54
+      },
+      "longTaskTotalMs": 54,
+      "maxBacklog": 3,
+      "metadata": {
+        "clock": 1480.2499999992015,
+        "height": 78,
+        "population": 38,
+        "speed": 1,
+        "towns": 1,
+        "villages": 5,
+        "visitedVillages": 1,
+        "width": 72
+      },
+      "metricsBridgeMs": {
+        "count": 76,
+        "max": 0.19999999552965164,
+        "mean": 0.0592105258256197,
+        "p50": 0.09999999403953552,
+        "p95": 0.10000000149011612
+      },
+      "modelUs": {
+        "count": 1257,
+        "max": 3900,
+        "mean": 182.16308671439936,
+        "p50": 0,
+        "p95": 700
+      },
+      "presentationUs": {
+        "count": 1257,
+        "max": 2000,
+        "mean": 183.612569610183,
+        "p50": 200,
+        "p95": 400
+      },
+      "saveBridgeMs": {
+        "count": 6,
+        "max": 7.299999997019768,
+        "mean": 5.249999998758237,
+        "p50": 5.199999995529652,
+        "p95": 7.299999997019768
+      },
+      "saveCharacters": [
+        410849,
+        410476,
+        409873,
+        409421,
+        409245,
+        408838
+      ],
+      "semanticsMutationRecords": 255,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      }
+    },
+    {
+      "advancedSeconds": 47.94999999995639,
+      "delta": {
+        "activeModelUs": 504871,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 759,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 1386,
+        "fieldsBuilt": 7,
+        "hazardTicks": 0,
+        "modelCalls": 763,
+        "planned": 45,
+        "regionalSchedulingUs": 3410,
+        "routeSearches": 771,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 716,
+        "tradeUs": 10895,
+        "worldRenders": 716
+      },
+      "elapsedMs": 12000.19999999553,
+      "end": {
+        "activeModelUs": 909561,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 1237,
+        "cachedFieldBytes": 4582656,
+        "cachedFields": 68,
+        "cameraGesture": false,
+        "clock": 1561.1999999991278,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 13464,
+        "fieldsBuilt": 68,
+        "fireSitesVisited": 0,
+        "hazardTicks": 0,
+        "hazardUsLast": 0,
+        "hazardUsMax": 101,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 4316,
+        "navigationRevision": 58,
+        "planned": 685,
+        "planningBacklog": 0,
+        "population": 38,
+        "regionalSchedulingUs": 6309,
+        "routeSearches": 1338,
+        "terrainViewBuilds": 1,
+        "terrainViewHits": 3980,
+        "terrainViewPixelBytes": 4356352,
+        "towns": 1,
+        "tradeUs": 23889,
+        "worldRenders": 3983
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 717,
+        "max": 33.40000000000873,
+        "mean": 16.736680613668057,
+        "p50": 16.69999999999709,
+        "p95": 16.80000000000291
+      },
+      "framesOver33ms": 1,
+      "framesOver50ms": 0,
+      "heapBytes": {
+        "decreases": 17,
+        "end": 100554724,
+        "max": 153180068,
+        "min": 70901623,
+        "start": 148781107
+      },
+      "hidden": 0,
+      "label": "visible-5-4x",
+      "longTaskMs": {
+        "count": 0
+      },
+      "longTaskTotalMs": 0,
+      "maxBacklog": 0,
+      "metadata": {
+        "clock": 1513.2499999991715,
+        "height": 78,
+        "population": 38,
+        "speed": 4,
+        "towns": 1,
+        "villages": 5,
+        "visitedVillages": 1,
+        "width": 72
+      },
+      "metricsBridgeMs": {
+        "count": 46,
+        "max": 0.20000000298023224,
+        "mean": 0.04782608653540197,
+        "p50": 0,
+        "p95": 0.10000000149011612
+      },
+      "modelUs": {
+        "count": 763,
+        "max": 4000,
+        "mean": 695.5124508519004,
+        "p50": 600,
+        "p95": 1400
+      },
+      "presentationUs": {
+        "count": 763,
+        "max": 1100,
+        "mean": 160.84665792922672,
+        "p50": 199,
+        "p95": 300
+      },
+      "saveBridgeMs": {
+        "count": 4,
+        "max": 7.5,
+        "mean": 5.750000001862645,
+        "p50": 5.899999998509884,
+        "p95": 7.5
+      },
+      "saveCharacters": [
+        408349,
+        408429,
+        411045,
+        411004
+      ],
+      "semanticsMutationRecords": 277,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true
+    },
+    {
+      "advancedSeconds": 0,
+      "delta": {
+        "activeModelUs": 0,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 0,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 0,
+        "fieldsBuilt": 0,
+        "hazardTicks": 0,
+        "modelCalls": 763,
+        "planned": 0,
+        "regionalSchedulingUs": 0,
+        "routeSearches": 0,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 717,
+        "tradeUs": 0,
+        "worldRenders": 717
+      },
+      "elapsedMs": 12000.40000000596,
+      "end": {
+        "activeModelUs": 1421460,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 2209,
+        "cachedFieldBytes": 4582656,
+        "cachedFields": 68,
+        "cameraGesture": false,
+        "clock": 1618.5499999990757,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 13464,
+        "fieldsBuilt": 68,
+        "fireSitesVisited": 0,
+        "hazardTicks": 0,
+        "hazardUsLast": 0,
+        "hazardUsMax": 101,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 5991,
+        "navigationRevision": 58,
+        "planned": 987,
+        "planningBacklog": 0,
+        "population": 38,
+        "regionalSchedulingUs": 10710,
+        "routeSearches": 2556,
+        "terrainViewBuilds": 1,
+        "terrainViewHits": 5553,
+        "terrainViewPixelBytes": 4356352,
+        "towns": 1,
+        "tradeUs": 33794,
+        "worldRenders": 5556
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 720,
+        "max": 33.39999999999418,
+        "mean": 16.69013888888888,
+        "p50": 16.69999999999709,
+        "p95": 16.79999999998836
+      },
+      "framesOver33ms": 0,
+      "framesOver50ms": 0,
+      "heapBytes": {
+        "decreases": 19,
+        "end": 71077061,
+        "max": 111004526,
+        "min": 63838377,
+        "start": 91482246
+      },
+      "hidden": 0,
+      "label": "confirmed-visible-5-paused",
+      "longTaskMs": {
+        "count": 0
+      },
+      "longTaskTotalMs": 0,
+      "maxBacklog": 0,
+      "metadata": {
+        "clock": 1618.5499999990757,
+        "height": 78,
+        "population": 38,
+        "speed": 0,
+        "towns": 1,
+        "villages": 5,
+        "visitedVillages": 1,
+        "width": 72
+      },
+      "metricsBridgeMs": {
+        "count": 46,
+        "max": 0.20000000298023224,
+        "mean": 0.06739130438021991,
+        "p50": 0.10000000149011612,
+        "p95": 0.10000000149011612
+      },
+      "modelUs": {
+        "count": 763,
+        "max": 101,
+        "mean": 17.554390563564876,
+        "p50": 0,
+        "p95": 100
+      },
+      "presentationUs": {
+        "count": 763,
+        "max": 600,
+        "mean": 221.48361730013107,
+        "p50": 200,
+        "p95": 400
+      },
+      "saveBridgeMs": {
+        "count": 1,
+        "max": 4.699999995529652,
+        "mean": 4.699999995529652,
+        "p50": 4.699999995529652,
+        "p95": 4.699999995529652
+      },
+      "saveCharacters": [
+        410533
+      ],
+      "semanticsMutationRecords": 2,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true
+    },
+    {
+      "advancedSeconds": 0,
+      "delta": {
+        "activeModelUs": 0,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 0,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 0,
+        "fieldsBuilt": 0,
+        "hazardTicks": 0,
+        "modelCalls": 742,
+        "planned": 0,
+        "regionalSchedulingUs": 0,
+        "routeSearches": 0,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 696,
+        "tradeUs": 0,
+        "worldRenders": 696
+      },
+      "elapsedMs": 12003.10000000149,
+      "end": {
+        "activeModelUs": 1421460,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 2209,
+        "cachedFieldBytes": 0,
+        "cachedFields": 0,
+        "cameraGesture": false,
+        "clock": 1618.5499999990757,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 13464,
+        "fieldsBuilt": 68,
+        "fireSitesVisited": 0,
+        "hazardTicks": 0,
+        "hazardUsLast": 0,
+        "hazardUsMax": 101,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 7745,
+        "navigationRevision": 59,
+        "planned": 987,
+        "planningBacklog": 13,
+        "population": 44,
+        "regionalSchedulingUs": 10710,
+        "routeSearches": 2556,
+        "terrainViewBuilds": 3,
+        "terrainViewHits": 7499,
+        "terrainViewPixelBytes": 4356352,
+        "towns": 1,
+        "tradeUs": 33794,
+        "worldRenders": 7592
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 696,
+        "max": 49.89999999999418,
+        "mean": 17.265517241379335,
+        "p50": 16.699999999982538,
+        "p95": 16.800000000017462
+      },
+      "framesOver33ms": 2,
+      "framesOver50ms": 0,
+      "heapBytes": {
+        "decreases": 19,
+        "end": 94721757,
+        "max": 115025441,
+        "min": 74759665,
+        "start": 93830605
+      },
+      "hidden": 0,
+      "label": "confirmed-visible-6-paused",
+      "longTaskMs": {
+        "count": 0
+      },
+      "longTaskTotalMs": 0,
+      "maxBacklog": 13,
+      "metadata": {
+        "clock": 1618.5499999990757,
+        "height": 78,
+        "population": 44,
+        "speed": 0,
+        "towns": 1,
+        "villages": 6,
+        "visitedVillages": 1,
+        "width": 88
+      },
+      "metricsBridgeMs": {
+        "count": 46,
+        "max": 0.3999999985098839,
+        "mean": 0.09999999987042468,
+        "p50": 0.10000000149011612,
+        "p95": 0.20000000298023224
+      },
+      "modelUs": {
+        "count": 742,
+        "max": 300,
+        "mean": 23.16711590296496,
+        "p50": 0,
+        "p95": 100
+      },
+      "presentationUs": {
+        "count": 742,
+        "max": 4600,
+        "mean": 432.2129380053908,
+        "p50": 399,
+        "p95": 799
+      },
+      "saveBridgeMs": {
+        "count": 0
+      },
+      "saveCharacters": [],
+      "semanticsMutationRecords": 0,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true
+    },
+    {
+      "advancedSeconds": 11.949999999989132,
+      "delta": {
+        "activeModelUs": 120090,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 190,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 3035,
+        "fieldsBuilt": 20,
+        "hazardTicks": 0,
+        "modelCalls": 751,
+        "planned": 216,
+        "regionalSchedulingUs": 501,
+        "routeSearches": 292,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 705,
+        "tradeUs": 2697,
+        "worldRenders": 705
+      },
+      "elapsedMs": 12000,
+      "end": {
+        "activeModelUs": 1547450,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 2400,
+        "cachedFieldBytes": 2800512,
+        "cachedFields": 34,
+        "cameraGesture": false,
+        "clock": 1630.5999999990647,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 19086,
+        "fieldsBuilt": 102,
+        "fireSitesVisited": 0,
+        "hazardTicks": 0,
+        "hazardUsLast": 0,
+        "hazardUsMax": 101,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 9223,
+        "navigationRevision": 59,
+        "planned": 1219,
+        "planningBacklog": 2,
+        "population": 44,
+        "regionalSchedulingUs": 11211,
+        "routeSearches": 2866,
+        "terrainViewBuilds": 3,
+        "terrainViewHits": 8885,
+        "terrainViewPixelBytes": 4356352,
+        "towns": 1,
+        "tradeUs": 36491,
+        "worldRenders": 8978
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 706,
+        "max": 83.29999999998836,
+        "mean": 16.997592067988652,
+        "p50": 16.699999999982538,
+        "p95": 16.79999999998836
+      },
+      "framesOver33ms": 1,
+      "framesOver50ms": 1,
+      "heapBytes": {
+        "decreases": 18,
+        "end": 157828468,
+        "max": 158717320,
+        "min": 115840367,
+        "start": 119914275
+      },
+      "hidden": 0,
+      "label": "confirmed-visible-6-1x",
+      "longTaskMs": {
+        "count": 1,
+        "max": 95,
+        "mean": 95,
+        "p50": 95,
+        "p95": 95
+      },
+      "longTaskTotalMs": 95,
+      "maxBacklog": 4,
+      "metadata": {
+        "clock": 1618.5999999990756,
+        "height": 78,
+        "population": 44,
+        "speed": 1,
+        "towns": 1,
+        "villages": 6,
+        "visitedVillages": 1,
+        "width": 88
+      },
+      "metricsBridgeMs": {
+        "count": 46,
+        "max": 1.2000000029802322,
+        "mean": 0.08478260866325835,
+        "p50": 0.09999999403953552,
+        "p95": 0.10000000149011612
+      },
+      "modelUs": {
+        "count": 751,
+        "max": 3000,
+        "mean": 177.7323568575233,
+        "p50": 0,
+        "p95": 799
+      },
+      "presentationUs": {
+        "count": 751,
+        "max": 2500,
+        "mean": 229.39414114513983,
+        "p50": 200,
+        "p95": 500
+      },
+      "saveBridgeMs": {
+        "count": 4,
+        "max": 11.299999997019768,
+        "mean": 6.25,
+        "p50": 4.700000002980232,
+        "p95": 11.299999997019768
+      },
+      "saveCharacters": [
+        493975,
+        493923,
+        494760,
+        494749
+      ],
+      "semanticsMutationRecords": 185,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true
+    },
+    {
+      "advancedSeconds": 47.94999999995639,
+      "delta": {
+        "activeModelUs": 400606,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 1385,
+        "coveredRenders": 0,
+        "discardedPlans": 5,
+        "expansions": 14558,
+        "fieldsBuilt": 81,
+        "hazardTicks": 0,
+        "modelCalls": 762,
+        "planned": 807,
+        "regionalSchedulingUs": 1600,
+        "routeSearches": 1527,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 715,
+        "tradeUs": 7904,
+        "worldRenders": 715
+      },
+      "elapsedMs": 12003.90000000596,
+      "end": {
+        "activeModelUs": 1951759,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 3785,
+        "cachedFieldBytes": 6259968,
+        "cachedFields": 76,
+        "cameraGesture": false,
+        "clock": 1679.0499999990207,
+        "coveredRenders": 0,
+        "discardedPlans": 5,
+        "expansions": 33842,
+        "fieldsBuilt": 184,
+        "fireSitesVisited": 0,
+        "hazardTicks": 0,
+        "hazardUsLast": 0,
+        "hazardUsMax": 101,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 10017,
+        "navigationRevision": 60,
+        "planned": 2049,
+        "planningBacklog": 0,
+        "population": 44,
+        "regionalSchedulingUs": 12910,
+        "routeSearches": 4396,
+        "terrainViewBuilds": 3,
+        "terrainViewHits": 9630,
+        "terrainViewPixelBytes": 4356352,
+        "towns": 1,
+        "tradeUs": 44395,
+        "worldRenders": 9723
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 715,
+        "max": 50,
+        "mean": 16.783636363636386,
+        "p50": 16.699999999982538,
+        "p95": 16.79999999998836
+      },
+      "framesOver33ms": 2,
+      "framesOver50ms": 0,
+      "heapBytes": {
+        "decreases": 6,
+        "end": 184993086,
+        "max": 198027926,
+        "min": 152779807,
+        "start": 175292171
+      },
+      "hidden": 0,
+      "label": "confirmed-visible-6-4x",
+      "longTaskMs": {
+        "count": 1,
+        "max": 58,
+        "mean": 58,
+        "p50": 58,
+        "p95": 58
+      },
+      "longTaskTotalMs": 58,
+      "maxBacklog": 4,
+      "metadata": {
+        "clock": 1631.1499999990642,
+        "height": 78,
+        "population": 44,
+        "speed": 4,
+        "towns": 1,
+        "villages": 6,
+        "visitedVillages": 1,
+        "width": 88
+      },
+      "metricsBridgeMs": {
+        "count": 46,
+        "max": 0.10000000149011612,
+        "mean": 0.03913043471782104,
+        "p50": 0,
+        "p95": 0.10000000149011612
+      },
+      "modelUs": {
+        "count": 762,
+        "max": 6300,
+        "mean": 552.1312335958005,
+        "p50": 401,
+        "p95": 1300
+      },
+      "presentationUs": {
+        "count": 762,
+        "max": 600,
+        "mean": 140.5236220472441,
+        "p50": 100,
+        "p95": 300
+      },
+      "saveBridgeMs": {
+        "count": 4,
+        "max": 11,
+        "mean": 6.350000001490116,
+        "p50": 5,
+        "p95": 11
+      },
+      "saveCharacters": [
+        494633,
+        494649,
+        495506,
+        493013
+      ],
+      "semanticsMutationRecords": 287,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true
+    },
+    {
+      "advancedSeconds": 0,
+      "delta": {
+        "activeModelUs": 0,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 0,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 0,
+        "fieldsBuilt": 0,
+        "hazardTicks": 0,
+        "modelCalls": 685,
+        "planned": 0,
+        "regionalSchedulingUs": 0,
+        "routeSearches": 0,
+        "terrainViewBuilds": 1,
+        "terrainViewHits": 548,
+        "tradeUs": 0,
+        "worldRenders": 675
+      },
+      "elapsedMs": 12008.29999999702,
+      "end": {
+        "activeModelUs": 2395044,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 6452,
+        "cachedFieldBytes": 0,
+        "cachedFields": 0,
+        "cameraGesture": false,
+        "clock": 1740.5499999989647,
+        "coveredRenders": 0,
+        "discardedPlans": 5,
+        "expansions": 33855,
+        "fieldsBuilt": 185,
+        "fireSitesVisited": 0,
+        "hazardTicks": 0,
+        "hazardUsLast": 0,
+        "hazardUsMax": 101,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 11713,
+        "navigationRevision": 61,
+        "planned": 2174,
+        "planningBacklog": 25,
+        "population": 48,
+        "regionalSchedulingUs": 14609,
+        "routeSearches": 7116,
+        "terrainViewBuilds": 4,
+        "terrainViewHits": 11583,
+        "terrainViewPixelBytes": 2649344,
+        "towns": 1,
+        "tradeUs": 52991,
+        "worldRenders": 11803
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 668,
+        "max": 166.69999999998254,
+        "mean": 17.964221556886237,
+        "p50": 16.699999999982538,
+        "p95": 33.29999999998836
+      },
+      "framesOver33ms": 5,
+      "framesOver50ms": 1,
+      "heapBytes": {
+        "decreases": 8,
+        "end": 193630198,
+        "max": 193630198,
+        "min": 71665542,
+        "start": 99756585
+      },
+      "hidden": 0,
+      "label": "unlock-6-to-7",
+      "longTaskMs": {
+        "count": 1,
+        "max": 132,
+        "mean": 132,
+        "p50": 132,
+        "p95": 132
+      },
+      "longTaskTotalMs": 132,
+      "maxBacklog": 25,
+      "metadata": {
+        "clock": 1740.5499999989647,
+        "height": 78,
+        "population": 44,
+        "speed": 0,
+        "towns": 1,
+        "villages": 6,
+        "visitedVillages": 1,
+        "width": 88
+      },
+      "metricsBridgeMs": {
+        "count": 46,
+        "max": 0.20000000298023224,
+        "mean": 0.0652173908184404,
+        "p50": 0.09999999403953552,
+        "p95": 0.10000000149011612
+      },
+      "modelUs": {
+        "count": 685,
+        "max": 1700,
+        "mean": 21.73868613138686,
+        "p50": 0,
+        "p95": 100
+      },
+      "presentationUs": {
+        "count": 685,
+        "max": 700,
+        "mean": 257.24087591240874,
+        "p50": 299,
+        "p95": 401
+      },
+      "saveBridgeMs": {
+        "count": 1,
+        "max": 7.199999995529652,
+        "mean": 7.199999995529652,
+        "p50": 7.199999995529652,
+        "p95": 7.199999995529652
+      },
+      "saveCharacters": [
+        576924
+      ],
+      "semanticsMutationRecords": 1227,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true
+    },
+    {
+      "advancedSeconds": 0,
+      "delta": {
+        "activeModelUs": 0,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 0,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 0,
+        "fieldsBuilt": 0,
+        "hazardTicks": 0,
+        "modelCalls": 761,
+        "planned": 0,
+        "regionalSchedulingUs": 0,
+        "routeSearches": 0,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 715,
+        "tradeUs": 0,
+        "worldRenders": 715
+      },
+      "elapsedMs": 12000.20000000298,
+      "end": {
+        "activeModelUs": 2395044,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 6452,
+        "cachedFieldBytes": 0,
+        "cachedFields": 0,
+        "cameraGesture": false,
+        "clock": 1740.5499999989647,
+        "coveredRenders": 0,
+        "discardedPlans": 5,
+        "expansions": 33855,
+        "fieldsBuilt": 185,
+        "fireSitesVisited": 0,
+        "hazardTicks": 0,
+        "hazardUsLast": 0,
+        "hazardUsMax": 101,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 14298,
+        "navigationRevision": 61,
+        "planned": 2174,
+        "planningBacklog": 25,
+        "population": 48,
+        "regionalSchedulingUs": 14609,
+        "routeSearches": 7116,
+        "terrainViewBuilds": 5,
+        "terrainViewHits": 14005,
+        "terrainViewPixelBytes": 4356352,
+        "towns": 1,
+        "tradeUs": 52991,
+        "worldRenders": 14227
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 716,
+        "max": 33.40000000002328,
+        "mean": 16.760055865921764,
+        "p50": 16.699999999982538,
+        "p95": 16.79999999998836
+      },
+      "framesOver33ms": 2,
+      "framesOver50ms": 0,
+      "heapBytes": {
+        "decreases": 7,
+        "end": 81851107,
+        "max": 245466822,
+        "min": 59708519,
+        "start": 245466822
+      },
+      "hidden": 0,
+      "label": "confirmed-visible-7-paused",
+      "longTaskMs": {
+        "count": 0
+      },
+      "longTaskTotalMs": 0,
+      "maxBacklog": 25,
+      "metadata": {
+        "clock": 1740.5499999989647,
+        "height": 78,
+        "population": 48,
+        "speed": 0,
+        "towns": 1,
+        "villages": 7,
+        "visitedVillages": 1,
+        "width": 104
+      },
+      "metricsBridgeMs": {
+        "count": 46,
+        "max": 0.20000000298023224,
+        "mean": 0.08478260898719663,
+        "p50": 0.10000000149011612,
+        "p95": 0.20000000298023224
+      },
+      "modelUs": {
+        "count": 761,
+        "max": 300,
+        "mean": 18.52562417871222,
+        "p50": 0,
+        "p95": 100
+      },
+      "presentationUs": {
+        "count": 761,
+        "max": 1401,
+        "mean": 355.7240473061761,
+        "p50": 301,
+        "p95": 599
+      },
+      "saveBridgeMs": {
+        "count": 0
+      },
+      "saveCharacters": [],
+      "semanticsMutationRecords": 0,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true
+    },
+    {
+      "advancedSeconds": 12.099999999988995,
+      "delta": {
+        "activeModelUs": 230922,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 594,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 8075,
+        "fieldsBuilt": 50,
+        "hazardTicks": 0,
+        "modelCalls": 755,
+        "planned": 123,
+        "regionalSchedulingUs": 796,
+        "routeSearches": 714,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 709,
+        "tradeUs": 3702,
+        "worldRenders": 709
+      },
+      "elapsedMs": 12000.29999999702,
+      "end": {
+        "activeModelUs": 2627766,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 7046,
+        "cachedFieldBytes": 4867200,
+        "cachedFields": 50,
+        "cameraGesture": false,
+        "clock": 1752.6999999989537,
+        "coveredRenders": 0,
+        "discardedPlans": 5,
+        "expansions": 41930,
+        "fieldsBuilt": 235,
+        "fireSitesVisited": 0,
+        "hazardTicks": 0,
+        "hazardUsLast": 0,
+        "hazardUsMax": 101,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 15099,
+        "navigationRevision": 61,
+        "planned": 2305,
+        "planningBacklog": 0,
+        "population": 48,
+        "regionalSchedulingUs": 15405,
+        "routeSearches": 7830,
+        "terrainViewBuilds": 5,
+        "terrainViewHits": 14755,
+        "terrainViewPixelBytes": 4356352,
+        "towns": 1,
+        "tradeUs": 56693,
+        "worldRenders": 14977
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 710,
+        "max": 50,
+        "mean": 16.925211267605583,
+        "p50": 16.70000000001164,
+        "p95": 16.79999999998836
+      },
+      "framesOver33ms": 2,
+      "framesOver50ms": 0,
+      "heapBytes": {
+        "decreases": 6,
+        "end": 96199502,
+        "max": 101737510,
+        "min": 65994229,
+        "start": 75465546
+      },
+      "hidden": 0,
+      "label": "confirmed-visible-7-1x",
+      "longTaskMs": {
+        "count": 2,
+        "max": 63,
+        "mean": 60.5,
+        "p50": 63,
+        "p95": 63
+      },
+      "longTaskTotalMs": 121,
+      "maxBacklog": 20,
+      "metadata": {
+        "clock": 1740.5999999989647,
+        "height": 78,
+        "population": 48,
+        "speed": 1,
+        "towns": 1,
+        "villages": 7,
+        "visitedVillages": 1,
+        "width": 104
+      },
+      "metricsBridgeMs": {
+        "count": 46,
+        "max": 0.10000000149011612,
+        "mean": 0.06739130357037419,
+        "p50": 0.09999999403953552,
+        "p95": 0.10000000149011612
+      },
+      "modelUs": {
+        "count": 755,
+        "max": 33300,
+        "mean": 327.45165562913905,
+        "p50": 0,
+        "p95": 1100
+      },
+      "presentationUs": {
+        "count": 755,
+        "max": 1101,
+        "mean": 288.8476821192053,
+        "p50": 300,
+        "p95": 500
+      },
+      "saveBridgeMs": {
+        "count": 4,
+        "max": 12.199999995529652,
+        "mean": 10.524999998509884,
+        "p50": 10.899999998509884,
+        "p95": 12.199999995529652
+      },
+      "saveCharacters": [
+        579056,
+        577280,
+        576912,
+        577381
+      ],
+      "semanticsMutationRecords": 167,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true
+    },
+    {
+      "advancedSeconds": 46.84999999995739,
+      "delta": {
+        "activeModelUs": 483297,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 1077,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 5043,
+        "fieldsBuilt": 31,
+        "hazardTicks": 0,
+        "modelCalls": 730,
+        "planned": 978,
+        "regionalSchedulingUs": 1605,
+        "routeSearches": 1234,
+        "terrainViewBuilds": 1,
+        "terrainViewHits": 683,
+        "tradeUs": 12104,
+        "worldRenders": 685
+      },
+      "elapsedMs": 12000.19999999553,
+      "end": {
+        "activeModelUs": 3322752,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 8891,
+        "cachedFieldBytes": 8274240,
+        "cachedFields": 85,
+        "cameraGesture": false,
+        "clock": 1812.1499999988996,
+        "coveredRenders": 0,
+        "discardedPlans": 5,
+        "expansions": 47580,
+        "fieldsBuilt": 270,
+        "fireSitesVisited": 0,
+        "hazardTicks": 0,
+        "hazardUsLast": 0,
+        "hazardUsMax": 101,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 16584,
+        "navigationRevision": 61,
+        "planned": 3429,
+        "planningBacklog": 0,
+        "population": 48,
+        "regionalSchedulingUs": 18006,
+        "routeSearches": 9964,
+        "terrainViewBuilds": 6,
+        "terrainViewHits": 16145,
+        "terrainViewPixelBytes": 4356352,
+        "towns": 1,
+        "tradeUs": 73908,
+        "worldRenders": 16369
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 690,
+        "max": 266.70000000001164,
+        "mean": 17.391594202898567,
+        "p50": 16.699999999953434,
+        "p95": 16.79999999998836
+      },
+      "framesOver33ms": 6,
+      "framesOver50ms": 3,
+      "heapBytes": {
+        "decreases": 9,
+        "end": 153419338,
+        "max": 156169665,
+        "min": 113050008,
+        "start": 142116100
+      },
+      "hidden": 0,
+      "label": "confirmed-visible-7-4x",
+      "longTaskMs": {
+        "count": 5,
+        "max": 266,
+        "mean": 102.2,
+        "p50": 65,
+        "p95": 266
+      },
+      "longTaskTotalMs": 511,
+      "maxBacklog": 7,
+      "metadata": {
+        "clock": 1764.8499999989426,
+        "height": 78,
+        "population": 48,
+        "speed": 4,
+        "towns": 1,
+        "villages": 7,
+        "visitedVillages": 1,
+        "width": 104
+      },
+      "metricsBridgeMs": {
+        "count": 45,
+        "max": 0.20000000298023224,
+        "mean": 0.0888888892200258,
+        "p50": 0.10000000149011612,
+        "p95": 0.20000000298023224
+      },
+      "modelUs": {
+        "count": 730,
+        "max": 9600,
+        "mean": 695.2178082191781,
+        "p50": 600,
+        "p95": 1399
+      },
+      "presentationUs": {
+        "count": 730,
+        "max": 1500,
+        "mean": 209.95753424657534,
+        "p50": 200,
+        "p95": 399
+      },
+      "saveBridgeMs": {
+        "count": 4,
+        "max": 13.299999997019768,
+        "mean": 10.724999999627471,
+        "p50": 11.399999998509884,
+        "p95": 13.299999997019768
+      },
+      "saveCharacters": [
+        578809,
+        577465,
+        576436,
+        579361
+      ],
+      "semanticsMutationRecords": 269,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true
+    },
+    {
+      "advancedSeconds": 0,
+      "delta": {
+        "activeModelUs": 0,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 0,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 0,
+        "fieldsBuilt": 0,
+        "hazardTicks": 0,
+        "modelCalls": 450,
+        "planned": 0,
+        "regionalSchedulingUs": 0,
+        "routeSearches": 0,
+        "terrainViewBuilds": 1,
+        "terrainViewHits": 391,
+        "tradeUs": 0,
+        "worldRenders": 457
+      },
+      "elapsedMs": 12025.20000000298,
+      "end": {
+        "activeModelUs": 3385157,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 8984,
+        "cachedFieldBytes": 0,
+        "cachedFields": 0,
+        "cameraGesture": false,
+        "clock": 1815.9499999988961,
+        "coveredRenders": 0,
+        "discardedPlans": 5,
+        "expansions": 47580,
+        "fieldsBuilt": 270,
+        "fireSitesVisited": 0,
+        "hazardTicks": 4,
+        "hazardUsLast": 100,
+        "hazardUsMax": 800,
+        "incidentActors": 1,
+        "interiorVisible": false,
+        "modelCalls": 17120,
+        "navigationRevision": 62,
+        "planned": 3442,
+        "planningBacklog": 35,
+        "population": 53,
+        "regionalSchedulingUs": 18106,
+        "routeSearches": 10058,
+        "terrainViewBuilds": 7,
+        "terrainViewHits": 18243,
+        "terrainViewPixelBytes": 2649344,
+        "towns": 1,
+        "tradeUs": 74607,
+        "worldRenders": 18533
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 461,
+        "max": 383.30000000004657,
+        "mean": 26.10303687635575,
+        "p50": 16.70000000001164,
+        "p95": 50
+      },
+      "framesOver33ms": 78,
+      "framesOver50ms": 21,
+      "heapBytes": {
+        "decreases": 12,
+        "end": 110056868,
+        "max": 222665627,
+        "min": 75631672,
+        "start": 183695015
+      },
+      "hidden": 0,
+      "label": "unlock-7-to-8",
+      "longTaskEvents": [
+        {
+          "durationMs": 50,
+          "elapsedMs": 595
+        },
+        {
+          "durationMs": 115,
+          "elapsedMs": 1109.8000000044703
+        },
+        {
+          "durationMs": 253,
+          "elapsedMs": 1225.1000000014901
+        },
+        {
+          "durationMs": 99,
+          "elapsedMs": 1487.8999999985099
+        },
+        {
+          "durationMs": 65,
+          "elapsedMs": 2251.10000000149
+        },
+        {
+          "durationMs": 50,
+          "elapsedMs": 2664.89999999851
+        },
+        {
+          "durationMs": 54,
+          "elapsedMs": 2757.8000000044703
+        },
+        {
+          "durationMs": 71,
+          "elapsedMs": 2822.60000000149
+        },
+        {
+          "durationMs": 67,
+          "elapsedMs": 3328.5
+        },
+        {
+          "durationMs": 93,
+          "elapsedMs": 3614
+        },
+        {
+          "durationMs": 51,
+          "elapsedMs": 3764.3000000044703
+        },
+        {
+          "durationMs": 54,
+          "elapsedMs": 3852.7000000029802
+        },
+        {
+          "durationMs": 59,
+          "elapsedMs": 4125.39999999851
+        },
+        {
+          "durationMs": 61,
+          "elapsedMs": 5177.70000000298
+        },
+        {
+          "durationMs": 50,
+          "elapsedMs": 5417.39999999851
+        },
+        {
+          "durationMs": 66,
+          "elapsedMs": 5476.10000000149
+        },
+        {
+          "durationMs": 52,
+          "elapsedMs": 5755.60000000149
+        },
+        {
+          "durationMs": 52,
+          "elapsedMs": 6037.10000000149
+        },
+        {
+          "durationMs": 53,
+          "elapsedMs": 6544.39999999851
+        },
+        {
+          "durationMs": 50,
+          "elapsedMs": 6598.30000000447
+        }
+      ],
+      "longTaskMs": {
+        "count": 20,
+        "max": 253,
+        "mean": 73.25,
+        "p50": 59,
+        "p95": 253
+      },
+      "longTaskTotalMs": 1465,
+      "maxBacklog": 35,
+      "metadata": {
+        "clock": 1815.9499999988961,
+        "height": 78,
+        "population": 48,
+        "speed": 0,
+        "towns": 1,
+        "villages": 7,
+        "visitedVillages": 1,
+        "width": 104
+      },
+      "metricEvents": [
+        {
+          "clock": 1815.9499999988961,
+          "elapsedMs": 3855.8000000044703,
+          "modelCalls": 16752,
+          "terrainViewBuilds": 7
+        }
+      ],
+      "metricsBridgeMs": {
+        "count": 44,
+        "max": 0.20000000298023224,
+        "mean": 0.09318181906234134,
+        "p50": 0.10000000149011612,
+        "p95": 0.20000000298023224
+      },
+      "modelUs": {
+        "count": 450,
+        "max": 500,
+        "mean": 12.21111111111111,
+        "p50": 0,
+        "p95": 100
+      },
+      "presentationUs": {
+        "count": 450,
+        "max": 2000,
+        "mean": 297.58222222222224,
+        "p50": 300,
+        "p95": 500
+      },
+      "saveBridgeMs": {
+        "count": 1,
+        "max": 12,
+        "mean": 12,
+        "p50": 12,
+        "p95": 12
+      },
+      "saveCharacters": [
+        664166
+      ],
+      "semanticsMutationRecords": 1269,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true
+    },
+    {
+      "advancedSeconds": 0,
+      "delta": {
+        "activeModelUs": 0,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 0,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 0,
+        "fieldsBuilt": 0,
+        "hazardTicks": 0,
+        "modelCalls": 769,
+        "planned": 0,
+        "regionalSchedulingUs": 0,
+        "routeSearches": 0,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 723,
+        "tradeUs": 0,
+        "worldRenders": 723
+      },
+      "elapsedMs": 12000.30000000447,
+      "end": {
+        "activeModelUs": 3385157,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 8984,
+        "cachedFieldBytes": 0,
+        "cachedFields": 0,
+        "cameraGesture": false,
+        "clock": 1815.9499999988961,
+        "coveredRenders": 0,
+        "discardedPlans": 5,
+        "expansions": 47580,
+        "fieldsBuilt": 270,
+        "fireSitesVisited": 0,
+        "hazardTicks": 4,
+        "hazardUsLast": 100,
+        "hazardUsMax": 800,
+        "incidentActors": 1,
+        "interiorVisible": false,
+        "modelCalls": 19546,
+        "navigationRevision": 62,
+        "planned": 3442,
+        "planningBacklog": 35,
+        "population": 53,
+        "regionalSchedulingUs": 18106,
+        "routeSearches": 10058,
+        "terrainViewBuilds": 8,
+        "terrainViewHits": 20507,
+        "terrainViewPixelBytes": 4356352,
+        "towns": 1,
+        "tradeUs": 74607,
+        "worldRenders": 20799
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 719,
+        "max": 16.800000000046566,
+        "mean": 16.666898470097358,
+        "p50": 16.70000000001164,
+        "p95": 16.79999999998836
+      },
+      "framesOver33ms": 0,
+      "framesOver50ms": 0,
+      "heapBytes": {
+        "decreases": 7,
+        "end": 128833789,
+        "max": 148712369,
+        "min": 109955149,
+        "start": 128843985
+      },
+      "hidden": 0,
+      "label": "confirmed-visible-8-paused",
+      "longTaskEvents": [],
+      "longTaskMs": {
+        "count": 0
+      },
+      "longTaskTotalMs": 0,
+      "maxBacklog": 35,
+      "metadata": {
+        "clock": 1815.9499999988961,
+        "height": 78,
+        "population": 53,
+        "speed": 0,
+        "towns": 1,
+        "villages": 8,
+        "visitedVillages": 1,
+        "width": 120
+      },
+      "metricEvents": [],
+      "metricsBridgeMs": {
+        "count": 46,
+        "max": 0.30000000447034836,
+        "mean": 0.06956521761806114,
+        "p50": 0.10000000149011612,
+        "p95": 0.19999999552965164
+      },
+      "modelUs": {
+        "count": 769,
+        "max": 101,
+        "mean": 15.485045513654097,
+        "p50": 0,
+        "p95": 100
+      },
+      "presentationUs": {
+        "count": 769,
+        "max": 900,
+        "mean": 281.40182054616383,
+        "p50": 299,
+        "p95": 500
+      },
+      "saveBridgeMs": {
+        "count": 0
+      },
+      "saveCharacters": [],
+      "semanticsMutationRecords": 0,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true
+    },
+    {
+      "advancedSeconds": 12.14999999998895,
+      "delta": {
+        "activeModelUs": 173509,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 768,
+        "coveredRenders": 0,
+        "discardedPlans": 1,
+        "expansions": 8487,
+        "fieldsBuilt": 63,
+        "hazardTicks": 12,
+        "modelCalls": 769,
+        "planned": 72,
+        "regionalSchedulingUs": 200,
+        "routeSearches": 846,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 721,
+        "tradeUs": 2891,
+        "worldRenders": 721
+      },
+      "elapsedMs": 12000.19999999553,
+      "end": {
+        "activeModelUs": 3558666,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 9752,
+        "cachedFieldBytes": 7076160,
+        "cachedFields": 63,
+        "cameraGesture": false,
+        "clock": 1828.099999998885,
+        "coveredRenders": 0,
+        "discardedPlans": 6,
+        "expansions": 56067,
+        "fieldsBuilt": 333,
+        "fireSitesVisited": 0,
+        "hazardTicks": 16,
+        "hazardUsLast": 0,
+        "hazardUsMax": 800,
+        "incidentActors": 1,
+        "interiorVisible": false,
+        "modelCalls": 20350,
+        "navigationRevision": 62,
+        "planned": 3514,
+        "planningBacklog": 0,
+        "population": 53,
+        "regionalSchedulingUs": 18306,
+        "routeSearches": 10904,
+        "terrainViewBuilds": 8,
+        "terrainViewHits": 21260,
+        "terrainViewPixelBytes": 4356352,
+        "towns": 1,
+        "tradeUs": 77498,
+        "worldRenders": 21552
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 713,
+        "max": 33.40000000002328,
+        "mean": 16.830715287517517,
+        "p50": 16.699999999953434,
+        "p95": 16.79999999998836
+      },
+      "framesOver33ms": 4,
+      "framesOver50ms": 0,
+      "heapBytes": {
+        "decreases": 10,
+        "end": 189664163,
+        "max": 189664163,
+        "min": 144645615,
+        "start": 151752026
+      },
+      "hidden": 0,
+      "label": "confirmed-visible-8-1x",
+      "longTaskEvents": [],
+      "longTaskMs": {
+        "count": 0
+      },
+      "longTaskTotalMs": 0,
+      "maxBacklog": 35,
+      "metadata": {
+        "clock": 1815.999999998896,
+        "height": 78,
+        "population": 53,
+        "speed": 1,
+        "towns": 1,
+        "villages": 8,
+        "visitedVillages": 1,
+        "width": 120
+      },
+      "metricEvents": [],
+      "metricsBridgeMs": {
+        "count": 47,
+        "max": 0.20000000298023224,
+        "mean": 0.051063829914052436,
+        "p50": 0,
+        "p95": 0.10000000149011612
+      },
+      "modelUs": {
+        "count": 769,
+        "max": 8400,
+        "mean": 241.61768530559166,
+        "p50": 0,
+        "p95": 900
+      },
+      "presentationUs": {
+        "count": 769,
+        "max": 4200,
+        "mean": 225.23797139141743,
+        "p50": 200,
+        "p95": 401
+      },
+      "saveBridgeMs": {
+        "count": 4,
+        "max": 8.100000001490116,
+        "mean": 7.425000002607703,
+        "p50": 7.4000000059604645,
+        "p95": 8.100000001490116
+      },
+      "saveCharacters": [
+        665955,
+        666453,
+        665117,
+        664724
+      ],
+      "semanticsMutationRecords": 234,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true
+    },
+    {
+      "advancedSeconds": 46.9499999999573,
+      "delta": {
+        "activeModelUs": 694025,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 4000,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 2011,
+        "fieldsBuilt": 12,
+        "hazardTicks": 0,
+        "modelCalls": 732,
+        "planned": 151,
+        "regionalSchedulingUs": 1899,
+        "routeSearches": 4115,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 686,
+        "tradeUs": 11304,
+        "worldRenders": 686
+      },
+      "elapsedMs": 12530.89999999851,
+      "end": {
+        "activeModelUs": 4433273,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 14892,
+        "cachedFieldBytes": 10445760,
+        "cachedFields": 93,
+        "cameraGesture": false,
+        "clock": 1890.949999998828,
+        "coveredRenders": 0,
+        "discardedPlans": 6,
+        "expansions": 61457,
+        "fieldsBuilt": 363,
+        "fireSitesVisited": 0,
+        "hazardTicks": 22,
+        "hazardUsLast": 0,
+        "hazardUsMax": 800,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 22087,
+        "navigationRevision": 62,
+        "planned": 3708,
+        "planningBacklog": 0,
+        "population": 53,
+        "regionalSchedulingUs": 20506,
+        "routeSearches": 16203,
+        "terrainViewBuilds": 8,
+        "terrainViewHits": 22890,
+        "terrainViewPixelBytes": 4356352,
+        "towns": 1,
+        "tradeUs": 91906,
+        "worldRenders": 23182
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 680,
+        "max": 766.6000000000349,
+        "mean": 18.284558823529412,
+        "p50": 16.70000000001164,
+        "p95": 16.79999999998836
+      },
+      "framesOver33ms": 6,
+      "framesOver50ms": 2,
+      "heapBytes": {
+        "decreases": 11,
+        "end": 87582681,
+        "max": 243975109,
+        "min": 80212643,
+        "start": 214196952
+      },
+      "hidden": 0,
+      "label": "confirmed-visible-8-4x",
+      "longTaskEvents": [
+        {
+          "durationMs": 53,
+          "elapsedMs": 1712
+        },
+        {
+          "durationMs": 95,
+          "elapsedMs": 7726.80000000447
+        },
+        {
+          "durationMs": 63,
+          "elapsedMs": 10711.89999999851
+        },
+        {
+          "durationMs": 768,
+          "elapsedMs": 11672.60000000149
+        }
+      ],
+      "longTaskMs": {
+        "count": 4,
+        "max": 768,
+        "mean": 244.75,
+        "p50": 95,
+        "p95": 768
+      },
+      "longTaskTotalMs": 979,
+      "maxBacklog": 1,
+      "metadata": {
+        "clock": 1844.0499999988706,
+        "height": 78,
+        "population": 53,
+        "speed": 4,
+        "towns": 1,
+        "villages": 8,
+        "visitedVillages": 1,
+        "width": 120
+      },
+      "metricEvents": [],
+      "metricsBridgeMs": {
+        "count": 45,
+        "max": 0.20000000298023224,
+        "mean": 0.059999999735090466,
+        "p50": 0.09999999403953552,
+        "p95": 0.19999999552965164
+      },
+      "modelUs": {
+        "count": 732,
+        "max": 10000,
+        "mean": 982.6871584699453,
+        "p50": 900,
+        "p95": 2000
+      },
+      "presentationUs": {
+        "count": 732,
+        "max": 1299,
+        "mean": 225.9262295081967,
+        "p50": 200,
+        "p95": 400
+      },
+      "saveBridgeMs": {
+        "count": 4,
+        "max": 19,
+        "mean": 11,
+        "p50": 9,
+        "p95": 19
+      },
+      "saveCharacters": [
+        664867,
+        666206,
+        666527,
+        665640
+      ],
+      "semanticsMutationRecords": 253,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true
+    },
+    {
+      "advancedSeconds": 43.54999999996039,
+      "delta": {
+        "activeModelUs": 981796,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 3370,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 15145,
+        "fieldsBuilt": 104,
+        "hazardTicks": 0,
+        "modelCalls": 412,
+        "planned": 472,
+        "regionalSchedulingUs": 17401,
+        "routeSearches": 3578,
+        "terrainViewBuilds": 1,
+        "terrainViewHits": 366,
+        "tradeUs": 15196,
+        "worldRenders": 368
+      },
+      "elapsedMs": 12018.5,
+      "end": {
+        "activeModelUs": 6292588,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 20882,
+        "cachedFieldBytes": 8985600,
+        "cachedFields": 80,
+        "cameraGesture": false,
+        "clock": 1988.4999999987392,
+        "coveredRenders": 0,
+        "discardedPlans": 6,
+        "expansions": 87019,
+        "fieldsBuilt": 537,
+        "fireSitesVisited": 0,
+        "hazardTicks": 22,
+        "hazardUsLast": 0,
+        "hazardUsMax": 800,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 23025,
+        "navigationRevision": 64,
+        "planned": 5350,
+        "planningBacklog": 0,
+        "population": 55,
+        "regionalSchedulingUs": 61211,
+        "routeSearches": 22906,
+        "terrainViewBuilds": 12,
+        "terrainViewHits": 23719,
+        "terrainViewPixelBytes": 3588352,
+        "towns": 1,
+        "tradeUs": 120795,
+        "worldRenders": 24019
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 365,
+        "max": 516.7000000000116,
+        "mean": 32.9230136986302,
+        "p50": 33.29999999998836,
+        "p95": 66.70000000001164
+      },
+      "framesOver33ms": 96,
+      "framesOver50ms": 33,
+      "heapBytes": {
+        "decreases": 12,
+        "end": 121472136,
+        "max": 136124408,
+        "min": 80155311,
+        "start": 80155311
+      },
+      "hidden": 0,
+      "label": "visible-8-wide-4x",
+      "longTaskEvents": [
+        {
+          "durationMs": 65,
+          "elapsedMs": 0.10000000149011612
+        },
+        {
+          "durationMs": 64,
+          "elapsedMs": 208.70000000298023
+        },
+        {
+          "durationMs": 57,
+          "elapsedMs": 484.6000000014901
+        },
+        {
+          "durationMs": 63,
+          "elapsedMs": 737.6000000014901
+        },
+        {
+          "durationMs": 69,
+          "elapsedMs": 993.8999999985099
+        },
+        {
+          "durationMs": 50,
+          "elapsedMs": 1510
+        },
+        {
+          "durationMs": 71,
+          "elapsedMs": 2063.89999999851
+        },
+        {
+          "durationMs": 160,
+          "elapsedMs": 2509.7000000029802
+        },
+        {
+          "durationMs": 53,
+          "elapsedMs": 2682.8000000044703
+        },
+        {
+          "durationMs": 51,
+          "elapsedMs": 2919.60000000149
+        },
+        {
+          "durationMs": 64,
+          "elapsedMs": 3170
+        },
+        {
+          "durationMs": 57,
+          "elapsedMs": 3442.8000000044703
+        },
+        {
+          "durationMs": 52,
+          "elapsedMs": 3681.2000000029802
+        },
+        {
+          "durationMs": 51,
+          "elapsedMs": 3928.2000000029802
+        },
+        {
+          "durationMs": 58,
+          "elapsedMs": 4176.5
+        },
+        {
+          "durationMs": 55,
+          "elapsedMs": 4426.39999999851
+        },
+        {
+          "durationMs": 66,
+          "elapsedMs": 4682.10000000149
+        },
+        {
+          "durationMs": 53,
+          "elapsedMs": 4977
+        },
+        {
+          "durationMs": 51,
+          "elapsedMs": 5235.70000000298
+        },
+        {
+          "durationMs": 515,
+          "elapsedMs": 5287.70000000298
+        },
+        {
+          "durationMs": 103,
+          "elapsedMs": 5840.89999999851
+        },
+        {
+          "durationMs": 73,
+          "elapsedMs": 5944.60000000149
+        },
+        {
+          "durationMs": 135,
+          "elapsedMs": 6022.39999999851
+        },
+        {
+          "durationMs": 50,
+          "elapsedMs": 6265.5
+        },
+        {
+          "durationMs": 53,
+          "elapsedMs": 6518.20000000298
+        },
+        {
+          "durationMs": 50,
+          "elapsedMs": 6622
+        },
+        {
+          "durationMs": 64,
+          "elapsedMs": 6789.10000000149
+        },
+        {
+          "durationMs": 53,
+          "elapsedMs": 7041.20000000298
+        },
+        {
+          "durationMs": 55,
+          "elapsedMs": 7289.30000000447
+        },
+        {
+          "durationMs": 69,
+          "elapsedMs": 7550.89999999851
+        },
+        {
+          "durationMs": 70,
+          "elapsedMs": 7814.10000000149
+        },
+        {
+          "durationMs": 58,
+          "elapsedMs": 8092.60000000149
+        },
+        {
+          "durationMs": 54,
+          "elapsedMs": 8344.30000000447
+        },
+        {
+          "durationMs": 113,
+          "elapsedMs": 9068.39999999851
+        },
+        {
+          "durationMs": 56,
+          "elapsedMs": 9182.5
+        },
+        {
+          "durationMs": 76,
+          "elapsedMs": 9405.80000000447
+        },
+        {
+          "durationMs": 57,
+          "elapsedMs": 9486
+        },
+        {
+          "durationMs": 60,
+          "elapsedMs": 9758
+        },
+        {
+          "durationMs": 58,
+          "elapsedMs": 10005.70000000298
+        },
+        {
+          "durationMs": 64,
+          "elapsedMs": 10259.30000000447
+        },
+        {
+          "durationMs": 61,
+          "elapsedMs": 10518.39999999851
+        },
+        {
+          "durationMs": 58,
+          "elapsedMs": 10776.30000000447
+        },
+        {
+          "durationMs": 56,
+          "elapsedMs": 11048.39999999851
+        },
+        {
+          "durationMs": 62,
+          "elapsedMs": 11329.10000000149
+        },
+        {
+          "durationMs": 56,
+          "elapsedMs": 11564.60000000149
+        }
+      ],
+      "longTaskMs": {
+        "count": 45,
+        "max": 515,
+        "mean": 75.31111111111112,
+        "p50": 58,
+        "p95": 135
+      },
+      "longTaskTotalMs": 3389,
+      "maxBacklog": 4,
+      "metadata": {
+        "clock": 1944.2999999987794,
+        "height": 78,
+        "population": 54,
+        "speed": 4,
+        "towns": 1,
+        "villages": 8,
+        "visitedVillages": 1,
+        "width": 120
+      },
+      "metricEvents": [
+        {
+          "clock": 1966.5499999987592,
+          "elapsedMs": 5966.80000000447,
+          "modelCalls": 22819,
+          "terrainViewBuilds": 12
+        }
+      ],
+      "metricsBridgeMs": {
+        "count": 44,
+        "max": 4.399999998509884,
+        "mean": 0.20227272639220412,
+        "p50": 0.10000000149011612,
+        "p95": 0.20000000298023224
+      },
+      "modelUs": {
+        "count": 412,
+        "max": 40699,
+        "mean": 2490.502427184466,
+        "p50": 1800,
+        "p95": 6401
+      },
+      "presentationUs": {
+        "count": 412,
+        "max": 14100,
+        "mean": 473.79368932038835,
+        "p50": 400,
+        "p95": 701
+      },
+      "saveBridgeMs": {
+        "count": 3,
+        "max": 20.69999999552965,
+        "mean": 20.366666664679844,
+        "p50": 20.600000001490116,
+        "p95": 20.69999999552965
+      },
+      "saveCharacters": [
+        665906,
+        666913,
+        665928
+      ],
+      "semanticsMutationRecords": 271,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true
+    },
+    {
+      "advancedSeconds": 0,
+      "delta": {
+        "activeModelUs": 0,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 0,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 0,
+        "fieldsBuilt": 0,
+        "hazardTicks": 0,
+        "modelCalls": 459,
+        "planned": 0,
+        "regionalSchedulingUs": 0,
+        "routeSearches": 0,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 414,
+        "tradeUs": 0,
+        "worldRenders": 414
+      },
+      "elapsedMs": 12020.20000000298,
+      "end": {
+        "activeModelUs": 8412408,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 28673,
+        "cachedFieldBytes": 7974720,
+        "cachedFields": 71,
+        "cameraGesture": false,
+        "clock": 2081.899999998808,
+        "coveredRenders": 0,
+        "discardedPlans": 6,
+        "expansions": 99720,
+        "fieldsBuilt": 624,
+        "fireSitesVisited": 9,
+        "hazardTicks": 38,
+        "hazardUsLast": 0,
+        "hazardUsMax": 2101,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 24350,
+        "navigationRevision": 65,
+        "planned": 6318,
+        "planningBacklog": 2,
+        "population": 56,
+        "regionalSchedulingUs": 75021,
+        "routeSearches": 31421,
+        "terrainViewBuilds": 13,
+        "terrainViewHits": 24897,
+        "terrainViewPixelBytes": 3588352,
+        "towns": 1,
+        "tradeUs": 164989,
+        "worldRenders": 25199
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 422,
+        "max": 166.70000000001164,
+        "mean": 28.554976303317424,
+        "p50": 33.29999999998836,
+        "p95": 50
+      },
+      "framesOver33ms": 94,
+      "framesOver50ms": 14,
+      "heapBytes": {
+        "decreases": 14,
+        "end": 129333090,
+        "max": 138063742,
+        "min": 79898530,
+        "start": 111571138
+      },
+      "hidden": 0,
+      "label": "paired-8-wide-paused-A",
+      "longTaskEvents": [
+        {
+          "durationMs": 91,
+          "elapsedMs": 136.20000000298023
+        },
+        {
+          "durationMs": 69,
+          "elapsedMs": 676.6000000014901
+        },
+        {
+          "durationMs": 54,
+          "elapsedMs": 936.2000000029802
+        },
+        {
+          "durationMs": 171,
+          "elapsedMs": 990.8999999985099
+        },
+        {
+          "durationMs": 50,
+          "elapsedMs": 1267
+        },
+        {
+          "durationMs": 58,
+          "elapsedMs": 1543.3999999985099
+        },
+        {
+          "durationMs": 54,
+          "elapsedMs": 1807.6000000014901
+        },
+        {
+          "durationMs": 50,
+          "elapsedMs": 2063.5
+        },
+        {
+          "durationMs": 64,
+          "elapsedMs": 2321.89999999851
+        },
+        {
+          "durationMs": 58,
+          "elapsedMs": 3371.3000000044703
+        },
+        {
+          "durationMs": 50,
+          "elapsedMs": 4433
+        },
+        {
+          "durationMs": 54,
+          "elapsedMs": 4672.5
+        },
+        {
+          "durationMs": 56,
+          "elapsedMs": 4919.89999999851
+        },
+        {
+          "durationMs": 53,
+          "elapsedMs": 5439.20000000298
+        },
+        {
+          "durationMs": 55,
+          "elapsedMs": 5716.5
+        },
+        {
+          "durationMs": 61,
+          "elapsedMs": 5971.39999999851
+        },
+        {
+          "durationMs": 55,
+          "elapsedMs": 6242.5
+        },
+        {
+          "durationMs": 55,
+          "elapsedMs": 6506.89999999851
+        },
+        {
+          "durationMs": 59,
+          "elapsedMs": 7024.10000000149
+        },
+        {
+          "durationMs": 55,
+          "elapsedMs": 7558.39999999851
+        },
+        {
+          "durationMs": 53,
+          "elapsedMs": 7820.5
+        },
+        {
+          "durationMs": 58,
+          "elapsedMs": 8356.60000000149
+        },
+        {
+          "durationMs": 62,
+          "elapsedMs": 8648.30000000447
+        },
+        {
+          "durationMs": 65,
+          "elapsedMs": 8927.39999999851
+        },
+        {
+          "durationMs": 53,
+          "elapsedMs": 9186
+        },
+        {
+          "durationMs": 53,
+          "elapsedMs": 10986.20000000298
+        },
+        {
+          "durationMs": 50,
+          "elapsedMs": 11246.10000000149
+        },
+        {
+          "durationMs": 51,
+          "elapsedMs": 11506
+        }
+      ],
+      "longTaskMs": {
+        "count": 28,
+        "max": 171,
+        "mean": 61.32142857142857,
+        "p50": 55,
+        "p95": 91
+      },
+      "longTaskTotalMs": 1717,
+      "maxBacklog": 2,
+      "metadata": {
+        "clock": 2081.899999998808,
+        "height": 78,
+        "population": 56,
+        "speed": 0,
+        "towns": 1,
+        "villages": 8,
+        "visitedVillages": 1,
+        "width": 120
+      },
+      "metricEvents": [],
+      "metricsBridgeMs": {
+        "count": 45,
+        "max": 0.20000000298023224,
+        "mean": 0.09777777857250637,
+        "p50": 0.10000000149011612,
+        "p95": 0.20000000298023224
+      },
+      "modelUs": {
+        "count": 459,
+        "max": 300,
+        "mean": 14.379084967320262,
+        "p50": 0,
+        "p95": 100
+      },
+      "presentationUs": {
+        "count": 459,
+        "max": 3300,
+        "mean": 454.48366013071893,
+        "p50": 400,
+        "p95": 701
+      },
+      "saveBridgeMs": {
+        "count": 1,
+        "max": 32,
+        "mean": 32,
+        "p50": 32,
+        "p95": 32
+      },
+      "saveCharacters": [
+        668178
+      ],
+      "semanticsMutationRecords": 0,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true
+    },
+    {
+      "advancedSeconds": 0,
+      "delta": {
+        "activeModelUs": 0,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 0,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 0,
+        "fieldsBuilt": 0,
+        "hazardTicks": 0,
+        "modelCalls": 543,
+        "planned": 0,
+        "regionalSchedulingUs": 0,
+        "routeSearches": 0,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 494,
+        "tradeUs": 0,
+        "worldRenders": 494
+      },
+      "elapsedMs": 12000.39999999851,
+      "end": {
+        "activeModelUs": 8412408,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 28673,
+        "cachedFieldBytes": 7974720,
+        "cachedFields": 71,
+        "cameraGesture": false,
+        "clock": 2081.899999998808,
+        "coveredRenders": 0,
+        "discardedPlans": 6,
+        "expansions": 99720,
+        "fieldsBuilt": 624,
+        "fireSitesVisited": 9,
+        "hazardTicks": 38,
+        "hazardUsLast": 0,
+        "hazardUsMax": 2101,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 25563,
+        "navigationRevision": 65,
+        "planned": 6318,
+        "planningBacklog": 2,
+        "population": 56,
+        "regionalSchedulingUs": 75021,
+        "routeSearches": 31421,
+        "terrainViewBuilds": 14,
+        "terrainViewHits": 26002,
+        "terrainViewPixelBytes": 4356352,
+        "towns": 1,
+        "tradeUs": 164989,
+        "worldRenders": 26304
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 505,
+        "max": 566.7000000000698,
+        "mean": 23.828712871287014,
+        "p50": 16.699999999953434,
+        "p95": 50
+      },
+      "framesOver33ms": 44,
+      "framesOver50ms": 22,
+      "heapBytes": {
+        "decreases": 10,
+        "end": 119691635,
+        "max": 138943227,
+        "min": 108062269,
+        "start": 111937505
+      },
+      "hidden": 0,
+      "label": "paired-8-home-paused-B",
+      "longTaskEvents": [
+        {
+          "durationMs": 75,
+          "elapsedMs": 2032.5
+        },
+        {
+          "durationMs": 56,
+          "elapsedMs": 2581.7000000029802
+        },
+        {
+          "durationMs": 56,
+          "elapsedMs": 2652.60000000149
+        },
+        {
+          "durationMs": 60,
+          "elapsedMs": 2834.39999999851
+        },
+        {
+          "durationMs": 55,
+          "elapsedMs": 3360.7000000029802
+        },
+        {
+          "durationMs": 93,
+          "elapsedMs": 3420.7999999970198
+        },
+        {
+          "durationMs": 63,
+          "elapsedMs": 3542.7000000029802
+        },
+        {
+          "durationMs": 54,
+          "elapsedMs": 4121.5
+        },
+        {
+          "durationMs": 62,
+          "elapsedMs": 4627.70000000298
+        },
+        {
+          "durationMs": 99,
+          "elapsedMs": 4694.5
+        },
+        {
+          "durationMs": 103,
+          "elapsedMs": 4944.20000000298
+        },
+        {
+          "durationMs": 575,
+          "elapsedMs": 5055.39999999851
+        },
+        {
+          "durationMs": 148,
+          "elapsedMs": 5661.10000000149
+        },
+        {
+          "durationMs": 122,
+          "elapsedMs": 5816.5
+        },
+        {
+          "durationMs": 316,
+          "elapsedMs": 5939.89999999851
+        },
+        {
+          "durationMs": 103,
+          "elapsedMs": 6360.79999999702
+        },
+        {
+          "durationMs": 106,
+          "elapsedMs": 6471.60000000149
+        },
+        {
+          "durationMs": 74,
+          "elapsedMs": 6602.60000000149
+        },
+        {
+          "durationMs": 186,
+          "elapsedMs": 6729.5
+        },
+        {
+          "durationMs": 91,
+          "elapsedMs": 7585.5
+        }
+      ],
+      "longTaskMs": {
+        "count": 20,
+        "max": 575,
+        "mean": 124.85,
+        "p50": 93,
+        "p95": 575
+      },
+      "longTaskTotalMs": 2497,
+      "maxBacklog": 2,
+      "metadata": {
+        "clock": 2081.899999998808,
+        "height": 78,
+        "population": 56,
+        "speed": 0,
+        "towns": 1,
+        "villages": 8,
+        "visitedVillages": 1,
+        "width": 120
+      },
+      "metricEvents": [],
+      "metricsBridgeMs": {
+        "count": 41,
+        "max": 2.2999999970197678,
+        "mean": 0.13170731630994054,
+        "p50": 0.09999999403953552,
+        "p95": 0.20000000298023224
+      },
+      "modelUs": {
+        "count": 543,
+        "max": 200,
+        "mean": 18.414364640883978,
+        "p50": 0,
+        "p95": 100
+      },
+      "presentationUs": {
+        "count": 543,
+        "max": 33500,
+        "mean": 662.7826887661142,
+        "p50": 400,
+        "p95": 1600
+      },
+      "saveBridgeMs": {
+        "count": 0
+      },
+      "saveCharacters": [],
+      "semanticsMutationRecords": 532,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true
+    },
+    {
+      "advancedSeconds": 0,
+      "delta": {
+        "activeModelUs": 0,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 0,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 0,
+        "fieldsBuilt": 0,
+        "hazardTicks": 0,
+        "modelCalls": 661,
+        "planned": 0,
+        "regionalSchedulingUs": 0,
+        "routeSearches": 0,
+        "terrainViewBuilds": 1,
+        "terrainViewHits": 613,
+        "tradeUs": 0,
+        "worldRenders": 615
+      },
+      "elapsedMs": 12042.10000000149,
+      "end": {
+        "activeModelUs": 8412408,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 28673,
+        "cachedFieldBytes": 7974720,
+        "cachedFields": 71,
+        "cameraGesture": false,
+        "clock": 2081.899999998808,
+        "coveredRenders": 0,
+        "discardedPlans": 6,
+        "expansions": 99720,
+        "fieldsBuilt": 624,
+        "fireSitesVisited": 9,
+        "hazardTicks": 38,
+        "hazardUsLast": 0,
+        "hazardUsMax": 2101,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 26253,
+        "navigationRevision": 65,
+        "planned": 6318,
+        "planningBacklog": 2,
+        "population": 56,
+        "regionalSchedulingUs": 75021,
+        "routeSearches": 31421,
+        "terrainViewBuilds": 16,
+        "terrainViewHits": 26639,
+        "terrainViewPixelBytes": 3588352,
+        "towns": 1,
+        "tradeUs": 164989,
+        "worldRenders": 26945
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 621,
+        "max": 50.10000000009313,
+        "mean": 19.37777777777774,
+        "p50": 16.699999999953434,
+        "p95": 33.40000000002328
+      },
+      "framesOver33ms": 33,
+      "framesOver50ms": 1,
+      "heapBytes": {
+        "decreases": 11,
+        "end": 91066192,
+        "max": 183654349,
+        "min": 77354364,
+        "start": 141706494
+      },
+      "hidden": 0,
+      "label": "paired-8-wide-paused-A2",
+      "longTaskEvents": [
+        {
+          "durationMs": 53,
+          "elapsedMs": 3907.2999999970198
+        }
+      ],
+      "longTaskMs": {
+        "count": 1,
+        "max": 53,
+        "mean": 53,
+        "p50": 53,
+        "p95": 53
+      },
+      "longTaskTotalMs": 53,
+      "maxBacklog": 2,
+      "metadata": {
+        "clock": 2081.899999998808,
+        "height": 78,
+        "population": 56,
+        "speed": 0,
+        "towns": 1,
+        "villages": 8,
+        "visitedVillages": 1,
+        "width": 120
+      },
+      "metricEvents": [
+        {
+          "clock": 2081.899999998808,
+          "elapsedMs": 44.29999999701977,
+          "modelCalls": 25602,
+          "terrainViewBuilds": 16
+        }
+      ],
+      "metricsBridgeMs": {
+        "count": 46,
+        "max": 0.20000000298023224,
+        "mean": 0.07173913101787152,
+        "p50": 0.10000000149011612,
+        "p95": 0.20000000298023224
+      },
+      "modelUs": {
+        "count": 661,
+        "max": 700,
+        "mean": 14.223903177004539,
+        "p50": 0,
+        "p95": 100
+      },
+      "presentationUs": {
+        "count": 661,
+        "max": 3000,
+        "mean": 366.40242057488655,
+        "p50": 399,
+        "p95": 500
+      },
+      "saveBridgeMs": {
+        "count": 0
+      },
+      "saveCharacters": [],
+      "semanticsMutationRecords": 3,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true
+    },
+    {
+      "advancedSeconds": 0,
+      "delta": {
+        "activeModelUs": 0,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 0,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 0,
+        "fieldsBuilt": 0,
+        "hazardTicks": 0,
+        "modelCalls": 772,
+        "planned": 0,
+        "regionalSchedulingUs": 0,
+        "routeSearches": 0,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 726,
+        "tradeUs": 0,
+        "worldRenders": 726
+      },
+      "elapsedMs": 12001.70000000298,
+      "end": {
+        "activeModelUs": 8412408,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 28673,
+        "cachedFieldBytes": 7974720,
+        "cachedFields": 71,
+        "cameraGesture": false,
+        "clock": 2081.899999998808,
+        "coveredRenders": 0,
+        "discardedPlans": 6,
+        "expansions": 99720,
+        "fieldsBuilt": 624,
+        "fireSitesVisited": 9,
+        "hazardTicks": 38,
+        "hazardUsLast": 0,
+        "hazardUsMax": 2101,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 29661,
+        "navigationRevision": 65,
+        "planned": 6318,
+        "planningBacklog": 2,
+        "population": 56,
+        "regionalSchedulingUs": 75021,
+        "routeSearches": 31421,
+        "terrainViewBuilds": 16,
+        "terrainViewHits": 29835,
+        "terrainViewPixelBytes": 3588352,
+        "towns": 1,
+        "tradeUs": 164989,
+        "worldRenders": 30141
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 720,
+        "max": 16.800000000046566,
+        "mean": 16.66694444444438,
+        "p50": 16.699999999953434,
+        "p95": 16.70000000006985
+      },
+      "framesOver33ms": 0,
+      "framesOver50ms": 0,
+      "heapBytes": {
+        "decreases": 6,
+        "end": 106422546,
+        "max": 247073998,
+        "min": 85818898,
+        "start": 214384386
+      },
+      "hidden": 0,
+      "label": "final-paired-8-wide-paused",
+      "longTaskEvents": [],
+      "longTaskMs": {
+        "count": 0
+      },
+      "longTaskTotalMs": 0,
+      "maxBacklog": 2,
+      "metadata": {
+        "clock": 2081.899999998808,
+        "height": 78,
+        "population": 56,
+        "speed": 0,
+        "towns": 1,
+        "villages": 8,
+        "visitedVillages": 1,
+        "width": 120
+      },
+      "metricEvents": [],
+      "metricsBridgeMs": {
+        "count": 46,
+        "max": 0.10000000149011612,
+        "mean": 0.03260869581414306,
+        "p50": 0,
+        "p95": 0.10000000149011612
+      },
+      "modelUs": {
+        "count": 772,
+        "max": 101,
+        "mean": 6.33678756476684,
+        "p50": 0,
+        "p95": 99
+      },
+      "presentationUs": {
+        "count": 772,
+        "max": 601,
+        "mean": 189.5103626943005,
+        "p50": 200,
+        "p95": 301
+      },
+      "saveBridgeMs": {
+        "count": 0
+      },
+      "saveCharacters": [],
+      "semanticsMutationRecords": 0,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true
+    },
+    {
+      "advancedSeconds": 0,
+      "delta": {
+        "activeModelUs": 0,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 0,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 0,
+        "fieldsBuilt": 0,
+        "hazardTicks": 0,
+        "modelCalls": 779,
+        "planned": 0,
+        "regionalSchedulingUs": 0,
+        "routeSearches": 0,
+        "terrainViewBuilds": 1,
+        "terrainViewHits": 731,
+        "tradeUs": 0,
+        "worldRenders": 731
+      },
+      "elapsedMs": 12000.29999999702,
+      "end": {
+        "activeModelUs": 8412408,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 28673,
+        "cachedFieldBytes": 7974720,
+        "cachedFields": 71,
+        "cameraGesture": false,
+        "clock": 2081.899999998808,
+        "coveredRenders": 0,
+        "discardedPlans": 6,
+        "expansions": 99720,
+        "fieldsBuilt": 624,
+        "fireSitesVisited": 9,
+        "hazardTicks": 38,
+        "hazardUsLast": 0,
+        "hazardUsMax": 2101,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 30440,
+        "navigationRevision": 65,
+        "planned": 6318,
+        "planningBacklog": 2,
+        "population": 56,
+        "regionalSchedulingUs": 75021,
+        "routeSearches": 31421,
+        "terrainViewBuilds": 17,
+        "terrainViewHits": 30566,
+        "terrainViewPixelBytes": 4356352,
+        "towns": 1,
+        "tradeUs": 164989,
+        "worldRenders": 30872
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 720,
+        "max": 33.20000000006985,
+        "mean": 16.690000000000065,
+        "p50": 16.699999999953434,
+        "p95": 16.79999999993015
+      },
+      "framesOver33ms": 0,
+      "framesOver50ms": 0,
+      "heapBytes": {
+        "decreases": 11,
+        "end": 139355649,
+        "max": 143928373,
+        "min": 113124485,
+        "start": 133610770
+      },
+      "hidden": 0,
+      "label": "final-paired-8-home-paused",
+      "longTaskEvents": [],
+      "longTaskMs": {
+        "count": 0
+      },
+      "longTaskTotalMs": 0,
+      "maxBacklog": 2,
+      "metadata": {
+        "clock": 2081.899999998808,
+        "height": 78,
+        "population": 56,
+        "speed": 0,
+        "towns": 1,
+        "villages": 8,
+        "visitedVillages": 1,
+        "width": 120
+      },
+      "metricEvents": [
+        {
+          "clock": 2081.899999998808,
+          "elapsedMs": 9.600000001490116,
+          "modelCalls": 29677,
+          "terrainViewBuilds": 17
+        }
+      ],
+      "metricsBridgeMs": {
+        "count": 47,
+        "max": 0.20000000298023224,
+        "mean": 0.07021276636960659,
+        "p50": 0.10000000149011612,
+        "p95": 0.10000000149011612
+      },
+      "modelUs": {
+        "count": 779,
+        "max": 200,
+        "mean": 14.89602053915276,
+        "p50": 0,
+        "p95": 100
+      },
+      "presentationUs": {
+        "count": 779,
+        "max": 1400,
+        "mean": 296.6919127086008,
+        "p50": 300,
+        "p95": 500
+      },
+      "saveBridgeMs": {
+        "count": 0
+      },
+      "saveCharacters": [],
+      "semanticsMutationRecords": 0,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true
+    },
+    {
+      "advancedSeconds": 48.300000000175714,
+      "delta": {
+        "activeModelUs": 437216,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 2898,
+        "coveredRenders": 0,
+        "discardedPlans": 5,
+        "expansions": 14112,
+        "fieldsBuilt": 96,
+        "hazardTicks": 0,
+        "modelCalls": 764,
+        "planned": 1040,
+        "regionalSchedulingUs": 899,
+        "routeSearches": 3076,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 718,
+        "tradeUs": 8297,
+        "worldRenders": 718
+      },
+      "elapsedMs": 12000.29999999702,
+      "end": {
+        "activeModelUs": 8851623,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 31571,
+        "cachedFieldBytes": 10670400,
+        "cachedFields": 95,
+        "cameraGesture": false,
+        "clock": 2130.549999998985,
+        "coveredRenders": 0,
+        "discardedPlans": 11,
+        "expansions": 113832,
+        "fieldsBuilt": 720,
+        "fireSitesVisited": 9,
+        "hazardTicks": 38,
+        "hazardUsLast": 0,
+        "hazardUsMax": 2101,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 32601,
+        "navigationRevision": 66,
+        "planned": 7374,
+        "planningBacklog": 0,
+        "population": 56,
+        "regionalSchedulingUs": 76020,
+        "routeSearches": 34497,
+        "terrainViewBuilds": 17,
+        "terrainViewHits": 32596,
+        "terrainViewPixelBytes": 4356352,
+        "towns": 1,
+        "tradeUs": 173387,
+        "worldRenders": 32902
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 713,
+        "max": 50.09999999997672,
+        "mean": 16.830575035063212,
+        "p50": 16.699999999953434,
+        "p95": 16.79999999993015
+      },
+      "framesOver33ms": 3,
+      "framesOver50ms": 1,
+      "heapBytes": {
+        "decreases": 11,
+        "end": 212966197,
+        "max": 219020077,
+        "min": 163420201,
+        "start": 163420201
+      },
+      "hidden": 0,
+      "label": "final-8-home-4x",
+      "longTaskEvents": [
+        {
+          "durationMs": 53,
+          "elapsedMs": 2776.6999999955297
+        },
+        {
+          "durationMs": 58,
+          "elapsedMs": 5774.60000000149
+        },
+        {
+          "durationMs": 61,
+          "elapsedMs": 8774.60000000149
+        }
+      ],
+      "longTaskMs": {
+        "count": 3,
+        "max": 61,
+        "mean": 57.333333333333336,
+        "p50": 58,
+        "p95": 61
+      },
+      "longTaskTotalMs": 172,
+      "maxBacklog": 5,
+      "metadata": {
+        "clock": 2081.9499999988084,
+        "height": 78,
+        "population": 56,
+        "speed": 4,
+        "towns": 1,
+        "villages": 8,
+        "visitedVillages": 1,
+        "width": 120
+      },
+      "metricEvents": [],
+      "metricsBridgeMs": {
+        "count": 46,
+        "max": 0.20000000298023224,
+        "mean": 0.047826087021309395,
+        "p50": 0,
+        "p95": 0.10000000149011612
+      },
+      "modelUs": {
+        "count": 764,
+        "max": 9300,
+        "mean": 592.5445026178011,
+        "p50": 500,
+        "p95": 1300
+      },
+      "presentationUs": {
+        "count": 764,
+        "max": 500,
+        "mean": 148.45942408376965,
+        "p50": 101,
+        "p95": 300
+      },
+      "saveBridgeMs": {
+        "count": 4,
+        "max": 9.300000004470348,
+        "mean": 7.875,
+        "p50": 7.699999995529652,
+        "p95": 9.300000004470348
+      },
+      "saveCharacters": [
+        667200,
+        667936,
+        670096,
+        667596
+      ],
+      "semanticsMutationRecords": 288,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true
+    },
+    {
+      "advancedSeconds": 48.80000000017753,
+      "delta": {
+        "activeModelUs": 390568,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 6862,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 0,
+        "fieldsBuilt": 0,
+        "hazardTicks": 0,
+        "modelCalls": 775,
+        "planned": 234,
+        "regionalSchedulingUs": 402,
+        "routeSearches": 7026,
+        "terrainViewBuilds": 1,
+        "terrainViewHits": 722,
+        "tradeUs": 5898,
+        "worldRenders": 726
+      },
+      "elapsedMs": 12010.39999999851,
+      "end": {
+        "activeModelUs": 9242191,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 38433,
+        "cachedFieldBytes": 10670400,
+        "cachedFields": 95,
+        "cameraGesture": false,
+        "clock": 2179.3499999991627,
+        "coveredRenders": 0,
+        "discardedPlans": 11,
+        "expansions": 113832,
+        "fieldsBuilt": 720,
+        "fireSitesVisited": 9,
+        "hazardTicks": 38,
+        "hazardUsLast": 0,
+        "hazardUsMax": 2101,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 33376,
+        "navigationRevision": 66,
+        "planned": 7608,
+        "planningBacklog": 0,
+        "population": 56,
+        "regionalSchedulingUs": 76422,
+        "routeSearches": 41523,
+        "terrainViewBuilds": 18,
+        "terrainViewHits": 33318,
+        "terrainViewPixelBytes": 3588352,
+        "towns": 1,
+        "tradeUs": 179285,
+        "worldRenders": 33628
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 714,
+        "max": 50,
+        "mean": 16.807002801120547,
+        "p50": 16.699999999953434,
+        "p95": 16.79999999993015
+      },
+      "framesOver33ms": 3,
+      "framesOver50ms": 0,
+      "heapBytes": {
+        "decreases": 6,
+        "end": 127901109,
+        "max": 271701346,
+        "min": 96268713,
+        "start": 219515866
+      },
+      "hidden": 0,
+      "label": "final-8-wide-4x",
+      "longTaskEvents": [],
+      "longTaskMs": {
+        "count": 0
+      },
+      "longTaskTotalMs": 0,
+      "maxBacklog": 0,
+      "metadata": {
+        "clock": 2129.7499999989823,
+        "height": 78,
+        "population": 56,
+        "speed": 4,
+        "towns": 1,
+        "villages": 8,
+        "visitedVillages": 1,
+        "width": 120
+      },
+      "metricEvents": [
+        {
+          "clock": 2131.549999998989,
+          "elapsedMs": 45.899999998509884,
+          "modelCalls": 32619,
+          "terrainViewBuilds": 18
+        }
+      ],
+      "metricsBridgeMs": {
+        "count": 47,
+        "max": 0.10000000149011612,
+        "mean": 0.04255319180640769,
+        "p50": 0,
+        "p95": 0.10000000149011612
+      },
+      "modelUs": {
+        "count": 775,
+        "max": 2699,
+        "mean": 516.2180645161291,
+        "p50": 500,
+        "p95": 901
+      },
+      "presentationUs": {
+        "count": 775,
+        "max": 901,
+        "mean": 146.67096774193547,
+        "p50": 101,
+        "p95": 201
+      },
+      "saveBridgeMs": {
+        "count": 4,
+        "max": 9.099999994039536,
+        "mean": 8.175000000745058,
+        "p50": 8.400000005960464,
+        "p95": 9.099999994039536
+      },
+      "saveCharacters": [
+        669235,
+        668052,
+        671055,
+        668927
+      ],
+      "semanticsMutationRecords": 312,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true
+    },
+    {
+      "advancedSeconds": 48.40000000017608,
+      "delta": {
+        "activeModelUs": 376899,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 7313,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 198,
+        "fieldsBuilt": 1,
+        "hazardTicks": 0,
+        "modelCalls": 767,
+        "planned": 236,
+        "regionalSchedulingUs": 299,
+        "routeSearches": 7501,
+        "terrainViewBuilds": 1,
+        "terrainViewHits": 720,
+        "tradeUs": 5705,
+        "worldRenders": 720
+      },
+      "elapsedMs": 12000.39999999851,
+      "end": {
+        "activeModelUs": 10227836,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 51265,
+        "cachedFieldBytes": 10670400,
+        "cachedFields": 95,
+        "cameraGesture": false,
+        "clock": 2322.049999999682,
+        "coveredRenders": 0,
+        "discardedPlans": 14,
+        "expansions": 127746,
+        "fieldsBuilt": 815,
+        "fireSitesVisited": 9,
+        "hazardTicks": 38,
+        "hazardUsLast": 0,
+        "hazardUsMax": 2101,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 35639,
+        "navigationRevision": 67,
+        "planned": 9729,
+        "planningBacklog": 0,
+        "population": 56,
+        "regionalSchedulingUs": 78219,
+        "routeSearches": 55261,
+        "terrainViewBuilds": 19,
+        "terrainViewHits": 35444,
+        "terrainViewPixelBytes": 4356352,
+        "towns": 1,
+        "tradeUs": 198580,
+        "worldRenders": 35754
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 717,
+        "max": 33.40000000002328,
+        "mean": 16.759972105997242,
+        "p50": 16.699999999953434,
+        "p95": 16.70000000006985
+      },
+      "framesOver33ms": 2,
+      "framesOver50ms": 0,
+      "heapBytes": {
+        "decreases": 10,
+        "end": 104419379,
+        "max": 221444574,
+        "min": 76826723,
+        "start": 200119498
+      },
+      "hidden": 0,
+      "label": "8-home-save-correlation-4x",
+      "longTaskEvents": [],
+      "longTaskMs": {
+        "count": 0
+      },
+      "longTaskTotalMs": 0,
+      "maxBacklog": 0,
+      "metadata": {
+        "clock": 2273.749999999506,
+        "height": 78,
+        "population": 56,
+        "speed": 4,
+        "towns": 1,
+        "villages": 8,
+        "visitedVillages": 1,
+        "width": 120
+      },
+      "metricEvents": [
+        {
+          "clock": 2274.6499999995094,
+          "elapsedMs": 56.599999994039536,
+          "modelCalls": 34887,
+          "terrainViewBuilds": 19
+        }
+      ],
+      "metricsBridgeMs": {
+        "count": 46,
+        "max": 0.19999999552965164,
+        "mean": 0.04347826070759608,
+        "p50": 0,
+        "p95": 0.10000000149011612
+      },
+      "modelUs": {
+        "count": 767,
+        "max": 2300,
+        "mean": 506.2555410691004,
+        "p50": 500,
+        "p95": 1000
+      },
+      "presentationUs": {
+        "count": 767,
+        "max": 301,
+        "mean": 123.97653194263364,
+        "p50": 100,
+        "p95": 201
+      },
+      "saveBridgeMs": {
+        "count": 4,
+        "max": 8,
+        "mean": 7.300000000745058,
+        "p50": 7.600000001490116,
+        "p95": 8
+      },
+      "saveCharacters": [
+        668837,
+        670925,
+        671141,
+        668509
+      ],
+      "saveEvents": [
+        {
+          "characters": 668837,
+          "elapsedMs": 2842.0999999940395,
+          "ms": 7.200000002980232
+        },
+        {
+          "characters": 670925,
+          "elapsedMs": 5838.39999999851,
+          "ms": 6.399999998509884
+        },
+        {
+          "characters": 671141,
+          "elapsedMs": 8838.29999999702,
+          "ms": 7.600000001490116
+        },
+        {
+          "characters": 668509,
+          "elapsedMs": 11837.79999999702,
+          "ms": 8
+        }
+      ],
+      "semanticsMutationRecords": 273,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true
+    },
+    {
+      "advancedSeconds": 0,
+      "delta": {
+        "activeModelUs": 0,
+        "backgroundModelUs": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 0,
+        "coveredRenders": 0,
+        "discardedPlans": 0,
+        "expansions": 0,
+        "fieldsBuilt": 0,
+        "hazardTicks": 0,
+        "modelCalls": 788,
+        "planned": 0,
+        "regionalSchedulingUs": 0,
+        "routeSearches": 0,
+        "terrainViewBuilds": 8,
+        "terrainViewHits": 702,
+        "tradeUs": 0,
+        "worldRenders": 718
+      },
+      "elapsedMs": 12002.5,
+      "end": {
+        "activeModelUs": 11134593,
+        "backgroundModelUs": 0,
+        "backgroundPopulation": 0,
+        "cacheEvictions": 0,
+        "cacheHits": 61995,
+        "cachedFieldBytes": 10670400,
+        "cachedFields": 95,
+        "cameraGesture": false,
+        "clock": 2455.350000000167,
+        "coveredRenders": 0,
+        "discardedPlans": 14,
+        "expansions": 127746,
+        "fieldsBuilt": 815,
+        "fireSitesVisited": 9,
+        "hazardTicks": 38,
+        "hazardUsLast": 0,
+        "hazardUsMax": 2101,
+        "incidentActors": 0,
+        "interiorVisible": false,
+        "modelCalls": 39687,
+        "navigationRevision": 67,
+        "planned": 11814,
+        "planningBacklog": 0,
+        "population": 56,
+        "regionalSchedulingUs": 80216,
+        "routeSearches": 66766,
+        "terrainViewBuilds": 27,
+        "terrainViewHits": 39209,
+        "terrainViewPixelBytes": 4356352,
+        "towns": 1,
+        "tradeUs": 215292,
+        "worldRenders": 39535
+      },
+      "focusLost": 0,
+      "frameMs": {
+        "count": 720,
+        "max": 16.800000000046566,
+        "mean": 16.66694444444438,
+        "p50": 16.699999999953434,
+        "p95": 16.79999999993015
+      },
+      "framesOver33ms": 0,
+      "framesOver50ms": 0,
+      "heapBytes": {
+        "decreases": 9,
+        "end": 194353302,
+        "max": 213962326,
+        "min": 181380235,
+        "start": 202796254
+      },
+      "hidden": 0,
+      "label": "8-keyboard-pan-paused",
+      "longTaskEvents": [],
+      "longTaskMs": {
+        "count": 0
+      },
+      "longTaskTotalMs": 0,
+      "maxBacklog": 0,
+      "metadata": {
+        "clock": 2455.350000000167,
+        "height": 78,
+        "population": 56,
+        "speed": 0,
+        "towns": 1,
+        "villages": 8,
+        "visitedVillages": 1,
+        "width": 120
+      },
+      "metricEvents": [
+        {
+          "clock": 2455.350000000167,
+          "elapsedMs": 915.7999999970198,
+          "modelCalls": 38967,
+          "terrainViewBuilds": 20
+        },
+        {
+          "clock": 2455.350000000167,
+          "elapsedMs": 1949.1000000014901,
+          "modelCalls": 39036,
+          "terrainViewBuilds": 21
+        },
+        {
+          "clock": 2455.350000000167,
+          "elapsedMs": 2999.10000000149,
+          "modelCalls": 39106,
+          "terrainViewBuilds": 22
+        },
+        {
+          "clock": 2455.350000000167,
+          "elapsedMs": 3782.5,
+          "modelCalls": 39159,
+          "terrainViewBuilds": 23
+        },
+        {
+          "clock": 2455.350000000167,
+          "elapsedMs": 4832.5,
+          "modelCalls": 39229,
+          "terrainViewBuilds": 24
+        },
+        {
+          "clock": 2455.350000000167,
+          "elapsedMs": 5866.19999999553,
+          "modelCalls": 39298,
+          "terrainViewBuilds": 25
+        },
+        {
+          "clock": 2455.350000000167,
+          "elapsedMs": 6665.79999999702,
+          "modelCalls": 39352,
+          "terrainViewBuilds": 26
+        },
+        {
+          "clock": 2455.350000000167,
+          "elapsedMs": 7716,
+          "modelCalls": 39422,
+          "terrainViewBuilds": 27
+        }
+      ],
+      "metricsBridgeMs": {
+        "count": 46,
+        "max": 0.19999999552965164,
+        "mean": 0.05434782624892567,
+        "p50": 0.09999999403953552,
+        "p95": 0.10000000149011612
+      },
+      "modelUs": {
+        "count": 788,
+        "max": 101,
+        "mean": 9.642131979695431,
+        "p50": 0,
+        "p95": 100
+      },
+      "presentationUs": {
+        "count": 788,
+        "max": 799,
+        "mean": 213.18654822335026,
+        "p50": 200,
+        "p95": 400
+      },
+      "saveBridgeMs": {
+        "count": 0
+      },
+      "saveCharacters": [],
+      "saveEvents": [],
+      "semanticsMutationRecords": 0,
+      "timingWindowTruncated": false,
+      "valid": true,
+      "viewport": {
+        "dpr": 1,
+        "height": 950,
+        "width": 1058
+      },
+      "t3VisibleAtStart": true,
+      "t3VisibleAtEnd": true,
+      "keyboardPresses": 24
+    }
+  ],
+  "longAnimationFrameProbe": {
+    "label": "paired-8-wide-paused-A",
+    "events": [
+      {
+        "blocking": 5.9,
+        "duration": 56,
+        "layoutStart": 493030.30000000447,
+        "renderStart": 492974.5,
+        "scripts": [
+          {
+            "duration": 55.80000000447035,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 492974.3999999985
+      },
+      {
+        "blocking": 2.6,
+        "duration": 52.69999999552965,
+        "layoutStart": 493220.8999999985,
+        "renderStart": 493173.200000003,
+        "scripts": [
+          {
+            "duration": 47.600000001490116,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 493168.200000003
+      },
+      {
+        "blocking": 6.6,
+        "duration": 59,
+        "layoutStart": 493315.8999999985,
+        "renderStart": 493259.3999999985,
+        "scripts": [
+          {
+            "duration": 56.5,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 493256.8999999985
+      },
+      {
+        "blocking": 0,
+        "duration": 65.09999999403954,
+        "layoutStart": 493381.30000000447,
+        "renderStart": 493363.200000003,
+        "scripts": [
+          {
+            "duration": 17.899999998509884,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 493316.30000000447
+      },
+      {
+        "blocking": 41.7,
+        "duration": 92.10000000149012,
+        "layoutStart": 493590.700000003,
+        "renderStart": 493499.200000003,
+        "scripts": [
+          {
+            "duration": 91.39999999850988,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 493498.6000000015
+      },
+      {
+        "blocking": 18.9,
+        "duration": 69.19999999552965,
+        "layoutStart": 494108.3999999985,
+        "renderStart": 494039.6000000015,
+        "scripts": [
+          {
+            "duration": 68.79999999701977,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 494039.30000000447
+      },
+      {
+        "blocking": 4.3,
+        "duration": 54.5,
+        "layoutStart": 494353.5,
+        "renderStart": 494299.200000003,
+        "scripts": [
+          {
+            "duration": 54.099999994039536,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 494299.1000000015
+      },
+      {
+        "blocking": 121.7,
+        "duration": 171.79999999701977,
+        "layoutStart": 494525.5,
+        "renderStart": 494353.8999999985,
+        "scripts": [
+          {
+            "duration": 171.60000000149012,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 494353.80000000447
+      },
+      {
+        "blocking": 8.2,
+        "duration": 68.70000000298023,
+        "layoutStart": 494964.200000003,
+        "renderStart": 494906.3999999985,
+        "scripts": [
+          {
+            "duration": 57.70000000298023,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 494895.6000000015
+      },
+      {
+        "blocking": 4,
+        "duration": 56.399999998509884,
+        "layoutStart": 495224.6000000015,
+        "renderStart": 495170.6000000015,
+        "scripts": [
+          {
+            "duration": 53.899999998509884,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 495168.30000000447
+      },
+      {
+        "blocking": 0,
+        "duration": 50.100000001490116,
+        "layoutStart": 495476.3999999985,
+        "renderStart": 495426.5,
+        "scripts": [
+          {
+            "duration": 49.899999998509884,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 495426.3999999985
+      },
+      {
+        "blocking": 13.8,
+        "duration": 68.10000000149012,
+        "layoutStart": 495748.700000003,
+        "renderStart": 495684.8999999985,
+        "scripts": [
+          {
+            "duration": 63.600000001490116,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 495680.700000003
+      },
+      {
+        "blocking": 6.8,
+        "duration": 56.79999999701977,
+        "layoutStart": 496791,
+        "renderStart": 496734.3999999985,
+        "scripts": [
+          {
+            "duration": 56.600000001490116,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 496734.30000000447
+      },
+      {
+        "blocking": 0,
+        "duration": 55.100000001490116,
+        "layoutStart": 497062,
+        "renderStart": 497015.3999999985,
+        "scripts": [
+          {
+            "duration": 46.600000001490116,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 497007.1000000015
+      },
+      {
+        "blocking": 0,
+        "duration": 53.20000000298023,
+        "layoutStart": 497845.6000000015,
+        "renderStart": 497796,
+        "scripts": [
+          {
+            "duration": 49.5,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 497792.6000000015
+      },
+      {
+        "blocking": 4.4,
+        "duration": 54.5,
+        "layoutStart": 498089.8999999985,
+        "renderStart": 498035.5,
+        "scripts": [
+          {
+            "duration": 54.30000000447035,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 498035.5
+      },
+      {
+        "blocking": 6.4,
+        "duration": 56.5,
+        "layoutStart": 498339.200000003,
+        "renderStart": 498282.8999999985,
+        "scripts": [
+          {
+            "duration": 56.20000000298023,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 498282.80000000447
+      },
+      {
+        "blocking": 2.6,
+        "duration": 56.30000000447035,
+        "layoutStart": 498854.700000003,
+        "renderStart": 498802.200000003,
+        "scripts": [
+          {
+            "duration": 52.29999999701977,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 498798.5
+      },
+      {
+        "blocking": 5.4,
+        "duration": 57.29999999701977,
+        "layoutStart": 499134.80000000447,
+        "renderStart": 499079.5,
+        "scripts": [
+          {
+            "duration": 55.100000001490116,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 499077.6000000015
+      },
+      {
+        "blocking": 11.1,
+        "duration": 61.5,
+        "layoutStart": 499395.30000000447,
+        "renderStart": 499334.3999999985,
+        "scripts": [
+          {
+            "duration": 60.900000005960464,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 499334
+      },
+      {
+        "blocking": 5.3,
+        "duration": 55.399999998509884,
+        "layoutStart": 499660.700000003,
+        "renderStart": 499605.5,
+        "scripts": [
+          {
+            "duration": 55.20000000298023,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 499605.5
+      },
+      {
+        "blocking": 5,
+        "duration": 55,
+        "layoutStart": 499924.80000000447,
+        "renderStart": 499869.8999999985,
+        "scripts": [
+          {
+            "duration": 54.80000000447035,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 499869.8999999985
+      },
+      {
+        "blocking": 9.7,
+        "duration": 59.80000000447035,
+        "layoutStart": 500446.700000003,
+        "renderStart": 500387.1000000015,
+        "scripts": [
+          {
+            "duration": 59.5,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 500387
+      },
+      {
+        "blocking": 5.6,
+        "duration": 55.69999999552965,
+        "layoutStart": 500976.80000000447,
+        "renderStart": 500921.3999999985,
+        "scripts": [
+          {
+            "duration": 55.30000000447035,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 500921.30000000447
+      },
+      {
+        "blocking": 3.2,
+        "duration": 53.30000000447035,
+        "layoutStart": 501236.700000003,
+        "renderStart": 501183.6000000015,
+        "scripts": [
+          {
+            "duration": 53,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 501183.3999999985
+      },
+      {
+        "blocking": 8.2,
+        "duration": 62.30000000447035,
+        "layoutStart": 501777.700000003,
+        "renderStart": 501719.6000000015,
+        "scripts": [
+          {
+            "duration": 57.79999999701977,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 501715.5
+      },
+      {
+        "blocking": 12,
+        "duration": 66.10000000149012,
+        "layoutStart": 502073.1000000015,
+        "renderStart": 502011.30000000447,
+        "scripts": [
+          {
+            "duration": 61.599999994039536,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 502007.200000003
+      },
+      {
+        "blocking": 14.7,
+        "duration": 64.89999999850988,
+        "layoutStart": 502355,
+        "renderStart": 502290.3999999985,
+        "scripts": [
+          {
+            "duration": 64.60000000149012,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 502290.30000000447
+      },
+      {
+        "blocking": 3.5,
+        "duration": 53.600000001490116,
+        "layoutStart": 502602.3999999985,
+        "renderStart": 502549,
+        "scripts": [
+          {
+            "duration": 53.20000000298023,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 502548.8999999985
+      },
+      {
+        "blocking": 2.9,
+        "duration": 53,
+        "layoutStart": 504402,
+        "renderStart": 504349.200000003,
+        "scripts": [
+          {
+            "duration": 52.69999999552965,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 504349.200000003
+      },
+      {
+        "blocking": 0,
+        "duration": 50.099999994039536,
+        "layoutStart": 504658.80000000447,
+        "renderStart": 504609.1000000015,
+        "scripts": [
+          {
+            "duration": 49.70000000298023,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 504608.80000000447
+      },
+      {
+        "blocking": 0.8,
+        "duration": 50.899999998509884,
+        "layoutStart": 504919.700000003,
+        "renderStart": 504869,
+        "scripts": [
+          {
+            "duration": 50.600000001490116,
+            "invoker": "FrameRequestCallback",
+            "name": "",
+            "position": 193154,
+            "type": "user-callback",
+            "url": "http://127.0.0.1:37612/roag/settlement/main.dart.js"
+          }
+        ],
+        "start": 504869
+      }
+    ]
+  },
+  "hostVmstatSummaries": {
+    "host-5-1x": {
+      "samples": 21,
+      "swapInKiBpsMax": 3768,
+      "swapOutKiBpsMax": 0,
+      "swapInKiBpsMean": 403.42857142857144,
+      "swapOutKiBpsMean": 0.0,
+      "swapUsedKiBMax": 4800900,
+      "cpuIdlePctMin": 68
+    },
+    "host-5-4x": {
+      "samples": 21,
+      "swapInKiBpsMax": 116,
+      "swapOutKiBpsMax": 32,
+      "swapInKiBpsMean": 21.523809523809526,
+      "swapOutKiBpsMean": 1.5238095238095237,
+      "swapUsedKiBMax": 4788896,
+      "cpuIdlePctMin": 37
+    },
+    "host-5-paused": {
+      "samples": 21,
+      "swapInKiBpsMax": 20576,
+      "swapOutKiBpsMax": 92,
+      "swapInKiBpsMean": 1350.2857142857142,
+      "swapOutKiBpsMean": 6.857142857142857,
+      "swapUsedKiBMax": 4831576,
+      "cpuIdlePctMin": 79
+    },
+    "host-final-paired": {
+      "samples": 27,
+      "swapInKiBpsMax": 39116,
+      "swapOutKiBpsMax": 0,
+      "swapInKiBpsMean": 2017.9259259259259,
+      "swapOutKiBpsMean": 0.0,
+      "swapUsedKiBMax": 7760724,
+      "cpuIdlePctMin": 55
+    },
+    "host-unlock-6-to-7": {
+      "samples": 13,
+      "swapInKiBpsMax": 2648,
+      "swapOutKiBpsMax": 88,
+      "swapInKiBpsMean": 229.53846153846155,
+      "swapOutKiBpsMean": 6.769230769230769,
+      "swapUsedKiBMax": 4893328,
+      "cpuIdlePctMin": 33
+    },
+    "host-unlock-7-to-8": {
+      "samples": 13,
+      "swapInKiBpsMax": 376636,
+      "swapOutKiBpsMax": 163244,
+      "swapInKiBpsMean": 48572.61538461538,
+      "swapOutKiBpsMean": 32087.384615384617,
+      "swapUsedKiBMax": 13206744,
+      "cpuIdlePctMin": 1
+    },
+    "host-visible-5-1x": {
+      "samples": 21,
+      "swapInKiBpsMax": 1388,
+      "swapOutKiBpsMax": 14200,
+      "swapInKiBpsMean": 143.04761904761904,
+      "swapOutKiBpsMean": 1080.5714285714287,
+      "swapUsedKiBMax": 4654276,
+      "cpuIdlePctMin": 22
+    },
+    "host-visible-5-paused": {
+      "samples": 21,
+      "swapInKiBpsMax": 2212,
+      "swapOutKiBpsMax": 4008,
+      "swapInKiBpsMean": 219.61904761904762,
+      "swapOutKiBpsMean": 202.0952380952381,
+      "swapUsedKiBMax": 4624668,
+      "cpuIdlePctMin": 79
+    }
+  }
+}

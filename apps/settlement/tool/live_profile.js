@@ -35,7 +35,7 @@
       platform.save = function (text) {
         const at = performance.now();
         try { return save.call(this, text); }
-        finally { saves.push({ms: performance.now() - at, characters: text.length}); }
+        finally { saves.push({elapsedMs: at - startedAt, ms: performance.now() - at, characters: text.length}); }
       };
       platform.reportMetrics = function (text) {
         const at = performance.now();
@@ -102,6 +102,7 @@
         presentationUs: stats(calls ? end.presentationMicros.slice(-calls) : []),
         timingWindowTruncated: calls > end.modelMicros.length,
         saveBridgeMs: stats(saves.map(s => s.ms)), saveCharacters: saves.map(s => s.characters),
+        saveEvents: saves,
         metricsBridgeMs: stats(reports), semanticsMutationRecords: mutations,
         heapBytes: heaps.length ? {start: heaps[0], end: heaps.at(-1), min: Math.min(...heaps), max: Math.max(...heaps),
           decreases: heaps.slice(1).filter((x, i) => x < heaps[i]).length} : null,

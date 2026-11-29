@@ -5,6 +5,22 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
+Live played-world profiling is complete for this diagnostic pass; no gameplay
+optimization was authorized/applied during it. See LIVE_VILLAGE_PROFILE.md and
+evidence/live-village-profile.json. T3 internal browser, normal ff466fc5 binary,
+Survival, private incognito copy: five→eight populated local villages in ONE
+expanded town, 38→56 residents, 72×78→120×78. Confirmed-visible 4× runs can sustain
+~60 fps even at eight villages; expansion/season/other intermittent stalls were
+recorded. Heavy whole-host swapping and hidden-preview throttling confounded
+slower readings; the same paused eight-village world later returned to ~60 fps.
+Do not infer resident LOD is necessary from these readings. Current counters do
+not isolate complete save encoding, Flutter UI/paint, GPU or GC costs. First
+candidate: measure full autosave serialization/consistency work and scene rebuilds;
+snapshot()/persist() encode twice. No separately founded background-town scaling
+or Creative test was added in this live pass. Original default-profile save was
+compared exactly against its paused checkpoint after the isolated progression.
+The local-only helper tool/live_profile.js records timings/counts, never raw saves.
+
 Loading-screen visual follow-up is complete: full-opacity game sprite masks
 (grass/oak/boulder/water/dirt) fill each patch at native integer 2× scale; the
 illustration disclaimer is removed. Desktop/phone, progress, reduced motion and
