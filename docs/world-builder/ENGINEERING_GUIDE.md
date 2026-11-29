@@ -225,6 +225,14 @@ remain separate, so Undo does not repeat exploration or conservation rewards.
 Craft orders reserve actual supplies once and advance through existing productive
 work callbacks. No additional population or per-sprite simulation engine is added.
 
+TerrainViewCache is derived presentation only: one nearest-neighbour viewport
+raster, capped at 32 MiB of retained pixels. Held pointer pans use the original
+terrain renderer; pointer release/cancel restores normal caching. Opaque room
+entry releases the raster while simulation continues when resumed. Source/origin/
+coverage and scale checks select cache reuse or the original path. No cache or
+gesture field is checkpointed. The final release verification distinguishes normal
+CPU timings, lightweight counters and sampled diagnostics; see ROUND_8_PERFORMANCE.
+
 ## Assets and presentation
 
 The original catalogue, audit inventory, source sheets and attribution live under

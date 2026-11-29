@@ -5,84 +5,84 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
-Round 8 content is **complete: 94/94 unique sources across all six authorised
-feature groups**, 718 accepted selections total. Atomic local commits cover real
-supplied crafts, ruin conservation, boundaries/gates and three inhabited procedural
-environments. The count is the earlier 88 plus six new bodies, not two disjoint
-88/94-ID sets. All **553 tests**, clean analysis/formatting, 694 native atlas crops,
-nine storage checks and assets/source audits pass. All **36 old plus 28 new complete
-replay checkpoints** match byte-for-byte. All **14 final-release content browser
-flows pass in Survival/Creative**, including work, ferry deliveries, stable native
-identities, exact reloads and new-world loading. Final screenshots were reviewed.
-See ROUND_8_CONTENT.md. No private player save/profile was used.
+Round 8 is **complete: 94/94 unique approved sources across all six authorised
+feature groups**, 718 accepted selections total. Working Frontiers, Regional Craft
+Commissions, Layered Ruins and Remembrance, Sunlands/oasis peoples, Emberlands/ash
+peoples and Tidal Isles/coastal peoples are implemented through existing real work,
+stock, travel, histories and deterministic generation. The manifest scope is the
+earlier 88 plus six bodies; the proposal lists overlap, so it is not 176/182 unique
+crops. No unselected 82-crop list was invented. round-08-plan.json has zero pending.
 
-Final normal Sudo-disabled release is frozen at `apps/settlement/build/round8-final`:
-`6fbcc94951f0344c901515c73ade0cb4344bf00aaeab78f8e22dab81332bd182`.
-Pre-optimisation same-content control: `build/round8-frontiers`, SHA 9ae728ca1de650723469b106ef5a266992a9e958f66702b4e7cbcd34399264c8.
-Original pre-content control remains `/var/tmp/roag-round8/before-release`.
-All 982 prior source-frame records and every old actor-atlas pixel row are intact.
-The six native bodies append after all old work poses. The 13 protected README/
-prior accepted-export hashes match. Site 13 stays the harbour; new sites are 14–16.
+**Final normal Sudo-disabled release:** `apps/settlement/build/round8-complete` and
+`build/site/settlement`, runtime source 53836065:
+`ff466fc5f2fcc9d805249a3dff465a35c8b143aeb8d12d1b58c6f84ce0ab45d7`.
+All **553 Settlement tests**, clean analysis/formatting, deterministic assets,
+**694 native atlas crops**, **nine storage checks**, source audit, normal packaging,
+**36 old plus 28 new byte-identical complete replay checkpoints**, and **14 final
+binary browser workflows in Survival/Creative** pass. Final native flows wait for
+portrait PNGs and render frames, and check console exceptions. Eight additional
+loaded-native visual checks pass on f35; final ready screenshots were reviewed.
+An early portrait screenshot preceded readiness; ready header/room images display
+correctly. No persistent image error was found.
 
-**Active final acceptance · runtime frozen at 53836065.** The 6fb viewport
-candidate built 13 rasters during one held pan. Follow-up f35b859d suppresses held
-builds and frees the raster in rooms; all 553 tests, 64 complete replays and 14 UI
-flows pass on f35. Its controlled held build count is zero, but pan means remain
-mixed, so the final source uses **the original terrain renderer throughout a
-held camera gesture** (no cached sampling either). Main pointer start/end/cancel
-sets transient game.cameraGesture. New raster/gesture fields are absent from saves.
-No further production changes are planned unless correctness verification fails.
+Preservation checks pass: **986 prior individual PNG files unchanged**, all **982
+prior source-frame records unchanged**, every prior actor-atlas pixel row and
+rectangle retained, plus six README and seven earlier accepted-export hashes.
+Six bodies append after every old actor/work-pose row. Whole atlas PNG hashes
+change intentionally. Site 13 remains the offshore harbour; new sites are 14–16.
+Existing worlds retain concrete terrain, pending choices and identities; new
+frontier offers require explicit opt-in for old saves. New UI worlds opt in.
 
-The final normal build is **build/round8-complete**. Its source analysis, full
-553-test suite, formatting, assets/694 atlas crops/nine storage checks, source
-audit and **all 64 byte-identical replays pass**. Packaging passes. Do not yet
-claim final acceptance: UI/performance stages are active. Source/test/package
-coordinator: /var/tmp/roag-round8/complete-verify.py, PID file complete-verify.pid
-(3016191), complete-checks.exit=0. Browser/performance coordinator:
-complete-browser-verify.py, PID file complete-browser-verify.pid (3019815). It
-runs all 14 UI flows in two independent browser groups, joins both, then times
-long fixed-CPU full regional Creative/local Survival pairs and a 96-resident pair
-**serially**. Assertions require zero held-pan builds AND cache hits, released
-pointer state, zero room terrain pixels/world renders, real interior/background
-clock advancement, construction/reload and ordinary creation. Inspect logs/PIDs
-and exit files before retrying; never run owned heavy work/other browsers during
-its performance phases. Preserve every earlier frozen executable and input.
+The measured optimisation retains one nearest-neighbour terrain viewport raster,
+with a **32 MiB retained-pixel cap** and original-renderer fallback. A held pointer
+pan uses the original renderer throughout; cache builds AND cache hits are zero
+in both final macro probes. Ending/cancelling the gesture restores normal policy.
+Entering an opaque room releases the derived raster; room cache pixels/world
+renders are zero while explicit Resume still advances all founded-town clocks.
+Pixels pass source/origin/alpha/fractional-pan/integer zoom-transition/budget checks.
+No actor cap, simulation skipping, background-town suspension, reduced sprite
+scale or saved-state field was introduced.
 
-Eight extra native portrait visual checks pass on f35 with no console/page/asset
-errors (gesture-native-visual). An early screenshot lacked its lazily loaded
-portrait; waiting for its PNG response and three render frames shows the native
-resident in header and room. The native harness now waits for that readiness and
-also checks console exceptions in full flows. A 30s **identical paused room**
-probe passes with complete authoritative input unchanged and zero world renders;
-mean 109.09→99.77 ms, p95 166.6→133.3 ms (9ae→f35). Full-workflow room stages
-advance different simulation amounts first, so are not equal-state rendering
-benchmarks. No general room gain is established. Those visual/probe jobs stopped.
+Final **30-second matched CPU CanvasKit samples with affinity 0–3** compare 9ae728ca
+same-content control against ff466fc5. Mean running frame time: local Survival
+65.82→60.92 ms (**−7.5%**), regional Creative 72.72→59.19 ms (**−18.6%**), generated
+Sunlands with **96 actual residents** 116.02→81.43 ms (**−29.8%**). Legacy full flows
+use lightweight counters; stress has no diagnostics. All fixtures/hashes match.
+Pan/construction/room timings remain mixed: local paused-room mean regresses
+87.96→117.64 ms and regional pan p95 66.8→83.2 ms. No general room, pan, hardware
+GPU, whole-game FPS, memory or human-balance gain is claimed. A separate identical
+paused-room checkpoint on f35 stays byte-identical/clock-still and measures
+109.09→99.77 ms; whole-flow room stages advance different simulation amounts first.
+The cause of their variation remains unverified. Software rendering remains costly.
 
-Earlier measured candidates remain evidence, not final-build measurements:
-6fb primary eight world pairs have lower/flat running p95 but two legacy mean
-regressions; four native Creative means improve 14.5–35.1%, including 96 residents
-77.01→64.28 ms. Two 30s CPU-0–3 repeats improve local Survival 68.72→58.23 ms and
-regional Creative 71.64→57.61 ms; original c0d0136b controls are 67.68/68.41 ms.
-Some pan/interior phases regress. f35 fresh pairs improve running means ~21–23%,
-held builds=0 and room pixels=0, but one pan still regresses; final fallback avoids
-that cached gesture path. Do not relabel 6fb/f35 results with the new final hash.
-The rejected tint-cache source/patch is archived under rejected-tint*; never
-reapply add-tint-cache.py. There is no tint cache in production.
+CPU/heap/GC component traces identify CanvasKit bitmap rasterisation as the main
+measured cost, with small model/navigation/layout/background work in these worlds.
+These component captures are from the intermediate 6fb viewport build, not a fresh
+final heap measurement. Flutter widget-build and Dart snapshot-encoding costs are
+not individually isolated. All earlier positive AND negative measurements retain
+their actual hashes in evidence/round-08-complete.json. The 6fb candidate rebuilt
+13 rasters during a held pan, motivating suppression in f35 and the final complete
+original-renderer gesture path. The per-sprite tint cache was rejected and archived
+under /var/tmp/roag-round8/rejected-tint*; **do not reapply add-tint-cache.py**.
 
-TerrainViewCache keeps one exact nearest-neighbour viewport raster over the native
-source, capped at 32 MiB of retained pixels, with original-renderer fallbacks.
-Strengthened source/origin/alpha/fractional-pan/integer-zoom-transition tests pass.
-All earlier source and actor-atlas preservation checks pass; final recheck remains.
-A generated Sunlands stress fixture contains 96 actual arrived individuals, real
-work and exact reload. Inputs are in content-perf-inputs. All artifacts are under
-/var/tmp/roag-round8. summarize-final.py collects matched hashes/metrics; extend
-its group list for complete-performance/complete-stress when those finish.
-Remaining: finish current checks, review final ready screenshots, consolidate
-honest candidate/final results in ROUND_8_PERFORMANCE, update ROUND_8_CONTENT's
-final build/hash, ROADMAP and this handoff, write durable round-08-complete.json,
-recheck preservation/clean diff and make final atomic commits. Draft report/roadmap
-changes remain uncommitted. No README edits, private-save writes, push/deployment
-or Sudo changes. Hardware GPU and human Survival pacing remain unverified.
+See [ROUND_8_CONTENT.md](ROUND_8_CONTENT.md),
+[ROUND_8_PERFORMANCE.md](ROUND_8_PERFORMANCE.md) and
+[evidence/round-08-complete.json](evidence/round-08-complete.json). The audit has
+784 bound source crops, eight exact-pixel duplicates, 50 matching silhouettes and
+6,273 unbound occupied records. The remaining catalogue is available for selection,
+not an approved implementation backlog. Performance, controls/onboarding, economy
+and sustained human Survival playtesting should precede another automatic content
+pass; other unfinished product intentions below remain design work.
+
+All owned verification browsers/coordinators have stopped. Raw source baselines,
+fixtures, complete checkpoints, hashes, metrics, traces, sampled heaps and screenshots
+remain in /var/tmp/roag-round8. complete-checks.exit and complete-browser-checks.exit
+are zero; earlier failed attempts are documented in the content report. Do not
+repeat the full matrix just to discover status. The intentional final local preview
+is running at **http://127.0.0.1:37612/roag/settlement/**, PID **3104876**, verified
+against the final bundle hash; its log/PID record is final-preview.* in that directory.
+No README edits, private-save/profile access, push/deployment or Sudo changes.
+Hardware GPU, other browser engines, touch and the private player world are unverified.
 
 Round 7: **93/93 approved sprites implemented**, bringing accepted selections to
 624. Local commits: 2b3299d2 approval, 6cba6e1a waterworks (30), f890e0d7 editable

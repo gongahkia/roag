@@ -1,36 +1,50 @@
 # ROAG Settlement · Roadmap and verified status
 
-Status reviewed on 28 November 2026 (Singapore time). Implementation reports and
+Status reviewed on 29 November 2026 (Singapore time). Implementation reports and
 executable repository state determine completion; the owner's handoff determines
 product intent. [PROJECT_VISION.md](PROJECT_VISION.md) holds that intent and
 [ENGINEERING_GUIDE.md](ENGINEERING_GUIDE.md) maps the current code and workflow.
 
 **Current hosting decision:** public Pages was removed at the owner's request on
-22 November 2026; its URL returns 404 and the combined Settlement build/deploy
+22 November 2026; its URL returned 404 in the recorded removal verification and the combined Settlement build/deploy
 workflow is disabled. Continue locally. Do not republish without a new explicit
 request. Historical release verification remains recorded in Goal 12.
 
 ## Current content and performance checkpoint
 
-Round 6 is complete: **93/93 approved crops** (25 biome/river, 34 mine/logistics,
-34 textiles), bringing accepted selections to **531**. All 498 tests and both-mode
-new-content browser flows pass; all sixteen old authoritative checkpoints remain
-byte-identical. Connected mine carts deliver recorded Materials, while Tailor and
-Wardrobe services use actual work, supplies and visits. Native art, identities,
-old saves, accounting/history and local-only hosting are retained.
-[Round 6 scope](ROUND_6_CONTENT.md), [performance evidence](ROUND_6_PERFORMANCE.md).
+Round 8 implements **94/94 unique approved crops** across all six authorised
+groups: Working Frontiers, Regional Craft Commissions, Layered Ruins and Remembrance,
+Sunlands/oasis peoples, Emberlands/ash peoples and Tidal Isles/coastal peoples.
+The scope is the earlier 88 crops plus six new bodies; the two proposal lists
+were overlapping. **718 accepted selections across eight rounds are implemented.**
+All **553 tests**, clean analysis/formatting, 694 native atlas crop checks, nine
+storage checks, **64 byte-identical complete replay checkpoints** and **14
+final-release content browser flows** pass. Visual review covers both modes,
+new environments, native interiors, ferries, boundaries, crafts and conservation.
+[Round 8 scope and acceptance](ROUND_8_CONTENT.md),
+[measured rendering work and limits](ROUND_8_PERFORMANCE.md).
 
-The four-case primary release matrix has similar map p95, but regional Creative
-rooms regress in both the primary pair and reverse-order repeat; the repeat map
-also slows. After heap samples are higher, with no attribution established.
-Performance and human playability remain the next priorities. Hardware rendering,
-other browser engines and the private player save remain unverified.
+A bounded derived terrain viewport cache follows CPU-renderer profiling; native
+source scale, individual simulation, background towns, saves, paid work and
+construction history remain authoritative. The matched release performance report
+distinguishes local villages from founded towns and includes generated native
+worlds and a 96-resident stress fixture. Consult its final matrix before making
+whole-game FPS, memory or throughput claims. Hardware GPU, other browser engines,
+touch, the private player save and human Survival pacing remain unverified.
 
-The post-Round-6 re-audit proposes three further **unapproved** tranches: managed
-soils/waterworks (30 crops), adaptable homes/community rooms (40), and caravans/
-field scholarship (23). The 93 candidates are source-verified and currently unused.
-[Scope, art limits and selection boundaries](NEXT_THREE_CONTENT_TRANCHES_ROUND_7.md).
-This planning work does not supersede the performance/playability priority.
+Rounds 6 and 7 are complete historical checkpoints: 93 crops each, respectively
+531 and 624 accepted selections. Their original proposals are retained as design
+history, not an unimplemented backlog. [Round 6](ROUND_6_CONTENT.md),
+[Round 7](ROUND_7_CONTENT.md), [Round 7 performance](ROUND_7_PERFORMANCE.md).
+Final 30-second CPU-renderer comparisons lower mean running frame time by 7.5%
+(local Survival), 18.6% (two founded towns, Creative) and 29.8% (96 residents).
+Pan/room timings remain mixed, including recorded regressions; there is no general
+FPS/memory or hardware-GPU claim. The final release hash starts ff466fc5; the
+counter probes verify zero cache work during held pans and release the cache in
+rooms. [Complete evidence](evidence/round-08-complete.json).
+The remaining unused catalogue is available for future selection; there is no
+approval to implement every unused crop. Next priorities are measured performance,
+controls/onboarding, balance and sustained human Survival playtesting.
 
 The following Round 5 checkpoint is retained as historical context.
 
@@ -45,16 +59,17 @@ median startup 8.14→5.94 seconds. Frame pacing remains variable; overall simul
 throughput and memory gains are not established. See [Round 5 content](ROUND_5_CONTENT.md)
 and [release performance evidence](ROUND_5_PERFORMANCE.md).
 
-The unused-art re-audit proposes **93 crops across three future tranches**: wild
+The historical post-Round-5 re-audit proposed **93 crops across three tranches**: wild
 regions/biome identity (25), cavern industry/logistics (34), and textiles/household
 life (34). [Scope and selection boundaries](NEXT_THREE_CONTENT_TRANCHES.md).
-These are unapproved candidates. Next priorities remain measured performance,
+Those candidates were subsequently implemented in Round 6. Next priorities remain measured performance,
 controls, onboarding, balance and sustained Survival playtesting. The sections
 below retain the historical first-performance-tranche evidence.
 
 ## Immediate priority · browser performance
 
-The first measured tranche addresses repeated construction-catalogue rebuilding
+The following records the historical first performance tranche; Round 8 results
+and current limits are linked above. That first tranche addresses repeated construction-catalogue rebuilding
 and offscreen expansion-label painting. Six authored normal-release cases cover
 both modes, a four-person starter, two discovered local villages on one expanded
 map, and two separately founded regional towns with freight. In the two-village
@@ -70,7 +85,7 @@ The exact player save, hardware-accelerated browsers and physical display latenc
 remain unverified. Preserve native scale, identities, fixed ticks, deterministic
 outcomes, background work and economic accounting when selecting further changes.
 
-Both accepted sprite shortlists are complete (70/70 and 91/91). The remaining
+All 718 accepted selections across Rounds 1–8 are complete. The remaining
 unused catalogue is available for future selection. The local-only hosting
 decision continues. [Continuation and remaining scope](LOCAL_CODEX_HANDOFF.md).
 

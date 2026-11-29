@@ -103,7 +103,7 @@ const sha = createHash('sha256').update(fs.readFileSync(path.join(process.env.SE
      await pauseWorld();
      assert.equal(town(await state()).colony.generation.preset,'sunlands');await shot('new-world');
    }
-   assert.deepEqual(errors,[]);
+   assert.deepEqual(errors,[]); assert.deepEqual(consoleErrors,[]);
    fs.writeFileSync(path.join(out,`${mode}-${preset}-browser.json`),JSON.stringify({mode,preset,passed:true,sha,canvasBackend:'CanvasKit CPU, GPU disabled',errors},null,2));
    console.log('PASS',mode,preset,'native work and identities');
   } catch (e) {

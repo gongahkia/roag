@@ -134,9 +134,9 @@ Final release acceptance and measured optimisation are recorded below.
 
 All **94/94** unique approved sources are implemented across the six authorised
 feature groups, with **718 accepted selections** across eight rounds. The final
-normal Sudo-disabled release is frozen at `apps/settlement/build/round8-final`:
+normal Sudo-disabled release is frozen at `apps/settlement/build/round8-complete`:
 
-`6fbcc94951f0344c901515c73ade0cb4344bf00aaeab78f8e22dab81332bd182`
+`ff466fc5f2fcc9d805249a3dff465a35c8b143aeb8d12d1b58c6f84ce0ab45d7`
 
 - **553 full tests pass** (baseline 513), plus clean app analysis and formatting
   of all 193 Dart files in lib/test/tool. One new craft test needed indentation
@@ -146,7 +146,7 @@ normal Sudo-disabled release is frozen at `apps/settlement/build/round8-final`:
   500 and 3,000 fixed ticks, including actual supplied work and island journeys.
 - All **694 native atlas crops**, deterministic asset generation and **nine
   storage checks** pass. All 982 prior source-frame records are identical;
-  every old actor-atlas pixel row remains unchanged. Six README and seven prior
+  every old actor-atlas pixel row and all 986 prior individual PNG files remain unchanged. Six README and seven prior
   accepted-export hashes match their baseline. The enlarged actor PNG is
   intentionally different as a whole because six rows of bodies append.
 - All **14 final-release browser workflows** pass in disposable CPU CanvasKit
@@ -154,7 +154,9 @@ normal Sudo-disabled release is frozen at `apps/settlement/build/round8-final`:
   in each of Survival and Creative. They exercise actual work/delivery,
   proposals, furnishing placement/Undo/Redo, gate controls, native identities,
   new-world creation/loading and exact canonical reloads. No page/asset errors
-  are recorded. No private profile or player save was used.
+  are recorded; all eight environment flows also check console exceptions. Native
+  portraits wait for the PNG response and three render frames. An earlier capture
+  preceded image readiness; ready captures display the resident in header and room. No private profile or player save was used.
 - Visual review of final-release screenshots covers native furnishings, the
   conservation checklist/survey, wide-gate state, new-world patchwork, the three
   terrain palettes, native homes/actors, surface work and a ferry at sea. No
@@ -164,8 +166,8 @@ The source audit now reports **784 bound crops**, eight exact-pixel duplicates,
 50 matching silhouettes and **6,273 unbound occupied records**. That remaining
 catalogue is available for selection, not an approved implementation backlog.
 
-The model suite also generates a Sunlands stress fixture through normal paid/free
-construction with **96 actual arrived residents** and 80 additional workplaces;
+A separate model fixture generator builds a Sunlands stress world through normal
+paid/free construction with **96 actual arrived residents** and 80 additional workplaces;
 actual work and canonical reload pass. It is an authored benchmark, not a balanced
 starter world. Matched release measurements and the retained render optimisation
 are recorded in [ROUND_8_PERFORMANCE.md](ROUND_8_PERFORMANCE.md).
@@ -192,3 +194,5 @@ replays and screenshots remain in `/var/tmp/roag-round8`.
 
 Hardware GPU, other browser engines, touch and human pacing/balance are unverified.
 No README edits, private-save writes, push/deployment or Sudo changes were made.
+
+Final machine-readable evidence: [round-08-complete.json](evidence/round-08-complete.json).

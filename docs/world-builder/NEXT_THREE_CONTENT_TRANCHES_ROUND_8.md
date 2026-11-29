@@ -1,5 +1,11 @@
 # After Round 7 · three further proposals
 
+Historical proposal: the owner subsequently approved both the original three
+systems and all three environment concepts. Their combined scope is 94 unique
+crops (the original 88 plus six bodies); all are implemented. Read
+[ROUND_8_CONTENT.md](ROUND_8_CONTENT.md) for current acceptance. The remaining
+text preserves the original audit and proposal, including its then-unbound counts.
+
 **Deferred after owner steering:** the next requested direction is new environments
 and inhabitants. See NEW_ENVIRONMENTS_AND_INHABITANTS.md. Preserve this shortlist
 for possible later use; it is not the recommended next implementation batch.
