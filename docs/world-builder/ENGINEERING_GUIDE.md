@@ -6,10 +6,11 @@ relevant scripts and executable configuration before editing. Do not reset unrel
 work. Historical reports describe their own snapshots; verify the current code.
 
 For the current continuation task, read [LOCAL_CODEX_HANDOFF.md](LOCAL_CODEX_HANDOFF.md).
-Both selected sprite batches are complete. The first small-world performance
-tranche caches construction controls and expansion labels after release-browser
-profiling. Continue from the matched cases, replay evidence and remaining limits
-in [BROWSER_PERFORMANCE.md](BROWSER_PERFORMANCE.md).
+Accepted selections now span eight rounds, including Round 8's 94 unique crops
+across six approved feature groups. Read [ROUND_8_CONTENT.md](ROUND_8_CONTENT.md)
+and [ROUND_8_PERFORMANCE.md](ROUND_8_PERFORMANCE.md) for current implementation,
+release measurements and verification limits. Earlier reports retain their own
+historical counts and performance evidence.
 
 ## Active application and ownership
 
@@ -39,6 +40,11 @@ Paths below are relative to `apps/settlement/`:
 | `lib/interior.dart`, `interior_view.dart`, `vessel_presentation.dart` | Stable house/deck/venue targets, native-cell furnishings and actual venue attendance, shared vessel drawing and hit positions |
 | `lib/local_development.dart`, `frontier.dart`, `frontier_dialog.dart` | Connected improvement gates, seeded parcel encounters, once-only rewards and bounded village growth |
 | `lib/local_village.dart` | Eight seeded local village footprints, stable house/service placement and strict local metadata |
+| `lib/frontier_generation.dart` | Version-six Sunlands, Emberlands and Tidal Isles, viable founding pockets and seeded native communities |
+| `lib/boundary_art.dart`, `frontier_gates.dart` | Native boundary construction and persistent gate controls using the existing traversal graph |
+| `lib/craft_commissions.dart`, `room_layout.dart`, `room_editor.dart` | Seeded craft proposals, supplied workshop orders and owned native furnishings |
+| `lib/ruin_art.dart`, `ruin_conservation.dart`, `ruin_view.dart` | Seeded fragment surveys and accountable Archive conservation |
+| `lib/terrain_view_cache.dart` | Bounded derived terrain viewport raster; fixed simulation and native scene remain authoritative |
 | `lib/housing_appearance.dart` | Cosmetic house palette derived from stable identity without save or RNG changes |
 | `lib/region_map.dart`, `world_creation.dart`, `discovery_dialog.dart` | Existing-style regional, new-world and discovery UI |
 | `lib/browser.dart`, `web/platform.js` | Browser bridge, storage packing/backups, file import/export, lifecycle, metrics and local audio |
@@ -201,6 +207,23 @@ row-major indexing, navigation fields, actor checkpoint validation and canvas
 cache offsets use the same origin. The original arrival point stays fixed.
 Construction history snapshots grow with the same parcel so Undo/Redo keeps land
 purchases forward. Rendering and sleep symbols do not alter simulation state.
+
+Round 8 appends three generation-version-six presets; existing presets keep
+version-five generation. Base-map native villages use frontier metadata version
+four, retaining prior versions. Optional regional `contentVersion: 1` enables the
+new discovery/site pool explicitly; fresh UI worlds opt in, while existing saves
+keep their pending choices and pool until opting in. Sites 14–16 are prepared new
+environments; site 13 remains reserved for the offshore harbour. Individual bodies
+are assigned only at founding/arrival, never from a resident's current job or on
+decoding an existing resident. New actor rows append after every legacy work pose.
+
+Gate records and ruin conservation records are optional, validated saved state.
+Gate closure checks committed traveller routes and physical access; restoring a
+closed gate through construction history leaves it open when a traveller already
+needs that route. Ruin exploration, conservation work and construction history
+remain separate, so Undo does not repeat exploration or conservation rewards.
+Craft orders reserve actual supplies once and advance through existing productive
+work callbacks. No additional population or per-sprite simulation engine is added.
 
 ## Assets and presentation
 
