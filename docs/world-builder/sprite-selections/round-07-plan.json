@@ -1,0 +1,1776 @@
+{
+  "round": 7,
+  "approved": 93,
+  "implemented": 0,
+  "pending": 93,
+  "approval": "Owner approved all 93 candidates on 29 November 2026.",
+  "sprites": [
+    {
+      "id": "urizen-onebit-r06-c002",
+      "name": "Terrain / texture tile R06 C002",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        27,
+        79,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Stepped earth texture 1",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "b508c6486427979eac486fcf1a2743fb628cae5c3db8844a1f9a6207be61cfc6",
+      "contentRole": "surface-variant"
+    },
+    {
+      "id": "urizen-onebit-r06-c003",
+      "name": "Terrain / texture tile R06 C003",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        40,
+        79,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Stepped earth texture 2",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "6e701d23039a4241e82c28a83ff5218427eb15d68817adabf3b358c48b6d696d",
+      "contentRole": "surface-variant"
+    },
+    {
+      "id": "urizen-onebit-r06-c004",
+      "name": "Terrain / texture tile R06 C004",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        53,
+        79,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Stepped earth texture 3",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "b011ae2bd3e4ed242c4a3bcbbbc4a0a2416cf8aa31c359ac31e54b08251628ef",
+      "contentRole": "surface-variant"
+    },
+    {
+      "id": "urizen-onebit-r06-c005",
+      "name": "Terrain / texture tile R06 C005",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        66,
+        79,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Stepped earth texture 4",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "2fec7c64b2ab37d8b69e4782a11da4322a6ab1dd711568464e0e955ce7bde916",
+      "contentRole": "surface-variant"
+    },
+    {
+      "id": "urizen-onebit-r06-c006",
+      "name": "Terrain / texture tile R06 C006",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        79,
+        79,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Speckled soil texture 1",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "0bf920f1412993804c945dc50ebb7e769d36276828cd494990297e96989c43f5",
+      "contentRole": "surface-variant"
+    },
+    {
+      "id": "urizen-onebit-r06-c007",
+      "name": "Terrain / texture tile R06 C007",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        92,
+        79,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Speckled soil texture 2",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "9ebc9f5679e026c95f28978534357f16c2a4bde7b8a3c29eaac202d7685fb354",
+      "contentRole": "surface-variant"
+    },
+    {
+      "id": "urizen-onebit-r06-c008",
+      "name": "Terrain / texture tile R06 C008",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        105,
+        79,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Speckled soil texture 3",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "ff0c3597e5db8f04c402a6a923865fc6c11e1b3f5a064e93d929cd417da4c7a8",
+      "contentRole": "surface-variant"
+    },
+    {
+      "id": "urizen-onebit-r06-c009",
+      "name": "Terrain / texture tile R06 C009",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        118,
+        79,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Speckled soil texture 4",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "84107b599ea2b180d488e87391bb93ddd36574955417f41acea19a0c524ff070",
+      "contentRole": "surface-variant"
+    },
+    {
+      "id": "urizen-onebit-r06-c010",
+      "name": "Terrain / texture tile R06 C010",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        131,
+        79,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Speckled soil texture 5",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "ddeb39e7e4ab44f2d81b3050edd0036bde61dce41f2971f13a2e65abc60a8df3",
+      "contentRole": "surface-variant"
+    },
+    {
+      "id": "urizen-onebit-r06-c011",
+      "name": "Terrain / texture tile R06 C011",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        144,
+        79,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Speckled soil texture 6",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "fec9e9f514061515647e4f08fb0eb3831d784cc32cdd0e9337a6bfce579fcd31",
+      "contentRole": "surface-variant"
+    },
+    {
+      "id": "urizen-onebit-r06-c012",
+      "name": "Terrain / texture tile R06 C012",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        157,
+        79,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Speckled soil texture 7",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "667ecb36a1063f9bbefad4f5f768f1d541245c942817b4f66f80db80252a742e",
+      "contentRole": "surface-variant"
+    },
+    {
+      "id": "urizen-onebit-r06-c013",
+      "name": "Terrain / texture tile R06 C013",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        170,
+        79,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Speckled soil texture 8",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "f6cdf2bdcc09f8c872df71afa4c6b2b55dfc9db77f4a978387606003204a5b5b",
+      "contentRole": "surface-variant"
+    },
+    {
+      "id": "urizen-onebit-r06-c014",
+      "name": "Terrain / texture tile R06 C014",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        183,
+        79,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Speckled soil texture 9",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "0153c35beb24ecf213b2871eccc21b316200495510b9f5a5c010b0b47c3bf07a",
+      "contentRole": "surface-variant"
+    },
+    {
+      "id": "urizen-onebit-r06-c015",
+      "name": "Terrain / texture tile R06 C015",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        196,
+        79,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Blue pool texture 1",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "7862df49d513280daed26c831a9d8f353e2bd72a20bd56510f8f2b0ce0059a35",
+      "contentRole": "surface-variant"
+    },
+    {
+      "id": "urizen-onebit-r06-c016",
+      "name": "Terrain / texture tile R06 C016",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        209,
+        79,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Blue pool texture 2",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "ad979089832444cf6f99ec40caba6055f79027204f8c18efa5524968227a5fb0",
+      "contentRole": "surface-variant"
+    },
+    {
+      "id": "urizen-onebit-r06-c017",
+      "name": "Terrain / texture tile R06 C017",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        222,
+        79,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Diagonal silt texture 1",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "b9be5af62fda276421c2222506bc3c557283352d161436e288e7559aaee6f1f2",
+      "contentRole": "surface-variant"
+    },
+    {
+      "id": "urizen-onebit-r06-c018",
+      "name": "Terrain / texture tile R06 C018",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        235,
+        79,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Diagonal silt texture 2",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "26d8e2b87a31d1aebd675de697bad1bd514e27f896d884bc4b9c476ec968b0c4",
+      "contentRole": "surface-variant"
+    },
+    {
+      "id": "urizen-onebit-r06-c019",
+      "name": "Terrain / texture tile R06 C019",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        248,
+        79,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Moss texture 1",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "c5c2d382bff060530dfd1ecbeab935215d4f9cdc2bf4eb85cd4173898e8717ce",
+      "contentRole": "surface-variant"
+    },
+    {
+      "id": "urizen-onebit-r06-c020",
+      "name": "Terrain / texture tile R06 C020",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        261,
+        79,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Moss texture 2",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "891eeb562c95469cba458d2f3e4aec369e5c3ea34279bd54a718e02730d31e28",
+      "contentRole": "surface-variant"
+    },
+    {
+      "id": "urizen-onebit-r07-c000",
+      "name": "Terrain / texture tile R07 C000",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        1,
+        92,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Dry grit texture 1",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "361e78a576138c6e9971539e4e47c04d68f4821283de4ba9abb1cdb6b757d5b8",
+      "contentRole": "surface-variant"
+    },
+    {
+      "id": "urizen-onebit-r07-c001",
+      "name": "Terrain / texture tile R07 C001",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        14,
+        92,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Dry grit texture 2",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "faadca9e4bdc63d1fe2002deddf710cf2daa45829dce14058d190f6be522c5f0",
+      "contentRole": "surface-variant"
+    },
+    {
+      "id": "urizen-onebit-r07-c002",
+      "name": "Terrain / texture tile R07 C002",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        27,
+        92,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Dry grit texture 3",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "cac5a07b4bfd2e3b595825ef1739c0a9879a12e16b0e331d24579a67da3c0f1a",
+      "contentRole": "surface-variant"
+    },
+    {
+      "id": "urizen-onebit-r32-c000",
+      "name": "water / trough; orientation=U",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        1,
+        417,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "water / trough; orientation=U",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "673332393cc5586a7ea8a7a5bea0f964fec9402def3d401a1f1cfc0da955a954",
+      "contentRole": "water-network-piece"
+    },
+    {
+      "id": "urizen-onebit-r32-c001",
+      "name": "water / trough; orientation=V",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        14,
+        417,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "water / trough; orientation=V",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "472a4700e8b71ea3677aa0b96feb62c164dddbcff450cc003f33ee58c69b06d3",
+      "contentRole": "water-network-piece"
+    },
+    {
+      "id": "urizen-onebit-r32-c002",
+      "name": "water / trough; orientation=D",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        27,
+        417,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "water / trough; orientation=D",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "f0faba669d7537c5d8e84a1959ee7d919f27815b918a56a8f24937df90b17e03",
+      "contentRole": "water-network-piece"
+    },
+    {
+      "id": "urizen-onebit-r32-c003",
+      "name": "water / trough; orientation=L",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        40,
+        417,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "water / trough; orientation=L",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "98896c4d83f6ad8e01d26eeb291571fcec38a445e7aa7105c425614b7ede1c90",
+      "contentRole": "water-network-piece"
+    },
+    {
+      "id": "urizen-onebit-r32-c004",
+      "name": "water / trough; orientation=H",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        53,
+        417,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "water / trough; orientation=H",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "4d95d17be3317731541cf9c2ea90635f07081a161396171dbdba4d2fe61758aa",
+      "contentRole": "water-network-piece"
+    },
+    {
+      "id": "urizen-onebit-r32-c005",
+      "name": "water / trough; orientation=R",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        66,
+        417,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "water / trough; orientation=R",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "32d714fc9d49cdfd5d9585ae5e88425ec683d56919a13c15b61a4da5927eabb9",
+      "contentRole": "water-network-piece"
+    },
+    {
+      "id": "urizen-onebit-r32-c006",
+      "name": "Tool / industrial tile R32 C006",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        79,
+        417,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "Round water-vessel candidate",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "01b9b5bfba6b0001c42122f7d6c0159bd0800efd7fb964eb92010900a8f7d25c",
+      "contentRole": "water-service-prop"
+    },
+    {
+      "id": "urizen-onebit-r32-c007",
+      "name": "washtub",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        92,
+        417,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Managed soils and waterworks",
+      "displayName": "washtub",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "338a3ac7796a321ee90205d867b0d3ba241a93a12a44f7122868624e0375ff3c",
+      "contentRole": "water-service-prop"
+    },
+    {
+      "id": "urizen-onebit-r03-c000",
+      "name": "wall / brick; index=0",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        1,
+        40,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "wall / brick; index=0",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "986b691203d70c67a4996b77e9b9a41bba42c873eed22877a5824990b73bd64c",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r03-c001",
+      "name": "wall / brick; index=1",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        14,
+        40,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "wall / brick; index=1",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "6381cde6049c1e15558adcf83a4445928bb562444564e089dc9662d89c18ce8c",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r03-c002",
+      "name": "wall / brick; index=2",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        27,
+        40,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "wall / brick; index=2",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "5c6ac6de77a4a76e779552f1569ba92491ef842e9f860d1ecc1cac5b377437e8",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r03-c003",
+      "name": "wall / brick / window; index=0",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        40,
+        40,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "wall / brick / window; index=0",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "95bf5bd81881eebf50b89b9876a7eb5a82b65d650f8f2947b887c5d9b9416307",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r03-c004",
+      "name": "wall / brick / window; index=1",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        53,
+        40,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "wall / brick / window; index=1",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "07f894f80044482aafb4fccb893aa2770fa7ce7f6376977ab9f58e5616a3c190",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r03-c005",
+      "name": "wall / brick / fortified",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        66,
+        40,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "wall / brick / fortified",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "f27ae7594d7ef0ddcad19fb8d074d935dbb22cb824db8b893f775fcb57bd4a91",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r03-c006",
+      "name": "wall / brick / crumbled",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        79,
+        40,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "wall / brick / crumbled",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "77b984f0d5f756ef3d970b1e1d28f57676eb0a14fc57e1c9b831fa4966f5b5de",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r03-c016",
+      "name": "Structural tile R03 C016",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        209,
+        40,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "Arched masonry opening 1",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "38cae31677f6cb3267693940d4dc3521d6aadfc3088ccabb2e6427abd3d97ff5",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r03-c017",
+      "name": "Structural tile R03 C017",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        222,
+        40,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "Arched masonry opening 2",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "938d227ddb1af9281c5c46664868e771677ed1a4ca76ff4e3081f77c1b2f73ec",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r03-c018",
+      "name": "Structural tile R03 C018",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        235,
+        40,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "Arched masonry opening 3",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "1501e82fa27e21952cad0d83167d57657ee7cd17562a4f7a1efb0a5592720019",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r04-c001",
+      "name": "wall / plank / left",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        14,
+        53,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "wall / plank / left",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "cb3cb5450f605d19c1c074b7e65b9d548b1bedc441d10fd1923bffe40788ab34",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r04-c002",
+      "name": "wall / plank",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        27,
+        53,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "wall / plank",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "c03302f8f2dafa8ce7ca40895d7c6ba9762e8b0622827fd701b3ce975e85f92f",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r04-c003",
+      "name": "Structural tile R04 C003",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        40,
+        53,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "Timber window frame 1",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "fa6fae24d7ea7541629e9fdb415ab5273a6dec582326c7325cfe327f88aa084c",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r04-c008",
+      "name": "Structural tile R04 C008",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        105,
+        53,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "Timber window frame 2",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "fd26b70a91667add1daf54a5f043621cd7904896b20cff78a4be1709f0665017",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r04-c009",
+      "name": "Structural tile R04 C009",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        118,
+        53,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "Timber window frame 3",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "bc3142e716e5d10b1ba31ebc055ceaae0c3c94909804ed935394dd69f18aea4b",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r04-c013",
+      "name": "Structural tile R04 C013",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        170,
+        53,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "Timber window frame 4",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "48dad1633d39307c534504c952c19eebd8a253f8cc9d2bcb4ae24a31767c82bc",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r04-c014",
+      "name": "Structural tile R04 C014",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        183,
+        53,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "Timber window frame 5",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "be044ac837ba2f513f79b75ac33d9964fffafd0b60dfa31ebbc6522955df6717",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r04-c015",
+      "name": "Structural tile R04 C015",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        196,
+        53,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "Timber window frame 6",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "f049401deb583317be613f5f6fe8dd2888005eea6090c80602c881ab1afc887b",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r01-c000",
+      "name": "door / open",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        1,
+        14,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "door / open",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "5ae6b7b1a30d8471a689b9f85a672787cf4bfc480ede68e5f10b5d921d10bc0f",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r01-c001",
+      "name": "door / open / empty",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        14,
+        14,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "door / open / empty",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "d04470827b059aed62a2445e23b6d241cf2e9552360c926a4a103459e40b1a05",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r01-c004",
+      "name": "door / closed",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        53,
+        14,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "door / closed",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "81335ca25359ae14ad5864d01df1d7f4109f74668dae5bce1bdaeeaaaf166a1c",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r01-c005",
+      "name": "door / closed / window",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        66,
+        14,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "structure",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "door / closed / window",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "a003fdcd8976e61896c4a7dfdc1a6a1c5f358c2af8d8038ecdb9d28962e06079",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r05-c008",
+      "name": "floor / parquet",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        105,
+        66,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "terrain",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "floor / parquet",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "917948d945f3d2e08caff5981559ad7461c9ad431a8c4fdc843943732ca6796e",
+      "contentRole": "architecture-variant"
+    },
+    {
+      "id": "urizen-onebit-r35-c000",
+      "name": "furniture / longtable; orientation=L",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        1,
+        456,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "furniture / longtable; orientation=L",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "031973fa3142a625e36920328827439cd80f9bb544babf0f3461d2b74af3d7a7",
+      "contentRole": "modular-table"
+    },
+    {
+      "id": "urizen-onebit-r35-c001",
+      "name": "furniture / longtable; orientation=H",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        14,
+        456,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "furniture / longtable; orientation=H",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "37dcef28e5a5f877bb9ce5c1efee63faa15f09e89bd40e29d61c56910d0d8d8f",
+      "contentRole": "modular-table"
+    },
+    {
+      "id": "urizen-onebit-r35-c002",
+      "name": "furniture / longtable; orientation=R",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        27,
+        456,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "furniture / longtable; orientation=R",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "cd5ec75f72c32dece824d5df6ab9007e0499029b36770a1b111010714258f35c",
+      "contentRole": "modular-table"
+    },
+    {
+      "id": "urizen-onebit-r35-c003",
+      "name": "furniture / longtable / showcase; orientation=L",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        40,
+        456,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "furniture / longtable / showcase; orientation=L",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "7ecb02c78d0bbc9ad4c3bf1665b014d8a9334a620b7eab7cc1d2e07bcde5459b",
+      "contentRole": "modular-table"
+    },
+    {
+      "id": "urizen-onebit-r35-c004",
+      "name": "furniture / longtable / showcase; orientation=H",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        53,
+        456,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "furniture / longtable / showcase; orientation=H",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "aa7a943b17126211edf641bb4c24918294fa2f8975f5b0d6351e67fd0548a0c8",
+      "contentRole": "modular-table"
+    },
+    {
+      "id": "urizen-onebit-r35-c007",
+      "name": "furniture / longtable / showcase; orientation=R",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        92,
+        456,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "furniture / longtable / showcase; orientation=R",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "e668cab1cb679faffff2f43898d8443918b8a30f5a8190aa66b7fed8905976da",
+      "contentRole": "modular-table"
+    },
+    {
+      "id": "urizen-onebit-r35-c008",
+      "name": "furniture / longtable; orientation=RD",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        105,
+        456,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "furniture / longtable; orientation=RD",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "e2ce8c185690bec44a442f764b78a7d89b2dd452189151fd5810a4f99b1c4d3c",
+      "contentRole": "modular-table"
+    },
+    {
+      "id": "urizen-onebit-r35-c009",
+      "name": "furniture / longtable; orientation=DL",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        118,
+        456,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "furniture / longtable; orientation=DL",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "d8d0b58510cb353dffaf16ddde9125ec073bb88278092e666d18f75cb6d358d1",
+      "contentRole": "modular-table"
+    },
+    {
+      "id": "urizen-onebit-r35-c010",
+      "name": "furniture / longtable; orientation=D; index=0",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        131,
+        456,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "furniture / longtable; orientation=D; index=0",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "cc9c756f05eb59daf17ea9131124f2e1d0535c05cf970fc1a3cbe982111e101c",
+      "contentRole": "modular-table"
+    },
+    {
+      "id": "urizen-onebit-r35-c011",
+      "name": "furniture / longtable; orientation=D; index=1",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        144,
+        456,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "furniture / longtable; orientation=D; index=1",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "2be16091658248191804e638e03b20f821212f6334fe5278b6f2f3e3b6c20657",
+      "contentRole": "modular-table"
+    },
+    {
+      "id": "urizen-onebit-r35-c012",
+      "name": "furniture / longtable; orientation=UR",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        157,
+        456,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "furniture / longtable; orientation=UR",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "c0ec2a5f1bba7c71ea4bed05d855e605f3849521b674f5bc0b32305d20487487",
+      "contentRole": "modular-table"
+    },
+    {
+      "id": "urizen-onebit-r35-c013",
+      "name": "furniture / longtable; orientation=UL",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        170,
+        456,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "furniture / longtable; orientation=UL",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "2e10f0a4365aab75cc082ff9e6454b9b068d4e913be3f6b0f1c4dc350205a76c",
+      "contentRole": "modular-table"
+    },
+    {
+      "id": "urizen-onebit-r35-c014",
+      "name": "furniture / longtable; orientation=V",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        183,
+        456,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "furniture / longtable; orientation=V",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "6194e02d22b8faa43bc353fecaf05d051af40a73572a7cb527a3a606c4e84e8d",
+      "contentRole": "modular-table"
+    },
+    {
+      "id": "urizen-onebit-r35-c017",
+      "name": "Overworld, buildings and modular terrain R35 C017",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        222,
+        456,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "fragment",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "Small wooden table 1",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "70a92a10a16a09694071b0be44e8b2cea268aadf96a617a9d9d8eadfbeaf79fc",
+      "contentRole": "modular-table"
+    },
+    {
+      "id": "urizen-onebit-r35-c019",
+      "name": "Overworld, buildings and modular terrain R35 C019",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        248,
+        456,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "fragment",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "Small wooden table 2",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "c64e1fdced1d3da36007826602d8aa1021bc265eea26a97f91e5ce57d67181f0",
+      "contentRole": "modular-table"
+    },
+    {
+      "id": "urizen-onebit-r35-c020",
+      "name": "Overworld, buildings and modular terrain R35 C020",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        261,
+        456,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "fragment",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "Timber slab / tabletop candidate",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "e9cb4bf61f3119c38dcc2e4340966ae7ac390cbab0b602264584957c73bd4953",
+      "contentRole": "modular-table"
+    },
+    {
+      "id": "urizen-onebit-r36-c018",
+      "name": "Overworld, buildings and modular terrain R36 C018",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        235,
+        469,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Adaptable homes and community rooms",
+      "displayName": "Tall-backed furnishing candidate",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "d678f3384fd35bec905a3084961bb53ca69f757b2deea795b722a27a19540c72",
+      "contentRole": "furniture"
+    },
+    {
+      "id": "urizen-onebit-r29-c031",
+      "name": "transport / carriage",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        404,
+        378,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "vehicle",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "transport / carriage",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "5f72da876f9bb9e37e6ce21e5fd759d96b95cec02a0e99160d45f2bb3f766e7a",
+      "contentRole": "vehicle-projection"
+    },
+    {
+      "id": "urizen-onebit-r29-c032",
+      "name": "transport / wagon",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        417,
+        378,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "vehicle",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "transport / wagon",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "efffa7dec097608de2e5cbce85add32805c5d464f0799f58899330f8e486aedf",
+      "contentRole": "vehicle-projection"
+    },
+    {
+      "id": "urizen-onebit-r24-c030",
+      "name": "science / globe",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        391,
+        313,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "science / globe",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "7314f8d2f51e81786b5c4c5b825e519bafd7da19478d85fd052e4edca8010f54",
+      "contentRole": "scholarship-prop"
+    },
+    {
+      "id": "urizen-onebit-r24-c031",
+      "name": "science / telescope",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        404,
+        313,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "science / telescope",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "5108965afc0e0870bf827ff21d1fae1acedeff51b63564ee129f5825a1612f7d",
+      "contentRole": "scholarship-prop"
+    },
+    {
+      "id": "urizen-onebit-r37-c001",
+      "name": "book",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        14,
+        482,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "book",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "bedbe5c5c19cbd9ca4dbedf381e7a8e9a12f266de1a4f84fff3afbf7f69711de",
+      "contentRole": "scholarship-prop"
+    },
+    {
+      "id": "urizen-onebit-r14-c028",
+      "name": "scroll / magic; index=0",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        365,
+        183,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "scroll / magic; index=0",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "86d11d88d672d6858f22aa3c9d8c580a154f005352fcab4592974f913d61e2b0",
+      "contentRole": "scholarship-prop"
+    },
+    {
+      "id": "urizen-onebit-r14-c029",
+      "name": "scroll / magic; index=1",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        378,
+        183,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "scroll / magic; index=1",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "585ca4d528a393b6714d8bf2f7c33d27554641d62d9dc659f55f04a1e736a2be",
+      "contentRole": "scholarship-prop"
+    },
+    {
+      "id": "urizen-onebit-r14-c030",
+      "name": "scroll / magic; index=2",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        391,
+        183,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "scroll / magic; index=2",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "4fde11d1c965c5a121c8154cc82f8834e1f3da72be0bbc22f637b7bf07510d5f",
+      "contentRole": "scholarship-prop"
+    },
+    {
+      "id": "urizen-onebit-r14-c031",
+      "name": "scroll / curled",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        404,
+        183,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "scroll / curled",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "5fcb77915eae6931a69d93e17caa52e1b6b508c6c634caac8a4ec1e9fdb4b1cd",
+      "contentRole": "scholarship-prop"
+    },
+    {
+      "id": "urizen-onebit-r14-c037",
+      "name": "book / magic; index=0",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        482,
+        183,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "book / magic; index=0",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "80f0a8e0e73afc1edce15de83f06263484e5eabdf557095acd429b4a1447db56",
+      "contentRole": "scholarship-prop"
+    },
+    {
+      "id": "urizen-onebit-r14-c038",
+      "name": "book / magic; index=1",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        495,
+        183,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "item",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "book / magic; index=1",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "2cc992f130e8db57892077e6ed38b2106c89c0c6eadce4b51baf5dfa64b40300",
+      "contentRole": "scholarship-prop"
+    },
+    {
+      "id": "urizen-onebit-r23-c029",
+      "name": "Awards, accessories, holy symbols and furniture R23 C029",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        378,
+        300,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "symbol",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "Waystation banner 1",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "cd542ce40c21dae74c445255759d2449d8a4003002e4d6bf5115f80c211c52e4",
+      "contentRole": "wayfinding-banner"
+    },
+    {
+      "id": "urizen-onebit-r23-c030",
+      "name": "Awards, accessories, holy symbols and furniture R23 C030",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        391,
+        300,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "symbol",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "Waystation banner 2",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "22d28f39bc1232051d82472620452beb344310616fe6f3a513e555ab551ddaab",
+      "contentRole": "wayfinding-banner"
+    },
+    {
+      "id": "urizen-onebit-r23-c031",
+      "name": "Awards, accessories, holy symbols and furniture R23 C031",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        404,
+        300,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "symbol",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "Waystation banner 3",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "c3dac98321d6df829d0b3bd01dac18c98b54c20f601ee34e7fea5e40d7d60490",
+      "contentRole": "wayfinding-banner"
+    },
+    {
+      "id": "urizen-onebit-r23-c032",
+      "name": "Awards, accessories, holy symbols and furniture R23 C032",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        417,
+        300,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "symbol",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "Waystation banner 4",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "41f35075976a94176d34b6c34664c66cdf6d4644156f044678cd37e38f6ae56a",
+      "contentRole": "wayfinding-banner"
+    },
+    {
+      "id": "urizen-onebit-r23-c033",
+      "name": "Awards, accessories, holy symbols and furniture R23 C033",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        430,
+        300,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "symbol",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "Waystation banner 5",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "7e4d2d684ab307b6d56e41807b602123d146fbd99dcc3d819c4f2a4ffea75249",
+      "contentRole": "wayfinding-banner"
+    },
+    {
+      "id": "urizen-onebit-r23-c034",
+      "name": "Awards, accessories, holy symbols and furniture R23 C034",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        443,
+        300,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "symbol",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "Waystation banner 6",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "b7d2a36451f37e4eb3bf3b56600444683b42f70b90a8e6fcbc64c5a35249bed7",
+      "contentRole": "wayfinding-banner"
+    },
+    {
+      "id": "urizen-onebit-r19-c029",
+      "name": "Chests, bows, siege and workshop parts R19 C029",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        378,
+        248,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "Travel-container silhouette 1",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "9058ae0c408a3c75ef63c52b12061327c3fd43551f654f0b70f1f18c8b4660fd",
+      "contentRole": "container-prop"
+    },
+    {
+      "id": "urizen-onebit-r19-c030",
+      "name": "Chests, bows, siege and workshop parts R19 C030",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        391,
+        248,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "Travel-container silhouette 2",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "83459ca80f9659d77813c592c66daf7a2fac2919845b9e1f0619262153bc9ec6",
+      "contentRole": "container-prop"
+    },
+    {
+      "id": "urizen-onebit-r19-c031",
+      "name": "Chests, bows, siege and workshop parts R19 C031",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        404,
+        248,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "Travel-container silhouette 3",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "e1d9f40d80ea35ee06b2f3758a0519e211f42041a053c89a6f7aa70e90af9a90",
+      "contentRole": "container-prop"
+    },
+    {
+      "id": "urizen-onebit-r19-c032",
+      "name": "Chests, bows, siege and workshop parts R19 C032",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        417,
+        248,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "Travel-container silhouette 4",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "c7b1d4708ff8e12fef19beaa2a9ef531de2ff6a10e39abf9cbdfdcf84abb6a1b",
+      "contentRole": "container-prop"
+    },
+    {
+      "id": "urizen-onebit-r22-c026",
+      "name": "Awards, accessories, holy symbols and furniture R22 C026",
+      "publisher_identity_confidence": "low",
+      "rect": [
+        339,
+        287,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "Hanging lantern candidate",
+      "displayIdentity": "visual-inference",
+      "rgbaSha256": "065de8ad5da3aaed70928b57d2e7f40fd525afec0c2677139840deaa4b4ad773",
+      "contentRole": "light-prop"
+    },
+    {
+      "id": "urizen-onebit-r22-c027",
+      "name": "light / brazier",
+      "publisher_identity_confidence": "high",
+      "rect": [
+        352,
+        287,
+        12,
+        12
+      ],
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "status": "approved-pending",
+      "suggested_type": "prop",
+      "tranche": "Caravans and field scholarship",
+      "displayName": "light / brazier",
+      "displayIdentity": "catalogue-label",
+      "rgbaSha256": "d4c32da487f3625a89ef88fe53797459131fa8f556a8b02a2775ab46bdaea3e9",
+      "contentRole": "light-prop"
+    }
+  ]
+}

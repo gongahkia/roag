@@ -1,20 +1,22 @@
 # ROAG Settlement · local Codex handoff
 
-Updated 28 November 2026 (Asia/Singapore). This is a continuation prompt and current
+Updated 29 November 2026 (Asia/Singapore). This is a continuation prompt and current
 orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
-Post-Round-6 unused-art analysis is complete. The fresh audit records 6,465 unbound
-occupied records (5,046 Urizen), after 597 bound source crops and duplicate/mask
-filtering. `NEXT_THREE_CONTENT_TRANCHES_ROUND_7.md` proposes 93 **unapproved** crops:
-managed soils/waterworks (30), adaptable homes/community rooms (40), and caravans/
-field scholarship (23). `sprite-selections/round-07-proposal.json` retains every
-source ID/rectangle/hash and interpretation confidence. These are separate from
-all 531 approved selections. No accepted Round 7 list or runtime bindings were
-created. The exportable review is `round7-three-tranches.html` in the existing
-local visualization directory. Owner selection is needed before implementation;
-performance and sustained Survival playability remain priorities.
+The owner approved all **93 Round 7 candidates** on 29 November and requested
+thorough implementation, atomic local commits and continuing browser benchmarks.
+`round-07.json` records acceptance; `round-07-plan.json` tracks implementation.
+Work is in progress in three tranches: managed soils/waterworks (30), editable
+rooms/furnishing commissions (40), and caravans/field scholarship (23). The
+proposal is now accepted only for these 93 crops; all other unused art remains
+outside scope. The original normal release is frozen under
+`/var/tmp/roag-round7-implementation/before-release`; eight additional Round 6
+mechanic replay checkpoints join the sixteen existing authoritative baselines.
+Keep the known Creative-room regression visible; no uniform performance gain is
+established. No private saves, README edits, push or deployment are authorised.
+
 
 
 The owner approved **all 93 Round 6 candidates** and requested thorough
