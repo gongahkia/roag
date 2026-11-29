@@ -5,6 +5,18 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
+**Latest owner direction:** prioritise new environments and inhabitants over the
+construction-led Round 8 proposal. That earlier 88-crop set is deferred, not an
+approved next implementation batch. The new proposal is Sunlands/oasis peoples,
+Emberlands/ash peoples and Tidal Isles/coastal peoples. See
+NEW_ENVIRONMENTS_AND_INHABITANTS.md and
+sprite-selections/environment-inhabitants-concepts.json. Six unused neutral body
+candidates are verified, with explicitly authored working names. The plan reuses
+integrated terrain art and calls for actual new geography/local rules/communities;
+it does not pretend unused crop count limits possible new environments. This is
+a direction/concept pass; no new biomes or peoples have been implemented yet.
+
+
 Round 7: **93/93 approved sprites implemented**, bringing accepted selections to
 624. Local commits: 2b3299d2 approval, 6cba6e1a waterworks (30), f890e0d7 editable
 rooms/commissions (40), e4e86cdc caravans/field scholarship (23), c4cb1acc geometry

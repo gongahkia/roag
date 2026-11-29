@@ -1,0 +1,115 @@
+{
+  "status": "concept-review-not-approved",
+  "direction": "new environments and inhabitants; prior construction-led 88-crop proposal deferred",
+  "nativeBodyCandidateCount": 6,
+  "reviewedMatrixCropCount": 154,
+  "concepts": [
+    {
+      "environmentConcept": "Sunlands and oasis peoples",
+      "inhabitantBodies": [
+        {
+          "id": "urizen-onebit-r29-c104",
+          "workingPeopleName": "Sunfolk",
+          "nameStatus": "authored ROAG concept, not publisher species identification",
+          "publisherIdentityConfidence": "low",
+          "rect": [
+            1353,
+            378,
+            12,
+            12
+          ],
+          "rgbaSha256": "b1d6d280cd89e05972d7b671c5eb0dc8e7ed3952ae7ffcc43755f3b02b872a09",
+          "foregroundMaskSha256": "f826283274b65286ddc9b3ab4651b1689ad319942276501a477fbd9e6263fc1d",
+          "status": "unbound-neutral-body-candidate"
+        },
+        {
+          "id": "urizen-onebit-r10-c104",
+          "workingPeopleName": "Dunefolk",
+          "nameStatus": "authored ROAG concept, not publisher species identification",
+          "publisherIdentityConfidence": "low",
+          "rect": [
+            1353,
+            131,
+            12,
+            12
+          ],
+          "rgbaSha256": "a346d7e48e303a6090bfdc9a406491a3f1461cef35c3dbf98a3912f57b8e95f5",
+          "foregroundMaskSha256": "b3c1cc7ceab605b397592fa5e638d591f11b316cf9acd809f11ce627d53f723b",
+          "status": "unbound-neutral-body-candidate"
+        }
+      ]
+    },
+    {
+      "environmentConcept": "Emberlands and ash peoples",
+      "inhabitantBodies": [
+        {
+          "id": "urizen-onebit-r06-c104",
+          "workingPeopleName": "Emberkin",
+          "nameStatus": "authored ROAG concept, not publisher species identification",
+          "publisherIdentityConfidence": "low",
+          "rect": [
+            1353,
+            79,
+            12,
+            12
+          ],
+          "rgbaSha256": "9d75f6332cb80b41e2cfd9e2b9c7fb5a9030103bc5a27464cd2f3c4e221fe770",
+          "foregroundMaskSha256": "31e33033ae3b03896387474cbaaf0867913569f61c9fb26e611011ab98412c78",
+          "status": "unbound-neutral-body-candidate"
+        },
+        {
+          "id": "urizen-onebit-r19-c104",
+          "workingPeopleName": "Cinderwings",
+          "nameStatus": "authored ROAG concept, not publisher species identification",
+          "publisherIdentityConfidence": "low",
+          "rect": [
+            1353,
+            248,
+            12,
+            12
+          ],
+          "rgbaSha256": "5eeb3c6a22922aad787582f3ad2b6e66f7b7a911d165934b76aa0af5513fc4cf",
+          "foregroundMaskSha256": "dbbe17a1316001784e53d683e3afd1154e27ceffde76f1815c7961a06dd241cb",
+          "status": "unbound-neutral-body-candidate"
+        }
+      ]
+    },
+    {
+      "environmentConcept": "Tidal Isles and coastal peoples",
+      "inhabitantBodies": [
+        {
+          "id": "urizen-onebit-r12-c104",
+          "workingPeopleName": "Tidefolk",
+          "nameStatus": "authored ROAG concept, not publisher species identification",
+          "publisherIdentityConfidence": "low",
+          "rect": [
+            1353,
+            157,
+            12,
+            12
+          ],
+          "rgbaSha256": "459d8f6389e7f004fe17f1b07c24040b93abb3c5b8b3bc67ede7b07f304f6cb6",
+          "foregroundMaskSha256": "a46912b26fce1440b030894ef585db4b7f9289936f9be8aa45a96d50e6306bad",
+          "status": "unbound-neutral-body-candidate"
+        },
+        {
+          "id": "urizen-onebit-r14-c104",
+          "workingPeopleName": "Coilfolk",
+          "nameStatus": "authored ROAG concept, not publisher species identification",
+          "publisherIdentityConfidence": "low",
+          "rect": [
+            1353,
+            183,
+            12,
+            12
+          ],
+          "rgbaSha256": "67af33307d60129e1ee9dc88f520f5782b44e3ab6f6881ed690cbb505897fa2c",
+          "foregroundMaskSha256": "d3d7ce306ee5b1d7a5448673e6f813f94b69cb4cea629b628ae8086cbc7943de",
+          "status": "unbound-neutral-body-candidate"
+        }
+      ]
+    }
+  ],
+  "terrainArtStrategy": "Reuse already-integrated natural terrain and habitat art; new environment topology and explicit rules create the new biome. Six unused base bodies are starting candidates, not a complete approved sprite batch.",
+  "runtimeChanges": false
+}

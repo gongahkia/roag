@@ -1,5 +1,9 @@
 # After Round 7 · three further proposals
 
+**Deferred after owner steering:** the next requested direction is new environments
+and inhabitants. See NEW_ENVIRONMENTS_AND_INHABITANTS.md. Preserve this shortlist
+for possible later use; it is not the recommended next implementation batch.
+
 These are **unapproved future proposals**, separate from the 93 implemented Round
 7 selections and from the completed loading/onboarding work.
 Performance and playability should precede another implementation pass.
