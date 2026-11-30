@@ -5,6 +5,40 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
+The follow-up viewport/worker/founded-town tranche is complete; see
+VIEWPORT_WORKER_TOWNS.md and evidence/viewport-worker-towns.json. Direct lazy
+patch drawing removes the whole-map raster; shared actor/object grids reduce
+repeated visibility scans. Automatic save packing uses a bounded worker queue,
+with latest-write ordering, synchronous explicit/blur saves and failure fallback.
+Immutable building queries and one consolidated resident-state scan reduce
+repeated work in every founded town; exact tick cadence/order is preserved.
+Whole-model multi-town CPU gains are **not established**: timings include
+regressions. Paired building-query microbenchmarks improve 57.23→1.37 ms per
+batch. The 14-view camera route measures 579 ms control, 366 ms initial candidate
+and 626 ms final release; no consistent panning CPU gain is claimed. Six-town
+storage submission improves 37.2→1.5 ms, but a later main-thread commit still
+takes 12.8 ms and total completion increases to 49.5 ms. Worker heap/total process
+RAM and GC attribution remain unmeasured.
+
+All 573 app tests, clean analysis/formatting and normal release build pass.
+47 complete checkpoints match exactly, including 3/6 separately founded maximum
+towns in Survival/Creative (738/896 residents, 682/840 in background); 18 exact
+pixel pairs and real-worker race/network-fallback tests pass. This is not heavy
+multi-town freight or every regional site fully populated. T3 preview delivered
+no animation callbacks and did not finish loading the controlled maximum fixture;
+measurements use isolated headless Chromium, not live laptop FPS.
+
+Implementation commits: 40d4dab4, e6d73e84, fbc5a0fd; camera verification 1e94c44b;
+reveal-edge guard 434183b0. Final normal-motion purchase and 18 pixel pairs pass.
+Bundle 7706404ace95afed2374a0e22bdeb654f9d81631034b4ca136628c0486150e9a is in
+build/overhead-next-final and build/site/settlement, with matching HTTP hash on
+local port 37612 (PID 348994; verify before use). Frozen control
+build/overhead-next-control is on 37616; initial candidate is on 37617; final
+comparison is on 37618. Prior builds remain intact.
+Synthetic probe fixtures in the comparison build were excluded from the normal
+copy. No private saves, README files, assets, Sudo behavior or hosting policy
+changed. No push/deployment. The preceding maximum-map tranche follows below.
+
 Maximum-map optimization is complete; see MAX_MAP_OPTIMIZATION.md and
 evidence/max-map-optimization.json. Road-node navigation fields retain the
 existing 16 MiB field budget; the 628-person 120×110 warm case builds 62 fields

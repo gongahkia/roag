@@ -12,6 +12,7 @@ const repeats = Number(process.env.MAX_MAP_REPEATS || 3);
   try {
     for (let repeat = 0; repeat < repeats; repeat++) {
       for (const action of ['running', 'expand', ...(repeat === 0 ? ['pixels'] : [])]) {
+        if (process.env.MAX_MAP_ACTION && process.env.MAX_MAP_ACTION !== action) continue;
         for (const creative of action === 'pixels' ? [false, true] : [true]) {
           for (const port of repeat % 2 ? [...ports].reverse() : ports) {
             const name = action === 'expand' ? 'dense-parcel-5' : 'dense-max';
@@ -20,7 +21,7 @@ const repeats = Number(process.env.MAX_MAP_REPEATS || 3);
               t.colony.colony.speed = action === 'running' ? 4 : 0;
               t.colony.colony.unlimited = creative;
             });
-            const context = await browser.newContext({viewport: {width: 1280, height: 800}, reducedMotion: 'reduce'});
+            const context = await browser.newContext({viewport: {width: 1280, height: 800}, reducedMotion: process.env.MAX_MAP_MOTION === 'normal' ? 'no-preference' : 'reduce'});
             const page = await context.newPage(), errors = [];
             page.on('pageerror', e => { errors.push(e.message); console.error('PAGE_ERROR', e.message); });
             page.on('console', m => { if (m.type() === 'error') console.error('BROWSER_ERROR', m.text()); });

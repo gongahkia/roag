@@ -3,7 +3,7 @@ const fixture=JSON.parse(fs.readFileSync(process.argv[2],'utf8')),out=process.ar
 fixture.towns.forEach(t=>t.colony.colony.speed=0);fs.mkdirSync(out,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});const results=[];
- try{for(const port of [37616,37617]){
+ try{for(const port of (process.env.PAN_PORTS||'37616,37617').split(',').map(Number)){
   const context=await browser.newContext({viewport:{width:1280,height:800},reducedMotion:'reduce'}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(text=>localStorage.setItem('roag.settlement.landscape.v1',text),JSON.stringify(fixture));
@@ -25,5 +25,5 @@ fixture.towns.forEach(t=>t.colony.colony.speed=0);fs.mkdirSync(out,{recursive:tr
   const end=await page.evaluate(()=>structuredClone(settlementMetrics));assert.deepEqual(errors,[]);
   results.push({port,start,end,errors});await context.close();
  }}finally{await browser.close();}
- fs.writeFileSync(`${out}/results.json`,JSON.stringify(results,null,2));console.log(JSON.stringify({passed:true,panViews:28}));
+ fs.writeFileSync(`${out}/results.json`,JSON.stringify(results,null,2));console.log(JSON.stringify({passed:true,panViews:results.length*14}));
 })().catch(e=>{console.error(e);process.exitCode=1;});
