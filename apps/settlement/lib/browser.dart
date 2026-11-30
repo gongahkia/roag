@@ -4,6 +4,10 @@ import 'dart:js_interop';
 external JSString _load();
 @JS('settlementPlatform.save')
 external void _save(JSString text);
+@JS('settlementPlatform.saveAsync')
+external JSPromise<JSBoolean> _saveAsync(JSString text);
+Future<bool> saveLocalAsync(String text) async =>
+    (await _saveAsync(text.toJS).toDart).toDart;
 @JS('settlementPlatform.backupLegacy')
 external void _backupLegacy(JSString text);
 @JS('settlementPlatform.backupLiving')

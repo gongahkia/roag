@@ -4,58 +4,83 @@
   let context, muted = false, stopWatching;
   // repeated resident field names dominate regional saves; dictionary packing
   // retains localStorage's single-key atomic write and keeps exports ordinary JSON.
-  function packRegion(text) {
-    const root = JSON.parse(text);
-    if (root.schema !== 7) return text;
-    const keys = [], ids = new Map();
-    const pack = value => {
-      if (Array.isArray(value)) return value.map(pack);
-      if (value && typeof value === 'object') {
-        const entries = [];
-        for (const key of Object.keys(value)) {
-          if (!ids.has(key)) { ids.set(key, keys.length); keys.push(key); }
-          entries.push(ids.get(key), pack(value[key]));
-        }
-        return {$: entries};
-      }
-      return value;
-    };
-    const value = pack(root);
-    return JSON.stringify({storageFormat: 'roag-region-dictionary-v1', keys, value});
+  const {packRegion, unpackRegion} = settlementSaveCodec;
+  let saveGeneration = 0, packWorker, packTimeout, workerFailed = false, activePack, queuedPack;
+  const asyncSaveStats = {submitted:0, packed:0, committed:0, superseded:0, fallback:0,
+    workerPackMs:0, mainCommitMs:0, roundtripMs:0};
+  const workerURL = typeof Worker === 'function'
+    ? new URL('save_worker.js', document.currentScript?.src || window.location.href) : null;
+  function completePack(task, packed, packMs = 0) {
+    try {
+      if (task.id !== saveGeneration) { asyncSaveStats.superseded++; task.resolve(false); return; }
+      const start = performance.now();
+      localStorage.setItem(key, packed);
+      asyncSaveStats.mainCommitMs += performance.now() - start;
+      asyncSaveStats.workerPackMs += packMs;
+      asyncSaveStats.roundtripMs += performance.now() - task.started;
+      asyncSaveStats.committed++;
+      task.resolve(true);
+    } catch (error) { task.reject(error); }
   }
-  function unpackRegion(text) {
-    if (!text) return '';
-    const root = JSON.parse(text);
-    if (root.storageFormat !== 'roag-region-dictionary-v1') return text;
-    if (!Array.isArray(root.keys) || root.keys.length > 2048 ||
-        root.keys.some(k => typeof k !== 'string' || k.length > 256) || new Set(root.keys).size !== root.keys.length) throw Error('Invalid packed region keys.');
-    let count = 0;
-    const unpack = (value, depth = 0) => {
-      if (++count > 2000000 || depth > 64) throw Error('Packed region is too large.');
-      if (Array.isArray(value)) return value.map(v => unpack(v, depth + 1));
-      if (value && typeof value === 'object') {
-        if (Object.keys(value).length !== 1 || !Array.isArray(value.$) || value.$.length % 2) throw Error('Invalid packed region object.');
-        const result = Object.create(null), seen = new Set();
-        for (let i = 0; i < value.$.length; i += 2) {
-          const id = value.$[i];
-          if (!Number.isInteger(id) || id < 0 || id >= root.keys.length || seen.has(id)) throw Error('Invalid packed region field.');
-          seen.add(id); result[root.keys[id]] = unpack(value.$[i + 1], depth + 1);
+  function failPack(task, error) {
+    if (task.id !== saveGeneration) { asyncSaveStats.superseded++; task.resolve(false); }
+    else task.reject(error);
+  }
+  function startPack(task) {
+    if (task.id !== saveGeneration) {
+      asyncSaveStats.superseded++; task.resolve(false); advancePack(); return;
+    }
+    activePack = task;
+    if (!workerFailed && workerURL) {
+      try {
+        if (!packWorker) {
+          packWorker = new Worker(workerURL);
+          packWorker.onmessage = ({data}) => {
+            const current = activePack;
+            if (!current || data.id !== current.id) return;
+            if (data.error) failPack(current, Error('Save packing failed.'));
+            else { asyncSaveStats.packed++; completePack(current, data.packed, data.packMs); }
+            advancePack();
+          };
+          packWorker.onerror = (event) => {
+            event?.preventDefault?.();
+            workerFailed = true; packWorker.terminate(); packWorker = null;
+            const current = activePack;
+            if (current) fallbackPack(current);
+            advancePack();
+          };
         }
-        return result;
-      }
-      return value;
-    };
-    return JSON.stringify(unpack(root.value));
+        packWorker.onmessageerror = packWorker.onerror;
+        packWorker.postMessage({id:task.id, text:task.text});
+        packTimeout = setTimeout(() => packWorker?.onerror(), 10000);
+        return;
+      } catch (_) { workerFailed = true; packWorker?.terminate(); packWorker = null; }
+    }
+    fallbackPack(task);
+    advancePack();
+  }
+  function fallbackPack(task) {
+    if (task.id !== saveGeneration) {
+      asyncSaveStats.superseded++; task.resolve(false); return;
+    }
+    asyncSaveStats.fallback++;
+    try { completePack(task, packRegion(task.text)); } catch(error) {failPack(task, error);}
+  }
+  function advancePack() {
+    clearTimeout(packTimeout);
+    activePack = null;
+    if (queuedPack) {const next = queuedPack; queuedPack = null; startPack(next);}
   }
   window.settlementPlatform = {
     registerDebug(read, command) {
+      ++saveGeneration;
       window.settlementDebug = Object.freeze({
         snapshot: () => JSON.parse(read()),
         command: value => JSON.parse(command(JSON.stringify(value))),
       });
     },
     unregisterDebug() { delete window.settlementDebug; },
-    reportMetrics(text) { window.settlementMetrics = JSON.parse(text); },
+    reportMetrics(text) { window.settlementMetrics = {...JSON.parse(text), asyncSave: {...asyncSaveStats}}; },
     showLoading() { window.settlementLoading?.start(); },
     loadingProgress(value) { window.settlementLoading?.update(value); },
     hideLoading() {
@@ -98,7 +123,18 @@
       const backup = key + '.before-living-v4';
       if (localStorage.getItem(backup) === null) localStorage.setItem(backup, text);
     },
-    save(text) { localStorage.setItem(key, packRegion(text)); },
+    save(text) { ++saveGeneration; localStorage.setItem(key, packRegion(text)); },
+    saveAsync(text) {
+      const id = ++saveGeneration;
+      asyncSaveStats.submitted++;
+      return new Promise((resolve, reject) => {
+        const task = {id, text, resolve, reject, started:performance.now()};
+        if (activePack) {
+          if (queuedPack) { asyncSaveStats.superseded++; queuedPack.resolve(false); }
+          queuedPack = task;
+        } else startPack(task);
+      });
+    },
     exportFile(text) {
       const url = URL.createObjectURL(new Blob([text], {type:'application/json'}));
       const a = document.createElement('a');

@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const key='roag.settlement.landscape.v1',values=new Map();let fail=false;
 const scope={window:{},document:{addEventListener(){}},localStorage:{getItem:k=>values.get(k)??null,setItem(k,v){if(fail)throw Error('Quota denied');values.set(k,v);}}};
-vm.createContext(scope);vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../web/platform.js'),'utf8'),scope);
+vm.createContext(scope);vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../web/save_codec.js'),'utf8'),scope);vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../web/platform.js'),'utf8'),scope);
 const p=scope.window.settlementPlatform;
 const legacy=fs.readFileSync(path.resolve(__dirname,'../test/fixtures/goal09-town.json'),'utf8');
 values.set(key,legacy);assert.equal(p.load(),legacy);

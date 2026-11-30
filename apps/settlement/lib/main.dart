@@ -194,7 +194,7 @@ class _LandscapePageState extends State<LandscapePage> {
         }
       },
       onCheckpoint: () {
-        if (mounted) save();
+        if (mounted) unawaited(saveAutomatic());
       },
     );
     game.region = region;
@@ -260,6 +260,38 @@ class _LandscapePageState extends State<LandscapePage> {
   }
 
   bool save() => game.measure('saveTotal', saveProfiled);
+  Future<void> saveAutomatic() async {
+    if (debugSession != null || !migrationSafe) return;
+    final source = region;
+    try {
+      late Future<bool> written;
+      final accepted = game.measure('autosaveSubmit', () {
+        final snapshot = region.snapshot();
+        return region.persist(
+          snapshot,
+          (text) => written = browser.saveLocalAsync(text),
+        );
+      });
+      if (!accepted) return;
+      if (await written &&
+          mounted &&
+          identical(source, region) &&
+          debugSession == null) {
+        setState(() => saveStatus = 'Saved in this browser');
+      }
+    } catch (_) {
+      if (mounted && identical(source, region) && debugSession == null) {
+        final firstFailure = saveStatus != 'Not saved · export a copy';
+        setState(() => saveStatus = 'Not saved · export a copy');
+        if (firstFailure) {
+          tell(
+            'Browser storage is unavailable or full. Export a portable copy from the menu.',
+          );
+        }
+      }
+    }
+  }
+
   bool saveProfiled() {
     if (debugSession != null) {
       saveStatus = 'Sudo copy · normal autosave paused';
