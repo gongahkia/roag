@@ -110,7 +110,9 @@ samples are not a matched comparison or proof of a game-rendering bottleneck.
 T3 continued reporting `visible:false`. Subsequent readiness timed out with
 `Preview automation evaluate timed out after 15000ms.` and sampling rejected
 `Sampling requires visible, focused ?profile=1 game.` The focus guard was retained;
-no valid foreground 4× or matched after result is claimed.
+at initial completion, no valid foreground 4× or matched after result was available.
+The subsequent [visible foreground follow-up](FOREGROUND_FIRST_SESSION.md) now
+contains 12 qualified comparison samples; earlier failures are retained here.
 
 Matched headless Chromium diagnostics use the same procedural states at 1× and
 4×: initial map, four discovered local villages, and two separately founded towns

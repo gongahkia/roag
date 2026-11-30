@@ -1157,14 +1157,21 @@
         }
       }
     ],
-    "matchedComparisonAvailable": false,
+    "matchedComparisonAvailable": true,
     "limitations": [
       "user screenshot confirms displayed panel; T3 status visible:false",
       "readiness evaluate timed out after 15000ms",
       "sampling rejected: Sampling requires visible, focused ?profile=1 game.",
       "no valid foreground 4x or matched after sample",
       "two earlier focus-qualified samples have different viewport sizes and large frame delivery gaps; not a matched FPS comparison"
-    ]
+    ],
+    "initialAttemptMatchedComparisonAvailable": false,
+    "followUp": {
+      "evidence": "foreground-first-session.json",
+      "qualifiedSamples": 12,
+      "scope": "same input/speed/viewport; each release default camera; not a large-population stress test"
+    },
+    "limitationScope": "limitations below describe the original attempt; later visible follow-up is separate"
   },
   "headless": {
     "conditions": "1280x800 DPR1; 2 seconds warmup; 10 seconds sample; isolated authored saves; no owned builds/tests concurrently; shared host/software rendering",

@@ -34,19 +34,25 @@ not lower prices. Human first-session acceptance remains unmeasured.
 The paid growth fixture distinguishes four discovered local villages on one
 104×30 town from a second founded town with four actual working residents.
 Matched headless 1×/4× samples, including initial and reverse-order repeats,
-are retained with regressions. These do not establish an overall speedup or
-unthrottled laptop FPS. The user showed the T3 panel displayed, but later tools
-still reported visible:false, readiness timed out and the focus guard rejected
-sampling. Earlier focus-qualified samples have different viewport sizes and
-large delivery gaps; no matched foreground after/4× conclusion is available.
-Physical low-memory testing and GC/whole-process/worker memory remain unmeasured.
+are retained with regressions. A later visible T3 follow-up now has 12 qualified
+foreground comparisons; see FOREGROUND_FIRST_SESSION.md and
+evidence/foreground-first-session.json. Same input/speed/viewport, each release's
+default 4× camera (narrow framing intentionally differs). T3 reported visible:true
+before/after each sample, with no focus/hidden events. Preview runtime is server,
+not direct physical laptop/GPU acceptance. Both releases deliver about
+60 rAF callbacks/s in these 0–30-resident inputs; the reported slowdown was not
+reproduced, and no frame-rate gain is established. This is not a 500+ population,
+maximum-region or low-memory-device foreground test. Physical GPU presentation,
+GC attribution and whole-process/GPU/worker memory remain unmeasured. Earlier
+hidden/failed samples are historical evidence, not a matched comparator.
 
 Implementation commits: 652ad554, 9bae7b09, 2ef08268; verification tools 6f3de604.
 Normal Sudo-disabled bundle d35e9fb5a5c12b8b996f1d8975654be86d401c28d939dab496f3ffe0fce13b67
 is frozen in build/opening-final-release and copied to build/site/settlement;
 HTTP hash on loopback 37612 matches. The browser-tested byte-identical cached
-comparison is on 37624; control 7706404a… is on 37620; initial candidate is on
-37623. Verify these servers before reuse. Synthetic profiling saves are excluded
+comparison is on 37624. Foreground control/final comparisons used 37625/37626,
+then those two temporary servers were stopped. Older 37620/37623 servers stopped.
+Verify servers before reuse. Synthetic profiling saves are excluded
 from the normal copy. No private saves, README files, sprite assets, Sudo behavior
 or local-only hosting policy changed. No push/public deployment. The previous
 performance tranche follows for historical context.
