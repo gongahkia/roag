@@ -7,6 +7,7 @@ abstract final class Rules {
   static const requestDuration = 75.0, civicDuration = 75.0;
   static const civicCost = 3000, civicGuests = 6;
   static const planningBudget = 8;
+  static const adaptivePlanningPopulation = 150, planningCohortTicks = 5;
   static const stoneSpeed = 1.18, rainCost = 1.25, briskSpeed = 1.08;
   static const gardenPathBenefit = 3, sociableBenefit = 3;
   static const tradeCredit = 250, marketDayBonus = 250;

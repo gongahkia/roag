@@ -742,7 +742,18 @@ class _LandscapePageState extends State<LandscapePage> {
     game.clearPreview();
     game.menuVisible = true;
     try {
-      if (action == 'ferries') {
+      if (action == 'simulation') {
+        final adaptive = !colony.adaptivePlanning;
+        for (final town in region.towns.values) {
+          town.colony.adaptivePlanning = adaptive;
+        }
+        save();
+        tell(
+          adaptive
+              ? 'Adaptive detail: routine decisions are less frequent in towns with 150+ residents. Full detail returns during emergencies or when many people are waiting.'
+              : 'Full detail: residents make routine decisions at the original frequency.',
+        );
+      } else if (action == 'ferries') {
         final id = await showDialog<String>(
           context: context,
           builder: (_) => FerryDialog(
@@ -2197,6 +2208,12 @@ class _LandscapePageState extends State<LandscapePage> {
                         ),
                       ),
                       const PopupMenuDivider(),
+                      PopupMenuItem(
+                        value: 'simulation',
+                        child: Text(
+                          'Simulation detail · ${colony.adaptivePlanning ? 'Adaptive' : 'Full'}',
+                        ),
+                      ),
                       const PopupMenuItem(
                         value: 'help',
                         child: Text('Controls & about'),

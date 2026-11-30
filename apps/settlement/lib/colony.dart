@@ -335,7 +335,21 @@ class Colony extends Residents {
   void decide(Resident r) => _enqueue(r, false);
   @override
   void plan(Resident r) => _enqueue(r, true);
+  bool adaptivePlanning = true;
+  bool get reducedPlanning =>
+      adaptivePlanning && people.length >= Rules.adaptivePlanningPopulation;
+  int planningPasses = 0;
   void _planBatch() {
+    // fixed simulation-time cohorts keep camera position out of saved outcomes.
+    // incidents and queue pressure retain the original cadence to drain bursts.
+    if (reducedPlanning &&
+        incident == null &&
+        planning.length <= Rules.planningBudget &&
+        (clock / .05).round() % Rules.planningCohortTicks != 0 &&
+        !planning.any((p) => actor(p.id)?.safetyRole != null)) {
+      return;
+    }
+    planningPasses++;
     for (var i = 0; i < Rules.planningBudget && planning.isNotEmpty; i++) {
       final request = planning.removeFirst();
       _queued.remove(request.id);
@@ -1875,6 +1889,7 @@ class Colony extends Residents {
       if (civicSpent > 0) 'civicSpent': civicSpent,
       if (civicDecisions.isNotEmpty) 'civicDecisions': civicDecisions,
       'navigationRevision': navigation.revision,
+      if (!adaptivePlanning) 'adaptivePlanning': false,
       'planning': planning.map((p) => p.toJson()).toList(),
       'special': special?.toJson(),
       'specialRng': specialRng,
@@ -2006,6 +2021,9 @@ class Colony extends Residents {
             environment: world.generation?.preset ?? EnvironmentPreset.plains,
           );
     colony.speed = integer(d, 'speed', 0, 20);
+    colony.adaptivePlanning = d.containsKey('adaptivePlanning')
+        ? flag(d, 'adaptivePlanning')
+        : true;
     if (!Rules.simulationSpeeds.contains(colony.speed) ||
         data['schema'] < 4 && colony.speed > 4) {
       throw const FormatException('Invalid speed.');

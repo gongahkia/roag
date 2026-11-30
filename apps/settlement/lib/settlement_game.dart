@@ -84,6 +84,8 @@ class SettlementGame extends FlameGame {
     'cachedFields': colony.navigation.cachedFields,
     'cachedFieldBytes': colony.navigation.cachedFieldBytes,
     'planningBacklog': colony.planning.length,
+    'reducedPlanning': colony.reducedPlanning,
+    'planningPasses': colony.planningPasses,
     'planned': colony.planned,
     'discardedPlans': colony.discardedPlans,
     'navigationRevision': colony.navigation.revision,
@@ -367,7 +369,14 @@ class SettlementGame extends FlameGame {
       }
       _stateAge += dt.clamp(0.0, .1);
       _saveAge += dt.clamp(0.0, .1);
-      presentation.update(dt, residents.actors.where(residentOutside));
+      final view = camera.visibleWorldRect.inflate(24);
+      presentation.update(
+        dt,
+        residents.actors.where(
+          (r) =>
+              residentOutside(r) && view.contains(Offset(r.x * 12, r.y * 12)),
+        ),
+      );
       updateSpeech(dt);
       if (watch != null) {
         if (presentationMicros.length >= 2048) presentationMicros.removeAt(0);

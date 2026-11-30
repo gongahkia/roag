@@ -620,6 +620,7 @@ class SettlementRegion {
               : 'Wayfarer'} ${towns.length + 1}',
     );
     final c = _regionalColony(site);
+    c.adaptivePlanning = capital.colony.adaptivePlanning;
     c.session.money = foundingAllocation;
     c.session.unlimited = freeBuild;
     if (!freeBuild) {
