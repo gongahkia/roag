@@ -11,7 +11,7 @@
   const metadata = () => {
     const r = JSON.parse(window.settlementPlatform.load());
     const t = r.towns.find(t => t.site === r.active), c = t.colony.colony;
-    const villages = r.frontier.finds.filter(f => f.kind === 'village');
+    const villages = (r.frontier?.finds || []).filter(f => f.kind === 'village');
     return {width: t.colony.width, height: t.colony.height,
       population: c.residents.length, speed: c.speed, clock: c.clock,
       towns: r.towns.length, villages: villages.length,
@@ -90,9 +90,16 @@
         'activeModelUs', 'backgroundModelUs', 'tradeUs', 'regionalSchedulingUs'])
         delta[key] = end[key] - start[key];
       const advancedSeconds = end.clock - start.clock;
+      const components = {};
+      for (const [name, counter] of Object.entries(end.timings || {})) {
+        const before = start.timings?.[name] || {calls:0,totalUs:0};
+        const calls = counter.calls - before.calls, totalUs = counter.totalUs - before.totalUs;
+        components[name] = {calls,totalUs,meanUs:calls?totalUs/calls:null,
+          lifetimeMaxUs:counter.maxUs,lastUs:counter.lastUs};
+      }
       const valid = !focusLost && !hidden && document.hasFocus() && !document.hidden &&
         (meta.speed === 0 ? advancedSeconds === 0 : advancedSeconds > 0);
-      return {label, metadata: meta, elapsedMs, advancedSeconds, valid, focusLost, hidden, maxBacklog,
+      return {label, metadata: meta, elapsedMs, advancedSeconds, valid, focusLost, hidden, maxBacklog, components,
         viewport: {width: innerWidth, height: innerHeight, dpr: devicePixelRatio},
         frameMs: stats(frames), framesOver33ms: frames.filter(x => x > 33.4).length,
         framesOver50ms: frames.filter(x => x > 50).length,

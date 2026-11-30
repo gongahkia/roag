@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/scheduler.dart';
+
 import 'package:flame/game.dart';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
@@ -180,7 +182,12 @@ class _LandscapePageState extends State<LandscapePage> {
             (!identical(interiorColony, colony) || !interior!.exists(colony))) {
           closeInterior();
         }
-        if (game.profile) browser.reportMetrics(jsonEncode(game.metrics));
+        if (game.profile) {
+          game.measure(
+            'metricsEncodeAndBridge',
+            () => browser.reportMetrics(jsonEncode(game.metrics)),
+          );
+        }
         if (mounted) {
           setState(() {});
           queueDiscoveryPresentation();
@@ -191,6 +198,9 @@ class _LandscapePageState extends State<LandscapePage> {
       },
     );
     game.region = region;
+    if (game.profile) {
+      SchedulerBinding.instance.addTimingsCallback(recordFrameTimings);
+    }
     browser.watchActivity((active) {
       browserActive = active;
       game.suspended = !active || preparingTerrain;
@@ -241,14 +251,31 @@ class _LandscapePageState extends State<LandscapePage> {
     });
   }
 
-  bool save() {
+  void recordFrameTimings(List<FrameTiming> frames) {
+    for (final frame in frames) {
+      game.recordTiming('flutterBuild', frame.buildDuration.inMicroseconds);
+      game.recordTiming('flutterRaster', frame.rasterDuration.inMicroseconds);
+      game.recordTiming('flutterTotal', frame.totalSpan.inMicroseconds);
+    }
+  }
+
+  bool save() => game.measure('saveTotal', saveProfiled);
+  bool saveProfiled() {
     if (debugSession != null) {
       saveStatus = 'Sudo copy · normal autosave paused';
       return false;
     }
     try {
       if (!migrationSafe) throw StateError('Original save is protected.');
-      if (!region.persist(region.snapshot(), browser.saveLocal)) {
+      final snapshot = game.measure('snapshotEncode', region.snapshot);
+      if (!game.measure(
+        'validateAndStore',
+        () => region.persist(
+          snapshot,
+          (text) =>
+              game.measure('storageBridge', () => browser.saveLocal(text)),
+        ),
+      )) {
         throw StateError(
           'The region changed before its checkpoint could be written.',
         );
@@ -1937,6 +1964,11 @@ class _LandscapePageState extends State<LandscapePage> {
   }
 
   Widget settlementHud(String hint, int lost) {
+    if (!game.profile) return buildHud(hint, lost);
+    return game.measure('hudWidgets', () => buildHud(hint, lost));
+  }
+
+  Widget buildHud(String hint, int lost) {
     final happiness = colony.happinessMean;
     final mood = happiness >= 70
         ? 'Content'
@@ -2791,6 +2823,9 @@ class _LandscapePageState extends State<LandscapePage> {
 
   @override
   void dispose() {
+    if (game.profile) {
+      SchedulerBinding.instance.removeTimingsCallback(recordFrameTimings);
+    }
     debugSession?.close();
     browser.unregisterDebug();
     browser.unwatchActivity();

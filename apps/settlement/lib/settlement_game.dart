@@ -30,6 +30,7 @@ import 'climate.dart';
 import 'region.dart';
 import 'vessel_presentation.dart';
 import 'interior.dart';
+import 'profile_timing.dart';
 
 class SettlementGame extends FlameGame {
   Colony colony;
@@ -54,11 +55,27 @@ class SettlementGame extends FlameGame {
   bool suspended = false;
   bool debugOverlay = false;
   final bool profile;
+  final Map<String, ProfileTiming> timings = {};
+  void recordTiming(String name, int us) {
+    if (profile) timings.putIfAbsent(name, ProfileTiming.new).record(us);
+  }
+
+  T measure<T>(String name, T Function() work) {
+    if (!profile) return work();
+    final watch = Stopwatch()..start();
+    try {
+      return work();
+    } finally {
+      recordTiming(name, watch.elapsedMicroseconds);
+    }
+  }
+
   final List<int> modelMicros = [], presentationMicros = [];
   int modelCalls = 0;
   int worldRenders = 0, coveredRenders = 0;
   final terrainView = TerrainViewCache();
   Map<String, Object> get metrics => {
+    'timings': {for (final e in timings.entries) e.key: e.value.toJson()},
     'modelMicros': modelMicros,
     'presentationMicros': presentationMicros,
     'modelCalls': modelCalls,
@@ -377,7 +394,11 @@ class SettlementGame extends FlameGame {
               residentOutside(r) && view.contains(Offset(r.x * 12, r.y * 12)),
         ),
       );
-      updateSpeech(dt);
+      if (profile) {
+        measure('speech', () => updateSpeech(dt));
+      } else {
+        updateSpeech(dt);
+      }
       if (watch != null) {
         if (presentationMicros.length >= 2048) presentationMicros.removeAt(0);
         presentationMicros.add(watch.elapsedMicroseconds);
@@ -764,7 +785,16 @@ class SettlementGame extends FlameGame {
       return;
     }
     if (profile) worldRenders++;
-    super.render(canvas);
+    final watch = profile ? (Stopwatch()..start()) : null;
+    try {
+      super.render(canvas);
+      renderOverlays(canvas);
+    } finally {
+      if (watch != null) recordTiming('gamePaint', watch.elapsedMicroseconds);
+    }
+  }
+
+  void renderOverlays(Canvas canvas) {
     if (!canvasReady) return;
     if (colony.phase == 'Night') {
       canvas.drawRect(
@@ -1153,6 +1183,7 @@ class _LandscapeLayer extends Component {
     drawings.season = game.colony.season;
     if (!identical(scene, _cachedScene) ||
         _cachedSeason != game.colony.season) {
+      final watch = game.profile ? (Stopwatch()..start()) : null;
       // rasterize unchanged land once at native resolution; camera motion and
       // feedback can then redraw without traversing every lot each frame.
       final recorder = PictureRecorder();
@@ -1176,6 +1207,9 @@ class _LandscapeLayer extends Component {
                 scene.at(c).scenery == Scenery.oak,
           )
           .toList();
+      if (watch != null) {
+        game.recordTiming('sceneBake', watch.elapsedMicroseconds);
+      }
     }
     final parcel = scene.parcel;
     final paint = Paint()
