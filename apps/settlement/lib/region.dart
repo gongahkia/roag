@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'json_fragment.dart';
+import 'construction_progression.dart';
 
 import 'climate.dart';
 import 'colony.dart';
@@ -195,6 +196,7 @@ class SettlementRegion {
   bool profile = false;
   int activeModelUs = 0, backgroundModelUs = 0, tradeUs = 0, schedulingUs = 0;
   ProgressionMode progression = ProgressionMode.legacy;
+  int constructionVersion = 0;
   int contentVersion = 0;
   final Set<Discovery> discoveries = {};
   final List<FrontierFind> frontier = [];
@@ -682,6 +684,7 @@ class SettlementRegion {
   String encode() => JsonFragment.object({
     'schema': schema,
     'regionalVersion': 1,
+    if (constructionVersion > 0) 'constructionVersion': constructionVersion,
     if (contentVersion > 0) 'contentVersion': contentVersion,
     'geography': geography.toJson(),
     'active': activeId,
@@ -968,6 +971,12 @@ class SettlementRegion {
       region.discoveryRng =
           1 + (region.capital.colony.world.seed + 67867967) % 2147483646;
       region.nextDiscoveryAt = region.clock + 3 * Rules.day;
+    }
+    if (raw.containsKey('constructionVersion')) {
+      if (raw['constructionVersion'] is! int || raw['constructionVersion'] != 1) {
+        bad();
+      }
+      region.constructionVersion = 1;
     }
     if (raw['frontier'] != null) region.restoreFrontier(raw['frontier']);
     for (final town in towns.values) {

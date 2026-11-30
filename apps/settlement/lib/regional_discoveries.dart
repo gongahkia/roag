@@ -1,12 +1,25 @@
 part of 'region.dart';
 
 extension SeasonalDiscoveries on SettlementRegion {
-  bool toolAvailable(Tool tool) =>
-      freeBuild ||
-      ([Tool.mineTrack, Tool.mineDepot].contains(tool)
-          ? toolAvailable(Tool.mineralWorks)
-          : (!Discovery.values.any((d) => d.tool == tool) ||
-                discoveries.any((d) => d.tool == tool)));
+  bool toolAvailable(Tool tool) {
+    if (freeBuild) return true;
+    if ([Tool.mineTrack, Tool.mineDepot].contains(tool)) {
+      return toolAvailable(Tool.mineralWorks);
+    }
+    final direct = ConstructionProgression.direct[tool];
+    if (direct != null) return discoveries.contains(direct);
+    if (constructionVersion == 0 || progression != ProgressionMode.discovery) {
+      return true;
+    }
+    return ConstructionProgression.starter.contains(tool) ||
+        (ConstructionProgression.sources[tool]?.any(discoveries.contains) ??
+            false);
+  }
+
+  List<Tool> constructionUnlocks(Discovery discovery) =>
+      constructionVersion == 0
+      ? [if (discovery.tool != null) discovery.tool!]
+      : ConstructionProgression.unlocks(discovery);
 
   bool eligibleDiscovery(Discovery d, {bool existingOffer = false}) {
     if (discoveries.contains(d)) return false;

@@ -48,6 +48,7 @@ class WorldDraft {
           : ProgressionMode.discovery,
     );
     if (frontiers || preset.newFrontier) r.enableFrontiers();
+    r.constructionVersion = 1;
     return r;
   }
 }
