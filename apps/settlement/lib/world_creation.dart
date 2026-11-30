@@ -34,7 +34,8 @@ class WorldDraft {
     this.frontiers = false,
   ]);
 
-  SettlementRegion createRegion() {
+  // recorded/programmatic drafts retain their catalogue unless creation opts in.
+  SettlementRegion createRegion({bool guidedConstruction = false}) {
     final r = SettlementRegion.fromColony(
       Colony(
           LandscapeSession(WorldGeneration.create(seed, preset)),
@@ -48,7 +49,7 @@ class WorldDraft {
           : ProgressionMode.discovery,
     );
     if (frontiers || preset.newFrontier) r.enableFrontiers();
-    r.constructionVersion = 1;
+    if (guidedConstruction) r.constructionVersion = 1;
     return r;
   }
 }

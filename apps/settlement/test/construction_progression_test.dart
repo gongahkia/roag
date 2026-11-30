@@ -8,8 +8,12 @@ import 'package:roag_settlement/construction_catalogue.dart';
 import 'package:roag_settlement/world_creation.dart';
 
 void main() {
-  SettlementRegion fresh([PlayMode mode = PlayMode.survival]) =>
-      WorldDraft('202', EnvironmentPreset.plains, mode, true).createRegion();
+  SettlementRegion fresh([PlayMode mode = PlayMode.survival]) => WorldDraft(
+    '202',
+    EnvironmentPreset.plains,
+    mode,
+    true,
+  ).createRegion(guidedConstruction: true);
   test('every tool belongs to a starter or discoverable family and appears exactly once in Creative', () {
     final covered = {
       ...ConstructionProgression.starter,

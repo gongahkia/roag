@@ -25,6 +25,9 @@ import 'region_map.dart';
 import 'debug_session.dart';
 import 'debug_panel.dart';
 import 'discovery_dialog.dart';
+import 'construction_catalogue.dart';
+import 'opening_guide.dart';
+import 'opening_guide_widgets.dart';
 import 'interior.dart';
 import 'frontier_dialog.dart';
 import 'interior_view.dart';
@@ -118,7 +121,7 @@ class _LandscapePageState extends State<LandscapePage> {
       EnvironmentPreset.plains,
       PlayMode.survival,
       true,
-    ).createRegion();
+    ).createRegion(guidedConstruction: true);
     try {
       final saved = browser.loadLocal();
       introduction = saved.isEmpty;
@@ -198,6 +201,7 @@ class _LandscapePageState extends State<LandscapePage> {
       },
     );
     game.region = region;
+    game.introductionVisible = introduction;
     if (game.profile) {
       SchedulerBinding.instance.addTimingsCallback(recordFrameTimings);
     }
@@ -358,7 +362,9 @@ class _LandscapePageState extends State<LandscapePage> {
 
   void select(Tool next) {
     if (!region.toolAvailable(next)) {
-      tell('Choose the matching Seasonal Discovery to unlock ${next.label}.');
+      tell(
+        'Choose a Seasonal Discovery that unlocks ${next.label}. View the construction list on each card.',
+      );
       return;
     }
     cancelGesture();
@@ -802,7 +808,21 @@ class _LandscapePageState extends State<LandscapePage> {
     game.clearPreview();
     game.menuVisible = true;
     try {
-      if (action == 'simulation') {
+      if (action == 'guide') {
+        final choice = await showDialog<GuideChoice>(
+          context: context,
+          builder: (_) => OpeningGuideDialog(region),
+        );
+        if (choice?.tool != null) {
+          select(choice!.tool!);
+        } else if (choice?.action == 'undo') {
+          history(false);
+        } else if (choice?.action == 'resume') {
+          setSpeed(1);
+        } else if (choice?.action != null) {
+          await menu(choice!.action!);
+        }
+      } else if (action == 'simulation') {
         final adaptive = !colony.adaptivePlanning;
         for (final town in region.towns.values) {
           town.colony.adaptivePlanning = adaptive;
@@ -983,6 +1003,7 @@ class _LandscapePageState extends State<LandscapePage> {
           replaceRegion(imported);
           migrationSafe = true;
           introduction = false;
+          game.introductionVisible = false;
           final saved = save();
           game.home();
           if (saved) tell('Landscape imported.');
@@ -1006,11 +1027,14 @@ class _LandscapePageState extends State<LandscapePage> {
           ),
         );
         if (draft != null && mounted) {
-          final prepared = await prepareWorld(draft.createRegion);
+          final prepared = await prepareWorld(
+            () => draft.createRegion(guidedConstruction: true),
+          );
           if (prepared == null || !mounted) return;
           replaceRegion(prepared);
           migrationSafe = true;
           introduction = true;
+          game.introductionVisible = true;
           final saved = save();
           game.home();
           if (saved) tell('${draft.preset.label} · seed ${draft.seed}');
@@ -1225,6 +1249,7 @@ class _LandscapePageState extends State<LandscapePage> {
     presentedDiscovery = null;
     debugSession?.region = next;
     game.region = region;
+    game.introductionVisible = introduction;
     game.colony = colony;
     game.resetPresentation();
     conversation = null;
@@ -1246,6 +1271,7 @@ class _LandscapePageState extends State<LandscapePage> {
     debugSession = debug;
     region = debug.region;
     game.region = region;
+    game.introductionVisible = introduction;
     game.colony = colony;
     game.debugOverlay = true;
     game.resetPresentation();
@@ -1311,6 +1337,7 @@ class _LandscapePageState extends State<LandscapePage> {
     region = debug.original;
     debugSession = null;
     game.region = region;
+    game.introductionVisible = introduction;
     game.colony = colony;
     game.debugOverlay = false;
     game.resetPresentation();
@@ -1790,18 +1817,24 @@ class _LandscapePageState extends State<LandscapePage> {
     ),
   );
 
-  (Tool, bool, int, String)? _catalogueInputs;
+  final Set<String> expandedCatalogueGroups = {}, collapsedCatalogueGroups = {};
+  (Tool, bool, int, String, String)? _catalogueInputs;
   Widget? _catalogue;
+
+  bool catalogueGroupOpen(String group) =>
+      expandedCatalogueGroups.contains(group) ||
+      (!collapsedCatalogueGroups.contains(group) &&
+          (region.freeBuild ||
+              region.constructionVersion == 0 ||
+              group == 'Start here'));
 
   Widget constructionCatalogue() {
     final inputs = (
       tool,
       session.unlimited,
       game.art.length,
-      Discovery.values
-          .where((d) => d.tool != null && region.toolAvailable(d.tool!))
-          .map((d) => d.id)
-          .join(','),
+      '${region.constructionVersion}:${region.progression.name}:${Tool.values.where(region.toolAvailable).map((t) => t.name).join(',')}',
+      '${expandedCatalogueGroups.join(',')}|${collapsedCatalogueGroups.join(',')}',
     );
     if (inputs != _catalogueInputs) {
       _catalogueInputs = inputs;
@@ -1815,179 +1848,75 @@ class _LandscapePageState extends State<LandscapePage> {
             style: const TextStyle(fontSize: 14, color: Color(0xffeadfbd)),
           ),
           const SizedBox(height: 6),
-          for (final group in <String, List<Tool>>{
-            'Homes': [
-              Tool.cottage,
-              Tool.chimneyCottage,
-              Tool.clayCottage,
-              Tool.rowHouse,
-              Tool.gableCottage,
-              Tool.courtyardHouse,
-            ],
-            'Work': [
-              Tool.garden,
-              Tool.workshop,
-              Tool.lumberCamp,
-              Tool.market,
-              Tool.inn,
-            ],
-            'Preparedness': [
-              Tool.firehouse,
-              Tool.watchpost,
-              Tool.refuge,
-              Tool.repair,
-            ],
-            'Social': [
-              Tool.green,
-              Tool.hall,
-              Tool.wellCourt,
-              Tool.kennel,
-              Tool.fountainSquare,
-              Tool.gatePlaza,
-              Tool.readingRoom,
-              Tool.musicHall,
-              Tool.ruinCourt,
-            ],
-            'Civic life': [
-              Tool.forum,
-              Tool.chapel,
-              Tool.domedSanctuary,
-              Tool.steppedShrine,
-              Tool.pagoda,
-              Tool.citadel,
-              Tool.ancientColumn,
-              Tool.ceremonialGate,
-              Tool.waysideChapel,
-              Tool.starShrine,
-              Tool.memorial,
-              Tool.pyramidalHall,
-              Tool.domedPavilion,
-              Tool.terracedShrine,
-              Tool.fortifiedGate,
-              Tool.stoneRetreat,
-            ],
-            'Animal husbandry': [
-              Tool.pasture,
-              Tool.chickenCoop,
-              Tool.duckPond,
-              Tool.wetlandSanctuary,
-            ],
-            'Habitats': [
-              Tool.festivalGarden,
-              Tool.shadeGrove,
-              Tool.palmGrove,
-              Tool.meadow,
-              Tool.reedGarden,
-              Tool.dryGarden,
-              Tool.flowerBed,
-              Tool.plantNursery,
-              Tool.coniferGrove,
-            ],
-            'Food and hospitality': [
-              Tool.bakehouse,
-              Tool.communityKitchen,
-              Tool.foodStall,
-            ],
-            'Frontier outposts': [Tool.foragingCamp, Tool.rangerLodge],
-            'Boundaries and gates': [
-              Tool.boundaryPanel,
-              Tool.stockade,
-              Tool.barFence,
-              Tool.boundaryTower,
-              Tool.frontierGate,
-              Tool.wideFrontierGate,
-            ],
-            'Specialist workshops': [
-              Tool.apothecary,
-              Tool.alchemist,
-              Tool.jeweller,
-            ],
-            'Farming and crafts': [
-              Tool.windmill,
-              Tool.apiary,
-              Tool.forge,
-              Tool.weaver,
-              Tool.carpenter,
-              Tool.potteryStall,
-              Tool.leatherStall,
-              Tool.toolStall,
-              Tool.loadingYard,
-            ],
-            'Waterfront': [
-              Tool.fishingWharf,
-              Tool.cargoWharf,
-              Tool.ferryLanding,
-            ],
-            'Textiles and household life': [Tool.tailor, Tool.wardrobe],
-            'Soils and waterworks': [
-              Tool.cultivatedBed,
-              Tool.trough,
-              Tool.cistern,
-              Tool.washPlace,
-            ],
-            'Mine logistics': [Tool.mineDepot, Tool.mineTrack],
-            'Roads': [Tool.path, Tool.stoneRoad, Tool.gardenPath],
-            'Landscape': [Tool.clear, Tool.plant, Tool.bridge],
-            'Manage': [Tool.remove],
-            if (Discovery.values.any(
-              (d) => d.tool != null && region.toolAvailable(d.tool!),
-            ))
-              'Discovered capabilities': [
-                for (final d in Discovery.values)
-                  if (d.tool != null && region.toolAvailable(d.tool!)) d.tool!,
-              ],
-          }.entries) ...[
-            Padding(
-              padding: const EdgeInsets.fromLTRB(8, 18, 8, 6),
-              child: Text(
-                group.key,
-                style: const TextStyle(fontSize: 11, color: Color(0xffd8c78f)),
-              ),
-            ),
-            for (final t in group.value)
-              Semantics(
-                selected: tool == t,
-                child: Material(
-                  color: tool == t
-                      ? const Color(0xff303e32)
-                      : Colors.transparent,
-                  child: ListTile(
-                    selected: tool == t,
-                    selectedTileColor: const Color(0xff303e32),
-                    selectedColor: const Color(0xffead39b),
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 7,
-                    ),
-                    leading: BuildThumbnail(t, game.art),
-                    title: Text(
-                      '${t.index > 9 ? '' : '${t.index == 9 ? 0 : t.index + 1} '}${t.label} · ${session.unlimited
-                          ? 'Free'
-                          : t == Tool.repair
-                          ? '1–5 coins/building'
-                          : Rules.cost(t.name) == 0
-                          ? 'Free'
-                          : '${Rules.coins(Rules.cost(t.name))} coins${t == Tool.bridge ? '/water cell' : ''}'}',
-                      style: const TextStyle(fontSize: 12),
-                    ),
-                    subtitle: Padding(
-                      padding: const EdgeInsets.only(top: 5),
-                      child: Text(
-                        t.purpose,
-                        style: const TextStyle(
-                          fontSize: 10,
-                          height: 1.4,
-                          color: Color(0xffb9c4ad),
-                        ),
-                      ),
-                    ),
-                    trailing: tool == t
-                        ? const Icon(Icons.check, size: 14)
-                        : null,
-                    onTap: () => select(t),
+          for (final group in ConstructionCatalogue.available(
+            region,
+          ).entries) ...[
+            TextButton(
+              onPressed: () => setState(() {
+                if (catalogueGroupOpen(group.key)) {
+                  expandedCatalogueGroups.remove(group.key);
+                  collapsedCatalogueGroups.add(group.key);
+                } else {
+                  collapsedCatalogueGroups.remove(group.key);
+                  expandedCatalogueGroups.add(group.key);
+                }
+              }),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  '${group.key} · ${group.value.length}${catalogueGroupOpen(group.key) ? ' ▾' : ' ▸'}',
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: Color(0xffd8c78f),
                   ),
                 ),
               ),
+            ),
+            if (catalogueGroupOpen(group.key))
+              for (final t in group.value)
+                Semantics(
+                  selected: tool == t,
+                  child: Material(
+                    color: tool == t
+                        ? const Color(0xff303e32)
+                        : Colors.transparent,
+                    child: ListTile(
+                      selected: tool == t,
+                      selectedTileColor: const Color(0xff303e32),
+                      selectedColor: const Color(0xffead39b),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 7,
+                      ),
+                      leading: BuildThumbnail(t, game.art),
+                      title: Text(
+                        '${t.index > 9 ? '' : '${t.index == 9 ? 0 : t.index + 1} '}${t.label} · ${session.unlimited
+                            ? 'Free'
+                            : t == Tool.repair
+                            ? '1–5 coins/building'
+                            : Rules.cost(t.name) == 0
+                            ? 'Free'
+                            : '${Rules.coins(Rules.cost(t.name))} coins${t == Tool.bridge ? '/water cell' : ''}'}',
+                        style: const TextStyle(fontSize: 12),
+                      ),
+                      subtitle: Padding(
+                        padding: const EdgeInsets.only(top: 5),
+                        child: Text(
+                          t.purpose,
+                          style: const TextStyle(
+                            fontSize: 10,
+                            height: 1.4,
+                            color: Color(0xffb9c4ad),
+                          ),
+                        ),
+                      ),
+                      trailing: tool == t
+                          ? const Icon(Icons.check, size: 14)
+                          : null,
+                      onTap: () => select(t),
+                    ),
+                  ),
+                ),
           ],
         ],
       );
@@ -2268,6 +2197,10 @@ class _LandscapePageState extends State<LandscapePage> {
                         child: Text('Scenario & settlement history'),
                       ),
                       const PopupMenuItem(
+                        value: 'guide',
+                        child: Text('Settlement guide'),
+                      ),
+                      const PopupMenuItem(
                         value: 'world',
                         child: Text('World information & seed'),
                       ),
@@ -2435,6 +2368,13 @@ class _LandscapePageState extends State<LandscapePage> {
                     ),
                   ),
                   const SizedBox(height: 18),
+                  if (region.constructionVersion > 0 &&
+                      !region.freeBuild &&
+                      colony.world.parcels.isEmpty)
+                    OpeningGuidePanel(
+                      OpeningGuide.of(region),
+                      open: () => menu('guide'),
+                    ),
                   constructionCatalogue(),
                 ],
               ),
@@ -2714,13 +2654,17 @@ class _LandscapePageState extends State<LandscapePage> {
                                                   ),
                                                 ),
                                                 const SizedBox(height: 6),
-                                                const Text(
-                                                  'Drag cottages beside paths to welcome people. Add workplaces and parks; watch coins, mood and neighbours. Clear trees to expand, bridge water, and build around rock. Find every tool in the sidebar.',
+                                                Text(
+                                                  region.freeBuild
+                                                      ? 'Creative starts when you choose Start building. Every tool is available and construction is free. Open any catalogue category, then click or drag beside paths. Escape cancels an unfinished stroke; Undo reverses construction.'
+                                                      : 'The town is paused until you start. Build four Cottages beside the existing path, then add a Farm, Market and Park. The settlement checklist explains work, Village and your first parcel. Construction is charged when you release; Escape cancels and Undo reverses mistakes.',
                                                 ),
                                                 TextButton(
-                                                  onPressed: () => setState(
-                                                    () => introduction = false,
-                                                  ),
+                                                  onPressed: () => setState(() {
+                                                    introduction = false;
+                                                    game.introductionVisible =
+                                                        false;
+                                                  }),
                                                   child: const Text(
                                                     'Start building',
                                                   ),

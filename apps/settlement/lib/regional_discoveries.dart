@@ -19,7 +19,9 @@ extension SeasonalDiscoveries on SettlementRegion {
   List<Tool> constructionUnlocks(Discovery discovery) =>
       constructionVersion == 0
       ? [if (discovery.tool != null) discovery.tool!]
-      : ConstructionProgression.unlocks(discovery);
+      : ConstructionProgression.unlocks(discovery)
+            .where((tool) => !toolAvailable(tool))
+            .toList();
 
   bool eligibleDiscovery(Discovery d, {bool existingOffer = false}) {
     if (discoveries.contains(d)) return false;

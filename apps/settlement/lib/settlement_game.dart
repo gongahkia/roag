@@ -46,6 +46,7 @@ class SettlementGame extends FlameGame {
   bool inspectMode = false, reducedMotion = false, menuVisible = false;
   bool cameraGesture = false;
   bool discoveryVisible = false;
+  bool introductionVisible = false;
   bool interiorVisible = false;
   double parcelRevealAge = 3;
   bool dialogueOpen = false;
@@ -104,6 +105,8 @@ class SettlementGame extends FlameGame {
     'worldRenders': worldRenders,
     'coveredRenders': coveredRenders,
     'interiorVisible': interiorVisible,
+    'introductionVisible': introductionVisible,
+    'discoveryVisible': discoveryVisible,
     'cameraGesture': cameraGesture,
     'terrainViewPixelBytes': terrainView.pixelBytes,
     'terrainViewHits': terrainView.hits,
@@ -242,12 +245,15 @@ class SettlementGame extends FlameGame {
 
   void home() {
     camera.viewfinder.position = Vector2(
-      math.max(9 * tile, (canvasSize.x / 2 - 24) / 4),
+      foundingCameraX(canvasSize.x),
       (session.world.arrival.y + .5) * tile,
     );
     camera.viewfinder.zoom = 4;
     clearPreview();
   }
+
+  static double foundingCameraX(double width) =>
+      math.max(5 * tile, (width / 2 - 24) / 4);
 
   InteriorTarget? interiorAt(Offset point) {
     final p = camera.globalToLocal(Vector2(point.dx, point.dy));
@@ -401,7 +407,7 @@ class SettlementGame extends FlameGame {
     if (parcelRevealAge < 3) parcelRevealAge += dt.clamp(0.0, .1);
     if (!suspended && canvasReady) {
       final watch = profile ? (Stopwatch()..start()) : null;
-      if (!discoveryVisible) {
+      if (!discoveryVisible && !introductionVisible) {
         if (region == null) {
           residents.update(dt);
         } else {
@@ -410,7 +416,7 @@ class SettlementGame extends FlameGame {
         }
       }
       if (watch != null) {
-        if (!discoveryVisible) {
+        if (!discoveryVisible && !introductionVisible) {
           modelCalls++;
           if (modelMicros.length >= 2048) modelMicros.removeAt(0);
           modelMicros.add(watch.elapsedMicroseconds);

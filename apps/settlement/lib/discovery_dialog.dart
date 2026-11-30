@@ -4,6 +4,7 @@ import 'dart:ui' show PointerDeviceKind;
 import 'package:material_ui/material_ui.dart';
 
 import 'region.dart';
+import 'model.dart';
 
 class DiscoveryDialog extends StatelessWidget {
   final SettlementRegion region;
@@ -16,7 +17,11 @@ class DiscoveryDialog extends StatelessWidget {
     if (offer != null) {
       return PopScope(
         canPop: false,
-        child: _DiscoveryOfferDialog(offer, celebrate: celebrate),
+        child: _DiscoveryOfferDialog(
+          offer,
+          celebrate: celebrate,
+          unlocks: region.constructionUnlocks,
+        ),
       );
     }
     return AlertDialog(
@@ -58,7 +63,12 @@ class DiscoveryDialog extends StatelessWidget {
 class _DiscoveryOfferDialog extends StatelessWidget {
   final DiscoveryOffer offer;
   final bool celebrate;
-  const _DiscoveryOfferDialog(this.offer, {required this.celebrate});
+  final List<Tool> Function(Discovery) unlocks;
+  const _DiscoveryOfferDialog(
+    this.offer, {
+    required this.celebrate,
+    required this.unlocks,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -157,7 +167,10 @@ class _DiscoveryOfferDialog extends StatelessWidget {
                                     for (final discovery in offer.choices)
                                       SizedBox(
                                         width: cardWidth,
-                                        child: _DiscoveryCard(discovery),
+                                        child: _DiscoveryCard(
+                                          discovery,
+                                          unlocks(discovery),
+                                        ),
                                       ),
                                   ],
                                 ),
@@ -193,7 +206,8 @@ class _DiscoveryOfferDialog extends StatelessWidget {
 
 class _DiscoveryCard extends StatelessWidget {
   final Discovery discovery;
-  const _DiscoveryCard(this.discovery);
+  final List<Tool> unlocks;
+  const _DiscoveryCard(this.discovery, this.unlocks);
 
   @override
   Widget build(BuildContext context) {
@@ -304,6 +318,47 @@ class _DiscoveryCard extends StatelessWidget {
                     ),
                   ),
                   const Spacer(),
+                  if (unlocks.isNotEmpty)
+                    TextButton(
+                      style: TextButton.styleFrom(
+                        foregroundColor: const Color(0xff2c392f),
+                      ),
+                      onPressed: () => showDialog<void>(
+                        context: context,
+                        builder: (_) => AlertDialog(
+                          title: Text('${discovery.label} · construction'),
+                          content: SizedBox(
+                            width: 420,
+                            child: SingleChildScrollView(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  for (final tool in unlocks)
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                        bottom: 10,
+                                      ),
+                                      child: Text(
+                                        '${tool.label}\n${tool.purpose}',
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(context),
+                              child: const Text('Back to choices'),
+                            ),
+                          ],
+                        ),
+                      ),
+                      child: Text(
+                        'View ${unlocks.length} construction unlocks',
+                      ),
+                    ),
                   const SizedBox(height: 18),
                   FilledButton(
                     style: FilledButton.styleFrom(
