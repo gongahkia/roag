@@ -5,6 +5,21 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
+Expanded-world component profiling is complete; see EXPANDED_COMPONENT_PROFILE.md
+and evidence/expanded-component-profile.json. It now includes actual procedural
+unlocks to 120×110, twenty checkpoints, sparse 48-person/10-village and dense
+628-person/6-new-village maximum maps, native cold/warm equal-time comparisons,
+100 complete snapshots and ten successful headless scenarios. Main new finding:
+the 16 MiB navigation cache holds only 105 full-map fields at maximum size; a warm
+20-second dense run rebuilt/evicted 6,624 fields, identically across three repeats.
+First recommended optimization is compact walkable-node field storage, preserving
+route/replay equivalence and the memory bound. Saves and full-scene baking also
+show large synchronous costs. No optimization was made in this measurement pass.
+All 564 tests, analysis, formatting and normal build pass. Opt-in component timers
+were added in 3cd3ec52; profiling build 21e9d202 is on port 37614, while the normal
+game on port 37612 remains 2642dab8. T3 timing controls were excluded due to
+visibility/simulation suspension; headless results are not live laptop FPS.
+
 The general browser-overhead tranche is complete. See OVERHEAD_CACHE.md and
 evidence/overhead-cache.json: immutable-scene HUD topology caching, one mood scan
 per HUD refresh, cached per-frame actor depths, lower cosmetic overlay detail
