@@ -28,7 +28,7 @@ void main() {
     () {
       final world = Landscape(202, 100, 100, [
         for (var y = 0; y < 100; y++)
-          for (var x = 0; x < 100; x++) Lot(path: y < 2),
+          for (var x = 0; x < 100; x++) Lot(path: true),
       ]);
       final nav = Navigation(world);
       const start = Cell(0, 0), goal = Cell(50, 0);

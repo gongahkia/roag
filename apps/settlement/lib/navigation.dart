@@ -100,11 +100,32 @@ class Navigation {
   int searches = 0, hits = 0, expansions = 0, fieldsBuilt = 0, stale = 0;
   int cacheEvictions = 0;
   final Map<Cell, _Field> _fields = {};
+  Int32List? _nodeIndex;
+  List<Cell>? _nodes;
+  void _indexRoads() {
+    if (_nodes != null) return;
+    final indices = Int32List(world.lots.length)
+      ..fillRange(0, world.lots.length, -1);
+    final nodes = <Cell>[];
+    for (final cell in world.cells) {
+      // closed roads remain indexed so closure/ferry invalidation can reuse topology.
+      if (!world.at(cell).path) continue;
+      indices[world.indexOf(cell)] = nodes.length;
+      nodes.add(cell);
+    }
+    _nodeIndex = indices;
+    _nodes = nodes;
+  }
+
+  int _indexOf(Cell cell) => _nodeIndex![world.indexOf(cell)];
+  int get indexedRoadNodes => _nodes?.length ?? 0;
+  int get nodeIndexBytes => _nodeIndex?.lengthInBytes ?? 0;
   int get cachedFields => _fields.length;
   int get _fieldBytes =>
-      world.lots.length *
+      _nodes!.length *
       (Float64List.bytesPerElement + Int32List.bytesPerElement);
-  int get cachedFieldBytes => cachedFields * _fieldBytes;
+  int get cachedFieldBytes =>
+      cachedFields == 0 ? 0 : cachedFields * _fieldBytes;
   Navigation(
     this.world, {
     this.rain = false,
@@ -117,6 +138,10 @@ class Navigation {
     double? weatherCost,
     double marshCost = 1.5,
   }) {
+    if (!identical(world, next)) {
+      _nodeIndex = null;
+      _nodes = null;
+    }
     world = next;
     rain = raining;
     this.weatherCost = weatherCost;
@@ -134,17 +159,18 @@ class Navigation {
       return cached;
     }
     fieldsBuilt++;
-    final f = _Field(revision, world.lots.length), heap = _Heap();
-    final end = world.indexOf(goal);
+    _indexRoads();
+    final f = _Field(revision, _nodes!.length), heap = _Heap();
+    final end = _indexOf(goal);
     f.distance[end] = 0;
     heap.add((0, end));
     while (heap.data.isNotEmpty) {
       final (distance, index) = heap.pop();
       if (distance > f.distance[index]) continue;
       expansions++;
-      final cell = world.cellAtIndex(index);
+      final cell = _nodes![index];
       for (final n in world.pathNeighbours(cell)) {
-        final i = world.indexOf(n),
+        final i = _indexOf(n),
             cost =
                 distance +
                 edgeTravelCost(
@@ -179,7 +205,7 @@ class Navigation {
     }
     if (!valid(start) || !valid(goal)) return double.infinity;
     if (start == goal) return 0;
-    return _field(goal).distance[world.indexOf(start)];
+    return _field(goal).distance[_indexOf(start)];
   }
 
   List<Cell>? route(Cell start, Cell goal, {int? expectedRevision}) {
@@ -192,13 +218,13 @@ class Navigation {
     // an actor already at its destination needs no reverse field or LRU eviction.
     if (start == goal) return [start];
     final f = _field(goal);
-    var i = world.indexOf(start);
+    var i = _indexOf(start);
     if (!f.distance[i].isFinite) return null;
-    final result = <Cell>[start], end = world.indexOf(goal);
+    final result = <Cell>[start], end = _indexOf(goal);
     while (i != end) {
       i = f.next[i];
       if (i < 0 || result.length > world.lots.length) return null;
-      result.add(world.cellAtIndex(i));
+      result.add(_nodes![i]);
     }
     return result;
   }

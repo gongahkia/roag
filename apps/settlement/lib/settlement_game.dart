@@ -100,6 +100,8 @@ class SettlementGame extends FlameGame {
     'cacheEvictions': colony.navigation.cacheEvictions,
     'cachedFields': colony.navigation.cachedFields,
     'cachedFieldBytes': colony.navigation.cachedFieldBytes,
+    'indexedRoadNodes': colony.navigation.indexedRoadNodes,
+    'nodeIndexBytes': colony.navigation.nodeIndexBytes,
     'planningBacklog': colony.planning.length,
     'reducedPlanning': colony.reducedPlanning,
     'planningPasses': colony.planningPasses,

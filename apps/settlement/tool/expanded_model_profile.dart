@@ -41,8 +41,10 @@ void main() {
             'cacheEvictions': c.navigation.cacheEvictions - evictions,
             'cachedFields': c.navigation.cachedFields,
             'retainedFieldBytes': c.navigation.cachedFieldBytes,
+            'indexedRoadNodes': c.navigation.indexedRoadNodes,
+            'nodeIndexBytes': c.navigation.nodeIndexBytes,
             'logicalFieldArrayBytesAllocated':
-                (c.navigation.fieldsBuilt - fields) * c.world.lots.length * 12,
+                (c.navigation.fieldsBuilt - fields) * c.navigation.indexedRoadNodes * 12,
             'expansions': c.navigation.expansions - expansions,
           });
         }
