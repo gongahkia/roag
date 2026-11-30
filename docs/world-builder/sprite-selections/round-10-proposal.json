@@ -1,0 +1,1100 @@
+{
+  "round": 10,
+  "status": "unapproved candidates; no runtime changes",
+  "audit": {
+    "catalogue_records": 11887,
+    "catalogue_schema": 5,
+    "excluded_blank_guide_annotation": 4772,
+    "occupied_by_pack": {
+      "godot-node-icons": {
+        "bound_source": 4,
+        "silhouette_matches_bound": 16,
+        "unbound": 633
+      },
+      "input-prompts": {
+        "unbound": 786
+      },
+      "urizen": {
+        "bound_source": 852,
+        "exact_pixels_already_bound": 8,
+        "silhouette_matches_bound": 43,
+        "unbound": 4773
+      }
+    },
+    "occupied_by_status": {
+      "bound_source": 856,
+      "exact_pixels_already_bound": 8,
+      "silhouette_matches_bound": 59,
+      "unbound": 6192
+    },
+    "occupied_records": 7115,
+    "settlement_source_crops": 856
+  },
+  "reviewedCanonicalCrops": 454,
+  "recommendedCount": 60,
+  "previousAcceptedCount": 790,
+  "groups": {
+    "Raised timber settlements": 20,
+    "Webbed underground ruins": 20,
+    "Waterside workshop courtyards": 20
+  },
+  "candidates": [
+    {
+      "id": "urizen-onebit-r33-c007",
+      "group": "Raised timber settlements",
+      "label": "Joined roof facade",
+      "proposal": "Proposal: assemble native timber hamlets on dry edges of Wetlands or Highland terraces, with connected approaches and existing households/services. Validate all joins first; these are fragments, not twenty independent buildings. No new resident population per prop.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        92,
+        430,
+        12,
+        12
+      ],
+      "rgba_sha256": "09118e0c5f61e2ba0b08c2a99abb1314fa8709b31e8effcf9d3c615c1186933e",
+      "foreground_mask_sha256": "1e722c6ac7258c77aa346f7fe604dfcd1a161d4952386935e12fcbe400f88fb4",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r33-c008",
+      "group": "Raised timber settlements",
+      "label": "Open gable facade",
+      "proposal": "Proposal: assemble native timber hamlets on dry edges of Wetlands or Highland terraces, with connected approaches and existing households/services. Validate all joins first; these are fragments, not twenty independent buildings. No new resident population per prop.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        105,
+        430,
+        12,
+        12
+      ],
+      "rgba_sha256": "a1a9be878fbe1bdd4c7a095ac9aaa9121862280e28f6a982e5261c9bbe68f747",
+      "foreground_mask_sha256": "5b0280af5416113056e0edcc1dbf75951a2c882eca4a46e6d988667579be00a9",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r33-c009",
+      "group": "Raised timber settlements",
+      "label": "Low gabled facade",
+      "proposal": "Proposal: assemble native timber hamlets on dry edges of Wetlands or Highland terraces, with connected approaches and existing households/services. Validate all joins first; these are fragments, not twenty independent buildings. No new resident population per prop.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        118,
+        430,
+        12,
+        12
+      ],
+      "rgba_sha256": "60ff0e28bbdc1adbea6b241a6f19d65be476aa472692704d5a71e531e58c83a3",
+      "foreground_mask_sha256": "56971274ead0e9ae110b2fd2805c33a730a3059a315f58bef66301523c595ad9",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r33-c010",
+      "group": "Raised timber settlements",
+      "label": "Stepped roof facade",
+      "proposal": "Proposal: assemble native timber hamlets on dry edges of Wetlands or Highland terraces, with connected approaches and existing households/services. Validate all joins first; these are fragments, not twenty independent buildings. No new resident population per prop.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        131,
+        430,
+        12,
+        12
+      ],
+      "rgba_sha256": "d2043dd3fc75d24b7f8db134dec6e670afa6512d0331c9af71f70d5d8aff1d99",
+      "foreground_mask_sha256": "d962311aa015448cd56ecb60f9909c96572318fa1cc7d1584a595a034ce49c32",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r33-c011",
+      "group": "Raised timber settlements",
+      "label": "Chimney-like upper segment",
+      "proposal": "Proposal: assemble native timber hamlets on dry edges of Wetlands or Highland terraces, with connected approaches and existing households/services. Validate all joins first; these are fragments, not twenty independent buildings. No new resident population per prop.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        144,
+        430,
+        12,
+        12
+      ],
+      "rgba_sha256": "2bfe7dabb46411e731ea7e224a383ffc237e7d73e7ba0fc37162bed9ad8d9573",
+      "foreground_mask_sha256": "2e0be99b94271d70f84d16bd663b46c3c92d986f051cd510c29c56746ad2979c",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r33-c012",
+      "group": "Raised timber settlements",
+      "label": "Sloping roof segment",
+      "proposal": "Proposal: assemble native timber hamlets on dry edges of Wetlands or Highland terraces, with connected approaches and existing households/services. Validate all joins first; these are fragments, not twenty independent buildings. No new resident population per prop.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        157,
+        430,
+        12,
+        12
+      ],
+      "rgba_sha256": "7acfdcc52203327c4f1176a1b41dc2215fc75adfec3846c60ca67088f7952d95",
+      "foreground_mask_sha256": "83295a6231b0f894e4c5843404b8297cf89bfe81e7590a07ddc9e2b90f23d01a",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r33-c018",
+      "group": "Raised timber settlements",
+      "label": "Small raised facade A",
+      "proposal": "Proposal: assemble native timber hamlets on dry edges of Wetlands or Highland terraces, with connected approaches and existing households/services. Validate all joins first; these are fragments, not twenty independent buildings. No new resident population per prop.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        235,
+        430,
+        12,
+        12
+      ],
+      "rgba_sha256": "a9638d57789d474d71c69f2bebe2aedb8caf874bd4aed5fbd10b12941753ca73",
+      "foreground_mask_sha256": "22115ba76baade2b7a1d44f77c003dc256a927589133b4cab6109560e8971628",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r33-c019",
+      "group": "Raised timber settlements",
+      "label": "Small raised facade B",
+      "proposal": "Proposal: assemble native timber hamlets on dry edges of Wetlands or Highland terraces, with connected approaches and existing households/services. Validate all joins first; these are fragments, not twenty independent buildings. No new resident population per prop.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        248,
+        430,
+        12,
+        12
+      ],
+      "rgba_sha256": "f77e4d9ddf6dca0c2735c048b22062f07311210a480f2180178ed773544483f7",
+      "foreground_mask_sha256": "3a26eca013fd55367218f03f9d4e272d4c4da75fe9f70ac472fbdc98282ab93f",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r33-c020",
+      "group": "Raised timber settlements",
+      "label": "Small raised facade C",
+      "proposal": "Proposal: assemble native timber hamlets on dry edges of Wetlands or Highland terraces, with connected approaches and existing households/services. Validate all joins first; these are fragments, not twenty independent buildings. No new resident population per prop.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        261,
+        430,
+        12,
+        12
+      ],
+      "rgba_sha256": "88dec0a0cf67f3cad3ce973d0eb7f8f3cc629f70da12451eea9d9a97eb537311",
+      "foreground_mask_sha256": "cd218534d6ea5ac08ec3d38eeb8d016d6198ed39ec72abc9dcd335e46f739fc3",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r01-c013",
+      "group": "Raised timber settlements",
+      "label": "Arched timber doorway A",
+      "proposal": "Proposal: assemble native timber hamlets on dry edges of Wetlands or Highland terraces, with connected approaches and existing households/services. Validate all joins first; these are fragments, not twenty independent buildings. No new resident population per prop.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        170,
+        14,
+        12,
+        12
+      ],
+      "rgba_sha256": "6444852370b6ec2db30d2c3d8f28a96a9be487770c5113a7ba65a6646148a29c",
+      "foreground_mask_sha256": "7023a79bbda8c462a723627633d6f4e1ddb3f87750d771dbbb9aae12c6fa6613",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r01-c014",
+      "group": "Raised timber settlements",
+      "label": "Arched timber doorway B",
+      "proposal": "Proposal: assemble native timber hamlets on dry edges of Wetlands or Highland terraces, with connected approaches and existing households/services. Validate all joins first; these are fragments, not twenty independent buildings. No new resident population per prop.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        183,
+        14,
+        12,
+        12
+      ],
+      "rgba_sha256": "618271c35b8285263c196f0fca64e4db6e46d0d13222cb63d773a6adcfc90a87",
+      "foreground_mask_sha256": "39ed8dd10db749bded1f10a16430d44baf8acf2dd3a534433d5af10a005e698d",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r01-c015",
+      "group": "Raised timber settlements",
+      "label": "Double timber doorway",
+      "proposal": "Proposal: assemble native timber hamlets on dry edges of Wetlands or Highland terraces, with connected approaches and existing households/services. Validate all joins first; these are fragments, not twenty independent buildings. No new resident population per prop.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        196,
+        14,
+        12,
+        12
+      ],
+      "rgba_sha256": "71af720591a6498824867a75f8f87dee533c9ecf9970fa4d71a58c454e1d348d",
+      "foreground_mask_sha256": "0a59fe00396137c1221ec11460919b1ef7e36e9b4158913763252416bd112bef",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r01-c016",
+      "group": "Raised timber settlements",
+      "label": "Panelled timber doorway",
+      "proposal": "Proposal: assemble native timber hamlets on dry edges of Wetlands or Highland terraces, with connected approaches and existing households/services. Validate all joins first; these are fragments, not twenty independent buildings. No new resident population per prop.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        209,
+        14,
+        12,
+        12
+      ],
+      "rgba_sha256": "ef0f4334de6e9ec58869e5f871d72fcbba026298b3eca22e9723bf3f61ce03c6",
+      "foreground_mask_sha256": "6e59a41928546bed3551abfdef633e7a1cdfb25a49545367c0be6f45380120fb",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r01-c017",
+      "group": "Raised timber settlements",
+      "label": "Open timber frame",
+      "proposal": "Proposal: assemble native timber hamlets on dry edges of Wetlands or Highland terraces, with connected approaches and existing households/services. Validate all joins first; these are fragments, not twenty independent buildings. No new resident population per prop.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        222,
+        14,
+        12,
+        12
+      ],
+      "rgba_sha256": "d4b05c78856e2d935e115d55446175d0e24f4e88c501e08ed4a0d337e2c2cc5c",
+      "foreground_mask_sha256": "dcb1ff52bd9fc921312ed8a3b2dbee418b2d04dc49d434bfd59dd056243a668c",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r03-c015",
+      "group": "Raised timber settlements",
+      "label": "Red barred panel",
+      "proposal": "Proposal: assemble native timber hamlets on dry edges of Wetlands or Highland terraces, with connected approaches and existing households/services. Validate all joins first; these are fragments, not twenty independent buildings. No new resident population per prop.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        196,
+        40,
+        12,
+        12
+      ],
+      "rgba_sha256": "9a4e89e97bb21c302865122ba753d2662ff872459f14d1b60a1aa06f80c2aacc",
+      "foreground_mask_sha256": "8437a3c7e9a4a3108270dbc9b281b463c3225d6a0dd16b0e97bb797e9c0067c1",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r03-c019",
+      "group": "Raised timber settlements",
+      "label": "Dark masonry panel B",
+      "proposal": "Proposal: assemble native timber hamlets on dry edges of Wetlands or Highland terraces, with connected approaches and existing households/services. Validate all joins first; these are fragments, not twenty independent buildings. No new resident population per prop.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        248,
+        40,
+        12,
+        12
+      ],
+      "rgba_sha256": "2fe5dc71b76111efaf2853646396b5f82b2c6cff276e6206775d5f886dadd880",
+      "foreground_mask_sha256": "ef5ce1d3289936e9b7f67097a5da33a0e5c61a5994c597a13e5a490fddcd31d7",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r03-c020",
+      "group": "Raised timber settlements",
+      "label": "Dark masonry panel C",
+      "proposal": "Proposal: assemble native timber hamlets on dry edges of Wetlands or Highland terraces, with connected approaches and existing households/services. Validate all joins first; these are fragments, not twenty independent buildings. No new resident population per prop.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        261,
+        40,
+        12,
+        12
+      ],
+      "rgba_sha256": "dd7c5ef8148c97a9c956373752d051b70ffd5a4474d1fd293010d26dff266d9a",
+      "foreground_mask_sha256": "a27a3c990adcb8884f511aaa942a6531d64d63796cb7df70dfc08fa5aee1844d",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r04-c005",
+      "group": "Raised timber settlements",
+      "label": "Wide timber boards A",
+      "proposal": "Proposal: assemble native timber hamlets on dry edges of Wetlands or Highland terraces, with connected approaches and existing households/services. Validate all joins first; these are fragments, not twenty independent buildings. No new resident population per prop.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        53,
+        12,
+        12
+      ],
+      "rgba_sha256": "467df6baef5fdf5f8f796dda05f199ac92cbb5ece0cd83ddcae5e2392c5e0eca",
+      "foreground_mask_sha256": "40fdce762c035683cbc1742424887637dab8fbdecd3415a1f54438ac6d0968d2",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r04-c006",
+      "group": "Raised timber settlements",
+      "label": "Wide timber boards B",
+      "proposal": "Proposal: assemble native timber hamlets on dry edges of Wetlands or Highland terraces, with connected approaches and existing households/services. Validate all joins first; these are fragments, not twenty independent buildings. No new resident population per prop.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        79,
+        53,
+        12,
+        12
+      ],
+      "rgba_sha256": "ce9b1d5d43ccd7b7ba32a06b9f9842ce4f470de1ec7ede9c28449703302852d7",
+      "foreground_mask_sha256": "a1316eaee4827546c3f4e074a0a9e7952b3455dff50ba7f0ecccb3c4babccb4d",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r04-c007",
+      "group": "Raised timber settlements",
+      "label": "Wide timber boards C",
+      "proposal": "Proposal: assemble native timber hamlets on dry edges of Wetlands or Highland terraces, with connected approaches and existing households/services. Validate all joins first; these are fragments, not twenty independent buildings. No new resident population per prop.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        92,
+        53,
+        12,
+        12
+      ],
+      "rgba_sha256": "1cac071f21e925fb8fd9c8a756f47aba2f1c79af726f795b25fbaff1ac16af11",
+      "foreground_mask_sha256": "1adccea483afc29157bb8e06b082e2b1c99527daba555217f2ce2f35d13d3891",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r38-c000",
+      "group": "Webbed underground ruins",
+      "label": "Scattered long bones",
+      "proposal": "Proposal: bounded abandoned passages or ossuaries within Caverns, using existing exploration, restoration, conservation and finite recovery work. Bone identity and ground material remain unconfirmed; webs do not imply new spiders or danger. Hatch transitions need explicit route rules.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        495,
+        12,
+        12
+      ],
+      "rgba_sha256": "ff09e9723bc6096fe28353c1cb2bd64aabfa92147432d3b79b705a417fd2dc4b",
+      "foreground_mask_sha256": "1757825e216c88c2abe0559fbb7a56ff619ff0c08201062d84ba8f11b16bcdee",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r38-c001",
+      "group": "Webbed underground ruins",
+      "label": "Skull fragment",
+      "proposal": "Proposal: bounded abandoned passages or ossuaries within Caverns, using existing exploration, restoration, conservation and finite recovery work. Bone identity and ground material remain unconfirmed; webs do not imply new spiders or danger. Hatch transitions need explicit route rules.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        14,
+        495,
+        12,
+        12
+      ],
+      "rgba_sha256": "0549afbb2bdd68c1924f8b4d7a317fe02c7858baff7a7c540993f7559885f656",
+      "foreground_mask_sha256": "7e127c1848303338ab2ef95816202bdbb0b0a874617bf6bb80cb075f3d10ff83",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r38-c002",
+      "group": "Webbed underground ruins",
+      "label": "Small skeletal remains",
+      "proposal": "Proposal: bounded abandoned passages or ossuaries within Caverns, using existing exploration, restoration, conservation and finite recovery work. Bone identity and ground material remain unconfirmed; webs do not imply new spiders or danger. Hatch transitions need explicit route rules.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        27,
+        495,
+        12,
+        12
+      ],
+      "rgba_sha256": "b16b99affe058f6f8d6cc2b275a2afef3374f8261f4d69e7731e3222ea21b435",
+      "foreground_mask_sha256": "14a2a24d41f77b14aa55b99166b72255742be191dc05066a03e67871fb7968cb",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r38-c003",
+      "group": "Webbed underground ruins",
+      "label": "Animal-like skeletal remains",
+      "proposal": "Proposal: bounded abandoned passages or ossuaries within Caverns, using existing exploration, restoration, conservation and finite recovery work. Bone identity and ground material remain unconfirmed; webs do not imply new spiders or danger. Hatch transitions need explicit route rules.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        40,
+        495,
+        12,
+        12
+      ],
+      "rgba_sha256": "c09d87af9ca1c94bd2cd54ab8929f0d065dfba938025319209647c2ad35704ee",
+      "foreground_mask_sha256": "dea67e3965eb0538b962c5b6188bd91129a0d4099c25d6a8c8d4b69778edce4a",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r38-c004",
+      "group": "Webbed underground ruins",
+      "label": "Stacked bone mound",
+      "proposal": "Proposal: bounded abandoned passages or ossuaries within Caverns, using existing exploration, restoration, conservation and finite recovery work. Bone identity and ground material remain unconfirmed; webs do not imply new spiders or danger. Hatch transitions need explicit route rules.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        53,
+        495,
+        12,
+        12
+      ],
+      "rgba_sha256": "31273e95596200b54e41f5d3532a0444169b3730b7111a6a8d3d9bb95fd9e7ec",
+      "foreground_mask_sha256": "8855763ec0be3ce879b8074e1e2efb42d9894f4af564e0b61a95a1ba1c1caa39",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r38-c005",
+      "group": "Webbed underground ruins",
+      "label": "Long bone fragment",
+      "proposal": "Proposal: bounded abandoned passages or ossuaries within Caverns, using existing exploration, restoration, conservation and finite recovery work. Bone identity and ground material remain unconfirmed; webs do not imply new spiders or danger. Hatch transitions need explicit route rules.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        495,
+        12,
+        12
+      ],
+      "rgba_sha256": "e447be6c88913a72e2cbc6298aec5918a022e0934516fdf1b0f28ceeea4c97ee",
+      "foreground_mask_sha256": "e16a7d751e0739e6de2e9d2b4719274c3d97e1cb865fd509c89e36a5ba57dddb",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r38-c006",
+      "group": "Webbed underground ruins",
+      "label": "Curved skeletal fragment",
+      "proposal": "Proposal: bounded abandoned passages or ossuaries within Caverns, using existing exploration, restoration, conservation and finite recovery work. Bone identity and ground material remain unconfirmed; webs do not imply new spiders or danger. Hatch transitions need explicit route rules.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        79,
+        495,
+        12,
+        12
+      ],
+      "rgba_sha256": "7e9a9e49970bafd62a09505be24aa53bf6065f971d9d33a96f3656edc27870df",
+      "foreground_mask_sha256": "4ce7671461b1078e4cdf1df13c4adca0a92ffab2cb9a89b847a84b0ede5ae13f",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r38-c007",
+      "group": "Webbed underground ruins",
+      "label": "Broad skull-like fragment",
+      "proposal": "Proposal: bounded abandoned passages or ossuaries within Caverns, using existing exploration, restoration, conservation and finite recovery work. Bone identity and ground material remain unconfirmed; webs do not imply new spiders or danger. Hatch transitions need explicit route rules.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        92,
+        495,
+        12,
+        12
+      ],
+      "rgba_sha256": "a235103f7005215a6f87e1dcb2dd6cd67959dae66ea8fbf55991540c4d61d868",
+      "foreground_mask_sha256": "f66c8a079aac3fba25fe658a279aa2abbe58f0266e950b8deaac91c6014e37a0",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r38-c008",
+      "group": "Webbed underground ruins",
+      "label": "Small rib-like fragment",
+      "proposal": "Proposal: bounded abandoned passages or ossuaries within Caverns, using existing exploration, restoration, conservation and finite recovery work. Bone identity and ground material remain unconfirmed; webs do not imply new spiders or danger. Hatch transitions need explicit route rules.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        105,
+        495,
+        12,
+        12
+      ],
+      "rgba_sha256": "765840eda0d0638daf82ef5341cc84eab8ee421d5ab445d5b6651c724f6b5bb1",
+      "foreground_mask_sha256": "b376e0a9dcc2b39067d27d2ffcd442f6dac519724b01fdce67272663d4c15a79",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r38-c009",
+      "group": "Webbed underground ruins",
+      "label": "Diagonal bone fragment",
+      "proposal": "Proposal: bounded abandoned passages or ossuaries within Caverns, using existing exploration, restoration, conservation and finite recovery work. Bone identity and ground material remain unconfirmed; webs do not imply new spiders or danger. Hatch transitions need explicit route rules.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        118,
+        495,
+        12,
+        12
+      ],
+      "rgba_sha256": "03fd0a31e3706f3873ef75d6349516603c297bf12963a2ee296ae5068e813c11",
+      "foreground_mask_sha256": "77ce87d0dbaa815112b9e19d25a801516a681834d13e7a24082bb3c7c5fd0fda",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r39-c000",
+      "group": "Webbed underground ruins",
+      "label": "Upper-left web corner",
+      "proposal": "Proposal: bounded abandoned passages or ossuaries within Caverns, using existing exploration, restoration, conservation and finite recovery work. Bone identity and ground material remain unconfirmed; webs do not imply new spiders or danger. Hatch transitions need explicit route rules.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        508,
+        12,
+        12
+      ],
+      "rgba_sha256": "d5d9415f12dd4bf8611b62e70aa160100f62e06098f88fff7c835ffc54752040",
+      "foreground_mask_sha256": "06036178d173983e739deb4753f224ed48432b424f570d15fa45316ca24c9137",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r39-c001",
+      "group": "Webbed underground ruins",
+      "label": "Upper-right web corner",
+      "proposal": "Proposal: bounded abandoned passages or ossuaries within Caverns, using existing exploration, restoration, conservation and finite recovery work. Bone identity and ground material remain unconfirmed; webs do not imply new spiders or danger. Hatch transitions need explicit route rules.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        14,
+        508,
+        12,
+        12
+      ],
+      "rgba_sha256": "de2768d4ab09c258bda62a56e1c68edfb01650a63eeb6b0c3fd86debd940de89",
+      "foreground_mask_sha256": "b716bc4075dd9342afd4bb623f219bab3cc8e87ef9d840c399aaec53da90eb51",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r39-c002",
+      "group": "Webbed underground ruins",
+      "label": "Lower-left web corner",
+      "proposal": "Proposal: bounded abandoned passages or ossuaries within Caverns, using existing exploration, restoration, conservation and finite recovery work. Bone identity and ground material remain unconfirmed; webs do not imply new spiders or danger. Hatch transitions need explicit route rules.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        27,
+        508,
+        12,
+        12
+      ],
+      "rgba_sha256": "72a741ac5b65ea4683f91ea692e841f65e55aa496780da273aba158033615fb7",
+      "foreground_mask_sha256": "fb165e2639bc9ad8fd193050fc49dc1b6e541039b297c4d9703fbaee01e7742c",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r39-c003",
+      "group": "Webbed underground ruins",
+      "label": "Lower-right web corner",
+      "proposal": "Proposal: bounded abandoned passages or ossuaries within Caverns, using existing exploration, restoration, conservation and finite recovery work. Bone identity and ground material remain unconfirmed; webs do not imply new spiders or danger. Hatch transitions need explicit route rules.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        40,
+        508,
+        12,
+        12
+      ],
+      "rgba_sha256": "b614cc6ccaa61c9eb259f592ce76b7f48588f1e170d7158357a745357f9f32c4",
+      "foreground_mask_sha256": "b1117b7134f9bca622e5f4be870d2847e594b04abd6b4cf8b06349ca9cc1854c",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r39-c004",
+      "group": "Webbed underground ruins",
+      "label": "Web crossing",
+      "proposal": "Proposal: bounded abandoned passages or ossuaries within Caverns, using existing exploration, restoration, conservation and finite recovery work. Bone identity and ground material remain unconfirmed; webs do not imply new spiders or danger. Hatch transitions need explicit route rules.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        53,
+        508,
+        12,
+        12
+      ],
+      "rgba_sha256": "88e15414a4e4c2efe39610d9bdef6d4b45e1c36d877a615d6eef3bc58c62870b",
+      "foreground_mask_sha256": "9cbe9f12a7658bd16de51be0b75c1eceaa87c61d09175483c5795e194eed182f",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r40-c001",
+      "group": "Webbed underground ruins",
+      "label": "Panelled hatch",
+      "proposal": "Proposal: bounded abandoned passages or ossuaries within Caverns, using existing exploration, restoration, conservation and finite recovery work. Bone identity and ground material remain unconfirmed; webs do not imply new spiders or danger. Hatch transitions need explicit route rules.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        14,
+        521,
+        12,
+        12
+      ],
+      "rgba_sha256": "b7126c1521a858ece3705e7608c2ab5bbbd27f46ca80ce70477e19454efae150",
+      "foreground_mask_sha256": "f1c9f2c37a3c41b8fff480b68ef7bccea8f1003b2c084f192d481c62480b0a95",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r40-c003",
+      "group": "Webbed underground ruins",
+      "label": "Gridded hatch",
+      "proposal": "Proposal: bounded abandoned passages or ossuaries within Caverns, using existing exploration, restoration, conservation and finite recovery work. Bone identity and ground material remain unconfirmed; webs do not imply new spiders or danger. Hatch transitions need explicit route rules.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        40,
+        521,
+        12,
+        12
+      ],
+      "rgba_sha256": "b9aac4b46f7e86e475a502acad30fb927dd1c6c34eac25bb4fcac2eb50c9886e",
+      "foreground_mask_sha256": "b08adb69bf11c7e310d1feed22308e46ce30372c9827101548b12fed7ab00941",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r40-c005",
+      "group": "Webbed underground ruins",
+      "label": "Heavy hatch panel",
+      "proposal": "Proposal: bounded abandoned passages or ossuaries within Caverns, using existing exploration, restoration, conservation and finite recovery work. Bone identity and ground material remain unconfirmed; webs do not imply new spiders or danger. Hatch transitions need explicit route rules.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        521,
+        12,
+        12
+      ],
+      "rgba_sha256": "503a94c46fd6358ff1f99009a7b6625e1a93ece0638801d223825fc68691c77c",
+      "foreground_mask_sha256": "2c7b5bbf2ff96f7c46ca6a101ac98a33e8515adbc316cd7fd52d9d4fdc3f04d7",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r05-c012",
+      "group": "Webbed underground ruins",
+      "label": "Mottled dark ground candidate",
+      "proposal": "Proposal: bounded abandoned passages or ossuaries within Caverns, using existing exploration, restoration, conservation and finite recovery work. Bone identity and ground material remain unconfirmed; webs do not imply new spiders or danger. Hatch transitions need explicit route rules.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        157,
+        66,
+        12,
+        12
+      ],
+      "rgba_sha256": "ac950b09118580229b6ce723326aee514705e1a8bd5fd26f1d0f3d3fee5625ec",
+      "foreground_mask_sha256": "b7040994bc003d84ccf8efd80ca2be7baf92e73f15915e65b2fab39cc4c5e963",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r06-c001",
+      "group": "Webbed underground ruins",
+      "label": "Perforated ground candidate",
+      "proposal": "Proposal: bounded abandoned passages or ossuaries within Caverns, using existing exploration, restoration, conservation and finite recovery work. Bone identity and ground material remain unconfirmed; webs do not imply new spiders or danger. Hatch transitions need explicit route rules.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        14,
+        79,
+        12,
+        12
+      ],
+      "rgba_sha256": "960bb2eb4ce738ad342868fb6f803244baa6f91a8b3aa42516de48e49d49ef24",
+      "foreground_mask_sha256": "d15ddf8d2f86d0e07bcaf4a3f4a98160bcf9c9d943c15fedbca3148db8517cd7",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r48-c000",
+      "group": "Waterside workshop courtyards",
+      "label": "Horizontal linked span A",
+      "proposal": "Proposal: maintenance and salvage courtyards beside existing connected ferry landings or coastal workshops. Use accountable commissions, stored supplies and finite tasks; rope/chain fragments form assemblies. No automatic bridge, freight or production bonus is implied.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        625,
+        12,
+        12
+      ],
+      "rgba_sha256": "88571f78d60a9ff9b5f03575e6e0bcec36f3bf01e89071b1a9d7b00c53d065a1",
+      "foreground_mask_sha256": "c5592b3e668b0a17d4b3246d781bf3051711f81a73176d8e22c82699c262df11",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r48-c001",
+      "group": "Waterside workshop courtyards",
+      "label": "Horizontal chain",
+      "proposal": "Proposal: maintenance and salvage courtyards beside existing connected ferry landings or coastal workshops. Use accountable commissions, stored supplies and finite tasks; rope/chain fragments form assemblies. No automatic bridge, freight or production bonus is implied.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        14,
+        625,
+        12,
+        12
+      ],
+      "rgba_sha256": "8a42e0799a7338f032e2b3651aa4f667c83e59dcce301bba66fba379bbdba75d",
+      "foreground_mask_sha256": "3a687a883a0b0ef1796e37ecf514a992566b77e0cd628a4a774054335a786ae2",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r48-c002",
+      "group": "Waterside workshop courtyards",
+      "label": "Horizontal linked span B",
+      "proposal": "Proposal: maintenance and salvage courtyards beside existing connected ferry landings or coastal workshops. Use accountable commissions, stored supplies and finite tasks; rope/chain fragments form assemblies. No automatic bridge, freight or production bonus is implied.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        27,
+        625,
+        12,
+        12
+      ],
+      "rgba_sha256": "e7417eea88c16cd8562cf3f3fdbd032be73e8a22bcca17b63586818dc5d3d19a",
+      "foreground_mask_sha256": "52c0bc2ab44aa9cce1171931e703522cc65213793e7dc188b9fe09145b7262a8",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r48-c003",
+      "group": "Waterside workshop courtyards",
+      "label": "Hanging linked span A",
+      "proposal": "Proposal: maintenance and salvage courtyards beside existing connected ferry landings or coastal workshops. Use accountable commissions, stored supplies and finite tasks; rope/chain fragments form assemblies. No automatic bridge, freight or production bonus is implied.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        40,
+        625,
+        12,
+        12
+      ],
+      "rgba_sha256": "f96e5d760fe97a25513f2edd9fafeb475060405fca76451f6cd22c030d9e0ddb",
+      "foreground_mask_sha256": "647713c504eb70da5d9a716eddc3e618e00318043861e03d3064dc8719cbb877",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r48-c004",
+      "group": "Waterside workshop courtyards",
+      "label": "Vertical chain",
+      "proposal": "Proposal: maintenance and salvage courtyards beside existing connected ferry landings or coastal workshops. Use accountable commissions, stored supplies and finite tasks; rope/chain fragments form assemblies. No automatic bridge, freight or production bonus is implied.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        53,
+        625,
+        12,
+        12
+      ],
+      "rgba_sha256": "0de757643f78fba562cbc4289a16300b3a4152fec66999e32bbe0717511bf5f2",
+      "foreground_mask_sha256": "9b2596e216a09c7315592d64fb0e87eb7337eae7414d9bf0fd35cef09f583190",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r48-c005",
+      "group": "Waterside workshop courtyards",
+      "label": "Hanging linked span B",
+      "proposal": "Proposal: maintenance and salvage courtyards beside existing connected ferry landings or coastal workshops. Use accountable commissions, stored supplies and finite tasks; rope/chain fragments form assemblies. No automatic bridge, freight or production bonus is implied.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        625,
+        12,
+        12
+      ],
+      "rgba_sha256": "2351f78934ecd2a842de5d1079c71fa22198dce295601cdf8b88b77bd69441e3",
+      "foreground_mask_sha256": "6bb296017f84964d0154f87ecbae1833765e0b452d99f703519d643d35f8fc3e",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r48-c006",
+      "group": "Waterside workshop courtyards",
+      "label": "Loose link",
+      "proposal": "Proposal: maintenance and salvage courtyards beside existing connected ferry landings or coastal workshops. Use accountable commissions, stored supplies and finite tasks; rope/chain fragments form assemblies. No automatic bridge, freight or production bonus is implied.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        79,
+        625,
+        12,
+        12
+      ],
+      "rgba_sha256": "73d3cc94cbf3a4b229840c154636ce31d5452c8980720f46a432e544f3354faa",
+      "foreground_mask_sha256": "2883876db12f2a915f57e42efe56adf7d1c20642e00cc8fe80b42b38d7b64806",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r48-c008",
+      "group": "Waterside workshop courtyards",
+      "label": "Vertical rope",
+      "proposal": "Proposal: maintenance and salvage courtyards beside existing connected ferry landings or coastal workshops. Use accountable commissions, stored supplies and finite tasks; rope/chain fragments form assemblies. No automatic bridge, freight or production bonus is implied.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        105,
+        625,
+        12,
+        12
+      ],
+      "rgba_sha256": "6f60d212f0cf9132010564c982d31f78096f2f491a3e6b547b1042833c3c3c55",
+      "foreground_mask_sha256": "7647a307b13874ebebfad0ea91af6adf074c0e1ef9b81892e05c2bf39ffb4805",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r25-c027",
+      "group": "Waterside workshop courtyards",
+      "label": "Handled bucket-like vessel",
+      "proposal": "Proposal: maintenance and salvage courtyards beside existing connected ferry landings or coastal workshops. Use accountable commissions, stored supplies and finite tasks; rope/chain fragments form assemblies. No automatic bridge, freight or production bonus is implied.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        352,
+        326,
+        12,
+        12
+      ],
+      "rgba_sha256": "bc60a59c93d300f0bfad3eb0fd75d0caa9670772bdadd5b02fffec38e5e9f036",
+      "foreground_mask_sha256": "16fdeac89818846a7fe0322668c149af37790ceeeb8034cdf2ae8de972b167d4",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r25-c040",
+      "group": "Waterside workshop courtyards",
+      "label": "Open metal-like loop",
+      "proposal": "Proposal: maintenance and salvage courtyards beside existing connected ferry landings or coastal workshops. Use accountable commissions, stored supplies and finite tasks; rope/chain fragments form assemblies. No automatic bridge, freight or production bonus is implied.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        521,
+        326,
+        12,
+        12
+      ],
+      "rgba_sha256": "4a9d435f0211d5ba4f8599ff28f0cab9d066c071c04db73b793883930c87ec73",
+      "foreground_mask_sha256": "3658466c68d5793293f9d6a8d11ba330f5a5dfc60c5b6501264fffa32904ba0a",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r25-c041",
+      "group": "Waterside workshop courtyards",
+      "label": "Curved hook-like fitting",
+      "proposal": "Proposal: maintenance and salvage courtyards beside existing connected ferry landings or coastal workshops. Use accountable commissions, stored supplies and finite tasks; rope/chain fragments form assemblies. No automatic bridge, freight or production bonus is implied.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        534,
+        326,
+        12,
+        12
+      ],
+      "rgba_sha256": "4e0364f7ab44c150e2ac7c4ea069b6323b281a9b8da4794b2aa3c60805c23930",
+      "foreground_mask_sha256": "f5a9746bd6f18a8ccdac0e5dec9f5ac27eea5b222365e79752797fdaf5cd4d27",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r23-c026",
+      "group": "Waterside workshop courtyards",
+      "label": "Handled ornamental vessel",
+      "proposal": "Proposal: maintenance and salvage courtyards beside existing connected ferry landings or coastal workshops. Use accountable commissions, stored supplies and finite tasks; rope/chain fragments form assemblies. No automatic bridge, freight or production bonus is implied.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        339,
+        300,
+        12,
+        12
+      ],
+      "rgba_sha256": "ec5ac2b4066f563b22e02fa3b0d2ccc412386ab9d599b1c7b922db8d71562a45",
+      "foreground_mask_sha256": "347d035da1fd76a624d7b336ce0308cf172e528a777325c5e1f3318464a1dade",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r23-c027",
+      "group": "Waterside workshop courtyards",
+      "label": "Paired hanging fixture",
+      "proposal": "Proposal: maintenance and salvage courtyards beside existing connected ferry landings or coastal workshops. Use accountable commissions, stored supplies and finite tasks; rope/chain fragments form assemblies. No automatic bridge, freight or production bonus is implied.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        352,
+        300,
+        12,
+        12
+      ],
+      "rgba_sha256": "42cb09c29c97ac8ee8f46a8955aa446d2e42d9dadace109839e9897c7c17e8c3",
+      "foreground_mask_sha256": "4d35244ca414eaf4e1055845e39375638cec525f72bf5a8777295a09d9fad7cf",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r23-c028",
+      "group": "Waterside workshop courtyards",
+      "label": "Pale key-like fitting",
+      "proposal": "Proposal: maintenance and salvage courtyards beside existing connected ferry landings or coastal workshops. Use accountable commissions, stored supplies and finite tasks; rope/chain fragments form assemblies. No automatic bridge, freight or production bonus is implied.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        365,
+        300,
+        12,
+        12
+      ],
+      "rgba_sha256": "001416bec878d87771124d12ff36de6ae20a73163599362bde7f65a8ec97d150",
+      "foreground_mask_sha256": "f6389fd6e304cbffee79a726ccc4fdc5b773bffe9a886a90f77daf89b2170c0c",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r35-c005",
+      "group": "Waterside workshop courtyards",
+      "label": "Long rail-backed bench",
+      "proposal": "Proposal: maintenance and salvage courtyards beside existing connected ferry landings or coastal workshops. Use accountable commissions, stored supplies and finite tasks; rope/chain fragments form assemblies. No automatic bridge, freight or production bonus is implied.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        66,
+        456,
+        12,
+        12
+      ],
+      "rgba_sha256": "07497b3da0265de9acb416260f193f63401d2e8f245b6c1e3015423c3838b1e2",
+      "foreground_mask_sha256": "2d135eaa5044ff588d816f5a07d170e96bb2e52e34d6724ded67d93f688d31ad",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r35-c006",
+      "group": "Waterside workshop courtyards",
+      "label": "Low backed bench",
+      "proposal": "Proposal: maintenance and salvage courtyards beside existing connected ferry landings or coastal workshops. Use accountable commissions, stored supplies and finite tasks; rope/chain fragments form assemblies. No automatic bridge, freight or production bonus is implied.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        79,
+        456,
+        12,
+        12
+      ],
+      "rgba_sha256": "1d3fcd9ae899dac52e65eca0e2147372cdd2653d959dade4442fe7863d3e649e",
+      "foreground_mask_sha256": "ca82e41475e0c19a25c96ca39b6ade2becdb43397385b633c8b82c25287f44ed",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r35-c015",
+      "group": "Waterside workshop courtyards",
+      "label": "Raised worktable",
+      "proposal": "Proposal: maintenance and salvage courtyards beside existing connected ferry landings or coastal workshops. Use accountable commissions, stored supplies and finite tasks; rope/chain fragments form assemblies. No automatic bridge, freight or production bonus is implied.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        196,
+        456,
+        12,
+        12
+      ],
+      "rgba_sha256": "bf2af00088500caa537e60bac47b0492fb81866cc38207e462a24918fdf166e9",
+      "foreground_mask_sha256": "6bb8cc78820fa2d3a585315bd86e669a315b3ff39d5e698158007b68ccdda04d",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r35-c021",
+      "group": "Waterside workshop courtyards",
+      "label": "Low worktop",
+      "proposal": "Proposal: maintenance and salvage courtyards beside existing connected ferry landings or coastal workshops. Use accountable commissions, stored supplies and finite tasks; rope/chain fragments form assemblies. No automatic bridge, freight or production bonus is implied.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        274,
+        456,
+        12,
+        12
+      ],
+      "rgba_sha256": "f78cfa5d8f00413cc32c1fd8b87fcad37aa55adc6f9a81dbb50f5b2721bf9d0a",
+      "foreground_mask_sha256": "f81174a6e875a46f15f11d03ee67087cea71cb15ed2ae44b549f85b10a09db27",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r29-c009",
+      "group": "Waterside workshop courtyards",
+      "label": "Wide round vessel",
+      "proposal": "Proposal: maintenance and salvage courtyards beside existing connected ferry landings or coastal workshops. Use accountable commissions, stored supplies and finite tasks; rope/chain fragments form assemblies. No automatic bridge, freight or production bonus is implied.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        118,
+        378,
+        12,
+        12
+      ],
+      "rgba_sha256": "428ed8032b286b6824ee97d9649e97d626f3db206719d6a403987582a17f0acd",
+      "foreground_mask_sha256": "b459234a7326fe9b5cbc31aa309aae7ce5b42cde1ad056d492b0129dd35c022b",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r29-c010",
+      "group": "Waterside workshop courtyards",
+      "label": "Open round vessel",
+      "proposal": "Proposal: maintenance and salvage courtyards beside existing connected ferry landings or coastal workshops. Use accountable commissions, stored supplies and finite tasks; rope/chain fragments form assemblies. No automatic bridge, freight or production bonus is implied.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        131,
+        378,
+        12,
+        12
+      ],
+      "rgba_sha256": "282c35e01ac6875c5b148da0d75a7418746485a449e7f15357e54526c742997b",
+      "foreground_mask_sha256": "fe5d2a11aba61804edb2776070a5ff88432b28c68af6633e83eddaca8217647f",
+      "identity_confidence": "descriptive shape; proposed use requires owner selection",
+      "status": "unapproved proposal"
+    }
+  ],
+  "verification": {
+    "all790PriorSelectionsBound": true,
+    "sourcePreviewHashes": "all verified by existing picker build",
+    "assetCheck": "pass",
+    "browser": {
+      "results": [
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "candidates": 60,
+          "noOverflow": true,
+          "pageErrors": []
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "candidates": 60,
+          "noOverflow": true,
+          "pageErrors": []
+        }
+      ],
+      "persistence": true,
+      "export": true,
+      "invalidWritePreserved": true,
+      "crossOriginPreserved": true
+    },
+    "t3": {
+      "cards": 60,
+      "initialSelected": 0
+    },
+    "runtimeTests": "not rerun; no gameplay change",
+    "evidence": "/var/tmp/roag-round10"
+  }
+}

@@ -5,6 +5,20 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
+The owner requested a further audit after Round 9. Round 10 now proposes sixty
+unbound, RGBA/mask-distinct crops in three groups: raised timber settlements,
+webbed underground ruins and waterside workshop courtyards (twenty each). See
+ROUND_10_SPRITE_AUDIT.md and sprite-selections/round-10-proposal.json. All 790
+previous picks remain bound; current source bindings are 856 and unbound canonical
+records 6,192. Visual review covered 454 candidates; leftovers are mostly actors,
+props and modern/ambiguous terrain, not thousands of suitable new environments.
+Recommendations are not approved integration work. The owner should select in
+the local picker on 37630, which saves only round-10.json; nothing is preselected.
+The picker was opened in T3. Asset/source checks and disposable desktop/mobile
+picker save/reload/export/preservation tests pass. No gameplay changed in this
+selection pass, so no new runtime/performance acceptance is claimed. Round 9's
+completed implementation follows.
+
 The owner approved all 72 Round 9 recommendations, and integration is complete.
 See ROUND_9_CONTENT.md, evidence/round-09-content.json and the per-crop mapping
 sprite-selections/round-09-plan.json. Fifteen regional resident bodies reuse
