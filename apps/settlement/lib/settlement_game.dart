@@ -690,6 +690,10 @@ class SettlementGame extends FlameGame {
 
   String activityLabel(Activity activity) => activity.label;
   final Map<Reason, TextPainter> _bubbleText = {};
+  bool get overviewDetail => camera.viewfinder.zoom <= 2;
+  bool showSpeech(Resident r, Reason reason) =>
+      reason != Reason.none &&
+      (!overviewDetail || reason.problem || inspectedResident == r.homeId);
   TextPainter bubbleText(Reason reason) => _bubbleText.putIfAbsent(
     reason,
     () => TextPainter(
@@ -711,7 +715,7 @@ class SettlementGame extends FlameGame {
     if (!menuVisible) {
       for (final r in residents.actors.where(residentOutside)) {
         final reason = speechReason(r);
-        if (reason == Reason.none) continue;
+        if (!showSpeech(r, reason)) continue;
         final position = actorPosition(r),
             p = camera.localToGlobal(Vector2(position.dx, position.dy - 8));
         if (p.x < 0 || p.y < 0 || p.x > size.x || p.y > size.y) continue;
@@ -996,7 +1000,7 @@ class _LandscapeLayer extends Component {
 
   void drawSleep(Canvas canvas, Rect visible) {
     final colony = game.colony;
-    if (colony.phase != 'Night') return;
+    if (colony.phase != 'Night' || game.overviewDetail) return;
     for (final resident in colony.people.values) {
       if (!ResidentPresentation.sleeping(resident, colony.world)) continue;
       final home = colony.world.cottages[resident.homeId]!;
@@ -1404,13 +1408,9 @@ class _LandscapeLayer extends Component {
                   (entry.$2 < 1 || game.residentOutside(entry.$1)) &&
                   visible.contains(Offset(entry.$1.x * 12, entry.$1.y * 12)),
             )
+            .map((entry) => (entry, game.actorPosition(entry.$1).dy))
             .toList()
-          ..sort(
-            (a, b) => game
-                .actorPosition(a.$1)
-                .dy
-                .compareTo(game.actorPosition(b.$1).dy),
-          );
+          ..sort((a, b) => a.$2.compareTo(b.$2));
     final animals = outdoorAnimals(scene, visible).toList()
       ..sort((a, b) => a.feet.dy.compareTo(b.feet.dy));
     var actor = 0, animal = 0;
@@ -1418,17 +1418,15 @@ class _LandscapeLayer extends Component {
     void actorsThrough(double depth) {
       while (animal < animals.length && animals[animal].feet.dy <= depth) {
         final pose = animals[animal++];
-        while (actor < people.length &&
-            game.actorPosition(people[actor].$1).dy <= pose.feet.dy) {
-          band.add(people[actor++]);
+        while (actor < people.length && people[actor].$2 <= pose.feet.dy) {
+          band.add(people[actor++].$1);
         }
         peopleBand(canvas, band);
         band.clear();
         animalSprite(canvas, pose);
       }
-      while (actor < people.length &&
-          game.actorPosition(people[actor].$1).dy <= depth) {
-        band.add(people[actor++]);
+      while (actor < people.length && people[actor].$2 <= depth) {
+        band.add(people[actor++].$1);
       }
       peopleBand(canvas, band);
       band.clear();

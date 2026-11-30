@@ -29,6 +29,7 @@ import 'interior_view.dart';
 import 'vessel_presentation.dart';
 import 'land_expansion.dart';
 import 'land_expansion_dialog.dart';
+import 'hud_scene_cache.dart';
 
 const sudoEnabled = bool.fromEnvironment('SETTLEMENT_SUDO');
 
@@ -1935,7 +1936,22 @@ class _LandscapePageState extends State<LandscapePage> {
     return _catalogue!;
   }
 
-  Widget settlementHud(String hint, int lost) => Container(
+  Widget settlementHud(String hint, int lost) {
+    final happiness = colony.happinessMean;
+    final mood = happiness >= 70
+        ? 'Content'
+        : happiness >= 45
+        ? 'Settled'
+        : 'Uneasy';
+    return _settlementHud(hint, lost, happiness, mood);
+  }
+
+  Widget _settlementHud(
+    String hint,
+    int lost,
+    int happiness,
+    String mood,
+  ) => Container(
     decoration: const BoxDecoration(
       color: Color(0xff202a25),
       border: Border(left: BorderSide(color: Color(0xff475441))),
@@ -2101,7 +2117,7 @@ class _LandscapePageState extends State<LandscapePage> {
                       Tooltip(
                         message: 'Base 50 · recent work +15 · leisure +15 · gathering +10. Persistent connection −20; missed work/leisure −10 each after grace. I inspects actual causes.',
                         child: Text(
-                          '${colony.mood} ${colony.happinessMean}',
+                          '$mood $happiness',
                           style: const TextStyle(
                             color: Color(0xffbcd7ac),
                             fontSize: 11,
@@ -2365,14 +2381,12 @@ class _LandscapePageState extends State<LandscapePage> {
     ),
   );
 
+  final _hudScene = HudSceneCache();
   @override
   Widget build(BuildContext context) {
     game.reducedMotion = MediaQuery.disableAnimationsOf(context);
     final scene = session.view;
-    final houses = scene.cells
-        .where((c) => scene.at(c).cottage != null)
-        .toList();
-    final lost = houses.where((c) => scene.access(c) == null).length;
+    final lost = _hudScene.disconnectedHomes(scene);
     String hint = preview?.message ?? tool.purpose;
     if (session.stroke != null) {
       hint =

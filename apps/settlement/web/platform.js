@@ -12,9 +12,9 @@
       if (Array.isArray(value)) return value.map(pack);
       if (value && typeof value === 'object') {
         const entries = [];
-        for (const [key, child] of Object.entries(value)) {
+        for (const key of Object.keys(value)) {
           if (!ids.has(key)) { ids.set(key, keys.length); keys.push(key); }
-          entries.push(ids.get(key), pack(child));
+          entries.push(ids.get(key), pack(value[key]));
         }
         return {$: entries};
       }
