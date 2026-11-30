@@ -3,6 +3,918 @@
   "source_sha256": "f5d927e5e9877a3c088bc488aa64d50f85ce09fd73ded3c1fd25ad715b3ac617",
   "extraction": "RGB <= 8 keyed transparent; source pixels otherwise retained. Renderer applies semantic tint.",
   "frames": {
+    "life-r08-c023": {
+      "id": "urizen-onebit-r08-c023",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        300,
+        105,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r08-c023.png",
+      "sha256": "670ad18231e6e8654716223b1e5b27abeb3f9fd0541abe48ea88efcb4b897fbc"
+    },
+    "life-r08-c024": {
+      "id": "urizen-onebit-r08-c024",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        313,
+        105,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r08-c024.png",
+      "sha256": "df1550a1d497b9854bb03b7c04f6ae07c3a27b6606099b5971655f186baff801"
+    },
+    "life-r09-c023": {
+      "id": "urizen-onebit-r09-c023",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        300,
+        118,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r09-c023.png",
+      "sha256": "92e9b0fcb0736a1f5e4b48f48d5c9bd93c431cb5c32a45b2de0baaae31f30f14"
+    },
+    "life-r09-c024": {
+      "id": "urizen-onebit-r09-c024",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        313,
+        118,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r09-c024.png",
+      "sha256": "73b6fff7629e2cef6e969cc863b93740af03458ec5a0b2ad63ca0af2112d3e71"
+    },
+    "life-r10-c023": {
+      "id": "urizen-onebit-r10-c023",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        300,
+        131,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r10-c023.png",
+      "sha256": "a4e3a1827154a89fdc2b431fbf30e6181c7693f091905762da69b37bc9373993"
+    },
+    "life-r10-c024": {
+      "id": "urizen-onebit-r10-c024",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        313,
+        131,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r10-c024.png",
+      "sha256": "64a8d4046cdf2fc19f16d8b780c3b3f54e8d83ac1d2bc378638171044184b246"
+    },
+    "life-r15-c012": {
+      "id": "urizen-onebit-r15-c012",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        157,
+        196,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r15-c012.png",
+      "sha256": "15fb0e4f42f01d9be38080986ccc82fe7010a065315a08cf8043e6c8c9ebbcc9"
+    },
+    "life-r15-c013": {
+      "id": "urizen-onebit-r15-c013",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        170,
+        196,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r15-c013.png",
+      "sha256": "13a6e1af423bbcbb780d420e32f0518c8bd6beda09d2ed121488b72c4870a6e1"
+    },
+    "life-r15-c014": {
+      "id": "urizen-onebit-r15-c014",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        183,
+        196,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r15-c014.png",
+      "sha256": "9863426f3b82a673ee46c9091000ad5bc967acf8fbcd7f8b9c4b9ee9f096cc64"
+    },
+    "life-r21-c043": {
+      "id": "urizen-onebit-r21-c043",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        560,
+        274,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r21-c043.png",
+      "sha256": "505a4b35803ef8cf6985e83518bd12a9d50f33580c0a7aa4d0378f9904ce25e3"
+    },
+    "life-r21-c044": {
+      "id": "urizen-onebit-r21-c044",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        573,
+        274,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r21-c044.png",
+      "sha256": "0d9fbf14dd261c0e6252e6842bd146d5f10179e4ddeb65ab8f4da162d21f322d"
+    },
+    "life-r21-c045": {
+      "id": "urizen-onebit-r21-c045",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        586,
+        274,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r21-c045.png",
+      "sha256": "847e8e3e2e69669eb29898cd69ff89e77376d6f4beab10d6bc66d9d606e5f596"
+    },
+    "life-r21-c046": {
+      "id": "urizen-onebit-r21-c046",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        599,
+        274,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r21-c046.png",
+      "sha256": "2d5408bf9f2cd676a8ba8eea93f7478d2721cb27773a3ff5afc6dc1e2d60cfde"
+    },
+    "life-r21-c047": {
+      "id": "urizen-onebit-r21-c047",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        612,
+        274,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r21-c047.png",
+      "sha256": "0aff63cbb987bceeb142f137626d498f79e8eb74677e5e6d680df18594d0ed8f"
+    },
+    "life-r21-c048": {
+      "id": "urizen-onebit-r21-c048",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        625,
+        274,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r21-c048.png",
+      "sha256": "f6b46dd44710e3e52e4641ff3c0756e13287f7ef786d56e589b923b9a8bacddc"
+    },
+    "life-r21-c049": {
+      "id": "urizen-onebit-r21-c049",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        638,
+        274,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r21-c049.png",
+      "sha256": "0ad7b586269bd1e375c7c8d86cfac18227f7dd734880c910771f454ad92ef265"
+    },
+    "life-r21-c050": {
+      "id": "urizen-onebit-r21-c050",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        651,
+        274,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r21-c050.png",
+      "sha256": "690e8913fa33125f30f749c874dd1b5fede09b52880d86f300177e7e3bfbfbce"
+    },
+    "life-r21-c003": {
+      "id": "urizen-onebit-r21-c003",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        40,
+        274,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r21-c003.png",
+      "sha256": "39cd505f00d230d448b9b94552973c2cf29cb7398a82c0ec7f62b098d445293c"
+    },
+    "life-r21-c004": {
+      "id": "urizen-onebit-r21-c004",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        53,
+        274,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r21-c004.png",
+      "sha256": "23532f91791abe1268bf62404cee279976008b64bfbbe34afeae55989bd63bd7"
+    },
+    "life-r21-c006": {
+      "id": "urizen-onebit-r21-c006",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        79,
+        274,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r21-c006.png",
+      "sha256": "3840d95416cec063ba716fec66edd910c4227edcb60b9e29e8f6589baab63be0"
+    },
+    "life-r21-c008": {
+      "id": "urizen-onebit-r21-c008",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        105,
+        274,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r21-c008.png",
+      "sha256": "c35d4ba4bb3030db8addf42678da1c9917d135eec029d8e76c6dedac6a646472"
+    },
+    "life-r21-c009": {
+      "id": "urizen-onebit-r21-c009",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        118,
+        274,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r21-c009.png",
+      "sha256": "d1790120bd0955a8a18b5f5dc7ccf85d75f3fe39cd00dd477ad4fa30ef9cb60d"
+    },
+    "life-r21-c010": {
+      "id": "urizen-onebit-r21-c010",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        131,
+        274,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r21-c010.png",
+      "sha256": "793df69a8b9cdb11bd2be87adf13d997a0f871ba3377a2e8f583403003a50f7d"
+    },
+    "life-r21-c011": {
+      "id": "urizen-onebit-r21-c011",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        144,
+        274,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r21-c011.png",
+      "sha256": "2dc4f0600ae2d887fdddaf02c69d0e4187d0e7330cad2accd4374e143934642d"
+    },
+    "life-r21-c012": {
+      "id": "urizen-onebit-r21-c012",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        157,
+        274,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r21-c012.png",
+      "sha256": "d62040851b4d085835fb48b44ba7e6a1008c219231232324c7d8f4ddc970fdef"
+    },
+    "life-r21-c014": {
+      "id": "urizen-onebit-r21-c014",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        183,
+        274,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r21-c014.png",
+      "sha256": "11a28bac28dedbfef3f346e6e8b8b4cbd2ede1c7809a79720b933aca4cb51233"
+    },
+    "life-r21-c015": {
+      "id": "urizen-onebit-r21-c015",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        196,
+        274,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r21-c015.png",
+      "sha256": "6f8c204f7172b16d94087f2bbbb668146c36009f64b25d4af45c2704765125ee"
+    },
+    "life-r21-c017": {
+      "id": "urizen-onebit-r21-c017",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        222,
+        274,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r21-c017.png",
+      "sha256": "7ecc102813abba78f66a85bb5314aaf778d1d40458b4d7ccbbc5b7c2d36a0973"
+    },
+    "life-r20-c026": {
+      "id": "urizen-onebit-r20-c026",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        339,
+        261,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r20-c026.png",
+      "sha256": "9229c031dc05eababd8c12e0e45cc0a538602fdf138801d2b5ef472179dddea9"
+    },
+    "life-r20-c027": {
+      "id": "urizen-onebit-r20-c027",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        352,
+        261,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r20-c027.png",
+      "sha256": "eac70b7744386339921c9589c9d0b085517b1a8d07e02a827906f8880630f720"
+    },
+    "life-r22-c028": {
+      "id": "urizen-onebit-r22-c028",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        365,
+        287,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r22-c028.png",
+      "sha256": "85d2ca4fdbe06d1fef5943d5dede2835f038098ea525b8ce7465ed8594a0e965"
+    },
+    "life-r22-c029": {
+      "id": "urizen-onebit-r22-c029",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        378,
+        287,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r22-c029.png",
+      "sha256": "b359bdee8d94d9a7212efb6b98df523a842ba5eab3ae0182036d874f47fbfbd7"
+    },
+    "life-r22-c030": {
+      "id": "urizen-onebit-r22-c030",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        391,
+        287,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r22-c030.png",
+      "sha256": "ad48660729123250eea1e7c4bb7cf84388eecc9f6d0b179cb5f5e4b4f7804f18"
+    },
+    "life-r01-c046": {
+      "id": "urizen-onebit-r01-c046",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        599,
+        14,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r01-c046.png",
+      "sha256": "8556a52bab93eecc2f43b3828a835ce89c17c8245051b1ff501d00b31c01da4d"
+    },
+    "life-r02-c046": {
+      "id": "urizen-onebit-r02-c046",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        599,
+        27,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r02-c046.png",
+      "sha256": "bdc69dd5c302f741683f5f35cea30b4886599a49d02ef07ed87877822cc58688"
+    },
+    "life-r03-c046": {
+      "id": "urizen-onebit-r03-c046",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        599,
+        40,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r03-c046.png",
+      "sha256": "6852e1cd267f21725f078ae6b96b4aa971ce6736b7dfb142974c54c6023660b7"
+    },
+    "life-r01-c047": {
+      "id": "urizen-onebit-r01-c047",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        612,
+        14,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r01-c047.png",
+      "sha256": "289548333bb2a04a2b086d47a123b635f6a0c057745755cae12ce7ea34ff71a5"
+    },
+    "life-r02-c047": {
+      "id": "urizen-onebit-r02-c047",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        612,
+        27,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r02-c047.png",
+      "sha256": "0df89a6ddcc3c6088523d399b8fce15be9e46e7a4a3ecaf586fe16cebf9014c3"
+    },
+    "life-r03-c047": {
+      "id": "urizen-onebit-r03-c047",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        612,
+        40,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r03-c047.png",
+      "sha256": "57b6d4672c24a34dac6206787bf8dbeea541a5c1d92d8bb87df5d6ee341ec496"
+    },
+    "life-r01-c048": {
+      "id": "urizen-onebit-r01-c048",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        625,
+        14,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r01-c048.png",
+      "sha256": "e9287521e0bf4e067278852ded2259cb04d066ca157be18fa868d61dbd6e88e4"
+    },
+    "life-r02-c048": {
+      "id": "urizen-onebit-r02-c048",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        625,
+        27,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r02-c048.png",
+      "sha256": "53f71f932996c390cb5b59cd3336ceccad2940a3ea70305a0794c58943e0208d"
+    },
+    "life-r03-c048": {
+      "id": "urizen-onebit-r03-c048",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        625,
+        40,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r03-c048.png",
+      "sha256": "adb9aa87aea76de9276cabe4077c91aae0d527e458f801b81b860df6fe69f8ef"
+    },
+    "life-r01-c049": {
+      "id": "urizen-onebit-r01-c049",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        638,
+        14,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r01-c049.png",
+      "sha256": "f3b0c649314392a9c0e8986bb6caaef8dffee8dccd975ac12b03fb17c72449b6"
+    },
+    "life-r02-c049": {
+      "id": "urizen-onebit-r02-c049",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        638,
+        27,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r02-c049.png",
+      "sha256": "2a0416681b2ad9c237209705d8c8f53987ffc59a028873fc2b145ca94685e8f9"
+    },
+    "life-r03-c049": {
+      "id": "urizen-onebit-r03-c049",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        638,
+        40,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r03-c049.png",
+      "sha256": "720db133194fae35e23882218fe200d70a16ca72df07dba1c3d925dc3c56731e"
+    },
+    "life-r01-c050": {
+      "id": "urizen-onebit-r01-c050",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        651,
+        14,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r01-c050.png",
+      "sha256": "2104adc5a798f127ecd54f9e27cb6c03040aaf68e62deac45ec8b6d1bf436a5a"
+    },
+    "life-r02-c050": {
+      "id": "urizen-onebit-r02-c050",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        651,
+        27,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r02-c050.png",
+      "sha256": "38a7a42bf3376dfc20080b145d52559c529fca0e263a8a1653a5a1f473803109"
+    },
+    "life-r03-c050": {
+      "id": "urizen-onebit-r03-c050",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        651,
+        40,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r03-c050.png",
+      "sha256": "cc0944cedd95dbe71adec1e36d740b869a8df80a75a7e12a1d56b8c2b614b238"
+    },
+    "life-r02-c022": {
+      "id": "urizen-onebit-r02-c022",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        287,
+        27,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r02-c022.png",
+      "sha256": "4281657ab703bd49de909efc0f809d5777684eb959a4bff55c7877894c24bd5e"
+    },
+    "life-r02-c023": {
+      "id": "urizen-onebit-r02-c023",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        300,
+        27,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r02-c023.png",
+      "sha256": "cd8a0dd57b2d5436860ac74a1fb10d1296f9a295aadc712b05602a866ace59b2"
+    },
+    "life-r02-c024": {
+      "id": "urizen-onebit-r02-c024",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        313,
+        27,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r02-c024.png",
+      "sha256": "02aa8e84c7b7e0e851900c9259b679f36ab833819f8cb19c4a924fbc9d8bb7f4"
+    },
+    "life-r03-c022": {
+      "id": "urizen-onebit-r03-c022",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        287,
+        40,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r03-c022.png",
+      "sha256": "2e795aedfeba7e3f13b13dd7788827d83014059852f81b4dfc2c796f667075f5"
+    },
+    "life-r03-c023": {
+      "id": "urizen-onebit-r03-c023",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        300,
+        40,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r03-c023.png",
+      "sha256": "7470afed6ce79b3076be623889690241d84d81da7d96f2153d1723afc8226f86"
+    },
+    "life-r03-c024": {
+      "id": "urizen-onebit-r03-c024",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        313,
+        40,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r03-c024.png",
+      "sha256": "be5fa322986063dca7d5a4440c69d2679d8f8d902aca558e03d67f42749fece5"
+    },
+    "life-r04-c022": {
+      "id": "urizen-onebit-r04-c022",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        287,
+        53,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r04-c022.png",
+      "sha256": "d0972109a5a84f7ed268552787072c9454d5a613a658b09b1641fff2c52e6f58"
+    },
+    "life-r04-c023": {
+      "id": "urizen-onebit-r04-c023",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        300,
+        53,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r04-c023.png",
+      "sha256": "3f7d765a8229d4553aa59ff259cd66a7f7368de2588a22811a7f5b5c4f8afda2"
+    },
+    "life-r04-c024": {
+      "id": "urizen-onebit-r04-c024",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        313,
+        53,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/life-r04-c024.png",
+      "sha256": "28e568b53660c84eba907887917dbd65975674652a1859f8320c74239d80e74b"
+    },
     "boundary-r00-c026": {
       "id": "urizen-onebit-r00-c026",
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
@@ -11427,6 +12339,906 @@
       "treatment": "black-key alpha; semantic hair/skin/coat/trousers palette; original holes and luminance retained",
       "sha256": "4b87c53f63392522f0efa37a492d5eff425944b347821984b47278b5173ade63"
     },
+    "person-brookkin-body-v1-cream": {
+      "id": "urizen-onebit-r11-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        144,
+        12,
+        12
+      ],
+      "file": "images/person-brookkin-body-v1-cream.png",
+      "body": "brookkin-body-v1",
+      "palette": "cream",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "dd9e82ba9ee73c7e9a183fd2372503da402671153ff0cdbf9fbe71408d5286f8"
+    },
+    "person-brookkin-body-v1-teal": {
+      "id": "urizen-onebit-r11-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        144,
+        12,
+        12
+      ],
+      "file": "images/person-brookkin-body-v1-teal.png",
+      "body": "brookkin-body-v1",
+      "palette": "teal",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "21f2be3c54955c62719b1c7fc89b34834dc3a3e1623ae319dbea286da5d328b6"
+    },
+    "person-brookkin-body-v1-clay": {
+      "id": "urizen-onebit-r11-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        144,
+        12,
+        12
+      ],
+      "file": "images/person-brookkin-body-v1-clay.png",
+      "body": "brookkin-body-v1",
+      "palette": "clay",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "3b63ca534f1fc29310c16365d590da6efa72ca98f994c6d94fcf0bdeb8b929df"
+    },
+    "person-brookkin-body-v1-lilac": {
+      "id": "urizen-onebit-r11-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        144,
+        12,
+        12
+      ],
+      "file": "images/person-brookkin-body-v1-lilac.png",
+      "body": "brookkin-body-v1",
+      "palette": "lilac",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "1ad70f57ed3a79f431135e383fbf52b17b38f1fdfca634e0a0063ea5a5f3f241"
+    },
+    "person-cragfolk-body-v1-cream": {
+      "id": "urizen-onebit-r25-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        326,
+        12,
+        12
+      ],
+      "file": "images/person-cragfolk-body-v1-cream.png",
+      "body": "cragfolk-body-v1",
+      "palette": "cream",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "fe221c4e2f483b65d2a5541fd998493faf50e161e8a3854643c5b4830db4c9ce"
+    },
+    "person-cragfolk-body-v1-teal": {
+      "id": "urizen-onebit-r25-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        326,
+        12,
+        12
+      ],
+      "file": "images/person-cragfolk-body-v1-teal.png",
+      "body": "cragfolk-body-v1",
+      "palette": "teal",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "ba57105e0d4cd8ae39b2708981b0ea7cba20906aed2da53a2261d9958e05495c"
+    },
+    "person-cragfolk-body-v1-clay": {
+      "id": "urizen-onebit-r25-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        326,
+        12,
+        12
+      ],
+      "file": "images/person-cragfolk-body-v1-clay.png",
+      "body": "cragfolk-body-v1",
+      "palette": "clay",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "f7b4268eacfb0fc5d138474ffb03eb3e89fc46a34f4251ca41453db5b6ead099"
+    },
+    "person-cragfolk-body-v1-lilac": {
+      "id": "urizen-onebit-r25-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        326,
+        12,
+        12
+      ],
+      "file": "images/person-cragfolk-body-v1-lilac.png",
+      "body": "cragfolk-body-v1",
+      "palette": "lilac",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "c319f582e478fdebb7bb9d27616a179544737a9366eccdcc40283ee076c13da8"
+    },
+    "person-rainfolk-body-v1-cream": {
+      "id": "urizen-onebit-r30-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        391,
+        12,
+        12
+      ],
+      "file": "images/person-rainfolk-body-v1-cream.png",
+      "body": "rainfolk-body-v1",
+      "palette": "cream",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "1ac804ff911cc8a109405cb78c4ad7c065b86624b915b2fabcff74a0ad81a49a"
+    },
+    "person-rainfolk-body-v1-teal": {
+      "id": "urizen-onebit-r30-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        391,
+        12,
+        12
+      ],
+      "file": "images/person-rainfolk-body-v1-teal.png",
+      "body": "rainfolk-body-v1",
+      "palette": "teal",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "a79dd9ed711b762eb36388204b3b57c884064586bb8740b97bd67a665250a496"
+    },
+    "person-rainfolk-body-v1-clay": {
+      "id": "urizen-onebit-r30-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        391,
+        12,
+        12
+      ],
+      "file": "images/person-rainfolk-body-v1-clay.png",
+      "body": "rainfolk-body-v1",
+      "palette": "clay",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "3e91e044c5cd6a86bb386a52bfcf34251ab7fa2a4bb63e4066cd55e6d90a4300"
+    },
+    "person-rainfolk-body-v1-lilac": {
+      "id": "urizen-onebit-r30-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        391,
+        12,
+        12
+      ],
+      "file": "images/person-rainfolk-body-v1-lilac.png",
+      "body": "rainfolk-body-v1",
+      "palette": "lilac",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "526d3846e1307c80f42873ea625ba36b653f8d12ba4c379642eb40014d5308e2"
+    },
+    "person-fenling-body-v1-cream": {
+      "id": "urizen-onebit-r31-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        404,
+        12,
+        12
+      ],
+      "file": "images/person-fenling-body-v1-cream.png",
+      "body": "fenling-body-v1",
+      "palette": "cream",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "0288f8e819ffbf6d77eb819baec588eb2882df39311aebe46fc787a497dca197"
+    },
+    "person-fenling-body-v1-teal": {
+      "id": "urizen-onebit-r31-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        404,
+        12,
+        12
+      ],
+      "file": "images/person-fenling-body-v1-teal.png",
+      "body": "fenling-body-v1",
+      "palette": "teal",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "ae3918eb35975c775f5e32a36d2ed9fe14ab3225e6a9774a5cc5725d6820c078"
+    },
+    "person-fenling-body-v1-clay": {
+      "id": "urizen-onebit-r31-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        404,
+        12,
+        12
+      ],
+      "file": "images/person-fenling-body-v1-clay.png",
+      "body": "fenling-body-v1",
+      "palette": "clay",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "0906eb42f7794258db4aeb4be90267a05f5fc7f6d013381f42c76104de863186"
+    },
+    "person-fenling-body-v1-lilac": {
+      "id": "urizen-onebit-r31-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        404,
+        12,
+        12
+      ],
+      "file": "images/person-fenling-body-v1-lilac.png",
+      "body": "fenling-body-v1",
+      "palette": "lilac",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "361f0609d6d3a652cc93d7a9950e360a67f1d76d2a33d84d0eae4a073e66d8e6"
+    },
+    "person-bogkin-body-v1-cream": {
+      "id": "urizen-onebit-r32-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        417,
+        12,
+        12
+      ],
+      "file": "images/person-bogkin-body-v1-cream.png",
+      "body": "bogkin-body-v1",
+      "palette": "cream",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "fcfa300219fa5545ef31d537ea97e899abf7e7f805eeebce7d7c23e9fd702105"
+    },
+    "person-bogkin-body-v1-teal": {
+      "id": "urizen-onebit-r32-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        417,
+        12,
+        12
+      ],
+      "file": "images/person-bogkin-body-v1-teal.png",
+      "body": "bogkin-body-v1",
+      "palette": "teal",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "0b5153286a55e16ea0a2480b486a1e54ea0631b27dbda770ac6ca4ffbe97c8f6"
+    },
+    "person-bogkin-body-v1-clay": {
+      "id": "urizen-onebit-r32-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        417,
+        12,
+        12
+      ],
+      "file": "images/person-bogkin-body-v1-clay.png",
+      "body": "bogkin-body-v1",
+      "palette": "clay",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "53dc429665e775d01108e061fdb2fd0e582a229ff74425649a39aba6db535299"
+    },
+    "person-bogkin-body-v1-lilac": {
+      "id": "urizen-onebit-r32-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        417,
+        12,
+        12
+      ],
+      "file": "images/person-bogkin-body-v1-lilac.png",
+      "body": "bogkin-body-v1",
+      "palette": "lilac",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "d1db95da2bb7167c17d177ae8eabe8e128f65f1d60e30dd892991bd40dfa358f"
+    },
+    "person-saffroncoil-body-v1-cream": {
+      "id": "urizen-onebit-r33-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        430,
+        12,
+        12
+      ],
+      "file": "images/person-saffroncoil-body-v1-cream.png",
+      "body": "saffroncoil-body-v1",
+      "palette": "cream",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "22640f8f6ed926e72944b4416f3497a29c0528cb766c1c5af1cfa7c3bcf9dd34"
+    },
+    "person-saffroncoil-body-v1-teal": {
+      "id": "urizen-onebit-r33-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        430,
+        12,
+        12
+      ],
+      "file": "images/person-saffroncoil-body-v1-teal.png",
+      "body": "saffroncoil-body-v1",
+      "palette": "teal",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "7be5510d31f7bd457cc1e3de2009beb35b34e812ba206fdc732fb3e9ea2742e3"
+    },
+    "person-saffroncoil-body-v1-clay": {
+      "id": "urizen-onebit-r33-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        430,
+        12,
+        12
+      ],
+      "file": "images/person-saffroncoil-body-v1-clay.png",
+      "body": "saffroncoil-body-v1",
+      "palette": "clay",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "28e43c515a81dd0841f8fbef29b63d8c20531026286f300c4f2716d57f8fed8a"
+    },
+    "person-saffroncoil-body-v1-lilac": {
+      "id": "urizen-onebit-r33-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        430,
+        12,
+        12
+      ],
+      "file": "images/person-saffroncoil-body-v1-lilac.png",
+      "body": "saffroncoil-body-v1",
+      "palette": "lilac",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "2f26ba3820259147deae7e0a331137f66cee38871609fb3dfd910b2c08a32a36"
+    },
+    "person-poolkin-body-v1-cream": {
+      "id": "urizen-onebit-r34-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        443,
+        12,
+        12
+      ],
+      "file": "images/person-poolkin-body-v1-cream.png",
+      "body": "poolkin-body-v1",
+      "palette": "cream",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "dc590ccc2a5d804d5e8eee991d3210b06ea2936cdee3105a071482bcd878375a"
+    },
+    "person-poolkin-body-v1-teal": {
+      "id": "urizen-onebit-r34-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        443,
+        12,
+        12
+      ],
+      "file": "images/person-poolkin-body-v1-teal.png",
+      "body": "poolkin-body-v1",
+      "palette": "teal",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "63a91500955daf0a65bd6c14e149c2ffcbde54bc24841c2c820c87bb8152735c"
+    },
+    "person-poolkin-body-v1-clay": {
+      "id": "urizen-onebit-r34-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        443,
+        12,
+        12
+      ],
+      "file": "images/person-poolkin-body-v1-clay.png",
+      "body": "poolkin-body-v1",
+      "palette": "clay",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "d373a2ddb87cd58c999a470bcbb13a2b36e9c1bcede19baa9821bc26a0147e1e"
+    },
+    "person-poolkin-body-v1-lilac": {
+      "id": "urizen-onebit-r34-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        443,
+        12,
+        12
+      ],
+      "file": "images/person-poolkin-body-v1-lilac.png",
+      "body": "poolkin-body-v1",
+      "palette": "lilac",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "a255e1cb73cd87a400c83c59f7bdde933641f58f0d3cfea1b8e6622beda0d8cd"
+    },
+    "person-driftfolk-body-v1-cream": {
+      "id": "urizen-onebit-r35-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        456,
+        12,
+        12
+      ],
+      "file": "images/person-driftfolk-body-v1-cream.png",
+      "body": "driftfolk-body-v1",
+      "palette": "cream",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "13a066867580a13c86b4ff969a6b2dd33ab40ad1da14086040be62b8b900391d"
+    },
+    "person-driftfolk-body-v1-teal": {
+      "id": "urizen-onebit-r35-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        456,
+        12,
+        12
+      ],
+      "file": "images/person-driftfolk-body-v1-teal.png",
+      "body": "driftfolk-body-v1",
+      "palette": "teal",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "0b44f946187c55c0fe74fcad77c0a16a85f8da3356a57f8bfdcbfa8286626676"
+    },
+    "person-driftfolk-body-v1-clay": {
+      "id": "urizen-onebit-r35-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        456,
+        12,
+        12
+      ],
+      "file": "images/person-driftfolk-body-v1-clay.png",
+      "body": "driftfolk-body-v1",
+      "palette": "clay",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "d3b1a6e76befdb849f27d85dd10a97f0f14b4cec30f742e34dcfe14f08b5fa55"
+    },
+    "person-driftfolk-body-v1-lilac": {
+      "id": "urizen-onebit-r35-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        456,
+        12,
+        12
+      ],
+      "file": "images/person-driftfolk-body-v1-lilac.png",
+      "body": "driftfolk-body-v1",
+      "palette": "lilac",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "86b7eef060b7588dfd7be92bf67b0c07b4cf683b2195315ff46cf068ef141e35"
+    },
+    "person-sparkfolk-body-v1-cream": {
+      "id": "urizen-onebit-r36-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        469,
+        12,
+        12
+      ],
+      "file": "images/person-sparkfolk-body-v1-cream.png",
+      "body": "sparkfolk-body-v1",
+      "palette": "cream",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "6586d90694c321c545556e8866149c3744bf998c3c531a259ea25d73a78a9f9d"
+    },
+    "person-sparkfolk-body-v1-teal": {
+      "id": "urizen-onebit-r36-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        469,
+        12,
+        12
+      ],
+      "file": "images/person-sparkfolk-body-v1-teal.png",
+      "body": "sparkfolk-body-v1",
+      "palette": "teal",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "deb29bf427e698e9c65a04425d0de49a7eaf74775e23ff63a2d91af0f1aa8e62"
+    },
+    "person-sparkfolk-body-v1-clay": {
+      "id": "urizen-onebit-r36-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        469,
+        12,
+        12
+      ],
+      "file": "images/person-sparkfolk-body-v1-clay.png",
+      "body": "sparkfolk-body-v1",
+      "palette": "clay",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "640f834d7f3138b6151cef013e29d3a459e291b8775ce9777c78c98297f04e5e"
+    },
+    "person-sparkfolk-body-v1-lilac": {
+      "id": "urizen-onebit-r36-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        469,
+        12,
+        12
+      ],
+      "file": "images/person-sparkfolk-body-v1-lilac.png",
+      "body": "sparkfolk-body-v1",
+      "palette": "lilac",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "f169dfd7fdc37fb18bd2e951d5431ee8026a33ac5560b32614e8ad0f11518bf4"
+    },
+    "person-copperfolk-body-v1-cream": {
+      "id": "urizen-onebit-r37-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        482,
+        12,
+        12
+      ],
+      "file": "images/person-copperfolk-body-v1-cream.png",
+      "body": "copperfolk-body-v1",
+      "palette": "cream",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "47aa94fc5230e754179d9aaf8494c8ece7fb9f3b3a7765121903fb20b19aaea9"
+    },
+    "person-copperfolk-body-v1-teal": {
+      "id": "urizen-onebit-r37-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        482,
+        12,
+        12
+      ],
+      "file": "images/person-copperfolk-body-v1-teal.png",
+      "body": "copperfolk-body-v1",
+      "palette": "teal",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "b07b68474a749f7e668e0f3ebafa9550c53c48fad82c6fbaf6f3a181eff93942"
+    },
+    "person-copperfolk-body-v1-clay": {
+      "id": "urizen-onebit-r37-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        482,
+        12,
+        12
+      ],
+      "file": "images/person-copperfolk-body-v1-clay.png",
+      "body": "copperfolk-body-v1",
+      "palette": "clay",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "01e05d2b59b9c42855b15a271f1f6ff63737754c1974d17b10514dd5128f26f6"
+    },
+    "person-copperfolk-body-v1-lilac": {
+      "id": "urizen-onebit-r37-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        482,
+        12,
+        12
+      ],
+      "file": "images/person-copperfolk-body-v1-lilac.png",
+      "body": "copperfolk-body-v1",
+      "palette": "lilac",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "8d1ab7df7e8b60cdb981b9fc616eab48f88450997837365207500b19653d970f"
+    },
+    "person-shalekin-body-v1-cream": {
+      "id": "urizen-onebit-r38-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        495,
+        12,
+        12
+      ],
+      "file": "images/person-shalekin-body-v1-cream.png",
+      "body": "shalekin-body-v1",
+      "palette": "cream",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "ee3f735a0fef50a3248a7fd106e079319c452796a78928cb4b7f1be37a8e7813"
+    },
+    "person-shalekin-body-v1-teal": {
+      "id": "urizen-onebit-r38-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        495,
+        12,
+        12
+      ],
+      "file": "images/person-shalekin-body-v1-teal.png",
+      "body": "shalekin-body-v1",
+      "palette": "teal",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "2f3ecca11bf611e896dd1d7ee9c7b7fdbe4b89a1de62936a2a828daecb9c89e4"
+    },
+    "person-shalekin-body-v1-clay": {
+      "id": "urizen-onebit-r38-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        495,
+        12,
+        12
+      ],
+      "file": "images/person-shalekin-body-v1-clay.png",
+      "body": "shalekin-body-v1",
+      "palette": "clay",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "b671e726af18be8b15eb686cd816fa83d8e7974de13a67dd4ca79f21c0950ad5"
+    },
+    "person-shalekin-body-v1-lilac": {
+      "id": "urizen-onebit-r38-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        495,
+        12,
+        12
+      ],
+      "file": "images/person-shalekin-body-v1-lilac.png",
+      "body": "shalekin-body-v1",
+      "palette": "lilac",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "750e44ac058b901b795c202a57e1cc63771ea089592452b637dbc680fb7063ae"
+    },
+    "person-antlerkin-body-v1-cream": {
+      "id": "urizen-onebit-r39-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        508,
+        12,
+        12
+      ],
+      "file": "images/person-antlerkin-body-v1-cream.png",
+      "body": "antlerkin-body-v1",
+      "palette": "cream",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "1fc5441df538b3a64d7aec8b7ec529e6209b228e9aa53b97809ddf37068135a6"
+    },
+    "person-antlerkin-body-v1-teal": {
+      "id": "urizen-onebit-r39-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        508,
+        12,
+        12
+      ],
+      "file": "images/person-antlerkin-body-v1-teal.png",
+      "body": "antlerkin-body-v1",
+      "palette": "teal",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "3d7e258d52f2cbde365ef51d84d26a1210834301d8c6df1c20bcd8d621b5b730"
+    },
+    "person-antlerkin-body-v1-clay": {
+      "id": "urizen-onebit-r39-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        508,
+        12,
+        12
+      ],
+      "file": "images/person-antlerkin-body-v1-clay.png",
+      "body": "antlerkin-body-v1",
+      "palette": "clay",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "55d2119ade9b54874882f5fd362774fef98d02c78718a560559fde81f100cf58"
+    },
+    "person-antlerkin-body-v1-lilac": {
+      "id": "urizen-onebit-r39-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        508,
+        12,
+        12
+      ],
+      "file": "images/person-antlerkin-body-v1-lilac.png",
+      "body": "antlerkin-body-v1",
+      "palette": "lilac",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "683610012d65ff1a204e1dcb10dbb176615489d2e875a617507c7ba1cde68793"
+    },
+    "person-duskfolk-body-v1-cream": {
+      "id": "urizen-onebit-r40-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        521,
+        12,
+        12
+      ],
+      "file": "images/person-duskfolk-body-v1-cream.png",
+      "body": "duskfolk-body-v1",
+      "palette": "cream",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "66ced7da12307803f949c175d7d0ff06c052e5e0899c84a8f559a0cf0007bc88"
+    },
+    "person-duskfolk-body-v1-teal": {
+      "id": "urizen-onebit-r40-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        521,
+        12,
+        12
+      ],
+      "file": "images/person-duskfolk-body-v1-teal.png",
+      "body": "duskfolk-body-v1",
+      "palette": "teal",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "42a52377d8c7537133ec8bd31fa71dbf368ff896fd8d5fc2738de5c9a71bf77e"
+    },
+    "person-duskfolk-body-v1-clay": {
+      "id": "urizen-onebit-r40-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        521,
+        12,
+        12
+      ],
+      "file": "images/person-duskfolk-body-v1-clay.png",
+      "body": "duskfolk-body-v1",
+      "palette": "clay",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "1254321fe5341286d3a8dc853ced31da63e7f9e174c1d892a8b28c5ab0c8d005"
+    },
+    "person-duskfolk-body-v1-lilac": {
+      "id": "urizen-onebit-r40-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        521,
+        12,
+        12
+      ],
+      "file": "images/person-duskfolk-body-v1-lilac.png",
+      "body": "duskfolk-body-v1",
+      "palette": "lilac",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "8078336a2644eb5cadaaf604ce4122b55c4291721e1942760dd06b7c7554db51"
+    },
+    "person-lichenfolk-body-v1-cream": {
+      "id": "urizen-onebit-r41-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        534,
+        12,
+        12
+      ],
+      "file": "images/person-lichenfolk-body-v1-cream.png",
+      "body": "lichenfolk-body-v1",
+      "palette": "cream",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "1d99ea3e25ee3b3c6c4452bdf4c1a38bf19c64be8382054b35eb1752f1c6a031"
+    },
+    "person-lichenfolk-body-v1-teal": {
+      "id": "urizen-onebit-r41-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        534,
+        12,
+        12
+      ],
+      "file": "images/person-lichenfolk-body-v1-teal.png",
+      "body": "lichenfolk-body-v1",
+      "palette": "teal",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "2795b7190aac08bfb2d5fe018ef5f63b3b1e03dc9b00337d05056cb1b168adca"
+    },
+    "person-lichenfolk-body-v1-clay": {
+      "id": "urizen-onebit-r41-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        534,
+        12,
+        12
+      ],
+      "file": "images/person-lichenfolk-body-v1-clay.png",
+      "body": "lichenfolk-body-v1",
+      "palette": "clay",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "a199a5fcba4f9d39b1ac7e4a76449bd80a106a16cbcb8582d5ff0898561c2b5e"
+    },
+    "person-lichenfolk-body-v1-lilac": {
+      "id": "urizen-onebit-r41-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        534,
+        12,
+        12
+      ],
+      "file": "images/person-lichenfolk-body-v1-lilac.png",
+      "body": "lichenfolk-body-v1",
+      "palette": "lilac",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "5893771a521908bf8af93da871ffab28b6cc9e4c63f842489d17952d2c530d35"
+    },
+    "person-mireling-body-v1-cream": {
+      "id": "urizen-onebit-r42-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        547,
+        12,
+        12
+      ],
+      "file": "images/person-mireling-body-v1-cream.png",
+      "body": "mireling-body-v1",
+      "palette": "cream",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "7653a8ba1057df9fc25bfc93ff0d155ab7278d5f40d5b92667fe829162b82ee3"
+    },
+    "person-mireling-body-v1-teal": {
+      "id": "urizen-onebit-r42-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        547,
+        12,
+        12
+      ],
+      "file": "images/person-mireling-body-v1-teal.png",
+      "body": "mireling-body-v1",
+      "palette": "teal",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "05e8475274970e994ac43dea64289f1deca5efe693e024100bc04a5c566c329c"
+    },
+    "person-mireling-body-v1-clay": {
+      "id": "urizen-onebit-r42-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        547,
+        12,
+        12
+      ],
+      "file": "images/person-mireling-body-v1-clay.png",
+      "body": "mireling-body-v1",
+      "palette": "clay",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "d9044c060e84e534c6ed0733e28b72bbbaed20f3604303cf241dcff1bc6232b2"
+    },
+    "person-mireling-body-v1-lilac": {
+      "id": "urizen-onebit-r42-c104",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1353,
+        547,
+        12,
+        12
+      ],
+      "file": "images/person-mireling-body-v1-lilac.png",
+      "body": "mireling-body-v1",
+      "palette": "lilac",
+      "treatment": "source silhouette and luminance retained; semantic living-world palette; static source drawing",
+      "sha256": "8ec9bd8be096753365eb3b875fb7b3955fe8fd51501d463a35d65d971474f9f0"
+    },
     "person-imp-body-v1-cream": {
       "id": "urizen-onebit-r20-c104",
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
@@ -18549,7 +20361,7 @@
   "runtime_atlas": {
     "file": "images/world-props-atlas.png",
     "width": 512,
-    "height": 292,
+    "height": 306,
     "padding": 1,
     "frames": {
       "arctic-ground": [
@@ -20904,1820 +22716,2162 @@
         12,
         12
       ],
-      "market": [
+      "life-r01-c046": [
         449,
         153,
+        12,
+        12
+      ],
+      "life-r01-c047": [
+        463,
+        153,
+        12,
+        12
+      ],
+      "life-r01-c048": [
+        477,
+        153,
+        12,
+        12
+      ],
+      "life-r01-c049": [
+        491,
+        153,
+        12,
+        12
+      ],
+      "life-r01-c050": [
+        1,
+        167,
+        12,
+        12
+      ],
+      "life-r02-c022": [
+        15,
+        167,
+        12,
+        12
+      ],
+      "life-r02-c023": [
+        29,
+        167,
+        12,
+        12
+      ],
+      "life-r02-c024": [
+        43,
+        167,
+        12,
+        12
+      ],
+      "life-r02-c046": [
+        57,
+        167,
+        12,
+        12
+      ],
+      "life-r02-c047": [
+        71,
+        167,
+        12,
+        12
+      ],
+      "life-r02-c048": [
+        85,
+        167,
+        12,
+        12
+      ],
+      "life-r02-c049": [
+        99,
+        167,
+        12,
+        12
+      ],
+      "life-r02-c050": [
+        113,
+        167,
+        12,
+        12
+      ],
+      "life-r03-c022": [
+        127,
+        167,
+        12,
+        12
+      ],
+      "life-r03-c023": [
+        141,
+        167,
+        12,
+        12
+      ],
+      "life-r03-c024": [
+        155,
+        167,
+        12,
+        12
+      ],
+      "life-r03-c046": [
+        169,
+        167,
+        12,
+        12
+      ],
+      "life-r03-c047": [
+        183,
+        167,
+        12,
+        12
+      ],
+      "life-r03-c048": [
+        197,
+        167,
+        12,
+        12
+      ],
+      "life-r03-c049": [
+        211,
+        167,
+        12,
+        12
+      ],
+      "life-r03-c050": [
+        225,
+        167,
+        12,
+        12
+      ],
+      "life-r04-c022": [
+        239,
+        167,
+        12,
+        12
+      ],
+      "life-r04-c023": [
+        253,
+        167,
+        12,
+        12
+      ],
+      "life-r04-c024": [
+        267,
+        167,
+        12,
+        12
+      ],
+      "life-r08-c023": [
+        281,
+        167,
+        12,
+        12
+      ],
+      "life-r08-c024": [
+        295,
+        167,
+        12,
+        12
+      ],
+      "life-r09-c023": [
+        309,
+        167,
+        12,
+        12
+      ],
+      "life-r09-c024": [
+        323,
+        167,
+        12,
+        12
+      ],
+      "life-r10-c023": [
+        337,
+        167,
+        12,
+        12
+      ],
+      "life-r10-c024": [
+        351,
+        167,
+        12,
+        12
+      ],
+      "life-r15-c012": [
+        365,
+        167,
+        12,
+        12
+      ],
+      "life-r15-c013": [
+        379,
+        167,
+        12,
+        12
+      ],
+      "life-r15-c014": [
+        393,
+        167,
+        12,
+        12
+      ],
+      "life-r20-c026": [
+        407,
+        167,
+        12,
+        12
+      ],
+      "life-r20-c027": [
+        421,
+        167,
+        12,
+        12
+      ],
+      "life-r21-c003": [
+        435,
+        167,
+        12,
+        12
+      ],
+      "life-r21-c004": [
+        449,
+        167,
+        12,
+        12
+      ],
+      "life-r21-c006": [
+        463,
+        167,
+        12,
+        12
+      ],
+      "life-r21-c008": [
+        477,
+        167,
+        12,
+        12
+      ],
+      "life-r21-c009": [
+        491,
+        167,
+        12,
+        12
+      ],
+      "life-r21-c010": [
+        1,
+        181,
+        12,
+        12
+      ],
+      "life-r21-c011": [
+        15,
+        181,
+        12,
+        12
+      ],
+      "life-r21-c012": [
+        29,
+        181,
+        12,
+        12
+      ],
+      "life-r21-c014": [
+        43,
+        181,
+        12,
+        12
+      ],
+      "life-r21-c015": [
+        57,
+        181,
+        12,
+        12
+      ],
+      "life-r21-c017": [
+        71,
+        181,
+        12,
+        12
+      ],
+      "life-r21-c043": [
+        85,
+        181,
+        12,
+        12
+      ],
+      "life-r21-c044": [
+        99,
+        181,
+        12,
+        12
+      ],
+      "life-r21-c045": [
+        113,
+        181,
+        12,
+        12
+      ],
+      "life-r21-c046": [
+        127,
+        181,
+        12,
+        12
+      ],
+      "life-r21-c047": [
+        141,
+        181,
+        12,
+        12
+      ],
+      "life-r21-c048": [
+        155,
+        181,
+        12,
+        12
+      ],
+      "life-r21-c049": [
+        169,
+        181,
+        12,
+        12
+      ],
+      "life-r21-c050": [
+        183,
+        181,
+        12,
+        12
+      ],
+      "life-r22-c028": [
+        197,
+        181,
+        12,
+        12
+      ],
+      "life-r22-c029": [
+        211,
+        181,
+        12,
+        12
+      ],
+      "life-r22-c030": [
+        225,
+        181,
+        12,
+        12
+      ],
+      "market": [
+        239,
+        181,
         12,
         12
       ],
       "merchant": [
-        463,
-        153,
+        253,
+        181,
         12,
         12
       ],
       "mine-r00-c011": [
-        477,
-        153,
+        267,
+        181,
         12,
         12
       ],
       "mine-r00-c012": [
-        491,
-        153,
+        281,
+        181,
         12,
         12
       ],
       "mine-r00-c013": [
-        1,
-        167,
+        295,
+        181,
         12,
         12
       ],
       "mine-r00-c014": [
-        15,
-        167,
+        309,
+        181,
         12,
         12
       ],
       "mine-r00-c015": [
-        29,
-        167,
+        323,
+        181,
         12,
         12
       ],
       "mine-r01-c054": [
-        43,
-        167,
+        337,
+        181,
         12,
         12
       ],
       "mine-r02-c052": [
-        57,
-        167,
+        351,
+        181,
         12,
         12
       ],
       "mine-r02-c053": [
-        71,
-        167,
+        365,
+        181,
         12,
         12
       ],
       "mine-r02-c054": [
-        85,
-        167,
+        379,
+        181,
         12,
         12
       ],
       "mine-r02-c055": [
-        99,
-        167,
+        393,
+        181,
         12,
         12
       ],
       "mine-r02-c056": [
-        113,
-        167,
+        407,
+        181,
         12,
         12
       ],
       "mine-r02-c057": [
-        127,
-        167,
+        421,
+        181,
         12,
         12
       ],
       "mine-r02-c058": [
-        141,
-        167,
+        435,
+        181,
         12,
         12
       ],
       "mine-r02-c059": [
-        155,
-        167,
+        449,
+        181,
         12,
         12
       ],
       "mine-r02-c060": [
-        169,
-        167,
+        463,
+        181,
         12,
         12
       ],
       "mine-r02-c061": [
-        183,
-        167,
+        477,
+        181,
         12,
         12
       ],
       "mine-r02-c062": [
-        197,
-        167,
+        491,
+        181,
         12,
         12
       ],
       "mine-r02-c063": [
-        211,
-        167,
+        1,
+        195,
         12,
         12
       ],
       "mine-r02-c064": [
-        225,
-        167,
+        15,
+        195,
         12,
         12
       ],
       "mine-r02-c065": [
-        239,
-        167,
+        29,
+        195,
         12,
         12
       ],
       "mine-r02-c066": [
-        253,
-        167,
+        43,
+        195,
         12,
         12
       ],
       "mine-r02-c067": [
-        267,
-        167,
+        57,
+        195,
         12,
         12
       ],
       "mine-r02-c068": [
-        281,
-        167,
+        71,
+        195,
         12,
         12
       ],
       "mine-r02-c069": [
-        295,
-        167,
+        85,
+        195,
         12,
         12
       ],
       "mine-r05-c004": [
-        309,
-        167,
+        99,
+        195,
         12,
         12
       ],
       "mine-r05-c005": [
-        323,
-        167,
+        113,
+        195,
         12,
         12
       ],
       "mine-r05-c006": [
-        337,
-        167,
+        127,
+        195,
         12,
         12
       ],
       "mine-r05-c007": [
-        351,
-        167,
+        141,
+        195,
         12,
         12
       ],
       "mine-r05-c010": [
-        365,
-        167,
+        155,
+        195,
         12,
         12
       ],
       "mine-r05-c011": [
-        379,
-        167,
+        169,
+        195,
         12,
         12
       ],
       "mine-r13-c000": [
-        393,
-        167,
+        183,
+        195,
         12,
         12
       ],
       "mine-r13-c001": [
-        407,
-        167,
+        197,
+        195,
         12,
         12
       ],
       "mine-r13-c002": [
-        421,
-        167,
+        211,
+        195,
         12,
         12
       ],
       "mine-r13-c003": [
-        435,
-        167,
+        225,
+        195,
         12,
         12
       ],
       "mushroom": [
-        449,
-        167,
+        239,
+        195,
         12,
         12
       ],
       "music-bellhouse": [
-        463,
-        167,
+        253,
+        195,
         12,
         12
       ],
       "music-flute": [
-        477,
-        167,
+        267,
+        195,
         12,
         12
       ],
       "music-harp": [
-        491,
-        167,
+        281,
+        195,
         12,
         12
       ],
       "music-table": [
-        1,
-        181,
+        295,
+        195,
         12,
         12
       ],
       "oak": [
-        15,
-        181,
+        309,
+        195,
         12,
         12
       ],
       "oak-winter": [
-        29,
-        181,
+        323,
+        195,
         12,
         12
       ],
       "plot-button-mushroom": [
-        43,
-        181,
+        337,
+        195,
         12,
         12
       ],
       "plot-cabbage": [
-        57,
-        181,
+        351,
+        195,
         12,
         12
       ],
       "plot-corn": [
-        71,
-        181,
+        365,
+        195,
         12,
         12
       ],
       "plot-greens": [
-        85,
-        181,
+        379,
+        195,
         12,
         12
       ],
       "plot-scarecrow": [
-        99,
-        181,
+        393,
+        195,
         12,
         12
       ],
       "plot-watering-can": [
-        113,
-        181,
+        407,
+        195,
         12,
         12
       ],
       "plot-wheat": [
-        127,
-        181,
+        421,
+        195,
         12,
         12
       ],
       "plot-wheelbarrow": [
-        141,
-        181,
+        435,
+        195,
         12,
         12
       ],
       "produce-apple": [
-        155,
-        181,
+        449,
+        195,
         12,
         12
       ],
       "produce-cabbage": [
-        169,
-        181,
+        463,
+        195,
         12,
         12
       ],
       "produce-carrot": [
-        183,
-        181,
+        477,
+        195,
         12,
         12
       ],
       "produce-cherries": [
-        197,
-        181,
+        491,
+        195,
         12,
         12
       ],
       "produce-mushroom": [
-        211,
-        181,
+        1,
+        209,
         12,
         12
       ],
       "produce-pear": [
-        225,
-        181,
+        15,
+        209,
         12,
         12
       ],
       "produce-pumpkin": [
-        239,
-        181,
+        29,
+        209,
         12,
         12
       ],
       "produce-strawberry": [
-        253,
-        181,
+        43,
+        209,
         12,
         12
       ],
       "rabbit": [
-        267,
-        181,
+        57,
+        209,
         12,
         12
       ],
       "reading-bookcase": [
-        281,
-        181,
+        71,
+        209,
         12,
         12
       ],
       "reading-hearth": [
-        295,
-        181,
+        85,
+        209,
         12,
         12
       ],
       "reading-lantern": [
-        309,
-        181,
+        99,
+        209,
         12,
         12
       ],
       "refuge-gate": [
-        323,
-        181,
+        113,
+        209,
         12,
         12
       ],
       "region-r05-c002": [
-        337,
-        181,
+        127,
+        209,
         12,
         12
       ],
       "region-r05-c009": [
-        351,
-        181,
+        141,
+        209,
         12,
         12
       ],
       "region-r05-c014": [
-        365,
-        181,
+        155,
+        209,
         12,
         12
       ],
       "region-r05-c017": [
-        379,
-        181,
+        169,
+        209,
         12,
         12
       ],
       "region-r05-c018": [
-        393,
-        181,
+        183,
+        209,
         12,
         12
       ],
       "region-r05-c019": [
-        407,
-        181,
+        197,
+        209,
         12,
         12
       ],
       "region-r05-c020": [
-        421,
-        181,
+        211,
+        209,
         12,
         12
       ],
       "region-r12-c000": [
-        435,
-        181,
+        225,
+        209,
         12,
         12
       ],
       "region-r12-c002": [
-        449,
-        181,
+        239,
+        209,
         12,
         12
       ],
       "region-r12-c003": [
-        463,
-        181,
+        253,
+        209,
         12,
         12
       ],
       "region-r12-c004": [
-        477,
-        181,
+        267,
+        209,
         12,
         12
       ],
       "region-r12-c005": [
-        491,
-        181,
+        281,
+        209,
         12,
         12
       ],
       "region-r34-c000": [
-        1,
-        195,
+        295,
+        209,
         12,
         12
       ],
       "region-r34-c001": [
-        15,
-        195,
+        309,
+        209,
         12,
         12
       ],
       "region-r34-c002": [
-        29,
-        195,
+        323,
+        209,
         12,
         12
       ],
       "region-r34-c003": [
-        43,
-        195,
+        337,
+        209,
         12,
         12
       ],
       "region-r34-c004": [
-        57,
-        195,
+        351,
+        209,
         12,
         12
       ],
       "region-r34-c005": [
-        71,
-        195,
+        365,
+        209,
         12,
         12
       ],
       "region-r34-c006": [
-        85,
-        195,
+        379,
+        209,
         12,
         12
       ],
       "region-r34-c007": [
-        99,
-        195,
+        393,
+        209,
         12,
         12
       ],
       "region-r34-c010": [
-        113,
-        195,
+        407,
+        209,
         12,
         12
       ],
       "region-r34-c014": [
-        127,
-        195,
+        421,
+        209,
         12,
         12
       ],
       "region-r34-c015": [
-        141,
-        195,
+        435,
+        209,
         12,
         12
       ],
       "region-r34-c017": [
-        155,
-        195,
+        449,
+        209,
         12,
         12
       ],
       "region-r34-c019": [
-        169,
-        195,
+        463,
+        209,
         12,
         12
       ],
       "regional-monument": [
-        183,
-        195,
+        477,
+        209,
         12,
         12
       ],
       "resident": [
-        197,
-        195,
+        491,
+        209,
         12,
         12
       ],
       "road0": [
-        211,
-        195,
+        1,
+        223,
         12,
         12
       ],
       "road1": [
-        225,
-        195,
+        15,
+        223,
         12,
         12
       ],
       "road10": [
-        239,
-        195,
+        29,
+        223,
         12,
         12
       ],
       "road11": [
-        253,
-        195,
+        43,
+        223,
         12,
         12
       ],
       "road12": [
-        267,
-        195,
+        57,
+        223,
         12,
         12
       ],
       "road2": [
-        281,
-        195,
+        71,
+        223,
         12,
         12
       ],
       "road3": [
-        295,
-        195,
+        85,
+        223,
         12,
         12
       ],
       "road4": [
-        309,
-        195,
+        99,
+        223,
         12,
         12
       ],
       "road5": [
-        323,
-        195,
+        113,
+        223,
         12,
         12
       ],
       "road6": [
-        337,
-        195,
+        127,
+        223,
         12,
         12
       ],
       "road7": [
-        351,
-        195,
+        141,
+        223,
         12,
         12
       ],
       "road8": [
-        365,
-        195,
+        155,
+        223,
         12,
         12
       ],
       "road9": [
-        379,
-        195,
+        169,
+        223,
         12,
         12
       ],
       "room-basket": [
-        393,
-        195,
+        183,
+        223,
         12,
         12
       ],
       "room-bookcase": [
-        407,
-        195,
+        197,
+        223,
         12,
         12
       ],
       "room-cabinet": [
-        421,
-        195,
+        211,
+        223,
         12,
         12
       ],
       "room-candle": [
-        435,
-        195,
+        225,
+        223,
         12,
         12
       ],
       "room-chair-a": [
-        449,
-        195,
+        239,
+        223,
         12,
         12
       ],
       "room-chair-b": [
-        463,
-        195,
+        253,
+        223,
         12,
         12
       ],
       "room-closet": [
-        477,
-        195,
+        267,
+        223,
         12,
         12
       ],
       "room-cooking-fire": [
-        491,
-        195,
+        281,
+        223,
         12,
         12
       ],
       "room-crate-a": [
-        1,
-        209,
+        295,
+        223,
         12,
         12
       ],
       "room-crate-b": [
-        15,
-        209,
+        309,
+        223,
         12,
         12
       ],
       "room-double-bed": [
-        29,
-        209,
+        323,
+        223,
         12,
         12
       ],
       "room-goblet": [
-        43,
-        209,
+        337,
+        223,
         12,
         12
       ],
       "room-pantry": [
-        57,
-        209,
+        351,
+        223,
         12,
         12
       ],
       "room-sofa-left": [
-        71,
-        209,
+        365,
+        223,
         12,
         12
       ],
       "room-sofa-middle": [
-        85,
-        209,
+        379,
+        223,
         12,
         12
       ],
       "room-sofa-right": [
-        99,
-        209,
+        393,
+        223,
         12,
         12
       ],
       "rootkin": [
-        113,
-        209,
+        407,
+        223,
         12,
         12
       ],
       "round3-balalaika": [
-        127,
-        209,
+        421,
+        223,
         12,
         12
       ],
       "round3-bottle": [
-        141,
-        209,
+        435,
+        223,
         12,
         12
       ],
       "round3-bowl": [
-        155,
-        209,
+        449,
+        223,
         12,
         12
       ],
       "round3-calendar": [
-        169,
-        209,
+        463,
+        223,
         12,
         12
       ],
       "round3-candelabrum": [
-        183,
-        209,
+        477,
+        223,
         12,
         12
       ],
       "round3-cooking-pot": [
-        197,
-        209,
+        491,
+        223,
         12,
         12
       ],
       "round3-flower-sign": [
-        211,
-        209,
+        1,
+        237,
         12,
         12
       ],
       "round3-fork": [
-        225,
-        209,
+        15,
+        237,
         12,
         12
       ],
       "round3-full-chest": [
-        239,
-        209,
+        29,
+        237,
         12,
         12
       ],
       "round3-furnished-table": [
-        253,
-        209,
+        43,
+        237,
         12,
         12
       ],
       "round3-guitar": [
-        267,
-        209,
+        57,
+        237,
         12,
         12
       ],
       "round3-hanging-light": [
-        281,
-        209,
+        71,
+        237,
         12,
         12
       ],
       "round3-mug": [
-        295,
-        209,
+        85,
+        237,
         12,
         12
       ],
       "round3-open-chest": [
-        309,
-        209,
+        99,
+        237,
         12,
         12
       ],
       "round3-padded-chair": [
-        323,
-        209,
+        113,
+        237,
         12,
         12
       ],
       "round3-plate": [
-        337,
-        209,
+        127,
+        237,
         12,
         12
       ],
       "round3-scroll": [
-        351,
-        209,
+        141,
+        237,
         12,
         12
       ],
       "round3-small-table": [
-        365,
-        209,
+        155,
+        237,
         12,
         12
       ],
       "round3-stepped-back-chair": [
-        379,
-        209,
+        169,
+        237,
         12,
         12
       ],
       "round3-teapot": [
-        393,
-        209,
+        183,
+        237,
         12,
         12
       ],
       "round3-written-scroll": [
-        407,
-        209,
+        197,
+        237,
         12,
         12
       ],
       "row-house-left": [
-        421,
-        209,
+        211,
+        237,
         12,
         12
       ],
       "row-house-right": [
-        435,
-        209,
+        225,
+        237,
         12,
         12
       ],
       "ruin-column": [
-        449,
-        209,
+        239,
+        237,
         12,
         12
       ],
       "ruin-r00-c000": [
-        463,
-        209,
+        253,
+        237,
         12,
         12
       ],
       "ruin-r00-c001": [
-        477,
-        209,
+        267,
+        237,
         12,
         12
       ],
       "ruin-r00-c002": [
-        491,
-        209,
+        281,
+        237,
         12,
         12
       ],
       "ruin-r00-c003": [
-        1,
-        223,
+        295,
+        237,
         12,
         12
       ],
       "ruin-r00-c004": [
-        15,
-        223,
+        309,
+        237,
         12,
         12
       ],
       "ruin-r00-c005": [
-        29,
-        223,
+        323,
+        237,
         12,
         12
       ],
       "ruin-r00-c006": [
-        43,
-        223,
+        337,
+        237,
         12,
         12
       ],
       "ruin-r00-c007": [
-        57,
-        223,
+        351,
+        237,
         12,
         12
       ],
       "ruin-r00-c008": [
-        71,
-        223,
+        365,
+        237,
         12,
         12
       ],
       "ruin-r00-c009": [
-        85,
-        223,
+        379,
+        237,
         12,
         12
       ],
       "ruin-r00-c010": [
-        99,
-        223,
+        393,
+        237,
         12,
         12
       ],
       "ruin-r00-c024": [
-        113,
-        223,
+        407,
+        237,
         12,
         12
       ],
       "ruin-r02-c000": [
-        127,
-        223,
+        421,
+        237,
         12,
         12
       ],
       "ruin-r02-c001": [
-        141,
-        223,
+        435,
+        237,
         12,
         12
       ],
       "ruin-r02-c002": [
-        155,
-        223,
+        449,
+        237,
         12,
         12
       ],
       "ruin-r02-c003": [
-        169,
-        223,
+        463,
+        237,
         12,
         12
       ],
       "ruin-r02-c004": [
-        183,
-        223,
+        477,
+        237,
         12,
         12
       ],
       "ruin-r02-c005": [
-        197,
-        223,
+        491,
+        237,
         12,
         12
       ],
       "ruin-r02-c006": [
-        211,
-        223,
+        1,
+        251,
         12,
         12
       ],
       "ruin-r02-c007": [
-        225,
-        223,
+        15,
+        251,
         12,
         12
       ],
       "ruin-r03-c007": [
-        239,
-        223,
+        29,
+        251,
         12,
         12
       ],
       "ruin-r03-c008": [
-        253,
-        223,
+        43,
+        251,
         12,
         12
       ],
       "ruin-r03-c009": [
-        267,
-        223,
+        57,
+        251,
         12,
         12
       ],
       "ruin-r03-c010": [
-        281,
-        223,
+        71,
+        251,
         12,
         12
       ],
       "ruin-r03-c011": [
-        295,
-        223,
+        85,
+        251,
         12,
         12
       ],
       "ruin-r03-c012": [
-        309,
-        223,
+        99,
+        251,
         12,
         12
       ],
       "ruin-r03-c013": [
-        323,
-        223,
+        113,
+        251,
         12,
         12
       ],
       "ruin-r39-c005": [
-        337,
-        223,
+        127,
+        251,
         12,
         12
       ],
       "ruin-r39-c007": [
-        351,
-        223,
+        141,
+        251,
         12,
         12
       ],
       "ruin-r39-c008": [
-        365,
-        223,
+        155,
+        251,
         12,
         12
       ],
       "sailing-ship": [
-        379,
-        223,
+        169,
+        251,
         12,
         12
       ],
       "sea-surface": [
-        393,
-        223,
+        183,
+        251,
         12,
         12
       ],
       "season-flowers": [
-        407,
-        223,
+        197,
+        251,
         12,
         12
       ],
       "ship-helm": [
-        421,
-        223,
+        211,
+        251,
         12,
         12
       ],
       "ship-mast": [
-        435,
-        223,
+        225,
+        251,
         12,
         12
       ],
       "shore-bend": [
-        449,
-        223,
+        239,
+        251,
         12,
         12
       ],
       "shore-cane": [
-        463,
-        223,
+        253,
+        251,
         12,
         12
       ],
       "shore-corner": [
-        477,
-        223,
+        267,
+        251,
         12,
         12
       ],
       "shore-crab": [
-        491,
-        223,
+        281,
+        251,
         12,
         12
       ],
       "shore-waterlily": [
-        1,
-        237,
+        295,
+        251,
         12,
         12
       ],
       "shore-willow": [
-        15,
-        237,
+        309,
+        251,
         12,
         12
       ],
       "specialist-r04-c026": [
-        29,
-        237,
+        323,
+        251,
         12,
         12
       ],
       "specialist-r04-c027": [
-        43,
-        237,
+        337,
+        251,
         12,
         12
       ],
       "specialist-r04-c028": [
-        57,
-        237,
+        351,
+        251,
         12,
         12
       ],
       "specialist-r04-c029": [
-        71,
-        237,
+        365,
+        251,
         12,
         12
       ],
       "specialist-r04-c030": [
-        85,
-        237,
+        379,
+        251,
         12,
         12
       ],
       "specialist-r04-c031": [
-        99,
-        237,
+        393,
+        251,
         12,
         12
       ],
       "specialist-r04-c032": [
-        113,
-        237,
+        407,
+        251,
         12,
         12
       ],
       "specialist-r04-c033": [
-        127,
-        237,
+        421,
+        251,
         12,
         12
       ],
       "specialist-r13-c029": [
-        141,
-        237,
+        435,
+        251,
         12,
         12
       ],
       "specialist-r14-c032": [
-        155,
-        237,
+        449,
+        251,
         12,
         12
       ],
       "specialist-r22-c000": [
-        169,
-        237,
+        463,
+        251,
         12,
         12
       ],
       "specialist-r22-c001": [
-        183,
-        237,
+        477,
+        251,
         12,
         12
       ],
       "specialist-r22-c002": [
-        197,
-        237,
+        491,
+        251,
         12,
         12
       ],
       "specialist-r22-c003": [
-        211,
-        237,
+        1,
+        265,
         12,
         12
       ],
       "specialist-r22-c004": [
-        225,
-        237,
+        15,
+        265,
         12,
         12
       ],
       "specialist-r22-c005": [
-        239,
-        237,
+        29,
+        265,
         12,
         12
       ],
       "specialist-r22-c006": [
-        253,
-        237,
+        43,
+        265,
         12,
         12
       ],
       "spruce": [
-        267,
-        237,
+        57,
+        265,
         12,
         12
       ],
       "stall-bucket": [
-        281,
-        237,
+        71,
+        265,
         12,
         12
       ],
       "stall-hide": [
-        295,
-        237,
+        85,
+        265,
         12,
         12
       ],
       "stall-knife": [
-        309,
-        237,
+        99,
+        265,
         12,
         12
       ],
       "stall-leather": [
-        323,
-        237,
+        113,
+        265,
         12,
         12
       ],
       "stall-pot": [
-        337,
-        237,
+        127,
+        265,
         12,
         12
       ],
       "stall-pottery": [
-        351,
-        237,
+        141,
+        265,
         12,
         12
       ],
       "stall-tools": [
-        365,
-        237,
+        155,
+        265,
         12,
         12
       ],
       "stall-urn": [
-        379,
-        237,
+        169,
+        265,
         12,
         12
       ],
       "stonefolk": [
-        393,
-        237,
+        183,
+        265,
         12,
         12
       ],
       "storyteller": [
-        407,
-        237,
+        197,
+        265,
         12,
         12
       ],
       "swamp-ground": [
-        421,
-        237,
+        211,
+        265,
         12,
         12
       ],
       "textile-r19-c033": [
-        435,
-        237,
+        225,
+        265,
         12,
         12
       ],
       "textile-r26-c006": [
-        449,
-        237,
+        239,
+        265,
         12,
         12
       ],
       "textile-r26-c007": [
-        463,
-        237,
+        253,
+        265,
         12,
         12
       ],
       "textile-r26-c008": [
-        477,
-        237,
+        267,
+        265,
         12,
         12
       ],
       "textile-r26-c009": [
-        491,
-        237,
+        281,
+        265,
         12,
         12
       ],
       "textile-r26-c010": [
-        1,
-        251,
+        295,
+        265,
         12,
         12
       ],
       "textile-r26-c011": [
-        15,
-        251,
+        309,
+        265,
         12,
         12
       ],
       "textile-r26-c012": [
-        29,
-        251,
+        323,
+        265,
         12,
         12
       ],
       "textile-r26-c013": [
-        43,
-        251,
+        337,
+        265,
         12,
         12
       ],
       "textile-r26-c014": [
-        57,
-        251,
+        351,
+        265,
         12,
         12
       ],
       "textile-r26-c015": [
-        71,
-        251,
+        365,
+        265,
         12,
         12
       ],
       "textile-r26-c016": [
-        85,
-        251,
+        379,
+        265,
         12,
         12
       ],
       "textile-r26-c017": [
-        99,
-        251,
+        393,
+        265,
         12,
         12
       ],
       "textile-r26-c018": [
-        113,
-        251,
+        407,
+        265,
         12,
         12
       ],
       "textile-r26-c019": [
-        127,
-        251,
+        421,
+        265,
         12,
         12
       ],
       "textile-r26-c020": [
-        141,
-        251,
+        435,
+        265,
         12,
         12
       ],
       "textile-r27-c000": [
-        155,
-        251,
+        449,
+        265,
         12,
         12
       ],
       "textile-r27-c001": [
-        169,
-        251,
+        463,
+        265,
         12,
         12
       ],
       "textile-r27-c002": [
-        183,
-        251,
+        477,
+        265,
         12,
         12
       ],
       "textile-r27-c003": [
-        197,
-        251,
+        491,
+        265,
         12,
         12
       ],
       "textile-r27-c004": [
-        211,
-        251,
+        1,
+        279,
         12,
         12
       ],
       "textile-r27-c005": [
-        225,
-        251,
+        15,
+        279,
         12,
         12
       ],
       "textile-r27-c006": [
-        239,
-        251,
+        29,
+        279,
         12,
         12
       ],
       "textile-r27-c007": [
-        253,
-        251,
+        43,
+        279,
         12,
         12
       ],
       "textile-r27-c008": [
-        267,
-        251,
+        57,
+        279,
         12,
         12
       ],
       "textile-r27-c009": [
-        281,
-        251,
+        71,
+        279,
         12,
         12
       ],
       "textile-r27-c010": [
-        295,
-        251,
+        85,
+        279,
         12,
         12
       ],
       "textile-r27-c011": [
-        309,
-        251,
+        99,
+        279,
         12,
         12
       ],
       "textile-r28-c001": [
-        323,
-        251,
+        113,
+        279,
         12,
         12
       ],
       "textile-r28-c002": [
-        337,
-        251,
+        127,
+        279,
         12,
         12
       ],
       "textile-r28-c003": [
-        351,
-        251,
+        141,
+        279,
         12,
         12
       ],
       "textile-r29-c006": [
-        365,
-        251,
+        155,
+        279,
         12,
         12
       ],
       "textile-r29-c007": [
-        379,
-        251,
+        169,
+        279,
         12,
         12
       ],
       "textile-r47-c005": [
-        393,
-        251,
+        183,
+        279,
         12,
         12
       ],
       "town-silhouette": [
-        407,
-        251,
+        197,
+        279,
         12,
         12
       ],
       "vegetables": [
-        421,
-        251,
+        211,
+        279,
         12,
         12
       ],
       "visitor-bag": [
-        435,
-        251,
+        225,
+        279,
         12,
         12
       ],
       "visitor-torch": [
-        449,
-        251,
+        239,
+        279,
         12,
         12
       ],
       "watchpost": [
-        463,
-        251,
+        253,
+        279,
         12,
         12
       ],
       "water": [
-        477,
-        251,
+        267,
+        279,
         12,
         12
       ],
       "water-r06-c002": [
-        491,
-        251,
+        281,
+        279,
         12,
         12
       ],
       "water-r06-c003": [
-        1,
-        265,
+        295,
+        279,
         12,
         12
       ],
       "water-r06-c004": [
-        15,
-        265,
+        309,
+        279,
         12,
         12
       ],
       "water-r06-c005": [
-        29,
-        265,
+        323,
+        279,
         12,
         12
       ],
       "water-r06-c006": [
-        43,
-        265,
+        337,
+        279,
         12,
         12
       ],
       "water-r06-c007": [
-        57,
-        265,
+        351,
+        279,
         12,
         12
       ],
       "water-r06-c008": [
-        71,
-        265,
+        365,
+        279,
         12,
         12
       ],
       "water-r06-c009": [
-        85,
-        265,
+        379,
+        279,
         12,
         12
       ],
       "water-r06-c010": [
-        99,
-        265,
+        393,
+        279,
         12,
         12
       ],
       "water-r06-c011": [
-        113,
-        265,
+        407,
+        279,
         12,
         12
       ],
       "water-r06-c012": [
-        127,
-        265,
+        421,
+        279,
         12,
         12
       ],
       "water-r06-c013": [
-        141,
-        265,
+        435,
+        279,
         12,
         12
       ],
       "water-r06-c014": [
-        155,
-        265,
+        449,
+        279,
         12,
         12
       ],
       "water-r06-c015": [
-        169,
-        265,
+        463,
+        279,
         12,
         12
       ],
       "water-r06-c016": [
-        183,
-        265,
+        477,
+        279,
         12,
         12
       ],
       "water-r06-c017": [
-        197,
-        265,
+        491,
+        279,
         12,
         12
       ],
       "water-r06-c018": [
-        211,
-        265,
+        1,
+        293,
         12,
         12
       ],
       "water-r06-c019": [
-        225,
-        265,
+        15,
+        293,
         12,
         12
       ],
       "water-r06-c020": [
-        239,
-        265,
+        29,
+        293,
         12,
         12
       ],
       "water-r07-c000": [
-        253,
-        265,
+        43,
+        293,
         12,
         12
       ],
       "water-r07-c001": [
-        267,
-        265,
+        57,
+        293,
         12,
         12
       ],
       "water-r07-c002": [
-        281,
-        265,
+        71,
+        293,
         12,
         12
       ],
       "water-r32-c000": [
-        295,
-        265,
+        85,
+        293,
         12,
         12
       ],
       "water-r32-c001": [
-        309,
-        265,
+        99,
+        293,
         12,
         12
       ],
       "water-r32-c002": [
-        323,
-        265,
+        113,
+        293,
         12,
         12
       ],
       "water-r32-c003": [
-        337,
-        265,
+        127,
+        293,
         12,
         12
       ],
       "water-r32-c004": [
-        351,
-        265,
+        141,
+        293,
         12,
         12
       ],
       "water-r32-c005": [
-        365,
-        265,
+        155,
+        293,
         12,
         12
       ],
       "water-r32-c006": [
-        379,
-        265,
+        169,
+        293,
         12,
         12
       ],
       "water-r32-c007": [
-        393,
-        265,
+        183,
+        293,
         12,
         12
       ],
       "weaver-house": [
-        407,
-        265,
+        197,
+        293,
         12,
         12
       ],
       "wharf-deck": [
-        421,
-        265,
+        211,
+        293,
         12,
         12
       ],
       "windmill-a": [
-        435,
-        265,
+        225,
+        293,
         12,
         12
       ],
       "windmill-b": [
-        449,
-        265,
+        239,
+        293,
         12,
         12
       ],
       "workshop": [
-        463,
-        265,
+        253,
+        293,
         12,
         12
       ],
       "yard-chicken": [
-        477,
-        265,
+        267,
+        293,
         12,
         12
       ],
       "yard-dog": [
-        491,
-        265,
+        281,
+        293,
         12,
         12
       ],
       "yard-fence": [
-        1,
-        279,
+        295,
+        293,
         12,
         12
       ],
       "yard-fork": [
-        15,
-        279,
+        309,
+        293,
         12,
         12
       ],
       "yard-gate": [
-        29,
-        279,
+        323,
+        293,
         12,
         12
       ],
       "yard-goat": [
-        43,
-        279,
+        337,
+        293,
         12,
         12
       ],
       "yard-gravel": [
-        57,
-        279,
+        351,
+        293,
         12,
         12
       ],
       "yard-horse": [
-        71,
-        279,
+        365,
+        293,
         12,
         12
       ],
       "yard-kennel": [
-        85,
-        279,
+        379,
+        293,
         12,
         12
       ],
       "yard-llama": [
-        99,
-        279,
+        393,
+        293,
         12,
         12
       ],
       "yard-nest": [
-        113,
-        279,
+        407,
+        293,
         12,
         12
       ],
       "yard-pig": [
-        127,
-        279,
+        421,
+        293,
         12,
         12
       ]
     },
-    "sha256": "6a4c0e630342bdef27ee3b72c1b67081d9e404987b1c047b16768bd005236a62"
+    "sha256": "3e46c27636584fa9c545497c7c1f3077db1c15c50a9dd951be149c5f96da025e"
   },
   "resident_atlas": {
     "file": "images/resident-atlas.png",
@@ -25801,7 +27955,7 @@
   },
   "culture_atlas": {
     "file": "images/culture-actors-atlas.png",
-    "sha256": "bc146b866fb9245bff7b9e74383ab2aef011ec4a65281cf9eb7abb873ebdf40f",
+    "sha256": "1841c1e525b7bd73ad444adac63fedb7aa38b9c05d82afbd7b5819ecf031e04e",
     "cell": [
       52,
       52
@@ -34611,6 +36765,1326 @@
           52,
           52
         ]
+      },
+      {
+        "body": "brookkin-body-v1",
+        "palette": "cream",
+        "mirrored": false,
+        "rect": [
+          0,
+          5252,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "brookkin-body-v1",
+        "palette": "cream",
+        "mirrored": true,
+        "rect": [
+          52,
+          5252,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "brookkin-body-v1",
+        "palette": "teal",
+        "mirrored": false,
+        "rect": [
+          104,
+          5252,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "brookkin-body-v1",
+        "palette": "teal",
+        "mirrored": true,
+        "rect": [
+          156,
+          5252,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "brookkin-body-v1",
+        "palette": "clay",
+        "mirrored": false,
+        "rect": [
+          208,
+          5252,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "brookkin-body-v1",
+        "palette": "clay",
+        "mirrored": true,
+        "rect": [
+          260,
+          5252,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "brookkin-body-v1",
+        "palette": "lilac",
+        "mirrored": false,
+        "rect": [
+          312,
+          5252,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "brookkin-body-v1",
+        "palette": "lilac",
+        "mirrored": true,
+        "rect": [
+          364,
+          5252,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "cragfolk-body-v1",
+        "palette": "cream",
+        "mirrored": false,
+        "rect": [
+          0,
+          5304,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "cragfolk-body-v1",
+        "palette": "cream",
+        "mirrored": true,
+        "rect": [
+          52,
+          5304,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "cragfolk-body-v1",
+        "palette": "teal",
+        "mirrored": false,
+        "rect": [
+          104,
+          5304,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "cragfolk-body-v1",
+        "palette": "teal",
+        "mirrored": true,
+        "rect": [
+          156,
+          5304,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "cragfolk-body-v1",
+        "palette": "clay",
+        "mirrored": false,
+        "rect": [
+          208,
+          5304,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "cragfolk-body-v1",
+        "palette": "clay",
+        "mirrored": true,
+        "rect": [
+          260,
+          5304,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "cragfolk-body-v1",
+        "palette": "lilac",
+        "mirrored": false,
+        "rect": [
+          312,
+          5304,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "cragfolk-body-v1",
+        "palette": "lilac",
+        "mirrored": true,
+        "rect": [
+          364,
+          5304,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "rainfolk-body-v1",
+        "palette": "cream",
+        "mirrored": false,
+        "rect": [
+          0,
+          5356,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "rainfolk-body-v1",
+        "palette": "cream",
+        "mirrored": true,
+        "rect": [
+          52,
+          5356,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "rainfolk-body-v1",
+        "palette": "teal",
+        "mirrored": false,
+        "rect": [
+          104,
+          5356,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "rainfolk-body-v1",
+        "palette": "teal",
+        "mirrored": true,
+        "rect": [
+          156,
+          5356,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "rainfolk-body-v1",
+        "palette": "clay",
+        "mirrored": false,
+        "rect": [
+          208,
+          5356,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "rainfolk-body-v1",
+        "palette": "clay",
+        "mirrored": true,
+        "rect": [
+          260,
+          5356,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "rainfolk-body-v1",
+        "palette": "lilac",
+        "mirrored": false,
+        "rect": [
+          312,
+          5356,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "rainfolk-body-v1",
+        "palette": "lilac",
+        "mirrored": true,
+        "rect": [
+          364,
+          5356,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "fenling-body-v1",
+        "palette": "cream",
+        "mirrored": false,
+        "rect": [
+          0,
+          5408,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "fenling-body-v1",
+        "palette": "cream",
+        "mirrored": true,
+        "rect": [
+          52,
+          5408,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "fenling-body-v1",
+        "palette": "teal",
+        "mirrored": false,
+        "rect": [
+          104,
+          5408,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "fenling-body-v1",
+        "palette": "teal",
+        "mirrored": true,
+        "rect": [
+          156,
+          5408,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "fenling-body-v1",
+        "palette": "clay",
+        "mirrored": false,
+        "rect": [
+          208,
+          5408,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "fenling-body-v1",
+        "palette": "clay",
+        "mirrored": true,
+        "rect": [
+          260,
+          5408,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "fenling-body-v1",
+        "palette": "lilac",
+        "mirrored": false,
+        "rect": [
+          312,
+          5408,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "fenling-body-v1",
+        "palette": "lilac",
+        "mirrored": true,
+        "rect": [
+          364,
+          5408,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "bogkin-body-v1",
+        "palette": "cream",
+        "mirrored": false,
+        "rect": [
+          0,
+          5460,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "bogkin-body-v1",
+        "palette": "cream",
+        "mirrored": true,
+        "rect": [
+          52,
+          5460,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "bogkin-body-v1",
+        "palette": "teal",
+        "mirrored": false,
+        "rect": [
+          104,
+          5460,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "bogkin-body-v1",
+        "palette": "teal",
+        "mirrored": true,
+        "rect": [
+          156,
+          5460,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "bogkin-body-v1",
+        "palette": "clay",
+        "mirrored": false,
+        "rect": [
+          208,
+          5460,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "bogkin-body-v1",
+        "palette": "clay",
+        "mirrored": true,
+        "rect": [
+          260,
+          5460,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "bogkin-body-v1",
+        "palette": "lilac",
+        "mirrored": false,
+        "rect": [
+          312,
+          5460,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "bogkin-body-v1",
+        "palette": "lilac",
+        "mirrored": true,
+        "rect": [
+          364,
+          5460,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "saffroncoil-body-v1",
+        "palette": "cream",
+        "mirrored": false,
+        "rect": [
+          0,
+          5512,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "saffroncoil-body-v1",
+        "palette": "cream",
+        "mirrored": true,
+        "rect": [
+          52,
+          5512,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "saffroncoil-body-v1",
+        "palette": "teal",
+        "mirrored": false,
+        "rect": [
+          104,
+          5512,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "saffroncoil-body-v1",
+        "palette": "teal",
+        "mirrored": true,
+        "rect": [
+          156,
+          5512,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "saffroncoil-body-v1",
+        "palette": "clay",
+        "mirrored": false,
+        "rect": [
+          208,
+          5512,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "saffroncoil-body-v1",
+        "palette": "clay",
+        "mirrored": true,
+        "rect": [
+          260,
+          5512,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "saffroncoil-body-v1",
+        "palette": "lilac",
+        "mirrored": false,
+        "rect": [
+          312,
+          5512,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "saffroncoil-body-v1",
+        "palette": "lilac",
+        "mirrored": true,
+        "rect": [
+          364,
+          5512,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "poolkin-body-v1",
+        "palette": "cream",
+        "mirrored": false,
+        "rect": [
+          0,
+          5564,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "poolkin-body-v1",
+        "palette": "cream",
+        "mirrored": true,
+        "rect": [
+          52,
+          5564,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "poolkin-body-v1",
+        "palette": "teal",
+        "mirrored": false,
+        "rect": [
+          104,
+          5564,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "poolkin-body-v1",
+        "palette": "teal",
+        "mirrored": true,
+        "rect": [
+          156,
+          5564,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "poolkin-body-v1",
+        "palette": "clay",
+        "mirrored": false,
+        "rect": [
+          208,
+          5564,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "poolkin-body-v1",
+        "palette": "clay",
+        "mirrored": true,
+        "rect": [
+          260,
+          5564,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "poolkin-body-v1",
+        "palette": "lilac",
+        "mirrored": false,
+        "rect": [
+          312,
+          5564,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "poolkin-body-v1",
+        "palette": "lilac",
+        "mirrored": true,
+        "rect": [
+          364,
+          5564,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "driftfolk-body-v1",
+        "palette": "cream",
+        "mirrored": false,
+        "rect": [
+          0,
+          5616,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "driftfolk-body-v1",
+        "palette": "cream",
+        "mirrored": true,
+        "rect": [
+          52,
+          5616,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "driftfolk-body-v1",
+        "palette": "teal",
+        "mirrored": false,
+        "rect": [
+          104,
+          5616,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "driftfolk-body-v1",
+        "palette": "teal",
+        "mirrored": true,
+        "rect": [
+          156,
+          5616,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "driftfolk-body-v1",
+        "palette": "clay",
+        "mirrored": false,
+        "rect": [
+          208,
+          5616,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "driftfolk-body-v1",
+        "palette": "clay",
+        "mirrored": true,
+        "rect": [
+          260,
+          5616,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "driftfolk-body-v1",
+        "palette": "lilac",
+        "mirrored": false,
+        "rect": [
+          312,
+          5616,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "driftfolk-body-v1",
+        "palette": "lilac",
+        "mirrored": true,
+        "rect": [
+          364,
+          5616,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "sparkfolk-body-v1",
+        "palette": "cream",
+        "mirrored": false,
+        "rect": [
+          0,
+          5668,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "sparkfolk-body-v1",
+        "palette": "cream",
+        "mirrored": true,
+        "rect": [
+          52,
+          5668,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "sparkfolk-body-v1",
+        "palette": "teal",
+        "mirrored": false,
+        "rect": [
+          104,
+          5668,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "sparkfolk-body-v1",
+        "palette": "teal",
+        "mirrored": true,
+        "rect": [
+          156,
+          5668,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "sparkfolk-body-v1",
+        "palette": "clay",
+        "mirrored": false,
+        "rect": [
+          208,
+          5668,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "sparkfolk-body-v1",
+        "palette": "clay",
+        "mirrored": true,
+        "rect": [
+          260,
+          5668,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "sparkfolk-body-v1",
+        "palette": "lilac",
+        "mirrored": false,
+        "rect": [
+          312,
+          5668,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "sparkfolk-body-v1",
+        "palette": "lilac",
+        "mirrored": true,
+        "rect": [
+          364,
+          5668,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "copperfolk-body-v1",
+        "palette": "cream",
+        "mirrored": false,
+        "rect": [
+          0,
+          5720,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "copperfolk-body-v1",
+        "palette": "cream",
+        "mirrored": true,
+        "rect": [
+          52,
+          5720,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "copperfolk-body-v1",
+        "palette": "teal",
+        "mirrored": false,
+        "rect": [
+          104,
+          5720,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "copperfolk-body-v1",
+        "palette": "teal",
+        "mirrored": true,
+        "rect": [
+          156,
+          5720,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "copperfolk-body-v1",
+        "palette": "clay",
+        "mirrored": false,
+        "rect": [
+          208,
+          5720,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "copperfolk-body-v1",
+        "palette": "clay",
+        "mirrored": true,
+        "rect": [
+          260,
+          5720,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "copperfolk-body-v1",
+        "palette": "lilac",
+        "mirrored": false,
+        "rect": [
+          312,
+          5720,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "copperfolk-body-v1",
+        "palette": "lilac",
+        "mirrored": true,
+        "rect": [
+          364,
+          5720,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "shalekin-body-v1",
+        "palette": "cream",
+        "mirrored": false,
+        "rect": [
+          0,
+          5772,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "shalekin-body-v1",
+        "palette": "cream",
+        "mirrored": true,
+        "rect": [
+          52,
+          5772,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "shalekin-body-v1",
+        "palette": "teal",
+        "mirrored": false,
+        "rect": [
+          104,
+          5772,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "shalekin-body-v1",
+        "palette": "teal",
+        "mirrored": true,
+        "rect": [
+          156,
+          5772,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "shalekin-body-v1",
+        "palette": "clay",
+        "mirrored": false,
+        "rect": [
+          208,
+          5772,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "shalekin-body-v1",
+        "palette": "clay",
+        "mirrored": true,
+        "rect": [
+          260,
+          5772,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "shalekin-body-v1",
+        "palette": "lilac",
+        "mirrored": false,
+        "rect": [
+          312,
+          5772,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "shalekin-body-v1",
+        "palette": "lilac",
+        "mirrored": true,
+        "rect": [
+          364,
+          5772,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "antlerkin-body-v1",
+        "palette": "cream",
+        "mirrored": false,
+        "rect": [
+          0,
+          5824,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "antlerkin-body-v1",
+        "palette": "cream",
+        "mirrored": true,
+        "rect": [
+          52,
+          5824,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "antlerkin-body-v1",
+        "palette": "teal",
+        "mirrored": false,
+        "rect": [
+          104,
+          5824,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "antlerkin-body-v1",
+        "palette": "teal",
+        "mirrored": true,
+        "rect": [
+          156,
+          5824,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "antlerkin-body-v1",
+        "palette": "clay",
+        "mirrored": false,
+        "rect": [
+          208,
+          5824,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "antlerkin-body-v1",
+        "palette": "clay",
+        "mirrored": true,
+        "rect": [
+          260,
+          5824,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "antlerkin-body-v1",
+        "palette": "lilac",
+        "mirrored": false,
+        "rect": [
+          312,
+          5824,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "antlerkin-body-v1",
+        "palette": "lilac",
+        "mirrored": true,
+        "rect": [
+          364,
+          5824,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "duskfolk-body-v1",
+        "palette": "cream",
+        "mirrored": false,
+        "rect": [
+          0,
+          5876,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "duskfolk-body-v1",
+        "palette": "cream",
+        "mirrored": true,
+        "rect": [
+          52,
+          5876,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "duskfolk-body-v1",
+        "palette": "teal",
+        "mirrored": false,
+        "rect": [
+          104,
+          5876,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "duskfolk-body-v1",
+        "palette": "teal",
+        "mirrored": true,
+        "rect": [
+          156,
+          5876,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "duskfolk-body-v1",
+        "palette": "clay",
+        "mirrored": false,
+        "rect": [
+          208,
+          5876,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "duskfolk-body-v1",
+        "palette": "clay",
+        "mirrored": true,
+        "rect": [
+          260,
+          5876,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "duskfolk-body-v1",
+        "palette": "lilac",
+        "mirrored": false,
+        "rect": [
+          312,
+          5876,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "duskfolk-body-v1",
+        "palette": "lilac",
+        "mirrored": true,
+        "rect": [
+          364,
+          5876,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "lichenfolk-body-v1",
+        "palette": "cream",
+        "mirrored": false,
+        "rect": [
+          0,
+          5928,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "lichenfolk-body-v1",
+        "palette": "cream",
+        "mirrored": true,
+        "rect": [
+          52,
+          5928,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "lichenfolk-body-v1",
+        "palette": "teal",
+        "mirrored": false,
+        "rect": [
+          104,
+          5928,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "lichenfolk-body-v1",
+        "palette": "teal",
+        "mirrored": true,
+        "rect": [
+          156,
+          5928,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "lichenfolk-body-v1",
+        "palette": "clay",
+        "mirrored": false,
+        "rect": [
+          208,
+          5928,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "lichenfolk-body-v1",
+        "palette": "clay",
+        "mirrored": true,
+        "rect": [
+          260,
+          5928,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "lichenfolk-body-v1",
+        "palette": "lilac",
+        "mirrored": false,
+        "rect": [
+          312,
+          5928,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "lichenfolk-body-v1",
+        "palette": "lilac",
+        "mirrored": true,
+        "rect": [
+          364,
+          5928,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "mireling-body-v1",
+        "palette": "cream",
+        "mirrored": false,
+        "rect": [
+          0,
+          5980,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "mireling-body-v1",
+        "palette": "cream",
+        "mirrored": true,
+        "rect": [
+          52,
+          5980,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "mireling-body-v1",
+        "palette": "teal",
+        "mirrored": false,
+        "rect": [
+          104,
+          5980,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "mireling-body-v1",
+        "palette": "teal",
+        "mirrored": true,
+        "rect": [
+          156,
+          5980,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "mireling-body-v1",
+        "palette": "clay",
+        "mirrored": false,
+        "rect": [
+          208,
+          5980,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "mireling-body-v1",
+        "palette": "clay",
+        "mirrored": true,
+        "rect": [
+          260,
+          5980,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "mireling-body-v1",
+        "palette": "lilac",
+        "mirrored": false,
+        "rect": [
+          312,
+          5980,
+          52,
+          52
+        ]
+      },
+      {
+        "body": "mireling-body-v1",
+        "palette": "lilac",
+        "mirrored": true,
+        "rect": [
+          364,
+          5980,
+          52,
+          52
+        ]
       }
     ],
     "shadow": [
@@ -34758,6 +38232,28 @@
       165
     ],
     "presentation_only": true
+  },
+  "journey_life": {
+    "version": 1,
+    "peoples": {
+      "brookkin-v1": "brookkin-body-v1",
+      "cragfolk-v1": "cragfolk-body-v1",
+      "rainfolk-v1": "rainfolk-body-v1",
+      "fenling-v1": "fenling-body-v1",
+      "bogkin-v1": "bogkin-body-v1",
+      "saffroncoil-v1": "saffroncoil-body-v1",
+      "poolkin-v1": "poolkin-body-v1",
+      "driftfolk-v1": "driftfolk-body-v1",
+      "sparkfolk-v1": "sparkfolk-body-v1",
+      "copperfolk-v1": "copperfolk-body-v1",
+      "shalekin-v1": "shalekin-body-v1",
+      "antlerkin-v1": "antlerkin-body-v1",
+      "duskfolk-v1": "duskfolk-body-v1",
+      "lichenfolk-v1": "lichenfolk-body-v1",
+      "mireling-v1": "mireling-body-v1"
+    },
+    "casting": "authored regional communities; no publisher species claim or hazard/movement immunity",
+    "source_animation": "none; existing procedural travel only"
   },
   "ecology": {
     "version": 1,

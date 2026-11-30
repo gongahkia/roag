@@ -12,6 +12,63 @@ from asset_catalog import Png, encode_rgba_png
 APP = ROOT / 'apps/settlement'
 SOURCE = 'assets/urizen/urizen_onebit_tileset__v2d0.png'
 FRAMES = {
+    'life-r08-c023': (8, 23),
+    'life-r08-c024': (8, 24),
+    'life-r09-c023': (9, 23),
+    'life-r09-c024': (9, 24),
+    'life-r10-c023': (10, 23),
+    'life-r10-c024': (10, 24),
+    'life-r15-c012': (15, 12),
+    'life-r15-c013': (15, 13),
+    'life-r15-c014': (15, 14),
+    'life-r21-c043': (21, 43),
+    'life-r21-c044': (21, 44),
+    'life-r21-c045': (21, 45),
+    'life-r21-c046': (21, 46),
+    'life-r21-c047': (21, 47),
+    'life-r21-c048': (21, 48),
+    'life-r21-c049': (21, 49),
+    'life-r21-c050': (21, 50),
+    'life-r21-c003': (21, 3),
+    'life-r21-c004': (21, 4),
+    'life-r21-c006': (21, 6),
+    'life-r21-c008': (21, 8),
+    'life-r21-c009': (21, 9),
+    'life-r21-c010': (21, 10),
+    'life-r21-c011': (21, 11),
+    'life-r21-c012': (21, 12),
+    'life-r21-c014': (21, 14),
+    'life-r21-c015': (21, 15),
+    'life-r21-c017': (21, 17),
+    'life-r20-c026': (20, 26),
+    'life-r20-c027': (20, 27),
+    'life-r22-c028': (22, 28),
+    'life-r22-c029': (22, 29),
+    'life-r22-c030': (22, 30),
+    'life-r01-c046': (1, 46),
+    'life-r02-c046': (2, 46),
+    'life-r03-c046': (3, 46),
+    'life-r01-c047': (1, 47),
+    'life-r02-c047': (2, 47),
+    'life-r03-c047': (3, 47),
+    'life-r01-c048': (1, 48),
+    'life-r02-c048': (2, 48),
+    'life-r03-c048': (3, 48),
+    'life-r01-c049': (1, 49),
+    'life-r02-c049': (2, 49),
+    'life-r03-c049': (3, 49),
+    'life-r01-c050': (1, 50),
+    'life-r02-c050': (2, 50),
+    'life-r03-c050': (3, 50),
+    'life-r02-c022': (2, 22),
+    'life-r02-c023': (2, 23),
+    'life-r02-c024': (2, 24),
+    'life-r03-c022': (3, 22),
+    'life-r03-c023': (3, 23),
+    'life-r03-c024': (3, 24),
+    'life-r04-c022': (4, 22),
+    'life-r04-c023': (4, 23),
+    'life-r04-c024': (4, 24),
     'boundary-r00-c026': (0, 26),
     'boundary-r00-c027': (0, 27),
     'boundary-r00-c028': (0, 28),
@@ -694,8 +751,10 @@ HABITAT_COLORS = {name: colors for name, colors in zip(HABITAT_BODIES, [
 ])}
 FRONTIER_BODIES = {'sunfolk-body-v1':(29,104),'dunefolk-body-v1':(10,104),'emberkin-body-v1':(6,104),'cinderwings-body-v1':(19,104),'tidefolk-body-v1':(12,104),'coilfolk-body-v1':(14,104)}
 FRONTIER_COLORS = {body:('e0bf87','9ac4b9','dba38b','bcb1d9') for body in FRONTIER_BODIES}
-EXTRA_BODIES = {**LIVING_BODIES, **INCIDENT_BODIES, **ECOLOGY_BODIES, **CULTURE_BODIES, **HABITAT_BODIES, **FRONTIER_BODIES}
-EXTRA_COLORS = {**LIVING_COLORS, **INCIDENT_COLORS, **ECOLOGY_COLORS, **CULTURE_COLORS, **HABITAT_COLORS, **FRONTIER_COLORS}
+JOURNEY_BODIES = {'brookkin-body-v1': (11,104), 'cragfolk-body-v1': (25,104), 'rainfolk-body-v1': (30,104), 'fenling-body-v1': (31,104), 'bogkin-body-v1': (32,104), 'saffroncoil-body-v1': (33,104), 'poolkin-body-v1': (34,104), 'driftfolk-body-v1': (35,104), 'sparkfolk-body-v1': (36,104), 'copperfolk-body-v1': (37,104), 'shalekin-body-v1': (38,104), 'antlerkin-body-v1': (39,104), 'duskfolk-body-v1': (40,104), 'lichenfolk-body-v1': (41,104), 'mireling-body-v1': (42,104)}
+JOURNEY_COLORS = {body:('c5d9b3','91c3bc','d0a48b','c2b3d7') for body in JOURNEY_BODIES}
+EXTRA_BODIES = {**JOURNEY_BODIES, **LIVING_BODIES, **INCIDENT_BODIES, **ECOLOGY_BODIES, **CULTURE_BODIES, **HABITAT_BODIES, **FRONTIER_BODIES}
+EXTRA_COLORS = {**JOURNEY_COLORS, **LIVING_COLORS, **INCIDENT_COLORS, **ECOLOGY_COLORS, **CULTURE_COLORS, **HABITAT_COLORS, **FRONTIER_COLORS}
 
 def living_crop(png, body, palette):
     row, col = EXTRA_BODIES[body]
@@ -713,7 +772,7 @@ def living_crop(png, body, palette):
 def resident_atlas(png, living=False, incidents=False, ecology=False, culture=False):
     # bake the existing four-direction outline at 4x; original colour pixels stay intact.
     bodies = [*BODIES, *(LIVING_BODIES if living else {}), *(INCIDENT_BODIES if incidents else {}),
-              *(ECOLOGY_BODIES if ecology else {}), *(CULTURE_BODIES if culture else {}), *(HABITAT_BODIES if culture else {}), *(WORK_POSES if culture else {}), *(FRONTIER_BODIES if culture else {})]
+              *(ECOLOGY_BODIES if ecology else {}), *(CULTURE_BODIES if culture else {}), *(HABITAT_BODIES if culture else {}), *(WORK_POSES if culture else {}), *(FRONTIER_BODIES if culture else {}), *(JOURNEY_BODIES if culture else {})]
     cell, width, height = 52, 416, (len(bodies) + 1) * 52
     atlas = bytearray(width * height * 4)
     frames = []
@@ -871,6 +930,7 @@ def products():
     output['assets/images/culture-actors-atlas.png']=atlas
     manifest['culture_atlas']=definition
     manifest['work_poses']={'body':'plain-v1','order':list(WORK_POSES),'columns':list(WORK_POSES.values()), 'presentation_only':True}
+    manifest['journey_life']={'version':1,'peoples':{body.removesuffix('-body-v1')+'-v1':body for body in JOURNEY_BODIES},'casting':'authored regional communities; no publisher species claim or hazard/movement immunity','source_animation':'none; existing procedural travel only'}
     manifest['ecology']={'version':1, 'peoples':{'stonefolk-v1':['stonefolk-body-v1'],'rootkin-v1':['rootkin-body-v1']}, 'casting':{'stonefolk':'r13-c104 angular grey figure; authored stone people, no publisher species assertion','rootkin':'r27-c104 branch-crowned green figure; authored plant people, no publisher species assertion','cat':'publisher-labelled cat','bat':'publisher-labelled bat','mushroom':'publisher-labelled toadstool'},'source_animation':'none; existing procedural travel only'}
     manifest['preparedness']={'version':1,'casts':{'firehouse':'factory pictogram, game casting','watchpost':'stockade tower','refuge':'granary canopy plus stockade gate composition','inn':'household miniature, game casting','wildlife':'publisher-labelled rabbit','fire':'static bonfire drawing; procedural intensity, no claimed source animation'},'footprints':{'firehouse':[1,1],'watchpost':[1,1],'refuge':[1,1],'inn':[1,1]}}
     manifest['living_world']={
