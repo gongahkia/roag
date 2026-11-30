@@ -1,0 +1,978 @@
+{
+  "beforeBundle": "5788ae6043ff868bcc4870badfe9b959a40ca855808695ebb31cb0e592f33a10",
+  "afterBundle": "2642dab8df2524ef6ae75490b70319bf6fdb1f1f35acb0061a33125d002afac3",
+  "nativeInitial": [
+    {
+      "component": "HUD",
+      "population": 85,
+      "optimized": false,
+      "repeat": 0,
+      "meanUs": 779.36
+    },
+    {
+      "component": "depth-sort",
+      "population": 85,
+      "optimized": false,
+      "repeat": 0,
+      "meanUs": 1178.12,
+      "poseReadsPerFrame": 1160.0
+    },
+    {
+      "component": "HUD",
+      "population": 85,
+      "optimized": true,
+      "repeat": 0,
+      "meanUs": 139.38
+    },
+    {
+      "component": "depth-sort",
+      "population": 85,
+      "optimized": true,
+      "repeat": 0,
+      "meanUs": 55.11,
+      "poseReadsPerFrame": 85.0
+    },
+    {
+      "component": "HUD",
+      "population": 85,
+      "optimized": true,
+      "repeat": 1,
+      "meanUs": 125.58
+    },
+    {
+      "component": "depth-sort",
+      "population": 85,
+      "optimized": true,
+      "repeat": 1,
+      "meanUs": 53.71,
+      "poseReadsPerFrame": 85.0
+    },
+    {
+      "component": "HUD",
+      "population": 85,
+      "optimized": false,
+      "repeat": 1,
+      "meanUs": 366.66
+    },
+    {
+      "component": "depth-sort",
+      "population": 85,
+      "optimized": false,
+      "repeat": 1,
+      "meanUs": 311.12,
+      "poseReadsPerFrame": 1160.0
+    },
+    {
+      "component": "HUD",
+      "population": 85,
+      "optimized": false,
+      "repeat": 2,
+      "meanUs": 329.95
+    },
+    {
+      "component": "depth-sort",
+      "population": 85,
+      "optimized": false,
+      "repeat": 2,
+      "meanUs": 262.75,
+      "poseReadsPerFrame": 1160.0
+    },
+    {
+      "component": "HUD",
+      "population": 85,
+      "optimized": true,
+      "repeat": 2,
+      "meanUs": 80.72
+    },
+    {
+      "component": "depth-sort",
+      "population": 85,
+      "optimized": true,
+      "repeat": 2,
+      "meanUs": 35.13,
+      "poseReadsPerFrame": 85.0
+    },
+    {
+      "component": "HUD",
+      "population": 250,
+      "optimized": false,
+      "repeat": 0,
+      "meanUs": 824.31
+    },
+    {
+      "component": "depth-sort",
+      "population": 250,
+      "optimized": false,
+      "repeat": 0,
+      "meanUs": 1073.22,
+      "poseReadsPerFrame": 3948.0
+    },
+    {
+      "component": "HUD",
+      "population": 250,
+      "optimized": true,
+      "repeat": 0,
+      "meanUs": 212.61
+    },
+    {
+      "component": "depth-sort",
+      "population": 250,
+      "optimized": true,
+      "repeat": 0,
+      "meanUs": 90.77,
+      "poseReadsPerFrame": 250.0
+    },
+    {
+      "component": "HUD",
+      "population": 250,
+      "optimized": true,
+      "repeat": 1,
+      "meanUs": 214.88
+    },
+    {
+      "component": "depth-sort",
+      "population": 250,
+      "optimized": true,
+      "repeat": 1,
+      "meanUs": 99.91,
+      "poseReadsPerFrame": 250.0
+    },
+    {
+      "component": "HUD",
+      "population": 250,
+      "optimized": false,
+      "repeat": 1,
+      "meanUs": 751.29
+    },
+    {
+      "component": "depth-sort",
+      "population": 250,
+      "optimized": false,
+      "repeat": 1,
+      "meanUs": 985.35,
+      "poseReadsPerFrame": 3948.0
+    },
+    {
+      "component": "HUD",
+      "population": 250,
+      "optimized": false,
+      "repeat": 2,
+      "meanUs": 853.26
+    },
+    {
+      "component": "depth-sort",
+      "population": 250,
+      "optimized": false,
+      "repeat": 2,
+      "meanUs": 1199.01,
+      "poseReadsPerFrame": 3948.0
+    },
+    {
+      "component": "HUD",
+      "population": 250,
+      "optimized": true,
+      "repeat": 2,
+      "meanUs": 204.6
+    },
+    {
+      "component": "depth-sort",
+      "population": 250,
+      "optimized": true,
+      "repeat": 2,
+      "meanUs": 108.93,
+      "poseReadsPerFrame": 250.0
+    },
+    {
+      "component": "HUD",
+      "population": 500,
+      "optimized": false,
+      "repeat": 0,
+      "meanUs": 2498.06
+    },
+    {
+      "component": "depth-sort",
+      "population": 500,
+      "optimized": false,
+      "repeat": 0,
+      "meanUs": 3072.28,
+      "poseReadsPerFrame": 8702.0
+    },
+    {
+      "component": "HUD",
+      "population": 500,
+      "optimized": true,
+      "repeat": 0,
+      "meanUs": 330.36
+    },
+    {
+      "component": "depth-sort",
+      "population": 500,
+      "optimized": true,
+      "repeat": 0,
+      "meanUs": 604.0,
+      "poseReadsPerFrame": 500.0
+    },
+    {
+      "component": "HUD",
+      "population": 500,
+      "optimized": true,
+      "repeat": 1,
+      "meanUs": 778.59
+    },
+    {
+      "component": "depth-sort",
+      "population": 500,
+      "optimized": true,
+      "repeat": 1,
+      "meanUs": 484.8,
+      "poseReadsPerFrame": 500.0
+    },
+    {
+      "component": "HUD",
+      "population": 500,
+      "optimized": false,
+      "repeat": 1,
+      "meanUs": 2210.83
+    },
+    {
+      "component": "depth-sort",
+      "population": 500,
+      "optimized": false,
+      "repeat": 1,
+      "meanUs": 5954.37,
+      "poseReadsPerFrame": 8702.0
+    },
+    {
+      "component": "HUD",
+      "population": 500,
+      "optimized": false,
+      "repeat": 2,
+      "meanUs": 1827.58
+    },
+    {
+      "component": "depth-sort",
+      "population": 500,
+      "optimized": false,
+      "repeat": 2,
+      "meanUs": 3895.99,
+      "poseReadsPerFrame": 8702.0
+    },
+    {
+      "component": "HUD",
+      "population": 500,
+      "optimized": true,
+      "repeat": 2,
+      "meanUs": 542.0
+    },
+    {
+      "component": "depth-sort",
+      "population": 500,
+      "optimized": true,
+      "repeat": 2,
+      "meanUs": 269.08,
+      "poseReadsPerFrame": 500.0
+    }
+  ],
+  "nativeRepeat": [
+    {
+      "component": "HUD",
+      "population": 85,
+      "optimized": false,
+      "repeat": 0,
+      "meanUs": 1203.71
+    },
+    {
+      "component": "depth-sort",
+      "population": 85,
+      "optimized": false,
+      "repeat": 0,
+      "meanUs": 973.38,
+      "poseReadsPerFrame": 1160.0
+    },
+    {
+      "component": "HUD",
+      "population": 85,
+      "optimized": true,
+      "repeat": 0,
+      "meanUs": 94.43
+    },
+    {
+      "component": "depth-sort",
+      "population": 85,
+      "optimized": true,
+      "repeat": 0,
+      "meanUs": 42.35,
+      "poseReadsPerFrame": 85.0
+    },
+    {
+      "component": "HUD",
+      "population": 85,
+      "optimized": true,
+      "repeat": 1,
+      "meanUs": 86.1
+    },
+    {
+      "component": "depth-sort",
+      "population": 85,
+      "optimized": true,
+      "repeat": 1,
+      "meanUs": 51.97,
+      "poseReadsPerFrame": 85.0
+    },
+    {
+      "component": "HUD",
+      "population": 85,
+      "optimized": false,
+      "repeat": 1,
+      "meanUs": 271.46
+    },
+    {
+      "component": "depth-sort",
+      "population": 85,
+      "optimized": false,
+      "repeat": 1,
+      "meanUs": 235.56,
+      "poseReadsPerFrame": 1160.0
+    },
+    {
+      "component": "HUD",
+      "population": 85,
+      "optimized": false,
+      "repeat": 2,
+      "meanUs": 187.93
+    },
+    {
+      "component": "depth-sort",
+      "population": 85,
+      "optimized": false,
+      "repeat": 2,
+      "meanUs": 320.36,
+      "poseReadsPerFrame": 1160.0
+    },
+    {
+      "component": "HUD",
+      "population": 85,
+      "optimized": true,
+      "repeat": 2,
+      "meanUs": 82.19
+    },
+    {
+      "component": "depth-sort",
+      "population": 85,
+      "optimized": true,
+      "repeat": 2,
+      "meanUs": 38.0,
+      "poseReadsPerFrame": 85.0
+    },
+    {
+      "component": "HUD",
+      "population": 250,
+      "optimized": false,
+      "repeat": 0,
+      "meanUs": 964.05
+    },
+    {
+      "component": "depth-sort",
+      "population": 250,
+      "optimized": false,
+      "repeat": 0,
+      "meanUs": 1506.27,
+      "poseReadsPerFrame": 3948.0
+    },
+    {
+      "component": "HUD",
+      "population": 250,
+      "optimized": true,
+      "repeat": 0,
+      "meanUs": 503.7
+    },
+    {
+      "component": "depth-sort",
+      "population": 250,
+      "optimized": true,
+      "repeat": 0,
+      "meanUs": 141.41,
+      "poseReadsPerFrame": 250.0
+    },
+    {
+      "component": "HUD",
+      "population": 250,
+      "optimized": true,
+      "repeat": 1,
+      "meanUs": 255.3
+    },
+    {
+      "component": "depth-sort",
+      "population": 250,
+      "optimized": true,
+      "repeat": 1,
+      "meanUs": 135.3,
+      "poseReadsPerFrame": 250.0
+    },
+    {
+      "component": "HUD",
+      "population": 250,
+      "optimized": false,
+      "repeat": 1,
+      "meanUs": 822.33
+    },
+    {
+      "component": "depth-sort",
+      "population": 250,
+      "optimized": false,
+      "repeat": 1,
+      "meanUs": 1265.86,
+      "poseReadsPerFrame": 3948.0
+    },
+    {
+      "component": "HUD",
+      "population": 250,
+      "optimized": false,
+      "repeat": 2,
+      "meanUs": 833.27
+    },
+    {
+      "component": "depth-sort",
+      "population": 250,
+      "optimized": false,
+      "repeat": 2,
+      "meanUs": 1060.73,
+      "poseReadsPerFrame": 3948.0
+    },
+    {
+      "component": "HUD",
+      "population": 250,
+      "optimized": true,
+      "repeat": 2,
+      "meanUs": 246.37
+    },
+    {
+      "component": "depth-sort",
+      "population": 250,
+      "optimized": true,
+      "repeat": 2,
+      "meanUs": 116.18,
+      "poseReadsPerFrame": 250.0
+    },
+    {
+      "component": "HUD",
+      "population": 500,
+      "optimized": false,
+      "repeat": 0,
+      "meanUs": 830.66
+    },
+    {
+      "component": "depth-sort",
+      "population": 500,
+      "optimized": false,
+      "repeat": 0,
+      "meanUs": 1368.46,
+      "poseReadsPerFrame": 8702.0
+    },
+    {
+      "component": "HUD",
+      "population": 500,
+      "optimized": true,
+      "repeat": 0,
+      "meanUs": 269.49
+    },
+    {
+      "component": "depth-sort",
+      "population": 500,
+      "optimized": true,
+      "repeat": 0,
+      "meanUs": 421.53,
+      "poseReadsPerFrame": 500.0
+    },
+    {
+      "component": "HUD",
+      "population": 500,
+      "optimized": true,
+      "repeat": 1,
+      "meanUs": 303.87
+    },
+    {
+      "component": "depth-sort",
+      "population": 500,
+      "optimized": true,
+      "repeat": 1,
+      "meanUs": 172.01,
+      "poseReadsPerFrame": 500.0
+    },
+    {
+      "component": "HUD",
+      "population": 500,
+      "optimized": false,
+      "repeat": 1,
+      "meanUs": 909.27
+    },
+    {
+      "component": "depth-sort",
+      "population": 500,
+      "optimized": false,
+      "repeat": 1,
+      "meanUs": 2626.78,
+      "poseReadsPerFrame": 8702.0
+    },
+    {
+      "component": "HUD",
+      "population": 500,
+      "optimized": false,
+      "repeat": 2,
+      "meanUs": 1502.11
+    },
+    {
+      "component": "depth-sort",
+      "population": 500,
+      "optimized": false,
+      "repeat": 2,
+      "meanUs": 1573.09,
+      "poseReadsPerFrame": 8702.0
+    },
+    {
+      "component": "HUD",
+      "population": 500,
+      "optimized": true,
+      "repeat": 2,
+      "meanUs": 336.45
+    },
+    {
+      "component": "depth-sort",
+      "population": 500,
+      "optimized": true,
+      "repeat": 2,
+      "meanUs": 133.92,
+      "poseReadsPerFrame": 500.0
+    }
+  ],
+  "nativeFinal": [
+    {
+      "component": "HUD",
+      "population": 85,
+      "optimized": false,
+      "repeat": 0,
+      "meanUs": 213.27
+    },
+    {
+      "component": "depth-sort",
+      "population": 85,
+      "optimized": false,
+      "repeat": 0,
+      "meanUs": 202.71,
+      "poseReadsPerFrame": 1160.0
+    },
+    {
+      "component": "HUD",
+      "population": 85,
+      "optimized": true,
+      "repeat": 0,
+      "meanUs": 37.37
+    },
+    {
+      "component": "depth-sort",
+      "population": 85,
+      "optimized": true,
+      "repeat": 0,
+      "meanUs": 17.26,
+      "poseReadsPerFrame": 85.0
+    },
+    {
+      "component": "HUD",
+      "population": 85,
+      "optimized": true,
+      "repeat": 1,
+      "meanUs": 42.13
+    },
+    {
+      "component": "depth-sort",
+      "population": 85,
+      "optimized": true,
+      "repeat": 1,
+      "meanUs": 16.89,
+      "poseReadsPerFrame": 85.0
+    },
+    {
+      "component": "HUD",
+      "population": 85,
+      "optimized": false,
+      "repeat": 1,
+      "meanUs": 144.17
+    },
+    {
+      "component": "depth-sort",
+      "population": 85,
+      "optimized": false,
+      "repeat": 1,
+      "meanUs": 172.57,
+      "poseReadsPerFrame": 1160.0
+    },
+    {
+      "component": "HUD",
+      "population": 85,
+      "optimized": false,
+      "repeat": 2,
+      "meanUs": 201.15
+    },
+    {
+      "component": "depth-sort",
+      "population": 85,
+      "optimized": false,
+      "repeat": 2,
+      "meanUs": 154.45,
+      "poseReadsPerFrame": 1160.0
+    },
+    {
+      "component": "HUD",
+      "population": 85,
+      "optimized": true,
+      "repeat": 2,
+      "meanUs": 63.46
+    },
+    {
+      "component": "depth-sort",
+      "population": 85,
+      "optimized": true,
+      "repeat": 2,
+      "meanUs": 64.88,
+      "poseReadsPerFrame": 85.0
+    },
+    {
+      "component": "HUD",
+      "population": 250,
+      "optimized": false,
+      "repeat": 0,
+      "meanUs": 338.7
+    },
+    {
+      "component": "depth-sort",
+      "population": 250,
+      "optimized": false,
+      "repeat": 0,
+      "meanUs": 514.16,
+      "poseReadsPerFrame": 3948.0
+    },
+    {
+      "component": "HUD",
+      "population": 250,
+      "optimized": true,
+      "repeat": 0,
+      "meanUs": 105.06
+    },
+    {
+      "component": "depth-sort",
+      "population": 250,
+      "optimized": true,
+      "repeat": 0,
+      "meanUs": 48.87,
+      "poseReadsPerFrame": 250.0
+    },
+    {
+      "component": "HUD",
+      "population": 250,
+      "optimized": true,
+      "repeat": 1,
+      "meanUs": 98.02
+    },
+    {
+      "component": "depth-sort",
+      "population": 250,
+      "optimized": true,
+      "repeat": 1,
+      "meanUs": 48.21,
+      "poseReadsPerFrame": 250.0
+    },
+    {
+      "component": "HUD",
+      "population": 250,
+      "optimized": false,
+      "repeat": 1,
+      "meanUs": 315.13
+    },
+    {
+      "component": "depth-sort",
+      "population": 250,
+      "optimized": false,
+      "repeat": 1,
+      "meanUs": 485.89,
+      "poseReadsPerFrame": 3948.0
+    },
+    {
+      "component": "HUD",
+      "population": 250,
+      "optimized": false,
+      "repeat": 2,
+      "meanUs": 322.26
+    },
+    {
+      "component": "depth-sort",
+      "population": 250,
+      "optimized": false,
+      "repeat": 2,
+      "meanUs": 479.22,
+      "poseReadsPerFrame": 3948.0
+    },
+    {
+      "component": "HUD",
+      "population": 250,
+      "optimized": true,
+      "repeat": 2,
+      "meanUs": 91.33
+    },
+    {
+      "component": "depth-sort",
+      "population": 250,
+      "optimized": true,
+      "repeat": 2,
+      "meanUs": 50.51,
+      "poseReadsPerFrame": 250.0
+    },
+    {
+      "component": "HUD",
+      "population": 500,
+      "optimized": false,
+      "repeat": 0,
+      "meanUs": 657.16
+    },
+    {
+      "component": "depth-sort",
+      "population": 500,
+      "optimized": false,
+      "repeat": 0,
+      "meanUs": 1125.52,
+      "poseReadsPerFrame": 8702.0
+    },
+    {
+      "component": "HUD",
+      "population": 500,
+      "optimized": true,
+      "repeat": 0,
+      "meanUs": 193.88
+    },
+    {
+      "component": "depth-sort",
+      "population": 500,
+      "optimized": true,
+      "repeat": 0,
+      "meanUs": 178.72,
+      "poseReadsPerFrame": 500.0
+    },
+    {
+      "component": "HUD",
+      "population": 500,
+      "optimized": true,
+      "repeat": 1,
+      "meanUs": 180.23
+    },
+    {
+      "component": "depth-sort",
+      "population": 500,
+      "optimized": true,
+      "repeat": 1,
+      "meanUs": 106.43,
+      "poseReadsPerFrame": 500.0
+    },
+    {
+      "component": "HUD",
+      "population": 500,
+      "optimized": false,
+      "repeat": 1,
+      "meanUs": 594.65
+    },
+    {
+      "component": "depth-sort",
+      "population": 500,
+      "optimized": false,
+      "repeat": 1,
+      "meanUs": 1071.27,
+      "poseReadsPerFrame": 8702.0
+    },
+    {
+      "component": "HUD",
+      "population": 500,
+      "optimized": false,
+      "repeat": 2,
+      "meanUs": 616.38
+    },
+    {
+      "component": "depth-sort",
+      "population": 500,
+      "optimized": false,
+      "repeat": 2,
+      "meanUs": 1072.1,
+      "poseReadsPerFrame": 8702.0
+    },
+    {
+      "component": "HUD",
+      "population": 500,
+      "optimized": true,
+      "repeat": 2,
+      "meanUs": 193.0
+    },
+    {
+      "component": "depth-sort",
+      "population": 500,
+      "optimized": true,
+      "repeat": 2,
+      "meanUs": 104.93,
+      "poseReadsPerFrame": 500.0
+    }
+  ],
+  "storageInitial": {
+    "runtime": "v26.12.0",
+    "inputCharacters": 601905,
+    "packedCharacters": 387006,
+    "exactPackedBytes": true,
+    "results": [
+      {
+        "optimized": false,
+        "repeat": 0,
+        "meanMs": 31.775263300000002
+      },
+      {
+        "optimized": true,
+        "repeat": 0,
+        "meanMs": 25.68068823333333
+      },
+      {
+        "optimized": true,
+        "repeat": 1,
+        "meanMs": 32.69940096666667
+      },
+      {
+        "optimized": false,
+        "repeat": 1,
+        "meanMs": 29.103229700000004
+      },
+      {
+        "optimized": false,
+        "repeat": 2,
+        "meanMs": 30.59567833333334
+      },
+      {
+        "optimized": true,
+        "repeat": 2,
+        "meanMs": 29.89997266666666
+      }
+    ]
+  },
+  "storageFinal": {
+    "runtime": "v26.12.0",
+    "inputCharacters": 601905,
+    "packedCharacters": 387006,
+    "exactPackedBytes": true,
+    "results": [
+      {
+        "optimized": false,
+        "repeat": 0,
+        "meanMs": 19.2996175
+      },
+      {
+        "optimized": true,
+        "repeat": 0,
+        "meanMs": 14.388315133333332
+      },
+      {
+        "optimized": true,
+        "repeat": 1,
+        "meanMs": 15.304054133333336
+      },
+      {
+        "optimized": false,
+        "repeat": 1,
+        "meanMs": 17.469109066666668
+      },
+      {
+        "optimized": false,
+        "repeat": 2,
+        "meanMs": 12.976823833333325
+      },
+      {
+        "optimized": true,
+        "repeat": 2,
+        "meanMs": 13.3693324
+      }
+    ]
+  },
+  "headlessWorkflows": [
+    {
+      "port": 37612,
+      "creative": false,
+      "passed": true,
+      "population": 500,
+      "errors": []
+    },
+    {
+      "port": 37612,
+      "creative": true,
+      "passed": true,
+      "population": 500,
+      "errors": []
+    },
+    {
+      "port": 37613,
+      "creative": false,
+      "passed": true,
+      "population": 500,
+      "errors": []
+    },
+    {
+      "port": 37613,
+      "creative": true,
+      "passed": true,
+      "population": 500,
+      "errors": []
+    }
+  ],
+  "visualChecks": [
+    {
+      "mode": "Survival",
+      "view": "close",
+      "identicalPixels": true,
+      "differenceBounds": null,
+      "beforeSha256": "7bf12110ce762dc15aa6c7d60bebdfca509367bf2e8529da2213fa86da00ea5e",
+      "afterSha256": "7bf12110ce762dc15aa6c7d60bebdfca509367bf2e8529da2213fa86da00ea5e"
+    },
+    {
+      "mode": "Survival",
+      "view": "wide",
+      "identicalPixels": false,
+      "differenceBounds": [
+        275,
+        9,
+        917,
+        696
+      ],
+      "beforeSha256": "2581bb010992c919e37b9541a68b554a1b8139dd775c10ebd1112815f6cb993e",
+      "afterSha256": "7617cc0ecdd0c987391c8f43df553824497b3404b9c60449258f4572caf6edd6"
+    },
+    {
+      "mode": "Creative",
+      "view": "close",
+      "identicalPixels": true,
+      "differenceBounds": null,
+      "beforeSha256": "ad0a5f9936ced2cdbaa5fae59a297796d4e6bdac0e67db1307511635af686202",
+      "afterSha256": "ad0a5f9936ced2cdbaa5fae59a297796d4e6bdac0e67db1307511635af686202"
+    },
+    {
+      "mode": "Creative",
+      "view": "wide",
+      "identicalPixels": false,
+      "differenceBounds": [
+        275,
+        9,
+        917,
+        696
+      ],
+      "beforeSha256": "54dfb1960f0936256a3fbf6f551559e11d0d5a06f5dbf6a5ab4cd26c8e978e35",
+      "afterSha256": "60f572151d929dc76ee6e3429bfd97fd870169ab6c3181ecbb560bb0c7599680"
+    }
+  ],
+  "limits": [
+    "Native component timings and Node V8 storage timings are not browser FPS measurements.",
+    "T3 preview twice failed to produce screenshot frames; switched to isolated headless Chromium for browser correctness. No T3 foreground timing result is claimed.",
+    "Synthetic 500-resident test saves only; private profile never opened.",
+    "All raw timing repeats including slower optimized samples retained.",
+    "Actor sorting benchmark tests all outdoor residents; actual camera culling means fewer actors may be sorted in play.",
+    "No cache-hit speedup is claimed on every edit: scene changes invalidate the HUD cache."
+  ]
+}

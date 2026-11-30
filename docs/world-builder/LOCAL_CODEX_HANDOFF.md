@@ -5,6 +5,20 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
+The general browser-overhead tranche is complete. See OVERHEAD_CACHE.md and
+evidence/overhead-cache.json: immutable-scene HUD topology caching, one mood scan
+per HUD refresh, cached per-frame actor depths, lower cosmetic overlay detail
+at minimum zoom, and fewer save-packing allocations with exact stored bytes.
+All 562 tests, analysis, formatting, nine codec checks and normal release build
+pass. Four headless before/after Survival/Creative flows pass at 500 residents;
+normal-zoom screenshots are pixel-identical. T3 preview was unavailable for
+foreground frame capture, so no live browser FPS gain is claimed. Native final
+500-person component medians improved ~69% HUD and ~90% depth sorting; Node save
+timings were variable. Runtime 2642dab8df2524ef6ae75490b70319bf6fdb1f1f35acb0061a33125d002afac3
+is in build/overhead-cache and build/site/settlement, served on local port 37612.
+Earlier builds are retained. The normal-profile game preview was reopened at
+the owner's request; all benchmark saves used isolated synthetic inputs.
+
 The owner subsequently authorized lower simulation fidelity. The first tranche
 is implemented: Adaptive routine AI planning for towns with 150+ residents,
 normally 4 Hz with original-cadence fallback for queue pressure/incidents/safety
