@@ -10,6 +10,7 @@ import 'rules.dart';
 import 'model.dart';
 import 'biome_art.dart';
 import 'local_development.dart';
+import 'district_art.dart';
 
 String _siteLabel(RegionalSite site) => site.id == RegionalCommerce.offshoreSite
     ? 'Offshore harbour'
@@ -859,7 +860,12 @@ class _RegionalPainter extends CustomPainter {
         );
       }
       final frame = town != null
-          ? town.stage.index >= DevelopmentStage.town.index
+          ? region.journeyVersion > 0 &&
+                    (site.environment == EnvironmentPreset.wetlands ||
+                        site.environment == EnvironmentPreset.highlands)
+                ? DistrictArt.overview[region.geography.sites.indexOf(site) %
+                      DistrictArt.overview.length]
+                : town.stage.index >= DevelopmentStage.town.index
                 ? 'town-silhouette'
                 : 'cottage0'
           : !known

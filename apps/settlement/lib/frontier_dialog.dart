@@ -174,6 +174,19 @@ class _FrontierDialogState extends State<FrontierDialog> {
                         ),
                         child: const Text('Survey landscape'),
                       ),
+                    if (region.journeyVersion > 0)
+                      TextButton(
+                        onPressed: () => showDialog<void>(
+                          context: context,
+                          builder: (_) => FrontierLifeView(
+                            find,
+                            region.active.colony.world.seed,
+                            widget.art,
+                            district: true,
+                          ),
+                        ),
+                        child: const Text('Survey working district'),
+                      ),
                     if (find.claimed && find.kind == FrontierKind.ruins)
                       TextButton(
                         onPressed: () async {

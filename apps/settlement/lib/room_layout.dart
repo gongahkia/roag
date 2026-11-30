@@ -1,6 +1,7 @@
 import 'model.dart';
 import 'craft_commissions.dart';
 import 'frontier_life_art.dart';
+import 'district_art.dart';
 
 class FurnishingKind {
   final String id, label;
@@ -115,6 +116,34 @@ abstract final class RoomArt {
       FurnishingKind(sprite, FrontierLifeArt.labels[sprite]!, [
         (sprite, const Cell(0, 0)),
       ]),
+    for (final e in DistrictArt.labels.entries)
+      if (!DistrictArt.overview.contains(e.key) &&
+          !DistrictArt.web.containsValue(e.key) &&
+          !DistrictArt.horizontalChain.containsValue(e.key) &&
+          !DistrictArt.verticalChain.containsValue(e.key))
+        FurnishingKind(
+          e.key,
+          e.value,
+          [(e.key, const Cell(0, 0))],
+          finish: e.key.startsWith('district-r01-')
+              ? 'door'
+              : e.key.startsWith('district-r03-') ||
+                    e.key.startsWith('district-r04-')
+              ? 'wall'
+              : e.key == DistrictArt.crop(5, 12) ||
+                    e.key == DistrictArt.crop(6, 1)
+              ? 'floor'
+              : null,
+        ),
+    FurnishingKind('district-web', 'Webbed ruin screen', [
+      for (final e in DistrictArt.web.entries) (e.value, e.key),
+    ]),
+    FurnishingKind('district-chain-h', 'Horizontal linked span', [
+      for (final e in DistrictArt.horizontalChain.entries) (e.value, e.key),
+    ]),
+    FurnishingKind('district-chain-v', 'Hanging linked span', [
+      for (final e in DistrictArt.verticalChain.entries) (e.value, e.key),
+    ]),
     for (final design in CraftArt.designs)
       FurnishingKind('craft-${design.id}', design.label, [
         (design.sprite, const Cell(0, 0)),

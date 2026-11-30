@@ -14,6 +14,7 @@ import 'mine_art.dart';
 import 'water_art.dart';
 import 'field_journal.dart';
 import 'frontier_life_art.dart';
+import 'district_art.dart';
 import 'caravan_presentation.dart';
 import 'residents.dart';
 import 'colony.dart';
@@ -77,6 +78,7 @@ class SettlementGame extends FlameGame {
   final List<int> modelMicros = [], presentationMicros = [];
   int modelCalls = 0;
   int lifeViewportBuilds = 0;
+  int lifeDistrictVisibleProps = 0;
   int worldRenders = 0, coveredRenders = 0;
   int lifeLayoutBuilds = 0, lifeQueryChecks = 0, lifeVisibleProps = 0;
   final terrainView = TerrainViewCache();
@@ -109,6 +111,7 @@ class SettlementGame extends FlameGame {
     'coveredRenders': coveredRenders,
     'lifeLayoutBuilds': lifeLayoutBuilds,
     'lifeViewportBuilds': lifeViewportBuilds,
+    'lifeDistrictVisibleProps': lifeDistrictVisibleProps,
     'lifeQueryChecks': lifeQueryChecks,
     'lifeVisibleProps': lifeVisibleProps,
     'interiorVisible': interiorVisible,
@@ -219,6 +222,7 @@ class SettlementGame extends FlameGame {
       ...WaterArt.sprites,
       ...JourneyArt.sprites,
       ...FrontierLifeArt.sprites,
+      ...DistrictArt.sprites,
       ...MineArt.sprites,
       ...BuildArt.commonsSprites,
       ...BuildArt.workSprites,
@@ -1394,6 +1398,7 @@ class _LandscapeLayer extends Component {
         _lifePicture?.dispose();
         final recorder = PictureRecorder(), layer = Canvas(recorder);
         _lifeCount = 0;
+        _districtCount = 0;
         for (final (cell, name) in _lifeGrid.query(visible)) {
           final sprite = game.art[name];
           if (sprite == null) continue;
@@ -1403,11 +1408,15 @@ class _LandscapeLayer extends Component {
             size: Vector2.all(12),
           );
           _lifeCount++;
+          if (name.startsWith('district-')) _districtCount++;
         }
         _lifePicture = recorder.endRecording();
         if (game.profile) game.lifeViewportBuilds++;
       }
-      if (game.profile) game.lifeVisibleProps = _lifeCount;
+      if (game.profile) {
+        game.lifeVisibleProps = _lifeCount;
+        game.lifeDistrictVisibleProps = _districtCount;
+      }
       if (_lifePicture case final picture?) canvas.drawPicture(picture);
     }
     if (game.profile) game.lifeQueryChecks = _lifeGrid.examined;
@@ -1418,7 +1427,10 @@ class _LandscapeLayer extends Component {
       _lifePicture = null;
       _lifeCount = 0;
       _lifeGrid.clear();
-      if (game.profile) game.lifeVisibleProps = 0;
+      if (game.profile) {
+        game.lifeVisibleProps = 0;
+        game.lifeDistrictVisibleProps = 0;
+      }
     }
     for (final find in game.region?.localFinds ?? <FrontierFind>[]) {
       if (!find.visibleIn(scene)) continue;
@@ -1894,7 +1906,7 @@ class _LandscapeLayer extends Component {
   Landscape? _lifeWorld;
   Rect? _lifeView;
   Picture? _lifePicture;
-  int _lifeCount = 0;
+  int _lifeCount = 0, _districtCount = 0;
 
   final _lifeGrid = SpatialGrid<(Cell, String)>();
   final _atlasRects = List<Rect>.generate(

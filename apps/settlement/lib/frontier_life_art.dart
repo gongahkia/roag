@@ -1,4 +1,5 @@
 import 'appearance.dart';
+import 'district_art.dart';
 import 'model.dart';
 import 'region.dart';
 
@@ -110,7 +111,7 @@ abstract final class FrontierLifeArt {
         w.at(c).scenery == Scenery.none &&
         !w.at(c).path &&
         !reserved.contains(c);
-    void place(Map<Cell, String> shape, Cell origin) {
+    bool place(Map<Cell, String> shape, Cell origin) {
       final shifted = {
         for (final e in shape.entries)
           Cell(origin.x + e.key.x, origin.y + e.key.y): e.value,
@@ -124,7 +125,9 @@ abstract final class FrontierLifeArt {
       if (footprint.every(clear)) {
         result.addAll(shifted);
         reserved.addAll(footprint);
+        return true;
       }
+      return false;
     }
 
     for (final find in finds) {
@@ -153,6 +156,11 @@ abstract final class FrontierLifeArt {
           p == Place.shadeGrove ||
           p == Place.wetlandSanctuary) {
         place(vines, Cell(c.x + 1, c.y - 3));
+      }
+    }
+    for (final (shape, origins) in DistrictArt.placements(w, finds)) {
+      for (final origin in origins) {
+        if (place(shape, origin)) break;
       }
     }
     return result;
