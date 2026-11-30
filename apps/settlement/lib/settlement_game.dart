@@ -76,6 +76,7 @@ class SettlementGame extends FlameGame {
 
   final List<int> modelMicros = [], presentationMicros = [];
   int modelCalls = 0;
+  int lifeViewportBuilds = 0;
   int worldRenders = 0, coveredRenders = 0;
   int lifeLayoutBuilds = 0, lifeQueryChecks = 0, lifeVisibleProps = 0;
   final terrainView = TerrainViewCache();
@@ -107,6 +108,7 @@ class SettlementGame extends FlameGame {
     'worldRenders': worldRenders,
     'coveredRenders': coveredRenders,
     'lifeLayoutBuilds': lifeLayoutBuilds,
+    'lifeViewportBuilds': lifeViewportBuilds,
     'lifeQueryChecks': lifeQueryChecks,
     'lifeVisibleProps': lifeVisibleProps,
     'interiorVisible': interiorVisible,
@@ -1374,6 +1376,7 @@ class _LandscapeLayer extends Component {
     if (game.region?.journeyVersion == 1) {
       if (!identical(_lifeWorld, scene)) {
         _lifeWorld = scene;
+        _lifeView = null;
         if (game.profile) game.lifeLayoutBuilds++;
         _lifeGrid.clear();
         for (final e in FrontierLifeArt.world(
@@ -1386,19 +1389,34 @@ class _LandscapeLayer extends Component {
           ), Offset(e.key.x * 12.0, e.key.y * 12.0));
         }
       }
-      if (game.profile) game.lifeVisibleProps = 0;
-      for (final (cell, sprite) in _lifeGrid.query(visible)) {
-        if (game.profile) game.lifeVisibleProps++;
-        game.art[sprite]?.render(
-          canvas,
-          position: Vector2(cell.x * 12.0, cell.y * 12.0),
-          size: Vector2.all(12),
-        );
+      if (_lifeView != visible) {
+        _lifeView = visible;
+        _lifePicture?.dispose();
+        final recorder = PictureRecorder(), layer = Canvas(recorder);
+        _lifeCount = 0;
+        for (final (cell, name) in _lifeGrid.query(visible)) {
+          final sprite = game.art[name];
+          if (sprite == null) continue;
+          sprite.render(
+            layer,
+            position: Vector2(cell.x * 12.0, cell.y * 12.0),
+            size: Vector2.all(12),
+          );
+          _lifeCount++;
+        }
+        _lifePicture = recorder.endRecording();
+        if (game.profile) game.lifeViewportBuilds++;
       }
+      if (game.profile) game.lifeVisibleProps = _lifeCount;
+      if (_lifePicture case final picture?) canvas.drawPicture(picture);
     }
     if (game.profile) game.lifeQueryChecks = _lifeGrid.examined;
     if (game.region?.journeyVersion != 1 && _lifeWorld != null) {
       _lifeWorld = null;
+      _lifeView = null;
+      _lifePicture?.dispose();
+      _lifePicture = null;
+      _lifeCount = 0;
       _lifeGrid.clear();
       if (game.profile) game.lifeVisibleProps = 0;
     }
@@ -1874,6 +1892,10 @@ class _LandscapeLayer extends Component {
   }
 
   Landscape? _lifeWorld;
+  Rect? _lifeView;
+  Picture? _lifePicture;
+  int _lifeCount = 0;
+
   final _lifeGrid = SpatialGrid<(Cell, String)>();
   final _atlasRects = List<Rect>.generate(
     (Appearance.renderBodies.length +
@@ -2043,6 +2065,7 @@ class _LandscapeLayer extends Component {
 
   @override
   void onRemove() {
+    _lifePicture?.dispose();
     game.terrainChunks.clear();
     game.terrainView.clear();
     for (final (_, label) in _expansionLabels.values) {
