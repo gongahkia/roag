@@ -14,7 +14,7 @@
     const villages = (r.frontier?.finds || []).filter(f => f.kind === 'village');
     return {width: t.colony.width, height: t.colony.height,
       population: c.residents.length, speed: c.speed, clock: c.clock,
-      towns: r.towns.length, villages: villages.length,
+      towns: r.towns.length, introductionVisible: !!window.settlementMetrics?.introductionVisible, discoveryVisible: !!window.settlementMetrics?.discoveryVisible, villages: villages.length,
       visitedVillages: villages.filter(f => f.claimedAt != null).length};
   };
   let sampling = false;
@@ -98,7 +98,7 @@
           lifetimeMaxUs:counter.maxUs,lastUs:counter.lastUs};
       }
       const valid = !focusLost && !hidden && document.hasFocus() && !document.hidden &&
-        (meta.speed === 0 ? advancedSeconds === 0 : advancedSeconds > 0);
+        ((meta.speed === 0 || meta.introductionVisible || meta.discoveryVisible) ? advancedSeconds === 0 : advancedSeconds > 0);
       return {label, metadata: meta, elapsedMs, advancedSeconds, valid, focusLost, hidden, maxBacklog, components,
         viewport: {width: innerWidth, height: innerHeight, dpr: devicePixelRatio},
         frameMs: stats(frames), framesOver33ms: frames.filter(x => x > 33.4).length,
