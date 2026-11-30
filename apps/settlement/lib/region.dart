@@ -973,7 +973,8 @@ class SettlementRegion {
       region.nextDiscoveryAt = region.clock + 3 * Rules.day;
     }
     if (raw.containsKey('constructionVersion')) {
-      if (raw['constructionVersion'] is! int || raw['constructionVersion'] != 1) {
+      if (raw['constructionVersion'] is! int ||
+          raw['constructionVersion'] != 1) {
         bad();
       }
       region.constructionVersion = 1;

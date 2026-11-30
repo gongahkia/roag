@@ -1833,7 +1833,7 @@ class _LandscapePageState extends State<LandscapePage> {
       tool,
       session.unlimited,
       game.art.length,
-      '${region.constructionVersion}:${region.progression.name}:${Tool.values.where(region.toolAvailable).map((t) => t.name).join(',')}',
+      '${region.freeBuild}:${region.constructionVersion}:${region.progression.name}:${region.discoveries.map((d) => d.id).join(',')}',
       '${expandedCatalogueGroups.join(',')}|${collapsedCatalogueGroups.join(',')}',
     );
     if (inputs != _catalogueInputs) {
