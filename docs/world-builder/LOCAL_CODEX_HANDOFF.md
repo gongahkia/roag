@@ -1,9 +1,25 @@
 # ROAG Settlement · local Codex handoff
 
-Updated 29 November 2026 (Asia/Singapore). This is a continuation prompt and current
+Updated 30 November 2026 (Asia/Singapore). This is a continuation prompt and current
 orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
+
+The owner subsequently authorized lower simulation fidelity. The first tranche
+is implemented: Adaptive routine AI planning for towns with 150+ residents,
+normally 4 Hz with original-cadence fallback for queue pressure/incidents/safety
+work, plus off-camera cosmetic pose culling. Movement/production/accounting keep
+their original ticks. Landscape menu toggles Adaptive/Full across founded towns;
+the setting persists and new towns inherit the capital. Large Adaptive outcomes
+may differ from Full, but each mode resumes deterministically in 500-person
+Survival/Creative tests. All 560 tests, analysis, formatting and normal release
+build pass. See ADAPTIVE_SIMULATION.md and evidence/adaptive-simulation.json.
+Native model CPU gain at 500 was inconsistent (one repeat +0.4%, another −6.2%);
+do not claim a browser FPS gain. Cosmetic CPU in the chosen test view fell ~30%.
+Current local bundle is 5788ae6043ff868bcc4870badfe9b959a40ca855808695ebb31cb0e592f33a10
+in build/adaptive-detail and build/site/settlement; ff466fc5 remains frozen.
+The previous preview server had exited; a new loopback server uses port 37612
+(exec session 42871). Verify it is alive before use.
 
 Live played-world profiling is complete for this diagnostic pass; no gameplay
 optimization was authorized/applied during it. See LIVE_VILLAGE_PROFILE.md and
