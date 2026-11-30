@@ -44,7 +44,9 @@ void main() {
             'indexedRoadNodes': c.navigation.indexedRoadNodes,
             'nodeIndexBytes': c.navigation.nodeIndexBytes,
             'logicalFieldArrayBytesAllocated':
-                (c.navigation.fieldsBuilt - fields) * c.navigation.indexedRoadNodes * 12,
+                (c.navigation.fieldsBuilt - fields) *
+                c.navigation.indexedRoadNodes *
+                12,
             'expansions': c.navigation.expansions - expansions,
           });
         }

@@ -1,0 +1,148 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui';
+
+import 'package:flame/components.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:roag_settlement/build_art.dart';
+import 'package:roag_settlement/climate.dart';
+import 'package:roag_settlement/model.dart';
+import 'package:roag_settlement/terrain_chunks.dart';
+
+Future<BuildArt> artwork() async {
+  final codec = await instantiateImageCodec(
+    File('assets/images/world-props-atlas.png').readAsBytesSync(),
+  );
+  final image = (await codec.getNextFrame()).image;
+  codec.dispose();
+  final manifest = jsonDecode(File('assets/manifest.json').readAsStringSync());
+  final frames = manifest['runtime_atlas']['frames'] as Map;
+  return BuildArt({
+    for (final entry in frames.entries)
+      entry.key as String: Sprite(
+        image,
+        srcPosition: Vector2(entry.value[0] * 1.0, entry.value[1] * 1.0),
+        srcSize: Vector2(entry.value[2] * 1.0, entry.value[3] * 1.0),
+      ),
+  });
+}
+
+Future<List<int>> raster(
+  Landscape scene,
+  BuildArt art, {
+  TerrainChunks? cache,
+}) async {
+  final recorder = PictureRecorder(), canvas = Canvas(recorder);
+  canvas.translate(-scene.left * 12.0, -scene.top * 12.0);
+  const background = Color(0xff2e4032);
+  canvas.drawPaint(Paint()..color = background);
+  void paint(Canvas c, Iterable<Cell> cells) {
+    for (final p in cells) {
+      art.ground(c, scene, p);
+      if (scene.at(p).path) art.road(c, scene, p);
+    }
+    for (final p in cells) {
+      final lot = scene.at(p);
+      if (lot.cottage != null) {
+        art.cottage(c, scene, p, lot.cottage!, groundOnly: true);
+      }
+    }
+  }
+
+  if (cache?.draw(
+        canvas,
+        scene,
+        art.season,
+        background: background,
+        paintCells: paint,
+      ) !=
+      true) {
+    paint(canvas, scene.cells);
+  }
+  final picture = recorder.endRecording(),
+      image = picture.toImageSync(scene.width * 12, scene.height * 12);
+  picture.dispose();
+  final bytes = (await image.toByteData(format: ImageByteFormat.rawRgba))!
+      .buffer
+      .asUint8List()
+      .toList();
+  image.dispose();
+  return bytes;
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  test('actual atlas pixels match across negative partial chunks, edits, connectivity, Undo and seasons', () async {
+    final art = await artwork(), cache = TerrainChunks();
+    final original = Landscape(
+      202,
+      70,
+      45,
+      [
+        for (var y = -5; y < 40; y++)
+          for (var x = -7; x < 63; x++)
+            Lot(
+              grass: (x + y) % 2,
+              terrain: y > 30 ? Terrain.water : Terrain.ground,
+              path: y == 15,
+              cottage: y == 14 && x % 5 == 0 ? 0 : null,
+            ),
+      ],
+      parcels: const [
+        LandParcel.area(
+          -7,
+          -5,
+          70,
+          45,
+          EnvironmentPreset.wetlands,
+          LandDirection.west,
+        ),
+      ],
+    );
+    Future<void> check(Landscape world) async => expect(
+      await raster(world, art, cache: cache),
+      await raster(world, art),
+    );
+    await check(original);
+    final cold = cache.builds;
+    await check(original);
+    expect(cache.builds, cold);
+    expect(cache.hits, cold);
+    final edited = original.replace(const Cell(31, 20), const Lot(grass: 1));
+    await check(edited);
+    expect(cache.builds - cold, lessThan(cold));
+    await check(edited.replace(const Cell(31, 15), const Lot()));
+    await check(original);
+    original.closeRoads({const Cell(4, 15)});
+    await check(original);
+    original.closeRoads({});
+    await check(original);
+    for (final season in Season.values) {
+      art.season = season;
+      await check(original);
+    }
+    expect(cache.pixelBytes, original.width * original.height * 12 * 12 * 4);
+    cache.clear();
+    expect(cache.pixelBytes, 0);
+    art.art.values.first.image.dispose();
+  });
+  test(
+    'over-budget maps use the original renderer without retained chunk pixels',
+    () {
+      final cache = TerrainChunks(), recorder = PictureRecorder();
+      final world = Landscape(1, 200, 200, List.filled(40000, const Lot()));
+      expect(
+        cache.draw(
+          Canvas(recorder),
+          world,
+          Season.summer,
+          background: const Color(0xff2e4032),
+          paintCells: (_, _) => fail('over-budget callback ran'),
+        ),
+        isFalse,
+      );
+      expect(cache.pixelBytes, 0);
+      recorder.endRecording().dispose();
+    },
+  );
+}

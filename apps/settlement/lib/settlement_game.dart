@@ -31,6 +31,7 @@ import 'region.dart';
 import 'vessel_presentation.dart';
 import 'interior.dart';
 import 'profile_timing.dart';
+import 'terrain_chunks.dart';
 
 class SettlementGame extends FlameGame {
   Colony colony;
@@ -74,6 +75,7 @@ class SettlementGame extends FlameGame {
   int modelCalls = 0;
   int worldRenders = 0, coveredRenders = 0;
   final terrainView = TerrainViewCache();
+  final terrainChunks = TerrainChunks();
   Map<String, Object> get metrics => {
     'timings': {for (final e in timings.entries) e.key: e.value.toJson()},
     'modelMicros': modelMicros,
@@ -86,6 +88,9 @@ class SettlementGame extends FlameGame {
     'terrainViewPixelBytes': terrainView.pixelBytes,
     'terrainViewHits': terrainView.hits,
     'terrainViewBuilds': terrainView.builds,
+    'terrainChunkBuilds': terrainChunks.builds,
+    'terrainChunkHits': terrainChunks.hits,
+    'terrainChunkPixelBytes': terrainChunks.pixelBytes,
     'hazardTicks': colony.hazardTicks,
     'fireSitesVisited': colony.fireSitesVisited,
     'hazardUsLast': colony.hazardUsLast,
@@ -1138,7 +1143,28 @@ class _LandscapeLayer extends Component {
       Paint()..color = const Color(0xff56634a),
     );
     canvas.drawRect(bounds, Paint()..color = const Color(0xff2e4032));
-    for (final c in scene.cells) {
+    if (!game.terrainChunks.draw(
+      canvas,
+      scene,
+      game.colony.season,
+      background: const Color(0xff2e4032),
+      paintCells: (layer, cells) => drawLandscapeCells(layer, scene, cells),
+    )) {
+      drawLandscapeCells(canvas, scene, scene.cells);
+    }
+    final arrival = scene.arrival;
+    canvas.drawRect(
+      Rect.fromLTWH(-4, arrival.y * 12 + 4, 2, 4),
+      Paint()..color = gold,
+    );
+  }
+
+  void drawLandscapeCells(
+    Canvas canvas,
+    Landscape scene,
+    Iterable<Cell> cells,
+  ) {
+    for (final c in cells) {
       final l = scene.at(c), x = c.x * 12.0, y = c.y * 12.0;
       drawings.ground(canvas, scene, c);
       if (l.trace == Trace.pad) {
@@ -1162,17 +1188,12 @@ class _LandscapeLayer extends Component {
       }
       if (l.path) road(canvas, scene, c);
     }
-    for (final c in scene.cells) {
+    for (final c in cells) {
       final l = scene.at(c);
       if (l.cottage != null) {
         cottage(canvas, scene, c, l.cottage!, groundOnly: true);
       }
     }
-    final arrival = scene.arrival;
-    canvas.drawRect(
-      Rect.fromLTWH(-4, arrival.y * 12 + 4, 2, 4),
-      Paint()..color = gold,
-    );
   }
 
   @override
@@ -1944,6 +1965,7 @@ class _LandscapeLayer extends Component {
   @override
   void onRemove() {
     _sceneImage?.dispose();
+    game.terrainChunks.clear();
     game.terrainView.clear();
     for (final (_, label) in _expansionLabels.values) {
       label.dispose();

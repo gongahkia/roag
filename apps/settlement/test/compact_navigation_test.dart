@@ -49,8 +49,9 @@ void main() {
       final nav = Navigation(world);
       final goals = world.cells.where(nav.valid).skip(1).take(200).toList();
       final before = [for (final g in goals) nav.route(const Cell(0, 0), g)];
-      for (var i = 0; i < goals.length; i++)
+      for (var i = 0; i < goals.length; i++) {
         expect(nav.route(const Cell(0, 0), goals[i]), before[i]);
+      }
       expect(nav.fieldsBuilt, 200);
       expect(nav.cacheEvictions, 0);
       expect(nav.cachedFieldBytes, 200 * 240 * 12);
