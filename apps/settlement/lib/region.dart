@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'json_fragment.dart';
+
 import 'climate.dart';
 import 'colony.dart';
 import 'model.dart';
@@ -115,10 +117,12 @@ class RegionalTown {
     return '${stage.label} · ${requirements.where((v) => v).length}/${requirements.length} ${stage == DevelopmentStage.hamlet ? 'Village' : 'Town'} conditions';
   }
 
-  Map<String, Object?> toJson() => {
+  Map<String, Object?> toJson() => _json(jsonDecode(colony.encode()));
+  JsonFragment encoded() => JsonFragment.object(_json(colony.encoded()));
+  Map<String, Object?> _json(Object colonyState) => {
     'site': siteId,
     'name': name,
-    'colony': jsonDecode(colony.encode()),
+    'colony': colonyState,
     'stage': stage.name,
     'stock': {for (final g in TradeGood.values) g.name: stock[g]},
     'supplied': {for (final g in TradeGood.values) g.name: supplied[g]},
@@ -675,14 +679,14 @@ class SettlementRegion {
     return true;
   }
 
-  String encode() => jsonEncode({
+  String encode() => JsonFragment.object({
     'schema': schema,
     'regionalVersion': 1,
     if (contentVersion > 0) 'contentVersion': contentVersion,
     'geography': geography.toJson(),
     'active': activeId,
     'discovered': discovered.toList(),
-    'towns': towns.values.map((t) => t.toJson()).toList(),
+    'towns': JsonFragment.array(towns.values.map((t) => t.encoded())),
     'clock': clock,
     'nextRegionalAt': nextRegionalAt,
     'nextFact': nextFact,
@@ -691,7 +695,7 @@ class SettlementRegion {
     'trade': tradeJson(),
     'discoveries': discoveriesJson(),
     if (frontier.isNotEmpty) 'frontier': frontierJson(),
-  });
+  }).text;
   factory SettlementRegion.decode(String text) {
     final raw = jsonDecode(text);
     if (raw is! Map) throw const FormatException('Invalid regional save.');

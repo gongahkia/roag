@@ -1372,7 +1372,7 @@ class Landscape {
       ..waterOccupied = waterOccupied;
   }
 
-  Map<String, Object> toJson() => {
+  Map<String, Object> headerJson() => {
     'schema': 3,
     'nextCottageId': nextCottageId,
     'seed': seed,
@@ -1405,11 +1405,12 @@ class Landscape {
       },
     'width': width,
     'height': height,
-    'lots': [
-      for (final c in cells)
-        at(c).toJson(at(c).cottage != null ? cottageKey(c) : null),
-    ],
   };
+  List<Object?> lotsJson() => [
+    for (final c in cells)
+      at(c).toJson(at(c).cottage != null ? cottageKey(c) : null),
+  ];
+  Map<String, Object> toJson() => {...headerJson(), 'lots': lotsJson()};
   String encode() => jsonEncode(toJson());
 
   factory Landscape.decode(String text) {

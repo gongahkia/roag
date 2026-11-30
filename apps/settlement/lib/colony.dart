@@ -4,6 +4,7 @@ import 'dart:ui' show Offset;
 import 'dart:math' as math;
 
 import 'appearance.dart';
+import 'json_fragment.dart';
 
 import 'model.dart';
 import 'room_layout.dart';
@@ -1868,8 +1869,20 @@ class Colony extends Residents {
         ? null
         : [r.settleTarget!.x, r.settleTarget!.y],
   };
-  String encode() => jsonEncode({
-    ...world.toJson(),
+  Landscape? _encodedWorld;
+  JsonFragment? _encodedLots;
+  JsonFragment _lotsForEncoding() {
+    if (!identical(_encodedWorld, world)) {
+      _encodedLots = JsonFragment.value(world.lotsJson());
+      _encodedWorld = world;
+    }
+    return _encodedLots!;
+  }
+
+  String encode() => encoded().text;
+  JsonFragment encoded() => JsonFragment.object({
+    ...world.headerJson(),
+    'lots': _lotsForEncoding(),
     'schema': 6,
     'colony': {
       if (society.initialised) 'society': society.toJson(),
