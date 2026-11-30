@@ -1278,7 +1278,7 @@ class _LandscapeLayer extends Component {
           Path()..addRect(area),
         ),
       );
-      terrain(canvas, game.camera.visibleWorldRect);
+      terrain(canvas, game.camera.visibleWorldRect.inflate(12));
       canvas.restore();
       canvas.save();
       canvas.clipRect(area);
@@ -1305,8 +1305,10 @@ class _LandscapeLayer extends Component {
           )) {
             canvas.save();
             canvas.clipRect(destination);
+            canvas.saveLayer(destination, paint);
             canvas.translate(0, rise);
             drawLandscapeCells(canvas, scene, scene.cells);
+            canvas.restore();
             canvas.restore();
           }
         }

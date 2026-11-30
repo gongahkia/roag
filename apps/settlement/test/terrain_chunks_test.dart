@@ -95,6 +95,19 @@ void main() {
     expect(cache.builds, 2);
     await check(original, b);
     expect(cache.builds, 3);
+    const edgeView = Rect.fromLTWH(0, 192, 24, 24);
+    await check(original, edgeView.inflate(12));
+    final recorder = PictureRecorder();
+    expect(
+      cache.drawTile(
+        Canvas(recorder),
+        const Cell(0, 15),
+        const Rect.fromLTWH(0, 187, 12, 12),
+        Paint()..color = const Color(0x80ffffff),
+      ),
+      isTrue,
+    );
+    recorder.endRecording().dispose();
     cache.clear();
     art.art.values.first.image.dispose();
   });
