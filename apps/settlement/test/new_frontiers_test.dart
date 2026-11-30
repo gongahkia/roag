@@ -76,7 +76,10 @@ void main() {
       expect(Appearance.frontierBodies, hasLength(6));
       final frames = now['culture_atlas']['frames'] as List;
       final previous = [...Appearance.renderBodies, ...WorkAppearance.poses];
-      expect(frames.length, (previous.length + 6) * 8);
+      expect(
+        frames.length,
+        (previous.length + 6 + Appearance.journeyBodies.length) * 8,
+      );
       for (var i = 0; i < previous.length; i++) {
         for (var j = 0; j < 8; j++) {
           final index = i * 8 + j;

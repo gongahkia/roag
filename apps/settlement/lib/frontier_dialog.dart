@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flame/components.dart' show Sprite;
 
 import 'ruin_view.dart';
+import 'frontier_life_view.dart';
 
 import 'package:material_ui/material_ui.dart';
 
@@ -161,6 +162,18 @@ class _FrontierDialogState extends State<FrontierDialog> {
                             : 'Show on map',
                       ),
                     ),
+                    if (region.journeyVersion > 0)
+                      TextButton(
+                        onPressed: () => showDialog<void>(
+                          context: context,
+                          builder: (_) => FrontierLifeView(
+                            find,
+                            region.active.colony.world.seed,
+                            widget.art,
+                          ),
+                        ),
+                        child: const Text('Survey landscape'),
+                      ),
                     if (find.claimed && find.kind == FrontierKind.ruins)
                       TextButton(
                         onPressed: () async {

@@ -13,6 +13,7 @@ import 'boundary_art.dart';
 import 'mine_art.dart';
 import 'water_art.dart';
 import 'field_journal.dart';
+import 'frontier_life_art.dart';
 import 'caravan_presentation.dart';
 import 'residents.dart';
 import 'colony.dart';
@@ -76,6 +77,7 @@ class SettlementGame extends FlameGame {
   final List<int> modelMicros = [], presentationMicros = [];
   int modelCalls = 0;
   int worldRenders = 0, coveredRenders = 0;
+  int lifeLayoutBuilds = 0, lifeQueryChecks = 0, lifeVisibleProps = 0;
   final terrainView = TerrainViewCache();
   final terrainChunks = TerrainChunks();
   final _actorGrid = SpatialGrid<(Resident, double)>();
@@ -104,6 +106,9 @@ class SettlementGame extends FlameGame {
     'modelCalls': modelCalls,
     'worldRenders': worldRenders,
     'coveredRenders': coveredRenders,
+    'lifeLayoutBuilds': lifeLayoutBuilds,
+    'lifeQueryChecks': lifeQueryChecks,
+    'lifeVisibleProps': lifeVisibleProps,
     'interiorVisible': interiorVisible,
     'introductionVisible': introductionVisible,
     'discoveryVisible': discoveryVisible,
@@ -211,6 +216,7 @@ class SettlementGame extends FlameGame {
       ...BoundaryArt.sprites,
       ...WaterArt.sprites,
       ...JourneyArt.sprites,
+      ...FrontierLifeArt.sprites,
       ...MineArt.sprites,
       ...BuildArt.commonsSprites,
       ...BuildArt.workSprites,
@@ -1365,6 +1371,37 @@ class _LandscapeLayer extends Component {
         );
       }
     }
+    if (game.region?.journeyVersion == 1) {
+      if (!identical(_lifeWorld, scene)) {
+        _lifeWorld = scene;
+        if (game.profile) game.lifeLayoutBuilds++;
+        _lifeGrid.clear();
+        for (final e in FrontierLifeArt.world(
+          scene,
+          game.region!.localFinds,
+        ).entries) {
+          _lifeGrid.add((
+            e.key,
+            e.value,
+          ), Offset(e.key.x * 12.0, e.key.y * 12.0));
+        }
+      }
+      if (game.profile) game.lifeVisibleProps = 0;
+      for (final (cell, sprite) in _lifeGrid.query(visible)) {
+        if (game.profile) game.lifeVisibleProps++;
+        game.art[sprite]?.render(
+          canvas,
+          position: Vector2(cell.x * 12.0, cell.y * 12.0),
+          size: Vector2.all(12),
+        );
+      }
+    }
+    if (game.profile) game.lifeQueryChecks = _lifeGrid.examined;
+    if (game.region?.journeyVersion != 1 && _lifeWorld != null) {
+      _lifeWorld = null;
+      _lifeGrid.clear();
+      if (game.profile) game.lifeVisibleProps = 0;
+    }
     for (final find in game.region?.localFinds ?? <FrontierFind>[]) {
       if (!find.visibleIn(scene)) continue;
       final rect = Rect.fromLTWH(
@@ -1836,10 +1873,13 @@ class _LandscapeLayer extends Component {
     }
   }
 
+  Landscape? _lifeWorld;
+  final _lifeGrid = SpatialGrid<(Cell, String)>();
   final _atlasRects = List<Rect>.generate(
     (Appearance.renderBodies.length +
             WorkAppearance.poses.length +
-            Appearance.frontierBodies.length) *
+            Appearance.frontierBodies.length +
+            Appearance.journeyBodies.length) *
         8,
     (i) => Rect.fromLTWH(
       i % 8 * 52.0,
@@ -1870,7 +1910,12 @@ class _LandscapeLayer extends Component {
       colors.add(color);
       final work = WorkAppearance.index(r, game.colony.world);
       final body = work == null
-          ? Appearance.frontierBodies.contains(resolved)
+          ? Appearance.journeyBodies.contains(resolved)
+                ? Appearance.renderBodies.length +
+                      WorkAppearance.poses.length +
+                      Appearance.frontierBodies.length +
+                      Appearance.journeyBodies.indexOf(resolved)
+                : Appearance.frontierBodies.contains(resolved)
                 ? Appearance.renderBodies.length +
                       WorkAppearance.poses.length +
                       Appearance.frontierBodies.indexOf(resolved)

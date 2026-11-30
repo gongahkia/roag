@@ -49,7 +49,10 @@ class WorldDraft {
           : ProgressionMode.discovery,
     );
     if (frontiers || preset.newFrontier) r.enableFrontiers();
-    if (guidedConstruction) r.constructionVersion = 1;
+    if (guidedConstruction) {
+      r.constructionVersion = 1;
+      r.journeyVersion = 1;
+    }
     return r;
   }
 }

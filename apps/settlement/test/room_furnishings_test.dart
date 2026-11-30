@@ -30,8 +30,8 @@ SettlementRegion furnishingTown(PlayMode mode) {
 }
 
 void main() {
-  test('all seventy native crops have usable finishes, furnishings or craft footprints', () {
-    expect(RoomArt.sprites, hasLength(70));
+  test('all commissioned native crops have usable finishes, furnishings or craft footprints', () {
+    expect(RoomArt.sprites, hasLength(124));
     final r = furnishingTown(PlayMode.creative),
         c = r.capital.colony,
         s = r.capital.rooms,

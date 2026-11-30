@@ -822,6 +822,13 @@ class _LandscapePageState extends State<LandscapePage> {
         } else if (choice?.action != null) {
           await menu(choice!.action!);
         }
+      } else if (action == 'communities') {
+        if (region.welcomeJourneyCommunities()) {
+          save();
+          tell(
+            'New regional communities can arrive through connected habitats. Existing residents keep their identities.',
+          );
+        }
       } else if (action == 'simulation') {
         final adaptive = !colony.adaptivePlanning;
         for (final town in region.towns.values) {
@@ -2199,6 +2206,15 @@ class _LandscapePageState extends State<LandscapePage> {
                       const PopupMenuItem(
                         value: 'guide',
                         child: Text('Settlement guide'),
+                      ),
+                      PopupMenuItem(
+                        value: 'communities',
+                        enabled: region.journeyVersion == 0,
+                        child: Text(
+                          region.journeyVersion == 0
+                              ? 'Welcome regional communities'
+                              : 'Regional communities welcomed',
+                        ),
                       ),
                       const PopupMenuItem(
                         value: 'world',

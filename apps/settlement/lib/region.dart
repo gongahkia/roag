@@ -198,6 +198,7 @@ class SettlementRegion {
   ProgressionMode progression = ProgressionMode.legacy;
   int constructionVersion = 0;
   int contentVersion = 0;
+  int journeyVersion = 0;
   final Set<Discovery> discoveries = {};
   final List<FrontierFind> frontier = [];
   final Set<String> discoveryMilestones = {};
@@ -221,6 +222,17 @@ class SettlementRegion {
   int get speed => capital.colony.speed;
   int get treasury =>
       towns.values.fold(0, (n, t) => n + t.colony.session.money);
+  bool welcomeJourneyCommunities() {
+    if (journeyVersion > 0) return false;
+    journeyVersion = 1;
+    remember(
+      'communities',
+      activeId,
+      'Regional communities welcomed; established residents keep their identities.',
+    );
+    return true;
+  }
+
   bool get freeBuild => capital.colony.session.unlimited;
   factory SettlementRegion.fromColony(
     Colony colony, {
@@ -297,7 +309,19 @@ class SettlementRegion {
         discoveries.contains(Discovery.hospitality) ? .8 : 1;
     town.colony.communityStewardship = () =>
         discoveries.contains(Discovery.stewardship) ? 6 : 0;
+    town.colony.journeyLife = () => journeyVersion > 0;
     town.colony.newPeople = () => {
+      if (journeyVersion > 0)
+        for (final p in PeopleKind.journey)
+          if (freeBuild ||
+              ((town.colony.world.generation?.preset == p.homeland ||
+                      discoveries.contains(Discovery.stewardship)) &&
+                  p.attractedBy.any(
+                    (kind) => town.colony
+                        .places(kind)
+                        .any((e) => town.colony.placeAccess(e.key) != null),
+                  )))
+            p.id,
       if (discoveries.contains(Discovery.stonefolk) || freeBuild)
         'stonefolk-v1',
       if (discoveries.contains(Discovery.rootkin) || freeBuild) 'rootkin-v1',
@@ -686,6 +710,7 @@ class SettlementRegion {
     'regionalVersion': 1,
     if (constructionVersion > 0) 'constructionVersion': constructionVersion,
     if (contentVersion > 0) 'contentVersion': contentVersion,
+    if (journeyVersion > 0) 'journeyVersion': journeyVersion,
     'geography': geography.toJson(),
     'active': activeId,
     'discovered': discovered.toList(),
@@ -961,6 +986,10 @@ class SettlementRegion {
       }
     }
 
+    if (raw.containsKey('journeyVersion')) {
+      if (raw['journeyVersion'] is! int || raw['journeyVersion'] != 1) bad();
+      region.journeyVersion = 1;
+    }
     if (raw.containsKey('contentVersion')) {
       if (raw['contentVersion'] != 1) bad();
       region.contentVersion = 1;

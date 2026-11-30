@@ -137,6 +137,13 @@ extension LivingHabitats on Colony {
     if (!type.habitatPlant) return const [];
     final patch = habitatPatch(cell);
     return [
+      if (journeyLife?.call() == true &&
+          fairHabitatSeason &&
+          [Place.reedGarden, Place.shadeGrove, Place.flowerBed].contains(type))
+        OutdoorAnimal.wingedVisitors[Appearance.identityHash(
+              '$id:${world.seed}',
+            ) %
+            3],
       if (type == Place.flowerBed && fairHabitatSeason)
         (Appearance.identityHash(id).isEven
             ? OutdoorAnimal.butterflyRose

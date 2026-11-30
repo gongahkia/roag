@@ -39,7 +39,8 @@ void main() {
         atlas.length,
         (Appearance.renderBodies.length +
                 WorkAppearance.poses.length +
-                Appearance.frontierBodies.length) *
+                Appearance.frontierBodies.length +
+                Appearance.journeyBodies.length) *
             8,
       );
       for (var i = 0; i < WorkAppearance.poses.length; i++) {

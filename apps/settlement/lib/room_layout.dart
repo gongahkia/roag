@@ -1,5 +1,6 @@
 import 'model.dart';
 import 'craft_commissions.dart';
+import 'frontier_life_art.dart';
 
 class FurnishingKind {
   final String id, label;
@@ -85,6 +86,35 @@ abstract final class RoomArt {
     FurnishingKind('high-back', 'Tall-backed furnishing', [
       (crop(36, 18), const Cell(0, 0)),
     ]),
+    FurnishingKind('camp-canopy', 'Canvas camp enclosure (three by three)', [
+      for (final e in FrontierLifeArt.tent.entries) (e.value, e.key),
+    ], workshop: Place.tailor),
+    FurnishingKind('living-vines', 'Living vine screen (two by three)', [
+      for (final e in FrontierLifeArt.vines.entries) (e.value, e.key),
+    ]),
+    for (var i = 0; i < 5; i++)
+      FurnishingKind(
+        'regional-column-$i',
+        '${FrontierLifeArt.landmarkNames[i]} (three cells high)',
+        [for (final e in FrontierLifeArt.landmark(i).entries) (e.value, e.key)],
+      ),
+    for (var row = 0; row < 3; row++)
+      FurnishingKind(
+        'weathered-masonry-$row',
+        'Weathered masonry band ${row + 1}',
+        [
+          for (var col = 0; col < 3; col++)
+            (FrontierLifeArt.crop(2 + row, 22 + col), Cell(col, 0)),
+        ],
+      ),
+    for (final sprite in [
+      ...FrontierLifeArt.dining,
+      ...FrontierLifeArt.signs,
+      ...FrontierLifeArt.fixtures,
+    ])
+      FurnishingKind(sprite, FrontierLifeArt.labels[sprite]!, [
+        (sprite, const Cell(0, 0)),
+      ]),
     for (final design in CraftArt.designs)
       FurnishingKind('craft-${design.id}', design.label, [
         (design.sprite, const Cell(0, 0)),

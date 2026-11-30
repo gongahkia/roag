@@ -86,6 +86,7 @@ class Colony extends Residents {
       : world.arrival;
   bool Function()? societyMechanics;
   Set<String> Function()? newPeople;
+  bool Function()? journeyLife;
   double get societyOutput => society.output(societyMechanics?.call() ?? false);
   void Function(String building, Place kind, double effectiveSeconds)?
   onProductiveWork;

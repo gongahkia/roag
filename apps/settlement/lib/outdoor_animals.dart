@@ -100,7 +100,13 @@ class OutdoorAnimal {
     return [frontier[offset + first], frontier[offset + (first + 1) % 4]];
   }
 
+  static const wingedVisitors = [
+    OutdoorAnimal('life-r15-c012', Color(0xffc4d5ae)),
+    OutdoorAnimal('life-r15-c013', Color(0xffb0d5c2), 3),
+    OutdoorAnimal('life-r15-c014', Color(0xffd5d7b2), 6),
+  ];
   static const habitat = [
+    ...wingedVisitors,
     ...frontier,
     ...round3,
     duck,
@@ -116,6 +122,9 @@ class OutdoorAnimal {
   static Iterable<String> get habitatSprites => habitat.map((a) => a.sprite);
   String get species => sprite.replaceFirst('habitat-', '');
   String get label => switch (species) {
+    'life-r15-c012' => 'Pale winged visitor A',
+    'life-r15-c013' => 'Pale winged visitor B',
+    'life-r15-c014' => 'Rounded-wing visitor',
     'frontier-r14-c012' => 'Woodland visitor 1',
     'frontier-r14-c014' => 'Woodland visitor 2',
     'frontier-r14-c024' => 'Woodland visitor 3',

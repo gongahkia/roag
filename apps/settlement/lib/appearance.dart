@@ -37,6 +37,23 @@ abstract final class Appearance {
     'thistlefolk-body-v1',
     'ironbound-body-v1',
   ];
+  static const journeyBodies = [
+    'brookkin-body-v1',
+    'cragfolk-body-v1',
+    'rainfolk-body-v1',
+    'fenling-body-v1',
+    'bogkin-body-v1',
+    'saffroncoil-body-v1',
+    'poolkin-body-v1',
+    'driftfolk-body-v1',
+    'sparkfolk-body-v1',
+    'copperfolk-body-v1',
+    'shalekin-body-v1',
+    'antlerkin-body-v1',
+    'duskfolk-body-v1',
+    'lichenfolk-body-v1',
+    'mireling-body-v1',
+  ];
   static const frontierBodies = [
     'sunfolk-body-v1',
     'dunefolk-body-v1',
@@ -57,13 +74,30 @@ abstract final class Appearance {
     ...habitatBodies,
   ];
   static String resolveBody(String id) =>
-      renderBodies.contains(id) || frontierBodies.contains(id)
+      renderBodies.contains(id) ||
+          frontierBodies.contains(id) ||
+          journeyBodies.contains(id)
       ? id
       : 'plain-v1';
   static String sprite(String body, int palette) =>
       'person-${resolveBody(body)}-${palettes[palette.clamp(0, 3)]}';
   static String description(String body, int palette) =>
       '${switch (resolveBody(body)) {
+        'brookkin-body-v1' => 'Regional brookkin silhouette',
+        'cragfolk-body-v1' => 'Regional cragfolk silhouette',
+        'rainfolk-body-v1' => 'Regional rainfolk silhouette',
+        'fenling-body-v1' => 'Regional fenling silhouette',
+        'bogkin-body-v1' => 'Regional bogkin silhouette',
+        'saffroncoil-body-v1' => 'Regional saffroncoil silhouette',
+        'poolkin-body-v1' => 'Regional poolkin silhouette',
+        'driftfolk-body-v1' => 'Regional driftfolk silhouette',
+        'sparkfolk-body-v1' => 'Regional sparkfolk silhouette',
+        'copperfolk-body-v1' => 'Regional copperfolk silhouette',
+        'shalekin-body-v1' => 'Regional shalekin silhouette',
+        'antlerkin-body-v1' => 'Regional antlerkin silhouette',
+        'duskfolk-body-v1' => 'Regional duskfolk silhouette',
+        'lichenfolk-body-v1' => 'Regional lichenfolk silhouette',
+        'mireling-body-v1' => 'Regional mireling silhouette',
         'sunfolk-body-v1' => 'Broad sun-crowned silhouette',
         'dunefolk-body-v1' => 'Small pale silhouette',
         'emberkin-body-v1' => 'Compact horned silhouette',

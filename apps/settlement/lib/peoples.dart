@@ -107,10 +107,102 @@ enum PeopleKind {
     'coilfolk-v1',
     'Coilfolk',
     'An authored island community. Individual jobs and traits remain independent; no movement or hazard immunity.',
+  ),
+  brookkin(
+    'brookkin-v1',
+    'Brookkin',
+    'An authored regional community. Personal traits and jobs remain individual; no movement or hazard immunity.',
+  ),
+  cragfolk(
+    'cragfolk-v1',
+    'Cragfolk',
+    'An authored regional community. Personal traits and jobs remain individual; no movement or hazard immunity.',
+  ),
+  rainfolk(
+    'rainfolk-v1',
+    'Rainfolk',
+    'An authored regional community. Personal traits and jobs remain individual; no movement or hazard immunity.',
+  ),
+  fenling(
+    'fenling-v1',
+    'Fenling',
+    'An authored regional community. Personal traits and jobs remain individual; no movement or hazard immunity.',
+  ),
+  bogkin(
+    'bogkin-v1',
+    'Bogkin',
+    'An authored regional community. Personal traits and jobs remain individual; no movement or hazard immunity.',
+  ),
+  saffronCoil(
+    'saffroncoil-v1',
+    'Saffron Coilfolk',
+    'An authored regional community. Personal traits and jobs remain individual; no movement or hazard immunity.',
+  ),
+  poolkin(
+    'poolkin-v1',
+    'Poolkin',
+    'An authored regional community. Personal traits and jobs remain individual; no movement or hazard immunity.',
+  ),
+  driftfolk(
+    'driftfolk-v1',
+    'Driftfolk',
+    'An authored regional community. Personal traits and jobs remain individual; no movement or hazard immunity.',
+  ),
+  sparkfolk(
+    'sparkfolk-v1',
+    'Sparkfolk',
+    'An authored regional community. Personal traits and jobs remain individual; no movement or hazard immunity.',
+  ),
+  copperfolk(
+    'copperfolk-v1',
+    'Copperfolk',
+    'An authored regional community. Personal traits and jobs remain individual; no movement or hazard immunity.',
+  ),
+  shalekin(
+    'shalekin-v1',
+    'Shalekin',
+    'An authored regional community. Personal traits and jobs remain individual; no movement or hazard immunity.',
+  ),
+  antlerkin(
+    'antlerkin-v1',
+    'Antlerkin',
+    'An authored regional community. Personal traits and jobs remain individual; no movement or hazard immunity.',
+  ),
+  duskfolk(
+    'duskfolk-v1',
+    'Duskfolk',
+    'An authored regional community. Personal traits and jobs remain individual; no movement or hazard immunity.',
+  ),
+  lichenfolk(
+    'lichenfolk-v1',
+    'Lichenfolk',
+    'An authored regional community. Personal traits and jobs remain individual; no movement or hazard immunity.',
+  ),
+  mireling(
+    'mireling-v1',
+    'Mireling',
+    'An authored regional community. Personal traits and jobs remain individual; no movement or hazard immunity.',
   );
 
   final String id, label, effect;
   const PeopleKind(this.id, this.label, this.effect);
+  static const journey = [
+    brookkin,
+    cragfolk,
+    rainfolk,
+    fenling,
+    bogkin,
+    saffronCoil,
+    poolkin,
+    driftfolk,
+    sparkfolk,
+    copperfolk,
+    shalekin,
+    antlerkin,
+    duskfolk,
+    lichenfolk,
+    mireling,
+  ];
   static const frontier = [
     sunfolk,
     dunefolk,
@@ -120,6 +212,22 @@ enum PeopleKind {
     coilfolk,
   ];
   EnvironmentPreset? get homeland => switch (this) {
+    brookkin => EnvironmentPreset.wetlands,
+    cragfolk => EnvironmentPreset.highlands,
+    rainfolk => EnvironmentPreset.deepForest,
+    fenling => EnvironmentPreset.wetlands,
+    bogkin => EnvironmentPreset.wetlands,
+    saffronCoil => EnvironmentPreset.sunlands,
+    poolkin => EnvironmentPreset.tidalIsles,
+    driftfolk => EnvironmentPreset.saltCoast,
+    sparkfolk => EnvironmentPreset.emberlands,
+    copperfolk => EnvironmentPreset.emberlands,
+    shalekin => EnvironmentPreset.caverns,
+    antlerkin => EnvironmentPreset.deepForest,
+    duskfolk => EnvironmentPreset.tundra,
+    lichenfolk => EnvironmentPreset.highlands,
+    mireling => EnvironmentPreset.wetlands,
+
     sunfolk || dunefolk => EnvironmentPreset.sunlands,
     emberkin || cinderwings => EnvironmentPreset.emberlands,
     tidefolk || coilfolk => EnvironmentPreset.tidalIsles,
@@ -136,6 +244,22 @@ enum PeopleKind {
     ironbound,
   ];
   List<Place> get attractedBy => switch (this) {
+    brookkin => const [Place.reedGarden],
+    cragfolk => const [Place.dryGarden],
+    rainfolk => const [Place.shadeGrove],
+    fenling => const [Place.reedGarden],
+    bogkin => const [Place.wetlandSanctuary],
+    saffronCoil => const [Place.palmGrove],
+    poolkin => const [Place.duckPond],
+    driftfolk => const [Place.ferryLanding],
+    sparkfolk => const [Place.forge],
+    copperfolk => const [Place.hall],
+    shalekin => const [Place.mineralWorks],
+    antlerkin => const [Place.shadeGrove],
+    duskfolk => const [Place.inn],
+    lichenfolk => const [Place.coniferGrove],
+    mireling => const [Place.wetlandSanctuary],
+
     hearthling => const [Place.carpenter],
     mossling => const [Place.meadow],
     glenfolk => const [Place.shadeGrove],
@@ -184,6 +308,22 @@ enum PeopleKind {
     _ => null,
   };
   String body(String identity) => switch (this) {
+    brookkin => 'brookkin-body-v1',
+    cragfolk => 'cragfolk-body-v1',
+    rainfolk => 'rainfolk-body-v1',
+    fenling => 'fenling-body-v1',
+    bogkin => 'bogkin-body-v1',
+    saffronCoil => 'saffroncoil-body-v1',
+    poolkin => 'poolkin-body-v1',
+    driftfolk => 'driftfolk-body-v1',
+    sparkfolk => 'sparkfolk-body-v1',
+    copperfolk => 'copperfolk-body-v1',
+    shalekin => 'shalekin-body-v1',
+    antlerkin => 'antlerkin-body-v1',
+    duskfolk => 'duskfolk-body-v1',
+    lichenfolk => 'lichenfolk-body-v1',
+    mireling => 'mireling-body-v1',
+
     sunfolk => 'sunfolk-body-v1',
     dunefolk => 'dunefolk-body-v1',
     emberkin => 'emberkin-body-v1',
@@ -225,6 +365,7 @@ enum PeopleKind {
       ...Appearance.cultureBodies,
       ...Appearance.habitatBodies,
       ...Appearance.frontierBodies,
+      ...Appearance.journeyBodies,
     ].contains(body),
     imp => body == 'imp-body-v1',
     djinn => body == 'djinn-body-v1',
@@ -247,6 +388,10 @@ enum PeopleKind {
     n ^= n >> 13;
     n = n * 32749 % 2147483647;
     n ^= n >> 16;
+    final regional = journey.where((p) => unlocked.contains(p.id)).toList();
+    if (regional.isNotEmpty && n % 100 < 35) {
+      return regional[n ~/ 100 % regional.length];
+    }
     final natives = frontier.where((p) => p.homeland == environment).toList();
     if (natives.isNotEmpty) {
       return natives[Appearance.identityHash(identity) % natives.length];
@@ -283,6 +428,67 @@ enum PeopleKind {
   String newName(String identity) {
     final h = Appearance.identityHash(identity);
     final cultureNames = switch (this) {
+      brookkin => (
+        ['Ari', 'Neri', 'Tess', 'Orra'],
+        ['Brookkin', 'Reed', 'Vale', 'Stone'],
+      ),
+      cragfolk => (
+        ['Ari', 'Neri', 'Tess', 'Orra'],
+        ['Cragfolk', 'Reed', 'Vale', 'Stone'],
+      ),
+      rainfolk => (
+        ['Ari', 'Neri', 'Tess', 'Orra'],
+        ['Rainfolk', 'Reed', 'Vale', 'Stone'],
+      ),
+      fenling => (
+        ['Ari', 'Neri', 'Tess', 'Orra'],
+        ['Fenling', 'Reed', 'Vale', 'Stone'],
+      ),
+      bogkin => (
+        ['Ari', 'Neri', 'Tess', 'Orra'],
+        ['Bogkin', 'Reed', 'Vale', 'Stone'],
+      ),
+      saffronCoil => (
+        ['Ari', 'Neri', 'Tess', 'Orra'],
+        ['Saffron', 'Reed', 'Vale', 'Stone'],
+      ),
+      poolkin => (
+        ['Ari', 'Neri', 'Tess', 'Orra'],
+        ['Poolkin', 'Reed', 'Vale', 'Stone'],
+      ),
+      driftfolk => (
+        ['Ari', 'Neri', 'Tess', 'Orra'],
+        ['Driftfolk', 'Reed', 'Vale', 'Stone'],
+      ),
+      sparkfolk => (
+        ['Ari', 'Neri', 'Tess', 'Orra'],
+        ['Sparkfolk', 'Reed', 'Vale', 'Stone'],
+      ),
+      copperfolk => (
+        ['Ari', 'Neri', 'Tess', 'Orra'],
+        ['Copperfolk', 'Reed', 'Vale', 'Stone'],
+      ),
+      shalekin => (
+        ['Ari', 'Neri', 'Tess', 'Orra'],
+        ['Shalekin', 'Reed', 'Vale', 'Stone'],
+      ),
+      antlerkin => (
+        ['Ari', 'Neri', 'Tess', 'Orra'],
+        ['Antlerkin', 'Reed', 'Vale', 'Stone'],
+      ),
+      duskfolk => (
+        ['Ari', 'Neri', 'Tess', 'Orra'],
+        ['Duskfolk', 'Reed', 'Vale', 'Stone'],
+      ),
+      lichenfolk => (
+        ['Ari', 'Neri', 'Tess', 'Orra'],
+        ['Lichenfolk', 'Reed', 'Vale', 'Stone'],
+      ),
+      mireling => (
+        ['Ari', 'Neri', 'Tess', 'Orra'],
+        ['Mireling', 'Reed', 'Vale', 'Stone'],
+      ),
+
       sunfolk => (
         ['Sol', 'Neri', 'Aru', 'Dara'],
         ['Spring', 'Palm', 'Dawn', 'Glass'],
