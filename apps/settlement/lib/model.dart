@@ -1293,6 +1293,29 @@ class Landscape {
     for (final c in cells)
       if (at(c).place != null) at(c).placeId!: c,
   });
+  late final Map<Place, List<MapEntry<String, Cell>>> placesByKind =
+      _indexPlaces();
+  Map<Place, List<MapEntry<String, Cell>>> _indexPlaces() {
+    final indexed = <Place, List<MapEntry<String, Cell>>>{};
+    for (final entry in places.entries) {
+      (indexed[at(entry.value).place!] ??= []).add(entry);
+    }
+    return Map.unmodifiable({
+      for (final e in indexed.entries)
+        e.key: List<MapEntry<String, Cell>>.unmodifiable(e.value),
+    });
+  }
+
+  late final List<MapEntry<String, Cell>> workplaces = List.unmodifiable(
+    places.entries.where((p) => at(p.value).place!.workCapacity > 0),
+  );
+  late final List<MapEntry<String, Cell>> venues = List.unmodifiable(
+    places.entries.where(
+      (p) =>
+          at(p.value).place != Place.cargoWharf &&
+          at(p.value).place!.visitorCapacity > 0,
+    ),
+  );
   bool occupied(Cell c) =>
       at(c).path || at(c).cottage != null || at(c).place != null;
   Landscape withCounter(int counter) =>

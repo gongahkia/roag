@@ -290,14 +290,8 @@ class Colony extends Residents {
 
   Place? kind(String? id) =>
       world.places[id] == null ? null : world.at(world.places[id]!).place;
-  Iterable<MapEntry<String, Cell>> get workplaces => world.places.entries.where(
-    (p) => world.at(p.value).place!.workCapacity > 0,
-  );
-  Iterable<MapEntry<String, Cell>> get venues => world.places.entries.where(
-    (p) =>
-        world.at(p.value).place != Place.cargoWharf &&
-        world.at(p.value).place!.visitorCapacity > 0,
-  );
+  Iterable<MapEntry<String, Cell>> get workplaces => world.workplaces;
+  Iterable<MapEntry<String, Cell>> get venues => world.venues;
   int capacity(String? id) => socialCapacity(id);
   bool staffed(String? id) =>
       [
@@ -516,7 +510,7 @@ class Colony extends Residents {
       : 'Night';
   bool get workPeriod => timeOfDay >= 3 && timeOfDay < Rules.eveningStart;
   Iterable<MapEntry<String, Cell>> places(Place kind) =>
-      world.places.entries.where((p) => world.at(p.value).place == kind);
+      world.placesByKind[kind] ?? const [];
   bool connected(Resident r) =>
       world.cottages[r.homeId] != null &&
       world.access(world.cottages[r.homeId]!) != null;
@@ -1430,14 +1424,11 @@ class Colony extends Residents {
     _incidentOpportunity();
     _countsDirty = true;
     _earn(dt * Rules.grantPerDay / Rules.day, grant: true);
-    final workingBefore = people.values
-        .where((r) => r.activity == Activity.working)
-        .map((r) => r.homeId)
-        .toSet();
-    final socialBefore = people.values
-        .where((r) => r.activity == Activity.socialising)
-        .map((r) => r.homeId)
-        .toSet();
+    final workingBefore = <String>{}, socialBefore = <String>{};
+    for (final r in people.values) {
+      if (r.activity == Activity.working) workingBefore.add(r.homeId);
+      if (r.activity == Activity.socialising) socialBefore.add(r.homeId);
+    }
     super.update(dt);
     _countsDirty = true;
     _planBatch();
