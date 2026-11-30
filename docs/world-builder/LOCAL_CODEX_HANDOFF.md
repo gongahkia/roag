@@ -5,6 +5,18 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
+The owner requested another sprite audit/selection pass after the foreground
+follow-up. Round 9 now proposes 72 unbound, pixel/mask-distinct native crops in
+three groups: inhabitants/habitats, wayfarer camps and regional landmarks (24
+crops each). See ROUND_9_SPRITE_AUDIT.md and
+sprite-selections/round-09-proposal.json. All 718 accepted Rounds 1–8 picks remain
+bound; total source bindings are 784. The live picker is loopback port 37630,
+generated under /var/tmp/roag-sprite-round9, and saves only the new round-09.json.
+Recommendations are not approval: wait for the owner's choices before runtime
+integration. Do not overwrite existing picks or treat the full unused pool as a
+backlog. Audit, asset checks and disposable picker browser tests pass. No game
+code changed in this selection pass. Prior playability/performance details follow.
+
 The first-session playability tranche is implemented; see
 FIRST_SESSION_PLAYABILITY.md and evidence/first-session-playability.json. New
 player-created Survival regions use construction policy 1: 14 available tools,
