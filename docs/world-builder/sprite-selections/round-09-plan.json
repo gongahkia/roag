@@ -1,0 +1,964 @@
+{
+  "round": 9,
+  "status": "implemented; owner approved all 72 in chat",
+  "approval": "great yeah just go ahead and integrate everything you\u2019ve identified, and as necessary work out where to implement them in the gameworld",
+  "sourceProposal": "round-09-proposal.json",
+  "counts": {
+    "sourceCrops": 72,
+    "residentBodies": 15,
+    "worldPropCrops": 57,
+    "newFurnishingDesigns": 26,
+    "newFurnishingCrops": 54,
+    "habitatFaunaCrops": 3
+  },
+  "newEnvironmentPresets": 0,
+  "candidates": [
+    {
+      "id": "urizen-onebit-r11-c104",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Cyan long-snouted creature: empty hands",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "role": "resident body",
+      "runtimeId": "brookkin-v1",
+      "bodyId": "brookkin-body-v1",
+      "environment": "Wetlands",
+      "connectedVenue": "Reed garden",
+      "availability": "New player world or explicit opt-in; Survival requires homeland or Common Stewardship and connected venue. Creative welcomes all; individual arrivals remain deterministic."
+    },
+    {
+      "id": "urizen-onebit-r25-c104",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Red broad horned biped: empty hands",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "role": "resident body",
+      "runtimeId": "cragfolk-v1",
+      "bodyId": "cragfolk-body-v1",
+      "environment": "Highlands",
+      "connectedVenue": "Dry garden",
+      "availability": "New player world or explicit opt-in; Survival requires homeland or Common Stewardship and connected venue. Creative welcomes all; individual arrivals remain deterministic."
+    },
+    {
+      "id": "urizen-onebit-r30-c104",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Blue broad-shouldered hunched creature: empty hands",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "role": "resident body",
+      "runtimeId": "rainfolk-v1",
+      "bodyId": "rainfolk-body-v1",
+      "environment": "Deep forest",
+      "connectedVenue": "Shade grove",
+      "availability": "New player world or explicit opt-in; Survival requires homeland or Common Stewardship and connected venue. Creative welcomes all; individual arrivals remain deterministic."
+    },
+    {
+      "id": "urizen-onebit-r31-c104",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Green low crouching creature: empty hands",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "role": "resident body",
+      "runtimeId": "fenling-v1",
+      "bodyId": "fenling-body-v1",
+      "environment": "Wetlands",
+      "connectedVenue": "Reed garden",
+      "availability": "New player world or explicit opt-in; Survival requires homeland or Common Stewardship and connected venue. Creative welcomes all; individual arrivals remain deterministic."
+    },
+    {
+      "id": "urizen-onebit-r32-c104",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Green low wide-headed creature: empty hands",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "role": "resident body",
+      "runtimeId": "bogkin-v1",
+      "bodyId": "bogkin-body-v1",
+      "environment": "Wetlands",
+      "connectedVenue": "Wetland sanctuary",
+      "availability": "New player world or explicit opt-in; Survival requires homeland or Common Stewardship and connected venue. Creative welcomes all; individual arrivals remain deterministic."
+    },
+    {
+      "id": "urizen-onebit-r33-c104",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Yellow coiled lower-body creature: empty hands",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "role": "resident body",
+      "runtimeId": "saffroncoil-v1",
+      "bodyId": "saffroncoil-body-v1",
+      "environment": "Sunlands",
+      "connectedVenue": "Palm grove",
+      "availability": "New player world or explicit opt-in; Survival requires homeland or Common Stewardship and connected venue. Creative welcomes all; individual arrivals remain deterministic."
+    },
+    {
+      "id": "urizen-onebit-r34-c104",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Blue rounded curled creature: empty hands",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "role": "resident body",
+      "runtimeId": "poolkin-v1",
+      "bodyId": "poolkin-body-v1",
+      "environment": "Tidal isles",
+      "connectedVenue": "Duck pond",
+      "availability": "New player world or explicit opt-in; Survival requires homeland or Common Stewardship and connected venue. Creative welcomes all; individual arrivals remain deterministic."
+    },
+    {
+      "id": "urizen-onebit-r35-c104",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Blue tapering long-armed creature: empty hands",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "role": "resident body",
+      "runtimeId": "driftfolk-v1",
+      "bodyId": "driftfolk-body-v1",
+      "environment": "Salt coast",
+      "connectedVenue": "Ferry landing",
+      "availability": "New player world or explicit opt-in; Survival requires homeland or Common Stewardship and connected venue. Creative welcomes all; individual arrivals remain deterministic."
+    },
+    {
+      "id": "urizen-onebit-r36-c104",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Red pointed-headed long-limbed humanoid with lowered arms",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "role": "resident body",
+      "runtimeId": "sparkfolk-v1",
+      "bodyId": "sparkfolk-body-v1",
+      "environment": "Emberlands",
+      "connectedVenue": "Forge",
+      "availability": "New player world or explicit opt-in; Survival requires homeland or Common Stewardship and connected venue. Creative welcomes all; individual arrivals remain deterministic."
+    },
+    {
+      "id": "urizen-onebit-r37-c104",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Red broad round-headed humanoid with lowered arms",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "role": "resident body",
+      "runtimeId": "copperfolk-v1",
+      "bodyId": "copperfolk-body-v1",
+      "environment": "Emberlands",
+      "connectedVenue": "Hall",
+      "availability": "New player world or explicit opt-in; Survival requires homeland or Common Stewardship and connected venue. Creative welcomes all; individual arrivals remain deterministic."
+    },
+    {
+      "id": "urizen-onebit-r38-c104",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Gray hunched long-headed humanoid with bent limbs",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "role": "resident body",
+      "runtimeId": "shalekin-v1",
+      "bodyId": "shalekin-body-v1",
+      "environment": "Caverns",
+      "connectedVenue": "Mineral works",
+      "availability": "New player world or explicit opt-in; Survival requires homeland or Common Stewardship and connected venue. Creative welcomes all; individual arrivals remain deterministic."
+    },
+    {
+      "id": "urizen-onebit-r39-c104",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Gray upright humanoid with broad upper-side prongs",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "role": "resident body",
+      "runtimeId": "antlerkin-v1",
+      "bodyId": "antlerkin-body-v1",
+      "environment": "Deep forest",
+      "connectedVenue": "Shade grove",
+      "availability": "New player world or explicit opt-in; Survival requires homeland or Common Stewardship and connected venue. Creative welcomes all; individual arrivals remain deterministic."
+    },
+    {
+      "id": "urizen-onebit-r40-c104",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Dark gray hunched humanoid with bent legs and angular head",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "role": "resident body",
+      "runtimeId": "duskfolk-v1",
+      "bodyId": "duskfolk-body-v1",
+      "environment": "Tundra",
+      "connectedVenue": "Inn",
+      "availability": "New player world or explicit opt-in; Survival requires homeland or Common Stewardship and connected venue. Creative welcomes all; individual arrivals remain deterministic."
+    },
+    {
+      "id": "urizen-onebit-r41-c104",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Dark teal slim humanoid with stepped flat head",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "role": "resident body",
+      "runtimeId": "lichenfolk-v1",
+      "bodyId": "lichenfolk-body-v1",
+      "environment": "Highlands",
+      "connectedVenue": "Conifer grove",
+      "availability": "New player world or explicit opt-in; Survival requires homeland or Common Stewardship and connected venue. Creative welcomes all; individual arrivals remain deterministic."
+    },
+    {
+      "id": "urizen-onebit-r42-c104",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Green low rounded slime-like blob with two dark eyes",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "role": "resident body",
+      "runtimeId": "mireling-v1",
+      "bodyId": "mireling-body-v1",
+      "environment": "Wetlands",
+      "connectedVenue": "Wetland sanctuary",
+      "availability": "New player world or explicit opt-in; Survival requires homeland or Common Stewardship and connected venue. Creative welcomes all; individual arrivals remain deterministic."
+    },
+    {
+      "id": "urizen-onebit-r08-c023",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Curled green vine upper-left fragment",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r08-c023",
+      "role": "vine assembly fragment",
+      "assembly": "living-vines",
+      "integration": "Two-by-three screen near connected groves/reed gardens and a commissioned room furnishing; living habitat survey."
+    },
+    {
+      "id": "urizen-onebit-r08-c024",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Curled green vine upper-right fragment",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r08-c024",
+      "role": "vine assembly fragment",
+      "assembly": "living-vines",
+      "integration": "Two-by-three screen near connected groves/reed gardens and a commissioned room furnishing; living habitat survey."
+    },
+    {
+      "id": "urizen-onebit-r09-c023",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Curled green vine middle-left fragment",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r09-c023",
+      "role": "vine assembly fragment",
+      "assembly": "living-vines",
+      "integration": "Two-by-three screen near connected groves/reed gardens and a commissioned room furnishing; living habitat survey."
+    },
+    {
+      "id": "urizen-onebit-r09-c024",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Curled green vine middle-right fragment",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r09-c024",
+      "role": "vine assembly fragment",
+      "assembly": "living-vines",
+      "integration": "Two-by-three screen near connected groves/reed gardens and a commissioned room furnishing; living habitat survey."
+    },
+    {
+      "id": "urizen-onebit-r10-c023",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Curled green vine lower-left fragment",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r10-c023",
+      "role": "vine assembly fragment",
+      "assembly": "living-vines",
+      "integration": "Two-by-three screen near connected groves/reed gardens and a commissioned room furnishing; living habitat survey."
+    },
+    {
+      "id": "urizen-onebit-r10-c024",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Curled green vine lower-right fragment",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r10-c024",
+      "role": "vine assembly fragment",
+      "assembly": "living-vines",
+      "integration": "Two-by-three screen near connected groves/reed gardens and a commissioned room furnishing; living habitat survey."
+    },
+    {
+      "id": "urizen-onebit-r15-c012",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Pale green folded-wing insect a",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r15-c012",
+      "role": "habitat fauna",
+      "integration": "Pale winged visitor at connected flower beds, reed gardens or shade groves in fair seasons; existing observation and conservation rules; survey display."
+    },
+    {
+      "id": "urizen-onebit-r15-c013",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Pale green folded-wing insect b",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r15-c013",
+      "role": "habitat fauna",
+      "integration": "Pale winged visitor at connected flower beds, reed gardens or shade groves in fair seasons; existing observation and conservation rules; survey display."
+    },
+    {
+      "id": "urizen-onebit-r15-c014",
+      "group": "New inhabitants and living habitats",
+      "sourceLabel": "Pale rounded-wing moth-like insect",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r15-c014",
+      "role": "habitat fauna",
+      "integration": "Pale winged visitor at connected flower beds, reed gardens or shade groves in fair seasons; existing observation and conservation rules; survey display."
+    },
+    {
+      "id": "urizen-onebit-r21-c043",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "wall / tent; orientation=S1",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r21-c043",
+      "role": "canvas enclosure fragment",
+      "assembly": "camp-canopy",
+      "integration": "Three-by-three open enclosure near Inns and caches, complete clear footprint required; Tailor room commission; wayfarer survey. No roof or shelter bonus."
+    },
+    {
+      "id": "urizen-onebit-r21-c044",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "wall / tent; orientation=S2",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r21-c044",
+      "role": "canvas enclosure fragment",
+      "assembly": "camp-canopy",
+      "integration": "Three-by-three open enclosure near Inns and caches, complete clear footprint required; Tailor room commission; wayfarer survey. No roof or shelter bonus."
+    },
+    {
+      "id": "urizen-onebit-r21-c045",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "wall / tent; orientation=S3",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r21-c045",
+      "role": "canvas enclosure fragment",
+      "assembly": "camp-canopy",
+      "integration": "Three-by-three open enclosure near Inns and caches, complete clear footprint required; Tailor room commission; wayfarer survey. No roof or shelter bonus."
+    },
+    {
+      "id": "urizen-onebit-r21-c046",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "wall / tent; orientation=S4",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r21-c046",
+      "role": "canvas enclosure fragment",
+      "assembly": "camp-canopy",
+      "integration": "Three-by-three open enclosure near Inns and caches, complete clear footprint required; Tailor room commission; wayfarer survey. No roof or shelter bonus."
+    },
+    {
+      "id": "urizen-onebit-r21-c047",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "wall / tent; orientation=S5",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r21-c047",
+      "role": "canvas enclosure fragment",
+      "assembly": "camp-canopy",
+      "integration": "Three-by-three open enclosure near Inns and caches, complete clear footprint required; Tailor room commission; wayfarer survey. No roof or shelter bonus."
+    },
+    {
+      "id": "urizen-onebit-r21-c048",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "wall / tent; orientation=S6",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r21-c048",
+      "role": "canvas enclosure fragment",
+      "assembly": "camp-canopy",
+      "integration": "Three-by-three open enclosure near Inns and caches, complete clear footprint required; Tailor room commission; wayfarer survey. No roof or shelter bonus."
+    },
+    {
+      "id": "urizen-onebit-r21-c049",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "wall / tent; orientation=S7",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r21-c049",
+      "role": "canvas enclosure fragment",
+      "assembly": "camp-canopy",
+      "integration": "Three-by-three open enclosure near Inns and caches, complete clear footprint required; Tailor room commission; wayfarer survey. No roof or shelter bonus."
+    },
+    {
+      "id": "urizen-onebit-r21-c050",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "wall / tent; orientation=S8",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r21-c050",
+      "role": "canvas enclosure fragment",
+      "assembly": "camp-canopy",
+      "integration": "Three-by-three open enclosure near Inns and caches, complete clear footprint required; Tailor room commission; wayfarer survey. No roof or shelter bonus."
+    },
+    {
+      "id": "urizen-onebit-r21-c003",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "dining / bottle; index=1",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r21-c003",
+      "role": "camp object",
+      "integration": "Individual Carpenter room commission and wayfarer survey; signs also mark clear approaches near Inns and caches."
+    },
+    {
+      "id": "urizen-onebit-r21-c004",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "dining / spoon",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r21-c004",
+      "role": "camp object",
+      "integration": "Individual Carpenter room commission and wayfarer survey; signs also mark clear approaches near Inns and caches."
+    },
+    {
+      "id": "urizen-onebit-r21-c006",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "Tall gray fork and knife utensils",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r21-c006",
+      "role": "camp object",
+      "integration": "Individual Carpenter room commission and wayfarer survey; signs also mark clear approaches near Inns and caches."
+    },
+    {
+      "id": "urizen-onebit-r21-c008",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "Brown low rectangular tray",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r21-c008",
+      "role": "camp object",
+      "integration": "Individual Carpenter room commission and wayfarer survey; signs also mark clear approaches near Inns and caches."
+    },
+    {
+      "id": "urizen-onebit-r21-c009",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "Red tall bottle silhouette",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r21-c009",
+      "role": "camp object",
+      "integration": "Individual Carpenter room commission and wayfarer survey; signs also mark clear approaches near Inns and caches."
+    },
+    {
+      "id": "urizen-onebit-r21-c010",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "Red stemmed drinking glass",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r21-c010",
+      "role": "camp object",
+      "integration": "Individual Carpenter room commission and wayfarer survey; signs also mark clear approaches near Inns and caches."
+    },
+    {
+      "id": "urizen-onebit-r21-c011",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "Pale cyan shallow bowl",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r21-c011",
+      "role": "camp object",
+      "integration": "Individual Carpenter room commission and wayfarer survey; signs also mark clear approaches near Inns and caches."
+    },
+    {
+      "id": "urizen-onebit-r21-c012",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "Pale cyan kettle or teapot with an angular spout",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r21-c012",
+      "role": "camp object",
+      "integration": "Individual Carpenter room commission and wayfarer survey; signs also mark clear approaches near Inns and caches."
+    },
+    {
+      "id": "urizen-onebit-r21-c014",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "Brown rounded kettle with a lid",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r21-c014",
+      "role": "camp object",
+      "integration": "Individual Carpenter room commission and wayfarer survey; signs also mark clear approaches near Inns and caches."
+    },
+    {
+      "id": "urizen-onebit-r21-c015",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "Gold stemmed goblet",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r21-c015",
+      "role": "camp object",
+      "integration": "Individual Carpenter room commission and wayfarer survey; signs also mark clear approaches near Inns and caches."
+    },
+    {
+      "id": "urizen-onebit-r21-c017",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "Dark gray round handled cooking pot",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r21-c017",
+      "role": "camp object",
+      "integration": "Individual Carpenter room commission and wayfarer survey; signs also mark clear approaches near Inns and caches."
+    },
+    {
+      "id": "urizen-onebit-r20-c026",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "Brown t-shaped signpost with three inset marks",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r20-c026",
+      "role": "camp object",
+      "integration": "Individual Carpenter room commission and wayfarer survey; signs also mark clear approaches near Inns and caches."
+    },
+    {
+      "id": "urizen-onebit-r20-c027",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "Brown t-shaped signpost with three dark slots",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r20-c027",
+      "role": "camp object",
+      "integration": "Individual Carpenter room commission and wayfarer survey; signs also mark clear approaches near Inns and caches."
+    },
+    {
+      "id": "urizen-onebit-r22-c028",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "Red wide pedestal bowl with a flame-like top",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r22-c028",
+      "role": "camp object",
+      "integration": "Individual Carpenter room commission and wayfarer survey; signs also mark clear approaches near Inns and caches."
+    },
+    {
+      "id": "urizen-onebit-r22-c029",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "Red shallow pedestal bowl",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r22-c029",
+      "role": "camp object",
+      "integration": "Individual Carpenter room commission and wayfarer survey; signs also mark clear approaches near Inns and caches."
+    },
+    {
+      "id": "urizen-onebit-r22-c030",
+      "group": "Wayfarer camps and seasonal gatherings",
+      "sourceLabel": "Red upright fixture with a low side extension",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r22-c030",
+      "role": "camp object",
+      "integration": "Individual Carpenter room commission and wayfarer survey; signs also mark clear approaches near Inns and caches."
+    },
+    {
+      "id": "urizen-onebit-r01-c046",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Thin brown vertical support upper segment",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r01-c046",
+      "role": "column/tower fragment",
+      "assembly": "regional-column-0",
+      "integration": "Native one-by-three landmark near ruins with deterministic variant; Carpenter room commission and ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r02-c046",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Brown wide column capital or support segment",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r02-c046",
+      "role": "column/tower fragment",
+      "assembly": "regional-column-0",
+      "integration": "Native one-by-three landmark near ruins with deterministic variant; Carpenter room commission and ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r03-c046",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Brown long column shaft segment",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r03-c046",
+      "role": "column/tower fragment",
+      "assembly": "regional-column-0",
+      "integration": "Native one-by-three landmark near ruins with deterministic variant; Carpenter room commission and ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r01-c047",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Pale fluted column capital segment",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r01-c047",
+      "role": "column/tower fragment",
+      "assembly": "regional-column-1",
+      "integration": "Native one-by-three landmark near ruins with deterministic variant; Carpenter room commission and ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r02-c047",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Pale fluted column shaft segment",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r02-c047",
+      "role": "column/tower fragment",
+      "assembly": "regional-column-1",
+      "integration": "Native one-by-three landmark near ruins with deterministic variant; Carpenter room commission and ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r03-c047",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Pale fluted column lower segment",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r03-c047",
+      "role": "column/tower fragment",
+      "assembly": "regional-column-1",
+      "integration": "Native one-by-three landmark near ruins with deterministic variant; Carpenter room commission and ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r01-c048",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Brown arched tower upper segment",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r01-c048",
+      "role": "column/tower fragment",
+      "assembly": "regional-column-2",
+      "integration": "Native one-by-three landmark near ruins with deterministic variant; Carpenter room commission and ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r02-c048",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Brown slotted tower middle segment",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r02-c048",
+      "role": "column/tower fragment",
+      "assembly": "regional-column-2",
+      "integration": "Native one-by-three landmark near ruins with deterministic variant; Carpenter room commission and ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r03-c048",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Brown slotted tower lower segment",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r03-c048",
+      "role": "column/tower fragment",
+      "assembly": "regional-column-2",
+      "integration": "Native one-by-three landmark near ruins with deterministic variant; Carpenter room commission and ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r01-c049",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Pale domed tower upper segment",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r01-c049",
+      "role": "column/tower fragment",
+      "assembly": "regional-column-3",
+      "integration": "Native one-by-three landmark near ruins with deterministic variant; Carpenter room commission and ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r02-c049",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Pale narrow-window tower middle segment",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r02-c049",
+      "role": "column/tower fragment",
+      "assembly": "regional-column-3",
+      "integration": "Native one-by-three landmark near ruins with deterministic variant; Carpenter room commission and ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r03-c049",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Pale arched tower doorway segment",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r03-c049",
+      "role": "column/tower fragment",
+      "assembly": "regional-column-3",
+      "integration": "Native one-by-three landmark near ruins with deterministic variant; Carpenter room commission and ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r01-c050",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Gray battlement tower upper segment",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r01-c050",
+      "role": "column/tower fragment",
+      "assembly": "regional-column-4",
+      "integration": "Native one-by-three landmark near ruins with deterministic variant; Carpenter room commission and ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r02-c050",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Gray narrow-window tower middle segment",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r02-c050",
+      "role": "column/tower fragment",
+      "assembly": "regional-column-4",
+      "integration": "Native one-by-three landmark near ruins with deterministic variant; Carpenter room commission and ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r03-c050",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Gray arched tower doorway segment",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r03-c050",
+      "role": "column/tower fragment",
+      "assembly": "regional-column-4",
+      "integration": "Native one-by-three landmark near ruins with deterministic variant; Carpenter room commission and ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r02-c022",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Dark irregular masonry pattern a",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r02-c022",
+      "role": "masonry pattern",
+      "assembly": "weathered-masonry-0",
+      "integration": "Three-by-three masonry near ruins and three commissioned one-by-three bands; ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r02-c023",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Dark irregular masonry pattern b",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r02-c023",
+      "role": "masonry pattern",
+      "assembly": "weathered-masonry-0",
+      "integration": "Three-by-three masonry near ruins and three commissioned one-by-three bands; ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r02-c024",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Dark irregular masonry pattern c",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r02-c024",
+      "role": "masonry pattern",
+      "assembly": "weathered-masonry-0",
+      "integration": "Three-by-three masonry near ruins and three commissioned one-by-three bands; ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r03-c022",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Dark gray masonry join pattern a",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r03-c022",
+      "role": "masonry pattern",
+      "assembly": "weathered-masonry-1",
+      "integration": "Three-by-three masonry near ruins and three commissioned one-by-three bands; ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r03-c023",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Dark gray masonry join pattern b",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r03-c023",
+      "role": "masonry pattern",
+      "assembly": "weathered-masonry-1",
+      "integration": "Three-by-three masonry near ruins and three commissioned one-by-three bands; ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r03-c024",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Dark gray masonry join pattern c",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r03-c024",
+      "role": "masonry pattern",
+      "assembly": "weathered-masonry-1",
+      "integration": "Three-by-three masonry near ruins and three commissioned one-by-three bands; ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r04-c022",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Dark gray masonry corner pattern a",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r04-c022",
+      "role": "masonry pattern",
+      "assembly": "weathered-masonry-2",
+      "integration": "Three-by-three masonry near ruins and three commissioned one-by-three bands; ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r04-c023",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Dark gray masonry corner pattern b",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r04-c023",
+      "role": "masonry pattern",
+      "assembly": "weathered-masonry-2",
+      "integration": "Three-by-three masonry near ruins and three commissioned one-by-three bands; ruin survey."
+    },
+    {
+      "id": "urizen-onebit-r04-c024",
+      "group": "Regional landmarks and weathered districts",
+      "sourceLabel": "Dark gray masonry corner pattern c",
+      "nativeSize": [
+        12,
+        12
+      ],
+      "runtimeSprite": "life-r04-c024",
+      "role": "masonry pattern",
+      "assembly": "weathered-masonry-2",
+      "integration": "Three-by-three masonry near ruins and three commissioned one-by-three bands; ruin survey."
+    }
+  ]
+}

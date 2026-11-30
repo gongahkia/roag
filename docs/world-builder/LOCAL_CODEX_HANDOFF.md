@@ -5,17 +5,54 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
-The owner requested another sprite audit/selection pass after the foreground
-follow-up. Round 9 now proposes 72 unbound, pixel/mask-distinct native crops in
-three groups: inhabitants/habitats, wayfarer camps and regional landmarks (24
-crops each). See ROUND_9_SPRITE_AUDIT.md and
-sprite-selections/round-09-proposal.json. All 718 accepted Rounds 1–8 picks remain
-bound; total source bindings are 784. The live picker is loopback port 37630,
-generated under /var/tmp/roag-sprite-round9, and saves only the new round-09.json.
-Recommendations are not approval: wait for the owner's choices before runtime
-integration. Do not overwrite existing picks or treat the full unused pool as a
-backlog. Audit, asset checks and disposable picker browser tests pass. No game
-code changed in this selection pass. Prior playability/performance details follow.
+The owner approved all 72 Round 9 recommendations, and integration is complete.
+See ROUND_9_CONTENT.md, evidence/round-09-content.json and the per-crop mapping
+sprite-selections/round-09-plan.json. Fifteen regional resident bodies reuse
+existing homeland/connected-venue arrival rules; six vines, three habitat fauna,
+eight canvas enclosure pieces, sixteen camp objects and twenty-four landmark
+pieces have world/survey/furnishing roles. There are 26 new furnishing designs
+using actual supplies/work/history. Whole native assemblies avoid blocked land
+and do not change pathing, rewards or shelter rules. No new terrain preset.
+
+New player worlds enable journeyVersion 1. Old worlds retain their current
+behavior until **Welcome regional communities** is chosen in the landscape
+menu; existing identities and terrain are not rerolled. Strict decoding accepts
+only optional integer 1. Appended actor indices preserve all old pixels; the
+additional actor-atlas RGBA payload is about 1.24 MiB, not process-memory data.
+All 790 accepted selections across Rounds 1–9 are bound: 856 total source crops,
+6,192 unbound canonical records, eight exact and 59 silhouette matches. The
+historical proposal/picker is no longer an open approval step; picker 37630 was
+stopped before recording the approved IDs. Unused art is not approved work.
+
+All 590 app tests pass with runner exit 0; analysis, scoped formatting, assets,
+nine codec checks and 27 byte-identical complete legacy maximum replay states
+pass. Survival/Creative release E2Es cover actual work, native furnishing
+placement, surveys, Undo/Redo and exact reload; old-world opt-in preserves 24
+resident identity tuples. Mobile survey checks pass at 800×640 and 390×844.
+World fixtures are authored coverage inputs, not organic-growth benchmarks.
+
+The new prop layer caches a visible Picture by immutable world and camera bounds.
+Three complete reference images match pixel-for-pixel. Stationary cache samples
+make zero new prop-grid queries or viewport recordings. Both matched run orders
+have equal 33.3 ms frame p95 before/after; paint/raster means are slightly slower,
+so there is no established frame-rate or total render-time gain. Earlier
+presentation-toggle and legacy maximum-map comparisons are mixed and retained,
+including regressions. T3 readiness/screenshot frames failed and its tab became
+unavailable; local isolated Chromium was the fallback. There is no new visible-T3,
+physical-GPU, low-memory, whole-process-memory or GC-attribution acceptance claim.
+
+Implementation commits: 89e34bb2, 692b5f78, d20a95a1; probes b6a734e6. The final
+Sudo-disabled bundle f5ba4fd54b8bd63df53312229650ab8e18277826e089a63834ac473a20b7c515
+is in build/round9-cached and copied without QA/profile fixtures to
+build/site/settlement; HTTP on loopback 37612 matches. Disposable comparison
+servers 37641–37644 were stopped after verification. The older 37624 preview
+still serves the pre-Round-9 opening release; use 37612 for current content.
+Raw synthetic evidence remains /var/tmp/roag-round9. The earlier final-suite
+runner was terminated with exit 143 after reporting all tests passed; the full
+rerun exited 0. Other harness failures and the rejected eight-pixel-different
+atlas trial are recorded in the report. No README files/private saves were
+changed, no public deployment/push occurred, and Sudo/local hosting remain
+separate. Prior playability/performance details follow as historical context.
 
 The first-session playability tranche is implemented; see
 FIRST_SESSION_PLAYABILITY.md and evidence/first-session-playability.json. New

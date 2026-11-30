@@ -1,6 +1,6 @@
 # ROAG Settlement · Roadmap and verified status
 
-Status reviewed on 29 November 2026 (Singapore time). Implementation reports and
+Status reviewed on 30 November 2026 (Singapore time). Implementation reports and
 executable repository state determine completion; the owner's handoff determines
 product intent. [PROJECT_VISION.md](PROJECT_VISION.md) holds that intent and
 [ENGINEERING_GUIDE.md](ENGINEERING_GUIDE.md) maps the current code and workflow.
@@ -11,6 +11,28 @@ workflow is disabled. Continue locally. Do not republish without a new explicit
 request. Historical release verification remains recorded in Goal 12.
 
 ## Current content and performance checkpoint
+
+Round 9 implements all **72 approved crops**: fifteen regional resident bodies,
+living habitats, native camp enclosures/objects and assembled weathered landmarks.
+There are 26 new commissioned furnishing designs and optional pure landscape
+surveys. Existing environments carry the setting; no terrain preset is added.
+New player worlds enable journey content; old worlds explicitly welcome regional
+communities without rerolling residents. **790 accepted selections across nine
+rounds are implemented**, with 856 bound source crops and 6,192 unbound canonical
+records. Remaining unused art is not an approved backlog.
+
+All **590 app tests**, clean analysis, scoped formatting, asset and nine codec
+checks pass. Survival/Creative release browser flows, mobile surveys, explicit
+old-world opt-in and 27 exact legacy maximum replay checkpoints pass. The new
+visible prop Picture cache removes repeated stationary grid/draw setup and
+preserves three complete screenshots exactly. Matched headless run orders show
+equal 33.3 ms frame p95 and slightly slower paint/raster means; no general FPS or
+total-render-time gain is established. T3 failed during this pass, so these are
+isolated Chromium checks, not new visible-T3 or physical-device acceptance.
+[Round 9 content, verification and limits](ROUND_9_CONTENT.md),
+[retained measurements](evidence/round-09-content.json).
+
+The following Round 8 checkpoint is historical.
 
 Round 8 implements **94/94 unique approved crops** across all six authorised
 groups: Working Frontiers, Regional Craft Commissions, Layered Ruins and Remembrance,
@@ -85,7 +107,7 @@ The exact player save, hardware-accelerated browsers and physical display latenc
 remain unverified. Preserve native scale, identities, fixed ticks, deterministic
 outcomes, background work and economic accounting when selecting further changes.
 
-All 718 accepted selections across Rounds 1–8 are complete. The remaining
+All 790 accepted selections across Rounds 1–9 are complete. The remaining
 unused catalogue is available for future selection. The local-only hosting
 decision continues. [Continuation and remaining scope](LOCAL_CODEX_HANDOFF.md).
 

@@ -1,0 +1,2359 @@
+{
+  "date": "2026-11-30",
+  "scope": {
+    "round": 9,
+    "approvedCrops": 72,
+    "bodies": 15,
+    "props": 57,
+    "newFurnishingDesigns": 26,
+    "newEnvironmentPresets": 0
+  },
+  "audit": {
+    "catalogue_records": 11887,
+    "catalogue_schema": 5,
+    "excluded_blank_guide_annotation": 4772,
+    "occupied_by_pack": {
+      "godot-node-icons": {
+        "bound_source": 4,
+        "silhouette_matches_bound": 16,
+        "unbound": 633
+      },
+      "input-prompts": {
+        "unbound": 786
+      },
+      "urizen": {
+        "bound_source": 852,
+        "exact_pixels_already_bound": 8,
+        "silhouette_matches_bound": 43,
+        "unbound": 4773
+      }
+    },
+    "occupied_by_status": {
+      "bound_source": 856,
+      "exact_pixels_already_bound": 8,
+      "silhouette_matches_bound": 59,
+      "unbound": 6192
+    },
+    "occupied_records": 7115,
+    "settlement_source_crops": 856
+  },
+  "preservation": {
+    "oldCropRecordsPreserved": 1094,
+    "oldActorPixelsPreserved": true,
+    "oldActorAtlas": [
+      416,
+      5252
+    ],
+    "newActorAtlas": [
+      416,
+      6032
+    ],
+    "extraActorPixelBytes": 1297920,
+    "controlBundle": "d35e9fb5a5c12b8b996f1d8975654be86d401c28d939dab496f3ffe0fce13b67",
+    "candidateBundle": "e9d5a7be8f86f2dfa388cbc8ed97401de9622403e2745cfc301aacfc9b46706f"
+  },
+  "finalBundle": "f5ba4fd54b8bd63df53312229650ab8e18277826e089a63834ac473a20b7c515",
+  "legacyReplayCheckpoints": [
+    {
+      "file": "dense-initial-0.json",
+      "sha256": "5cd680107ba5cc49900886c915e3a5686dccdd19d7f8bba770c0ffe5ef561c0a"
+    },
+    {
+      "file": "dense-initial-100.json",
+      "sha256": "88afa0ac09f541d8c144ade150ad856f3665c1fdb533a2f729fd8cb686b19687"
+    },
+    {
+      "file": "dense-initial-200.json",
+      "sha256": "ce3cc3ff85046dad335fdbaadf056076a4f26de1dcdc8754bd588cd2f56c69f8"
+    },
+    {
+      "file": "dense-initial-300.json",
+      "sha256": "ca8a1bdd09ba35f16bbbb8f6beebbef4b8c9e6db07882068427c2f20b0683f44"
+    },
+    {
+      "file": "dense-initial-400.json",
+      "sha256": "c2a43eb84b6668e0df7582d3977b3ddb59a8564100f64b1e9c6f088dfc070116"
+    },
+    {
+      "file": "dense-initial-500.json",
+      "sha256": "2a915ad9545d6327a6a0342a45d6d80a803393293f9a69ac41200b3ba981ab6f"
+    },
+    {
+      "file": "dense-initial-600.json",
+      "sha256": "3a4bfdce73bf0d725fdc1f993a666f55405a2763dfa7083458ec5e401faa993d"
+    },
+    {
+      "file": "dense-initial-700.json",
+      "sha256": "f26d38f903a85ea88dfb3a506aa373d92e597237012153416e08e5abb2731d5b"
+    },
+    {
+      "file": "dense-initial-800.json",
+      "sha256": "deac1d7f98fbc03e21478fe1b5799ba1dd7a90ba1e4ca140f22b3dad10404699"
+    },
+    {
+      "file": "dense-max-0.json",
+      "sha256": "c49a4917ee6439dd5631238d623b23d4d2c210724d8867c9db2197c24cce3da2"
+    },
+    {
+      "file": "dense-max-100.json",
+      "sha256": "116cfbfe7af3c4e90f1058cadfc3a44aef36f77f255d2dd5ed428202b3cc1884"
+    },
+    {
+      "file": "dense-max-200.json",
+      "sha256": "95353a1742c766d0d538eb2b0ee0730591318f97838d471bc0856fbd7db857a1"
+    },
+    {
+      "file": "dense-max-300.json",
+      "sha256": "a42e74190773f278e26fa313913854d08d0271771f3ccaba397cc66613830cda"
+    },
+    {
+      "file": "dense-max-400.json",
+      "sha256": "2de7bf888bd7333bfee2830d25a4b179c9a9c3e1fd4e14c640d73c2809b03823"
+    },
+    {
+      "file": "dense-max-500.json",
+      "sha256": "bb125085e42a09dc2a47ea4f49cf34f20bce6f2890abba3129efca444a45dc71"
+    },
+    {
+      "file": "dense-max-600.json",
+      "sha256": "4092367fb63dd9f0e08f4f0ce37f00ec51b4615d4576194aa8837036c59cf101"
+    },
+    {
+      "file": "dense-max-700.json",
+      "sha256": "73e1326febfc998bd20073c4ab1b482a563a9e11e0537973238e8d01cdfdca17"
+    },
+    {
+      "file": "dense-max-800.json",
+      "sha256": "2b73cc48f5030617b9d2ea99f7e11fcdc9117d4b37200eb6b46884c4dd9b9554"
+    },
+    {
+      "file": "generated-max-0.json",
+      "sha256": "69252348f770dbdfe5068d311b058728b1c1f274f576e31134f744635f1cc1ca"
+    },
+    {
+      "file": "generated-max-100.json",
+      "sha256": "52f62a3febce1dc9d732faa7b2f743e5e74724c2ad85cd0e1899b3ba31597804"
+    },
+    {
+      "file": "generated-max-200.json",
+      "sha256": "4d03e0388ba08fba30771db5bb74c8c1bfe23d4ac37bec0635f0b2c4aa59ebd6"
+    },
+    {
+      "file": "generated-max-300.json",
+      "sha256": "5717aa8bbc7cdf1a71a42ee1b7bb43a8027f46be49b250d5334e5aaab95e5cc5"
+    },
+    {
+      "file": "generated-max-400.json",
+      "sha256": "1ef0bf2c88a681a3696e14e467515e3d2f547421def16fd9dbdbd1ba25698eb0"
+    },
+    {
+      "file": "generated-max-500.json",
+      "sha256": "e6954902611c84f21379d618077da985609d767b1d33c74e51fa26c177ffefb6"
+    },
+    {
+      "file": "generated-max-600.json",
+      "sha256": "1e0dd00b1a7d6e042e3962c7f6131401eb2e461379e47a6bf3945963aa1ff23a"
+    },
+    {
+      "file": "generated-max-700.json",
+      "sha256": "53d8650394c7487f23b134201f58fef36792596b2d850e22ec20da5361a34224"
+    },
+    {
+      "file": "generated-max-800.json",
+      "sha256": "6189fc3ee0b875e82efcf5d7b85aec756f5f968b214da0386a2558b270f1de66"
+    }
+  ],
+  "pixelComparison": [
+    {
+      "view": 0,
+      "identical": true,
+      "changedBounds": null
+    },
+    {
+      "view": 1,
+      "identical": true,
+      "changedBounds": null
+    },
+    {
+      "view": 2,
+      "identical": true,
+      "changedBounds": null
+    }
+  ],
+  "renderCache": [
+    {
+      "build": "scalar",
+      "step": 0,
+      "start": {
+        "lifeLayoutBuilds": 1,
+        "lifeQueryChecks": 66,
+        "lifeVisibleProps": 1
+      },
+      "end": {
+        "lifeLayoutBuilds": 1,
+        "lifeQueryChecks": 136,
+        "lifeVisibleProps": 1
+      }
+    },
+    {
+      "build": "scalar",
+      "step": 1,
+      "start": {
+        "lifeLayoutBuilds": 1,
+        "lifeQueryChecks": 260,
+        "lifeVisibleProps": 1
+      },
+      "end": {
+        "lifeLayoutBuilds": 1,
+        "lifeQueryChecks": 332,
+        "lifeVisibleProps": 1
+      }
+    },
+    {
+      "build": "scalar",
+      "step": 2,
+      "start": {
+        "lifeLayoutBuilds": 1,
+        "lifeQueryChecks": 2181,
+        "lifeVisibleProps": 15
+      },
+      "end": {
+        "lifeLayoutBuilds": 1,
+        "lifeQueryChecks": 3531,
+        "lifeVisibleProps": 15
+      }
+    },
+    {
+      "build": "batched",
+      "step": 0,
+      "start": {
+        "lifeLayoutBuilds": 1,
+        "lifeViewportBuilds": 1,
+        "lifeQueryChecks": 1,
+        "lifeVisibleProps": 1
+      },
+      "end": {
+        "lifeLayoutBuilds": 1,
+        "lifeViewportBuilds": 1,
+        "lifeQueryChecks": 1,
+        "lifeVisibleProps": 1
+      }
+    },
+    {
+      "build": "batched",
+      "step": 1,
+      "start": {
+        "lifeLayoutBuilds": 1,
+        "lifeViewportBuilds": 3,
+        "lifeQueryChecks": 3,
+        "lifeVisibleProps": 1
+      },
+      "end": {
+        "lifeLayoutBuilds": 1,
+        "lifeViewportBuilds": 3,
+        "lifeQueryChecks": 3,
+        "lifeVisibleProps": 1
+      }
+    },
+    {
+      "build": "batched",
+      "step": 2,
+      "start": {
+        "lifeLayoutBuilds": 1,
+        "lifeViewportBuilds": 13,
+        "lifeQueryChecks": 139,
+        "lifeVisibleProps": 15
+      },
+      "end": {
+        "lifeLayoutBuilds": 1,
+        "lifeViewportBuilds": 13,
+        "lifeQueryChecks": 139,
+        "lifeVisibleProps": 15
+      }
+    }
+  ],
+  "browser": [
+    {
+      "mode": "Survival",
+      "all15Bodies": true,
+      "pureSurveys": 3,
+      "realCommissions": 4,
+      "placedNativeAssemblies": 4,
+      "roomUndoRedo": true,
+      "exactReload": true,
+      "pageErrors": []
+    },
+    {
+      "mode": "Creative",
+      "all15Bodies": true,
+      "pureSurveys": 3,
+      "realCommissions": 4,
+      "placedNativeAssemblies": 4,
+      "roomUndoRedo": true,
+      "exactReload": true,
+      "pageErrors": []
+    }
+  ],
+  "oldWorldBrowser": {
+    "passed": true,
+    "identitiesPreserved": 24,
+    "explicitOptIn": true,
+    "exactReload": true,
+    "layoutBuildsStable": 1,
+    "pageErrors": []
+  },
+  "performance": {
+    "environment": "isolated Chromium headless on shared Linux host, 1280x800 DPR1, release, 2s warmup + 10s sample, 4x simulation",
+    "runDefinitions": {
+      "perf-legacy": "pre-R9 control vs unbatched R9; identical legacy maximum-town input, journey absent",
+      "perf-legacy-reverse": "same reversed order",
+      "perf-props": "same unbatched R9 binary, presentation opt-out vs opt-in, identical resident identities, 54 residents",
+      "perf-props-reverse": "same reversed order",
+      "perf-cached": "unbatched vs cached R9, identical opt-in input, 15 visible props",
+      "perf-cached-reverse": "same reversed order"
+    },
+    "rows": [
+      {
+        "run": "perf-legacy",
+        "case": "dense-max",
+        "build": "control",
+        "speed": 4,
+        "startupReadyMs": 10222,
+        "view": null,
+        "metadata": {
+          "width": 120,
+          "height": 110,
+          "population": 628,
+          "speed": 4,
+          "clock": 200.00000000001123,
+          "towns": 1,
+          "introductionVisible": false,
+          "discoveryVisible": false,
+          "villages": 6,
+          "visitedVillages": 0
+        },
+        "valid": true,
+        "elapsedMs": 10153.10000000149,
+        "advancedSeconds": 20.300000000004616,
+        "frameMs": {
+          "count": 99,
+          "mean": 101.67979797979797,
+          "p50": 99.89999999999782,
+          "p95": 200,
+          "max": 266.7000000000007
+        },
+        "modelUs": {
+          "count": 135,
+          "mean": 25557.037037037036,
+          "p50": 24200,
+          "p95": 59900,
+          "max": 87700
+        },
+        "presentationUs": {
+          "count": 135,
+          "mean": 1051.111111111111,
+          "p50": 900,
+          "p95": 2200,
+          "max": 9200
+        },
+        "components": {
+          "hudWidgets": {
+            "calls": 33,
+            "totalUs": 91800,
+            "meanUs": 2781.818181818182,
+            "lifetimeMaxUs": 24400,
+            "lastUs": 4300
+          },
+          "flutterBuild": {
+            "calls": 101,
+            "totalUs": 5327800,
+            "meanUs": 52750.49504950495,
+            "lifetimeMaxUs": 356400,
+            "lastUs": 41400
+          },
+          "flutterRaster": {
+            "calls": 101,
+            "totalUs": 4012800,
+            "meanUs": 39730.69306930693,
+            "lifetimeMaxUs": 362500,
+            "lastUs": 29000
+          },
+          "flutterTotal": {
+            "calls": 101,
+            "totalUs": 9737500,
+            "meanUs": 96410.89108910892,
+            "lifetimeMaxUs": 440300,
+            "lastUs": 70800
+          },
+          "gamePaint": {
+            "calls": 102,
+            "totalUs": 393500,
+            "meanUs": 3857.843137254902,
+            "lifetimeMaxUs": 263300,
+            "lastUs": 1800
+          },
+          "speech": {
+            "calls": 135,
+            "totalUs": 35800,
+            "meanUs": 265.18518518518516,
+            "lifetimeMaxUs": 7700,
+            "lastUs": 300
+          },
+          "sceneBake": {
+            "calls": 0,
+            "totalUs": 0,
+            "meanUs": null,
+            "lifetimeMaxUs": 242700,
+            "lastUs": 242700
+          },
+          "metricsEncodeAndBridge": {
+            "calls": 30,
+            "totalUs": 11300,
+            "meanUs": 376.6666666666667,
+            "lifetimeMaxUs": 1800,
+            "lastUs": 700
+          },
+          "autosaveSubmit": {
+            "calls": 3,
+            "totalUs": 262300,
+            "meanUs": 87433.33333333333,
+            "lifetimeMaxUs": 150700,
+            "lastUs": 57100
+          }
+        },
+        "delta": {
+          "modelCalls": 135,
+          "worldRenders": 102,
+          "coveredRenders": 0,
+          "terrainViewBuilds": 0,
+          "terrainViewHits": 102,
+          "routeSearches": 69232,
+          "expansions": 426589,
+          "fieldsBuilt": 253,
+          "cacheHits": 68783,
+          "cacheEvictions": 0,
+          "planned": 560,
+          "discardedPlans": 0,
+          "hazardTicks": 0,
+          "activeModelUs": 3416500,
+          "backgroundModelUs": 0,
+          "tradeUs": 23400,
+          "regionalSchedulingUs": 1900
+        },
+        "saves": {
+          "count": 0
+        },
+        "longTasks": {
+          "count": 93,
+          "mean": 103.26881720430107,
+          "p50": 96,
+          "p95": 192,
+          "max": 276
+        },
+        "longTaskTotalMs": 9604,
+        "heapBytes": {
+          "start": 88441291,
+          "end": 145423240,
+          "min": 88441291,
+          "max": 145423240,
+          "decreases": 8
+        },
+        "cdpDelta": {
+          "TaskDuration": 10.240044999999999,
+          "ScriptDuration": 9.772203,
+          "LayoutDuration": 0.034016,
+          "RecalcStyleDuration": 0.014144,
+          "LayoutCount": 66,
+          "RecalcStyleCount": 66
+        },
+        "jsHeapUsedStart": 62846460,
+        "jsHeapUsedEnd": 92700716,
+        "cacheStart": null,
+        "cacheEnd": {},
+        "errors": []
+      },
+      {
+        "run": "perf-legacy",
+        "case": "dense-max",
+        "build": "candidate",
+        "speed": 4,
+        "startupReadyMs": 9106,
+        "view": null,
+        "metadata": {
+          "width": 120,
+          "height": 110,
+          "population": 628,
+          "speed": 4,
+          "clock": 200.00000000001123,
+          "towns": 1,
+          "introductionVisible": false,
+          "discoveryVisible": false,
+          "villages": 6,
+          "visitedVillages": 0
+        },
+        "valid": true,
+        "elapsedMs": 10050.900000002235,
+        "advancedSeconds": 36.60000000000832,
+        "frameMs": {
+          "count": 267,
+          "mean": 37.451310861423224,
+          "p50": 33.30000000000109,
+          "p95": 66.70000000000073,
+          "max": 166.6999999999989
+        },
+        "modelUs": {
+          "count": 306,
+          "mean": 8549.019607843138,
+          "p50": 6400,
+          "p95": 23000,
+          "max": 44800
+        },
+        "presentationUs": {
+          "count": 306,
+          "mean": 437.90849673202615,
+          "p50": 400,
+          "p95": 900,
+          "max": 2400
+        },
+        "components": {
+          "hudWidgets": {
+            "calls": 38,
+            "totalUs": 41700,
+            "meanUs": 1097.3684210526317,
+            "lifetimeMaxUs": 17700,
+            "lastUs": 900
+          },
+          "flutterBuild": {
+            "calls": 268,
+            "totalUs": 3978900,
+            "meanUs": 14846.641791044776,
+            "lifetimeMaxUs": 457300,
+            "lastUs": 3600
+          },
+          "flutterRaster": {
+            "calls": 268,
+            "totalUs": 5306900,
+            "meanUs": 19801.86567164179,
+            "lifetimeMaxUs": 271900,
+            "lastUs": 19900
+          },
+          "flutterTotal": {
+            "calls": 268,
+            "totalUs": 9516000,
+            "meanUs": 35507.46268656717,
+            "lifetimeMaxUs": 534700,
+            "lastUs": 23700
+          },
+          "gamePaint": {
+            "calls": 268,
+            "totalUs": 560800,
+            "meanUs": 2092.5373134328356,
+            "lifetimeMaxUs": 291300,
+            "lastUs": 3900
+          },
+          "speech": {
+            "calls": 306,
+            "totalUs": 34300,
+            "meanUs": 112.09150326797386,
+            "lifetimeMaxUs": 2100,
+            "lastUs": 200
+          },
+          "sceneBake": {
+            "calls": 0,
+            "totalUs": 0,
+            "meanUs": null,
+            "lifetimeMaxUs": 267100,
+            "lastUs": 267100
+          },
+          "metricsEncodeAndBridge": {
+            "calls": 36,
+            "totalUs": 6400,
+            "meanUs": 177.77777777777777,
+            "lifetimeMaxUs": 2000,
+            "lastUs": 200
+          },
+          "autosaveSubmit": {
+            "calls": 4,
+            "totalUs": 108300,
+            "meanUs": 27075,
+            "lifetimeMaxUs": 38400,
+            "lastUs": 22600
+          }
+        },
+        "delta": {
+          "modelCalls": 306,
+          "worldRenders": 268,
+          "coveredRenders": 0,
+          "terrainViewBuilds": 0,
+          "terrainViewHits": 268,
+          "routeSearches": 121286,
+          "expansions": 412587,
+          "fieldsBuilt": 251,
+          "cacheHits": 120583,
+          "cacheEvictions": 0,
+          "planned": 1117,
+          "discardedPlans": 0,
+          "hazardTicks": 0,
+          "activeModelUs": 2592600,
+          "backgroundModelUs": 0,
+          "tradeUs": 16100,
+          "regionalSchedulingUs": 900
+        },
+        "saves": {
+          "count": 0
+        },
+        "longTasks": {
+          "count": 44,
+          "mean": 69.02272727272727,
+          "p50": 63,
+          "p95": 91,
+          "max": 171
+        },
+        "longTaskTotalMs": 3037,
+        "heapBytes": {
+          "start": 86059796,
+          "end": 91288259,
+          "min": 86059796,
+          "max": 138661953,
+          "decreases": 9
+        },
+        "cdpDelta": {
+          "TaskDuration": 10.091008,
+          "ScriptDuration": 9.682462,
+          "LayoutDuration": 0.017038,
+          "RecalcStyleDuration": 0.006696,
+          "LayoutCount": 76,
+          "RecalcStyleCount": 76
+        },
+        "jsHeapUsedStart": 89022624,
+        "jsHeapUsedEnd": 71173948,
+        "cacheStart": null,
+        "cacheEnd": {
+          "lifeLayoutBuilds": 0,
+          "lifeQueryChecks": 0,
+          "lifeVisibleProps": 0
+        },
+        "errors": []
+      },
+      {
+        "run": "perf-legacy-reverse",
+        "case": "dense-max",
+        "build": "candidate",
+        "speed": 4,
+        "startupReadyMs": 4330,
+        "view": null,
+        "metadata": {
+          "width": 120,
+          "height": 110,
+          "population": 628,
+          "speed": 4,
+          "clock": 200.00000000001123,
+          "towns": 1,
+          "introductionVisible": false,
+          "discoveryVisible": false,
+          "villages": 6,
+          "visitedVillages": 0
+        },
+        "valid": true,
+        "elapsedMs": 10001.199999999255,
+        "advancedSeconds": 37.55000000000854,
+        "frameMs": {
+          "count": 321,
+          "mean": 31.151401869158885,
+          "p50": 33.29999999999927,
+          "p95": 66.69999999999891,
+          "max": 116.59999999999945
+        },
+        "modelUs": {
+          "count": 359,
+          "mean": 6248.799442896936,
+          "p50": 4300,
+          "p95": 19200,
+          "max": 38000
+        },
+        "presentationUs": {
+          "count": 359,
+          "mean": 406.0724233983287,
+          "p50": 399,
+          "p95": 700,
+          "max": 2401
+        },
+        "components": {
+          "hudWidgets": {
+            "calls": 41,
+            "totalUs": 38699,
+            "meanUs": 943.8780487804878,
+            "lifetimeMaxUs": 19400,
+            "lastUs": 699
+          },
+          "gamePaint": {
+            "calls": 318,
+            "totalUs": 597083,
+            "meanUs": 1877.619496855346,
+            "lifetimeMaxUs": 95300,
+            "lastUs": 1100
+          },
+          "flutterBuild": {
+            "calls": 314,
+            "totalUs": 3681812,
+            "meanUs": 11725.51592356688,
+            "lifetimeMaxUs": 100000,
+            "lastUs": 3800
+          },
+          "flutterRaster": {
+            "calls": 314,
+            "totalUs": 5420615,
+            "meanUs": 17263.105095541403,
+            "lifetimeMaxUs": 105399,
+            "lastUs": 16901
+          },
+          "flutterTotal": {
+            "calls": 314,
+            "totalUs": 9327618,
+            "meanUs": 29705.789808917198,
+            "lifetimeMaxUs": 198801,
+            "lastUs": 20800
+          },
+          "speech": {
+            "calls": 359,
+            "totalUs": 38776,
+            "meanUs": 108.01114206128133,
+            "lifetimeMaxUs": 2000,
+            "lastUs": 200
+          },
+          "sceneBake": {
+            "calls": 0,
+            "totalUs": 0,
+            "meanUs": null,
+            "lifetimeMaxUs": 84800,
+            "lastUs": 84800
+          },
+          "metricsEncodeAndBridge": {
+            "calls": 37,
+            "totalUs": 5603,
+            "meanUs": 151.43243243243242,
+            "lifetimeMaxUs": 400,
+            "lastUs": 201
+          },
+          "autosaveSubmit": {
+            "calls": 4,
+            "totalUs": 149200,
+            "meanUs": 37300,
+            "lifetimeMaxUs": 55300,
+            "lastUs": 33200
+          }
+        },
+        "delta": {
+          "modelCalls": 359,
+          "worldRenders": 318,
+          "coveredRenders": 0,
+          "terrainViewBuilds": 0,
+          "terrainViewHits": 318,
+          "routeSearches": 116368,
+          "expansions": 322725,
+          "fieldsBuilt": 200,
+          "cacheHits": 115648,
+          "cacheEvictions": 0,
+          "planned": 1219,
+          "discardedPlans": 0,
+          "hazardTicks": 0,
+          "activeModelUs": 2225305,
+          "backgroundModelUs": 0,
+          "tradeUs": 13007,
+          "regionalSchedulingUs": 901
+        },
+        "saves": {
+          "count": 0
+        },
+        "longTasks": {
+          "count": 32,
+          "mean": 65.25,
+          "p50": 63,
+          "p95": 96,
+          "max": 104
+        },
+        "longTaskTotalMs": 2088,
+        "heapBytes": {
+          "start": 93012901,
+          "end": 93433017,
+          "min": 76581527,
+          "max": 154645918,
+          "decreases": 10
+        },
+        "cdpDelta": {
+          "TaskDuration": 10.047118000000001,
+          "ScriptDuration": 9.582752999999999,
+          "LayoutDuration": 0.017015,
+          "RecalcStyleDuration": 0.008497,
+          "LayoutCount": 82,
+          "RecalcStyleCount": 82
+        },
+        "jsHeapUsedStart": 64316384,
+        "jsHeapUsedEnd": 71433004,
+        "cacheStart": null,
+        "cacheEnd": {
+          "lifeLayoutBuilds": 0,
+          "lifeQueryChecks": 0,
+          "lifeVisibleProps": 0
+        },
+        "errors": []
+      },
+      {
+        "run": "perf-legacy-reverse",
+        "case": "dense-max",
+        "build": "control",
+        "speed": 4,
+        "startupReadyMs": 4750,
+        "view": null,
+        "metadata": {
+          "width": 120,
+          "height": 110,
+          "population": 628,
+          "speed": 4,
+          "clock": 200.00000000001123,
+          "towns": 1,
+          "introductionVisible": false,
+          "discoveryVisible": false,
+          "villages": 6,
+          "visitedVillages": 0
+        },
+        "valid": true,
+        "elapsedMs": 10031.79999999702,
+        "advancedSeconds": 37.050000000008424,
+        "frameMs": {
+          "count": 342,
+          "mean": 29.238596491228083,
+          "p50": 33.29999999999927,
+          "p95": 50,
+          "max": 383.3000000000011
+        },
+        "modelUs": {
+          "count": 378,
+          "mean": 5774.328042328042,
+          "p50": 4099,
+          "p95": 15101,
+          "max": 177300
+        },
+        "presentationUs": {
+          "count": 378,
+          "mean": 398.8809523809524,
+          "p50": 301,
+          "p95": 700,
+          "max": 5700
+        },
+        "components": {
+          "hudWidgets": {
+            "calls": 39,
+            "totalUs": 45297,
+            "meanUs": 1161.4615384615386,
+            "lifetimeMaxUs": 9401,
+            "lastUs": 800
+          },
+          "flutterBuild": {
+            "calls": 338,
+            "totalUs": 3657602,
+            "meanUs": 10821.307692307691,
+            "lifetimeMaxUs": 273000,
+            "lastUs": 18000
+          },
+          "flutterRaster": {
+            "calls": 338,
+            "totalUs": 5589001,
+            "meanUs": 16535.505917159764,
+            "lifetimeMaxUs": 150901,
+            "lastUs": 19400
+          },
+          "flutterTotal": {
+            "calls": 338,
+            "totalUs": 9466393,
+            "meanUs": 28007.079881656806,
+            "lifetimeMaxUs": 345600,
+            "lastUs": 41301
+          },
+          "gamePaint": {
+            "calls": 339,
+            "totalUs": 572097,
+            "meanUs": 1687.6017699115043,
+            "lifetimeMaxUs": 132599,
+            "lastUs": 1200
+          },
+          "speech": {
+            "calls": 378,
+            "totalUs": 36463,
+            "meanUs": 96.46296296296296,
+            "lifetimeMaxUs": 1800,
+            "lastUs": 200
+          },
+          "sceneBake": {
+            "calls": 0,
+            "totalUs": 0,
+            "meanUs": null,
+            "lifetimeMaxUs": 123399,
+            "lastUs": 123399
+          },
+          "metricsEncodeAndBridge": {
+            "calls": 36,
+            "totalUs": 5902,
+            "meanUs": 163.94444444444446,
+            "lifetimeMaxUs": 601,
+            "lastUs": 101
+          },
+          "autosaveSubmit": {
+            "calls": 4,
+            "totalUs": 132099,
+            "meanUs": 33024.75,
+            "lifetimeMaxUs": 47500,
+            "lastUs": 27800
+          }
+        },
+        "delta": {
+          "modelCalls": 378,
+          "worldRenders": 339,
+          "coveredRenders": 0,
+          "terrainViewBuilds": 0,
+          "terrainViewHits": 339,
+          "routeSearches": 116134,
+          "expansions": 322725,
+          "fieldsBuilt": 200,
+          "cacheHits": 115425,
+          "cacheEvictions": 0,
+          "planned": 1203,
+          "discardedPlans": 0,
+          "hazardTicks": 0,
+          "activeModelUs": 2167105,
+          "backgroundModelUs": 0,
+          "tradeUs": 11191,
+          "regionalSchedulingUs": 1007
+        },
+        "saves": {
+          "count": 0
+        },
+        "longTasks": {
+          "count": 15,
+          "mean": 94.73333333333333,
+          "p50": 68,
+          "p95": 350,
+          "max": 350
+        },
+        "longTaskTotalMs": 1421,
+        "heapBytes": {
+          "start": 100625239,
+          "end": 101911760,
+          "min": 82219310,
+          "max": 152813072,
+          "decreases": 10
+        },
+        "cdpDelta": {
+          "TaskDuration": 10.049263,
+          "ScriptDuration": 9.586395999999999,
+          "LayoutDuration": 0.015867,
+          "RecalcStyleDuration": 0.005993,
+          "LayoutCount": 78,
+          "RecalcStyleCount": 78
+        },
+        "jsHeapUsedStart": 74091732,
+        "jsHeapUsedEnd": 78839432,
+        "cacheStart": null,
+        "cacheEnd": {},
+        "errors": []
+      },
+      {
+        "run": "perf-props",
+        "case": "props",
+        "build": "control",
+        "speed": 4,
+        "startupReadyMs": 3473,
+        "view": {
+          "zoom": 2,
+          "panRightSteps": 10
+        },
+        "metadata": {
+          "width": 56,
+          "height": 30,
+          "population": 54,
+          "speed": 4,
+          "clock": 372.3500000000504,
+          "towns": 1,
+          "introductionVisible": false,
+          "discoveryVisible": false,
+          "villages": 1,
+          "visitedVillages": 0
+        },
+        "valid": true,
+        "elapsedMs": 10017.599999997765,
+        "advancedSeconds": 39.75000000000904,
+        "frameMs": {
+          "count": 565,
+          "mean": 17.698407079646014,
+          "p50": 16.69999999999891,
+          "p95": 33.29999999999927,
+          "max": 33.400000000001455
+        },
+        "modelUs": {
+          "count": 604,
+          "mean": 421.5546357615894,
+          "p50": 400,
+          "p95": 900,
+          "max": 1700
+        },
+        "presentationUs": {
+          "count": 604,
+          "mean": 159.57119205298014,
+          "p50": 199,
+          "p95": 300,
+          "max": 400
+        },
+        "components": {
+          "hudWidgets": {
+            "calls": 41,
+            "totalUs": 8407,
+            "meanUs": 205.0487804878049,
+            "lifetimeMaxUs": 4200,
+            "lastUs": 301
+          },
+          "flutterBuild": {
+            "calls": 557,
+            "totalUs": 1776709,
+            "meanUs": 3189.7827648114903,
+            "lifetimeMaxUs": 108300,
+            "lastUs": 2200
+          },
+          "flutterRaster": {
+            "calls": 557,
+            "totalUs": 7119311,
+            "meanUs": 12781.527827648115,
+            "lifetimeMaxUs": 170200,
+            "lastUs": 12500
+          },
+          "flutterTotal": {
+            "calls": 557,
+            "totalUs": 9266203,
+            "meanUs": 16635.912028725314,
+            "lifetimeMaxUs": 279400,
+            "lastUs": 15100
+          },
+          "gamePaint": {
+            "calls": 563,
+            "totalUs": 866078,
+            "meanUs": 1538.3268206039077,
+            "lifetimeMaxUs": 103101,
+            "lastUs": 1301
+          },
+          "speech": {
+            "calls": 604,
+            "totalUs": 34196,
+            "meanUs": 56.615894039735096,
+            "lifetimeMaxUs": 1800,
+            "lastUs": 0
+          },
+          "sceneBake": {
+            "calls": 0,
+            "totalUs": 0,
+            "meanUs": null,
+            "lifetimeMaxUs": 94901,
+            "lastUs": 10500
+          },
+          "metricsEncodeAndBridge": {
+            "calls": 38,
+            "totalUs": 5896,
+            "meanUs": 155.1578947368421,
+            "lifetimeMaxUs": 300,
+            "lastUs": 200
+          },
+          "autosaveSubmit": {
+            "calls": 3,
+            "totalUs": 7800,
+            "meanUs": 2600,
+            "lifetimeMaxUs": 5600,
+            "lastUs": 2700
+          }
+        },
+        "delta": {
+          "modelCalls": 604,
+          "worldRenders": 563,
+          "coveredRenders": 0,
+          "terrainViewBuilds": 0,
+          "terrainViewHits": 563,
+          "routeSearches": 5926,
+          "expansions": 724,
+          "fieldsBuilt": 14,
+          "cacheHits": 5302,
+          "cacheEvictions": 0,
+          "planned": 645,
+          "discardedPlans": 0,
+          "hazardTicks": 0,
+          "activeModelUs": 241611,
+          "backgroundModelUs": 0,
+          "tradeUs": 8104,
+          "regionalSchedulingUs": 1298
+        },
+        "saves": {
+          "count": 0
+        },
+        "longTasks": {
+          "count": 0
+        },
+        "longTaskTotalMs": 0,
+        "heapBytes": {
+          "start": 89781393,
+          "end": 102344543,
+          "min": 67952921,
+          "max": 111902211,
+          "decreases": 7
+        },
+        "cdpDelta": {
+          "TaskDuration": 10.002006,
+          "ScriptDuration": 9.462993,
+          "LayoutDuration": 0.013815,
+          "RecalcStyleDuration": 0.005327,
+          "LayoutCount": 82,
+          "RecalcStyleCount": 82
+        },
+        "jsHeapUsedStart": 78726548,
+        "jsHeapUsedEnd": 94074616,
+        "cacheStart": null,
+        "cacheEnd": {
+          "lifeLayoutBuilds": 0,
+          "lifeQueryChecks": 0,
+          "lifeVisibleProps": 0
+        },
+        "errors": []
+      },
+      {
+        "run": "perf-props",
+        "case": "props",
+        "build": "candidate",
+        "speed": 4,
+        "startupReadyMs": 3421,
+        "view": {
+          "zoom": 2,
+          "panRightSteps": 10
+        },
+        "metadata": {
+          "width": 56,
+          "height": 30,
+          "population": 54,
+          "speed": 4,
+          "clock": 369.2500000000497,
+          "towns": 1,
+          "introductionVisible": false,
+          "discoveryVisible": false,
+          "villages": 1,
+          "visitedVillages": 0
+        },
+        "valid": true,
+        "elapsedMs": 10012.60000000149,
+        "advancedSeconds": 35.50000000000807,
+        "frameMs": {
+          "count": 239,
+          "mean": 41.76987447698745,
+          "p50": 33.399999999999636,
+          "p95": 83.30000000000109,
+          "max": 150
+        },
+        "modelUs": {
+          "count": 282,
+          "mean": 1570.5673758865248,
+          "p50": 1300,
+          "p95": 4300,
+          "max": 11100
+        },
+        "presentationUs": {
+          "count": 282,
+          "mean": 317.02127659574467,
+          "p50": 300,
+          "p95": 500,
+          "max": 5000
+        },
+        "components": {
+          "hudWidgets": {
+            "calls": 42,
+            "totalUs": 17500,
+            "meanUs": 416.6666666666667,
+            "lifetimeMaxUs": 6400,
+            "lastUs": 200
+          },
+          "gamePaint": {
+            "calls": 240,
+            "totalUs": 1006400,
+            "meanUs": 4193.333333333333,
+            "lifetimeMaxUs": 112200,
+            "lastUs": 3100
+          },
+          "flutterBuild": {
+            "calls": 239,
+            "totalUs": 2428100,
+            "meanUs": 10159.414225941422,
+            "lifetimeMaxUs": 117800,
+            "lastUs": 6800
+          },
+          "flutterRaster": {
+            "calls": 239,
+            "totalUs": 6689500,
+            "meanUs": 27989.539748953976,
+            "lifetimeMaxUs": 163000,
+            "lastUs": 19500
+          },
+          "flutterTotal": {
+            "calls": 239,
+            "totalUs": 9613400,
+            "meanUs": 40223.430962343096,
+            "lifetimeMaxUs": 281800,
+            "lastUs": 26900
+          },
+          "speech": {
+            "calls": 282,
+            "totalUs": 32300,
+            "meanUs": 114.53900709219859,
+            "lifetimeMaxUs": 2700,
+            "lastUs": 100
+          },
+          "sceneBake": {
+            "calls": 0,
+            "totalUs": 0,
+            "meanUs": null,
+            "lifetimeMaxUs": 102800,
+            "lastUs": 26800
+          },
+          "metricsEncodeAndBridge": {
+            "calls": 38,
+            "totalUs": 10200,
+            "meanUs": 268.42105263157896,
+            "lifetimeMaxUs": 1300,
+            "lastUs": 200
+          },
+          "autosaveSubmit": {
+            "calls": 4,
+            "totalUs": 15900,
+            "meanUs": 3975,
+            "lifetimeMaxUs": 15900,
+            "lastUs": 3400
+          }
+        },
+        "delta": {
+          "modelCalls": 282,
+          "worldRenders": 240,
+          "coveredRenders": 0,
+          "terrainViewBuilds": 0,
+          "terrainViewHits": 240,
+          "routeSearches": 5408,
+          "expansions": 582,
+          "fieldsBuilt": 12,
+          "cacheHits": 4850,
+          "cacheEvictions": 0,
+          "planned": 581,
+          "discardedPlans": 0,
+          "hazardTicks": 0,
+          "activeModelUs": 427200,
+          "backgroundModelUs": 0,
+          "tradeUs": 9300,
+          "regionalSchedulingUs": 1600
+        },
+        "saves": {
+          "count": 0
+        },
+        "longTasks": {
+          "count": 59,
+          "mean": 69.16949152542372,
+          "p50": 63,
+          "p95": 108,
+          "max": 143
+        },
+        "longTaskTotalMs": 4081,
+        "heapBytes": {
+          "start": 76690955,
+          "end": 92222685,
+          "min": 72317859,
+          "max": 102394745,
+          "decreases": 11
+        },
+        "cdpDelta": {
+          "TaskDuration": 10.10161,
+          "ScriptDuration": 9.620261,
+          "LayoutDuration": 0.02943,
+          "RecalcStyleDuration": 0.007505,
+          "LayoutCount": 84,
+          "RecalcStyleCount": 84
+        },
+        "jsHeapUsedStart": 65677724,
+        "jsHeapUsedEnd": 85001388,
+        "cacheStart": null,
+        "cacheEnd": {
+          "lifeLayoutBuilds": 1,
+          "lifeQueryChecks": 4613,
+          "lifeVisibleProps": 15
+        },
+        "errors": []
+      },
+      {
+        "run": "perf-props-reverse",
+        "case": "props",
+        "build": "candidate",
+        "speed": 4,
+        "startupReadyMs": 3522,
+        "view": {
+          "zoom": 2,
+          "panRightSteps": 10
+        },
+        "metadata": {
+          "width": 56,
+          "height": 30,
+          "population": 54,
+          "speed": 4,
+          "clock": 372.0000000000503,
+          "towns": 1,
+          "introductionVisible": false,
+          "discoveryVisible": false,
+          "villages": 1,
+          "visitedVillages": 0
+        },
+        "valid": true,
+        "elapsedMs": 10005.400000002235,
+        "advancedSeconds": 40.55000000000922,
+        "frameMs": {
+          "count": 433,
+          "mean": 23.055196304849904,
+          "p50": 16.700000000000728,
+          "p95": 33.400000000001455,
+          "max": 66.70000000000073
+        },
+        "modelUs": {
+          "count": 477,
+          "mean": 685.1740041928721,
+          "p50": 500,
+          "p95": 1899,
+          "max": 4900
+        },
+        "presentationUs": {
+          "count": 477,
+          "mean": 206.12788259958072,
+          "p50": 200,
+          "p95": 400,
+          "max": 2399
+        },
+        "components": {
+          "hudWidgets": {
+            "calls": 41,
+            "totalUs": 11508,
+            "meanUs": 280.6829268292683,
+            "lifetimeMaxUs": 3800,
+            "lastUs": 300
+          },
+          "flutterBuild": {
+            "calls": 437,
+            "totalUs": 2144713,
+            "meanUs": 4907.810068649886,
+            "lifetimeMaxUs": 101500,
+            "lastUs": 3200
+          },
+          "flutterRaster": {
+            "calls": 437,
+            "totalUs": 7057283,
+            "meanUs": 16149.389016018307,
+            "lifetimeMaxUs": 149500,
+            "lastUs": 12100
+          },
+          "flutterTotal": {
+            "calls": 437,
+            "totalUs": 9622096,
+            "meanUs": 22018.526315789473,
+            "lifetimeMaxUs": 252000,
+            "lastUs": 15800
+          },
+          "gamePaint": {
+            "calls": 436,
+            "totalUs": 1005111,
+            "meanUs": 2305.3004587155965,
+            "lifetimeMaxUs": 96000,
+            "lastUs": 1700
+          },
+          "speech": {
+            "calls": 477,
+            "totalUs": 33212,
+            "meanUs": 69.62683438155136,
+            "lifetimeMaxUs": 1800,
+            "lastUs": 0
+          },
+          "sceneBake": {
+            "calls": 0,
+            "totalUs": 0,
+            "meanUs": null,
+            "lifetimeMaxUs": 87099,
+            "lastUs": 10300
+          },
+          "metricsEncodeAndBridge": {
+            "calls": 39,
+            "totalUs": 8092,
+            "meanUs": 207.48717948717947,
+            "lifetimeMaxUs": 801,
+            "lastUs": 300
+          },
+          "autosaveSubmit": {
+            "calls": 3,
+            "totalUs": 12700,
+            "meanUs": 4233.333333333333,
+            "lifetimeMaxUs": 6200,
+            "lastUs": 3500
+          }
+        },
+        "delta": {
+          "modelCalls": 477,
+          "worldRenders": 436,
+          "coveredRenders": 0,
+          "terrainViewBuilds": 0,
+          "terrainViewHits": 436,
+          "routeSearches": 6083,
+          "expansions": 724,
+          "fieldsBuilt": 14,
+          "cacheHits": 5447,
+          "cacheEvictions": 0,
+          "planned": 658,
+          "discardedPlans": 0,
+          "hazardTicks": 0,
+          "activeModelUs": 312020,
+          "backgroundModelUs": 0,
+          "tradeUs": 7498,
+          "regionalSchedulingUs": 1703
+        },
+        "saves": {
+          "count": 0
+        },
+        "longTasks": {
+          "count": 3,
+          "mean": 60.666666666666664,
+          "p50": 59,
+          "p95": 70,
+          "max": 70
+        },
+        "longTaskTotalMs": 182,
+        "heapBytes": {
+          "start": 77375813,
+          "end": 98288407,
+          "min": 68137697,
+          "max": 107506871,
+          "decreases": 13
+        },
+        "cdpDelta": {
+          "TaskDuration": 10.035026,
+          "ScriptDuration": 9.504493,
+          "LayoutDuration": 0.017172,
+          "RecalcStyleDuration": 0.006354,
+          "LayoutCount": 82,
+          "RecalcStyleCount": 82
+        },
+        "jsHeapUsedStart": 66470392,
+        "jsHeapUsedEnd": 90486132,
+        "cacheStart": null,
+        "cacheEnd": {
+          "lifeLayoutBuilds": 1,
+          "lifeQueryChecks": 8408,
+          "lifeVisibleProps": 15
+        },
+        "errors": []
+      },
+      {
+        "run": "perf-props-reverse",
+        "case": "props",
+        "build": "control",
+        "speed": 4,
+        "startupReadyMs": 4057,
+        "view": {
+          "zoom": 2,
+          "panRightSteps": 10
+        },
+        "metadata": {
+          "width": 56,
+          "height": 30,
+          "population": 54,
+          "speed": 4,
+          "clock": 371.4500000000502,
+          "towns": 1,
+          "introductionVisible": false,
+          "discoveryVisible": false,
+          "villages": 1,
+          "visitedVillages": 0
+        },
+        "valid": true,
+        "elapsedMs": 10014.10000000149,
+        "advancedSeconds": 38.65000000000879,
+        "frameMs": {
+          "count": 348,
+          "mean": 28.734482758620697,
+          "p50": 33.29999999999927,
+          "p95": 50,
+          "max": 133.39999999999964
+        },
+        "modelUs": {
+          "count": 387,
+          "mean": 946.0051679586563,
+          "p50": 600,
+          "p95": 2900,
+          "max": 7201
+        },
+        "presentationUs": {
+          "count": 387,
+          "mean": 244.22997416020672,
+          "p50": 200,
+          "p95": 401,
+          "max": 3200
+        },
+        "components": {
+          "hudWidgets": {
+            "calls": 41,
+            "totalUs": 13205,
+            "meanUs": 322.0731707317073,
+            "lifetimeMaxUs": 4301,
+            "lastUs": 200
+          },
+          "flutterBuild": {
+            "calls": 347,
+            "totalUs": 2281096,
+            "meanUs": 6573.763688760807,
+            "lifetimeMaxUs": 187200,
+            "lastUs": 2300
+          },
+          "flutterRaster": {
+            "calls": 347,
+            "totalUs": 6845189,
+            "meanUs": 19726.769452449567,
+            "lifetimeMaxUs": 212300,
+            "lastUs": 14601
+          },
+          "flutterTotal": {
+            "calls": 347,
+            "totalUs": 9577696,
+            "meanUs": 27601.42939481268,
+            "lifetimeMaxUs": 400700,
+            "lastUs": 17300
+          },
+          "gamePaint": {
+            "calls": 346,
+            "totalUs": 1002491,
+            "meanUs": 2897.372832369942,
+            "lifetimeMaxUs": 176100,
+            "lastUs": 1500
+          },
+          "speech": {
+            "calls": 387,
+            "totalUs": 34703,
+            "meanUs": 89.671834625323,
+            "lifetimeMaxUs": 4399,
+            "lastUs": 0
+          },
+          "sceneBake": {
+            "calls": 0,
+            "totalUs": 0,
+            "meanUs": null,
+            "lifetimeMaxUs": 159101,
+            "lastUs": 14500
+          },
+          "metricsEncodeAndBridge": {
+            "calls": 38,
+            "totalUs": 9799,
+            "meanUs": 257.86842105263156,
+            "lifetimeMaxUs": 2300,
+            "lastUs": 100
+          },
+          "autosaveSubmit": {
+            "calls": 3,
+            "totalUs": 13602,
+            "meanUs": 4534,
+            "lifetimeMaxUs": 6400,
+            "lastUs": 4901
+          }
+        },
+        "delta": {
+          "modelCalls": 387,
+          "worldRenders": 346,
+          "coveredRenders": 0,
+          "terrainViewBuilds": 0,
+          "terrainViewHits": 346,
+          "routeSearches": 5297,
+          "expansions": 494,
+          "fieldsBuilt": 10,
+          "cacheHits": 4703,
+          "cacheEvictions": 0,
+          "planned": 628,
+          "discardedPlans": 0,
+          "hazardTicks": 0,
+          "activeModelUs": 351993,
+          "backgroundModelUs": 0,
+          "tradeUs": 7201,
+          "regionalSchedulingUs": 2703
+        },
+        "saves": {
+          "count": 0
+        },
+        "longTasks": {
+          "count": 21,
+          "mean": 68.04761904761905,
+          "p50": 63,
+          "p95": 112,
+          "max": 130
+        },
+        "longTaskTotalMs": 1429,
+        "heapBytes": {
+          "start": 91960588,
+          "end": 93857062,
+          "min": 70105216,
+          "max": 106273398,
+          "decreases": 14
+        },
+        "cdpDelta": {
+          "TaskDuration": 10.054808999999999,
+          "ScriptDuration": 9.577782,
+          "LayoutDuration": 0.018567,
+          "RecalcStyleDuration": 0.006777,
+          "LayoutCount": 82,
+          "RecalcStyleCount": 82
+        },
+        "jsHeapUsedStart": 80731736,
+        "jsHeapUsedEnd": 86041688,
+        "cacheStart": null,
+        "cacheEnd": {
+          "lifeLayoutBuilds": 0,
+          "lifeQueryChecks": 0,
+          "lifeVisibleProps": 0
+        },
+        "errors": []
+      },
+      {
+        "run": "perf-cached",
+        "case": "props",
+        "build": "control",
+        "speed": 4,
+        "startupReadyMs": 3275,
+        "view": {
+          "zoom": 2,
+          "panRightSteps": 10
+        },
+        "metadata": {
+          "width": 56,
+          "height": 30,
+          "population": 54,
+          "speed": 4,
+          "clock": 371.8500000000503,
+          "towns": 1,
+          "introductionVisible": false,
+          "discoveryVisible": false,
+          "villages": 1,
+          "visitedVillages": 0
+        },
+        "valid": true,
+        "elapsedMs": 10000.599999997765,
+        "advancedSeconds": 39.70000000000903,
+        "frameMs": {
+          "count": 559,
+          "mean": 17.858497316636846,
+          "p50": 16.69999999999891,
+          "p95": 33.29999999999927,
+          "max": 50
+        },
+        "modelUs": {
+          "count": 595,
+          "mean": 383.85378151260505,
+          "p50": 301,
+          "p95": 799,
+          "max": 3200
+        },
+        "presentationUs": {
+          "count": 595,
+          "mean": 148.87394957983193,
+          "p50": 101,
+          "p95": 299,
+          "max": 500
+        },
+        "components": {
+          "hudWidgets": {
+            "calls": 41,
+            "totalUs": 7200,
+            "meanUs": 175.609756097561,
+            "lifetimeMaxUs": 3101,
+            "lastUs": 99
+          },
+          "flutterBuild": {
+            "calls": 554,
+            "totalUs": 1673502,
+            "meanUs": 3020.7617328519855,
+            "lifetimeMaxUs": 98600,
+            "lastUs": 2101
+          },
+          "flutterRaster": {
+            "calls": 554,
+            "totalUs": 7214081,
+            "meanUs": 13021.806859205777,
+            "lifetimeMaxUs": 173601,
+            "lastUs": 11700
+          },
+          "flutterTotal": {
+            "calls": 554,
+            "totalUs": 9228790,
+            "meanUs": 16658.46570397112,
+            "lifetimeMaxUs": 273000,
+            "lastUs": 14101
+          },
+          "gamePaint": {
+            "calls": 554,
+            "totalUs": 830206,
+            "meanUs": 1498.5667870036102,
+            "lifetimeMaxUs": 93601,
+            "lastUs": 1100
+          },
+          "speech": {
+            "calls": 595,
+            "totalUs": 28898,
+            "meanUs": 48.568067226890754,
+            "lifetimeMaxUs": 1599,
+            "lastUs": 99
+          },
+          "sceneBake": {
+            "calls": 0,
+            "totalUs": 0,
+            "meanUs": null,
+            "lifetimeMaxUs": 84500,
+            "lastUs": 9500
+          },
+          "metricsEncodeAndBridge": {
+            "calls": 38,
+            "totalUs": 5104,
+            "meanUs": 134.31578947368422,
+            "lifetimeMaxUs": 399,
+            "lastUs": 100
+          },
+          "autosaveSubmit": {
+            "calls": 3,
+            "totalUs": 6400,
+            "meanUs": 2133.3333333333335,
+            "lifetimeMaxUs": 5101,
+            "lastUs": 2301
+          }
+        },
+        "delta": {
+          "modelCalls": 595,
+          "worldRenders": 554,
+          "coveredRenders": 0,
+          "terrainViewBuilds": 0,
+          "terrainViewHits": 554,
+          "routeSearches": 5544,
+          "expansions": 582,
+          "fieldsBuilt": 12,
+          "cacheHits": 4930,
+          "cacheEvictions": 0,
+          "planned": 645,
+          "discardedPlans": 0,
+          "hazardTicks": 0,
+          "activeModelUs": 217185,
+          "backgroundModelUs": 0,
+          "tradeUs": 6006,
+          "regionalSchedulingUs": 1397
+        },
+        "saves": {
+          "count": 0
+        },
+        "longTasks": {
+          "count": 0
+        },
+        "longTaskTotalMs": 0,
+        "heapBytes": {
+          "start": 70753291,
+          "end": 91353385,
+          "min": 70753291,
+          "max": 103910213,
+          "decreases": 4
+        },
+        "cdpDelta": {
+          "TaskDuration": 9.825398999999999,
+          "ScriptDuration": 9.335669,
+          "LayoutDuration": 0.012185,
+          "RecalcStyleDuration": 0.004655,
+          "LayoutCount": 80,
+          "RecalcStyleCount": 80
+        },
+        "jsHeapUsedStart": 60064876,
+        "jsHeapUsedEnd": 83291396,
+        "cacheStart": {
+          "lifeLayoutBuilds": 1,
+          "lifeQueryChecks": 1417,
+          "lifeVisibleProps": 15
+        },
+        "cacheEnd": {
+          "lifeLayoutBuilds": 1,
+          "lifeQueryChecks": 9727,
+          "lifeVisibleProps": 15
+        },
+        "errors": []
+      },
+      {
+        "run": "perf-cached",
+        "case": "props",
+        "build": "candidate",
+        "speed": 4,
+        "startupReadyMs": 3162,
+        "view": {
+          "zoom": 2,
+          "panRightSteps": 10
+        },
+        "metadata": {
+          "width": 56,
+          "height": 30,
+          "population": 54,
+          "speed": 4,
+          "clock": 372.25000000005036,
+          "towns": 1,
+          "introductionVisible": false,
+          "discoveryVisible": false,
+          "villages": 1,
+          "visitedVillages": 0
+        },
+        "valid": true,
+        "elapsedMs": 10014,
+        "advancedSeconds": 40.750000000009265,
+        "frameMs": {
+          "count": 552,
+          "mean": 18.11521739130433,
+          "p50": 16.69999999999891,
+          "p95": 33.30000000000018,
+          "max": 50
+        },
+        "modelUs": {
+          "count": 605,
+          "mean": 401.88429752066116,
+          "p50": 399,
+          "p95": 801,
+          "max": 2600
+        },
+        "presentationUs": {
+          "count": 605,
+          "mean": 153.03636363636363,
+          "p50": 101,
+          "p95": 300,
+          "max": 401
+        },
+        "components": {
+          "hudWidgets": {
+            "calls": 42,
+            "totalUs": 8000,
+            "meanUs": 190.47619047619048,
+            "lifetimeMaxUs": 3200,
+            "lastUs": 199
+          },
+          "flutterBuild": {
+            "calls": 567,
+            "totalUs": 1727120,
+            "meanUs": 3046.067019400353,
+            "lifetimeMaxUs": 96800,
+            "lastUs": 2200
+          },
+          "flutterRaster": {
+            "calls": 567,
+            "totalUs": 7542703,
+            "meanUs": 13302.827160493827,
+            "lifetimeMaxUs": 159800,
+            "lastUs": 14300
+          },
+          "flutterTotal": {
+            "calls": 567,
+            "totalUs": 9617724,
+            "meanUs": 16962.47619047619,
+            "lifetimeMaxUs": 257300,
+            "lastUs": 17000
+          },
+          "gamePaint": {
+            "calls": 563,
+            "totalUs": 847998,
+            "meanUs": 1506.2131438721137,
+            "lifetimeMaxUs": 91500,
+            "lastUs": 1200
+          },
+          "speech": {
+            "calls": 605,
+            "totalUs": 33595,
+            "meanUs": 55.52892561983471,
+            "lifetimeMaxUs": 2000,
+            "lastUs": 100
+          },
+          "sceneBake": {
+            "calls": 0,
+            "totalUs": 0,
+            "meanUs": null,
+            "lifetimeMaxUs": 82500,
+            "lastUs": 9000
+          },
+          "metricsEncodeAndBridge": {
+            "calls": 39,
+            "totalUs": 5498,
+            "meanUs": 140.97435897435898,
+            "lifetimeMaxUs": 399,
+            "lastUs": 99
+          },
+          "autosaveSubmit": {
+            "calls": 3,
+            "totalUs": 7001,
+            "meanUs": 2333.6666666666665,
+            "lifetimeMaxUs": 5000,
+            "lastUs": 2200
+          }
+        },
+        "delta": {
+          "modelCalls": 605,
+          "worldRenders": 563,
+          "coveredRenders": 0,
+          "terrainViewBuilds": 0,
+          "terrainViewHits": 563,
+          "routeSearches": 5985,
+          "expansions": 724,
+          "fieldsBuilt": 14,
+          "cacheHits": 5347,
+          "cacheEvictions": 0,
+          "planned": 660,
+          "discardedPlans": 0,
+          "hazardTicks": 0,
+          "activeModelUs": 232333,
+          "backgroundModelUs": 0,
+          "tradeUs": 6105,
+          "regionalSchedulingUs": 1402
+        },
+        "saves": {
+          "count": 0
+        },
+        "longTasks": {
+          "count": 0
+        },
+        "longTaskTotalMs": 0,
+        "heapBytes": {
+          "start": 81322180,
+          "end": 101216458,
+          "min": 75085172,
+          "max": 102073673,
+          "decreases": 5
+        },
+        "cdpDelta": {
+          "TaskDuration": 9.930115,
+          "ScriptDuration": 9.440276,
+          "LayoutDuration": 0.012827,
+          "RecalcStyleDuration": 0.004937,
+          "LayoutCount": 84,
+          "RecalcStyleCount": 84
+        },
+        "jsHeapUsedStart": 70483948,
+        "jsHeapUsedEnd": 92998900,
+        "cacheStart": {
+          "lifeLayoutBuilds": 1,
+          "lifeViewportBuilds": 13,
+          "lifeQueryChecks": 139,
+          "lifeVisibleProps": 15
+        },
+        "cacheEnd": {
+          "lifeLayoutBuilds": 1,
+          "lifeViewportBuilds": 13,
+          "lifeQueryChecks": 139,
+          "lifeVisibleProps": 15
+        },
+        "errors": []
+      },
+      {
+        "run": "perf-cached-reverse",
+        "case": "props",
+        "build": "candidate",
+        "speed": 4,
+        "startupReadyMs": 3322,
+        "view": {
+          "zoom": 2,
+          "panRightSteps": 10
+        },
+        "metadata": {
+          "width": 56,
+          "height": 30,
+          "population": 54,
+          "speed": 4,
+          "clock": 371.6500000000502,
+          "towns": 1,
+          "introductionVisible": false,
+          "discoveryVisible": false,
+          "villages": 1,
+          "visitedVillages": 0
+        },
+        "valid": true,
+        "elapsedMs": 10005.199999999255,
+        "advancedSeconds": 40.60000000000923,
+        "frameMs": {
+          "count": 534,
+          "mean": 18.694569288389513,
+          "p50": 16.699999999999818,
+          "p95": 33.30000000000109,
+          "max": 66.70000000000073
+        },
+        "modelUs": {
+          "count": 587,
+          "mean": 385.99148211243613,
+          "p50": 301,
+          "p95": 800,
+          "max": 2200
+        },
+        "presentationUs": {
+          "count": 587,
+          "mean": 150.97274275979558,
+          "p50": 101,
+          "p95": 300,
+          "max": 401
+        },
+        "components": {
+          "hudWidgets": {
+            "calls": 42,
+            "totalUs": 8496,
+            "meanUs": 202.28571428571428,
+            "lifetimeMaxUs": 3000,
+            "lastUs": 101
+          },
+          "flutterBuild": {
+            "calls": 550,
+            "totalUs": 1711301,
+            "meanUs": 3111.4563636363637,
+            "lifetimeMaxUs": 95701,
+            "lastUs": 2000
+          },
+          "flutterRaster": {
+            "calls": 550,
+            "totalUs": 7542796,
+            "meanUs": 13714.174545454545,
+            "lifetimeMaxUs": 189300,
+            "lastUs": 20600
+          },
+          "flutterTotal": {
+            "calls": 550,
+            "totalUs": 9609010,
+            "meanUs": 17470.927272727273,
+            "lifetimeMaxUs": 285701,
+            "lastUs": 23000
+          },
+          "gamePaint": {
+            "calls": 545,
+            "totalUs": 828529,
+            "meanUs": 1520.2366972477064,
+            "lifetimeMaxUs": 90700,
+            "lastUs": 1200
+          },
+          "speech": {
+            "calls": 587,
+            "totalUs": 28905,
+            "meanUs": 49.24190800681431,
+            "lifetimeMaxUs": 1900,
+            "lastUs": 0
+          },
+          "sceneBake": {
+            "calls": 0,
+            "totalUs": 0,
+            "meanUs": null,
+            "lifetimeMaxUs": 82000,
+            "lastUs": 8500
+          },
+          "metricsEncodeAndBridge": {
+            "calls": 39,
+            "totalUs": 6006,
+            "meanUs": 154,
+            "lifetimeMaxUs": 500,
+            "lastUs": 199
+          },
+          "autosaveSubmit": {
+            "calls": 3,
+            "totalUs": 6900,
+            "meanUs": 2300,
+            "lifetimeMaxUs": 5099,
+            "lastUs": 2600
+          }
+        },
+        "delta": {
+          "modelCalls": 587,
+          "worldRenders": 545,
+          "coveredRenders": 0,
+          "terrainViewBuilds": 0,
+          "terrainViewHits": 545,
+          "routeSearches": 5322,
+          "expansions": 477,
+          "fieldsBuilt": 9,
+          "cacheHits": 4699,
+          "cacheEvictions": 0,
+          "planned": 662,
+          "discardedPlans": 0,
+          "hazardTicks": 0,
+          "activeModelUs": 217583,
+          "backgroundModelUs": 0,
+          "tradeUs": 5505,
+          "regionalSchedulingUs": 1196
+        },
+        "saves": {
+          "count": 0
+        },
+        "longTasks": {
+          "count": 1,
+          "mean": 57,
+          "p50": 57,
+          "p95": 57,
+          "max": 57
+        },
+        "longTaskTotalMs": 57,
+        "heapBytes": {
+          "start": 72411594,
+          "end": 111840560,
+          "min": 72411594,
+          "max": 111840560,
+          "decreases": 8
+        },
+        "cdpDelta": {
+          "TaskDuration": 9.884285,
+          "ScriptDuration": 9.402088000000001,
+          "LayoutDuration": 0.012315,
+          "RecalcStyleDuration": 0.004779,
+          "LayoutCount": 82,
+          "RecalcStyleCount": 82
+        },
+        "jsHeapUsedStart": 61530340,
+        "jsHeapUsedEnd": 103652660,
+        "cacheStart": {
+          "lifeLayoutBuilds": 1,
+          "lifeViewportBuilds": 13,
+          "lifeQueryChecks": 139,
+          "lifeVisibleProps": 15
+        },
+        "cacheEnd": {
+          "lifeLayoutBuilds": 1,
+          "lifeViewportBuilds": 13,
+          "lifeQueryChecks": 139,
+          "lifeVisibleProps": 15
+        },
+        "errors": []
+      },
+      {
+        "run": "perf-cached-reverse",
+        "case": "props",
+        "build": "control",
+        "speed": 4,
+        "startupReadyMs": 3213,
+        "view": {
+          "zoom": 2,
+          "panRightSteps": 10
+        },
+        "metadata": {
+          "width": 56,
+          "height": 30,
+          "population": 54,
+          "speed": 4,
+          "clock": 372.0500000000503,
+          "towns": 1,
+          "introductionVisible": false,
+          "discoveryVisible": false,
+          "villages": 1,
+          "visitedVillages": 0
+        },
+        "valid": true,
+        "elapsedMs": 10012.5,
+        "advancedSeconds": 39.70000000000903,
+        "frameMs": {
+          "count": 551,
+          "mean": 18.14827586206896,
+          "p50": 16.69999999999891,
+          "p95": 33.30000000000109,
+          "max": 33.5
+        },
+        "modelUs": {
+          "count": 588,
+          "mean": 389.8469387755102,
+          "p50": 301,
+          "p95": 800,
+          "max": 2500
+        },
+        "presentationUs": {
+          "count": 588,
+          "mean": 151.49149659863946,
+          "p50": 101,
+          "p95": 300,
+          "max": 500
+        },
+        "components": {
+          "hudWidgets": {
+            "calls": 41,
+            "totalUs": 8096,
+            "meanUs": 197.46341463414635,
+            "lifetimeMaxUs": 3200,
+            "lastUs": 299
+          },
+          "flutterBuild": {
+            "calls": 546,
+            "totalUs": 1662613,
+            "meanUs": 3045.078754578755,
+            "lifetimeMaxUs": 89500,
+            "lastUs": 2101
+          },
+          "flutterRaster": {
+            "calls": 546,
+            "totalUs": 7338295,
+            "meanUs": 13440.100732600733,
+            "lifetimeMaxUs": 141100,
+            "lastUs": 11899
+          },
+          "flutterTotal": {
+            "calls": 546,
+            "totalUs": 9332421,
+            "meanUs": 17092.346153846152,
+            "lifetimeMaxUs": 231500,
+            "lastUs": 14500
+          },
+          "gamePaint": {
+            "calls": 547,
+            "totalUs": 823280,
+            "meanUs": 1505.0822669104205,
+            "lifetimeMaxUs": 84700,
+            "lastUs": 1300
+          },
+          "speech": {
+            "calls": 588,
+            "totalUs": 29178,
+            "meanUs": 49.62244897959184,
+            "lifetimeMaxUs": 1700,
+            "lastUs": 0
+          },
+          "sceneBake": {
+            "calls": 0,
+            "totalUs": 0,
+            "meanUs": null,
+            "lifetimeMaxUs": 76100,
+            "lastUs": 8600
+          },
+          "metricsEncodeAndBridge": {
+            "calls": 38,
+            "totalUs": 5799,
+            "meanUs": 152.60526315789474,
+            "lifetimeMaxUs": 300,
+            "lastUs": 200
+          },
+          "autosaveSubmit": {
+            "calls": 3,
+            "totalUs": 7400,
+            "meanUs": 2466.6666666666665,
+            "lifetimeMaxUs": 5600,
+            "lastUs": 2301
+          }
+        },
+        "delta": {
+          "modelCalls": 588,
+          "worldRenders": 547,
+          "coveredRenders": 0,
+          "terrainViewBuilds": 0,
+          "terrainViewHits": 547,
+          "routeSearches": 5511,
+          "expansions": 582,
+          "fieldsBuilt": 12,
+          "cacheHits": 4898,
+          "cacheEvictions": 0,
+          "planned": 644,
+          "discardedPlans": 0,
+          "hazardTicks": 0,
+          "activeModelUs": 219325,
+          "backgroundModelUs": 0,
+          "tradeUs": 5708,
+          "regionalSchedulingUs": 500
+        },
+        "saves": {
+          "count": 0
+        },
+        "longTasks": {
+          "count": 0
+        },
+        "longTaskTotalMs": 0,
+        "heapBytes": {
+          "start": 97604190,
+          "end": 90948892,
+          "min": 69000330,
+          "max": 106193359,
+          "decreases": 6
+        },
+        "cdpDelta": {
+          "TaskDuration": 9.928477,
+          "ScriptDuration": 9.444787999999999,
+          "LayoutDuration": 0.012298,
+          "RecalcStyleDuration": 0.004732,
+          "LayoutCount": 82,
+          "RecalcStyleCount": 82
+        },
+        "jsHeapUsedStart": 86690104,
+        "jsHeapUsedEnd": 82991148,
+        "cacheStart": {
+          "lifeLayoutBuilds": 1,
+          "lifeQueryChecks": 1907,
+          "lifeVisibleProps": 15
+        },
+        "cacheEnd": {
+          "lifeLayoutBuilds": 1,
+          "lifeQueryChecks": 10112,
+          "lifeVisibleProps": 15
+        },
+        "errors": []
+      }
+    ],
+    "interpretation": "Variable pre/post legacy and presentation-toggle timings do not establish a general speed gain. Cached stationary views make zero new prop grid queries or viewport recordings; both cached A/B run orders have equal 33.3ms frame p95. GPU, GC attribution, worker/process memory, physical-device and new visible-T3 acceptance unmeasured."
+  },
+  "verification": {
+    "appTests": 590,
+    "analysis": "pass",
+    "assets": "pass",
+    "codecChecks": 9,
+    "scopedFormat": "pass",
+    "repositoryWideFormat": "known pre-existing overhead_cache_test.dart indentation untouched",
+    "releaseBuild": "pass Sudo=false local base path",
+    "browserFallback": "T3 readiness and screenshot failed; test tab disappeared; isolated local Chromium used",
+    "rawEvidence": "/var/tmp/roag-round9",
+    "appTestsRunnerExit": 0,
+    "finalTestLog": "/var/tmp/roag-round9/tests-cached-confirmed.log"
+  },
+  "failuresRetained": [
+    "stale legacy atlas-count test corrected for 15 appended bodies",
+    "QA bootstrap codec ordering corrected",
+    "visual fixture owner targeting corrected after parcel inserted homes",
+    "room dropdown locator label updated after selection",
+    "mobile dialog role unsupported in Flutter semantics; visible action bounds and screenshots used",
+    "drawAtlas trial differed at 8 edge pixels; rejected in favor of pixel-identical Picture cache",
+    "First final-suite runner was terminated with exit 143 after reporting all 590 passed; full suite rerun passed with exit 0."
+  ],
+  "mobileBrowser": [
+    {
+      "viewport": {
+        "width": 800,
+        "height": 640
+      },
+      "surveys": 3,
+      "actionFits": true,
+      "pure": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surveys": 3,
+      "actionFits": true,
+      "pure": true,
+      "pageErrors": []
+    }
+  ],
+  "localRelease": {
+    "normalUrl": "http://127.0.0.1:37612/roag/settlement/",
+    "bundle": "f5ba4fd54b8bd63df53312229650ab8e18277826e089a63834ac473a20b7c515",
+    "httpMatches": true,
+    "qaExcluded": true,
+    "sudoEnabled": false,
+    "sourceBuild": "build/round9-cached",
+    "comparisonServersStopped": [
+      37641,
+      37642,
+      37643,
+      37644
+    ]
+  },
+  "commits": {
+    "nativeAssets": "89e34bb2",
+    "content": "692b5f78",
+    "renderCache": "d20a95a1",
+    "verificationTools": "b6a734e6"
+  }
+}

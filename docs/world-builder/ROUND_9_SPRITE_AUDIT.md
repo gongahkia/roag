@@ -1,5 +1,13 @@
 # Round 9 sprite review — 30 November 2026
 
+Implementation update: the owner subsequently approved all 72 recommendations.
+They are now integrated; see ROUND_9_CONTENT.md and
+sprite-selections/round-09-plan.json. The picker was stopped on approval to keep
+stale selections from overwriting the accepted list. The selection-stage counts
+and proposal language below are retained as historical evidence. The post-pass
+audit is 856 bound crops and 6,192 unbound canonical entries; unused entries are
+not approved work.
+
 Recommend another focused content selection, beginning with inhabitants and
 habitats. Choose a few new body families and a coherent setting before adding
 more systems. This document and the picker contain proposals, not an approved
