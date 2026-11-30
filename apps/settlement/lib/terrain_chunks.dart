@@ -7,6 +7,8 @@ class _TerrainChunk {
   final Rect area;
   final List<Object?> dependencies;
   final Image image;
+  int validatedScene = -1;
+  int revision = -1;
   _TerrainChunk(this.area, this.dependencies, this.image);
 }
 
@@ -17,6 +19,8 @@ class TerrainChunks {
   Object? _season;
   Color? _background;
   int? _seed;
+  Landscape? _world;
+  int _worldEpoch = 0;
   int builds = 0, hits = 0;
   int get pixelBytes =>
       _chunks.values.fold(0, (n, c) => n + c.image.width * c.image.height * 4);
@@ -28,6 +32,7 @@ class TerrainChunks {
     Canvas canvas,
     Landscape scene,
     Object season, {
+    Rect? visible,
     required Color background,
     required void Function(Canvas, Iterable<Cell>) paintCells,
   }) {
@@ -41,7 +46,30 @@ class TerrainChunks {
       _seed = scene.seed;
       _background = background;
     }
-    final used = <(int, int)>{};
+    if (!identical(_world, scene)) {
+      _worldEpoch++;
+      final bounds = Rect.fromLTWH(
+        scene.left * 12.0,
+        scene.top * 12.0,
+        scene.width * 12.0,
+        scene.height * 12.0,
+      );
+      for (final key
+          in _chunks.keys
+              .where((k) => !_chunks[k]!.area.overlaps(bounds))
+              .toList()) {
+        _chunks.remove(key)!.image.dispose();
+      }
+      _world = scene;
+    }
+    final view =
+        visible ??
+        Rect.fromLTWH(
+          scene.left * 12.0,
+          scene.top * 12.0,
+          scene.width * 12.0,
+          scene.height * 12.0,
+        );
     for (
       var cy = (scene.top / span).floor();
       cy < (scene.bottom / span).ceil();
@@ -53,7 +81,7 @@ class TerrainChunks {
         cx++
       ) {
         final key = (cx, cy);
-        used.add(key);
+
         final left = math.max(scene.left, cx * span),
             top = math.max(scene.top, cy * span);
         final right = math.min(scene.right, (cx + 1) * span),
@@ -64,6 +92,16 @@ class TerrainChunks {
           right * 12.0,
           bottom * 12.0,
         );
+        if (!area.overlaps(view)) continue;
+        var chunk = _chunks[key];
+        if (chunk != null &&
+            chunk.area == area &&
+            chunk.validatedScene == _worldEpoch &&
+            chunk.revision == scene.connectivityRevision) {
+          hits++;
+          canvas.drawImage(chunk.image, area.topLeft, _paint);
+          continue;
+        }
         final cells = <Cell>[], dependencies = <Object?>[];
         for (var y = top - 1; y <= bottom; y++) {
           for (var x = left - 1; x <= right; x++) {
@@ -85,7 +123,6 @@ class TerrainChunks {
             ));
           }
         }
-        var chunk = _chunks[key];
         var same =
             chunk != null &&
             chunk.area == area &&
@@ -117,12 +154,28 @@ class TerrainChunks {
         } else {
           hits++;
         }
-        canvas.drawImage(chunk!.image, area.topLeft, _paint);
+        chunk!.validatedScene = _worldEpoch;
+        chunk.revision = scene.connectivityRevision;
+        canvas.drawImage(chunk.image, area.topLeft, _paint);
       }
     }
-    for (final key in _chunks.keys.where((k) => !used.contains(k)).toList()) {
-      _chunks.remove(key)!.image.dispose();
-    }
+    return true;
+  }
+
+  bool drawTile(Canvas canvas, Cell cell, Rect destination, Paint paint) {
+    final chunk = _chunks[((cell.x / span).floor(), (cell.y / span).floor())];
+    if (chunk == null) return false;
+    canvas.drawImageRect(
+      chunk.image,
+      Rect.fromLTWH(
+        cell.x * 12 - chunk.area.left,
+        cell.y * 12 - chunk.area.top,
+        12,
+        12,
+      ),
+      destination,
+      paint,
+    );
     return true;
   }
 
@@ -133,6 +186,7 @@ class TerrainChunks {
     _chunks.clear();
     _season = null;
     _seed = null;
+    _world = null;
     _background = null;
   }
 }

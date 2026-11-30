@@ -4,10 +4,11 @@ import 'dart:ui';
 // one viewport-sized nearest-neighbour raster; simulation and native scene stay authoritative.
 class TerrainViewCache {
   static const byteLimit = 32 * 1024 * 1024;
-  Image? _image, _source;
+  Image? _image;
+  Object? _source;
   Rect? _area;
   Offset? _origin;
-  (Image, Offset, Rect, int)? _candidate;
+  (Object, Offset, Rect, int)? _candidate;
   int _quietFrames = 0, _scale = 1;
   int hits = 0, builds = 0;
   int get pixelBytes => (_image?.width ?? 0) * (_image?.height ?? 0) * 4;
@@ -23,8 +24,27 @@ class TerrainViewCache {
     int scale, {
     required bool allowBuild,
   }) {
-    final bounds =
-        origin & Size(source.width.toDouble(), source.height.toDouble());
+    return drawScene(
+      canvas,
+      source,
+      origin & Size(source.width.toDouble(), source.height.toDouble()),
+      visible,
+      scale,
+      allowBuild: allowBuild,
+      paint: (layer, _) => layer.drawImage(source, origin, _paint),
+    );
+  }
+
+  bool drawScene(
+    Canvas canvas,
+    Object source,
+    Rect bounds,
+    Rect visible,
+    int scale, {
+    required bool allowBuild,
+    required void Function(Canvas, Rect) paint,
+  }) {
+    final origin = bounds.topLeft;
     final needed = visible.intersect(bounds);
     if (needed.isEmpty || scale < 2 || scale > 24) return false;
     final candidate = (source, origin, visible, scale);
@@ -35,7 +55,7 @@ class TerrainViewCache {
       _quietFrames = 0;
     }
     var covered =
-        identical(_source, source) &&
+        _source == source &&
         _origin == origin &&
         _area != null &&
         _area!.left <= needed.left &&
@@ -47,11 +67,11 @@ class TerrainViewCache {
       final left = math.max(0, (needed.left - origin.dx - margin).floor()),
           top = math.max(0, (needed.top - origin.dy - margin).floor());
       final right = math.min(
-            source.width,
+            bounds.width.toInt(),
             (needed.right - origin.dx + margin).ceil(),
           ),
           bottom = math.min(
-            source.height,
+            bounds.height.toInt(),
             (needed.bottom - origin.dy + margin).ceil(),
           );
       final width = right - left, height = bottom - top;
@@ -62,17 +82,14 @@ class TerrainViewCache {
           height * scale <= 8192) {
         final recorder = PictureRecorder(),
             layer = Canvas(recorder)..scale(scale.toDouble());
-        layer.drawImageRect(
-          source,
-          Rect.fromLTRB(
-            left.toDouble(),
-            top.toDouble(),
-            right.toDouble(),
-            bottom.toDouble(),
-          ),
-          Rect.fromLTWH(0, 0, width.toDouble(), height.toDouble()),
-          _paint,
+        layer.translate(-origin.dx - left, -origin.dy - top);
+        final area = Rect.fromLTWH(
+          origin.dx + left,
+          origin.dy + top,
+          width.toDouble(),
+          height.toDouble(),
         );
+        paint(layer, area);
         final picture = recorder.endRecording(),
             image = picture.toImageSync(width * scale, height * scale);
         picture.dispose();

@@ -31,9 +31,11 @@ Future<List<int>> raster(
   Landscape scene,
   BuildArt art, {
   TerrainChunks? cache,
+  Rect? visible,
 }) async {
   final recorder = PictureRecorder(), canvas = Canvas(recorder);
   canvas.translate(-scene.left * 12.0, -scene.top * 12.0);
+  if (visible != null) canvas.clipRect(visible, doAntiAlias: false);
   const background = Color(0xff2e4032);
   canvas.drawPaint(Paint()..color = background);
   void paint(Canvas c, Iterable<Cell> cells) {
@@ -54,6 +56,7 @@ Future<List<int>> raster(
         scene,
         art.season,
         background: background,
+        visible: visible,
         paintCells: paint,
       ) !=
       true) {
@@ -72,6 +75,29 @@ Future<List<int>> raster(
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('lazy patches build only the requested view and refresh an edited off-screen patch when visited', () async {
+    final art = await artwork(), cache = TerrainChunks();
+    final original = Landscape(202, 70, 45, List.filled(70 * 45, const Lot()));
+    const a = Rect.fromLTWH(0, 0, 24, 24), b = Rect.fromLTWH(480, 240, 24, 24);
+    Future<void> check(Landscape scene, Rect view) async => expect(
+      await raster(scene, art, cache: cache, visible: view),
+      await raster(scene, art, visible: view),
+    );
+    await check(original, a);
+    expect(cache.builds, 1);
+    final edited = original.replace(
+      const Cell(40, 20),
+      const Lot(terrain: Terrain.water),
+    );
+    await check(edited, a);
+    expect(cache.builds, 1);
+    await check(edited, b);
+    expect(cache.builds, 2);
+    await check(original, b);
+    expect(cache.builds, 3);
+    cache.clear();
+    art.art.values.first.image.dispose();
+  });
   test('actual atlas pixels match across negative partial chunks, edits, connectivity, Undo and seasons', () async {
     final art = await artwork(), cache = TerrainChunks();
     final original = Landscape(

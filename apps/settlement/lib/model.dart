@@ -1068,6 +1068,7 @@ class Landscape {
   }
 
   Map<Cell, (Cell, double)> _ferryLinks = const {};
+  int connectivityRevision = 0;
   bool Function(Cell)? waterOccupied;
   double? ferryCost(Cell from, Cell to) =>
       _ferryLinks[from]?.$1 == to ? _ferryLinks[from]!.$2 : null;
@@ -1077,6 +1078,7 @@ class Landscape {
       return false;
     }
     _ferryLinks = Map.unmodifiable(next);
+    connectivityRevision++;
     _activePaths = null;
     _access.clear();
     _arrivalOrigins.clear();
@@ -1090,6 +1092,7 @@ class Landscape {
   // temporary hazards never enter concrete terrain saves or construction history.
   Set<Cell> closures = const {};
   void closeRoads(Set<Cell> cells) {
+    connectivityRevision++;
     closures = Set.unmodifiable(cells);
     _activePaths = null;
     _access.clear();
