@@ -5,20 +5,36 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
-Expanded-world component profiling is complete; see EXPANDED_COMPONENT_PROFILE.md
-and evidence/expanded-component-profile.json. It now includes actual procedural
-unlocks to 120×110, twenty checkpoints, sparse 48-person/10-village and dense
-628-person/6-new-village maximum maps, native cold/warm equal-time comparisons,
-100 complete snapshots and ten successful headless scenarios. Main new finding:
-the 16 MiB navigation cache holds only 105 full-map fields at maximum size; a warm
-20-second dense run rebuilt/evicted 6,624 fields, identically across three repeats.
-First recommended optimization is compact walkable-node field storage, preserving
-route/replay equivalence and the memory bound. Saves and full-scene baking also
-show large synchronous costs. No optimization was made in this measurement pass.
-All 564 tests, analysis, formatting and normal build pass. Opt-in component timers
-were added in 3cd3ec52; profiling build 21e9d202 is on port 37614, while the normal
-game on port 37612 remains 2642dab8. T3 timing controls were excluded due to
-visibility/simulation suspension; headless results are not live laptop FPS.
+Maximum-map optimization is complete; see MAX_MAP_OPTIMIZATION.md and
+evidence/max-map-optimization.json. Road-node navigation fields retain the
+existing 16 MiB field budget; the 628-person 120×110 warm case builds 62 fields
+instead of 6,624, with zero evictions and logical field allocations of 1.32 MiB
+instead of 1,000.64 MiB per 20 simulated seconds. Terrain JSON is cached per
+current colony, with exact complete-state snapshot protection. Native 16×16-tile
+patches reuse unchanged terrain; three matched final purchases reduce median
+bake time 510→168.5 ms and complete save work 114.7→39.25 ms. The patch cache adds
+7.25 MiB of native pixels at maximum size, bounded by 16 MiB; cold results include
+a 427→639 ms regression. Smaller-world/native timings are variable and all
+repetitions are retained. No universal speedup or faster startup is claimed.
+
+All 570 app tests, clean analysis/formatting and normal Sudo-disabled build pass.
+All 27 complete replay checkpoints match the frozen pre-change baseline exactly;
+20 procedural snapshots round-trip exactly; 16 headless browser scenarios pass,
+including exact final-purchase saves and Survival/Creative screenshots at both
+zoom limits. Atlas-pixel tests cover negative/partial chunks, edits, connectivity,
+Undo, seasons and remote coastal-water changes. This remains one expanded local
+town, not many separately founded maximum towns. T3 reported no visible client
+and delivered no animation callbacks; headless timings are diagnostic, not live
+laptop FPS. No GC or physical lower-memory laptop verification was completed.
+
+Local atomic implementation commits: b4668f30, 6bf21393, ec7a9a1d. Normal bundle
+47f98a7fc362b912bfc61e186800a0f4af187196ad345db648f3ae068f963e24 is frozen in
+build/max-map-optimized and copied to build/site/settlement; HTTP hash on loopback
+port 37612 matches. Prior builds remain intact; profiling control 21e9d202 is on
+37614 and optimized comparison on 37615. Detached normal server PID 202092;
+verify ports before use. No private saves, assets, README files, Sudo behavior or
+hosting policy changed. No push/deployment. Prior component-only baseline is
+recorded in EXPANDED_COMPONENT_PROFILE.md and its evidence file.
 
 The general browser-overhead tranche is complete. See OVERHEAD_CACHE.md and
 evidence/overhead-cache.json: immutable-scene HUD topology caching, one mood scan
