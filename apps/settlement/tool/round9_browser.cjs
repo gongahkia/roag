@@ -1,0 +1,35 @@
+// actual release UI in disposable authored worlds; no private browser storage.
+const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright');
+const base=process.env.SETTLEMENT_URL||'http://127.0.0.1:37642/roag/settlement/',out=process.env.ROUND9_OUT||'/var/tmp/roag-round9';
+const fixtures=JSON.parse(fs.readFileSync(`${out}/fixtures.json`));
+(async()=>{const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});const results=[];
+try{for(const mode of ['Survival','Creative']){
+ const context=await browser.newContext({viewport:{width:1280,height:900}}),page=await context.newPage(),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ const btn=name=>page.getByRole('button',{name,exact:typeof name==='string'}),raw=()=>page.evaluate(()=>settlementPlatform.load()),state=async()=>JSON.parse(await raw()),town=s=>s.towns.find(t=>t.site===s.active);
+ async function ready(){await page.waitForFunction(()=>!document.querySelector('#loading')&&window.settlementMetrics,{},{timeout:120000});await page.evaluate(()=>document.querySelector('flt-semantics-placeholder')?.click());await btn('Landscape menu').waitFor();}
+ async function shot(label){await page.screenshot({path:`${out}/${mode}-${label}.png`});}
+ async function point(x,y){const w=await page.getByRole('group',{name:'Settlement world',exact:true}).boundingBox();return [w.x+w.width/2+(x+.5-Math.max(5,(w.width/2-24)/48))*48,w.y+w.height/2+(y+.5-15.5)*48];}
+ try{
+ await page.goto(`${base}qa/${mode.toLowerCase()}-ready.html`);await ready();
+ let s=await state();assert.equal(s.journeyVersion,1);const kinds=new Set(town(s).colony.colony.residents.map(r=>r.people));
+ for(const name of ['brookkin','cragfolk','rainfolk','fenling','bogkin','saffroncoil','poolkin','driftfolk','sparkfolk','copperfolk','shalekin','antlerkin','duskfolk','lichenfolk','mireling'])assert(kinds.has(name+'-v1'),name);
+ await shot('residents');
+ await btn(/^Frontier finds/).click();
+ const pure=await raw();assert.equal(await btn('Survey landscape').count(),3);
+ for(let i=0;i<3;i++){await btn('Survey landscape').nth(i).click();await shot('survey-'+i);await btn('Back to discoveries').click();assert.equal(await raw(),pure,'Survey changed stored model');}
+ await btn('Show on map').first().click();await btn('Zoom out (−)').click();await btn('Zoom out (−)').click();await shot('world-landmarks');await page.keyboard.press('h');
+ await btn('4×').click();const until=Date.now()+180000;
+ while(Date.now()<until){s=await state();if(town(s).rooms.orders.every(o=>o.complete))break;const choices=btn(/^Choose /);if(await choices.count())await choices.first().click();await page.waitForTimeout(250);}
+ s=await state();assert(town(s).rooms.orders.every(o=>o.complete),'Real furnishing work did not complete');await btn('Ⅱ').click();await shot('working-residents');
+ await page.keyboard.press('h');await page.mouse.click(...await point(2,11));await btn('Furnish room').click();await btn('Use empty layout').click();
+ const labels=['Spouted kettle #1','Timber column (three cells high) #2','Living vine screen (two by three) #3','Canvas camp enclosure (three by three) #4'],cells=['Room cell 3, 1','Room cell 2, 1','Room cell 4, 1','Room cell 6, 1'];
+ for(let i=0;i<labels.length;i++){await btn(i===0?'Choose completed furnishing':labels[i-1]).click();await page.getByRole('menuitem',{name:labels[i],exact:true}).click();await btn(cells[i]).click();await shot('room-after-'+i);}
+ s=await state();assert.equal(Object.keys(town(s).rooms.layouts[fixtures[mode].owner].items).length,4);
+ const before=JSON.stringify(town(s).rooms.layouts);await btn('Undo room edit').click();await btn('Redo room edit').click();assert.equal(JSON.stringify(town(await state()).rooms.layouts),before);
+ await shot('furnishings');await btn('Done furnishing').click();await shot('native-room');await page.keyboard.press('Escape');
+ const saved=await raw();await page.reload();await ready();assert.equal(await raw(),saved,'Reload changed canonical save');assert.deepEqual(errors,[]);
+ results.push({mode,all15Bodies:true,pureSurveys:3,realCommissions:4,placedNativeAssemblies:4,roomUndoRedo:true,exactReload:true,pageErrors:errors});fs.writeFileSync(`${out}/browser.json`,JSON.stringify(results,null,2));console.log('PASS',mode);await context.close();
+ }catch(e){await shot('failure');fs.writeFileSync(`${out}/${mode}-failure-buttons.json`,JSON.stringify(await page.getByRole('button').evaluateAll(es=>es.map(e=>e.getAttribute('aria-label')||e.textContent))));throw e;}
+}
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
