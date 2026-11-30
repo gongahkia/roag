@@ -5,6 +5,52 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
+The first-session playability tranche is implemented; see
+FIRST_SESSION_PLAYABILITY.md and evidence/first-session-playability.json. New
+player-created Survival regions use construction policy 1: 14 available tools,
+eight starter rows, collapsible groups and themed construction unlocks through
+the existing mandatory discovery cards. Existing saves retain base access;
+Creative retains all tools. The welcome screen pauses model time. A contextual
+checklist covers work, staffed Markets, Village, land and recovery. Narrow home
+camera framing exposes the first cottage plots at the existing native 4× scale.
+The catalogue invalidation key uses selected discoveries rather than scanning
+all 101 tools on each HUD refresh. Prices and simulation rules remain unchanged.
+
+All 582 app tests, clean analysis, scoped formatting and nine codec checks pass.
+Repository-wide formatting still flags one pre-existing indentation in
+`test/overhead_cache_test.dart`, reproduced from 044cf68a; that unrelated file is
+preserved. Browser Survival/Creative flows pass at 1280×800 and 800×640, including
+real paid construction, discovery unlocks, land purchase and exact reload. Paid
+budget recovery preserves positive earned income and elapsed time. All 38
+complete opening/growth snapshots match control except intentional new policy
+metadata; 27 legacy maximum replay checkpoints remain byte-identical.
+
+Scripted pacing covers four seeds, Plains/Woodlands and both modes. The eight
+Survival routes cost 64 coins plus 40 for the first parcel and reach Village at
+9.05 simulated seconds after instant construction; this excludes human thinking
+and input time. Creative can buy immediately. The evidence supports guidance,
+not lower prices. Human first-session acceptance remains unmeasured.
+
+The paid growth fixture distinguishes four discovered local villages on one
+104×30 town from a second founded town with four actual working residents.
+Matched headless 1×/4× samples, including initial and reverse-order repeats,
+are retained with regressions. These do not establish an overall speedup or
+unthrottled laptop FPS. The user showed the T3 panel displayed, but later tools
+still reported visible:false, readiness timed out and the focus guard rejected
+sampling. Earlier focus-qualified samples have different viewport sizes and
+large delivery gaps; no matched foreground after/4× conclusion is available.
+Physical low-memory testing and GC/whole-process/worker memory remain unmeasured.
+
+Implementation commits: 652ad554, 9bae7b09, 2ef08268; verification tools 6f3de604.
+Normal Sudo-disabled bundle d35e9fb5a5c12b8b996f1d8975654be86d401c28d939dab496f3ffe0fce13b67
+is frozen in build/opening-final-release and copied to build/site/settlement;
+HTTP hash on loopback 37612 matches. The browser-tested byte-identical cached
+comparison is on 37624; control 7706404a… is on 37620; initial candidate is on
+37623. Verify these servers before reuse. Synthetic profiling saves are excluded
+from the normal copy. No private saves, README files, sprite assets, Sudo behavior
+or local-only hosting policy changed. No push/public deployment. The previous
+performance tranche follows for historical context.
+
 The follow-up viewport/worker/founded-town tranche is complete; see
 VIEWPORT_WORKER_TOWNS.md and evidence/viewport-worker-towns.json. Direct lazy
 patch drawing removes the whole-map raster; shared actor/object grids reduce
