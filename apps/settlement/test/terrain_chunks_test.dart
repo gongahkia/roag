@@ -122,6 +122,23 @@ void main() {
       await check(original);
     }
     expect(cache.pixelBytes, original.width * original.height * 12 * 12 * 4);
+    final coast = Landscape(202, 70, 45, [
+      for (var y = 0; y < 45; y++)
+        for (var x = 0; x < 70; x++)
+          Lot(
+            terrain:
+                x == 32 && y < 20 || x >= 20 && x <= 50 && y >= 20 && y <= 30
+                ? Terrain.water
+                : Terrain.ground,
+          ),
+    ], generation: const GenerationInfo('202', EnvironmentPreset.saltCoast, 0));
+    await check(coast);
+    final inland = coast.replace(const Cell(32, 10), const Lot());
+    expect(coast.oceanWater, contains(const Cell(32, 25)));
+    expect(inland.oceanWater, isNot(contains(const Cell(32, 25))));
+    final beforeCut = cache.builds;
+    await check(inland);
+    expect(cache.builds - beforeCut, greaterThan(1));
     cache.clear();
     expect(cache.pixelBytes, 0);
     art.art.values.first.image.dispose();
