@@ -5,6 +5,16 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
+Adjoining unlike biomes now blend ground and forest-floor colors over a narrow
+seeded band. Small patches borrow existing ground textures across the join.
+The terrain chunk cache tracks the derived blend when land is revealed or
+reloaded. Concrete tiles, routes, and saves use the original biome rules.
+
+Browser-created worlds now use generation version 9. Shared ecological
+fields vary starts, adjoining land and later regional sites. River and sea
+connections follow new parcels. See ECOLOGICAL_TERRAIN.md for authored
+exceptions, version compatibility and local verification.
+
 The follow-up standing-slot optimization is implemented; see
 STANDING_SLOT_PERFORMANCE.md and evidence/standing-slot-cache.json. Cosmetic
 assignments are reused until relevant visible inputs change; refresh sorts only
