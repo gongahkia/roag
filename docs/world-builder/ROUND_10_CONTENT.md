@@ -264,3 +264,11 @@ HTTP at http://127.0.0.1:37612/roag/settlement/ serves the exact final bundle ha
 The isolated preview on 37645 uses authored synthetic storage. Older 37624 remains
 an unrelated pre-Round-9 build. Private saves are not imported or modified.
 Mobile survey coverage does not constitute a full mobile furnishing-editor audit.
+
+
+The final isolated T3 tab was reopened on 37645, but reports no visible client
+and remains at Opening landscape without settlementMetrics after an additional
+ten-second readiness wait. This is incomplete T3 startup/foreground verification,
+not another passing visual sample; its cause is not established. The exact same
+bundle passes the isolated Chromium release flows above. No confirmation request
+is repeated. The normal local HTTP build remains verified.

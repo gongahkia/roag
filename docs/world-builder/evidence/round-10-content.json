@@ -425,7 +425,17 @@
         "journeyVersion": 1,
         "terrainModifiedForCoverage": false
       }
-    ]
+    ],
+    "finalT3Preview": {
+      "url": "http://127.0.0.1:37645/roag/settlement/?profile=1",
+      "available": true,
+      "visibleClient": false,
+      "startupReady": false,
+      "additionalWaitMs": 10000,
+      "loadingText": "Building your landscapeOpening landscape\u2026",
+      "resourceCount": 22,
+      "qualifiedForegroundSample": false
+    }
   },
   "nativeModelRuns": {
     "control": [

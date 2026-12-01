@@ -55,7 +55,9 @@ Sudo-disabled bundle is
 4f7a70117bd6a12eb5a8e602665e6031b2434dde4474b548eb9ebcc2ec5dcbeb,
 frozen in build/round10-release (byte-identical to build/round10-optimized). The
 normal build/site/settlement copy excludes QA/profile inputs; loopback HTTP
-37612 matches the final hash. The authored isolated preview is on 37645. Current
+37612 matches the final hash. The authored isolated preview is on 37645; its final T3 reopen reports no
+visible client and remains at startup, so it is not qualified foreground
+verification. Exact-bundle Chromium E2Es pass. Current
 measurements and their limits are recorded in ROUND_10_CONTENT.md. Raw synthetic
 evidence remains
 /var/tmp/roag-round10-content. There is no public deployment or push.
