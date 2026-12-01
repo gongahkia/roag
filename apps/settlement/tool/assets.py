@@ -391,6 +391,18 @@ FRAMES = {
     'region-r05-c018': (5, 18),
     'region-r05-c019': (5, 19),
     'region-r05-c020': (5, 20),
+    'badlands-layered-face': (1, 19),
+    'badlands-broken-face': (1, 20),
+    'badlands-low-ledge': (4, 10),
+    'badlands-pale-bands': (0, 79),
+    'badlands-pale-patches': (0, 80),
+    'badlands-crossed-wash': (6, 0),
+    'badlands-granular-wash': (1, 60),
+    'badlands-angular-silt': (1, 57),
+    'badlands-broken-silt': (1, 58),
+    'badlands-diagonal-slab': (17, 26),
+    'badlands-angular-slab': (17, 28),
+    'badlands-two-mark-slab': (17, 35),
     'region-r34-c000': (34, 0),
     'region-r34-c001': (34, 1),
     'region-r34-c002': (34, 2),
@@ -813,8 +825,14 @@ FRONTIER_BODIES = {'sunfolk-body-v1':(29,104),'dunefolk-body-v1':(10,104),'ember
 FRONTIER_COLORS = {body:('e0bf87','9ac4b9','dba38b','bcb1d9') for body in FRONTIER_BODIES}
 JOURNEY_BODIES = {'brookkin-body-v1': (11,104), 'cragfolk-body-v1': (25,104), 'rainfolk-body-v1': (30,104), 'fenling-body-v1': (31,104), 'bogkin-body-v1': (32,104), 'saffroncoil-body-v1': (33,104), 'poolkin-body-v1': (34,104), 'driftfolk-body-v1': (35,104), 'sparkfolk-body-v1': (36,104), 'copperfolk-body-v1': (37,104), 'shalekin-body-v1': (38,104), 'antlerkin-body-v1': (39,104), 'duskfolk-body-v1': (40,104), 'lichenfolk-body-v1': (41,104), 'mireling-body-v1': (42,104)}
 JOURNEY_COLORS = {body:('c5d9b3','91c3bc','d0a48b','c2b3d7') for body in JOURNEY_BODIES}
-EXTRA_BODIES = {**JOURNEY_BODIES, **LIVING_BODIES, **INCIDENT_BODIES, **ECOLOGY_BODIES, **CULTURE_BODIES, **HABITAT_BODIES, **FRONTIER_BODIES}
-EXTRA_COLORS = {**JOURNEY_COLORS, **LIVING_COLORS, **INCIDENT_COLORS, **ECOLOGY_COLORS, **CULTURE_COLORS, **HABITAT_COLORS, **FRONTIER_COLORS}
+LANDSCAPE_BODIES = {'ochrefolk-body-v1': (43,114), 'havenfolk-body-v1': (13,78), 'honeykin-body-v1': (11,78)}
+LANDSCAPE_COLORS = {
+    'ochrefolk-body-v1': ('e6c68d', 'a7caba', 'e0a684', 'c8b3d5'),
+    'havenfolk-body-v1': ('d7ddd0', '9fc9d7', 'd0a88e', 'c8bedf'),
+    'honeykin-body-v1': ('e7cb83', 'a9c891', 'd6a17f', 'c7add5'),
+}
+EXTRA_BODIES = {**JOURNEY_BODIES, **LIVING_BODIES, **INCIDENT_BODIES, **ECOLOGY_BODIES, **CULTURE_BODIES, **HABITAT_BODIES, **FRONTIER_BODIES, **LANDSCAPE_BODIES}
+EXTRA_COLORS = {**JOURNEY_COLORS, **LIVING_COLORS, **INCIDENT_COLORS, **ECOLOGY_COLORS, **CULTURE_COLORS, **HABITAT_COLORS, **FRONTIER_COLORS, **LANDSCAPE_COLORS}
 
 def living_crop(png, body, palette):
     row, col = EXTRA_BODIES[body]
@@ -832,7 +850,7 @@ def living_crop(png, body, palette):
 def resident_atlas(png, living=False, incidents=False, ecology=False, culture=False):
     # bake the existing four-direction outline at 4x; original colour pixels stay intact.
     bodies = [*BODIES, *(LIVING_BODIES if living else {}), *(INCIDENT_BODIES if incidents else {}),
-              *(ECOLOGY_BODIES if ecology else {}), *(CULTURE_BODIES if culture else {}), *(HABITAT_BODIES if culture else {}), *(WORK_POSES if culture else {}), *(FRONTIER_BODIES if culture else {}), *(JOURNEY_BODIES if culture else {})]
+              *(ECOLOGY_BODIES if ecology else {}), *(CULTURE_BODIES if culture else {}), *(HABITAT_BODIES if culture else {}), *(WORK_POSES if culture else {}), *(FRONTIER_BODIES if culture else {}), *(JOURNEY_BODIES if culture else {}), *(LANDSCAPE_BODIES if culture else {})]
     cell, width, height = 52, 416, (len(bodies) + 1) * 52
     atlas = bytearray(width * height * 4)
     frames = []

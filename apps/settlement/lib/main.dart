@@ -1023,6 +1023,7 @@ class _LandscapePageState extends State<LandscapePage> {
               for (final p in EnvironmentPreset.values)
                 if (p.index < EnvironmentPreset.pineUplands.index ||
                     p.newFrontier ||
+                    p.hasLandscapeVariant ||
                     region.discoveries.any((d) => d.environment == p) ||
                     !region.freeBuild &&
                         region.discovered.any(

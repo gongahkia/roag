@@ -78,7 +78,11 @@ class _WorldCreationDialogState extends State<WorldCreationDialog> {
   Iterable<EnvironmentPreset> get environments => mode == PlayMode.creative
       ? EnvironmentPreset.values
       : widget.available ??
-            EnvironmentPreset.values.take(EnvironmentPreset.pineUplands.index);
+            EnvironmentPreset.values.where(
+              (p) =>
+                  p.index < EnvironmentPreset.pineUplands.index ||
+                  p.hasLandscapeVariant,
+            );
   @override
   void dispose() {
     seed.dispose();

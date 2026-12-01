@@ -1112,19 +1112,22 @@ class Landscape {
   bool reachesSea(Cell c) => _sailingCourse.containsKey(c);
 
   Map<Cell, Cell?> _coastalWater({required bool underBridges}) {
-    if (![
-      EnvironmentPreset.saltCoast,
-      EnvironmentPreset.tidalIsles,
-    ].contains(generation?.preset)) {
+    final preset = generation?.preset;
+    if (preset != EnvironmentPreset.saltCoast &&
+        preset != EnvironmentPreset.tidalIsles &&
+        preset != EnvironmentPreset.graniteFjord) {
       return {};
     }
+    // The fjord's original mouth retains its connection as parcels grow north.
+    final fjord = preset == EnvironmentPreset.graniteFjord;
+    final mouth = fjord ? 0 : top;
     bool eligible(Cell c) =>
         contains(c) &&
         at(c).terrain == Terrain.water &&
         (underBridges || navigableWater(c));
     final course = <Cell, Cell?>{
-      for (var x = left; x < right; x++)
-        if (eligible(Cell(x, top))) Cell(x, top): null,
+      for (var x = fjord ? 17 : left; x < (fjord ? 27 : right); x++)
+        if (eligible(Cell(x, mouth))) Cell(x, mouth): null,
     };
     final queue = Queue<Cell>.of(course.keys);
     while (queue.isNotEmpty) {

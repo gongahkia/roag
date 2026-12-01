@@ -182,6 +182,21 @@ enum PeopleKind {
     'mireling-v1',
     'Mireling',
     'An authored regional community. Personal traits and jobs remain individual; no movement or hazard immunity.',
+  ),
+  ochrefolk(
+    'ochrefolk-v1',
+    'Ochrefolk',
+    'From Painted Badlands. Drawn to Workshop jobs and time at the Well Court.',
+  ),
+  havenfolk(
+    'havenfolk-v1',
+    'Havenfolk',
+    'From Granite Fjord. Drawn to Ferry Landing jobs and time at the Inn.',
+  ),
+  honeykin(
+    'honeykin-v1',
+    'Honeykin',
+    'From Honeywood Glades. Drawn to Apiary jobs and time in the Meadow.',
   );
 
   final String id, label, effect;
@@ -212,6 +227,9 @@ enum PeopleKind {
     coilfolk,
   ];
   EnvironmentPreset? get homeland => switch (this) {
+    ochrefolk => EnvironmentPreset.paintedBadlands,
+    havenfolk => EnvironmentPreset.graniteFjord,
+    honeykin => EnvironmentPreset.honeywoodGlades,
     brookkin => EnvironmentPreset.wetlands,
     cragfolk => EnvironmentPreset.highlands,
     rainfolk => EnvironmentPreset.deepForest,
@@ -271,6 +289,9 @@ enum PeopleKind {
     _ => const [],
   };
   List<Place> get preferredJobs => switch (this) {
+    ochrefolk => const [Place.workshop],
+    havenfolk => const [Place.ferryLanding],
+    honeykin => const [Place.apiary],
     sunfolk => const [Place.market],
     dunefolk => const [Place.workshop],
     emberkin => const [Place.mineralWorks],
@@ -289,6 +310,9 @@ enum PeopleKind {
   };
   static const culture = [wayfarer, lanternfolk, bellkin];
   Place? get preferredVenue => switch (this) {
+    ochrefolk => Place.wellCourt,
+    havenfolk => Place.inn,
+    honeykin => Place.meadow,
     sunfolk => Place.wellCourt,
     dunefolk => Place.hall,
     emberkin => Place.hall,
@@ -308,6 +332,9 @@ enum PeopleKind {
     _ => null,
   };
   String body(String identity) => switch (this) {
+    ochrefolk => 'ochrefolk-body-v1',
+    havenfolk => 'havenfolk-body-v1',
+    honeykin => 'honeykin-body-v1',
     brookkin => 'brookkin-body-v1',
     cragfolk => 'cragfolk-body-v1',
     rainfolk => 'rainfolk-body-v1',
@@ -365,7 +392,7 @@ enum PeopleKind {
       ...Appearance.cultureBodies,
       ...Appearance.habitatBodies,
       ...Appearance.frontierBodies,
-      ...Appearance.journeyBodies,
+      ...Appearance.regionalBodies,
     ].contains(body),
     imp => body == 'imp-body-v1',
     djinn => body == 'djinn-body-v1',
@@ -392,6 +419,13 @@ enum PeopleKind {
     if (regional.isNotEmpty && n % 100 < 35) {
       return regional[n ~/ 100 % regional.length];
     }
+    final local = switch (environment) {
+      EnvironmentPreset.paintedBadlands => ochrefolk,
+      EnvironmentPreset.graniteFjord => havenfolk,
+      EnvironmentPreset.honeywoodGlades => honeykin,
+      _ => null,
+    };
+    if (local != null) return local;
     final natives = frontier.where((p) => p.homeland == environment).toList();
     if (natives.isNotEmpty) {
       return natives[Appearance.identityHash(identity) % natives.length];
@@ -428,6 +462,18 @@ enum PeopleKind {
   String newName(String identity) {
     final h = Appearance.identityHash(identity);
     final cultureNames = switch (this) {
+      ochrefolk => (
+        ['Tala', 'Rami', 'Azra', 'Beren'],
+        ['Ochre', 'Pass', 'Silt', 'Ridge'],
+      ),
+      havenfolk => (
+        ['Iona', 'Leif', 'Maren', 'Edda'],
+        ['Haven', 'Quay', 'Sound', 'Stone'],
+      ),
+      honeykin => (
+        ['Mira', 'Bryn', 'Tavi', 'Nell'],
+        ['Glade', 'Comb', 'Clover', 'Alder'],
+      ),
       brookkin => (
         ['Ari', 'Neri', 'Tess', 'Orra'],
         ['Brookkin', 'Reed', 'Vale', 'Stone'],

@@ -40,7 +40,7 @@ void main() {
         (Appearance.renderBodies.length +
                 WorkAppearance.poses.length +
                 Appearance.frontierBodies.length +
-                Appearance.journeyBodies.length) *
+                Appearance.regionalBodies.length) *
             8,
       );
       for (var i = 0; i < WorkAppearance.poses.length; i++) {

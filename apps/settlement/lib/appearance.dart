@@ -54,6 +54,12 @@ abstract final class Appearance {
     'lichenfolk-body-v1',
     'mireling-body-v1',
   ];
+  static const regionalBodies = [
+    ...journeyBodies,
+    'ochrefolk-body-v1',
+    'havenfolk-body-v1',
+    'honeykin-body-v1',
+  ];
   static const frontierBodies = [
     'sunfolk-body-v1',
     'dunefolk-body-v1',
@@ -76,13 +82,16 @@ abstract final class Appearance {
   static String resolveBody(String id) =>
       renderBodies.contains(id) ||
           frontierBodies.contains(id) ||
-          journeyBodies.contains(id)
+          regionalBodies.contains(id)
       ? id
       : 'plain-v1';
   static String sprite(String body, int palette) =>
       'person-${resolveBody(body)}-${palettes[palette.clamp(0, 3)]}';
   static String description(String body, int palette) =>
       '${switch (resolveBody(body)) {
+        'ochrefolk-body-v1' => 'Painted Badlands silhouette',
+        'havenfolk-body-v1' => 'Granite Fjord silhouette',
+        'honeykin-body-v1' => 'Honeywood Glades silhouette',
         'brookkin-body-v1' => 'Regional brookkin silhouette',
         'cragfolk-body-v1' => 'Regional cragfolk silhouette',
         'rainfolk-body-v1' => 'Regional rainfolk silhouette',

@@ -129,9 +129,64 @@ enum EnvironmentPreset {
     0,
     0,
     0,
+  ),
+  chalkHollows(
+    'Chalk Hollows',
+    'Pale rock rims enclose inland pools. Follow dry gaps between the hollows and build along the open banks.',
+    0,
+    0,
+    0,
+  ),
+  braidedRiver(
+    'Braided River',
+    'Two channels split around a broad gravel bar and rejoin downstream. Short bridges open the middle ground and far bank.',
+    0,
+    0,
+    0,
+    hasRiver: true,
+  ),
+  heatherMoor(
+    'Heather Moor',
+    'Dry heather ridges wind past bogs and rocky outcrops. Lay paths across wet ground or clear it for buildings.',
+    0,
+    0,
+    0,
+  ),
+  paintedBadlands(
+    'Painted Badlands',
+    'Striped bluffs split dry terraces. Take the rock pass or circle south to reach the spring and the far terrace.',
+    0,
+    0,
+    0,
+  ),
+  graniteFjord(
+    'Granite Fjord',
+    'A deep inlet separates two buildable shores. Connect them around the head of the fjord or staff a ferry across the water.',
+    0,
+    0,
+    0,
+  ),
+  honeywoodGlades(
+    'Honeywood Glades',
+    'Open glades lie between belts of trees. Follow the natural gaps or clear a shorter route to link your farms and apiaries.',
+    0,
+    0,
+    0,
   );
 
-  bool get newFrontier => index >= EnvironmentPreset.sunlands.index;
+  bool get newFrontier => switch (this) {
+    sunlands || emberlands || tidalIsles => true,
+    _ => false,
+  };
+  bool get hasLandscapeVariant => switch (this) {
+    chalkHollows ||
+    braidedRiver ||
+    heatherMoor ||
+    paintedBadlands ||
+    graniteFjord ||
+    honeywoodGlades => true,
+    _ => false,
+  };
   final String label, description;
   final int forestPercent, wetThreshold, rockThreshold;
   final bool hasRiver;

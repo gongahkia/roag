@@ -232,6 +232,7 @@ class SettlementGame extends FlameGame {
       ...BuildArt.ferrySprites,
       ...BuildArt.coastSprites,
       ...BuildArt.habitatSprites,
+      ...BuildArt.badlandsSprites,
       ...InteriorPlan.sprites,
       for (var i = 0; i < 13; i++) 'road$i',
     ];
@@ -1914,7 +1915,7 @@ class _LandscapeLayer extends Component {
     (Appearance.renderBodies.length +
             WorkAppearance.poses.length +
             Appearance.frontierBodies.length +
-            Appearance.journeyBodies.length) *
+            Appearance.regionalBodies.length) *
         8,
     (i) => Rect.fromLTWH(
       i % 8 * 52.0,
@@ -1945,11 +1946,11 @@ class _LandscapeLayer extends Component {
       colors.add(color);
       final work = WorkAppearance.index(r, game.colony.world);
       final body = work == null
-          ? Appearance.journeyBodies.contains(resolved)
+          ? Appearance.regionalBodies.contains(resolved)
                 ? Appearance.renderBodies.length +
                       WorkAppearance.poses.length +
                       Appearance.frontierBodies.length +
-                      Appearance.journeyBodies.indexOf(resolved)
+                      Appearance.regionalBodies.indexOf(resolved)
                 : Appearance.frontierBodies.contains(resolved)
                 ? Appearance.renderBodies.length +
                       WorkAppearance.poses.length +

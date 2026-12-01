@@ -139,6 +139,20 @@ class BuildArt {
     ...HabitatPlant.sprites,
     ...OutdoorAnimal.habitatSprites,
   ];
+  static const badlandsSprites = [
+    'badlands-layered-face',
+    'badlands-broken-face',
+    'badlands-low-ledge',
+    'badlands-pale-bands',
+    'badlands-pale-patches',
+    'badlands-crossed-wash',
+    'badlands-granular-wash',
+    'badlands-angular-silt',
+    'badlands-broken-silt',
+    'badlands-diagonal-slab',
+    'badlands-angular-slab',
+    'badlands-two-mark-slab',
+  ];
   static const roadArt = {
     5: 0,
     10: 2,
@@ -184,6 +198,75 @@ class BuildArt {
   void ground(Canvas canvas, Landscape scene, Cell c) {
     final lot = scene.at(c), x = c.x * 12.0, y = c.y * 12.0;
     final environment = scene.biomeAt(c);
+    if (environment?.hasLandscapeVariant == true &&
+        lot.terrain != Terrain.water) {
+      final (surface, texture, tint) = switch ((environment, lot.terrain)) {
+        (EnvironmentPreset.paintedBadlands, _) => _badlandsSurface(scene, c),
+        (EnvironmentPreset.graniteFjord, Terrain.rock) => (
+          0xff5f656a,
+          'region-r05-c009',
+          0xffadb3b2,
+        ),
+        (EnvironmentPreset.graniteFjord, Terrain.forest) => (
+          0xff354b44,
+          'grass0',
+          0xff4c6256,
+        ),
+        (EnvironmentPreset.graniteFjord, _) => (
+          0xff526762,
+          'region-r05-c017',
+          0xff748980,
+        ),
+        (EnvironmentPreset.honeywoodGlades, Terrain.forest) => (
+          0xff394b2d,
+          'grass0',
+          0xff4b5e37,
+        ),
+        (EnvironmentPreset.honeywoodGlades, _) => (
+          0xff58663b,
+          'grass${lot.grass}',
+          0xff828a4f,
+        ),
+        (_, Terrain.forest) => (0xff343d2d, 'grass0', 0xff4b5438),
+        (EnvironmentPreset.chalkHollows, Terrain.rock) => (
+          0xff837f72,
+          'region-r05-c009',
+          0xffc0b9a2,
+        ),
+        (EnvironmentPreset.chalkHollows, _) => (
+          0xff5a5c45,
+          'region-r05-c017',
+          0xff76775b,
+        ),
+        (EnvironmentPreset.braidedRiver, Terrain.marsh) => (
+          0xff435b50,
+          'swamp-ground',
+          0xff668173,
+        ),
+        (EnvironmentPreset.braidedRiver, _) => (
+          0xff68614c,
+          'region-r05-c002',
+          0xff877d62,
+        ),
+        (EnvironmentPreset.heatherMoor, Terrain.marsh) => (
+          0xff3e5149,
+          'swamp-ground',
+          0xff657660,
+        ),
+        (EnvironmentPreset.heatherMoor, Terrain.rock) => (
+          0xff535158,
+          'region-r05-c014',
+          0xff90858b,
+        ),
+        _ => (0xff4e414c, 'grass${lot.grass}', 0xff745c70),
+      };
+      canvas.drawRect(
+        Rect.fromLTWH(x, y, 12, 12),
+        Paint()..color = Color(surface),
+      );
+      frame(canvas, texture, c, Color(tint));
+      return;
+    }
     if ([
           EnvironmentPreset.sunlands,
           EnvironmentPreset.emberlands,
@@ -384,6 +467,42 @@ class BuildArt {
         );
       }
     }
+  }
+
+  (int, String, int) _badlandsSurface(Landscape scene, Cell c) {
+    final lot = scene.at(c);
+    if (lot.terrain == Terrain.rock) {
+      final band =
+          (c.y + variation(scene.seed, Cell(c.x ~/ 5, 0), 116) % 2) % 7;
+      return switch (band) {
+        0 => (0xff9a6650, 'badlands-pale-bands', 0xffd7ad80),
+        1 => (0xff90604d, 'badlands-pale-patches', 0xffc79873),
+        2 || 3 => (0xff704132, 'badlands-layered-face', 0xffa56449),
+        4 || 5 => (0xff804837, 'badlands-broken-face', 0xffb57252),
+        _ => (0xff8b513d, 'badlands-low-ledge', 0xffc39163),
+      };
+    }
+    if (lot.terrain == Terrain.forest) {
+      return (0xff5e5339, 'grass0', 0xff726345);
+    }
+    if (lot.terrain == Terrain.marsh) {
+      return lot.grass == 0
+          ? (0xff645e47, 'badlands-angular-silt', 0xff817d57)
+          : (0xff605c44, 'badlands-broken-silt', 0xff7c7856);
+    }
+    if (!lot.path && lot.place == null && lot.bridge == null) {
+      final marker = switch (c) {
+        Cell(x: 18, y: 13) => 'badlands-diagonal-slab',
+        Cell(x: 21, y: 14) => 'badlands-angular-slab',
+        Cell(x: 24, y: 15) => 'badlands-two-mark-slab',
+        _ => null,
+      };
+      if (marker != null) return (0xff826447, marker, 0xffbc966a);
+    }
+    final wash = variation(scene.seed, Cell(c.x ~/ 3, c.y ~/ 2), 173) % 7;
+    return wash < 2
+        ? (0xff795c44, 'badlands-granular-wash', 0xff88694b)
+        : (0xff84694a, 'badlands-crossed-wash', 0xff947858);
   }
 
   static String coastFrame(int banks, {bool wave = false}) => switch (banks) {

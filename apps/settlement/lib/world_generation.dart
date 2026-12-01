@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'model.dart';
 import 'frontier_generation.dart';
 
@@ -13,6 +15,7 @@ class _Stream {
 
 abstract final class WorldGeneration {
   static Landscape create(String input, EnvironmentPreset preset) {
+    if (preset.hasLandscapeVariant) return _surfaceVariant(input, preset);
     if (preset.newFrontier) return FrontierGeneration.create(input, preset).$1;
     if (preset.index >= EnvironmentPreset.tundra.index) {
       return _exotic(input, preset);
@@ -21,6 +24,224 @@ abstract final class WorldGeneration {
       return _challenging(input, preset);
     }
     return _base(input, preset);
+  }
+
+  static Landscape _surfaceVariant(String input, EnvironmentPreset preset) {
+    const width = 40, height = 30;
+    final text = canonicalSeed(input), seed = seedNumber(text);
+    final geometry = _Stream(seed, 196613 * (preset.index + 1));
+    final Terrain Function(Cell) shape = switch (preset) {
+      EnvironmentPreset.chalkHollows => _chalkHollows(geometry),
+      EnvironmentPreset.braidedRiver => _braidedRiver(geometry, height),
+      EnvironmentPreset.heatherMoor => _heatherMoor(geometry, width),
+      EnvironmentPreset.paintedBadlands => _paintedBadlands(geometry),
+      EnvironmentPreset.graniteFjord => _graniteFjord(geometry, height),
+      EnvironmentPreset.honeywoodGlades => _honeywoodGlades(geometry),
+      _ => throw ArgumentError.value(preset, 'preset', 'Unknown surface shape'),
+    };
+    final groves = [
+      Cell(7 + geometry.next(3), 7 + geometry.next(2)),
+      Cell(5 + geometry.next(2), 23 + geometry.next(2)),
+      Cell(34 + geometry.next(3), 25 + geometry.next(2)),
+    ];
+    final lots = <Lot>[];
+    for (var y = 0; y < height; y++) {
+      for (var x = 0; x < width; x++) {
+        final c = Cell(x, y);
+        final starter = x <= 10 && y >= 11 && y <= 19;
+        var terrain = starter ? Terrain.ground : shape(c);
+        if (!starter &&
+            terrain == Terrain.ground &&
+            preset != EnvironmentPreset.honeywoodGlades &&
+            groves.any((g) => (c.x - g.x).abs() + (c.y - g.y).abs() <= 2)) {
+          terrain = Terrain.forest;
+        }
+        lots.add(
+          Lot(
+            grass: variation(seed, c, 1247) % 2,
+            terrain: terrain,
+            path: x <= 7 && y == 15,
+            scenery: terrain == Terrain.forest ? Scenery.oak : Scenery.none,
+          ),
+        );
+      }
+    }
+    return Landscape(
+      seed,
+      width,
+      height,
+      lots,
+      generation: GenerationInfo(
+        text,
+        preset,
+        geometry.next(4),
+        version: preset.index >= EnvironmentPreset.paintedBadlands.index
+            ? 8
+            : 7,
+      ),
+    );
+  }
+
+  static Terrain Function(Cell) _paintedBadlands(_Stream geometry) {
+    final west = 18 + geometry.next(2), east = 22 + geometry.next(2);
+    final toe = 21 + geometry.next(3);
+    final northSpur = 5 + geometry.next(3), southSpur = 19 + geometry.next(2);
+    final spring = Cell(29 + geometry.next(4), 14 + geometry.next(3));
+    final springRadius = 2 + geometry.next(2);
+    return (c) {
+      final dx = c.x - spring.x, dy = c.y - spring.y;
+      final distance = dx * dx + dy * dy;
+      if (distance <= springRadius * springRadius) return Terrain.water;
+      if (distance <= springRadius * springRadius + 5 && dy >= 0) {
+        return Terrain.marsh;
+      }
+      if (c.x >= west + (c.y ~/ 4 % 2) &&
+          c.x <= east &&
+          c.y <= toe &&
+          (c.y < 13 || c.y > 15)) {
+        return Terrain.rock;
+      }
+      if ((c.y >= northSpur &&
+              c.y <= northSpur + 1 &&
+              c.x >= 12 &&
+              c.x <= east) ||
+          (c.y >= southSpur &&
+              c.y <= southSpur + 1 &&
+              c.x >= east &&
+              c.x <= 33)) {
+        return Terrain.rock;
+      }
+      return Terrain.ground;
+    };
+  }
+
+  static Terrain Function(Cell) _graniteFjord(_Stream geometry, int height) {
+    final head = 23 + geometry.next(3);
+    final west = 18 + geometry.next(2), east = 24 + geometry.next(2);
+    final berthRow = 14 + geometry.next(3);
+    final banks = [
+      for (var y = 0; y <= head; y++)
+        (
+          west + (y > head - 3 ? 1 : y ~/ 4 % 2),
+          east - (y > head - 3 ? 1 : y ~/ 5 % 2),
+        ),
+    ];
+    final ledge = List.generate(height, (_) => geometry.next(3));
+    return (c) {
+      if (c.y > head) return Terrain.ground;
+      final (left, right) = banks[c.y];
+      if (c.x >= left && c.x <= right) return Terrain.water;
+      if ((c.y - berthRow).abs() <= 1) return Terrain.ground;
+      final shore = c.x < left ? left - c.x : c.x - right;
+      if (shore <= 1 + ledge[c.y] && (c.y < 10 || c.y > 18)) {
+        return Terrain.rock;
+      }
+      return Terrain.ground;
+    };
+  }
+
+  static Terrain Function(Cell) _honeywoodGlades(_Stream geometry) {
+    final first = 13 + geometry.next(3), second = 25 + geometry.next(3);
+    final northGap = 5 + geometry.next(4), southGap = 22 + geometry.next(4);
+    final firstWidth = 3 + geometry.next(2), secondWidth = 3 + geometry.next(2);
+    return (c) {
+      final edge = c.y ~/ 4 % 2;
+      if (c.x >= first + edge &&
+          c.x < first + firstWidth + edge &&
+          (c.y - northGap).abs() > 1) {
+        return Terrain.forest;
+      }
+      if (c.x >= second - edge &&
+          c.x < second + secondWidth - edge &&
+          (c.y - southGap).abs() > 1) {
+        return Terrain.forest;
+      }
+      return Terrain.ground;
+    };
+  }
+
+  static Terrain Function(Cell) _chalkHollows(_Stream geometry) {
+    final pools = [
+      (Cell(15 + geometry.next(4), 6 + geometry.next(3)), 2 + geometry.next(2)),
+      (Cell(23 + geometry.next(4), 21 + geometry.next(3)), 3),
+      (Cell(32 + geometry.next(3), 7 + geometry.next(4)), 2 + geometry.next(2)),
+    ];
+    return (cell) {
+      for (final (center, radius) in pools) {
+        final dx = cell.x - center.x, dy = cell.y - center.y;
+        final distance = dx * dx + dy * dy;
+        if (distance <= radius * radius) return Terrain.water;
+        // the southwest banks stay open for roads and building lots.
+        if (distance <= (radius + 2) * (radius + 2) && (dy < -1 || dx > 1)) {
+          return Terrain.rock;
+        }
+      }
+      return Terrain.ground;
+    };
+  }
+
+  static Terrain Function(Cell) _braidedRiver(_Stream geometry, int height) {
+    final fork = 2 + geometry.next(3), join = height - 3 - geometry.next(3);
+    final spread = 8 + geometry.next(4), west = <int>[], east = <int>[];
+    var center = 14 + geometry.next(4);
+    var previousSeparation = 0;
+    for (var y = 0; y < height; y++) {
+      final separation = math.min(y - fork, join - y).clamp(0, spread);
+      // a channel can shift only one column per row and remain connected.
+      if (y % 3 == 0 &&
+          (y < 14 || y > 16) &&
+          separation == previousSeparation) {
+        center = (center + geometry.next(3) - 1).clamp(13, 19);
+      }
+      west.add(center);
+      east.add(center + separation);
+      previousSeparation = separation;
+    }
+    return (c) {
+      final left = c.x - west[c.y], right = c.x - east[c.y];
+      if (left == 0 || left == 1 || right == 0 || right == 1) {
+        return Terrain.water;
+      }
+      // the mid-map crossing gives both spans aligned dry landing tiles.
+      if (c.y < 14 || c.y > 16) {
+        if (left == -1 || left == 2 || right == -1 || right == 2) {
+          return Terrain.marsh;
+        }
+      }
+      return Terrain.ground;
+    };
+  }
+
+  static Terrain Function(Cell) _heatherMoor(_Stream geometry, int width) {
+    final ridge = <int>[];
+    var y = 15;
+    for (var x = 0; x < width; x++) {
+      if (x >= 11 && x % 3 == 0) y = (y + geometry.next(3) - 1).clamp(12, 18);
+      ridge.add(y);
+    }
+    final bogs = [
+      Cell(5 + geometry.next(3), 4 + geometry.next(3)),
+      Cell(18 + geometry.next(4), 5 + geometry.next(4)),
+      Cell(33 + geometry.next(3), 6 + geometry.next(3)),
+      Cell(15 + geometry.next(4), 23 + geometry.next(3)),
+      Cell(29 + geometry.next(4), 24 + geometry.next(3)),
+    ];
+    final tors = [
+      Cell(13 + geometry.next(4), 10),
+      Cell(24 + geometry.next(5), 19),
+      Cell(35 + geometry.next(3), 10),
+    ];
+    return (c) {
+      if ((c.y - ridge[c.x]).abs() <= 2) return Terrain.ground;
+      if (tors.any((t) => (c.x - t.x).abs() + (c.y - t.y).abs() <= 1)) {
+        return Terrain.rock;
+      }
+      for (final b in bogs) {
+        final dx = c.x - b.x, dy = c.y - b.y;
+        if (dx * dx + 2 * dy * dy <= 40) return Terrain.marsh;
+      }
+      return Terrain.ground;
+    };
   }
 
   static Landscape _exotic(String input, EnvironmentPreset preset) {

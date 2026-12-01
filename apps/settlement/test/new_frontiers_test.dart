@@ -78,7 +78,7 @@ void main() {
       final previous = [...Appearance.renderBodies, ...WorkAppearance.poses];
       expect(
         frames.length,
-        (previous.length + 6 + Appearance.journeyBodies.length) * 8,
+        (previous.length + 6 + Appearance.regionalBodies.length) * 8,
       );
       for (var i = 0; i < previous.length; i++) {
         for (var j = 0; j < 8; j++) {
