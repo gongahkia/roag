@@ -1,0 +1,1209 @@
+{
+  "date": "2026-12-01",
+  "controlBundle": "4f7a70117bd6a12eb5a8e602665e6031b2434dde4474b548eb9ebcc2ec5dcbeb",
+  "finalBundle": "544ef77cbb48cc0d6155f17f6bd70e8245a6c0b9df881b919bad1178b4477e57",
+  "nativeCpuBatches": [
+    {
+      "population": 32,
+      "changingStandingInputs": false,
+      "repeat": 0,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 43128,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": false,
+      "repeat": 0,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 5644,
+      "slotRefreshes": 1
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": false,
+      "repeat": 1,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 8599,
+      "slotRefreshes": 1
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": false,
+      "repeat": 1,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 21306,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": false,
+      "repeat": 2,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 20134,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": false,
+      "repeat": 2,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 788,
+      "slotRefreshes": 1
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": false,
+      "repeat": 3,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 972,
+      "slotRefreshes": 1
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": false,
+      "repeat": 3,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 19527,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": false,
+      "repeat": 4,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 19606,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": false,
+      "repeat": 4,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 778,
+      "slotRefreshes": 1
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": false,
+      "repeat": 5,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 882,
+      "slotRefreshes": 1
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": false,
+      "repeat": 5,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 19636,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": true,
+      "repeat": 0,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 24986,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": true,
+      "repeat": 0,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 15758,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": true,
+      "repeat": 1,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 11767,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": true,
+      "repeat": 1,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 21814,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": true,
+      "repeat": 2,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 21943,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": true,
+      "repeat": 2,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 11083,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": true,
+      "repeat": 3,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 11193,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": true,
+      "repeat": 3,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 21793,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": true,
+      "repeat": 4,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 21148,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": true,
+      "repeat": 4,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 10722,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": true,
+      "repeat": 5,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 11096,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 32,
+      "changingStandingInputs": true,
+      "repeat": 5,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 21528,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": false,
+      "repeat": 0,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 573147,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": false,
+      "repeat": 0,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 19969,
+      "slotRefreshes": 1
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": false,
+      "repeat": 1,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 19747,
+      "slotRefreshes": 1
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": false,
+      "repeat": 1,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 571820,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": false,
+      "repeat": 2,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 570808,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": false,
+      "repeat": 2,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 20360,
+      "slotRefreshes": 1
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": false,
+      "repeat": 3,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 25841,
+      "slotRefreshes": 1
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": false,
+      "repeat": 3,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 583203,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": false,
+      "repeat": 4,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 572269,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": false,
+      "repeat": 4,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 20826,
+      "slotRefreshes": 1
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": false,
+      "repeat": 5,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 20090,
+      "slotRefreshes": 1
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": false,
+      "repeat": 5,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 574323,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": true,
+      "repeat": 0,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 592933,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": true,
+      "repeat": 0,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 219144,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": true,
+      "repeat": 1,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 216059,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": true,
+      "repeat": 1,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 580393,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": true,
+      "repeat": 2,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 573323,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": true,
+      "repeat": 2,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 211362,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": true,
+      "repeat": 3,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 216008,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": true,
+      "repeat": 3,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 591940,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": true,
+      "repeat": 4,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 591921,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": true,
+      "repeat": 4,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 216793,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": true,
+      "repeat": 5,
+      "candidate": true,
+      "frames": 4000,
+      "elapsedUs": 216836,
+      "slotRefreshes": 4001
+    },
+    {
+      "population": 628,
+      "changingStandingInputs": true,
+      "repeat": 5,
+      "candidate": false,
+      "frames": 4000,
+      "elapsedUs": 585073,
+      "slotRefreshes": 4001
+    }
+  ],
+  "nativeCpuSummary": [
+    {
+      "population": 32,
+      "standingInputsChangeEveryFrame": false,
+      "beforeUs": 4.909,
+      "afterUs": 0.2205,
+      "reductionPercent": 95.5082501527806
+    },
+    {
+      "population": 32,
+      "standingInputsChangeEveryFrame": true,
+      "beforeUs": 5.44825,
+      "afterUs": 2.774,
+      "reductionPercent": 49.08456843940715
+    },
+    {
+      "population": 628,
+      "standingInputsChangeEveryFrame": false,
+      "beforeUs": 143.06725,
+      "afterUs": 5.09,
+      "reductionPercent": 96.44223258642351
+    },
+    {
+      "population": 628,
+      "standingInputsChangeEveryFrame": true,
+      "beforeUs": 146.26825,
+      "afterUs": 54.01475,
+      "reductionPercent": 63.071445785397714
+    }
+  ],
+  "browserComparisons": [
+    {
+      "stage": "browser",
+      "build": "control",
+      "name": "max",
+      "speed": 0,
+      "frameMs": {
+        "count": 598,
+        "mean": 16.721739130434774,
+        "p50": 16.69999999999891,
+        "p95": 16.799999999999272,
+        "max": 33.30000000000109
+      },
+      "presentationUs": {
+        "count": 633,
+        "mean": 307.74091627172197,
+        "p50": 300,
+        "p95": 500,
+        "max": 1000
+      },
+      "advancedSeconds": 0,
+      "delta": {
+        "standingSlotRefreshes": null,
+        "modelCalls": 633,
+        "worldRenders": 595,
+        "coveredRenders": 0,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 595,
+        "routeSearches": 0,
+        "expansions": 0,
+        "fieldsBuilt": 0,
+        "cacheHits": 0,
+        "cacheEvictions": 0,
+        "planned": 0,
+        "discardedPlans": 0,
+        "hazardTicks": 0,
+        "activeModelUs": 0,
+        "backgroundModelUs": 0,
+        "tradeUs": 0,
+        "regionalSchedulingUs": 0
+      },
+      "valid": true,
+      "hostStallPercent": {
+        "cpu_some": 2.6825719120135365,
+        "cpu_full": 0,
+        "memory_some": 0.02541057031949836,
+        "memory_full": 0.017925748979794966,
+        "io_some": 0.11248133771275008,
+        "io_full": 0.08589628744898975
+      },
+      "heapBytes": {
+        "start": 85106187,
+        "end": 83110231,
+        "min": 79980147,
+        "max": 144488156,
+        "decreases": 3
+      }
+    },
+    {
+      "stage": "browser",
+      "build": "candidate",
+      "name": "max",
+      "speed": 0,
+      "frameMs": {
+        "count": 567,
+        "mean": 17.636155202821865,
+        "p50": 16.69999999999891,
+        "p95": 16.799999999999272,
+        "max": 133.39999999999964
+      },
+      "presentationUs": {
+        "count": 610,
+        "mean": 317.5344262295082,
+        "p50": 300,
+        "p95": 500,
+        "max": 2799
+      },
+      "advancedSeconds": 0,
+      "delta": {
+        "standingSlotRefreshes": 0,
+        "modelCalls": 610,
+        "worldRenders": 571,
+        "coveredRenders": 0,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 571,
+        "routeSearches": 0,
+        "expansions": 0,
+        "fieldsBuilt": 0,
+        "cacheHits": 0,
+        "cacheEvictions": 0,
+        "planned": 0,
+        "discardedPlans": 0,
+        "hazardTicks": 0,
+        "activeModelUs": 0,
+        "backgroundModelUs": 0,
+        "tradeUs": 0,
+        "regionalSchedulingUs": 0
+      },
+      "valid": true,
+      "hostStallPercent": {
+        "cpu_some": 5.815623445118917,
+        "cpu_full": 0,
+        "memory_some": 0.021235943875012438,
+        "memory_full": 0.014210369190964276,
+        "io_some": 0.2337346999701463,
+        "io_full": 0.13046074236242414
+      },
+      "heapBytes": {
+        "start": 88759064,
+        "end": 128847649,
+        "min": 88759064,
+        "max": 140488653,
+        "decreases": 3
+      }
+    },
+    {
+      "stage": "browser",
+      "build": "control",
+      "name": "max",
+      "speed": 4,
+      "frameMs": {
+        "count": 490,
+        "mean": 20.509183673469394,
+        "p50": 16.699999999999818,
+        "p95": 33.399999999999636,
+        "max": 100
+      },
+      "presentationUs": {
+        "count": 531,
+        "mean": 243.4783427495292,
+        "p50": 201,
+        "p95": 400,
+        "max": 1299
+      },
+      "advancedSeconds": 38.900000000008845,
+      "delta": {
+        "standingSlotRefreshes": null,
+        "modelCalls": 531,
+        "worldRenders": 490,
+        "coveredRenders": 0,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 490,
+        "routeSearches": 128871,
+        "expansions": 1052557,
+        "fieldsBuilt": 637,
+        "cacheHits": 127820,
+        "cacheEvictions": 0,
+        "planned": 1577,
+        "discardedPlans": 113,
+        "hazardTicks": 0,
+        "activeModelUs": 2006496,
+        "backgroundModelUs": 0,
+        "tradeUs": 8400,
+        "regionalSchedulingUs": 1003
+      },
+      "valid": true,
+      "hostStallPercent": {
+        "cpu_some": 2.3288996731702487,
+        "cpu_full": 0,
+        "memory_some": 0.0605031197385362,
+        "memory_full": 0.016915915618500543,
+        "io_some": 0.16097850846786174,
+        "io_full": 0.09457264534020006
+      },
+      "heapBytes": {
+        "start": 104891418,
+        "end": 142612353,
+        "min": 89443541,
+        "max": 144216944,
+        "decreases": 6
+      }
+    },
+    {
+      "stage": "browser",
+      "build": "candidate",
+      "name": "max",
+      "speed": 4,
+      "frameMs": {
+        "count": 489,
+        "mean": 20.51738241308795,
+        "p50": 16.699999999999818,
+        "p95": 33.399999999999636,
+        "max": 116.69999999999982
+      },
+      "presentationUs": {
+        "count": 535,
+        "mean": 251.94766355140186,
+        "p50": 201,
+        "p95": 400,
+        "max": 1500
+      },
+      "advancedSeconds": 38.900000000008845,
+      "delta": {
+        "standingSlotRefreshes": 149,
+        "modelCalls": 535,
+        "worldRenders": 494,
+        "coveredRenders": 0,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 494,
+        "routeSearches": 128871,
+        "expansions": 1052557,
+        "fieldsBuilt": 637,
+        "cacheHits": 127820,
+        "cacheEvictions": 0,
+        "planned": 1577,
+        "discardedPlans": 113,
+        "hazardTicks": 0,
+        "activeModelUs": 2012321,
+        "backgroundModelUs": 0,
+        "tradeUs": 8402,
+        "regionalSchedulingUs": 300
+      },
+      "valid": true,
+      "hostStallPercent": {
+        "cpu_some": 2.3911630671686153,
+        "cpu_full": 0,
+        "memory_some": 0.008737864077669903,
+        "memory_full": 0.0049930651872399446,
+        "io_some": 0.1276005547850208,
+        "io_full": 0.0832871012482663
+      },
+      "heapBytes": {
+        "start": 117527641,
+        "end": 96349990,
+        "min": 96349990,
+        "max": 160877894,
+        "decreases": 8
+      }
+    },
+    {
+      "stage": "browser",
+      "build": "control",
+      "name": "content",
+      "speed": 0,
+      "frameMs": {
+        "count": 597,
+        "mean": 16.74958123953098,
+        "p50": 16.69999999999891,
+        "p95": 16.799999999999272,
+        "max": 33.400000000001455
+      },
+      "presentationUs": {
+        "count": 631,
+        "mean": 197.56735340729003,
+        "p50": 200,
+        "p95": 301,
+        "max": 401
+      },
+      "advancedSeconds": 0,
+      "delta": {
+        "standingSlotRefreshes": null,
+        "modelCalls": 631,
+        "worldRenders": 592,
+        "coveredRenders": 0,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 592,
+        "routeSearches": 0,
+        "expansions": 0,
+        "fieldsBuilt": 0,
+        "cacheHits": 0,
+        "cacheEvictions": 0,
+        "planned": 0,
+        "discardedPlans": 0,
+        "hazardTicks": 0,
+        "activeModelUs": 0,
+        "backgroundModelUs": 0,
+        "tradeUs": 0,
+        "regionalSchedulingUs": 0
+      },
+      "valid": true,
+      "hostStallPercent": {
+        "cpu_some": 2.960055782448451,
+        "cpu_full": 0,
+        "memory_some": 0.012650662416575356,
+        "memory_full": 0.008397250722183485,
+        "io_some": 0.08830560812829963,
+        "io_full": 0.06005578244845104
+      },
+      "heapBytes": {
+        "start": 82028336,
+        "end": 84358401,
+        "min": 64344581,
+        "max": 88419745,
+        "decreases": 2
+      }
+    },
+    {
+      "stage": "browser",
+      "build": "candidate",
+      "name": "content",
+      "speed": 0,
+      "frameMs": {
+        "count": 571,
+        "mean": 17.512434325744294,
+        "p50": 16.69999999999891,
+        "p95": 33.19999999999891,
+        "max": 33.400000000001455
+      },
+      "presentationUs": {
+        "count": 611,
+        "mean": 193.51554828150572,
+        "p50": 200,
+        "p95": 301,
+        "max": 500
+      },
+      "advancedSeconds": 0,
+      "delta": {
+        "standingSlotRefreshes": 0,
+        "modelCalls": 611,
+        "worldRenders": 572,
+        "coveredRenders": 0,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 572,
+        "routeSearches": 0,
+        "expansions": 0,
+        "fieldsBuilt": 0,
+        "cacheHits": 0,
+        "cacheEvictions": 0,
+        "planned": 0,
+        "discardedPlans": 0,
+        "hazardTicks": 0,
+        "activeModelUs": 0,
+        "backgroundModelUs": 0,
+        "tradeUs": 0,
+        "regionalSchedulingUs": 0
+      },
+      "valid": true,
+      "hostStallPercent": {
+        "cpu_some": 3.8721342495767357,
+        "cpu_full": 0,
+        "memory_some": 0.013215815157852803,
+        "memory_full": 0.010437207449457225,
+        "io_some": 0.1655611990837566,
+        "io_full": 0.11855392889154467
+      },
+      "heapBytes": {
+        "start": 56946825,
+        "end": 93942074,
+        "min": 56946825,
+        "max": 93942074,
+        "decreases": 5
+      }
+    },
+    {
+      "stage": "browser",
+      "build": "control",
+      "name": "content",
+      "speed": 4,
+      "frameMs": {
+        "count": 562,
+        "mean": 17.822419928825603,
+        "p50": 16.699999999999818,
+        "p95": 33.29999999999927,
+        "max": 66.69999999999982
+      },
+      "presentationUs": {
+        "count": 604,
+        "mean": 206.81953642384107,
+        "p50": 200,
+        "p95": 399,
+        "max": 600
+      },
+      "advancedSeconds": 39.35000000000895,
+      "delta": {
+        "standingSlotRefreshes": null,
+        "modelCalls": 604,
+        "worldRenders": 561,
+        "coveredRenders": 0,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 561,
+        "routeSearches": 8778,
+        "expansions": 3774,
+        "fieldsBuilt": 60,
+        "cacheHits": 8162,
+        "cacheEvictions": 0,
+        "planned": 574,
+        "discardedPlans": 0,
+        "hazardTicks": 0,
+        "activeModelUs": 295824,
+        "backgroundModelUs": 0,
+        "tradeUs": 7397,
+        "regionalSchedulingUs": 1697
+      },
+      "valid": true,
+      "hostStallPercent": {
+        "cpu_some": 3.297593476531424,
+        "cpu_full": 0,
+        "memory_some": 0.014488862370723945,
+        "memory_full": 0.007925616547334924,
+        "io_some": 0.42629276054097054,
+        "io_full": 0.30178003182179797
+      },
+      "heapBytes": {
+        "start": 79302823,
+        "end": 86444345,
+        "min": 66736622,
+        "max": 102608877,
+        "decreases": 4
+      }
+    },
+    {
+      "stage": "browser",
+      "build": "candidate",
+      "name": "content",
+      "speed": 4,
+      "frameMs": {
+        "count": 554,
+        "mean": 18.04981949458482,
+        "p50": 16.69999999999891,
+        "p95": 33.30000000000018,
+        "max": 66.70000000000073
+      },
+      "presentationUs": {
+        "count": 590,
+        "mean": 202.86101694915254,
+        "p50": 200,
+        "p95": 399,
+        "max": 1101
+      },
+      "advancedSeconds": 38.950000000008856,
+      "delta": {
+        "standingSlotRefreshes": 255,
+        "modelCalls": 590,
+        "worldRenders": 547,
+        "coveredRenders": 0,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 547,
+        "routeSearches": 8767,
+        "expansions": 3774,
+        "fieldsBuilt": 60,
+        "cacheHits": 8161,
+        "cacheEvictions": 0,
+        "planned": 564,
+        "discardedPlans": 0,
+        "hazardTicks": 0,
+        "activeModelUs": 302612,
+        "backgroundModelUs": 0,
+        "tradeUs": 7598,
+        "regionalSchedulingUs": 1601
+      },
+      "valid": true,
+      "hostStallPercent": {
+        "cpu_some": 3.497216699801193,
+        "cpu_full": 0,
+        "memory_some": 0.012007952286282306,
+        "memory_full": 0.009214711729622266,
+        "io_some": 0.21824055666003978,
+        "io_full": 0.14497017892644135
+      },
+      "heapBytes": {
+        "start": 87749164,
+        "end": 84300198,
+        "min": 70488981,
+        "max": 100180886,
+        "decreases": 8
+      }
+    },
+    {
+      "stage": "reverse",
+      "build": "candidate",
+      "name": "max",
+      "speed": 4,
+      "frameMs": {
+        "count": 419,
+        "mean": 23.984725536992844,
+        "p50": 16.700000000000728,
+        "p95": 50,
+        "max": 116.69999999999982
+      },
+      "presentationUs": {
+        "count": 465,
+        "mean": 280.0236559139785,
+        "p50": 299,
+        "p95": 500,
+        "max": 1399
+      },
+      "advancedSeconds": 38.45000000000874,
+      "delta": {
+        "standingSlotRefreshes": 136,
+        "modelCalls": 465,
+        "worldRenders": 422,
+        "coveredRenders": 0,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 422,
+        "routeSearches": 126841,
+        "expansions": 1050795,
+        "fieldsBuilt": 636,
+        "cacheHits": 125799,
+        "cacheEvictions": 0,
+        "planned": 1562,
+        "discardedPlans": 113,
+        "hazardTicks": 0,
+        "activeModelUs": 2195098,
+        "backgroundModelUs": 0,
+        "tradeUs": 10204,
+        "regionalSchedulingUs": 1102
+      },
+      "valid": true,
+      "hostStallPercent": {
+        "cpu_some": 4.142697407480704,
+        "cpu_full": 0,
+        "memory_some": 0.15006926578270333,
+        "memory_full": 0.1305264199485454,
+        "io_some": 1.161428854146052,
+        "io_full": 0.7775380961804869
+      },
+      "heapBytes": {
+        "start": 104049999,
+        "end": 125108292,
+        "min": 76945476,
+        "max": 132972246,
+        "decreases": 8
+      }
+    },
+    {
+      "stage": "reverse",
+      "build": "control",
+      "name": "max",
+      "speed": 4,
+      "frameMs": {
+        "count": 412,
+        "mean": 24.513592233009714,
+        "p50": 16.700000000000728,
+        "p95": 50,
+        "max": 150
+      },
+      "presentationUs": {
+        "count": 453,
+        "mean": 310.242825607064,
+        "p50": 300,
+        "p95": 500,
+        "max": 2101
+      },
+      "advancedSeconds": 38.45000000000874,
+      "delta": {
+        "standingSlotRefreshes": null,
+        "modelCalls": 453,
+        "worldRenders": 411,
+        "coveredRenders": 0,
+        "terrainViewBuilds": 0,
+        "terrainViewHits": 411,
+        "routeSearches": 126841,
+        "expansions": 1050795,
+        "fieldsBuilt": 636,
+        "cacheHits": 125799,
+        "cacheEvictions": 0,
+        "planned": 1562,
+        "discardedPlans": 113,
+        "hazardTicks": 0,
+        "activeModelUs": 2245291,
+        "backgroundModelUs": 0,
+        "tradeUs": 11200,
+        "regionalSchedulingUs": 1398
+      },
+      "valid": true,
+      "hostStallPercent": {
+        "cpu_some": 3.8481682095725818,
+        "cpu_full": 0,
+        "memory_some": 0.33669489856214296,
+        "memory_full": 0.32377388221390585,
+        "io_some": 0.5477841244829623,
+        "io_full": 0.34643490250147724
+      },
+      "heapBytes": {
+        "start": 113347526,
+        "end": 115978941,
+        "min": 86575001,
+        "max": 142352368,
+        "decreases": 10
+      }
+    }
+  ],
+  "legacyReplayCheckpoints": [
+    {
+      "file": "dense-initial-0.json",
+      "sha256": "5cd680107ba5cc49900886c915e3a5686dccdd19d7f8bba770c0ffe5ef561c0a"
+    },
+    {
+      "file": "dense-initial-100.json",
+      "sha256": "88afa0ac09f541d8c144ade150ad856f3665c1fdb533a2f729fd8cb686b19687"
+    },
+    {
+      "file": "dense-initial-200.json",
+      "sha256": "ce3cc3ff85046dad335fdbaadf056076a4f26de1dcdc8754bd588cd2f56c69f8"
+    },
+    {
+      "file": "dense-initial-300.json",
+      "sha256": "ca8a1bdd09ba35f16bbbb8f6beebbef4b8c9e6db07882068427c2f20b0683f44"
+    },
+    {
+      "file": "dense-initial-400.json",
+      "sha256": "c2a43eb84b6668e0df7582d3977b3ddb59a8564100f64b1e9c6f088dfc070116"
+    },
+    {
+      "file": "dense-initial-500.json",
+      "sha256": "2a915ad9545d6327a6a0342a45d6d80a803393293f9a69ac41200b3ba981ab6f"
+    },
+    {
+      "file": "dense-initial-600.json",
+      "sha256": "3a4bfdce73bf0d725fdc1f993a666f55405a2763dfa7083458ec5e401faa993d"
+    },
+    {
+      "file": "dense-initial-700.json",
+      "sha256": "f26d38f903a85ea88dfb3a506aa373d92e597237012153416e08e5abb2731d5b"
+    },
+    {
+      "file": "dense-initial-800.json",
+      "sha256": "deac1d7f98fbc03e21478fe1b5799ba1dd7a90ba1e4ca140f22b3dad10404699"
+    },
+    {
+      "file": "dense-max-0.json",
+      "sha256": "c49a4917ee6439dd5631238d623b23d4d2c210724d8867c9db2197c24cce3da2"
+    },
+    {
+      "file": "dense-max-100.json",
+      "sha256": "116cfbfe7af3c4e90f1058cadfc3a44aef36f77f255d2dd5ed428202b3cc1884"
+    },
+    {
+      "file": "dense-max-200.json",
+      "sha256": "95353a1742c766d0d538eb2b0ee0730591318f97838d471bc0856fbd7db857a1"
+    },
+    {
+      "file": "dense-max-300.json",
+      "sha256": "a42e74190773f278e26fa313913854d08d0271771f3ccaba397cc66613830cda"
+    },
+    {
+      "file": "dense-max-400.json",
+      "sha256": "2de7bf888bd7333bfee2830d25a4b179c9a9c3e1fd4e14c640d73c2809b03823"
+    },
+    {
+      "file": "dense-max-500.json",
+      "sha256": "bb125085e42a09dc2a47ea4f49cf34f20bce6f2890abba3129efca444a45dc71"
+    },
+    {
+      "file": "dense-max-600.json",
+      "sha256": "4092367fb63dd9f0e08f4f0ce37f00ec51b4615d4576194aa8837036c59cf101"
+    },
+    {
+      "file": "dense-max-700.json",
+      "sha256": "73e1326febfc998bd20073c4ab1b482a563a9e11e0537973238e8d01cdfdca17"
+    },
+    {
+      "file": "dense-max-800.json",
+      "sha256": "2b73cc48f5030617b9d2ea99f7e11fcdc9117d4b37200eb6b46884c4dd9b9554"
+    },
+    {
+      "file": "generated-max-0.json",
+      "sha256": "69252348f770dbdfe5068d311b058728b1c1f274f576e31134f744635f1cc1ca"
+    },
+    {
+      "file": "generated-max-100.json",
+      "sha256": "52f62a3febce1dc9d732faa7b2f743e5e74724c2ad85cd0e1899b3ba31597804"
+    },
+    {
+      "file": "generated-max-200.json",
+      "sha256": "4d03e0388ba08fba30771db5bb74c8c1bfe23d4ac37bec0635f0b2c4aa59ebd6"
+    },
+    {
+      "file": "generated-max-300.json",
+      "sha256": "5717aa8bbc7cdf1a71a42ee1b7bb43a8027f46be49b250d5334e5aaab95e5cc5"
+    },
+    {
+      "file": "generated-max-400.json",
+      "sha256": "1ef0bf2c88a681a3696e14e467515e3d2f547421def16fd9dbdbd1ba25698eb0"
+    },
+    {
+      "file": "generated-max-500.json",
+      "sha256": "e6954902611c84f21379d618077da985609d767b1d33c74e51fa26c177ffefb6"
+    },
+    {
+      "file": "generated-max-600.json",
+      "sha256": "1e0dd00b1a7d6e042e3962c7f6131401eb2e461379e47a6bf3945963aa1ff23a"
+    },
+    {
+      "file": "generated-max-700.json",
+      "sha256": "53d8650394c7487f23b134201f58fef36792596b2d850e22ec20da5361a34224"
+    },
+    {
+      "file": "generated-max-800.json",
+      "sha256": "6189fc3ee0b875e82efcf5d7b85aec756f5f968b214da0386a2558b270f1de66"
+    }
+  ],
+  "pixelComparisons": [
+    {
+      "view": 0,
+      "identical": true,
+      "changedBounds": null
+    },
+    {
+      "view": 1,
+      "identical": true,
+      "changedBounds": null
+    },
+    {
+      "view": 2,
+      "identical": true,
+      "changedBounds": null
+    }
+  ],
+  "browserFlows": [
+    {
+      "mode": "Survival",
+      "all15Bodies": true,
+      "pureSurveys": 3,
+      "realCommissions": 4,
+      "placedNativeAssemblies": 4,
+      "roomUndoRedo": true,
+      "uiRequestedNewFinish": true,
+      "exactReload": true,
+      "pageErrors": []
+    },
+    {
+      "mode": "Creative",
+      "all15Bodies": true,
+      "pureSurveys": 3,
+      "realCommissions": 4,
+      "placedNativeAssemblies": 4,
+      "roomUndoRedo": true,
+      "uiRequestedNewFinish": true,
+      "exactReload": true,
+      "pageErrors": []
+    }
+  ],
+  "appTests": 597,
+  "poseOracleFrames": 1200,
+  "rawEvidence": "/var/tmp/roag-presentation-cache",
+  "limitations": [
+    "Native assignment timing is not simulation or total frame time.",
+    "Browser frame timing is mixed and host pressure differs; no general FPS, GC or process-RAM gain is established.",
+    "Initial prototype cached refreshes but still sorted all people; final refresh sorts only new assignments.",
+    "Initial CPU batch overlapped a build; excluded from final CPU acceptance.",
+    "Initial E2E URL concatenated a query with the QA path; fixed URL resolution and failure-capture masking.",
+    "An old control server stopped; final comparisons use a verified byte-identical replacement.",
+    "An intermediate lint failure and working-directory typo were corrected."
+  ],
+  "commits": [
+    "72cb209d",
+    "215dd2a0"
+  ],
+  "normalUrl": "http://127.0.0.1:37612/roag/settlement/"
+}

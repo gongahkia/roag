@@ -5,6 +5,24 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
+The follow-up standing-slot optimization is implemented; see
+STANDING_SLOT_PERFORMANCE.md and evidence/standing-slot-cache.json. Cosmetic
+assignments are reused until relevant visible inputs change; refresh sorts only
+people needing new slots. Animation time and live poses still advance. Native
+628-resident fixture cost drops 143.07→5.09 µs for stable inputs and 146.27→54.01 µs
+for changing standing inputs. Browser maximum-map 4× skips 72% of assignment
+refreshes, but overall FPS gain remains unverified: frame timings are mixed and
+host pressure varies. No simulation, sprite, identity, accounting or save change.
+
+All 597 app tests, clean analysis, both-mode release flows, 27 exact full replay
+checkpoints and three pixel-identical reference views pass. Pose equivalence
+against a frozen implementation covers 1,200 changing-input frames. The final
+Sudo-disabled build/standing-final bundle is
+544ef77cbb48cc0d6155f17f6bd70e8245a6c0b9df881b919bad1178b4477e57.
+It is copied without QA/profile fixtures to build/site/settlement; HTTP 37612
+matches. Raw evidence is /var/tmp/roag-presentation-cache. The previous Round 10
+checkpoint below retains its old bundle hashes and verification limits.
+
 The owner approved all sixty Round 10 recommendations. Integration is complete:
 raised timber settlement frontages, webbed ruin studies and waterside workshop
 courtyards (twenty crops each), with 43 commissioned furnishing designs using 51
