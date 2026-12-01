@@ -1,6 +1,6 @@
 # ROAG Settlement · Roadmap and verified status
 
-Status reviewed on 30 November 2026 (Singapore time). Implementation reports and
+Status reviewed on 1 December 2026 (Singapore time). Implementation reports and
 executable repository state determine completion; the owner's handoff determines
 product intent. [PROJECT_VISION.md](PROJECT_VISION.md) holds that intent and
 [ENGINEERING_GUIDE.md](ENGINEERING_GUIDE.md) maps the current code and workflow.
@@ -11,6 +11,28 @@ workflow is disabled. Continue locally. Do not republish without a new explicit
 request. Historical release verification remains recorded in Goal 12.
 
 ## Current content and performance checkpoint
+
+Round 10 implements all **60 approved crops** in raised timber districts, webbed
+ruin studies and waterside workshop courtyards. There are 43 new commissioned
+furnishing designs and nine native regional overview glyphs, using existing
+world environments, work, supplies and save rules. **850 accepted selections
+across ten rounds are implemented**, with 916 source bindings and 6,131 unbound
+canonical records. Unselected art remains outside the approved scope.
+
+The performance pass covers generated maximum land and 628 residents, multiple
+local villages versus separately founded towns, actual expansion, panning,
+interiors/catalogues, saves, navigation, background work, allocation, traced GC
+and process PSS. The closed selector bounds hidden-label layout. A room layer
+caching trial was measured and removed after mixed raster results. Exact
+replay/pixel and both-mode
+release flows pass. Timings include regressions and substantial same-binary host
+variance; instrumented stress repeats show CPU/memory/I/O contention and unequal
+model advancement. Performance equivalence remains unverified; no universal FPS,
+hardware-GPU or low-memory acceptance is claimed.
+[Round 10 content, measurements and limits](ROUND_10_CONTENT.md),
+[retained measurements](evidence/round-10-content.json).
+
+The following Round 9 checkpoint is historical.
 
 Round 9 implements all **72 approved crops**: fifteen regional resident bodies,
 living habitats, native camp enclosures/objects and assembled weathered landmarks.
@@ -107,7 +129,7 @@ The exact player save, hardware-accelerated browsers and physical display latenc
 remain unverified. Preserve native scale, identities, fixed ticks, deterministic
 outcomes, background work and economic accounting when selecting further changes.
 
-All 790 accepted selections across Rounds 1–9 are complete. The remaining
+At the historical Round 9 checkpoint, all 790 selections were complete. The remaining
 unused catalogue is available for future selection. The local-only hosting
 decision continues. [Continuation and remaining scope](LOCAL_CODEX_HANDOFF.md).
 

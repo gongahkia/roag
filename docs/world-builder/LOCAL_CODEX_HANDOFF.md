@@ -1,23 +1,66 @@
 # ROAG Settlement · local Codex handoff
 
-Updated 30 November 2026 (Asia/Singapore). This is a continuation prompt and current
+Updated 1 December 2026 (Asia/Singapore). This is a continuation prompt and current
 orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
-The owner requested a further audit after Round 9. Round 10 now proposes sixty
-unbound, RGBA/mask-distinct crops in three groups: raised timber settlements,
-webbed underground ruins and waterside workshop courtyards (twenty each). See
-ROUND_10_SPRITE_AUDIT.md and sprite-selections/round-10-proposal.json. All 790
-previous picks remain bound; current source bindings are 856 and unbound canonical
-records 6,192. Visual review covered 454 candidates; leftovers are mostly actors,
-props and modern/ambiguous terrain, not thousands of suitable new environments.
-Recommendations are not approved integration work. The owner should select in
-the local picker on 37630, which saves only round-10.json; nothing is preselected.
-The picker was opened in T3. Asset/source checks and disposable desktop/mobile
-picker save/reload/export/preservation tests pass. No gameplay changed in this
-selection pass, so no new runtime/performance acceptance is claimed. Round 9's
-completed implementation follows.
+The owner approved all sixty Round 10 recommendations. Integration is complete:
+raised timber settlement frontages, webbed ruin studies and waterside workshop
+courtyards (twenty crops each), with 43 commissioned furnishing designs using 51
+crops and nine native regional overview glyphs. See ROUND_10_CONTENT.md,
+evidence/round-10-content.json and sprite-selections/round-10-plan.json. These are
+bounded presentation/commission roles in existing environments; no new terrain
+preset, resident body, simulation clock, save field or mechanical bonus is added.
+Whole native assemblies avoid blocked land and use the existing spatial index
+and visible Picture cache. Previous 1,211 frame records and actor-atlas bytes
+remain exact. All 850 accepted picks across ten rounds are bound: 916 total source
+bindings, 6,131 unbound canonical records, eight exact and sixty silhouette
+matches. Remaining art is not approved work. The historical picker is stopped.
+
+The performance pass retains baseline/content-only/selector/cache stages,
+reverse-order and same-binary A/A calibration. It covers local villages versus
+separately founded towns, maximum 120×110 land, 628 residents, actual last-parcel
+purchase, panning, covered rooms, menus, saves, navigation, background work,
+sampled allocation, traced GC and Linux process PSS. A/A p95 varies 33.4–49.9 ms;
+slower results remain recorded. No universal FPS or zero-regression claim is
+supported. Six qualified visible-T3 content-only samples show about 16.7 ms p95
+for four villages, a second founded town and generated maximum land. Later dense
+sampling lost visibility; the final UI optimization has isolated Chromium checks,
+not physical-GPU/low-memory or final-UI foreground acceptance.
+
+Final heavy samples encounter measurable global host contention. The instrumented
+628-resident repeat is 333.4→150.0 ms p95 with full-memory PSI 2.50%→1.21% and
+full-I/O PSI 2.02%→0.38%, and unequal 14.75→26.05 simulated seconds advanced.
+No performance-equivalence acceptance is claimed. These measurements cannot
+attribute all stalls to either the game or other processes. Final functional
+verification passes 595 tests with exit 0, clean analysis/assets/formatting,
+both-mode browser flows, native overview/mobile surveys and exact replay/pixels.
+The durable report retains 195 headless sample rows and six qualified T3 rows.
+
+The closed furnishing selector now lays out one label rather than every catalogue
+label; all choices remain available. A static room repaint-boundary trial did not
+show a repeatable raster benefit and was removed. Existing world Picture caching
+remains intact. The selector-only trial did not establish a general steady FPS
+gain; measure each retained stage before claiming speedups. Both-mode release
+E2Es finish real supplied work, select a new finish through the menu, place assemblies and preserve exact reloads.
+Painted Undo/Redo pixels, native regional overviews and desktop/mobile surveys
+pass. Twenty-seven complete legacy maximum-map checkpoints and three legacy
+viewport images remain exact. Full app and scoped final verification are recorded
+in the Round 10 report; private saves and README files remain untouched.
+
+Round 10 implementation commits: bf0e62dc, cf904f0c, 78099839, 93f1bbaa; verification
+tools 145fb335. The final
+Sudo-disabled bundle is
+4f7a70117bd6a12eb5a8e602665e6031b2434dde4474b548eb9ebcc2ec5dcbeb,
+frozen in build/round10-release (byte-identical to build/round10-optimized). The
+normal build/site/settlement copy excludes QA/profile inputs; loopback HTTP
+37612 matches the final hash. The authored isolated preview is on 37645. Current
+measurements and their limits are recorded in ROUND_10_CONTENT.md. Raw synthetic
+evidence remains
+/var/tmp/roag-round10-content. There is no public deployment or push.
+
+The following Round 9 checkpoint is historical.
 
 The owner approved all 72 Round 9 recommendations, and integration is complete.
 See ROUND_9_CONTENT.md, evidence/round-09-content.json and the per-crop mapping

@@ -1,8 +1,10 @@
 # Round 10 sprite review — 30 November 2026
 
-Recommend a focused environment-led selection before further systems expansion.
-This is an audit and proposal, not approval to implement these candidates or the
-full unused pool. Round 9's 72 crops are already integrated and excluded here.
+The owner subsequently approved all sixty recommendations, now implemented in
+Round 10. See [content and verification](ROUND_10_CONTENT.md) and
+[sprite casting](sprite-selections/round-10-plan.json). The review below records
+the pool and proposal before integration. Its picker is stopped; it is no longer
+an open approval step. Unselected art remains outside the approved scope.
 
 ## Verified pool
 
