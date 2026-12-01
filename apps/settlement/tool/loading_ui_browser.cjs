@@ -67,27 +67,56 @@ assert(['127.0.0.1', 'localhost'].includes(new URL(url).hostname));
       await page.evaluate(() => window.settlementPlatform.showLoading());
       assert.equal(await page.locator('#loading').count(), 1);
       if (reducedMotion === 'reduce') {
-        const layouts = await page.evaluate(() => {
+        const {layouts, biomeSamples} = await page.evaluate(() => {
           const {start, update, finish} = window.settlementLoading;
-          const random = Math.random, result = [];
+          const random = Math.random, layouts = [], biomeSamples = [];
+          function reopen(biomeRoll, seed) {
+            let n = seed, chooseBiome = true;
+            Math.random = () => {
+              if (chooseBiome) {
+                chooseBiome = false;
+                return biomeRoll;
+              }
+              n = (Math.imul(1664525, n) + 1013904223) >>> 0;
+              return n / 4294967296;
+            };
+            finish();
+            start();
+            return document.querySelector('#loading canvas');
+          }
+          const colorAt = (pixels, offset) =>
+            pixels[offset] << 16 | pixels[offset + 1] << 8 | pixels[offset + 2];
           try {
-            for (let seed = 1; seed <= 8; seed++) {
-              let n = seed;
-              Math.random = () => {
-                n = (Math.imul(1664525, n) + 1013904223) >>> 0;
-                return n / 4294967296;
-              };
-              finish();
-              start();
+            for (const roll of [0, .25, .5, .75]) {
+              const canvas = reopen(roll, 42);
+              const ctx = canvas.getContext('2d');
+              const opening = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+              const colors = new Map();
+              for (let i = 0; i < opening.length; i += 4) {
+                const color = colorAt(opening, i);
+                colors.set(color, (colors.get(color) ?? 0) + 1);
+              }
+              const [background] = [...colors].reduce((a, b) => a[1] > b[1] ? a : b);
               update(1);
-              const canvas = document.querySelector('#loading canvas');
+              const complete = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+              const paintedColors = new Set();
+              for (let i = 0; i < complete.length; i += 4) {
+                const before = colorAt(opening, i), after = colorAt(complete, i);
+                if (before !== background && before !== after) throw Error('Revealed tiles changed');
+                paintedColors.add(after);
+              }
+              biomeSamples.push({background, colors: paintedColors.size, bitmap: canvas.toDataURL()});
+            }
+            for (let seed = 1; seed <= 8; seed++) {
+              const canvas = reopen(0, seed);
+              update(1);
               const pixels = canvas.getContext('2d').getImageData(0, 0,
                 canvas.width, canvas.height).data;
               const water = [], grove = [], rock = [], trail = [];
               for (let cell = 0; cell < 200; cell++) {
                 const x = cell % 20, y = Math.floor(cell / 20);
                 const offset = (y * 24 * canvas.width + x * 24) * 4;
-                const color = pixels[offset] << 16 | pixels[offset + 1] << 8 | pixels[offset + 2];
+                const color = colorAt(pixels, offset);
                 if (color === 0x294d57 || color === 0x3b6670) water.push(cell);
                 if (color === 0x293c30 || color === 0x83a66c) grove.push(cell);
                 if (color === 0x46504b || color === 0xa0aaa1) rock.push(cell);
@@ -98,12 +127,19 @@ assert(['127.0.0.1', 'localhost'].includes(new URL(url).hostname));
               if (document.querySelector('#loading canvas').toDataURL() !== before) {
                 throw Error('Active layout changed');
               }
-              result.push({grove, rock, trail, horizontal: water.some(i => i % 20 === 0) &&
+              layouts.push({grove, rock, trail, horizontal: water.some(i => i % 20 === 0) &&
                 water.some(i => i % 20 === 19)});
             }
           } finally { Math.random = random; }
-          return result;
+          return {layouts, biomeSamples};
         });
+        assert.equal(new Set(biomeSamples.map(sample => sample.background)).size, 4,
+          'Reopening should select among four distinct biome backdrops');
+        for (const [index, sample] of biomeSamples.entries()) {
+          assert(sample.colors > 5, 'The biome should render sprite masks as well as terrain colors');
+          fs.writeFileSync(path.join(out, `patchwork-biome-${index + 1}.png`),
+            Buffer.from(sample.bitmap.split(',')[1], 'base64'));
+        }
         for (const feature of ['grove', 'rock', 'trail']) {
           assert(new Set(layouts.map(layout => layout[feature].join())).size >= 3,
             `Reopening should change ${feature} positions even at full reveal`);
@@ -198,7 +234,7 @@ assert(['127.0.0.1', 'localhost'].includes(new URL(url).hostname));
     await ctx.close();
     assert.deepEqual(errors, []);
     fs.writeFileSync(path.join(out, 'ui-results.json'), JSON.stringify({results, paidSurvivalPurchase: true,
-      reducedMotion: true, phoneIllustration: true, errors}, null, 2));
+      reducedMotion: true, phoneIllustration: true, loadingBiomes: 4, errors}, null, 2));
   } catch (e) {
     if (lastPage && !lastPage.isClosed()) {
       await lastPage.screenshot({path: path.join(out, 'failed.png')}).catch(() => {});

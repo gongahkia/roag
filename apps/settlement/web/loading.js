@@ -1,14 +1,37 @@
 // cosmetic patchwork uses game sprites without reading the region or its RNG.
 (() => {
   const columns = 20, rows = 10, patch = 24;
-  const palette = ['#2e4032', '#293c30', '#46504b', '#294d57', '#9a895b'];
-  const tints = ['#344a36', '#83a66c', '#a0aaa1', '#3b6670', '#b2a06a'];
-  const names = ['grass1', 'oak', 'boulder', 'water', 'dirt'];
-  let overlay, canvas, context, order, terrain, revealed = 0, timer, progress = 0;
-  let tiles = [];
+  // ground, vegetation, rock, water and path, with a base color and tinted sprite mask.
+  const biomes = [
+    { // woodlands
+      background: '#24372b', vegetation: [3, 2], rock: [1, 1], channel: [1, 2],
+      art: [ ['#2e4032', 'grass1', '#344a36'], ['#293c30', 'oak', '#83a66c'],
+        ['#46504b', 'boulder', '#a0aaa1'], ['#294d57', 'water', '#3b6670'],
+        ['#9a895b', 'dirt', '#b2a06a'] ]
+    },
+    { // wetlands
+      background: '#273d3a', vegetation: [4, 2], rock: [1, 1], channel: [2, 3],
+      art: [ ['#3e574d', 'swamp-ground', '#557263'], ['#445c51', 'shore-cane', '#b5ae79'],
+        ['#486257', 'shore-willow', '#92ad86'], ['#29545d', 'water', '#488087'],
+        ['#806e51', 'dirt', '#a6916f'] ]
+    },
+    { // tundra
+      background: '#52676f', vegetation: [1, 1], rock: [2, 2], channel: [1, 2],
+      art: [ ['#7e9091', 'arctic-ground', '#9aa9a8'], ['#6d8585', 'spruce', '#375951'],
+        ['#637f8e', 'glacier', '#b5cbd4'], ['#3f647a', 'water', '#628b9e'],
+        ['#aba998', 'dirt', '#c4bfad'] ]
+    },
+    { // painted badlands
+      background: '#5c4434', vegetation: [1, 1], rock: [3, 2], channel: [1],
+      art: [ ['#84694a', 'badlands-crossed-wash', '#947858'], ['#796748', 'habitat-cactus', '#b8bb77'],
+        ['#704132', 'badlands-layered-face', '#bf7f5c'], ['#435a56', 'water', '#5e7971'],
+        ['#a47e53', 'dirt', '#c79e69'] ]
+    }
+  ];
+  let overlay, canvas, context, biome, order, terrain, revealed = 0, timer, progress = 0;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  function generateTerrain() {
+  function generateTerrain({vegetation, rock, channel: widths}) {
     const map = new Uint8Array(columns * rows);
     const pick = limit => Math.floor(Math.random() * limit);
     const fillPatches = (kind, count, radius) => {
@@ -23,13 +46,13 @@
         }
       }
     };
-    fillPatches(1, 3 + pick(3), 2);
-    fillPatches(2, 1 + pick(2), 1);
+    fillPatches(1, vegetation[0] + pick(3), vegetation[1]);
+    fillPatches(2, rock[0] + pick(2), rock[1]);
 
     const horizontal = pick(2) === 0;
     const length = horizontal ? columns : rows, breadth = horizontal ? rows : columns;
     const index = (along, across) => horizontal ? across * columns + along : along * columns + across;
-    const width = 1 + pick(2), bank = pick(2), farBank = breadth - width - 2;
+    const width = widths[pick(widths.length)], bank = pick(2), farBank = breadth - width - 2;
     const trailLength = Math.floor(length / 2) + pick(Math.floor(length / 3));
     const trailStart = pick(length - trailLength + 1);
     let channel = 2 + pick(farBank - 1), lastTrail;
@@ -50,13 +73,13 @@
   function draw() {
     if (!context) return;
     context.imageSmoothingEnabled = false;
-    context.fillStyle = '#24372b';
+    context.fillStyle = biome.background;
     context.fillRect(0, 0, canvas.width, canvas.height);
     for (let i = 0; i < revealed; i++) {
       const cell = order[i];
       const x = (cell % columns) * patch, y = Math.floor(cell / columns) * patch;
-      const kind = terrain[cell], tile = tiles[kind];
-      context.fillStyle = palette[kind];
+      const kind = terrain[cell], tile = biome.tiles?.[kind];
+      context.fillStyle = biome.art[kind][0];
       context.fillRect(x, y, patch, patch);
       if (tile) {
         // full native tiles at integer scale; no font glyphs or miniature symbols.
@@ -76,12 +99,13 @@
     if (!overlay.isConnected) document.body.append(overlay);
     canvas = overlay.querySelector('canvas');
     context = canvas.getContext('2d');
+    biome = biomes[Math.floor(Math.random() * biomes.length)];
     order = Array.from({length: columns * rows}, (_, i) => i);
     for (let i = order.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [order[i], order[j]] = [order[j], order[i]];
     }
-    terrain = generateTerrain();
+    terrain = generateTerrain(biome);
     revealed = reduced.matches ? 40 : 8;
     progress = 0;
     draw();
@@ -121,17 +145,18 @@
     const frames = manifest.runtime_atlas.frames;
     const image = new Image();
     image.onload = () => {
-      // use the same source masks and palette as the game's terrain renderer.
-      tiles = names.map((name, i) => {
-        const tile = document.createElement('canvas');
-        tile.width = tile.height = 12;
-        const paint = tile.getContext('2d');
-        paint.drawImage(image, ...frames[name], 0, 0, 12, 12);
-        paint.globalCompositeOperation = 'source-in';
-        paint.fillStyle = tints[i];
-        paint.fillRect(0, 0, 12, 12);
-        return tile;
-      });
+      for (const biome of biomes) {
+        biome.tiles = biome.art.map(([, name, tint]) => {
+          const tile = document.createElement('canvas');
+          tile.width = tile.height = 12;
+          const paint = tile.getContext('2d');
+          paint.drawImage(image, ...frames[name], 0, 0, 12, 12);
+          paint.globalCompositeOperation = 'source-in';
+          paint.fillStyle = tint;
+          paint.fillRect(0, 0, 12, 12);
+          return tile;
+        });
+      }
       draw();
     };
     image.src = `assets/assets/${manifest.runtime_atlas.file}`;
