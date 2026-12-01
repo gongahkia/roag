@@ -257,6 +257,7 @@ class SettlementRegion {
     final g = RegionalGeography.generate(
       seed,
       colony.world.generation?.preset ?? EnvironmentPreset.plains,
+      ecological: colony.world.generation?.ecological == true,
     );
     final town = RegionalTown('site-00', _name(name), colony)..recognise();
     final region = SettlementRegion._(

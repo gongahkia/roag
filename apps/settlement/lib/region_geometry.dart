@@ -1,6 +1,8 @@
 import 'dart:collection';
 
+import 'ecological_terrain.dart';
 import 'terrain.dart';
+import 'model.dart' show Cell;
 
 class RegionalSite {
   final String id, terrainSeed;
@@ -132,7 +134,11 @@ class RegionalGeography {
     return null;
   }
 
-  factory RegionalGeography.generate(String input, EnvironmentPreset capital) {
+  factory RegionalGeography.generate(
+    String input,
+    EnvironmentPreset capital, {
+    bool ecological = false,
+  }) {
     final text = canonicalSeed(input), seed = seedNumber(text);
     var rng = 1 + (seed + 715225739) % 2147483646;
     int next(int limit) {
@@ -174,7 +180,7 @@ class RegionalGeography {
     ];
     // Every region includes both discoveries; their terrain seeds are independent of graph draws.
     environments[7] = EnvironmentPreset.saltCoast;
-    final sites = <RegionalSite>[
+    final positionsAndSites = <RegionalSite>[
       for (var i = 0; i < positions.length; i++)
         RegionalSite(
           'site-${i.toString().padLeft(2, '0')}',
@@ -186,6 +192,9 @@ class RegionalGeography {
               : '${1 + (seed + (i + 1) * 104729 + 906883) % 2147483646}',
         ),
     ];
+    final sites = ecological
+        ? _placeBiomes(seed, positionsAndSites)
+        : positionsAndSites;
     const links = [
       (0, 1),
       (0, 2),
@@ -244,6 +253,55 @@ class RegionalGeography {
       List.unmodifiable(sites),
       List.unmodifiable(edges),
     );
+  }
+
+  static List<RegionalSite> _placeBiomes(int seed, List<RegionalSite> sites) {
+    final fields = TerrainFields(seed);
+    final profiles = {
+      for (final i in [4, 5, 6, 8, 9])
+        i: fields.sample(Cell(sites[i].x ~/ 8 - 62, sites[i].y ~/ 8 - 62)),
+    };
+    final available = profiles.keys.toList();
+    final biomes = <int, EnvironmentPreset>{};
+    void assign(EnvironmentPreset biome, int Function(int) score) {
+      available.sort((a, b) {
+        final order = score(b).compareTo(score(a));
+        return order == 0 ? a.compareTo(b) : order;
+      });
+      biomes[available.removeAt(0)] = biome;
+    }
+
+    // The first trading neighbours and the estuary are fixed landmarks.
+    assign(EnvironmentPreset.highlands, (i) {
+      final s = profiles[i]!;
+      return 2 * s.elevation + s.exposure;
+    });
+    assign(EnvironmentPreset.wetlands, (i) {
+      final s = profiles[i]!;
+      return 2 * s.moisture - s.elevation - 2 * s.exposure;
+    });
+    assign(EnvironmentPreset.frontier, (i) {
+      final s = profiles[i]!;
+      return s.elevation + 2 * s.exposure;
+    });
+    assign(EnvironmentPreset.woodlands, (i) {
+      final s = profiles[i]!;
+      return s.moisture + s.warmth - s.exposure;
+    });
+    biomes[available.single] = EnvironmentPreset.plains;
+    return [
+      for (var i = 0; i < sites.length; i++)
+        if (biomes[i] case final biome?)
+          RegionalSite(
+            sites[i].id,
+            sites[i].x,
+            sites[i].y,
+            biome,
+            sites[i].terrainSeed,
+          )
+        else
+          sites[i],
+    ];
   }
 
   Map<String, Object> toJson() => {

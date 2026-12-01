@@ -8,6 +8,8 @@ import 'package:roag_settlement/world_creation.dart';
 import 'package:roag_settlement/world_generation.dart';
 
 import 'surface_presets_test.dart' show reachable;
+import 'colony_test.dart' show paint;
+import 'round2_habitats_test.dart' show until;
 
 const landscapeSeeds = ['-193', '0', '11', '73', '202', 'forest ridge', '山と川'];
 
@@ -15,6 +17,53 @@ Landscape ecology(String seed, EnvironmentPreset preset) =>
     WorldGeneration.create(seed, preset, ecological: true);
 
 void main() {
+  test('regional geography places later biomes by terrain and retains opening hubs', () {
+    final layouts = <String>{};
+    for (final seed in landscapeSeeds) {
+      final legacy = RegionalGeography.generate(seed, EnvironmentPreset.plains);
+      final region = RegionalGeography.generate(
+        seed,
+        EnvironmentPreset.plains,
+        ecological: true,
+      );
+      expect(
+        RegionalGeography.decode(region.toJson()).toJson(),
+        region.toJson(),
+      );
+      for (final i in [0, 1, 2, 3, 7]) {
+        expect(region.sites[i].toJson(), legacy.sites[i].toJson());
+      }
+      final later = [
+        for (final i in [4, 5, 6, 8, 9]) region.sites[i],
+      ];
+      final upland = later.singleWhere(
+        (s) => s.environment == EnvironmentPreset.highlands,
+      );
+      final wetland = later.singleWhere(
+        (s) => s.environment == EnvironmentPreset.wetlands,
+      );
+      final f = TerrainFields(seedNumber(seed));
+      int ruggedness(RegionalSite site) {
+        final s = f.sample(Cell(site.x ~/ 8 - 62, site.y ~/ 8 - 62));
+        return 2 * s.elevation + s.exposure;
+      }
+
+      expect(ruggedness(upland), greaterThanOrEqualTo(ruggedness(wetland)));
+      expect(region.path('site-00', wetland.id), isNotNull);
+      layouts.add(later.map((site) => site.environment.name).join(','));
+
+      final actual = WorldDraft(
+        seed,
+        EnvironmentPreset.plains,
+      ).createRegion(ecologicalTerrain: true);
+      expect(
+        actual.geography.sites.take(10).map((s) => s.toJson()),
+        region.sites.map((s) => s.toJson()),
+      );
+    }
+    expect(layouts.length, greaterThan(3));
+  });
+
   test('ecological starts repeat, have buildable openings and round trip across presets', () {
     for (final preset in EnvironmentPreset.values) {
       final signatures = <String>{};
@@ -159,4 +208,54 @@ void main() {
       ).map((l) => l.terrain),
     );
   });
+
+  test(
+    'a new Survival world earns and pays for its first ecological parcel',
+    () {
+      final r = const WorldDraft(
+        '202',
+        EnvironmentPreset.river,
+        PlayMode.survival,
+        true,
+      ).createRegion(guidedConstruction: true, ecologicalTerrain: true);
+      final c = r.active.colony;
+      paint(c, Tool.cottage, const Cell(2, 14), const Cell(5, 14));
+      paint(c, Tool.market, const Cell(4, 16));
+      paint(c, Tool.workshop, const Cell(6, 16));
+      paint(c, Tool.green, const Cell(2, 16));
+      paint(c, Tool.garden, const Cell(7, 16));
+      until(r, () => r.expansionIssue(EnvironmentPreset.woodlands) == null);
+      final before = c.session.money, price = r.parcelPrice;
+      expect(r.unlockParcel(EnvironmentPreset.woodlands), isTrue);
+      expect(c.session.money, before - price);
+      expect(c.world.generation!.ecological, isTrue);
+      expect(SettlementRegion.decode(r.encode()).encode(), r.encode());
+    },
+  );
+
+  test(
+    'a mixed ecological map stays reproducible at the full region size',
+    () async {
+      final r = const WorldDraft(
+        '202',
+        EnvironmentPreset.river,
+        PlayMode.creative,
+      ).createRegion(ecologicalTerrain: true);
+      await r.prepareTerrain();
+      final restored = SettlementRegion.decode(r.encode());
+      var index = 0;
+      for (final side in [LandDirection.west, LandDirection.north]) {
+        while (r.active.colony.world.canExpand(side)) {
+          final biome = LandParcel.biomes[index++ % LandParcel.biomes.length];
+          expect(r.unlockParcel(biome, direction: side), isTrue);
+          expect(restored.unlockParcel(biome, direction: side), isTrue);
+        }
+      }
+      final w = r.active.colony.world;
+      expect([w.width, w.height], [120, 110]);
+      expect(w.parcels.length, 10);
+      expect(restored.encode(), r.encode());
+      expect(SettlementRegion.decode(r.encode()).encode(), r.encode());
+    },
+  );
 }
