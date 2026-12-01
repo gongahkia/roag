@@ -238,58 +238,55 @@ class _RoomEditorState extends State<RoomEditor> {
                 child: SizedBox(
                   width: 528,
                   height: 432,
-                  child: RepaintBoundary(
-                    child: Stack(
-                      children: [
-                        Positioned.fill(
-                          child: CustomPaint(
-                            isComplex: true,
-                            painter: InteriorPainter(
-                              plan,
-                              widget.art,
-                              4,
-                              wallColour: widget.wallColour,
-                            ),
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: CustomPaint(
+                          painter: InteriorPainter(
+                            plan,
+                            widget.art,
+                            4,
+                            wallColour: widget.wallColour,
                           ),
                         ),
-                        for (var y = 0; y < 9; y++)
-                          for (var x = 0; x < 11; x++)
-                            Positioned(
-                              left: x * 48.0,
-                              top: y * 48.0,
-                              width: 48,
-                              height: 48,
-                              child: Semantics(
-                                button: true,
-                                label: 'Room cell $x, $y',
-                                child: GestureDetector(
-                                  onTap: () => item == null
-                                      ? setState(
-                                          () => notice = 'Choose a completed furnishing first.',
-                                        )
-                                      : edit(
-                                          () => store.place(
-                                            widget.colony.world,
-                                            owner,
-                                            item!,
-                                            Cell(x, y),
-                                          ),
+                      ),
+                      for (var y = 0; y < 9; y++)
+                        for (var x = 0; x < 11; x++)
+                          Positioned(
+                            left: x * 48.0,
+                            top: y * 48.0,
+                            width: 48,
+                            height: 48,
+                            child: Semantics(
+                              button: true,
+                              label: 'Room cell $x, $y',
+                              child: GestureDetector(
+                                onTap: () => item == null
+                                    ? setState(
+                                        () => notice = 'Choose a completed furnishing first.',
+                                      )
+                                    : edit(
+                                        () => store.place(
+                                          widget.colony.world,
+                                          owner,
+                                          item!,
+                                          Cell(x, y),
                                         ),
-                                  child: DecoratedBox(
-                                    decoration: BoxDecoration(
-                                      color: RoomArt.inside(Cell(x, y))
-                                          ? null
-                                          : const Color(0x553d6b75),
-                                      border: Border.all(
-                                        color: const Color(0x227aa895),
                                       ),
+                                child: DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    color: RoomArt.inside(Cell(x, y))
+                                        ? null
+                                        : const Color(0x553d6b75),
+                                    border: Border.all(
+                                      color: const Color(0x227aa895),
                                     ),
                                   ),
                                 ),
                               ),
                             ),
-                      ],
-                    ),
+                          ),
+                    ],
                   ),
                 ),
               ),

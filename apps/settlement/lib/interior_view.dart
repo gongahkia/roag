@@ -278,17 +278,14 @@ class InteriorView extends StatelessWidget {
                                 child: Stack(
                                   children: [
                                     Positioned.fill(
-                                      child: RepaintBoundary(
-                                        child: CustomPaint(
-                                          isComplex: true,
-                                          painter: InteriorPainter(
-                                            plan,
-                                            art,
-                                            zoom.toDouble(),
-                                            wallColour: home || building
-                                                ? houseColour
-                                                : null,
-                                          ),
+                                      child: CustomPaint(
+                                        painter: InteriorPainter(
+                                          plan,
+                                          art,
+                                          zoom.toDouble(),
+                                          wallColour: home || building
+                                              ? houseColour
+                                              : null,
                                         ),
                                       ),
                                     ),
