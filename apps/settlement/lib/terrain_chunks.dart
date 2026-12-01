@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'model.dart';
+import 'biome_transitions.dart';
 
 class _TerrainChunk {
   final Rect area;
@@ -16,6 +17,7 @@ class _TerrainChunk {
 class TerrainChunks {
   static const span = 16, byteLimit = 16 * 1024 * 1024;
   final Map<(int, int), _TerrainChunk> _chunks = {};
+  final biomeTransitions = BiomeTransitions();
   Object? _season;
   Color? _background;
   int? _seed;
@@ -38,6 +40,7 @@ class TerrainChunks {
   }) {
     if (scene.width * scene.height * 12 * 12 * 4 > byteLimit) {
       clear();
+      biomeTransitions.prepare(scene);
       return false;
     }
     if (_season != season || _seed != scene.seed || _background != background) {
@@ -46,6 +49,7 @@ class TerrainChunks {
       _seed = scene.seed;
       _background = background;
     }
+    biomeTransitions.prepare(scene);
     if (!identical(_world, scene)) {
       _worldEpoch++;
       final bounds = Rect.fromLTWH(
@@ -115,6 +119,7 @@ class TerrainChunks {
             dependencies.add((
               lot,
               scene.biomeAt(c),
+              biomeTransitions.at(c, lot.terrain),
               scene.oceanWater.contains(c),
               scene.activePaths.contains(c),
               scene.roadCell(c),
@@ -184,6 +189,7 @@ class TerrainChunks {
       c.image.dispose();
     }
     _chunks.clear();
+    biomeTransitions.clear();
     _season = null;
     _seed = null;
     _world = null;

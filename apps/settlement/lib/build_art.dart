@@ -6,6 +6,7 @@ import 'package:flame/components.dart';
 import 'model.dart';
 import 'boundary_art.dart';
 import 'biome_art.dart';
+import 'biome_transitions.dart';
 import 'mine_art.dart';
 import 'water_art.dart';
 import 'appearance.dart';
@@ -195,7 +196,89 @@ class BuildArt {
     if (quarterTurns != 0) canvas.restore();
   }
 
-  void ground(Canvas canvas, Landscape scene, Cell c) {
+  final _fringePaint = Paint()..isAntiAlias = false;
+
+  void ground(
+    Canvas canvas,
+    Landscape scene,
+    Cell c, {
+    BiomeTransition? transition,
+  }) {
+    if (transition == null) {
+      _ground(canvas, scene, c);
+      return;
+    }
+    final lot = scene.at(c), forest = lot.terrain == Terrain.forest;
+    final from = _soil(transition.source, forest);
+    final across = _soil(transition.neighbour, forest);
+    if (from == across) {
+      _ground(canvas, scene, c);
+      return;
+    }
+    final patch =
+        (variation(scene.seed, Cell(c.x >> 1, c.y >> 1), 12791) >> 13) % 67;
+    final grain = (variation(scene.seed, c, 25747) >> 11) % 33;
+    _ground(
+      canvas,
+      scene,
+      c,
+      fringeTexture: patch + grain < transition.strength
+          ? _fringeTexture(scene, c, lot, transition.neighbour)
+          : null,
+    );
+    canvas.drawRect(
+      Rect.fromLTWH(c.x * 12.0, c.y * 12.0, 12, 12),
+      _fringePaint..color = across.withValues(alpha: transition.strength / 100),
+    );
+  }
+
+  static Color _soil(EnvironmentPreset biome, bool forest) =>
+      Color(switch ((biome, forest)) {
+        (EnvironmentPreset.paintedBadlands, true) => 0xff5e5339,
+        (EnvironmentPreset.paintedBadlands, false) => 0xff84694a,
+        (EnvironmentPreset.graniteFjord, true) => 0xff354b44,
+        (EnvironmentPreset.graniteFjord, false) => 0xff526762,
+        (EnvironmentPreset.honeywoodGlades, true) => 0xff394b2d,
+        (EnvironmentPreset.honeywoodGlades, false) => 0xff58663b,
+        (EnvironmentPreset.chalkHollows, false) => 0xff5a5c45,
+        (EnvironmentPreset.braidedRiver, false) => 0xff68614c,
+        (EnvironmentPreset.heatherMoor, false) => 0xff4e414c,
+        (EnvironmentPreset.tundra, _) => 0xff7e9091,
+        (EnvironmentPreset.sunlands, _) => 0xff746548,
+        (EnvironmentPreset.emberlands, _) => 0xff3c373e,
+        (EnvironmentPreset.wetlands || EnvironmentPreset.saltCoast, _) =>
+          0xff354b40,
+        (EnvironmentPreset.woodlands || EnvironmentPreset.deepForest, _) =>
+          0xff293c30,
+        (_, true) => biome.hasLandscapeVariant ? 0xff343d2d : 0xff293c30,
+        _ => 0xff2e4032,
+      });
+
+  String _fringeTexture(
+    Landscape scene,
+    Cell cell,
+    Lot lot,
+    EnvironmentPreset biome,
+  ) => switch (biome) {
+    EnvironmentPreset.paintedBadlands => 'badlands-crossed-wash',
+    EnvironmentPreset.tundra => 'arctic-ground',
+    EnvironmentPreset.sunlands ||
+    EnvironmentPreset.braidedRiver => 'region-r05-c002',
+    EnvironmentPreset.chalkHollows ||
+    EnvironmentPreset.graniteFjord ||
+    EnvironmentPreset.emberlands => 'region-r05-c017',
+    _ =>
+      lot.terrain == Terrain.forest
+          ? WaterArt.crop(6, 19 + variation(scene.seed, cell, 9134) % 2)
+          : 'grass${lot.grass}',
+  };
+
+  void _ground(
+    Canvas canvas,
+    Landscape scene,
+    Cell c, {
+    String? fringeTexture,
+  }) {
     final lot = scene.at(c), x = c.x * 12.0, y = c.y * 12.0;
     final environment = scene.biomeAt(c);
     if (environment?.hasLandscapeVariant == true &&
@@ -264,7 +347,7 @@ class BuildArt {
         Rect.fromLTWH(x, y, 12, 12),
         Paint()..color = Color(surface),
       );
-      frame(canvas, texture, c, Color(tint));
+      frame(canvas, fringeTexture ?? texture, c, Color(tint));
       return;
     }
     if ([
@@ -280,11 +363,12 @@ class BuildArt {
       );
       frame(
         canvas,
-        lot.terrain == Terrain.rock
-            ? BiomeArt.ground(scene, c)!
-            : arid
-            ? BiomeArt.crop(5, 2)
-            : BiomeArt.crop(5, 17),
+        fringeTexture ??
+            (lot.terrain == Terrain.rock
+                ? BiomeArt.ground(scene, c)!
+                : arid
+                ? BiomeArt.crop(5, 2)
+                : BiomeArt.crop(5, 17)),
         c,
         arid ? const Color(0xffb8a173) : const Color(0xff7c6d71),
       );
@@ -340,7 +424,8 @@ class BuildArt {
       );
       frame(
         canvas,
-        glacier ? BiomeArt.ground(scene, c)! : 'arctic-ground',
+        fringeTexture ??
+            (glacier ? BiomeArt.ground(scene, c)! : 'arctic-ground'),
         c,
         glacier ? const Color(0xff95acb8) : const Color(0xff9aa9a8),
       );
@@ -425,7 +510,8 @@ class BuildArt {
       }
       frame(
         canvas,
-        WaterArt.surface(scene, c) ??
+        fringeTexture ??
+            WaterArt.surface(scene, c) ??
             BiomeArt.ground(scene, c) ??
             'grass${lot.grass}',
         c,

@@ -4,10 +4,12 @@ import 'dart:ui';
 
 import 'package:flame/components.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:roag_settlement/biome_transitions.dart';
 import 'package:roag_settlement/build_art.dart';
 import 'package:roag_settlement/climate.dart';
 import 'package:roag_settlement/model.dart';
 import 'package:roag_settlement/terrain_chunks.dart';
+import 'package:roag_settlement/world_generation.dart';
 
 Future<BuildArt> artwork() async {
   final codec = await instantiateImageCodec(
@@ -32,16 +34,25 @@ Future<List<int>> raster(
   BuildArt art, {
   TerrainChunks? cache,
   Rect? visible,
+  bool blendBiomes = true,
 }) async {
   final recorder = PictureRecorder(), canvas = Canvas(recorder);
   canvas.translate(-scene.left * 12.0, -scene.top * 12.0);
   if (visible != null) canvas.clipRect(visible, doAntiAlias: false);
   const background = Color(0xff2e4032);
   canvas.drawPaint(Paint()..color = background);
+  final transitions =
+      cache?.biomeTransitions ?? (BiomeTransitions()..prepare(scene));
   void paint(Canvas c, Iterable<Cell> cells) {
     for (final p in cells) {
-      art.ground(c, scene, p);
-      if (scene.at(p).path) art.road(c, scene, p);
+      final lot = scene.at(p);
+      art.ground(
+        c,
+        scene,
+        p,
+        transition: blendBiomes ? transitions.at(p, lot.terrain) : null,
+      );
+      if (lot.path) art.road(c, scene, p);
     }
     for (final p in cells) {
       final lot = scene.at(p);
@@ -75,6 +86,118 @@ Future<List<int>> raster(
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('all parcel directions feather both sides of the seam without changing the map', () {
+    final world = WorldGeneration.create(
+      '202',
+      EnvironmentPreset.paintedBadlands,
+    );
+    final blends = BiomeTransitions();
+    for (final direction in LandDirection.values) {
+      final parcel = world.adjoining(direction, EnvironmentPreset.tundra);
+      final expanded = world.appendParcel(
+        parcel,
+        List.filled(parcel.width * parcel.height, const Lot()),
+      );
+      final save = expanded.encode();
+      blends.prepare(expanded);
+      final (oldEdge, newEdge, depth) = switch (direction) {
+        LandDirection.east => (
+          const Cell(39, 8),
+          const Cell(40, 8),
+          const Cell(42, 8),
+        ),
+        LandDirection.west => (
+          const Cell(0, 8),
+          const Cell(-1, 8),
+          const Cell(-3, 8),
+        ),
+        LandDirection.south => (
+          const Cell(8, 29),
+          const Cell(8, 30),
+          const Cell(8, 32),
+        ),
+        LandDirection.north => (
+          const Cell(8, 0),
+          const Cell(8, -1),
+          const Cell(8, -3),
+        ),
+      };
+      expect(
+        blends.at(oldEdge, Terrain.ground)?.neighbour,
+        EnvironmentPreset.tundra,
+      );
+      expect(
+        blends.at(newEdge, Terrain.forest)?.neighbour,
+        EnvironmentPreset.paintedBadlands,
+      );
+      expect(
+        blends.at(depth, Terrain.ground)!.strength,
+        lessThan(blends.at(newEdge, Terrain.ground)!.strength),
+      );
+      expect(blends.at(const Cell(8, 8), Terrain.ground), isNull);
+      for (final t in [Terrain.marsh, Terrain.water, Terrain.rock]) {
+        expect(blends.at(newEdge, t), isNull);
+      }
+      final restored = Landscape.decode(save);
+      final restoredBlends = BiomeTransitions()..prepare(restored);
+      expect(
+        restoredBlends.at(newEdge, Terrain.ground),
+        blends.at(newEdge, Terrain.ground),
+      );
+      expect(expanded.encode(), save);
+    }
+    final same = world.adjoining(LandDirection.east, EnvironmentPreset.plains);
+    final plains = WorldGeneration.create('202', EnvironmentPreset.plains);
+    blends.prepare(
+      plains.appendParcel(
+        same,
+        List.filled(same.width * same.height, const Lot()),
+      ),
+    );
+    expect(blends.at(const Cell(39, 8), Terrain.ground), isNull);
+  });
+
+  test(
+    'a new seam repaints the old side beyond the existing one-tile chunk halo',
+    () async {
+      final art = await artwork(), cache = TerrainChunks();
+      final original = Landscape(
+        202,
+        34,
+        22,
+        List.filled(34 * 22, const Lot()),
+        generation: const GenerationInfo(
+          '202',
+          EnvironmentPreset.paintedBadlands,
+          0,
+        ),
+      );
+      final parcel = original.adjoining(
+        LandDirection.east,
+        EnvironmentPreset.tundra,
+      );
+      final expanded = original.appendParcel(
+        parcel,
+        List.filled(parcel.width * parcel.height, const Lot()),
+      );
+      const view = Rect.fromLTWH(31 * 12, 4 * 12, 12, 12);
+      await raster(original, art, cache: cache, visible: view);
+      expect(cache.builds, 1);
+      final tinted = await raster(expanded, art, cache: cache, visible: view);
+      expect(cache.builds, 2);
+      expect(tinted, await raster(expanded, art, visible: view));
+      expect(
+        tinted,
+        isNot(await raster(expanded, art, visible: view, blendBiomes: false)),
+      );
+      final farEdit = expanded.replace(const Cell(5, 10), const Lot(grass: 1));
+      expect(await raster(farEdit, art, cache: cache, visible: view), tinted);
+      expect(cache.builds, 2);
+      cache.clear();
+      art.art.values.first.image.dispose();
+    },
+  );
+
   test('lazy patches build only the requested view and refresh an edited off-screen patch when visited', () async {
     final art = await artwork(), cache = TerrainChunks();
     final original = Landscape(202, 70, 45, List.filled(70 * 45, const Lot()));

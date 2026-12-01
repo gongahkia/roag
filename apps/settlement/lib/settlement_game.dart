@@ -1215,7 +1215,7 @@ class _LandscapeLayer extends Component {
   ) {
     for (final c in cells) {
       final l = scene.at(c), x = c.x * 12.0, y = c.y * 12.0;
-      drawings.ground(canvas, scene, c);
+      drawGround(canvas, scene, c, l.terrain);
       if (l.trace == Trace.pad) {
         canvas.drawRect(
           Rect.fromLTWH(x + 1, y + 3, 10, 9),
@@ -1243,6 +1243,15 @@ class _LandscapeLayer extends Component {
         cottage(canvas, scene, c, l.cottage!, groundOnly: true);
       }
     }
+  }
+
+  void drawGround(Canvas canvas, Landscape scene, Cell cell, Terrain terrain) {
+    drawings.ground(
+      canvas,
+      scene,
+      cell,
+      transition: game.terrainChunks.biomeTransitions.at(cell, terrain),
+    );
   }
 
   @override
@@ -1703,7 +1712,7 @@ class _LandscapeLayer extends Component {
             Rect.fromLTWH(n.x * 12.0, n.y * 12.0, 12, 12),
             Paint()..color = const Color(0xff2e4032),
           );
-          drawings.ground(canvas, next, n);
+          drawGround(canvas, next, n, lot.terrain);
           if (lot.path) road(canvas, next, n);
           if (lot.cottage != null) cottage(canvas, next, n, lot.cottage!);
           canvas.drawRect(
@@ -1719,8 +1728,9 @@ class _LandscapeLayer extends Component {
             Rect.fromLTWH(x, y, 12, 12),
             Paint()..color = const Color(0xff2e4032),
           );
-          drawings.ground(canvas, next, c);
-          if (next.at(c).scenery == Scenery.oak) {
+          final lot = next.at(c);
+          drawGround(canvas, next, c, lot.terrain);
+          if (lot.scenery == Scenery.oak) {
             frame(canvas, 'oak', c, green, opacity: .8);
           }
         }
