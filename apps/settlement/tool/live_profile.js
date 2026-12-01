@@ -85,10 +85,10 @@
       }
       const elapsedMs = performance.now() - startedAt, end = structuredClone(window.settlementMetrics);
       const calls = end.modelCalls - start.modelCalls, delta = {};
-      for (const key of ['modelCalls', 'worldRenders', 'coveredRenders', 'terrainViewBuilds', 'terrainViewHits',
+      for (const key of ['standingSlotRefreshes', 'modelCalls', 'worldRenders', 'coveredRenders', 'terrainViewBuilds', 'terrainViewHits',
         'routeSearches', 'expansions', 'fieldsBuilt', 'cacheHits', 'cacheEvictions', 'planned', 'discardedPlans', 'hazardTicks',
         'activeModelUs', 'backgroundModelUs', 'tradeUs', 'regionalSchedulingUs'])
-        delta[key] = end[key] - start[key];
+        delta[key] = key in end && key in start ? end[key] - start[key] : null;
       const advancedSeconds = end.clock - start.clock;
       const components = {};
       for (const [name, counter] of Object.entries(end.timings || {})) {

@@ -11,7 +11,7 @@ try{for(const mode of ['Survival','Creative']){
  async function shot(label){await page.screenshot({path:`${out}/${mode}-${label}.png`});}
  async function point(x,y){const w=await page.getByRole('group',{name:'Settlement world',exact:true}).boundingBox();return [w.x+w.width/2+(x+.5-Math.max(5,(w.width/2-24)/48))*48,w.y+w.height/2+(y+.5-15.5)*48];}
  try{
- await page.goto(`${base}qa/${mode.toLowerCase()}-ready.html`);await ready();
+ await page.goto(new URL(`qa/${mode.toLowerCase()}-ready.html`,base).href);await ready();
  let s=await state();assert.equal(s.journeyVersion,1);const kinds=new Set(town(s).colony.colony.residents.map(r=>r.people));
  for(const name of ['brookkin','cragfolk','rainfolk','fenling','bogkin','saffroncoil','poolkin','driftfolk','sparkfolk','copperfolk','shalekin','antlerkin','duskfolk','lichenfolk','mireling'])assert(kinds.has(name+'-v1'),name);
  await shot('residents');
@@ -37,6 +37,6 @@ try{for(const mode of ['Survival','Creative']){
  await shot('catalogue-new-finish');await btn('Done furnishing').click();await shot('native-room');await page.keyboard.press('Escape');
  const saved=await raw();await page.reload();await ready();assert.equal(await raw(),saved,'Reload changed canonical save');assert.deepEqual(errors,[]);
  results.push({mode,all15Bodies:true,pureSurveys:3,realCommissions:4,placedNativeAssemblies:4,roomUndoRedo:true,uiRequestedNewFinish:true,exactReload:true,pageErrors:errors});fs.writeFileSync(`${out}/browser.json`,JSON.stringify(results,null,2));console.log('PASS',mode);await context.close();
- }catch(e){await shot('failure');fs.writeFileSync(`${out}/${mode}-failure-buttons.json`,JSON.stringify(await page.getByRole('button').evaluateAll(es=>es.map(e=>e.getAttribute('aria-label')||e.textContent))));throw e;}
+ }catch(e){console.error('Original browser failure:',e);try{await shot('failure');fs.writeFileSync(`${out}/${mode}-failure-buttons.json`,JSON.stringify(await page.getByRole('button').evaluateAll(es=>es.map(e=>e.getAttribute('aria-label')||e.textContent))));}catch(diagnostic){console.error('Failure capture unavailable:',diagnostic.message);}throw e;}
 }
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
