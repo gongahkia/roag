@@ -53,7 +53,7 @@ assets-check:
 test: assets-check
 	$(LUAJIT) tests/classic_run.lua
 catalog-test:
-	$(PYTHON) -B -m unittest discover -s tests/catalog -v
+	$(PYTHON) -B tools/run_catalog_tests.py
 gui: assets-check
 	sh tests/classic_restore_gui.sh
 preservation:
