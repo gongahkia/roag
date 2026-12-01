@@ -8,7 +8,7 @@ function setup(workerMode = 'normal') {
     postMessage(data) { this.requests.push(data); }
     terminate() { this.stopped = true; }
   }
-  const scope = {performance, URL, setTimeout, clearTimeout,
+  const scope = {URL, setTimeout, clearTimeout,
     window:{location:{href:'http://localhost/platform.js'}},
     document:{currentScript:{src:'http://localhost/platform.js'},addEventListener(){}},
     localStorage:{getItem:k=>values.get(k)??null,setItem(k,v){if(quota)throw Error('Quota denied');values.set(k,v);}},
@@ -18,7 +18,7 @@ function setup(workerMode = 'normal') {
   function deliver(error = false) {
     const w = workers.at(-1), request = w.requests.shift();
     assert(request);
-    w.onmessage({data:error?{id:request.id,error:true}:{id:request.id,packed:scope.settlementSaveCodec.packRegion(request.text),packMs:1}});
+    w.onmessage({data:error?{id:request.id,error:true}:{id:request.id,packed:scope.settlementSaveCodec.packRegion(request.text)}});
   }
   return {p:scope.window.settlementPlatform, values, workers, deliver, quota:v=>quota=v};
 }
@@ -36,10 +36,9 @@ const text = n => JSON.stringify({schema:7,n,unicode:'森林 🏘️',nested:{'_
   const denied = p.saveAsync(text(6)); s.quota(true); s.deliver();
   await assert.rejects(denied,/Quota/); s.quota(false); assert.equal(p.load(),text(5));
   const invalid = p.saveAsync(text(7)); s.deliver(true); await assert.rejects(invalid,/packing/); assert.equal(p.load(),text(5));
-  const sudo = p.saveAsync(text(8)); p.registerDebug(()=> '{}',()=> '{}'); s.deliver(); assert.equal(await sudo,false); assert.equal(p.load(),text(5));
   const fallback = p.saveAsync(text(9)); s.workers[0].onerror(); assert.equal(await fallback,true); assert.equal(p.load(),text(9));
   for (const mode of ['denied','absent']) {
     const x = setup(mode); assert.equal(await x.p.saveAsync(text(10)),true); assert.equal(x.p.load(),text(10));
   }
-  console.log(JSON.stringify({passed:true,checks:10,exactPackedBytes:true,latestWriteWins:true,quotaPreservesPrior:true,sudoCancels:true,workerFallback:true}));
+  console.log(JSON.stringify({passed:true,checks:9,exactPackedBytes:true,latestWriteWins:true,quotaPreservesPrior:true,workerFallback:true}));
 })().catch(e=>{console.error(e);process.exitCode=1;});

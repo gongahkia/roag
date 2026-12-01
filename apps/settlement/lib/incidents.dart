@@ -806,7 +806,6 @@ extension Preparedness on Colony {
   void _hazardTick(double dt) {
     final e = incident;
     if (e == null) return;
-    hazardTicks++;
     e.passageHeld &= world.activePaths.any((c) => c.x >= 20);
     if (clock >= e.activeAt + 1 && farSideWorking) e.passageWork = true;
     dt = (clock - math.max(e.activeAt, e.lastTick)).clamp(0.0, 1.0);
@@ -840,7 +839,6 @@ extension Preparedness on Colony {
     ].contains(e.kind)) {
       _encounterTick(e, dt);
     } else if (e.kind == IncidentKind.fire && clock >= e.activeAt) {
-      fireSitesVisited += e.fires.length;
       for (final f in e.fires.toList()) {
         if (f.heat <= 0) continue;
         if (buildingCell(f.building) == null) {
@@ -1052,10 +1050,7 @@ extension Preparedness on Colony {
     }
     if (clock + 1e-9 >= nextIncidentTick) {
       nextIncidentTick = clock + 1;
-      final watch = Stopwatch()..start();
       _hazardTick(1);
-      hazardUsLast = watch.elapsedMicroseconds;
-      hazardUsMax = math.max(hazardUsMax, hazardUsLast);
     }
   }
 

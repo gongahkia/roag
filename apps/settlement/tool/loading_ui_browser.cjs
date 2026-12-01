@@ -156,9 +156,12 @@ assert(['127.0.0.1', 'localhost'].includes(new URL(url).hostname));
       const {context: ctx, page} = await context(fixture);
       const btn = name => page.getByRole('button', {name, exact: typeof name === 'string'});
       const began = Date.now();
-      await page.goto(url);
+      await page.goto(new URL('?profile=1', url).href);
       await ready(page);
       const openingMs = Date.now() - began;
+      assert(await page.evaluate(() => !('settlementDebug' in window) &&
+        !('settlementMetrics' in window) && !('reportMetrics' in settlementPlatform) &&
+        !('registerDebug' in settlementPlatform)), 'Legacy profile URL exposed development hooks');
       assert(await page.evaluate(() => window.settlementPlatform.load()) === fixture, 'Opening changed the authored export');
       await page.reload(); await ready(page);
       assert(await page.evaluate(() => window.settlementPlatform.load()) === fixture, 'Reload changed the canonical authored export');

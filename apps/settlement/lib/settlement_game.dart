@@ -32,7 +32,6 @@ import 'climate.dart';
 import 'region.dart';
 import 'vessel_presentation.dart';
 import 'interior.dart';
-import 'profile_timing.dart';
 import 'terrain_chunks.dart';
 import 'spatial_grid.dart';
 
@@ -58,43 +57,15 @@ class SettlementGame extends FlameGame {
   Cell? inspectedCell;
   double _stateAge = 0, _saveAge = 0, _lastCheckpointClock = 0;
   bool suspended = false;
-  bool debugOverlay = false;
-  final bool profile;
-  final Map<String, ProfileTiming> timings = {};
-  void recordTiming(String name, int us) {
-    if (profile) timings.putIfAbsent(name, ProfileTiming.new).record(us);
-  }
-
-  T measure<T>(String name, T Function() work) {
-    if (!profile) return work();
-    final watch = Stopwatch()..start();
-    try {
-      return work();
-    } finally {
-      recordTiming(name, watch.elapsedMicroseconds);
-    }
-  }
-
-  final List<int> modelMicros = [], presentationMicros = [];
-  int modelCalls = 0;
-  int lifeViewportBuilds = 0;
-  int lifeDistrictVisibleProps = 0;
-  int worldRenders = 0, coveredRenders = 0;
-  int lifeLayoutBuilds = 0, lifeQueryChecks = 0, lifeVisibleProps = 0;
-  int objectViewportBuilds = 0,
-      objectVisibleCells = 0,
-      animalSiteCandidates = 0;
   final terrainView = TerrainViewCache();
   final terrainChunks = TerrainChunks();
   final _actorGrid = SpatialGrid<(Resident, double)>();
   bool _actorGridReady = false;
-  int actorIndexScans = 0;
   Iterable<(Resident, double)> visibleActors(Rect view) {
     if (!_actorGridReady) {
       _actorGrid.clear();
       for (final entry in residents.allVisible) {
         _actorGrid.add(entry, Offset(entry.$1.x * 12, entry.$1.y * 12));
-        actorIndexScans++;
       }
       _actorGridReady = true;
     }
@@ -105,75 +76,12 @@ class SettlementGame extends FlameGame {
       visibleActors(view)
           .map((e) => e.$1)
           .where((r) => identical(colony.actor(r.homeId), r));
-  Map<String, Object> get metrics => {
-    'timings': {for (final e in timings.entries) e.key: e.value.toJson()},
-    'modelMicros': modelMicros,
-    'presentationMicros': presentationMicros,
-    'modelCalls': modelCalls,
-    'standingSlotRefreshes': presentation.slotRefreshes,
-    'worldRenders': worldRenders,
-    'coveredRenders': coveredRenders,
-    'lifeLayoutBuilds': lifeLayoutBuilds,
-    'lifeViewportBuilds': lifeViewportBuilds,
-    'lifeDistrictVisibleProps': lifeDistrictVisibleProps,
-    'lifeQueryChecks': lifeQueryChecks,
-    'lifeVisibleProps': lifeVisibleProps,
-    'objectViewportBuilds': objectViewportBuilds,
-    'objectVisibleCells': objectVisibleCells,
-    'animalSiteCandidates': animalSiteCandidates,
-    'interiorVisible': interiorVisible,
-    'introductionVisible': introductionVisible,
-    'discoveryVisible': discoveryVisible,
-    'cameraGesture': cameraGesture,
-    'terrainViewPixelBytes': terrainView.pixelBytes,
-    'terrainViewHits': terrainView.hits,
-    'terrainViewBuilds': terrainView.builds,
-    'actorIndexScans': actorIndexScans,
-    'actorQueryChecks': _actorGrid.examined,
-    'terrainChunkBuilds': terrainChunks.builds,
-    'terrainChunkHits': terrainChunks.hits,
-    'terrainChunkPixelBytes': terrainChunks.pixelBytes,
-    'preparedTerrainBytes': region?.preparedTerrainBytes ?? 0,
-    'hazardTicks': colony.hazardTicks,
-    'fireSitesVisited': colony.fireSitesVisited,
-    'hazardUsLast': colony.hazardUsLast,
-    'hazardUsMax': colony.hazardUsMax,
-    'incidentActors': colony.incident?.animal == null ? 0 : 1,
-    'routeSearches': colony.routeSearches,
-    'population': colony.people.length,
-    'clock': colony.clock,
-    'cacheHits': colony.navigation.hits,
-    'expansions': colony.navigation.expansions,
-    'fieldsBuilt': colony.navigation.fieldsBuilt,
-    'cacheEvictions': colony.navigation.cacheEvictions,
-    'cachedFields': colony.navigation.cachedFields,
-    'cachedFieldBytes': colony.navigation.cachedFieldBytes,
-    'indexedRoadNodes': colony.navigation.indexedRoadNodes,
-    'nodeIndexBytes': colony.navigation.nodeIndexBytes,
-    'planningBacklog': colony.planning.length,
-    'reducedPlanning': colony.reducedPlanning,
-    'planningPasses': colony.planningPasses,
-    'planned': colony.planned,
-    'discardedPlans': colony.discardedPlans,
-    'navigationRevision': colony.navigation.revision,
-    if (region != null) ...{
-      'towns': region!.towns.length,
-      'backgroundPopulation': region!.towns.values
-          .where((t) => t.siteId != region!.activeId)
-          .fold<int>(0, (n, t) => n + t.colony.people.length),
-      'activeModelUs': region!.activeModelUs,
-      'backgroundModelUs': region!.backgroundModelUs,
-      'tradeUs': region!.tradeUs,
-      'regionalSchedulingUs': region!.schedulingUs,
-    },
-  };
   SettlementGame(
     this.colony,
     this.onPreview, {
     this.onReady,
     this.onState,
     this.onCheckpoint,
-    this.profile = false,
   });
   Tool tool = Tool.cottage;
   Placement? preview;
@@ -430,37 +338,18 @@ class SettlementGame extends FlameGame {
     super.update(dt);
     if (parcelRevealAge < 3) parcelRevealAge += dt.clamp(0.0, .1);
     if (!suspended && canvasReady) {
-      final watch = profile ? (Stopwatch()..start()) : null;
       if (!discoveryVisible && !introductionVisible) {
         if (region == null) {
           residents.update(dt);
         } else {
-          region!.profile = profile;
           region!.update(dt);
         }
-      }
-      if (watch != null) {
-        if (!discoveryVisible && !introductionVisible) {
-          modelCalls++;
-          if (modelMicros.length >= 2048) modelMicros.removeAt(0);
-          modelMicros.add(watch.elapsedMicroseconds);
-        }
-        watch.reset();
       }
       _stateAge += dt.clamp(0.0, .1);
       _saveAge += dt.clamp(0.0, .1);
       final view = camera.visibleWorldRect.inflate(24);
       presentation.update(dt, nearbyActors(view).where(residentOutside));
-      if (profile) {
-        measure('speech', () => updateSpeech(dt));
-      } else {
-        updateSpeech(dt);
-      }
-      if (watch != null) {
-        if (presentationMicros.length >= 2048) presentationMicros.removeAt(0);
-        presentationMicros.add(watch.elapsedMicroseconds);
-        watch.stop();
-      }
+      updateSpeech(dt);
       if (_stateAge >= .25) {
         _stateAge = 0;
         if (_hoverPoint != null && session.stroke == null && !inspectMode) {
@@ -841,17 +730,10 @@ class SettlementGame extends FlameGame {
     // the opaque room covers this canvas; the engine still advances every town.
     if (interiorVisible) {
       if (terrainView.pixelBytes > 0) terrainView.clear();
-      if (profile) coveredRenders++;
       return;
     }
-    if (profile) worldRenders++;
-    final watch = profile ? (Stopwatch()..start()) : null;
-    try {
-      super.render(canvas);
-      renderOverlays(canvas);
-    } finally {
-      if (watch != null) recordTiming('gamePaint', watch.elapsedMicroseconds);
-    }
+    super.render(canvas);
+    renderOverlays(canvas);
   }
 
   void renderOverlays(Canvas canvas) {
@@ -962,11 +844,6 @@ class _LandscapeLayer extends Component {
       for (final cell in _visibleObjects)
         if (scene.at(cell).placeId != null) cell,
     ];
-    if (game.profile) {
-      game.objectViewportBuilds++;
-      game.objectVisibleCells = _visibleObjects.length;
-      game.animalSiteCandidates = _animalSites.length;
-    }
   }
 
   final Map<LandDirection, (double, TextPainter)> _expansionLabels = {};
@@ -1201,8 +1078,6 @@ class _LandscapeLayer extends Component {
   }
 
   void drawLandscape(Canvas canvas, Landscape scene, {Rect? visible}) {
-    final builds = game.terrainChunks.builds;
-    final watch = game.profile ? (Stopwatch()..start()) : null;
     final bounds = Rect.fromLTWH(
       scene.left * 12.0,
       scene.top * 12.0,
@@ -1223,9 +1098,6 @@ class _LandscapeLayer extends Component {
       paintCells: (layer, cells) => drawLandscapeCells(layer, scene, cells),
     )) {
       drawLandscapeCells(canvas, scene, scene.cells);
-    }
-    if (watch != null && game.terrainChunks.builds != builds) {
-      game.recordTiming('sceneBake', watch.elapsedMicroseconds);
     }
     final arrival = scene.arrival;
     canvas.drawRect(
@@ -1314,7 +1186,6 @@ class _LandscapeLayer extends Component {
     void terrain(Canvas layer, Rect area) =>
         drawLandscape(layer, scene, visible: area);
     if (parcel != null && game.revealingParcel) {
-      final revealWatch = game.profile ? (Stopwatch()..start()) : null;
       final revealView = game.camera.visibleWorldRect.inflate(12);
       final area = Rect.fromLTWH(
         parcel.start * 12.0,
@@ -1377,9 +1248,6 @@ class _LandscapeLayer extends Component {
         }
       }
       canvas.restore();
-      if (revealWatch != null) {
-        game.recordTiming('parcelRevealPaint', revealWatch.elapsedMicroseconds);
-      }
     } else {
       final ratio = PlatformDispatcher.instance.views.first.devicePixelRatio;
       final pixelScale = game.camera.viewfinder.zoom * ratio;
@@ -1430,7 +1298,6 @@ class _LandscapeLayer extends Component {
       if (!identical(_lifeWorld, scene)) {
         _lifeWorld = scene;
         _lifeView = null;
-        if (game.profile) game.lifeLayoutBuilds++;
         _lifeGrid.clear();
         for (final e in FrontierLifeArt.world(
           scene,
@@ -1446,8 +1313,6 @@ class _LandscapeLayer extends Component {
         _lifeView = visible;
         _lifePicture?.dispose();
         final recorder = PictureRecorder(), layer = Canvas(recorder);
-        _lifeCount = 0;
-        _districtCount = 0;
         for (final (cell, name) in _lifeGrid.query(visible)) {
           final sprite = game.art[name];
           if (sprite == null) continue;
@@ -1456,30 +1321,17 @@ class _LandscapeLayer extends Component {
             position: Vector2(cell.x * 12.0, cell.y * 12.0),
             size: Vector2.all(12),
           );
-          _lifeCount++;
-          if (name.startsWith('district-')) _districtCount++;
         }
         _lifePicture = recorder.endRecording();
-        if (game.profile) game.lifeViewportBuilds++;
-      }
-      if (game.profile) {
-        game.lifeVisibleProps = _lifeCount;
-        game.lifeDistrictVisibleProps = _districtCount;
       }
       if (_lifePicture case final picture?) canvas.drawPicture(picture);
     }
-    if (game.profile) game.lifeQueryChecks = _lifeGrid.examined;
     if (game.region?.journeyVersion != 1 && _lifeWorld != null) {
       _lifeWorld = null;
       _lifeView = null;
       _lifePicture?.dispose();
       _lifePicture = null;
-      _lifeCount = 0;
       _lifeGrid.clear();
-      if (game.profile) {
-        game.lifeVisibleProps = 0;
-        game.lifeDistrictVisibleProps = 0;
-      }
     }
     for (final find in game.region?.localFinds ?? <FrontierFind>[]) {
       if (!find.visibleIn(scene)) continue;
@@ -1522,51 +1374,6 @@ class _LandscapeLayer extends Component {
             ? const Color(0xffd2bb86)
             : const Color(0xff92756d),
       );
-    }
-    if (game.debugOverlay) {
-      final grid = Paint()
-        ..color = const Color(0x407f9176)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = .25
-        ..isAntiAlias = false;
-      for (
-        var y = math.max(scene.top, (visible.top / 12).floor());
-        y < math.min(scene.bottom, (visible.bottom / 12).ceil());
-        y++
-      ) {
-        for (
-          var x = math.max(scene.left, (visible.left / 12).floor());
-          x < math.min(scene.right, (visible.right / 12).ceil());
-          x++
-        ) {
-          final cell = Cell(x, y),
-              rect = Rect.fromLTWH(x * 12.0, y * 12.0, 12, 12);
-          canvas.drawRect(rect, grid);
-          if (scene.at(cell).path) {
-            canvas.drawRect(
-              rect.deflate(.4),
-              Paint()
-                ..color = scene.activePaths.contains(cell)
-                    ? const Color(0x506bbf74)
-                    : const Color(0x80dc8065),
-            );
-          }
-        }
-      }
-      final paint = Paint()
-        ..color = const Color(0xcc88c5e0)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = .5;
-      for (final person
-          in game.colony.actors
-              .where((p) => visible.contains(Offset(p.x * 12, p.y * 12)))
-              .take(32)) {
-        final path = Path()..moveTo(person.x * 12, person.y * 12);
-        for (final c in person.route.take(24)) {
-          path.lineTo((c.x + .5) * 12, (c.y + .5) * 12);
-        }
-        canvas.drawPath(path, paint);
-      }
     }
     final hazard = game.colony.incident;
     if (hazard != null &&
@@ -1955,7 +1762,6 @@ class _LandscapeLayer extends Component {
   Landscape? _lifeWorld;
   Rect? _lifeView;
   Picture? _lifePicture;
-  int _lifeCount = 0, _districtCount = 0;
 
   final _lifeGrid = SpatialGrid<(Cell, String)>();
   final _atlasRects = List<Rect>.generate(

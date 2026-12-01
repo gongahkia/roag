@@ -1,9 +1,6 @@
-import 'dart:convert';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roag_settlement/climate.dart';
 import 'package:roag_settlement/colony.dart';
-import 'package:roag_settlement/debug_session.dart';
 import 'package:roag_settlement/model.dart';
 import 'package:roag_settlement/region.dart';
 
@@ -288,45 +285,5 @@ void main() {
     runRegion(r, 400);
     expect(c.workEarned, greaterThan(150000));
     expect(c.challengeBand, ChallengeBand.matureCivilisation);
-  });
-  test('new Sudo commands remain isolated and fixture offers require real eligible choices', () {
-    final normal = biomeTown(EnvironmentPreset.tundra),
-        before = normal.encode();
-    final debug = SettlementDebugSession(normal);
-    debug.command({
-      'action': 'discoveryFixture',
-      'choices': [
-        Discovery.commons.id,
-        Discovery.harvest.id,
-        Discovery.routes.id,
-      ],
-    });
-    final offer = debug.region.pendingDiscovery!;
-    expect(
-      SettlementRegion.decode(debug.region.encode()).encode(),
-      debug.region.encode(),
-    );
-    debug.command({
-      'action': 'chooseDiscovery',
-      'milestone': offer.milestone,
-      'id': Discovery.commons.id,
-    });
-    expect(
-      () => debug.command({
-        'action': 'chooseDiscovery',
-        'milestone': offer.milestone,
-        'id': Discovery.harvest.id,
-      }),
-      throwsFormatException,
-    );
-    debug.command({'action': 'advanceDay'});
-    expect(debug.region.clock, closeTo(normal.clock + 150, 1e-7));
-    expect(normal.encode(), before);
-    final snapshot = jsonDecode(debug.snapshot());
-    expect(
-      snapshot['diagnostics']['towns'][0]['society']['population'],
-      normal.capital.colony.people.length,
-    );
-    debug.close();
   });
 }

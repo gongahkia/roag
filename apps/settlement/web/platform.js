@@ -6,29 +6,22 @@
   // retains localStorage's single-key atomic write and keeps exports ordinary JSON.
   const {packRegion, unpackRegion} = settlementSaveCodec;
   let saveGeneration = 0, packWorker, packTimeout, workerFailed = false, activePack, queuedPack;
-  const asyncSaveStats = {submitted:0, packed:0, committed:0, superseded:0, fallback:0,
-    workerPackMs:0, mainCommitMs:0, roundtripMs:0};
   const workerURL = typeof Worker === 'function'
     ? new URL('save_worker.js', document.currentScript?.src || window.location.href) : null;
-  function completePack(task, packed, packMs = 0) {
+  function completePack(task, packed) {
     try {
-      if (task.id !== saveGeneration) { asyncSaveStats.superseded++; task.resolve(false); return; }
-      const start = performance.now();
+      if (task.id !== saveGeneration) { task.resolve(false); return; }
       localStorage.setItem(key, packed);
-      asyncSaveStats.mainCommitMs += performance.now() - start;
-      asyncSaveStats.workerPackMs += packMs;
-      asyncSaveStats.roundtripMs += performance.now() - task.started;
-      asyncSaveStats.committed++;
       task.resolve(true);
     } catch (error) { task.reject(error); }
   }
   function failPack(task, error) {
-    if (task.id !== saveGeneration) { asyncSaveStats.superseded++; task.resolve(false); }
+    if (task.id !== saveGeneration) task.resolve(false);
     else task.reject(error);
   }
   function startPack(task) {
     if (task.id !== saveGeneration) {
-      asyncSaveStats.superseded++; task.resolve(false); advancePack(); return;
+      task.resolve(false); advancePack(); return;
     }
     activePack = task;
     if (!workerFailed && workerURL) {
@@ -39,7 +32,7 @@
             const current = activePack;
             if (!current || data.id !== current.id) return;
             if (data.error) failPack(current, Error('Save packing failed.'));
-            else { asyncSaveStats.packed++; completePack(current, data.packed, data.packMs); }
+            else completePack(current, data.packed);
             advancePack();
           };
           packWorker.onerror = (event) => {
@@ -61,9 +54,8 @@
   }
   function fallbackPack(task) {
     if (task.id !== saveGeneration) {
-      asyncSaveStats.superseded++; task.resolve(false); return;
+      task.resolve(false); return;
     }
-    asyncSaveStats.fallback++;
     try { completePack(task, packRegion(task.text)); } catch(error) {failPack(task, error);}
   }
   function advancePack() {
@@ -72,15 +64,6 @@
     if (queuedPack) {const next = queuedPack; queuedPack = null; startPack(next);}
   }
   window.settlementPlatform = {
-    registerDebug(read, command) {
-      ++saveGeneration;
-      window.settlementDebug = Object.freeze({
-        snapshot: () => JSON.parse(read()),
-        command: value => JSON.parse(command(JSON.stringify(value))),
-      });
-    },
-    unregisterDebug() { delete window.settlementDebug; },
-    reportMetrics(text) { window.settlementMetrics = {...JSON.parse(text), asyncSave: {...asyncSaveStats}}; },
     showLoading() { window.settlementLoading?.start(); },
     loadingProgress(value) { window.settlementLoading?.update(value); },
     hideLoading() {
@@ -126,11 +109,10 @@
     save(text) { ++saveGeneration; localStorage.setItem(key, packRegion(text)); },
     saveAsync(text) {
       const id = ++saveGeneration;
-      asyncSaveStats.submitted++;
       return new Promise((resolve, reject) => {
-        const task = {id, text, resolve, reject, started:performance.now()};
+        const task = {id, text, resolve, reject};
         if (activePack) {
-          if (queuedPack) { asyncSaveStats.superseded++; queuedPack.resolve(false); }
+          queuedPack?.resolve(false);
           queuedPack = task;
         } else startPack(task);
       });

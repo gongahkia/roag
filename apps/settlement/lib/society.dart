@@ -28,7 +28,6 @@ class Society {
   double nextAt = 0, satisfaction = 50, anxiety = 10, relations = 60;
   double growthPressure = 0, housing = 1, serviceAccess = 0;
   int population = 0, labour = 0, employed = 0, productive = 0;
-  int updateUs = 0;
   final Map<PeopleKind, CommunityState> communities = {};
   String get concern => anxiety >= 35
       ? 'People are uneasy. Repair damage, reconnect roads and provide reachable protection and Refuges.'
@@ -52,7 +51,6 @@ class Society {
 
   void update(Colony colony) {
     if (colony.clock + 1e-9 < nextAt) return;
-    final watch = Stopwatch()..start();
     nextAt = colony.clock + 5;
     final groups = <PeopleKind, List<Resident>>{};
     for (final resident in colony.people.values) {
@@ -196,7 +194,6 @@ class Society {
             .clamp(10, 95);
     satisfaction += (satisfactionTarget - satisfaction) * (5 / 600);
     initialised = true;
-    updateUs = watch.elapsedMicroseconds;
   }
 
   Map<String, Object> toJson() => {

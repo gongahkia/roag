@@ -1,6 +1,6 @@
 // Real input in disposable contexts; no Sudo and no player's browser storage.
 const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright');
-const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37621/roag/settlement/?profile=1',out=process.argv[2];
+const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37621/roag/settlement/',out=process.argv[2];
 fs.mkdirSync(out,{recursive:true});
 const key='roag.settlement.landscape.v1';
 (async()=>{
@@ -9,16 +9,16 @@ const key='roag.settlement.landscape.v1';
   const context=await browser.newContext({viewport:{width,height:width===800?640:800},reducedMotion:'reduce'}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>{errors.push(e.message);console.error('PAGE_ERROR',e.message)});
   const btn=n=>page.getByRole('button',{name:n,exact:typeof n==='string'}),state=()=>page.evaluate(()=>JSON.parse(settlementPlatform.load()));
-  const ready=async()=>{await page.waitForFunction(()=>!document.querySelector('#loading')&&window.settlementMetrics,{},{timeout:120000});await page.evaluate(()=>document.querySelector('flt-semantics-placeholder')?.click());await btn('Landscape menu').waitFor();};
+  const ready=async()=>{await page.waitForFunction(()=>!document.querySelector('#loading'),{},{timeout:120000});await page.evaluate(()=>document.querySelector('flt-semantics-placeholder')?.click());await btn('Landscape menu').waitFor();};
   async function menu(name){await btn('Landscape menu').click();await page.getByRole('menuitem',{name,exact:true}).click();}
   async function shot(name){await page.screenshot({path:`${out}/${width}-${name}.png`});}
   async function point(x,y){const w=await page.getByRole('group',{name:'Settlement world',exact:true}).boundingBox();return [w.x+w.width/2+(x+.5-Math.max(5,(w.width/2-24)/48))*48,w.y+w.height/2+(y+.5-15.5)*48];}
   async function stroke(tool,a,b=a){await page.keyboard.press(String(tool));await page.mouse.move(...await point(...a));await page.mouse.down();await page.mouse.move(...await point(...b),{steps:Math.max(2,Math.abs(a[0]-b[0])*4)});await page.mouse.up();await page.waitForTimeout(100);}
   await page.goto(url);await ready();
-  const before=await page.evaluate(()=>({clock:settlementMetrics.clock,models:settlementMetrics.modelCalls,intro:settlementMetrics.introductionVisible}));
+  const before=await page.evaluate(()=>settlementPlatform.load());
   await page.waitForTimeout(1800);
-  const after=await page.evaluate(()=>({clock:settlementMetrics.clock,models:settlementMetrics.modelCalls,intro:settlementMetrics.introductionVisible}));
-  assert(before.intro&&after.intro);assert.equal(after.clock,before.clock);assert.equal(after.models,before.models);
+  const after=await page.evaluate(()=>settlementPlatform.load());
+  assert(await btn('Start building').isVisible());assert.equal(after,before);
   await shot('welcome-paused');await btn('Start building').click();await btn('Ⅱ').click();
   assert.equal((await state()).constructionVersion,1);
   await menu('Settlement guide');await page.getByText('Welcome four households',{exact:true}).waitFor();await shot('guide-start');await btn('Choose Cottage').click();

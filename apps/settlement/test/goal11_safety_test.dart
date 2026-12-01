@@ -99,18 +99,12 @@ void main() {
       }
     },
   );
-  test(
-    'profiling is observational and cannot change authoritative continuation',
-    () {
-      final a = commerceFixture(),
-          b = SettlementRegion.decode(a.encode())..profile = true;
-      for (var i = 0; i < 2000; i++) {
-        a.update(.05);
-        b.update(.05);
-      }
-      expect(b.encode(), a.encode());
-      expect(b.activeModelUs, greaterThan(0));
-      expect(b.backgroundModelUs, greaterThan(0));
-    },
-  );
+  test('regional commerce reload preserves authoritative continuation', () {
+    final a = commerceFixture(), b = SettlementRegion.decode(a.encode());
+    for (var i = 0; i < 2000; i++) {
+      a.update(.05);
+      b.update(.05);
+    }
+    expect(b.encode(), a.encode());
+  });
 }

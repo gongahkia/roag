@@ -3,7 +3,7 @@ const base=process.env.SETTLEMENT_URL||'http://127.0.0.1:37644/roag/settlement/'
 (async()=>{const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});const results=[];
 try{for(const viewport of [{width:800,height:640},{width:390,height:844}]){
  const context=await browser.newContext({viewport}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(base+'qa/creative-ready.html');await page.waitForFunction(()=>!document.querySelector('#loading')&&window.settlementMetrics,{},{timeout:120000});await page.evaluate(()=>document.querySelector('flt-semantics-placeholder')?.click());
+ await page.goto(base+'qa/creative-ready.html');await page.waitForFunction(()=>!document.querySelector('#loading'),{},{timeout:120000});await page.evaluate(()=>document.querySelector('flt-semantics-placeholder')?.click());
  const btn=name=>page.getByRole('button',{name,exact:typeof name==='string'});await btn(/^Frontier finds/).click();const saved=await page.evaluate(()=>settlementPlatform.load());
  for(let i=0;i<3;i++){
   await btn(process.env.SURVEY_BUTTON||'Survey landscape').nth(i).click();

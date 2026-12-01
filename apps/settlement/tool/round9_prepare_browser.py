@@ -24,7 +24,7 @@ for name in ['survival', 'creative', 'survival-ready', 'creative-ready', 'legacy
         '<!doctype html><body><script src="../save_codec.js"></script>'
         '<script src="../platform.js"></script><script>'
         f"fetch('{name}.json').then(r=>r.text()).then(t=>{{"
-        "settlementPlatform.save(t);location.replace('/roag/settlement/?profile=1')"
+        "settlementPlatform.save(t);location.replace('/roag/settlement/')"
         '}).catch(e=>document.body.textContent=String(e))</script>'
     )
 value = json.loads((a.fixtures / 'survival-ready.json').read_text())

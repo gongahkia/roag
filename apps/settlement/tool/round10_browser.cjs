@@ -7,7 +7,7 @@ try{for(const mode of ['Survival','Creative']){
  const context=await browser.newContext({viewport:{width:1280,height:900}}),page=await context.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  const btn=name=>page.getByRole('button',{name,exact:typeof name==='string'}),raw=()=>page.evaluate(()=>settlementPlatform.load()),state=async()=>JSON.parse(await raw()),town=s=>s.towns.find(t=>t.site===s.active);
- async function ready(){await page.waitForFunction(()=>!document.querySelector('#loading')&&window.settlementMetrics,{},{timeout:120000});await page.evaluate(()=>document.querySelector('flt-semantics-placeholder')?.click());await btn('Landscape menu').waitFor();}
+ async function ready(){await page.waitForFunction(()=>!document.querySelector('#loading'),{},{timeout:120000});await page.evaluate(()=>document.querySelector('flt-semantics-placeholder')?.click());await btn('Landscape menu').waitFor();}
  async function shot(label){await page.screenshot({path:`${out}/${mode}-${label}.png`});}
  async function point(x,y){const w=await page.getByRole('group',{name:'Settlement world',exact:true}).boundingBox();return [w.x+w.width/2+(x+.5-Math.max(5,(w.width/2-24)/48))*48,w.y+w.height/2+(y+.5-15.5)*48];}
  try{

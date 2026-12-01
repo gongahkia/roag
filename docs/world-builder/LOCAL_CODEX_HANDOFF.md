@@ -5,6 +5,14 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
+Settlement is now in its gameplay phase on `main`. The Sudo console, runtime
+profiling hooks, dedicated benchmark scripts and temporary sprite picker are
+retired. Gameplay tests, the original asset catalogue and the asset generator
+are available. The 6,116 unbound catalogue entries are outside the Settlement
+browser package. Historical reproduction commands below refer to the earlier
+checkout at `3dddf7c0` or to the build specified in each report. The Settlement
+workflow is build-and-test only and remains disabled on GitHub. Hosting is local.
+
 The land-unlock and browser memory follow-up is implemented. Saves encode the
 current region once, final expansion shares duplicate history states, prepared
 terrain uses half the storage, and the reveal paints its visible area.

@@ -1,4 +1,4 @@
-// Reproducible model measurements and multi-year, full-fidelity simulations.
+// Reproducible multi-year, full-fidelity simulations.
 import 'dart:convert';
 import 'dart:io';
 
@@ -8,18 +8,6 @@ import 'package:roag_settlement/region.dart';
 import 'package:roag_settlement/rules.dart';
 
 import 'goal08_fixture.dart' show paint;
-import 'goal12_fixture.dart' show run;
-
-Map<String, Object> stats(List<int> values) {
-  if (values.isEmpty) return {'samples': 0};
-  values.sort();
-  return {
-    'samples': values.length,
-    'meanUs': values.reduce((a, b) => a + b) / values.length,
-    'p95Us': values[(values.length * .95).floor()],
-    'maxUs': values.last,
-  };
-}
 
 int minted(SettlementRegion r) => r.towns.values.fold(
   0,
@@ -237,77 +225,6 @@ void main(List<String> args) {
   SettlementRegion load(String name) =>
       SettlementRegion.decode(File('$directory/$name.json').readAsStringSync());
   final mode = args.length > 1 ? args[1] : 'all';
-  if (mode == 'bench' || mode == 'all') {
-    final results = <String, Object>{};
-    for (final name in [
-      'society-scale-4',
-      'society-developed-85',
-      'society-developed-250',
-      'society-developed-500',
-      'four-biome-trade',
-      'society-region-761',
-    ]) {
-      final r = load(name);
-      run(r, 10);
-      r.profile = true;
-      final samples = <int>[],
-          concerns = <int>[],
-          navigation = <String, Object>{};
-      for (var i = 0; i < 4000; i++) {
-        final before = {
-          for (final t in r.towns.values) t.siteId: t.colony.society.nextAt,
-        };
-        final watch = Stopwatch()..start();
-        r.update(.05);
-        samples.add(watch.elapsedMicroseconds);
-        for (final t in r.towns.values) {
-          if (before[t.siteId] != t.colony.society.nextAt) {
-            concerns.add(t.colony.society.updateUs);
-          }
-        }
-      }
-      final save = <int>[], loadTimes = <int>[];
-      var text = '';
-      for (var i = 0; i < 8; i++) {
-        final watch = Stopwatch()..start();
-        text = r.encode();
-        save.add(watch.elapsedMicroseconds);
-        watch.reset();
-        final decoded = SettlementRegion.decode(text);
-        loadTimes.add(watch.elapsedMicroseconds);
-        require(decoded.encode() == text, 'benchmark round-trip');
-      }
-      for (final t in r.towns.values) {
-        navigation[t.siteId] = {
-          'searches': t.colony.navigation.searches,
-          'hits': t.colony.navigation.hits,
-          'expansions': t.colony.navigation.expansions,
-          'planningBacklog': t.colony.planning.length,
-          'hazardUsLast': t.colony.hazardUsLast,
-          'hazardUsMax': t.colony.hazardUsMax,
-        };
-      }
-      results[name] = {
-        'population': r.towns.values.fold<int>(
-          0,
-          (n, t) => n + t.colony.people.length,
-        ),
-        'tick': stats(samples),
-        'concernPass': stats(concerns),
-        'activeUsPerTick': r.activeModelUs / 4000,
-        'backgroundUsPerTick': r.backgroundModelUs / 4000,
-        'tradeUsPerTick': r.tradeUs / 4000,
-        'regionalUsPerTick': r.schedulingUs / 4000,
-        'save': stats(save),
-        'load': stats(loadTimes),
-        'bytes': utf8.encode(text).length,
-        'navigation': navigation,
-      };
-      stdout.writeln(jsonEncode({name: results[name]}));
-    }
-    File('${output.path}/performance-vm.json')
-        .writeAsStringSync(jsonEncode(results));
-  }
   if (mode == 'long' || mode == 'all') {
     final results = <String, Object>{};
     for (final name in [

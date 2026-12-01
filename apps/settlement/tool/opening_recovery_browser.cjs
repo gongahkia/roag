@@ -1,6 +1,6 @@
 // Real paid mistakes and Undo in a disposable context, plus an old-save UI check.
 const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright');
-const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37622/roag/settlement/?profile=1',out=process.argv[2],legacy=process.argv[3];
+const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37622/roag/settlement/',out=process.argv[2],legacy=process.argv[3];
 fs.mkdirSync(out,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
@@ -10,7 +10,7 @@ fs.mkdirSync(out,{recursive:true});
   page.on('pageerror',e=>errors.push(e.message));
   if(old)await page.addInitScript(s=>localStorage.setItem('roag.settlement.landscape.v1',s),fs.readFileSync(legacy,'utf8'));
   const btn=name=>page.getByRole('button',{name,exact:typeof name==='string'}),state=()=>page.evaluate(()=>JSON.parse(settlementPlatform.load()));
-  await page.goto(url);await page.waitForFunction(()=>!document.querySelector('#loading')&&window.settlementMetrics,{},{timeout:120000});
+  await page.goto(url);await page.waitForFunction(()=>!document.querySelector('#loading'),{},{timeout:120000});
   await page.evaluate(()=>document.querySelector('flt-semantics-placeholder')?.click());await btn('Landscape menu').waitFor();
   if(old){
    const r=await state();assert(!Object.hasOwn(r,'constructionVersion'));
@@ -29,7 +29,7 @@ fs.mkdirSync(out,{recursive:true});
    const beforeCancel=await page.evaluate(()=>settlementPlatform.load());
    await page.keyboard.press('2');await page.mouse.move(...await point(9,15));await page.mouse.down();await page.keyboard.press('Escape');await page.mouse.up();
    assert.equal(await page.evaluate(()=>settlementPlatform.load()),beforeCancel);
-   await btn('1×').click();await page.waitForFunction(()=>settlementMetrics.clock>4.5);await btn('Ⅱ').click();
+   await btn('1×').click();await page.waitForFunction(()=>JSON.parse(settlementPlatform.load()).clock>4.5);await btn('Ⅱ').click();
    await btn('Landscape menu').click();await page.getByRole('menuitem',{name:'Settlement guide',exact:true}).click();
    await page.getByText('Recover your building budget',{exact:true}).waitFor();await page.screenshot({path:`${out}/recover-budget.png`});
    const before=await state();assert(before.towns[0].colony.colony.workEarned>0);await btn('Undo last construction').click();

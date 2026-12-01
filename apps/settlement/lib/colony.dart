@@ -118,8 +118,6 @@ class Colony extends Residents {
   Incident? incident;
   final List<IncidentMemory> incidentHistory = [];
   int incidentRng = 1, nextIncidentId = 1;
-  int hazardTicks = 0, fireSitesVisited = 0;
-  int hazardUsLast = 0, hazardUsMax = 0;
   double nextIncidentAt = 450, incidentCooldown = 0, nextIncidentTick = 0;
   final Map<String, int> _shelters = {};
   int shelterReservations(String id) {

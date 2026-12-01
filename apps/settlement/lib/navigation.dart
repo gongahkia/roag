@@ -118,8 +118,6 @@ class Navigation {
   }
 
   int _indexOf(Cell cell) => _nodeIndex![world.indexOf(cell)];
-  int get indexedRoadNodes => _nodes?.length ?? 0;
-  int get nodeIndexBytes => _nodeIndex?.lengthInBytes ?? 0;
   int get cachedFields => _fields.length;
   int get _fieldBytes =>
       _nodes!.length *

@@ -21,7 +21,7 @@ void main() {
         check(c.world);
       }
       expect(cache.builds, 1);
-    c.session.beginStroke(Tool.remove, const Cell(2, 15));
+      c.session.beginStroke(Tool.remove, const Cell(2, 15));
       check(c.session.view);
       expect(c.session.finishStroke(), isTrue);
       check(c.session.world);
