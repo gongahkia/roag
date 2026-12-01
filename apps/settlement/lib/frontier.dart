@@ -237,7 +237,11 @@ extension FrontierExploration on SettlementRegion {
         Colony(
             LandscapeSession(
               _preparedTerrain?.foundingLand(site) ??
-                  WorldGeneration.create(site.terrainSeed, site.environment),
+                  WorldGeneration.create(
+                    site.terrainSeed,
+                    site.environment,
+                    ecological: ecologicalTerrain,
+                  ),
             ),
             nativeFrontier: site.environment.newFrontier,
           )

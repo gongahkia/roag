@@ -121,7 +121,7 @@ class _LandscapePageState extends State<LandscapePage> {
       EnvironmentPreset.plains,
       PlayMode.survival,
       true,
-    ).createRegion(guidedConstruction: true);
+    ).createRegion(guidedConstruction: true, ecologicalTerrain: true);
     try {
       final saved = browser.loadLocal();
       introduction = saved.isEmpty;
@@ -1036,7 +1036,10 @@ class _LandscapePageState extends State<LandscapePage> {
         );
         if (draft != null && mounted) {
           final prepared = await prepareWorld(
-            () => draft.createRegion(guidedConstruction: true),
+            () => draft.createRegion(
+              guidedConstruction: true,
+              ecologicalTerrain: true,
+            ),
           );
           if (prepared == null || !mounted) return;
           replaceRegion(prepared);

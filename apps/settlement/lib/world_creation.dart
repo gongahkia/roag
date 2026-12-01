@@ -35,10 +35,15 @@ class WorldDraft {
   ]);
 
   // recorded/programmatic drafts retain their catalogue unless creation opts in.
-  SettlementRegion createRegion({bool guidedConstruction = false}) {
+  SettlementRegion createRegion({
+    bool guidedConstruction = false,
+    bool ecologicalTerrain = false,
+  }) {
     final r = SettlementRegion.fromColony(
       Colony(
-          LandscapeSession(WorldGeneration.create(seed, preset)),
+          LandscapeSession(
+            WorldGeneration.create(seed, preset, ecological: ecologicalTerrain),
+          ),
           nativeFrontier: preset.newFrontier,
         )
         ..incidentMode = mode == PlayMode.creative

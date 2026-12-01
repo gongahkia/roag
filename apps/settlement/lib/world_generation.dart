@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'model.dart';
 import 'frontier_generation.dart';
+import 'ecological_terrain.dart';
 
 // all arithmetic stays below JavaScript's exact-integer limit. No render/event RNG.
 class _Stream {
@@ -14,7 +15,16 @@ class _Stream {
 }
 
 abstract final class WorldGeneration {
-  static Landscape create(String input, EnvironmentPreset preset) {
+  static Landscape create(
+    String input,
+    EnvironmentPreset preset, {
+    bool ecological = false,
+  }) {
+    final original = _original(input, preset);
+    return ecological ? EcologicalTerrain.starting(original) : original;
+  }
+
+  static Landscape _original(String input, EnvironmentPreset preset) {
     if (preset.hasLandscapeVariant) return _surfaceVariant(input, preset);
     if (preset.newFrontier) return FrontierGeneration.create(input, preset).$1;
     if (preset.index >= EnvironmentPreset.tundra.index) {

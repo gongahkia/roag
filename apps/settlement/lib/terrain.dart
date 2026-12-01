@@ -228,6 +228,7 @@ int seedNumber(String input) {
 
 class GenerationInfo {
   static const currentVersion = 5;
+  static const ecologicalVersion = 9;
   final String seedText;
   final EnvironmentPreset preset;
   final int version, environmentVariant;
@@ -238,6 +239,7 @@ class GenerationInfo {
     this.version = currentVersion,
   });
   int get seed => seedNumber(seedText);
+  bool get ecological => version == ecologicalVersion;
   Map<String, Object> toJson() => {
     'version': version,
     'preset': preset.name,

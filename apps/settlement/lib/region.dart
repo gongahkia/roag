@@ -12,6 +12,7 @@ import 'field_journal.dart';
 import 'interior.dart';
 import 'parcel_fields.dart';
 import 'prepared_terrain.dart';
+import 'ecological_terrain.dart';
 import 'region_geometry.dart';
 import 'residents.dart';
 import 'rules.dart';
@@ -174,6 +175,10 @@ class SettlementRegion {
   int get preparedTerrainBytes => _preparedTerrain?.fieldBytes ?? 0;
   ParcelFields? preparedFields(Landscape world) =>
       _preparedTerrain?.fieldsFor(world);
+  TerrainFields? preparedEcology(Landscape world) =>
+      _preparedTerrain?.ecologyFor(world);
+  bool get ecologicalTerrain =>
+      capital.colony.world.generation?.ecological == true;
   Future<void> prepareTerrain({void Function(double)? progress}) {
     if (_preparedTerrain != null) {
       progress?.call(1);
@@ -187,6 +192,7 @@ class SettlementRegion {
       _preparedTerrain = await PreparedTerrain.generate(
         geography,
         progress: progress,
+        ecological: ecologicalTerrain,
       );
     } finally {
       _preparingTerrain = null;

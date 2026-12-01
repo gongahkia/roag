@@ -3,6 +3,7 @@ import 'parcel_fields.dart';
 import 'region.dart';
 import 'rules.dart';
 import 'local_development.dart';
+import 'ecological_terrain.dart';
 
 extension AdjoiningLand on SettlementRegion {
   static const price = 40000;
@@ -62,6 +63,7 @@ extension AdjoiningLand on SettlementRegion {
       biome,
       direction: direction,
       fields: preparedFields(before),
+      ecologicalFields: preparedEcology(before),
     );
     final village = VillagePlan.generate(before, parcel, terrain);
     village?.stamp(terrain, parcel);
@@ -96,8 +98,19 @@ abstract final class ParcelTerrain {
     EnvironmentPreset biome, {
     LandDirection direction = LandDirection.east,
     ParcelFields? fields,
+    TerrainFields? ecologicalFields,
   }) {
-    final area = world.adjoining(direction, biome), result = <Lot>[];
+    final area = world.adjoining(direction, biome);
+    if (world.generation?.ecological == true) {
+      return EcologicalTerrain.parcel(
+        world,
+        area,
+        ecologicalFields?.seed == world.seed
+            ? ecologicalFields!
+            : TerrainFields(world.seed),
+      );
+    }
+    final result = <Lot>[];
     final center = direction.horizontal
         ? (world.top + world.bottom) ~/ 2
         : (world.left + world.right) ~/ 2;
