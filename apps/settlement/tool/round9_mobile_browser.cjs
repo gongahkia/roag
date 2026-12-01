@@ -6,7 +6,7 @@ try{for(const viewport of [{width:800,height:640},{width:390,height:844}]){
  await page.goto(base+'qa/creative-ready.html');await page.waitForFunction(()=>!document.querySelector('#loading')&&window.settlementMetrics,{},{timeout:120000});await page.evaluate(()=>document.querySelector('flt-semantics-placeholder')?.click());
  const btn=name=>page.getByRole('button',{name,exact:typeof name==='string'});await btn(/^Frontier finds/).click();const saved=await page.evaluate(()=>settlementPlatform.load());
  for(let i=0;i<3;i++){
-  await btn('Survey landscape').nth(i).click();
+  await btn(process.env.SURVEY_BUTTON||'Survey landscape').nth(i).click();
   await btn('Back to discoveries').waitFor();const bounds=await btn('Back to discoveries').boundingBox();assert(bounds&&bounds.x>=0&&bounds.y>=0&&bounds.x+bounds.width<=viewport.width&&bounds.y+bounds.height<=viewport.height);
   await page.screenshot({path:`${out}/survey-${viewport.width}-${i}.png`});await btn('Back to discoveries').click();assert.equal(await page.evaluate(()=>settlementPlatform.load()),saved);
  }

@@ -17,7 +17,7 @@ const scenarios=[
   const context=await browser.newContext({viewport:{width:1280,height:800},deviceScaleFactor:1});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(save=>localStorage.setItem('roag.settlement.landscape.v1',save),JSON.stringify(root));
-  await page.goto('http://127.0.0.1:37614/roag/settlement/?profile=1');await page.bringToFront();
+  await page.goto(process.env.SETTLEMENT_URL||'http://127.0.0.1:37614/roag/settlement/?profile=1');await page.bringToFront();
   await page.waitForFunction(()=>!document.querySelector('#loading')&&window.settlementMetrics,{},{timeout:120000});
   await page.evaluate(()=>document.querySelector('flt-semantics-placeholder')?.click());
   await page.getByRole('button',{name:'Landscape menu',exact:true}).waitFor();

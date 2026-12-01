@@ -10,12 +10,14 @@ try{for(const [build,url] of [['scalar',process.env.ROUND9_SCALAR_URL||'http://1
  for(let step=0;step<3;step++){
   if(step===1)for(let i=0;i<2;i++)await page.getByRole('button',{name:'Zoom out (−)',exact:true}).click();
   if(step===2)for(let i=0;i<10;i++)await page.keyboard.press('ArrowRight');
+  if(process.env.RENDER_HIDE_SPEECH==='1')await page.getByRole('button',{name:'Landscape menu',exact:true}).click();
   await page.waitForTimeout(2000);const start=await page.evaluate(()=>Object.fromEntries(Object.entries(settlementMetrics).filter(([k])=>k.startsWith('life'))));
   await page.screenshot({path:`${out}/render-${build}-${step}.png`});await page.waitForTimeout(1200);
   const end=await page.evaluate(()=>Object.fromEntries(Object.entries(settlementMetrics).filter(([k])=>k.startsWith('life'))));
   assert.equal(start.lifeLayoutBuilds,end.lifeLayoutBuilds);
   if(build==='batched'){assert.equal(start.lifeViewportBuilds,end.lifeViewportBuilds);assert.equal(start.lifeQueryChecks,end.lifeQueryChecks);}
-  results.push({build,step,start,end});
+  results.push({build,step,start,end,hideSpeech:process.env.RENDER_HIDE_SPEECH==='1'});
+  if(process.env.RENDER_HIDE_SPEECH==='1'){await page.mouse.click(4,4);await page.getByRole('menuitem').first().waitFor({state:'hidden'});}
  }
  assert.deepEqual(errors,[]);await context.close();
 }fs.writeFileSync(`${out}/render-cache.json`,JSON.stringify(results,null,2));console.log('PASS stationary viewport cache, both zooms and pan, no page errors');
