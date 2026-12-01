@@ -20,6 +20,8 @@ class ResidentPose {
 // owns only cosmetic time and bounded slots. never writes to residents or world.
 class ResidentPresentation {
   double time = 0;
+  int slotRefreshes = 0;
+  final List<(String, Cell, bool)> _slotInputs = [];
   final Map<String, (Cell, int)> _standing = {};
   static const slots = [
     Offset(-3, -1.5),
@@ -51,12 +53,38 @@ class ResidentPresentation {
 
   void update(double dt, Iterable<Resident> residents) {
     time += dt.clamp(0.0, .1);
+    var index = 0, changed = false;
+    for (final r in residents) {
+      if (!r.visible) continue;
+      if (index >= _slotInputs.length) {
+        _slotInputs.add((r.homeId, r.cell, r.moving));
+        changed = true;
+      } else {
+        final old = _slotInputs[index];
+        // moving cells do not affect standing assignments; pose() reads live positions.
+        if (old.$1 != r.homeId ||
+            old.$3 != r.moving ||
+            (!r.moving && old.$2 != r.cell)) {
+          _slotInputs[index] = (r.homeId, r.cell, r.moving);
+          changed = true;
+        }
+      }
+      index++;
+    }
+    if (index < _slotInputs.length) {
+      _slotInputs.length = index;
+      changed = true;
+    }
+    if (!changed) return;
+    slotRefreshes++;
     final people = residents.where((r) => r.visible).toList();
     final byId = {for (final r in people) r.homeId: r};
     _standing.removeWhere((id, slot) {
       final r = byId[id];
       return r == null || r.moving || r.cell != slot.$1;
     });
+    // retained slots do not participate in new-slot ordering.
+    people.removeWhere((r) => r.moving || _standing.containsKey(r.homeId));
     people.sort((a, b) => a.homeId.compareTo(b.homeId));
     for (final r in people.where((r) => !r.moving)) {
       if (_standing.containsKey(r.homeId)) continue;

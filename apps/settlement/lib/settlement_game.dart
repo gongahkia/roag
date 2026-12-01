@@ -107,6 +107,7 @@ class SettlementGame extends FlameGame {
     'modelMicros': modelMicros,
     'presentationMicros': presentationMicros,
     'modelCalls': modelCalls,
+    'standingSlotRefreshes': presentation.slotRefreshes,
     'worldRenders': worldRenders,
     'coveredRenders': coveredRenders,
     'lifeLayoutBuilds': lifeLayoutBuilds,
