@@ -1,15 +1,9 @@
 // Matched release diagnostics; synthetic saves only, never a player's origin.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright');
+const {hostSnapshot, stallPercent, browserProcesses}=require('./browser_profile_host.cjs');
 const out=process.argv[2],control=process.env.OPENING_CONTROL_URL||'http://127.0.0.1:37620/roag/settlement/?profile=1',candidate=process.env.SETTLEMENT_URL||'http://127.0.0.1:37622/roag/settlement/?profile=1';
 const before=process.env.OPENING_BEFORE||'/var/tmp/roag-opening-before',after=process.env.OPENING_AFTER||'/var/tmp/roag-opening-after',growthBefore=process.env.OPENING_GROWTH_BEFORE||'/var/tmp/roag-opening-growth-before',growthAfter=process.env.OPENING_GROWTH_AFTER||'/var/tmp/roag-opening-growth-after';
 const logger=fs.readFileSync(path.join(__dirname,'live_profile.js'),'utf8');fs.mkdirSync(out,{recursive:true});
-function hostSnapshot(){
- try{
-  const mem=Object.fromEntries(fs.readFileSync('/proc/meminfo','utf8').trim().split('\n').map(l=>{const [key,value]=l.split(':');return [key,Number(value.trim().split(/\s+/)[0])];}));
-  const pressure={};for(const resource of ['cpu','memory','io'])pressure[resource]=Object.fromEntries(fs.readFileSync('/proc/pressure/'+resource,'utf8').trim().split('\n').map(line=>{const [kind,...fields]=line.split(/\s+/);return [kind,Object.fromEntries(fields.map(f=>{const [k,v]=f.split('=');return [k,Number(v)];}))];}));
-  return {timestamp:Date.now(),memKiB:{total:mem.MemTotal,available:mem.MemAvailable,swapUsed:mem.SwapTotal-mem.SwapFree},loadAverage:require('node:os').loadavg(),pressure};
- }catch{return null;}
-}
 
 (async()=>{
  const launch=()=>chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
@@ -41,6 +35,18 @@ function hostSnapshot(){
   const uiReadyMs=process.env.OPENING_UI?Date.now()-uiAt:null;
   await page.evaluate(logger);await page.waitForTimeout(2000);
   const cdp=await context.newCDPSession(page);await cdp.send('Performance.enable');const metrics=async()=>Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x=>[x.name,x.value]));
+  const retained = process.env.OPENING_RETAINED_MEMORY === '1';
+  const browserCdp = retained || process.env.OPENING_INCLUDE_COLLECTED === '1'
+    ? await browser.newBrowserCDPSession() : null;
+  const reclaim = async () => {
+    await cdp.send('HeapProfiler.collectGarbage');
+    return {
+      heap: await cdp.send('Runtime.getHeapUsage'),
+      processes: await browserProcesses(browserCdp),
+    };
+  };
+  if (retained) await cdp.send('HeapProfiler.enable');
+  const reclaimedStart = retained ? await reclaim() : null;
   const presentationCacheStart=await page.evaluate(()=>Object.fromEntries(Object.entries(settlementMetrics).filter(([k])=>k.startsWith('life'))));
   let gcEvents=[],gcThreads=[];
   const diagnostics=process.env.OPENING_DIAGNOSTICS==='1';
@@ -50,12 +56,7 @@ function hostSnapshot(){
    await cdp.send('HeapProfiler.enable');
    await cdp.send('HeapProfiler.startSampling',{samplingInterval:32768,includeObjectsCollectedByMajorGC:process.env.OPENING_INCLUDE_COLLECTED==='1',includeObjectsCollectedByMinorGC:process.env.OPENING_INCLUDE_COLLECTED==='1'});
   }
-  let browserCdp,processStart;
-  const processSnapshot=async()=>{
-   const {processInfo}=await browserCdp.send('SystemInfo.getProcessInfo');
-   return processInfo.map(p=>{let pssKiB=null;try{pssKiB=Number(fs.readFileSync(`/proc/${p.id}/smaps_rollup`,'utf8').match(/^Pss:\s+(\d+)/m)?.[1]);}catch{}return {...p,pssKiB};});
-  };
-  if(process.env.OPENING_INCLUDE_COLLECTED==='1'){browserCdp=await browser.newBrowserCDPSession();processStart=await processSnapshot();}
+  const processStart = browserCdp ? await browserProcesses(browserCdp) : undefined;
   const hostBefore=hostSnapshot(),start=await metrics();
   const pending=page.evaluate(({label,speed,paused})=>{
    if(paused&&speed>0)Array.from(document.querySelectorAll('[role=button]')).find(e=>e.textContent===`${speed}×`).click();
@@ -63,8 +64,8 @@ function hostSnapshot(){
   },{label:`${name}-${speed}x-${build}`,speed,paused:process.env.OPENING_PAUSED_START==='1'});
   if(process.env.OPENING_PAN_DURING==='1')for(const key of ['ArrowRight','ArrowLeft'])for(let i=0;i<10;i++){await page.keyboard.press(key);await page.waitForTimeout(100);}
   const sample=await pending,end=await metrics(),hostAfter=hostSnapshot();
-  const hostStallPercent={};if(hostBefore&&hostAfter)for(const resource of ['cpu','memory','io'])for(const kind of ['some','full']){const a=hostBefore.pressure[resource]?.[kind]?.total,b=hostAfter.pressure[resource]?.[kind]?.total;if(a!==undefined&&b!==undefined)hostStallPercent[resource+'_'+kind]=(b-a)/((hostAfter.timestamp-hostBefore.timestamp)*1000)*100;}
-  const processEnd=browserCdp?await processSnapshot():undefined;
+  const hostStallPercent=stallPercent(hostBefore,hostAfter);
+  const processEnd=browserCdp?await browserProcesses(browserCdp):undefined;
   let diagnosticResult;
   if(diagnostics){
    const {profile}=await cdp.send('HeapProfiler.stopSampling');
@@ -75,10 +76,16 @@ function hostSnapshot(){
    const mainThreads=gcThreads.filter(e=>e.name==='CrRendererMain'),mainGc=rootGc.filter(e=>mainThreads.some(t=>t.pid===e.pid&&t.tid===e.tid));
    diagnosticResult={includesCollected:process.env.OPENING_INCLUDE_COLLECTED==='1',sampledAllocationBytes:sum(profile.head),allocationSamples:profile.samples?.length,rootGcEvents:rootGc,rootGcTotalMs:rootGc.reduce((s,e)=>s+e.durationUs,0)/1000,mainGcTotalMs:mainThreads.length?mainGc.reduce((s,e)=>s+e.durationUs,0)/1000:null,mainThreads,traceWindowUs:[start.Timestamp*1e6,end.Timestamp*1e6],processStart,processEnd,gcEvents};
   }
+  let reclaimedEnd = null;
+  if (retained) {
+    if (speed > 0) await page.getByText('Ⅱ', {exact: true}).click();
+    reclaimedEnd = await reclaim();
+  }
+  await browserCdp?.detach();
   assert(sample.valid,sample.label);assert.deepEqual(errors,[]);
   if(name.startsWith('district-')&&build==='candidate')assert(sample.end.lifeDistrictVisibleProps>0,'Maximum-map sample must actually show new district art');
   const cdpDelta=Object.fromEntries(['TaskDuration','ScriptDuration','LayoutDuration','RecalcStyleDuration','LayoutCount','RecalcStyleCount'].map(k=>[k,end[k]-start[k]]));
-  const row={recordedAt:new Date().toISOString(),url:build==='control'?control:candidate,pausedStart:process.env.OPENING_PAUSED_START==='1',hostBefore,hostAfter,hostStallPercent,name,speed,build,startupReadyMs,uiReadyMs,view:{zoom:Number(process.env.OPENING_ZOOM||4),panRightSteps:Number(process.env.OPENING_PAN_RIGHT||0),panDuring:process.env.OPENING_PAN_DURING==='1',ui:process.env.OPENING_UI||null,focusFindId:process.env.OPENING_FOCUS_FIND||null},sample,presentationCacheStart,diagnosticResult,cdpDelta,jsHeapUsedStart:start.JSHeapUsedSize,jsHeapUsedEnd:end.JSHeapUsedSize,errors};results.push(row);
+  const row={recordedAt:new Date().toISOString(),url:build==='control'?control:candidate,pausedStart:process.env.OPENING_PAUSED_START==='1',hostBefore,hostAfter,hostStallPercent,name,speed,build,startupReadyMs,uiReadyMs,view:{zoom:Number(process.env.OPENING_ZOOM||4),panRightSteps:Number(process.env.OPENING_PAN_RIGHT||0),panDuring:process.env.OPENING_PAN_DURING==='1',ui:process.env.OPENING_UI||null,focusFindId:process.env.OPENING_FOCUS_FIND||null},sample,presentationCacheStart,diagnosticResult,reclaimedStart,reclaimedEnd,cdpDelta,jsHeapUsedStart:start.JSHeapUsedSize,jsHeapUsedEnd:end.JSHeapUsedSize,errors};results.push(row);
   fs.writeFileSync(`${out}/results.json`,JSON.stringify(results,null,2));console.log(sample.label,JSON.stringify({frameP95:sample.frameMs.p95,modelMeanUs:sample.modelUs.mean,activeUs:sample.delta.activeModelUs,backgroundUs:sample.delta.backgroundModelUs,taskMs:cdpDelta.TaskDuration*1000}));await context.close();if(process.env.OPENING_FRESH_BROWSER==='1'){await browser.close();browser=null;}
  }}finally{await browser?.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

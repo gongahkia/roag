@@ -961,9 +961,14 @@ class Landscape {
   int indexOf(Cell cell) => (cell.y - top) * width + cell.x - left;
   Cell cellAtIndex(int index) =>
       Cell(left + index % width, top + index ~/ width);
-  EnvironmentPreset? biomeAt(Cell cell) =>
-      parcels.where((p) => p.contains(cell.x, cell.y)).firstOrNull?.biome ??
-      generation?.preset;
+  EnvironmentPreset? biomeAt(Cell cell) {
+    for (var i = 0; i < parcels.length; i++) {
+      final parcel = parcels[i];
+      if (parcel.contains(cell.x, cell.y)) return parcel.biome;
+    }
+    return generation?.preset;
+  }
+
   LandParcel adjoining(LandDirection direction, EnvironmentPreset biome) =>
       switch (direction) {
         LandDirection.east => LandParcel.area(
@@ -1012,19 +1017,25 @@ class Landscape {
     final north = addition.top < top ? addition.top : top;
     final w = width + (addition.direction.horizontal ? LandParcel.span : 0);
     final h = height + (addition.direction.horizontal ? 0 : LandParcel.span);
+    final merged = List<Lot>.filled(w * h, terrain.first);
+    for (var y = 0; y < height; y++) {
+      final start = (top - north + y) * w + left - west;
+      merged.setRange(start, start + width, lots, y * width);
+    }
+    for (var y = 0; y < addition.height; y++) {
+      final start = (addition.top - north + y) * w + addition.start - west;
+      merged.setRange(
+        start,
+        start + addition.width,
+        terrain,
+        y * addition.width,
+      );
+    }
     return Landscape(
       seed,
       w,
       h,
-      [
-        for (var y = north; y < north + h; y++)
-          for (var x = west; x < west + w; x++)
-            contains(Cell(x, y))
-                ? at(Cell(x, y))
-                : terrain[(y - addition.top) * addition.width +
-                      x -
-                      addition.start],
-      ],
+      merged,
       nextCottageId: counter == null || nextCottageId > counter
           ? nextCottageId
           : counter,
@@ -2425,9 +2436,14 @@ class LandscapeSession {
       counter: counter,
       roots: villageRoots,
     );
+    // Adjacent edits often share a landscape. Keep the live map separate so
+    // changes to its derived road state do not leak into history.
+    final history = HashMap<Landscape, Landscape>.identity();
+    Landscape extendHistory(Landscape old) =>
+        history.putIfAbsent(old, () => extend(old));
     ConstructionEdit extendEdit(ConstructionEdit edit) => ConstructionEdit(
-      extend(edit.before),
-      extend(edit.after),
+      extendHistory(edit.before),
+      extendHistory(edit.after),
       edit.paid,
       edit.repairs,
     );

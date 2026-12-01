@@ -1,0 +1,261 @@
+{
+  "round": 11,
+  "status": "unapproved candidates",
+  "recommendedEnvironment": "Painted Badlands",
+  "audit": {
+    "catalogue_records": 11887,
+    "catalogue_schema": 5,
+    "excluded_blank_guide_annotation": 4772,
+    "occupied_by_pack": {
+      "godot-node-icons": {
+        "bound_source": 4,
+        "silhouette_matches_bound": 16,
+        "unbound": 633
+      },
+      "input-prompts": {
+        "unbound": 786
+      },
+      "urizen": {
+        "bound_source": 912,
+        "exact_pixels_already_bound": 8,
+        "silhouette_matches_bound": 44,
+        "unbound": 4712
+      }
+    },
+    "occupied_by_status": {
+      "bound_source": 916,
+      "exact_pixels_already_bound": 8,
+      "silhouette_matches_bound": 60,
+      "unbound": 6131
+    },
+    "occupied_records": 7115,
+    "settlement_source_crops": 916
+  },
+  "reviewedCanonicalCrops": 286,
+  "reviewedTerrainAndVegetation": 55,
+  "recommendedCount": 12,
+  "previousAcceptedCount": 850,
+  "groups": {
+    "Terrace rock faces": 5,
+    "Dry washes and springs": 4,
+    "Pass landmarks": 3
+  },
+  "candidates": [
+    {
+      "id": "urizen-onebit-r01-c019",
+      "group": "Terrace rock faces",
+      "label": "Broad layered face",
+      "proposal": "Try as a rock-edge texture on long clay bluffs. Pair adjacent faces so the rock reads as one ridge.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        248,
+        14,
+        12,
+        12
+      ],
+      "rgba_sha256": "8cffca38e0edfe48fa5055d0b6ecf1d19090e1114faf8a0883e7dd859c3ff7be",
+      "foreground_mask_sha256": "132773686d6bef6f872017fd2b039a23b2aebb49c0a7e3ca5fd5afef8874b1f0",
+      "catalogue_name": "Structural tile R01 C019",
+      "identity_confidence": "visual description with a proposed use",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r01-c020",
+      "group": "Terrace rock faces",
+      "label": "Broken layered face",
+      "proposal": "Break up long bluffs where a dry gully meets a face.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        261,
+        14,
+        12,
+        12
+      ],
+      "rgba_sha256": "6fa2b1b2b24a18ca1ba9a81c7d2b4f2870431e48179e86ec9827d1aac05eae22",
+      "foreground_mask_sha256": "3a908373eb72bad9bb04f0ec5c6950e7b45577af50ecb1e511fa4eb96bd47500",
+      "catalogue_name": "Structural tile R01 C020",
+      "identity_confidence": "visual description with a proposed use",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r04-c010",
+      "group": "Terrace rock faces",
+      "label": "Low ochre ledge",
+      "proposal": "Try along the edge of short spurs and at the mouth of a dry pass.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        131,
+        53,
+        12,
+        12
+      ],
+      "rgba_sha256": "d3b633186aa8d7217a0badf4d6c6dd387fc7a9d7b4497a1edc03357e88ce8a9a",
+      "foreground_mask_sha256": "2aed4881fae479055703b5d134393f6149b6c971c68533d0f5e022bed7b98622",
+      "catalogue_name": "Structural tile R04 C010",
+      "identity_confidence": "visual description with a proposed use",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r00-c079",
+      "group": "Terrace rock faces",
+      "label": "Diagonal pale bands",
+      "proposal": "Use sparingly as pale mineral bands on exposed rock.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1028,
+        1,
+        12,
+        12
+      ],
+      "rgba_sha256": "da2286c106e840730f2ea44982df6c5834d180bea9bffba61e1ad9a9b646c2ed",
+      "foreground_mask_sha256": "62a0754a9e23da0e4fc2b1c7b77852ddb7cbcee87dfadc7d9668723e16e1548c",
+      "catalogue_name": "Texture panels / sparse expansion space R00 C079",
+      "identity_confidence": "visual description with a proposed use",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r00-c080",
+      "group": "Terrace rock faces",
+      "label": "Irregular pale patches",
+      "proposal": "Try as pale weathering on isolated rock slabs.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1041,
+        1,
+        12,
+        12
+      ],
+      "rgba_sha256": "5941792ab084e2595631082d5cbac2d69781904d97b65fac604aa0ee764d1d5c",
+      "foreground_mask_sha256": "f176217570ee5ecf1148fca852bfae19489a2e0157a6b1d98845d79b6d41e293",
+      "catalogue_name": "Texture panels / sparse expansion space R00 C080",
+      "identity_confidence": "visual description with a proposed use",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r06-c000",
+      "group": "Dry washes and springs",
+      "label": "Fine crossed texture",
+      "proposal": "Test a muted tint as a sparse hardpan detail on dry buildable ground.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        1,
+        79,
+        12,
+        12
+      ],
+      "rgba_sha256": "b1425d5e52d67e6bd909fc235906658b30c0b74298b224042d11ac09c8eaabf8",
+      "foreground_mask_sha256": "6d906343cac2f6e9487a5fff551884284a87491a558171d17894cf81b22b92a8",
+      "catalogue_name": "Terrain / texture tile R06 C000",
+      "identity_confidence": "visual description with a proposed use",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r01-c060",
+      "group": "Dry washes and springs",
+      "label": "Dark granular pattern",
+      "proposal": "Test the panel pattern at low contrast as gravel in a dry wash. Keep it only if it reads as natural ground at play scale.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        781,
+        14,
+        12,
+        12
+      ],
+      "rgba_sha256": "7d041aa5e526c55498496a2e1142fa676cd6b154d4018a0aa093443abc704629",
+      "foreground_mask_sha256": "4ca82ed4d769fa74f145de9c62f49b244853e14ee9f40a611b783e1bda523e15",
+      "catalogue_name": "Metal panel / grate R01 C060",
+      "identity_confidence": "visual description with a proposed use",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r01-c057",
+      "group": "Dry washes and springs",
+      "label": "Broad angular patches",
+      "proposal": "Test this floor-pattern crop in a muted tint at the edge of a spring pool.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        742,
+        14,
+        12,
+        12
+      ],
+      "rgba_sha256": "b534b251f5d4ce06637f92a259b8f8d4890f6f6a58fd7c41d2ec63667573c243",
+      "foreground_mask_sha256": "30d71eee1ca93ecd0cbe9b747cbbc018f170e1bd92512d54389b24ab8bc88456",
+      "catalogue_name": "floor / tiles",
+      "identity_confidence": "visual description with a proposed use",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r01-c058",
+      "group": "Dry washes and springs",
+      "label": "Broken angular patches",
+      "proposal": "Try a second spring-edge texture where wet ground meets dry rock.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        755,
+        14,
+        12,
+        12
+      ],
+      "rgba_sha256": "5bae55b8c5f09d7e4fe2232c2986863637e912c55e1d539a9ec5dd2f66297bc1",
+      "foreground_mask_sha256": "caec01c0a635946f65b03086aa599e25807fa197f0a0c9564617e2e09d9450ef",
+      "catalogue_name": "floor / tiles / detailed",
+      "identity_confidence": "visual description with a proposed use",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r17-c026",
+      "group": "Pass landmarks",
+      "label": "Diagonal incised slab",
+      "proposal": "Try as a small carved stone beside an existing pass or ruin.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        339,
+        222,
+        12,
+        12
+      ],
+      "rgba_sha256": "4963567f82d3dcbc40922c39da57fe77afb4ae684ffbd6b00fbdebdd3fbc1415",
+      "foreground_mask_sha256": "0fe57d0137bc57d0b99903437f6db6483614734f5ba748348dd4f7d1e45caa44",
+      "catalogue_name": "Scrolls, books, signs and shields R17 C026",
+      "identity_confidence": "visual description with a proposed use",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r17-c028",
+      "group": "Pass landmarks",
+      "label": "Angular incised slab",
+      "proposal": "Try as a second fixed landmark variant at a fork.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        365,
+        222,
+        12,
+        12
+      ],
+      "rgba_sha256": "640f18412443dc90df47350ca0686b70a0f9a48e2acf92d50f7c11e5a6358dc3",
+      "foreground_mask_sha256": "59acb6818a37bc5cd0fb4021c3101b22bb3524c6285238bdff0b6fc701fb82ca",
+      "catalogue_name": "Scrolls, books, signs and shields R17 C028",
+      "identity_confidence": "visual description with a proposed use",
+      "status": "unapproved proposal"
+    },
+    {
+      "id": "urizen-onebit-r17-c035",
+      "group": "Pass landmarks",
+      "label": "Two-mark incised slab",
+      "proposal": "Try as a marker beside the far contour road or spring approach.",
+      "source": "urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        456,
+        222,
+        12,
+        12
+      ],
+      "rgba_sha256": "22b12a474eec664452289ceb70b64c039297df63d59861d83c11b954eb915271",
+      "foreground_mask_sha256": "72160fdaf2dc1aebcfaedfb7133cfb688ec4480df802d87b6cee4cdaab8d5e18",
+      "catalogue_name": "Scrolls, books, signs and shields R17 C035",
+      "identity_confidence": "visual description with a proposed use",
+      "status": "unapproved proposal"
+    }
+  ]
+}

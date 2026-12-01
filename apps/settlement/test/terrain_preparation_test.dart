@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:roag_settlement/land_expansion.dart';
 import 'package:roag_settlement/model.dart';
+import 'package:roag_settlement/parcel_fields.dart';
 import 'package:roag_settlement/prepared_terrain.dart';
 import 'package:roag_settlement/region.dart';
 import 'package:roag_settlement/world_creation.dart';
@@ -23,7 +24,10 @@ void main() {
     expect(yielded, isTrue);
     expect(progress.last, 1);
     expect(progress, orderedEquals(progress.toList()..sort()));
-    expect(region.preparedTerrainBytes, lessThanOrEqualTo(13 * 240 * 220 * 4));
+    expect(
+      region.preparedTerrainBytes,
+      lessThanOrEqualTo(13 * ParcelFields.width * ParcelFields.height * 2),
+    );
     expect(region.preparedTerrainBytes, greaterThan(0));
     expect(region.encode(), before);
     final restored = SettlementRegion.decode(before);

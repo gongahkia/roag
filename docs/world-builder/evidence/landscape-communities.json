@@ -1,0 +1,1770 @@
+{
+  "assets": {
+    "verifiedPriorAssetFiles": 1271,
+    "pixelIdenticalWorldAtlasCrops": 811,
+    "pixelIdenticalBodyAtlasSlots": 920,
+    "newExactSourceCrops": 15,
+    "inventoryBindingStatus": "bound_source"
+  },
+  "builds": [
+    {
+      "sha256": "e41400ef2cdf62694bbb9368baa84d0cfe2ca91fdaa22e0a4d07f5d6204513b3",
+      "name": "parcel-performance"
+    },
+    {
+      "sha256": "d61e062a4a8bfa68e7513509985ab4e7e0384cb124595716793a3de41fa46ad5",
+      "name": "landscape-communities"
+    },
+    {
+      "sha256": "9894b081657e9e37a1add55e0772e5dfe328ed51cd8bddb34e4e5b32de5d29f7",
+      "name": "landscape-communities-optimized"
+    }
+  ],
+  "flutter": {
+    "passedInFullRun": 613,
+    "runnerDisconnects": 1,
+    "isolatedRetryPassed": true,
+    "analysisPassed": true,
+    "exactLegacyReplayCheckpoints": 27
+  },
+  "browser": {
+    "t3SnapshotError": "The browser is not producing screenshot frames.",
+    "freshWorldFlows": [
+      {
+        "preset": "paintedBadlands",
+        "mode": "Survival",
+        "paidCottage": true,
+        "exactReload": true,
+        "errors": []
+      },
+      {
+        "preset": "paintedBadlands",
+        "mode": "Creative",
+        "paidCottage": false,
+        "exactReload": true,
+        "errors": []
+      },
+      {
+        "preset": "graniteFjord",
+        "mode": "Survival",
+        "paidCottage": true,
+        "exactReload": true,
+        "errors": []
+      },
+      {
+        "preset": "graniteFjord",
+        "mode": "Creative",
+        "paidCottage": false,
+        "exactReload": true,
+        "errors": []
+      },
+      {
+        "preset": "honeywoodGlades",
+        "mode": "Survival",
+        "paidCottage": true,
+        "exactReload": true,
+        "errors": []
+      },
+      {
+        "preset": "honeywoodGlades",
+        "mode": "Creative",
+        "paidCottage": false,
+        "exactReload": true,
+        "errors": []
+      }
+    ],
+    "creativeRouteFlows": [
+      {
+        "preset": "paintedBadlands",
+        "mode": "Creative",
+        "paidCottage": false,
+        "exactReload": true,
+        "routeBuilt": true,
+        "parcelUnlocked": true,
+        "errors": []
+      },
+      {
+        "preset": "graniteFjord",
+        "mode": "Creative",
+        "paidCottage": false,
+        "exactReload": true,
+        "routeBuilt": true,
+        "parcelUnlocked": true,
+        "errors": []
+      },
+      {
+        "preset": "honeywoodGlades",
+        "mode": "Creative",
+        "paidCottage": false,
+        "exactReload": true,
+        "routeBuilt": true,
+        "parcelUnlocked": true,
+        "errors": []
+      }
+    ],
+    "exactHoneywoodWidePixels": true,
+    "legacyPausedPixels": [
+      {
+        "mode": "Survival",
+        "zoom": "close",
+        "beforeContentPixelExact": false,
+        "viewportOptimizationPixelExact": true
+      },
+      {
+        "mode": "Survival",
+        "zoom": "wide",
+        "beforeContentPixelExact": true,
+        "viewportOptimizationPixelExact": true
+      },
+      {
+        "mode": "Creative",
+        "zoom": "close",
+        "beforeContentPixelExact": false,
+        "viewportOptimizationPixelExact": true
+      },
+      {
+        "mode": "Creative",
+        "zoom": "wide",
+        "beforeContentPixelExact": true,
+        "viewportOptimizationPixelExact": true
+      }
+    ]
+  },
+  "foreground": {
+    "maximumLegacyGenerated48": [
+      {
+        "order": "A/A 1",
+        "build": "A",
+        "visible": true,
+        "quiet": false,
+        "hostPressurePercent": {
+          "cpu_some": 59.154623959805306,
+          "cpu_full": 0,
+          "memory_some": 14.293860888679541,
+          "memory_full": 10.790296749882241,
+          "io_some": 4.073182603234416,
+          "io_full": 0.06437431307897629
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 48,
+            "villages": 10,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 17.400000000000112,
+          "frames": 173,
+          "p95Ms": 100.1,
+          "modelMeanUs": 5238.7,
+          "gamePaintMeanUs": 2974.5,
+          "flutterRasterMeanUs": 5024.8,
+          "worldRenders": 185,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 2186
+        },
+        "error": null
+      },
+      {
+        "order": "A/A 2",
+        "build": "A",
+        "visible": true,
+        "quiet": false,
+        "hostPressurePercent": {
+          "cpu_some": 62.142383484516735,
+          "cpu_full": 0,
+          "memory_some": 31.388364091335628,
+          "memory_full": 18.886972161401314,
+          "io_some": 7.77594619956209,
+          "io_full": 0.13442289646543634
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 48,
+            "villages": 10,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 15.700000000000088,
+          "frames": 131,
+          "p95Ms": 166.7,
+          "modelMeanUs": 7306.0,
+          "gamePaintMeanUs": 3424.5,
+          "flutterRasterMeanUs": 6099.2,
+          "worldRenders": 131,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 1717
+        },
+        "error": null
+      },
+      {
+        "order": "A/B control",
+        "build": "A",
+        "visible": true,
+        "quiet": false,
+        "hostPressurePercent": {
+          "cpu_some": 56.12373996789727,
+          "cpu_full": 0,
+          "memory_some": 5.991268057784912,
+          "memory_full": 2.980112359550562,
+          "io_some": 13.4661797752809,
+          "io_full": 0.6034510433386838
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 48,
+            "villages": 10,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 19.35000000000014,
+          "frames": 183,
+          "p95Ms": 100,
+          "modelMeanUs": 4310.9,
+          "gamePaintMeanUs": 4269.4,
+          "flutterRasterMeanUs": 4141.4,
+          "worldRenders": 186,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 2532
+        },
+        "error": null
+      },
+      {
+        "order": "A/B optimized",
+        "build": "B",
+        "visible": true,
+        "quiet": false,
+        "hostPressurePercent": {
+          "cpu_some": 66.61170459823502,
+          "cpu_full": 0,
+          "memory_some": 4.66302833255922,
+          "memory_full": 2.437652887443877,
+          "io_some": 10.316287350983124,
+          "io_full": 0.23684780925839913
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 48,
+            "villages": 10,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 18.400000000000126,
+          "frames": 140,
+          "p95Ms": 116.6,
+          "modelMeanUs": 7956.1,
+          "gamePaintMeanUs": 3103.7,
+          "flutterRasterMeanUs": 4449.9,
+          "worldRenders": 140,
+          "objectViewportBuilds": 0,
+          "visibleObjectCells": 57,
+          "visibleAnimalSites": 0,
+          "backgroundWorkUs": 0,
+          "routeSearches": 2406
+        },
+        "error": null
+      },
+      {
+        "order": "B/A optimized",
+        "build": "B",
+        "visible": true,
+        "quiet": false,
+        "hostPressurePercent": {
+          "cpu_some": 57.021658551908274,
+          "cpu_full": 0,
+          "memory_some": 6.232040207318988,
+          "memory_full": 4.0332181561174805,
+          "io_some": 10.29676456730014,
+          "io_full": 0.3630595256792838
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 48,
+            "villages": 10,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 19.25000000000014,
+          "frames": 188,
+          "p95Ms": 100,
+          "modelMeanUs": 4044.6,
+          "gamePaintMeanUs": 2974.1,
+          "flutterRasterMeanUs": 3553.7,
+          "worldRenders": 189,
+          "objectViewportBuilds": 0,
+          "visibleObjectCells": 57,
+          "visibleAnimalSites": 0,
+          "backgroundWorkUs": 0,
+          "routeSearches": 2521
+        },
+        "error": null
+      },
+      {
+        "order": "B/A control",
+        "build": "A",
+        "visible": true,
+        "quiet": false,
+        "hostPressurePercent": {
+          "cpu_some": 62.324397496087634,
+          "cpu_full": 0,
+          "memory_some": 16.15205007824726,
+          "memory_full": 10.159968701095462,
+          "io_some": 12.696275430359938,
+          "io_full": 0.2872300469483568
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 48,
+            "villages": 10,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 13.300000000000054,
+          "frames": 105,
+          "p95Ms": 283.3,
+          "modelMeanUs": 8213.5,
+          "gamePaintMeanUs": 5574.0,
+          "flutterRasterMeanUs": 4088.9,
+          "worldRenders": 104,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 1683
+        },
+        "error": null
+      }
+    ],
+    "maximumHoneywood48": [
+      {
+        "order": "A/A 1",
+        "build": "A",
+        "visible": true,
+        "quiet": true,
+        "hostPressurePercent": {
+          "cpu_some": 4.330277044854881,
+          "cpu_full": 0,
+          "memory_some": 0.01729881266490765,
+          "memory_full": 0.013637862796833773,
+          "io_some": 1.4883410290237467,
+          "io_full": 1.0963555408970975
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 48,
+            "villages": 10,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 23.6000000000002,
+          "frames": 346,
+          "p95Ms": 16.8,
+          "modelMeanUs": 915.6,
+          "gamePaintMeanUs": 3507.2,
+          "flutterRasterMeanUs": 1624.6,
+          "worldRenders": 346,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 3286
+        },
+        "error": null
+      },
+      {
+        "order": "A/A 2",
+        "build": "A",
+        "visible": true,
+        "quiet": true,
+        "hostPressurePercent": {
+          "cpu_some": 5.404894528675016,
+          "cpu_full": 0,
+          "memory_some": 0.033223467369808836,
+          "memory_full": 0.01934739617666447,
+          "io_some": 2.575049439683586,
+          "io_full": 1.693918918918919
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 48,
+            "villages": 10,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 23.250000000000195,
+          "frames": 350,
+          "p95Ms": 16.8,
+          "modelMeanUs": 930.3,
+          "gamePaintMeanUs": 3752.4,
+          "flutterRasterMeanUs": 1578.3,
+          "worldRenders": 353,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 3159
+        },
+        "error": null
+      },
+      {
+        "order": "A/B control",
+        "build": "A",
+        "visible": true,
+        "quiet": true,
+        "hostPressurePercent": {
+          "cpu_some": 3.8398713295941933,
+          "cpu_full": 0,
+          "memory_some": 0.005625206202573408,
+          "memory_full": 0.004272517321016166,
+          "io_some": 0.9730781920158363,
+          "io_full": 0.6602771362586605
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 48,
+            "villages": 10,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 24.050000000000207,
+          "frames": 349,
+          "p95Ms": 16.8,
+          "modelMeanUs": 836.0,
+          "gamePaintMeanUs": 3319.2,
+          "flutterRasterMeanUs": 1448.6,
+          "worldRenders": 359,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 3350
+        },
+        "error": null
+      },
+      {
+        "order": "A/B optimized",
+        "build": "B",
+        "visible": true,
+        "quiet": true,
+        "hostPressurePercent": {
+          "cpu_some": 9.710763144882149,
+          "cpu_full": 0,
+          "memory_some": 0.03375638701170265,
+          "memory_full": 0.02572935552991594,
+          "io_some": 1.3317949563210814,
+          "io_full": 0.7539475852975112
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 48,
+            "villages": 10,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 23.100000000000193,
+          "frames": 338,
+          "p95Ms": 33.3,
+          "modelMeanUs": 1001.7,
+          "gamePaintMeanUs": 3980.1,
+          "flutterRasterMeanUs": 1759.6,
+          "worldRenders": 337,
+          "objectViewportBuilds": 0,
+          "visibleObjectCells": 284,
+          "visibleAnimalSites": 3,
+          "backgroundWorkUs": 0,
+          "routeSearches": 3124
+        },
+        "error": null
+      },
+      {
+        "order": "B/A optimized",
+        "build": "B",
+        "visible": true,
+        "quiet": true,
+        "hostPressurePercent": {
+          "cpu_some": 8.100098911968349,
+          "cpu_full": 0,
+          "memory_some": 0.007303000329706561,
+          "memory_full": 0.006132542037586548,
+          "io_some": 1.1012199142762942,
+          "io_full": 0.6818331684800527
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 48,
+            "villages": 10,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 23.100000000000193,
+          "frames": 350,
+          "p95Ms": 16.8,
+          "modelMeanUs": 913.4,
+          "gamePaintMeanUs": 3664.9,
+          "flutterRasterMeanUs": 1653.6,
+          "worldRenders": 348,
+          "objectViewportBuilds": 0,
+          "visibleObjectCells": 284,
+          "visibleAnimalSites": 3,
+          "backgroundWorkUs": 0,
+          "routeSearches": 3124
+        },
+        "error": null
+      },
+      {
+        "order": "B/A control",
+        "build": "A",
+        "visible": true,
+        "quiet": true,
+        "hostPressurePercent": {
+          "cpu_some": 6.938384336952945,
+          "cpu_full": 0,
+          "memory_some": 0.01763738071734123,
+          "memory_full": 0.008752879236590985,
+          "io_some": 1.265712405396512,
+          "io_full": 0.7830536360644949
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 48,
+            "villages": 10,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 23.250000000000195,
+          "frames": 342,
+          "p95Ms": 16.8,
+          "modelMeanUs": 982.5,
+          "gamePaintMeanUs": 3919.4,
+          "flutterRasterMeanUs": 1660.6,
+          "worldRenders": 340,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 3159
+        },
+        "error": null
+      }
+    ],
+    "maximumLegacyDense628": [
+      {
+        "order": "A/A 1",
+        "build": "A",
+        "visible": true,
+        "quiet": true,
+        "hostPressurePercent": {
+          "cpu_some": 0.308212401055409,
+          "cpu_full": 0,
+          "memory_some": 0.004930738786279683,
+          "memory_full": 0.004815303430079155,
+          "io_some": 1.1553924802110818,
+          "io_full": 1.092117414248021
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 628,
+            "villages": 6,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 23.600000000005366,
+          "frames": 350,
+          "p95Ms": 16.8,
+          "modelMeanUs": 3686.2,
+          "gamePaintMeanUs": 1128.3,
+          "flutterRasterMeanUs": 1057.1,
+          "worldRenders": 346,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 71701
+        },
+        "error": null
+      },
+      {
+        "order": "A/A 2",
+        "build": "A",
+        "visible": true,
+        "quiet": true,
+        "hostPressurePercent": {
+          "cpu_some": 0.3530517980864401,
+          "cpu_full": 0,
+          "memory_some": 0.019152095018145826,
+          "memory_full": 0.018690201253711645,
+          "io_some": 1.4307489277466183,
+          "io_full": 1.3205212801055757
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 628,
+            "villages": 6,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 23.650000000005377,
+          "frames": 353,
+          "p95Ms": 16.7,
+          "modelMeanUs": 3525.1,
+          "gamePaintMeanUs": 1102.8,
+          "flutterRasterMeanUs": 911.9,
+          "worldRenders": 353,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 71702
+        },
+        "error": null
+      },
+      {
+        "order": "A/B control",
+        "build": "A",
+        "visible": true,
+        "quiet": true,
+        "hostPressurePercent": {
+          "cpu_some": 0.22429136453526696,
+          "cpu_full": 0,
+          "memory_some": 0.0008734344100197759,
+          "memory_full": 0.0008734344100197759,
+          "io_some": 0.7554878048780488,
+          "io_full": 0.740771259063942
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 628,
+            "villages": 6,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 23.70000000000539,
+          "frames": 353,
+          "p95Ms": 16.8,
+          "modelMeanUs": 3361.7,
+          "gamePaintMeanUs": 1041.1,
+          "flutterRasterMeanUs": 967.6,
+          "worldRenders": 350,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 71702
+        },
+        "error": null
+      },
+      {
+        "order": "A/B optimized",
+        "build": "B",
+        "visible": true,
+        "quiet": true,
+        "hostPressurePercent": {
+          "cpu_some": 0.23288734720845722,
+          "cpu_full": 0,
+          "memory_some": 0.003419226957383548,
+          "memory_full": 0.003303600925008259,
+          "io_some": 0.5722497522299306,
+          "io_full": 0.5572844400396432
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 628,
+            "villages": 6,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 23.650000000005377,
+          "frames": 353,
+          "p95Ms": 16.8,
+          "modelMeanUs": 3433.2,
+          "gamePaintMeanUs": 996.0,
+          "flutterRasterMeanUs": 915.5,
+          "worldRenders": 351,
+          "objectViewportBuilds": 0,
+          "visibleObjectCells": 120,
+          "visibleAnimalSites": 0,
+          "backgroundWorkUs": 0,
+          "routeSearches": 71702
+        },
+        "error": null
+      },
+      {
+        "order": "B/A optimized",
+        "build": "B",
+        "visible": true,
+        "quiet": true,
+        "hostPressurePercent": {
+          "cpu_some": 0.22470666005618906,
+          "cpu_full": 0,
+          "memory_some": 0.015369360436291522,
+          "memory_full": 0.015038836555941166,
+          "io_some": 0.6657411998016857,
+          "io_full": 0.6256982316972401
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 628,
+            "villages": 6,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 24.000000000005457,
+          "frames": 355,
+          "p95Ms": 16.8,
+          "modelMeanUs": 3343.3,
+          "gamePaintMeanUs": 991.1,
+          "flutterRasterMeanUs": 894.9,
+          "worldRenders": 357,
+          "objectViewportBuilds": 0,
+          "visibleObjectCells": 120,
+          "visibleAnimalSites": 0,
+          "backgroundWorkUs": 0,
+          "routeSearches": 73305
+        },
+        "error": null
+      },
+      {
+        "order": "B/A control",
+        "build": "A",
+        "visible": true,
+        "quiet": true,
+        "hostPressurePercent": {
+          "cpu_some": 0.22488030378074955,
+          "cpu_full": 0,
+          "memory_some": 0.0027076110285619943,
+          "memory_full": 0.002608552088492653,
+          "io_some": 0.6211655935281493,
+          "io_full": 0.5992240383027901
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 628,
+            "villages": 6,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 23.600000000005366,
+          "frames": 354,
+          "p95Ms": 16.8,
+          "modelMeanUs": 3366.9,
+          "gamePaintMeanUs": 1007.4,
+          "flutterRasterMeanUs": 868.0,
+          "worldRenders": 352,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 71701
+        },
+        "error": null
+      }
+    ],
+    "honeywoodTrace": [
+      {
+        "build": "A",
+        "hostPressurePercent": {
+          "cpu_some": 6.961443174984967,
+          "cpu_full": 0,
+          "memory_some": 0.010138304269392663,
+          "memory_full": 0.005688514732411305,
+          "io_some": 1.2536380036079375,
+          "io_full": 0.7562357185808779
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 48,
+            "villages": 10,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 23.900000000000205,
+          "frames": 350,
+          "p95Ms": 16.8,
+          "modelMeanUs": 911.2,
+          "gamePaintMeanUs": 3721.9,
+          "flutterRasterMeanUs": 1597.3,
+          "worldRenders": 365,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 3318
+        }
+      },
+      {
+        "build": "B",
+        "hostPressurePercent": {
+          "cpu_some": 6.992274427302478,
+          "cpu_full": 0,
+          "memory_some": 0.002267414679756896,
+          "memory_full": 0.0017414679756895745,
+          "io_some": 1.1475222066386161,
+          "io_full": 0.7304114071996259
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 48,
+            "villages": 10,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 23.6500000000002,
+          "frames": 356,
+          "p95Ms": 16.8,
+          "modelMeanUs": 872.6,
+          "gamePaintMeanUs": 3119.1,
+          "flutterRasterMeanUs": 1503.7,
+          "worldRenders": 350,
+          "objectViewportBuilds": 0,
+          "visibleObjectCells": 284,
+          "visibleAnimalSites": 3,
+          "backgroundWorkUs": 0,
+          "routeSearches": 3286
+        }
+      }
+    ],
+    "denseTrace": [
+      {
+        "build": "A",
+        "hostPressurePercent": {
+          "cpu_some": 0.24208021753908907,
+          "cpu_full": 0,
+          "memory_some": 0.018001359619306594,
+          "memory_full": 0.017403127124405168,
+          "io_some": 0.6077090414683889,
+          "io_full": 0.5852889191026512
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 628,
+            "villages": 6,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 23.80000000000541,
+          "frames": 355,
+          "p95Ms": 16.8,
+          "modelMeanUs": 3275.3,
+          "gamePaintMeanUs": 1048.3,
+          "flutterRasterMeanUs": 895.2,
+          "worldRenders": 354,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 72335
+        }
+      },
+      {
+        "build": "B",
+        "hostPressurePercent": {
+          "cpu_some": 0.2366078697421981,
+          "cpu_full": 0,
+          "memory_some": 0.04819538670284939,
+          "memory_full": 0.04781546811397558,
+          "io_some": 1.0028222523744912,
+          "io_full": 0.9456445047489823
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 628,
+            "villages": 6,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 23.80000000000541,
+          "frames": 354,
+          "p95Ms": 16.8,
+          "modelMeanUs": 3395.8,
+          "gamePaintMeanUs": 972.8,
+          "flutterRasterMeanUs": 884.1,
+          "worldRenders": 352,
+          "objectViewportBuilds": 0,
+          "visibleObjectCells": 120,
+          "visibleAnimalSites": 0,
+          "backgroundWorkUs": 0,
+          "routeSearches": 72335
+        }
+      }
+    ]
+  },
+  "headless": {
+    "steady": [
+      {
+        "case": "initial",
+        "build": "control",
+        "hostPressurePercent": {
+          "cpu_some": 55.896063427675855,
+          "cpu_full": 0,
+          "memory_some": 3.724956209090071,
+          "memory_full": 1.527436157462893,
+          "io_some": 13.797861159767677,
+          "io_full": 0.10950493223932885
+        },
+        "sample": {
+          "world": {
+            "width": 40,
+            "height": 30,
+            "population": 0,
+            "villages": 0,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 13.800000000000061,
+          "frames": 69,
+          "p95Ms": 299.9,
+          "modelMeanUs": 554.8,
+          "gamePaintMeanUs": 3950.8,
+          "flutterRasterMeanUs": 102310.0,
+          "worldRenders": 69,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 0
+        }
+      },
+      {
+        "case": "initial",
+        "build": "candidate",
+        "hostPressurePercent": {
+          "cpu_some": 58.332139436889484,
+          "cpu_full": 0,
+          "memory_some": 3.402805975866692,
+          "memory_full": 1.6583413139245355,
+          "io_some": 15.76024707910362,
+          "io_full": 0.20305497031220074
+        },
+        "sample": {
+          "world": {
+            "width": 40,
+            "height": 30,
+            "population": 0,
+            "villages": 0,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 13.200000000000053,
+          "frames": 67,
+          "p95Ms": 283.3,
+          "modelMeanUs": 489.0,
+          "gamePaintMeanUs": 4645.6,
+          "flutterRasterMeanUs": 100910.3,
+          "worldRenders": 68,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 0
+        }
+      },
+      {
+        "case": "growth",
+        "build": "control",
+        "hostPressurePercent": {
+          "cpu_some": 61.01381589057937,
+          "cpu_full": 0,
+          "memory_some": 6.084631934839404,
+          "memory_full": 4.391201782695559,
+          "io_some": 11.05461810358076,
+          "io_full": 0.014737974489011834
+        },
+        "sample": {
+          "world": {
+            "width": 104,
+            "height": 30,
+            "population": 24,
+            "villages": 4,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 3.3999999999998067,
+          "frames": 17,
+          "p95Ms": 2016.5,
+          "modelMeanUs": 35911.5,
+          "gamePaintMeanUs": 27916.9,
+          "flutterRasterMeanUs": 351500.1,
+          "worldRenders": 18,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 137
+        }
+      },
+      {
+        "case": "growth",
+        "build": "candidate",
+        "hostPressurePercent": {
+          "cpu_some": 67.6932862830257,
+          "cpu_full": 0,
+          "memory_some": 7.510866811436844,
+          "memory_full": 4.6458921462178795,
+          "io_some": 9.994399203764024,
+          "io_full": 0.038219326818675355
+        },
+        "sample": {
+          "world": {
+            "width": 104,
+            "height": 30,
+            "population": 24,
+            "villages": 4,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 9.199999999999477,
+          "frames": 47,
+          "p95Ms": 499.9,
+          "modelMeanUs": 8076.9,
+          "gamePaintMeanUs": 9231.2,
+          "flutterRasterMeanUs": 132079.2,
+          "worldRenders": 48,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 203
+        }
+      },
+      {
+        "case": "towns",
+        "build": "control",
+        "hostPressurePercent": {
+          "cpu_some": 65.77151398086829,
+          "cpu_full": 0,
+          "memory_some": 30.03106144223694,
+          "memory_full": 17.684381898454745,
+          "io_some": 6.464569536423841,
+          "io_full": 0.08417034584253127
+        },
+        "sample": {
+          "world": {
+            "width": 104,
+            "height": 30,
+            "population": 26,
+            "villages": 4,
+            "towns": 2,
+            "speed": 4
+          },
+          "simSeconds": 7.000000000001592,
+          "frames": 35,
+          "p95Ms": 649.8,
+          "modelMeanUs": 12172.1,
+          "gamePaintMeanUs": 13441.6,
+          "flutterRasterMeanUs": 163149.9,
+          "worldRenders": 36,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 192002,
+          "routeSearches": 368
+        }
+      },
+      {
+        "case": "towns",
+        "build": "candidate",
+        "hostPressurePercent": {
+          "cpu_some": 57.53748916915375,
+          "cpu_full": 0,
+          "memory_some": 3.400500625782228,
+          "memory_full": 1.485818811976509,
+          "io_some": 5.403754693366708,
+          "io_full": 0.09861365167998459
+        },
+        "sample": {
+          "world": {
+            "width": 104,
+            "height": 30,
+            "population": 26,
+            "villages": 4,
+            "towns": 2,
+            "speed": 4
+          },
+          "simSeconds": 12.200000000002774,
+          "frames": 61,
+          "p95Ms": 316.6,
+          "modelMeanUs": 5827.9,
+          "gamePaintMeanUs": 4746.0,
+          "flutterRasterMeanUs": 102040.3,
+          "worldRenders": 63,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 120000,
+          "routeSearches": 600
+        }
+      },
+      {
+        "case": "generated",
+        "build": "control",
+        "hostPressurePercent": {
+          "cpu_some": 63.27345879801735,
+          "cpu_full": 0,
+          "memory_some": 23.90257899628253,
+          "memory_full": 15.264467162329616,
+          "io_some": 6.570988228004957,
+          "io_full": 0.09428438661710037
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 48,
+            "villages": 10,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 10.400000000000013,
+          "frames": 52,
+          "p95Ms": 400,
+          "modelMeanUs": 7000,
+          "gamePaintMeanUs": 3690.7,
+          "flutterRasterMeanUs": 127122.2,
+          "worldRenders": 54,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 1676
+        }
+      },
+      {
+        "case": "generated",
+        "build": "candidate",
+        "hostPressurePercent": {
+          "cpu_some": 63.4841268469714,
+          "cpu_full": 0,
+          "memory_some": 23.344024885509377,
+          "memory_full": 13.892949105677006,
+          "io_some": 18.487194331633976,
+          "io_full": 0.10957400846798583
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 48,
+            "villages": 10,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 7.199999999999982,
+          "frames": 37,
+          "p95Ms": 916.6,
+          "modelMeanUs": 14680.0,
+          "gamePaintMeanUs": 9869.4,
+          "flutterRasterMeanUs": 136383.3,
+          "worldRenders": 36,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 1676
+        }
+      },
+      {
+        "case": "max",
+        "build": "control",
+        "hostPressurePercent": {
+          "cpu_some": 62.71287208366854,
+          "cpu_full": 0,
+          "memory_some": 19.470108161258604,
+          "memory_full": 13.354804684008224,
+          "io_some": 6.41687673192098,
+          "io_full": 0.0842138196120497
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 628,
+            "villages": 6,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 3.800000000000864,
+          "frames": 20,
+          "p95Ms": 1750,
+          "modelMeanUs": 124658.6,
+          "gamePaintMeanUs": 16095.2,
+          "flutterRasterMeanUs": 215509.7,
+          "worldRenders": 21,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 2653
+        }
+      }
+    ],
+    "reverse": [
+      {
+        "case": "max",
+        "build": "candidate",
+        "hostPressurePercent": {
+          "cpu_some": 53.856946702800364,
+          "cpu_full": 0,
+          "memory_some": 8.709593495934959,
+          "memory_full": 7.059909665763325,
+          "io_some": 5.155221318879856,
+          "io_full": 0.2923848238482385
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 628,
+            "villages": 6,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 9.800000000002228,
+          "frames": 50,
+          "p95Ms": 400.1,
+          "modelMeanUs": 49321.4,
+          "gamePaintMeanUs": 7358.8,
+          "flutterRasterMeanUs": 83969.3,
+          "worldRenders": 51,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 21681
+        }
+      },
+      {
+        "case": "max",
+        "build": "control",
+        "hostPressurePercent": {
+          "cpu_some": 62.83926838037031,
+          "cpu_full": 0,
+          "memory_some": 20.446899155132122,
+          "memory_full": 11.850296602552579,
+          "io_some": 9.507792557972317,
+          "io_full": 0.1298400143807298
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 628,
+            "villages": 6,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 4.800000000001091,
+          "frames": 23,
+          "p95Ms": 1016.6,
+          "modelMeanUs": 121817.7,
+          "gamePaintMeanUs": 12716.4,
+          "flutterRasterMeanUs": 168054.1,
+          "worldRenders": 24,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 9546
+        }
+      },
+      {
+        "case": "generated",
+        "build": "candidate",
+        "hostPressurePercent": {
+          "cpu_some": 64.22326582974434,
+          "cpu_full": 0,
+          "memory_some": 6.393457344451572,
+          "memory_full": 3.788802345826079,
+          "io_some": 12.353633281407495,
+          "io_full": 0.40259323742325664
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 48,
+            "villages": 10,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 14.200000000000067,
+          "frames": 71,
+          "p95Ms": 250,
+          "modelMeanUs": 7665.9,
+          "gamePaintMeanUs": 3247.2,
+          "flutterRasterMeanUs": 82005.6,
+          "worldRenders": 72,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 1684
+        }
+      },
+      {
+        "case": "generated",
+        "build": "control",
+        "hostPressurePercent": {
+          "cpu_some": 58.028981821606855,
+          "cpu_full": 0,
+          "memory_some": 4.318470377696148,
+          "memory_full": 2.2098521239521522,
+          "io_some": 10.639399076952058,
+          "io_full": 0.35793538664406144
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 48,
+            "villages": 10,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 16.5500000000001,
+          "frames": 82,
+          "p95Ms": 250,
+          "modelMeanUs": 6141.3,
+          "gamePaintMeanUs": 3131.0,
+          "flutterRasterMeanUs": 75104.9,
+          "worldRenders": 84,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 1974
+        }
+      },
+      {
+        "case": "growth",
+        "build": "candidate",
+        "hostPressurePercent": {
+          "cpu_some": 63.87304994868286,
+          "cpu_full": 0,
+          "memory_some": 26.305969893944578,
+          "memory_full": 17.395099213137186,
+          "io_some": 10.292798494697228,
+          "io_full": 0.17166438590489225
+        },
+        "sample": {
+          "world": {
+            "width": 104,
+            "height": 30,
+            "population": 24,
+            "villages": 4,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 9.199999999999477,
+          "frames": 47,
+          "p95Ms": 433.4,
+          "modelMeanUs": 6941.6,
+          "gamePaintMeanUs": 10645.7,
+          "flutterRasterMeanUs": 128565.5,
+          "worldRenders": 48,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 203
+        }
+      },
+      {
+        "case": "growth",
+        "build": "control",
+        "hostPressurePercent": {
+          "cpu_some": 59.77194654705168,
+          "cpu_full": 0,
+          "memory_some": 28.04657508644052,
+          "memory_full": 18.486861041024202,
+          "io_some": 9.057004018316045,
+          "io_full": 0.135968601065321
+        },
+        "sample": {
+          "world": {
+            "width": 104,
+            "height": 30,
+            "population": 24,
+            "villages": 4,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 8.599999999999511,
+          "frames": 42,
+          "p95Ms": 433.2,
+          "modelMeanUs": 6840.3,
+          "gamePaintMeanUs": 11940.0,
+          "flutterRasterMeanUs": 148193.4,
+          "worldRenders": 45,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 201
+        }
+      }
+    ],
+    "newMaximumPresets": [
+      {
+        "case": "paintedBadlands-max",
+        "build": "candidate",
+        "hostPressurePercent": {
+          "cpu_some": 11.73412285012285,
+          "cpu_full": 0,
+          "memory_some": 0.0037444717444717443,
+          "memory_full": 0.003046683046683047,
+          "io_some": 1.0212972972972973,
+          "io_full": 0.543017199017199
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 48,
+            "villages": 10,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 39.24999999999991,
+          "frames": 361,
+          "p95Ms": 50,
+          "modelMeanUs": 1109.9,
+          "gamePaintMeanUs": 1568.8,
+          "flutterRasterMeanUs": 18971.8,
+          "worldRenders": 371,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 4796
+        }
+      },
+      {
+        "case": "graniteFjord-max",
+        "build": "candidate",
+        "hostPressurePercent": {
+          "cpu_some": 8.423091321052112,
+          "cpu_full": 0,
+          "memory_some": 0.012865727514530589,
+          "memory_full": 0.00744754211407743,
+          "io_some": 1.2029061176238793,
+          "io_full": 0.7042064821199882
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 48,
+            "villages": 10,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 38.49999999999995,
+          "frames": 398,
+          "p95Ms": 50,
+          "modelMeanUs": 961.5,
+          "gamePaintMeanUs": 1492.7,
+          "flutterRasterMeanUs": 17596.7,
+          "worldRenders": 394,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 5055
+        }
+      },
+      {
+        "case": "honeywoodGlades-max",
+        "build": "candidate",
+        "hostPressurePercent": {
+          "cpu_some": 6.402112745581992,
+          "cpu_full": 0,
+          "memory_some": 0.013811827426201994,
+          "memory_full": 0.009655444762562937,
+          "io_some": 1.0859018659295094,
+          "io_full": 0.6904827722381282
+        },
+        "sample": {
+          "world": {
+            "width": 120,
+            "height": 110,
+            "population": 48,
+            "villages": 10,
+            "towns": 1,
+            "speed": 4
+          },
+          "simSeconds": 39.84999999999987,
+          "frames": 407,
+          "p95Ms": 33.4,
+          "modelMeanUs": 868.3,
+          "gamePaintMeanUs": 2486.2,
+          "flutterRasterMeanUs": 16521.6,
+          "worldRenders": 413,
+          "objectViewportBuilds": null,
+          "visibleObjectCells": null,
+          "visibleAnimalSites": null,
+          "backgroundWorkUs": 0,
+          "routeSearches": 5279
+        }
+      }
+    ],
+    "denseMemoryDiagnostics": [
+      {
+        "build": "control",
+        "hostPressurePercent": {
+          "cpu_some": 58.0071701275724,
+          "cpu_full": 0,
+          "memory_some": 4.3423316882391285,
+          "memory_full": 2.392522581245926,
+          "io_some": 9.412757239966478,
+          "io_full": 0.2768134835645777
+        },
+        "reclaimedV8HeapMiB": 39.722,
+        "reclaimedChromiumPssMiB": 541.228,
+        "sampledJsAllocationMiB": 584.268,
+        "mainThreadGcMs": 306.894
+      },
+      {
+        "build": "candidate",
+        "hostPressurePercent": {
+          "cpu_some": 54.37498846757081,
+          "cpu_full": 0,
+          "memory_some": 4.2003690377341085,
+          "memory_full": 2.085404557616016,
+          "io_some": 10.31223360088569,
+          "io_full": 0.4039394778116062
+        },
+        "reclaimedV8HeapMiB": 39.783,
+        "reclaimedChromiumPssMiB": 590.962,
+        "sampledJsAllocationMiB": 621.35,
+        "mainThreadGcMs": 275.823
+      },
+      {
+        "build": "candidate",
+        "hostPressurePercent": {
+          "cpu_some": 57.927092470760236,
+          "cpu_full": 0,
+          "memory_some": 5.57609649122807,
+          "memory_full": 3.7942708333333335,
+          "io_some": 5.545275950292398,
+          "io_full": 0.13728070175438598
+        },
+        "reclaimedV8HeapMiB": 39.816,
+        "reclaimedChromiumPssMiB": 379.83,
+        "sampledJsAllocationMiB": 592.286,
+        "mainThreadGcMs": 244.079
+      },
+      {
+        "build": "control",
+        "hostPressurePercent": {
+          "cpu_some": 39.67486119088646,
+          "cpu_full": 0,
+          "memory_some": 5.7294562511966305,
+          "memory_full": 2.119289680260387,
+          "io_some": 9.082797242963814,
+          "io_full": 1.4056193758376412
+        },
+        "reclaimedV8HeapMiB": 40.005,
+        "reclaimedChromiumPssMiB": 613.285,
+        "sampledJsAllocationMiB": 798.046,
+        "mainThreadGcMs": 141.467
+      }
+    ],
+    "finalDenseMemoryDiagnostics": [
+      {
+        "build": "control",
+        "hostPressurePercent": {
+          "cpu_some": 3.1805749729250765,
+          "cpu_full": 0,
+          "memory_some": 0.04578123461652062,
+          "memory_full": 0.03509894653933248,
+          "io_some": 0.5669882839421089,
+          "io_full": 0.39310820124052376
+        },
+        "reclaimedV8HeapMiB": 40.174,
+        "reclaimedChromiumPssMiB": 705.876,
+        "sampledJsAllocationMiB": 1561.635,
+        "mainThreadGcMs": 103.909
+      },
+      {
+        "build": "candidate",
+        "hostPressurePercent": {
+          "cpu_some": 2.8712806861875184,
+          "cpu_full": 0,
+          "memory_some": 0.020536330474218673,
+          "memory_full": 0.015971606033717833,
+          "io_some": 0.33164744158532977,
+          "io_full": 0.23065168096223998
+        },
+        "reclaimedV8HeapMiB": 40.26,
+        "reclaimedChromiumPssMiB": 709.146,
+        "sampledJsAllocationMiB": 1554.348,
+        "mainThreadGcMs": 98.345
+      },
+      {
+        "build": "candidate",
+        "hostPressurePercent": {
+          "cpu_some": 2.658972839506173,
+          "cpu_full": 0,
+          "memory_some": 0.11058765432098766,
+          "memory_full": 0.08315061728395062,
+          "io_some": 0.4235851851851852,
+          "io_full": 0.32613333333333333
+        },
+        "reclaimedV8HeapMiB": 40.452,
+        "reclaimedChromiumPssMiB": 709.001,
+        "sampledJsAllocationMiB": 1574.123,
+        "mainThreadGcMs": 101.221
+      },
+      {
+        "build": "control",
+        "hostPressurePercent": {
+          "cpu_some": 4.145734293322813,
+          "cpu_full": 0,
+          "memory_some": 0.16273794259788935,
+          "memory_full": 0.12947036196863596,
+          "io_some": 0.48679356938554097,
+          "io_full": 0.35991715159285925
+        },
+        "reclaimedV8HeapMiB": 41.294,
+        "reclaimedChromiumPssMiB": 708.369,
+        "sampledJsAllocationMiB": 1489.798,
+        "mainThreadGcMs": 106.943
+      }
+    ],
+    "finalParcel": [
+      {
+        "port": 37646,
+        "repeat": 0,
+        "hostPressurePercent": {
+          "cpu_some": 36.98331817354921,
+          "cpu_full": 0,
+          "memory_some": 0.7326541750045479,
+          "memory_full": 0.18879388757504093,
+          "io_some": 2.29163179916318,
+          "io_full": 0.3085501182463162
+        },
+        "actionLatency": {
+          "event": "pointerup",
+          "inputOffsetMs": 1714.3999999985099,
+          "inputToFirstFrameMs": 1116.1999999955297,
+          "inputToSecondFrameMs": 1586.7999999970198
+        },
+        "saveSha256": "fb1eda617a23e65a3c9873679b520c7e002e81b147d2cc982605fd8d9de47038",
+        "p95Ms": 483.4
+      },
+      {
+        "port": 37645,
+        "repeat": 0,
+        "hostPressurePercent": {
+          "cpu_some": 27.87709284627093,
+          "cpu_full": 0,
+          "memory_some": 0.23951674277016743,
+          "memory_full": 0.17526636225266362,
+          "io_some": 1.8304984779299849,
+          "io_full": 0.5112633181126331
+        },
+        "actionLatency": {
+          "event": "pointerup",
+          "inputOffsetMs": 1362.1000000014901,
+          "inputToFirstFrameMs": 559.3000000044703,
+          "inputToSecondFrameMs": 780.8000000044703
+        },
+        "saveSha256": "fb1eda617a23e65a3c9873679b520c7e002e81b147d2cc982605fd8d9de47038",
+        "p95Ms": 183.3
+      },
+      {
+        "port": 37645,
+        "repeat": 1,
+        "hostPressurePercent": {
+          "cpu_some": 8.205823724838773,
+          "cpu_full": 0,
+          "memory_some": 0.02212233730701583,
+          "memory_full": 0.011334766464725424,
+          "io_some": 0.860875512995896,
+          "io_full": 0.5178229431307406
+        },
+        "actionLatency": {
+          "event": "pointerup",
+          "inputOffsetMs": 621.6000000014901,
+          "inputToFirstFrameMs": 463.80000000447035,
+          "inputToSecondFrameMs": 663
+        },
+        "saveSha256": "fb1eda617a23e65a3c9873679b520c7e002e81b147d2cc982605fd8d9de47038",
+        "p95Ms": 66.6
+      },
+      {
+        "port": 37646,
+        "repeat": 1,
+        "hostPressurePercent": {
+          "cpu_some": 18.59045570115392,
+          "cpu_full": 0,
+          "memory_some": 0.15902601212595346,
+          "memory_full": 0.10635634656757285,
+          "io_some": 2.02425190690397,
+          "io_full": 0.8294934480735381
+        },
+        "actionLatency": {
+          "event": "pointerup",
+          "inputOffsetMs": 724.9000000059605,
+          "inputToFirstFrameMs": 499.5,
+          "inputToSecondFrameMs": 666.3999999985099
+        },
+        "saveSha256": "fb1eda617a23e65a3c9873679b520c7e002e81b147d2cc982605fd8d9de47038",
+        "p95Ms": 166.6
+      }
+    ],
+    "interruptedFirstPass": "A headless renderer crashed in the maximum-map candidate window. Reverse-order and memory diagnostics completed."
+  }
+}

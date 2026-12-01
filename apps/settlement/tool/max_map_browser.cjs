@@ -1,6 +1,8 @@
 // Synthetic saves and isolated contexts only; ports serve frozen release builds.
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
+const {createHash} = require('node:crypto');
 const {chromium} = require('playwright');
+const {hostSnapshot, stallPercent} = require('./browser_profile_host.cjs');
 const input = process.argv[2], out = process.argv[3];
 fs.mkdirSync(out, {recursive: true});
 const logger = fs.readFileSync(path.join(__dirname, 'live_profile.js'), 'utf8');
@@ -38,7 +40,7 @@ const repeats = Number(process.env.MAX_MAP_REPEATS || 3);
             await cdp.send('Performance.enable');
             const metrics = async () => Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m => [m.name, m.value]));
             const before = await metrics();
-            let sample = null;
+            let sample = null, hostStallPercent = null, actionLatency = null, saveSha256 = null;
             if (action === 'pixels') {
               await page.waitForTimeout(500);
               const saved = await page.evaluate(() => settlementPlatform.load());
@@ -54,20 +56,47 @@ const repeats = Number(process.env.MAX_MAP_REPEATS || 3);
               await page.keyboard.press('ArrowDown');
               await page.keyboard.press('Enter');
               await page.getByRole('button', {name: 'Direction South', exact: true}).waitFor();
-              await page.evaluate(() => { window.__sample = roagLiveProfile.sample('final-parcel', 5000); });
+              const hostBefore = hostSnapshot();
+              await page.evaluate(() => {
+                window.__sample = roagLiveProfile.sample('final-parcel', 5000);
+                const started = performance.now();
+                window.__actionLatency = new Promise(resolve => {
+                  window.addEventListener('pointerup', () => {
+                    const input = performance.now();
+                    requestAnimationFrame(() => {
+                      const firstFrame = performance.now();
+                      requestAnimationFrame(() => resolve({
+                        event: 'pointerup',
+                        inputOffsetMs: input - started,
+                        inputToFirstFrameMs: firstFrame - input,
+                        inputToSecondFrameMs: performance.now() - input,
+                      }));
+                    });
+                  }, {capture: true, once: true});
+                });
+              });
               await page.getByRole('button', {name: /^Unlock land/}).click();
               sample = await page.evaluate(() => window.__sample);
+              hostStallPercent = stallPercent(hostBefore, hostSnapshot());
+              actionLatency = await page.evaluate(() => Promise.race([
+                window.__actionLatency,
+                new Promise(resolve => setTimeout(() => resolve(null), 2000)),
+              ]));
+              assert(actionLatency, 'Unlock interaction did not produce two animation callbacks');
               const final = await page.evaluate(() => roagLiveProfile.metadata());
               assert.equal(final.width, 120);
               assert.equal(final.height, 110);
-              fs.writeFileSync(`${out}/${port}-expanded-${repeat}.json`, await page.evaluate(() => settlementPlatform.load()));
+              const save = await page.evaluate(() => settlementPlatform.load());
+              saveSha256 = createHash('sha256').update(save).digest('hex');
+              fs.writeFileSync(`${out}/${port}-expanded-${repeat}.json`, save);
             } else {
               sample = await page.evaluate(() => roagLiveProfile.sample('dense-max-4x', 12000));
             }
             const after = await metrics(), final = await page.evaluate(() => structuredClone(settlementMetrics));
             assert.deepEqual(errors, []);
             if (sample) assert(sample.valid, `invalid sample on ${port}`);
-            const row = {port, repeat, action, creative, cold, sample, before, after, final, errors};
+            const row = {port, repeat, action, creative, cold, sample, before, after, final,
+              hostStallPercent, actionLatency, saveSha256, errors};
             results.push(row);
             fs.writeFileSync(`${out}/results.json`, JSON.stringify(results, null, 2));
             console.log(JSON.stringify({port, repeat, action, coldBake: cold.timings.sceneBake, components: sample?.components, chunks: final.terrainChunkBuilds, chunkHits: final.terrainChunkHits}));

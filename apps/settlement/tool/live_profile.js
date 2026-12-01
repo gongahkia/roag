@@ -62,6 +62,20 @@
           longTaskEvents.push({elapsedMs: e.startTime - startedAt, durationMs: e.duration});
         } }) : null;
       observer?.observe({type: 'longtask'});
+      const longAnimationFrames = [];
+      const animationObserver = PerformanceObserver.supportedEntryTypes.includes('long-animation-frame')
+        ? new PerformanceObserver(list => {
+          for (const frame of list.getEntries()) {
+            longAnimationFrames.push({
+              elapsedMs: frame.startTime - startedAt,
+              durationMs: frame.duration,
+              blockingMs: frame.blockingDuration,
+              renderMs: frame.renderStart ? frame.startTime + frame.duration - frame.renderStart : null,
+              inputMs: frame.firstUIEventTimestamp ? frame.firstUIEventTimestamp - startedAt : null,
+            });
+          }
+        }) : null;
+      animationObserver?.observe({type: 'long-animation-frame'});
       const memory = () => {
         if (performance.memory) heaps.push(performance.memory.usedJSHeapSize);
         maxBacklog = Math.max(maxBacklog, window.settlementMetrics.planningBacklog);
@@ -78,14 +92,14 @@
       finally {
         cancelAnimationFrame(raf); clearInterval(timer);
         platform.save = save; platform.reportMetrics = report;
-        observer?.disconnect(); mutationObserver.disconnect();
+        observer?.disconnect(); animationObserver?.disconnect(); mutationObserver.disconnect();
         window.removeEventListener('blur', lostFocus);
         document.removeEventListener('visibilitychange', visibility);
         sampling = false;
       }
       const elapsedMs = performance.now() - startedAt, end = structuredClone(window.settlementMetrics);
       const calls = end.modelCalls - start.modelCalls, delta = {};
-      for (const key of ['standingSlotRefreshes', 'modelCalls', 'worldRenders', 'coveredRenders', 'terrainViewBuilds', 'terrainViewHits',
+      for (const key of ['standingSlotRefreshes', 'modelCalls', 'worldRenders', 'coveredRenders', 'objectViewportBuilds', 'terrainViewBuilds', 'terrainViewHits',
         'routeSearches', 'expansions', 'fieldsBuilt', 'cacheHits', 'cacheEvictions', 'planned', 'discardedPlans', 'hazardTicks',
         'activeModelUs', 'backgroundModelUs', 'tradeUs', 'regionalSchedulingUs'])
         delta[key] = key in end && key in start ? end[key] - start[key] : null;
@@ -105,6 +119,7 @@
         framesOver50ms: frames.filter(x => x > 50).length,
         longTaskMs: stats(longTasks), longTaskTotalMs: longTasks.reduce((a, b) => a + b, 0),
         longTaskEvents, metricEvents,
+        longAnimationFrames: animationObserver ? longAnimationFrames : null,
         modelUs: stats(calls ? end.modelMicros.slice(-calls) : []),
         presentationUs: stats(calls ? end.presentationMicros.slice(-calls) : []),
         timingWindowTruncated: calls > end.modelMicros.length,

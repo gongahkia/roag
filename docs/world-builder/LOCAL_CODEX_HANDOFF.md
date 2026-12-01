@@ -5,6 +5,39 @@ orientation, not a replacement for executable repository evidence or AGENTS.md.
 
 ## Assignment and immediate priority
 
+The land-unlock and browser memory follow-up is implemented. Saves encode the
+current region once, final expansion shares duplicate history states, prepared
+terrain uses half the storage, and the reveal paints its visible area.
+Dense autosave submission measured about 16 ms after 31–44 ms before.
+Browser PSS after collection stayed within 2.4 MiB in two dense comparisons.
+Animated unlock frame p95 fell in all three pairs. General steady frame-rate
+parity is unresolved under host contention. All 604 tests, six browser
+play-and-reload flows, 27 replay checkpoints and four exact paused visual
+comparisons pass. See PARCEL_PERFORMANCE.md and evidence/parcel-performance.json.
+The optimized release is available at http://127.0.0.1:41377/roag/settlement/.
+
+Chalk Hollows, Braided River and Heather Moor are playable seeded starts in
+Survival and Creative. They reuse native terrain sprites, construction rules
+and the existing parcel unlocks. The full 604-test suite, six release-browser
+flows, 27 legacy replay checkpoints and three legacy pixel comparisons pass.
+See SURFACE_PRESETS.md for reproduction and 74 release-browser samples. Two
+628-resident runs used 18–25 MiB more process memory in the terrain build.
+Final-parcel results vary with host pressure, so performance parity remains
+unresolved. The prior release remains on the usual local port 37612.
+The terrain release is running at http://127.0.0.1:42835/roag/settlement/.
+
+Round 11 adds Painted Badlands, Granite Fjord and Honeywood Glades to Survival
+and Creative. Ochrefolk, Havenfolk and Honeykin use existing job, venue and
+route mechanics. All 15 approved 12×12 crops are bound, bringing the inventory
+to 931 source bindings and 6,116 unbound occupied entries. See
+LANDSCAPE_COMMUNITIES.md and sprite-selections/round-11.json. The historical
+Round 11 audit records the initial Painted Badlands proposal.
+The local optimized bundle is in build/landscape-communities-optimized.
+Stable camera draws reuse the visible object order. The quiet 628-resident
+benchmark matched at 16.8 ms p95 in both orders. The 27 legacy replay
+checkpoints are exact. The round report records browser, memory and visual
+comparisons.
+
 Adjoining unlike biomes now blend ground and forest-floor colors over a narrow
 seeded band. Small patches borrow existing ground textures across the join.
 The terrain chunk cache tracks the derived blend when land is revealed or

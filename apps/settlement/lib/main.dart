@@ -268,15 +268,10 @@ class _LandscapePageState extends State<LandscapePage> {
     if (debugSession != null || !migrationSafe) return;
     final source = region;
     try {
-      late Future<bool> written;
-      final accepted = game.measure('autosaveSubmit', () {
-        final snapshot = region.snapshot();
-        return region.persist(
-          snapshot,
-          (text) => written = browser.saveLocalAsync(text),
-        );
-      });
-      if (!accepted) return;
+      final written = game.measure(
+        'autosaveSubmit',
+        () => browser.saveLocalAsync(region.encode()),
+      );
       if (await written &&
           mounted &&
           identical(source, region) &&
@@ -303,19 +298,8 @@ class _LandscapePageState extends State<LandscapePage> {
     }
     try {
       if (!migrationSafe) throw StateError('Original save is protected.');
-      final snapshot = game.measure('snapshotEncode', region.snapshot);
-      if (!game.measure(
-        'validateAndStore',
-        () => region.persist(
-          snapshot,
-          (text) =>
-              game.measure('storageBridge', () => browser.saveLocal(text)),
-        ),
-      )) {
-        throw StateError(
-          'The region changed before its checkpoint could be written.',
-        );
-      }
+      final text = game.measure('snapshotEncode', region.encode);
+      game.measure('storageBridge', () => browser.saveLocal(text));
       saveStatus = 'Saved in this browser';
       return true;
     } catch (_) {
@@ -885,9 +869,15 @@ class _LandscapePageState extends State<LandscapePage> {
         );
         final cost = region.freeBuild ? 0 : region.parcelPrice;
         if (choice != null &&
-            region.unlockParcel(choice.biome, direction: choice.direction)) {
+            game.measure(
+              'landPurchase',
+              () => region.unlockParcel(
+                choice.biome,
+                direction: choice.direction,
+              ),
+            )) {
           landSpent = cost;
-          game.reconcile();
+          game.measure('landReconcile', game.reconcile);
           final saved = save();
           game.revealParcel();
           browser.sound('unlock');

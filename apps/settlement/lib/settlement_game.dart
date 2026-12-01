@@ -81,6 +81,9 @@ class SettlementGame extends FlameGame {
   int lifeDistrictVisibleProps = 0;
   int worldRenders = 0, coveredRenders = 0;
   int lifeLayoutBuilds = 0, lifeQueryChecks = 0, lifeVisibleProps = 0;
+  int objectViewportBuilds = 0,
+      objectVisibleCells = 0,
+      animalSiteCandidates = 0;
   final terrainView = TerrainViewCache();
   final terrainChunks = TerrainChunks();
   final _actorGrid = SpatialGrid<(Resident, double)>();
@@ -115,6 +118,9 @@ class SettlementGame extends FlameGame {
     'lifeDistrictVisibleProps': lifeDistrictVisibleProps,
     'lifeQueryChecks': lifeQueryChecks,
     'lifeVisibleProps': lifeVisibleProps,
+    'objectViewportBuilds': objectViewportBuilds,
+    'objectVisibleCells': objectVisibleCells,
+    'animalSiteCandidates': animalSiteCandidates,
     'interiorVisible': interiorVisible,
     'introductionVisible': introductionVisible,
     'discoveryVisible': discoveryVisible,
@@ -127,6 +133,7 @@ class SettlementGame extends FlameGame {
     'terrainChunkBuilds': terrainChunks.builds,
     'terrainChunkHits': terrainChunks.hits,
     'terrainChunkPixelBytes': terrainChunks.pixelBytes,
+    'preparedTerrainBytes': region?.preparedTerrainBytes ?? 0,
     'hazardTicks': colony.hazardTicks,
     'fireSitesVisited': colony.fireSitesVisited,
     'hazardUsLast': colony.hazardUsLast,
@@ -365,6 +372,9 @@ class SettlementGame extends FlameGame {
   }
 
   void finishParcelReveal() => parcelRevealAge = 3;
+  // Furthest tile delay (.55 + .35), followed by its .65-second rise.
+  bool get revealingParcel => !reducedMotion && parcelRevealAge < 1.55;
+
   double parcelRevealDelay(Cell cell, LandParcel area) {
     final depth = switch (area.direction) {
       LandDirection.east => (cell.x - area.start) / area.width,
@@ -941,8 +951,24 @@ class _LandscapeLayer extends Component {
   _LandscapeLayer(this.game);
   Landscape? _cachedScene;
   final _objectGrid = SpatialGrid<Cell>();
-  Iterable<Cell> objectsIn(Rect visible) =>
-      _objectGrid.query(visible.inflate(24));
+  Rect? _objectView;
+  List<Cell> _visibleObjects = const [], _animalSites = const [];
+  void updateObjectView(Landscape scene, Rect visible) {
+    if (_objectView == visible) return;
+    _objectView = visible;
+    _visibleObjects = _objectGrid.query(visible.inflate(24)).toList();
+    // the animal pass only needs places. Activities still resolve each frame.
+    _animalSites = [
+      for (final cell in _visibleObjects)
+        if (scene.at(cell).placeId != null) cell,
+    ];
+    if (game.profile) {
+      game.objectViewportBuilds++;
+      game.objectVisibleCells = _visibleObjects.length;
+      game.animalSiteCandidates = _animalSites.length;
+    }
+  }
+
   final Map<LandDirection, (double, TextPainter)> _expansionLabels = {};
   static const green = Color(0xff658052), gold = Color(0xffd9c58d);
 
@@ -1017,7 +1043,7 @@ class _LandscapeLayer extends Component {
     Rect visible,
   ) sync* {
     final colony = game.colony;
-    for (final home in objectsIn(visible)) {
+    for (final home in _animalSites) {
       final lot = scene.at(home), id = lot.placeId;
       if (id == null ||
           colony.world.places[id] != home ||
@@ -1264,6 +1290,7 @@ class _LandscapeLayer extends Component {
     drawings.season = game.colony.season;
     if (!identical(scene, _cachedScene)) {
       _cachedScene = scene;
+      _objectView = null;
       _objectGrid.clear();
       for (final c in scene.cells) {
         final lot = scene.at(c);
@@ -1286,7 +1313,9 @@ class _LandscapeLayer extends Component {
     );
     void terrain(Canvas layer, Rect area) =>
         drawLandscape(layer, scene, visible: area);
-    if (parcel != null && game.parcelRevealAge < 2.2 && !game.reducedMotion) {
+    if (parcel != null && game.revealingParcel) {
+      final revealWatch = game.profile ? (Stopwatch()..start()) : null;
+      final revealView = game.camera.visibleWorldRect.inflate(12);
       final area = Rect.fromLTWH(
         parcel.start * 12.0,
         parcel.top * 12.0,
@@ -1307,25 +1336,26 @@ class _LandscapeLayer extends Component {
           Path()..addRect(area),
         ),
       );
-      terrain(canvas, game.camera.visibleWorldRect.inflate(12));
+      terrain(canvas, revealView);
       canvas.restore();
       canvas.save();
       canvas.clipRect(area);
       canvas.drawRect(area, Paint()..color = const Color(0xff162624));
-      for (var y = parcel.top; y < parcel.bottom; y++) {
-        for (var x = parcel.start; x < parcel.right; x++) {
+      final left = math.max(parcel.start, (revealView.left / 12).floor()),
+          right = math.min(parcel.right, (revealView.right / 12).ceil()),
+          top = math.max(parcel.top, ((revealView.top - 7) / 12).floor()),
+          bottom = math.min(parcel.bottom, (revealView.bottom / 12).ceil());
+      for (var y = top; y < bottom; y++) {
+        for (var x = left; x < right; x++) {
+          final cell = Cell(x, y);
           final t =
-              ((game.parcelRevealAge -
-                          game.parcelRevealDelay(Cell(x, y), parcel)) /
+              ((game.parcelRevealAge - game.parcelRevealDelay(cell, parcel)) /
                       .65)
                   .clamp(0.0, 1.0);
           if (t == 0) continue;
           final rise = 7 * (1 - t) * (1 - t);
-          final cell = Cell(x, y),
-              destination = Rect.fromLTWH(x * 12.0, y * 12.0 + rise, 12, 12);
-          if (!game.camera.visibleWorldRect.inflate(12).overlaps(destination)) {
-            continue;
-          }
+          final destination = Rect.fromLTWH(x * 12.0, y * 12.0 + rise, 12, 12);
+          if (!revealView.overlaps(destination)) continue;
           if (!game.terrainChunks.drawTile(
             canvas,
             cell,
@@ -1336,13 +1366,20 @@ class _LandscapeLayer extends Component {
             canvas.clipRect(destination);
             canvas.saveLayer(destination, paint);
             canvas.translate(0, rise);
-            drawLandscapeCells(canvas, scene, scene.cells);
+            drawLandscapeCells(canvas, scene, [
+              for (var dy = y - 1; dy <= y + 1; dy++)
+                for (var dx = x - 1; dx <= x + 1; dx++)
+                  if (scene.contains(Cell(dx, dy))) Cell(dx, dy),
+            ]);
             canvas.restore();
             canvas.restore();
           }
         }
       }
       canvas.restore();
+      if (revealWatch != null) {
+        game.recordTiming('parcelRevealPaint', revealWatch.elapsedMicroseconds);
+      }
     } else {
       final ratio = PlatformDispatcher.instance.views.first.devicePixelRatio;
       final pixelScale = game.camera.viewfinder.zoom * ratio;
@@ -1363,6 +1400,7 @@ class _LandscapeLayer extends Component {
       }
     }
     final visible = game.camera.visibleWorldRect.inflate(14);
+    updateObjectView(scene, visible);
     if (scene.generation?.preset != EnvironmentPreset.caverns) {
       for (final side in LandDirection.values.where(scene.canExpand)) {
         final area = scene.adjoining(side, EnvironmentPreset.plains);
@@ -1601,11 +1639,10 @@ class _LandscapeLayer extends Component {
       band.clear();
     }
 
-    for (final c in objectsIn(visible)) {
+    for (final c in _visibleObjects) {
       if (parcel != null &&
           parcel.contains(c.x, c.y) &&
-          game.parcelRevealAge < 2.2 &&
-          !game.reducedMotion &&
+          game.revealingParcel &&
           game.parcelRevealAge < game.parcelRevealDelay(c, parcel) + .65) {
         continue;
       }
