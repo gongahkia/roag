@@ -1,4 +1,4 @@
-name: Settlement browser release
+name: Settlement browser checks
 on:
   push:
     branches: [main, release/settlement-goal-07, release/settlement-goal-08, release/settlement-goal-09, release/settlement-goal-10, release/settlement-goal-11, release/settlement-goal-12]
@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: settlement-pages-${{ github.ref }}
+  group: settlement-browser-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   web:
@@ -31,27 +31,9 @@ jobs:
       - run: flutter analyze
       - run: flutter test
       - run: node tool/storage_codec_test.cjs
-      - name: Build self-contained Pages release
+      - name: Build self-contained browser release
         run: bash tool/release.sh '/${{ github.event.repository.name }}/settlement/'
       - uses: actions/upload-artifact@v4
         with:
           name: roag-settlement-web
           path: apps/settlement/build/site/
-      - uses: actions/upload-pages-artifact@v4
-        if: github.event_name != 'pull_request'
-        with:
-          path: apps/settlement/build/site/
-  publish:
-    if: github.event_name != 'pull_request'
-    needs: web
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}settlement/
-    steps:
-      - name: Publish tested static release
-        id: deployment
-        uses: actions/deploy-pages@v4
