@@ -156,6 +156,39 @@ void main() {
     }
   });
 
+  test('seaward parcels extend an ocean mouth and leave buildable shores', () {
+    for (final preset in [
+      EnvironmentPreset.saltCoast,
+      EnvironmentPreset.graniteFjord,
+    ]) {
+      final r = WorldDraft(
+        '202',
+        preset,
+        PlayMode.creative,
+      ).createRegion(ecologicalTerrain: true);
+      final original = r.active.colony.world;
+      expect(original.oceanWater, isNotEmpty);
+      for (var i = 0; i < 2; i++) {
+        expect(
+          r.unlockParcel(
+            EnvironmentPreset.plains,
+            direction: LandDirection.north,
+          ),
+          isTrue,
+        );
+      }
+      final world = r.active.colony.world;
+      expect(world.oceanWater, containsAll(original.oceanWater));
+      expect(world.oceanWater.any((c) => c.y == world.top), isTrue);
+      expect(
+        world.cells.any((c) => c.y < 0 && world.at(c).terrain.buildable),
+        isTrue,
+      );
+      expect(world.reachesSea(original.oceanWater.first), isTrue);
+      expect(SettlementRegion.decode(r.encode()).encode(), r.encode());
+    }
+  });
+
   test('prepared and on-demand fields agree for every orientation and target biome', () async {
     final region = const WorldDraft(
       '202',

@@ -256,6 +256,13 @@ abstract final class EcologicalTerrain {
     Cell onEdge(int n) => horizontal ? Cell(edge, n) : Cell(n, edge);
     final startingBiome = world.generation!.preset;
     final channel = !horizontal && fields.hasChannel(startingBiome);
+    final seaLanes =
+        area.direction == LandDirection.north &&
+            (startingBiome == EnvironmentPreset.saltCoast ||
+                startingBiome == EnvironmentPreset.graniteFjord ||
+                startingBiome == EnvironmentPreset.tidalIsles)
+        ? _seaLanes(world, start, length, onEdge)
+        : const <int>{};
     final centre = start + length ~/ 2;
     var approach = centre;
     // Keep an approach on existing dry land, including beside a channel.
@@ -281,9 +288,31 @@ abstract final class EcologicalTerrain {
             Cell(x, y),
             onEdge(horizontal ? y : x),
             channel,
+            seaLanes,
             approach,
           ),
     ];
+  }
+
+  static Set<int> _seaLanes(
+    Landscape world,
+    int start,
+    int length,
+    Cell Function(int) onEdge,
+  ) {
+    final result = <int>{};
+    var runStart = start;
+    for (var i = start; i <= start + length; i++) {
+      if (i < start + length && world.oceanWater.contains(onEdge(i))) continue;
+      final width = i - runStart;
+      // A broad coast opens into water and headlands. A narrow mouth stays open.
+      final shore = width > 12 ? width ~/ 4 : 0;
+      for (var x = runStart + shore; x < i - shore; x++) {
+        result.add(x);
+      }
+      runStart = i + 1;
+    }
+    return result;
   }
 
   static Lot _parcelLot(
@@ -293,10 +322,12 @@ abstract final class EcologicalTerrain {
     Cell c,
     Cell boundary,
     bool channel,
+    Set<int> seaLanes,
     int approach,
   ) {
     final horizontal = area.direction.horizontal;
     final along = horizontal ? c.y : c.x;
+    if (seaLanes.contains(along)) return _lot(world.seed, c, Terrain.water);
     final depth = (c.x - boundary.x).abs() + (c.y - boundary.y).abs() - 1;
     final old = world.at(boundary).terrain;
     final distance = channel
