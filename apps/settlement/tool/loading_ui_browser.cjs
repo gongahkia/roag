@@ -66,6 +66,51 @@ assert(['127.0.0.1', 'localhost'].includes(new URL(url).hostname));
       assert.equal(await page.locator('#loading').count(), 0);
       await page.evaluate(() => window.settlementPlatform.showLoading());
       assert.equal(await page.locator('#loading').count(), 1);
+      if (reducedMotion === 'reduce') {
+        const layouts = await page.evaluate(() => {
+          const {start, update, finish} = window.settlementLoading;
+          const random = Math.random, result = [];
+          try {
+            for (let seed = 1; seed <= 8; seed++) {
+              let n = seed;
+              Math.random = () => {
+                n = (Math.imul(1664525, n) + 1013904223) >>> 0;
+                return n / 4294967296;
+              };
+              finish();
+              start();
+              update(1);
+              const canvas = document.querySelector('#loading canvas');
+              const pixels = canvas.getContext('2d').getImageData(0, 0,
+                canvas.width, canvas.height).data;
+              const water = [], grove = [], rock = [], trail = [];
+              for (let cell = 0; cell < 200; cell++) {
+                const x = cell % 20, y = Math.floor(cell / 20);
+                const offset = (y * 24 * canvas.width + x * 24) * 4;
+                const color = pixels[offset] << 16 | pixels[offset + 1] << 8 | pixels[offset + 2];
+                if (color === 0x294d57 || color === 0x3b6670) water.push(cell);
+                if (color === 0x293c30 || color === 0x83a66c) grove.push(cell);
+                if (color === 0x46504b || color === 0xa0aaa1) rock.push(cell);
+                if (color === 0x9a895b || color === 0xb2a06a) trail.push(cell);
+              }
+              const before = canvas.toDataURL();
+              start();
+              if (document.querySelector('#loading canvas').toDataURL() !== before) {
+                throw Error('Active layout changed');
+              }
+              result.push({grove, rock, trail, horizontal: water.some(i => i % 20 === 0) &&
+                water.some(i => i % 20 === 19)});
+            }
+          } finally { Math.random = random; }
+          return result;
+        });
+        for (const feature of ['grove', 'rock', 'trail']) {
+          assert(new Set(layouts.map(layout => layout[feature].join())).size >= 3,
+            `Reopening should change ${feature} positions even at full reveal`);
+        }
+        assert(layouts.some(layout => layout.horizontal) && layouts.some(layout => !layout.horizontal),
+          'Reopened layouts should have rivers running in both directions');
+      }
       await page.evaluate(() => window.settlementPlatform.hideLoading());
       await ctx.close();
     }

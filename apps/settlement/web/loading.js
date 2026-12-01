@@ -8,16 +8,52 @@
   let tiles = [];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  function generateTerrain() {
+    const map = new Uint8Array(columns * rows);
+    const pick = limit => Math.floor(Math.random() * limit);
+    const fillPatches = (kind, count, radius) => {
+      for (let i = 0; i < count; i++) {
+        const cx = pick(columns), cy = pick(rows);
+        const rx = radius + pick(3), ry = radius + pick(2);
+        for (let y = Math.max(0, cy - ry); y <= Math.min(rows - 1, cy + ry); y++) {
+          for (let x = Math.max(0, cx - rx); x <= Math.min(columns - 1, cx + rx); x++) {
+            const distance = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2;
+            if (distance < .7 + Math.random() * .45) map[y * columns + x] = kind;
+          }
+        }
+      }
+    };
+    fillPatches(1, 3 + pick(3), 2);
+    fillPatches(2, 1 + pick(2), 1);
+
+    const horizontal = pick(2) === 0;
+    const length = horizontal ? columns : rows, breadth = horizontal ? rows : columns;
+    const index = (along, across) => horizontal ? across * columns + along : along * columns + across;
+    const width = 1 + pick(2), bank = pick(2), farBank = breadth - width - 2;
+    const trailLength = Math.floor(length / 2) + pick(Math.floor(length / 3));
+    const trailStart = pick(length - trailLength + 1);
+    let channel = 2 + pick(farBank - 1), lastTrail;
+    for (let along = 0; along < length; along++) {
+      const previous = channel, bend = pick(5);
+      channel = Math.max(2, Math.min(farBank, channel + (bend === 0 ? -1 : bend === 1 ? 1 : 0)));
+      const first = Math.min(previous, channel), last = Math.max(previous, channel) + width - 1;
+      for (let across = first; across <= last; across++) map[index(along, across)] = 3;
+      if (along < trailStart || along >= trailStart + trailLength) continue;
+      const trail = bank === 0 ? first - 2 : last + 2;
+      map[index(along, trail)] = 4;
+      if (lastTrail !== undefined) map[index(along, lastTrail)] = 4;
+      lastTrail = trail;
+    }
+    return map;
+  }
+
   function draw() {
     if (!context) return;
-    context.clearRect(0, 0, canvas.width, canvas.height);
     context.imageSmoothingEnabled = false;
-    for (let i = 0; i < columns * rows; i++) {
-      const x = (i % columns) * patch, y = Math.floor(i / columns) * patch;
-      context.fillStyle = '#24372b';
-      context.fillRect(x, y, patch, patch);
-    }
-    for (const cell of order.slice(0, revealed)) {
+    context.fillStyle = '#24372b';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    for (let i = 0; i < revealed; i++) {
+      const cell = order[i];
       const x = (cell % columns) * patch, y = Math.floor(cell / columns) * patch;
       const kind = terrain[cell], tile = tiles[kind];
       context.fillStyle = palette[kind];
@@ -45,14 +81,7 @@
       const j = Math.floor(Math.random() * (i + 1));
       [order[i], order[j]] = [order[j], order[i]];
     }
-    const phase = Math.random() * Math.PI * 2;
-    terrain = order.map((_, i) => {
-      const x = i % columns, y = Math.floor(i / columns);
-      if (Math.abs(x - (10 + Math.sin(y * .5 + phase) * 3)) < 1.3) return 3;
-      if (x > 14 && y < 5) return 2;
-      if (x < 5 && y > 6) return 4;
-      return (Math.sin(x * .6 + phase) + Math.cos(y * .8)) > .4 ? 1 : 0;
-    });
+    terrain = generateTerrain();
     revealed = reduced.matches ? 40 : 8;
     progress = 0;
     draw();
