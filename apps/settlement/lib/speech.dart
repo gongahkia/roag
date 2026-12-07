@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'ambient_lines.dart';
 import 'reasons.dart';
 import 'residents.dart';
 import 'rules.dart';
@@ -15,9 +16,16 @@ class BubbleCandidate {
 class SpeechBubble {
   final String residentId;
   final Reason reason;
+  final String text;
   Rect bounds;
   double until;
-  SpeechBubble(this.residentId, this.reason, this.bounds, this.until);
+  SpeechBubble(
+    this.residentId,
+    this.reason,
+    this.text,
+    this.bounds,
+    this.until,
+  );
 }
 
 // presentation-only time, screen-space layout and cooldowns never enter a save.
@@ -28,6 +36,19 @@ class SpeechDirector {
   final Map<String, int> _lastSignal = {};
   final Map<Reason, double> _lastCause = {};
   final Map<Reason, String> _lastId = {};
+  final Map<Reason, int> _nextLine = {};
+
+  String lineFor(String residentId, Reason reason) {
+    for (final bubble in visible) {
+      if (bubble.residentId == residentId &&
+          (!bubble.reason.problem || bubble.reason == reason)) {
+        return bubble.text;
+      }
+    }
+    final lines = ambientLines(reason);
+    return lines.isEmpty ? '' : lines[_nextLine[reason] ?? 0];
+  }
+
   void update(
     double dt,
     List<BubbleCandidate> candidates, {
@@ -108,9 +129,17 @@ class SpeechDirector {
             !avoid.any((a) => a.overlaps(rect)) &&
             !visible.any((b) => b.bounds.inflate(5).overlaps(rect)),
       );
+      final lines = ambientLines(reason), index = _nextLine[reason] ?? 0;
       visible.add(
-        SpeechBubble(r.homeId, reason, rect, time + Rules.bubbleSeconds),
+        SpeechBubble(
+          r.homeId,
+          reason,
+          lines[index],
+          rect,
+          time + Rules.bubbleSeconds,
+        ),
       );
+      _nextLine[reason] = (index + 1) % lines.length;
       _lastSpoken[r.homeId] = time;
       _lastId[reason] = r.homeId;
       _lastCause[reason] = time;

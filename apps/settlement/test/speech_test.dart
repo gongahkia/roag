@@ -30,6 +30,7 @@ void main() {
       reason: 'one shared cause, however many people',
     );
     final spoken = <String>{d.visible.single.residentId};
+    final lines = <String>{d.visible.single.text};
     advance(d, 2.8, candidates);
     expect(d.visible.length, 1);
     advance(d, .4, candidates);
@@ -46,9 +47,11 @@ void main() {
         isTrue,
         reason: 'each eligible person gets a turn before anyone repeats',
       );
+      lines.add(d.visible.single.text);
       advance(d, Rules.bubbleSeconds + .1, candidates);
     }
     expect(spoken.length, 85);
+    expect(lines, hasLength(4));
   });
   test(
     'two different truthful causes fit and blocked UI areas are avoided',

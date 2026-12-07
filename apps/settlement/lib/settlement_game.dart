@@ -657,16 +657,16 @@ class SettlementGame extends FlameGame {
   }
 
   String activityLabel(Activity activity) => activity.label;
-  final Map<Reason, TextPainter> _bubbleText = {};
+  final Map<String, TextPainter> _bubbleText = {};
   bool get overviewDetail => camera.viewfinder.zoom <= 2;
   bool showSpeech(Resident r, Reason reason) =>
       reason != Reason.none &&
       (!overviewDetail || reason.problem || inspectedResident == r.homeId);
-  TextPainter bubbleText(Reason reason) => _bubbleText.putIfAbsent(
-    reason,
+  TextPainter bubbleText(String line) => _bubbleText.putIfAbsent(
+    line,
     () => TextPainter(
       text: TextSpan(
-        text: reason.bubble,
+        text: line,
         style: const TextStyle(
           fontFamily: 'BigBlue',
           fontSize: 11,
@@ -689,7 +689,7 @@ class SettlementGame extends FlameGame {
         final position = actorPosition(r),
             p = camera.localToGlobal(Vector2(position.dx, position.dy - 8));
         if (p.x < 0 || p.y < 0 || p.x > size.x || p.y > size.y) continue;
-        final text = bubbleText(reason),
+        final text = bubbleText(speech.lineFor(r.homeId, reason)),
             w = text.width.ceilToDouble() + 14,
             h = text.height.ceilToDouble() + 12;
         final x = (p.x - w / 2)
@@ -808,7 +808,7 @@ class SettlementGame extends FlameGame {
         RRect.fromRectAndRadius(bubble.bounds, const Radius.circular(5)),
         Paint()..color = const Color(0xf2ece3c4),
       );
-      final text = bubbleText(bubble.reason);
+      final text = bubbleText(bubble.text);
       text.paint(canvas, bubble.bounds.topLeft + const Offset(7, 6));
     }
   }
