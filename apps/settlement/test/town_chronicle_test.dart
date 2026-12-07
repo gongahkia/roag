@@ -1,4 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:roag_settlement/civic_mandates_dialog.dart';
+import 'package:roag_settlement/model.dart' show Cell;
 import 'package:roag_settlement/region.dart';
 import 'package:roag_settlement/special_event.dart';
 import 'package:roag_settlement/town_chronicle.dart';
@@ -7,6 +10,125 @@ import 'package:roag_settlement/town_life_dialog.dart';
 import 'colony_test.dart' show village;
 
 void main() {
+  testWidgets('the Town inbox sits beside the date and opens pinned notices', (
+    tester,
+  ) async {
+    final region = SettlementRegion.fromColony(village());
+    final town = region.active..stage = DevelopmentStage.town;
+    final report = FrontierFind(
+      town.siteId,
+      -1,
+      const Cell(4, 4),
+      FrontierKind.ruins,
+    )..reportedAt = 0;
+    final second = FrontierFind(
+      town.siteId,
+      -1,
+      const Cell(5, 5),
+      FrontierKind.treasure,
+    )..reportedAt = 0;
+    region.frontier.addAll([report, second]);
+    final commission = region.civicOffers(town.siteId).first;
+    final scroll = ScrollController();
+    final focus = FocusNode();
+    FrontierFind? opened;
+    var openedCommission = false;
+    addTearDown(scroll.dispose);
+    addTearDown(focus.dispose);
+    Future<void> render() => tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: 280,
+            child: TownChroniclePanel(
+              region: region,
+              town: town,
+              controller: scroll,
+              searchFocus: focus,
+              header: const SizedBox.shrink(),
+              letters: {
+                if (RegionalLetter.commissions.notice(region)
+                    case final notice?)
+                  'Trade commissions': (
+                    open: () => openedCommission = true,
+                    pending: notice.pending,
+                    sprite: RegionalLetter.commissions.sprite,
+                    summary: notice.summary,
+                  ),
+              },
+              frontierChoices: region.openFrontierChoices.toList(),
+              readFrontier: (find) {
+                opened = find;
+                find.reportRead = true;
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await render();
+    final inbox = find.text('Town inbox');
+    final commissions = find.text('Trade commissions');
+    final treasure = find.text('Hidden treasure');
+    final date = find.text('Day ${town.colony.day} · ${town.colony.phase}');
+    expect(inbox, findsOneWidget);
+    expect(tester.getCenter(inbox).dy, closeTo(tester.getCenter(date).dy, 1));
+    expect(
+      tester.getTopLeft(inbox).dx,
+      greaterThan(tester.getTopLeft(date).dx),
+    );
+    expect(find.byType(Badge), findsOneWidget);
+    expect(find.text('3'), findsOneWidget);
+    expect(commissions, findsNothing);
+    expect(treasure, findsNothing);
+    await tester.tap(inbox);
+    await tester.pumpAndSettle();
+    expect(find.text('Town noticeboard'), findsOneWidget);
+    expect(find.byType(PopupMenuItem), findsNothing);
+    expect(commissions, findsOneWidget);
+    expect(
+      find.textContaining('or bring provisions home.', findRichText: true),
+      findsOneWidget,
+    );
+    expect(find.text('5, 5'), findsNothing);
+    final good = commission.good.label.toLowerCase();
+    expect(
+      find.textContaining('Export ${commission.quantity} $good'),
+      findsOneWidget,
+    );
+    await tester.tap(treasure);
+    await tester.pumpAndSettle();
+    expect(opened, same(second));
+    expect(second.reportRead, isTrue);
+    expect(find.text('Town noticeboard'), findsNothing);
+    expect(treasure, findsNothing);
+    expect(find.text('3'), findsOneWidget);
+
+    expect(region.acceptCivicOrder(town.siteId, commission), isTrue);
+    region.activeCivicOrder(town.siteId)!.delivered = 2;
+    await render();
+    expect(find.byType(Badge), findsOneWidget);
+    expect(find.text('2'), findsOneWidget);
+
+    report.claimedAt = 0;
+    await render();
+    expect(find.text('2'), findsNothing);
+    expect(find.text('1'), findsOneWidget);
+    second.claimedAt = 0;
+    await render();
+    expect(find.byType(Badge), findsNothing);
+    await tester.tap(inbox);
+    await tester.pumpAndSettle();
+    expect(
+      find.text('2 of ${commission.quantity} $good delivered.'),
+      findsOneWidget,
+    );
+    await tester.tap(commissions);
+    await tester.pumpAndSettle();
+    expect(openedCommission, isTrue);
+  });
+
   test('resident news records actual outcomes and round-trips apart from simulation', () {
     final region = SettlementRegion.fromColony(village());
     final control = SettlementRegion.decode(region.encode());

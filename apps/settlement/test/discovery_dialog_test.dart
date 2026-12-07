@@ -82,11 +82,11 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       final region = discoveryRegion();
-      expect(RegionalLetter.commissions.pendingCount(region), isNull);
+      expect(RegionalLetter.commissions.notice(region), isNull);
       region.active.stage = DevelopmentStage.town;
       final offers = region.civicOffers(region.activeId);
       expect(offers, isNotEmpty);
-      expect(RegionalLetter.commissions.pendingCount(region), 1);
+      expect(RegionalLetter.commissions.notice(region)?.pending, 1);
       await tester.pumpWidget(
         MaterialApp(
           home: Builder(
@@ -121,7 +121,7 @@ void main() {
       await tester.tap(accept);
       await tester.pumpAndSettle();
       expect(region.activeCivicOrder(region.activeId)?.mandate, offers.first);
-      expect(RegionalLetter.commissions.pendingCount(region), 0);
+      expect(RegionalLetter.commissions.notice(region)?.pending, 0);
       expect(find.text('Trade commissions'), findsNothing);
 
       region.activeCivicOrder(region.activeId)!.delivered = 1;
@@ -154,7 +154,7 @@ void main() {
       await tester.tap(withdraw);
       await tester.pumpAndSettle();
       expect(region.activeCivicOrder(region.activeId), isNull);
-      expect(RegionalLetter.commissions.pendingCount(region), 1);
+      expect(RegionalLetter.commissions.notice(region)?.pending, 1);
       expect(find.text('Trade commissions'), findsNothing);
     },
   );

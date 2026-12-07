@@ -126,6 +126,17 @@ class FrontierFind {
         FrontierKind.village => 'Wayside village',
       };
 
+  String get surveySummary => switch (kind) {
+    FrontierKind.ruins => 'Study the old stonework or salvage loose stone.',
+    FrontierKind.treasure =>
+      'Open the cache for coins or bring provisions home.',
+    FrontierKind.village when localVillage?.managed == false =>
+      'Meet the residents or take charge of future building.',
+    FrontierKind.village when localVillage != null =>
+      'Meet the residents of a nearby village.',
+    FrontierKind.village => 'Follow the report to reveal a nearby village.',
+  };
+
   Map<String, Object?> toJson() => {
     'site': site,
     'parcel': parcel,

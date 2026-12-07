@@ -10,27 +10,50 @@ import 'technology.dart';
 import 'rules.dart';
 
 enum RegionalLetter {
-  commissions('Trade commissions', 'civic-commissions'),
-  posts('Trading-post offers', 'civic-posts'),
-  petitions('Local petitions', 'civic-petitions');
+  commissions(
+    'Trade commissions',
+    'civic-commissions',
+    'signet-merchant-ledger',
+  ),
+  posts('Trading-post offers', 'civic-posts', 'signet-ferry-writ'),
+  petitions('Local petitions', 'civic-petitions', 'round3-written-scroll');
 
-  const RegionalLetter(this.label, this.action);
-  final String label, action;
+  const RegionalLetter(this.label, this.action, this.sprite);
+  final String label, action, sprite;
 
-  // null hides the entry; zero keeps it available without a notification.
-  int? pendingCount(SettlementRegion region) {
+  // null hides the notice; a zero count keeps it available without a badge.
+  ({int pending, String? summary})? notice(SettlementRegion region) {
     switch (this) {
       case commissions:
-        if (region.activeCivicOrder(region.activeId) != null) return 0;
-        return region.civicOffers(region.activeId).isEmpty ? null : 1;
+        if (region.activeCivicOrder(region.activeId) case final order?) {
+          final mandate = order.mandate;
+          final sea = mandate == CivicMandate.harbour ? ' by sea' : '';
+          return (
+            pending: 0,
+            summary:
+                '${order.delivered} of ${mandate.quantity} ${mandate.good.label.toLowerCase()} delivered$sea.',
+          );
+        }
+        final requests = [
+          for (final mandate in region.civicOffers(region.activeId))
+            '${mandate.quantity} ${mandate.good.label.toLowerCase()}${mandate == CivicMandate.harbour ? ' by sea' : ''}',
+        ];
+        if (requests.isEmpty) return null;
+        final alternatives = requests.length == 1
+            ? requests.single
+            : '${requests.take(requests.length - 1).join(', ')} or ${requests.last}';
+        return (pending: 1, summary: 'Export $alternatives.');
       case posts:
         final count = region.tradePostSites.take(_postOfferLimit).length;
-        return count == 0 ? null : count;
+        return count == 0 ? null : (pending: count, summary: null);
       case petitions:
         if (!region.freeBuild && !_petitionPlans.any(region.hasTechnology)) {
           return null;
         }
-        return region.guildSuccessionDue(region.active) ? 1 : 0;
+        return (
+          pending: region.guildSuccessionDue(region.active) ? 1 : 0,
+          summary: null,
+        );
     }
   }
 

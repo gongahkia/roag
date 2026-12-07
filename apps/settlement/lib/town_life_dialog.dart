@@ -14,6 +14,7 @@ import 'residents.dart';
 import 'region.dart';
 import 'rules.dart';
 import 'special_event.dart';
+import 'town_noticeboard.dart';
 
 class TownLifeDialog extends StatefulWidget {
   const TownLifeDialog({super.key, required this.region, this.atlas});
@@ -301,7 +302,11 @@ class TownChroniclePanel extends StatefulWidget {
   final FocusNode searchFocus;
   final Widget header;
   final VoidCallback? landOffer;
-  final Map<String, ({VoidCallback open, int pending})> letters;
+  final Map<
+    String,
+    ({VoidCallback open, int pending, String sprite, String? summary})
+  >
+  letters;
   final List<FrontierFind> frontierChoices;
   final ValueChanged<FrontierFind>? readFrontier;
 
@@ -369,34 +374,44 @@ class _TownChroniclePanelState extends State<TownChroniclePanel> {
           }).toList();
   }
 
+  Future<void> openNoticeboard(List<TownNotice> notices) async {
+    final selected = await showDialog<TownNotice>(
+      context: context,
+      builder: (_) => TownNoticeboard(widget.town.name, notices),
+    );
+    if (mounted) selected?.open();
+  }
+
   @override
   Widget build(BuildContext context) {
     final colony = widget.town.colony;
-    final inbox =
-        <({String label, IconData icon, int pending, VoidCallback open})>[
-          if (widget.landOffer case final open?)
-            (
-              label: widget.region.landOfferReminder,
-              icon: Icons.mail_outline,
-              pending: 1,
-              open: open,
-            ),
-          for (final letter in widget.letters.entries)
-            (
-              label: letter.key,
-              icon: Icons.mail_outline,
-              pending: letter.value.pending,
-              open: letter.value.open,
-            ),
-          if (widget.readFrontier case final read?)
-            for (final find in widget.frontierChoices)
-              (
-                label: 'Surveyor’s report · ${find.label}',
-                icon: Icons.explore_outlined,
-                pending: 1,
-                open: () => read(find),
-              ),
-        ];
+    final inbox = <TownNotice>[
+      if (widget.landOffer case final open?)
+        TownNotice(
+          title: widget.region.landOfferReminder,
+          sprite: 'round3-scroll',
+          pending: 1,
+          open: open,
+        ),
+      for (final letter in widget.letters.entries)
+        TownNotice(
+          title: letter.key,
+          sprite: letter.value.sprite,
+          detail: letter.value.summary,
+          pending: letter.value.pending,
+          open: letter.value.open,
+        ),
+      if (widget.readFrontier case final read?)
+        for (final find in widget.frontierChoices)
+          TownNotice(
+            title: find.label,
+            category: 'Surveyor’s report',
+            detail: find.surveySummary,
+            sprite: find.sprite,
+            pending: 1,
+            open: () => read(find),
+          ),
+    ];
     final pending = inbox.fold(0, (count, entry) => count + entry.pending);
     return Column(
       children: [
@@ -407,65 +422,39 @@ class _TownChroniclePanelState extends State<TownChroniclePanel> {
             children: [
               const Text('Town chronicle', style: TextStyle(fontSize: 13)),
               const SizedBox(height: 6),
-              Text(
-                'Day ${colony.day} · ${colony.phase}',
-                style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xffe8d096),
-                ),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      'Day ${colony.day} · ${colony.phase}',
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xffe8d096),
+                      ),
+                    ),
+                  ),
+                  if (inbox.isNotEmpty)
+                    Flexible(
+                      child: TextButton(
+                        style: TextButton.styleFrom(
+                          minimumSize: const Size(0, 30),
+                          padding: const EdgeInsets.symmetric(horizontal: 3),
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        ),
+                        onPressed: () => openNoticeboard([
+                          ...inbox.where((notice) => notice.pending > 0),
+                          ...inbox.where((notice) => notice.pending == 0),
+                        ]),
+                        child: _InboxLabel(pending),
+                      ),
+                    ),
+                ],
               ),
               Text(
                 '${colony.season.label} · ${colony.weather.label}',
                 style: const TextStyle(fontSize: 10, color: Color(0xffb8b894)),
               ),
-              if (inbox.isNotEmpty)
-                PopupMenuButton<VoidCallback>(
-                  tooltip: '',
-                  position: PopupMenuPosition.under,
-                  constraints: const BoxConstraints(maxWidth: 320),
-                  onSelected: (open) => open(),
-                  itemBuilder: (_) => [
-                    for (final entry in [
-                      ...inbox.where((entry) => entry.pending > 0),
-                      ...inbox.where((entry) => entry.pending == 0),
-                    ])
-                      PopupMenuItem(
-                        value: entry.open,
-                        child: _ChronicleActionLabel(
-                          entry.label,
-                          entry.pending,
-                          icon: entry.icon,
-                        ),
-                      ),
-                  ],
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 10,
-                      horizontal: 8,
-                    ),
-                    child: DefaultTextStyle.merge(
-                      style: const TextStyle(color: Color(0xffe8d096)),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: _ChronicleActionLabel(
-                              'Town inbox',
-                              pending,
-                              icon: Icons.inbox_outlined,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          const Icon(
-                            Icons.expand_more,
-                            size: 16,
-                            color: Color(0xffa4b39d),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
               TextField(
                 focusNode: widget.searchFocus,
                 style: const TextStyle(fontSize: 11),
@@ -545,36 +534,38 @@ enum NewsTone {
 
 typedef ChronicleNews = ({double at, String text, NewsTone tone});
 
-class _ChronicleActionLabel extends StatelessWidget {
-  const _ChronicleActionLabel(this.label, this.pending, {required this.icon});
+class _InboxLabel extends StatelessWidget {
+  const _InboxLabel(this.pending);
 
-  final String label;
   final int pending;
-  final IconData icon;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    hint: pending > 0 ? '$pending pending' : null,
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 15, color: const Color(0xffe8d096)),
-        const SizedBox(width: 7),
-        Flexible(child: Text(label)),
-        if (pending > 0) ...[
-          const SizedBox(width: 7),
-          ExcludeSemantics(
-            child: Badge.count(
-              count: pending,
-              backgroundColor: const Color(0xffaa4738),
-              textColor: const Color(0xfffff1df),
-              textStyle: const TextStyle(fontSize: 10),
-            ),
+  Widget build(BuildContext context) {
+    return Semantics(
+      hint: pending > 0 ? '$pending pending' : null,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.inbox_outlined, size: 14),
+          const SizedBox(width: 5),
+          const Flexible(
+            child: Text('Town inbox', style: TextStyle(fontSize: 11)),
           ),
+          if (pending > 0) ...[
+            const SizedBox(width: 7),
+            ExcludeSemantics(
+              child: Badge.count(
+                count: pending,
+                backgroundColor: const Color(0xffaa4738),
+                textColor: const Color(0xfffff1df),
+                textStyle: const TextStyle(fontSize: 10),
+              ),
+            ),
+          ],
         ],
-      ],
-    ),
-  );
+      ),
+    );
+  }
 }
 
 class _ChronicleRow extends StatelessWidget {

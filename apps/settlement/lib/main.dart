@@ -2278,10 +2278,12 @@ class _LandscapePageState extends State<LandscapePage> {
               landOffer: region.hasLandOffer ? () => menu('land-offer') : null,
               letters: {
                 for (final letter in RegionalLetter.values)
-                  if (letter.pendingCount(region) case final count?)
+                  if (letter.notice(region) case final notice?)
                     letter.label: (
                       open: () => menu(letter.action),
-                      pending: count,
+                      pending: notice.pending,
+                      sprite: letter.sprite,
+                      summary: notice.summary,
                     ),
               },
               frontierChoices: frontierChoices,
