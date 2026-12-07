@@ -1,4 +1,5 @@
 import 'model.dart';
+import 'field_journal.dart';
 import 'craft_commissions.dart';
 import 'frontier_life_art.dart';
 import 'district_art.dart';
@@ -148,6 +149,62 @@ abstract final class RoomArt {
       FurnishingKind('craft-${design.id}', design.label, [
         (design.sprite, const Cell(0, 0)),
       ], workshop: design.workshop),
+    FurnishingKind('research-serving-board', 'Kitchen serving board', [
+      (FrontierLifeArt.dining[3], const Cell(0, 0)),
+      (FrontierLifeArt.dining[6], const Cell(1, 0)),
+    ]),
+    FurnishingKind('research-inn-setting', 'Inn table setting', [
+      (FrontierLifeArt.dining[2], const Cell(0, 0)),
+      (FrontierLifeArt.dining[5], const Cell(1, 0)),
+      (FrontierLifeArt.dining[7], const Cell(2, 0)),
+    ]),
+    FurnishingKind(
+      'research-festival-display',
+      'Festival hospitality display',
+      [
+        (FrontierLifeArt.dining[1], const Cell(0, 0)),
+        (FrontierLifeArt.dining[9], const Cell(1, 0)),
+        (FrontierLifeArt.fixtures[1], const Cell(2, 0)),
+      ],
+    ),
+    FurnishingKind('research-grove-screen', 'Twin vine trellis', [
+      for (final entry in FrontierLifeArt.vines.entries) ...[
+        (entry.value, entry.key),
+        (entry.value, Cell(entry.key.x + 2, entry.key.y)),
+      ],
+    ]),
+    FurnishingKind('research-waystation-board', 'Harbour wayfinding board', [
+      (FrontierLifeArt.signs[0], const Cell(0, 0)),
+      (FrontierLifeArt.signs[1], const Cell(1, 0)),
+    ]),
+    FurnishingKind('research-metals-display', 'Jeweller’s assay display', [
+      (CraftArt.crop(23, 5), const Cell(0, 0)),
+      (CraftArt.crop(43, 2), const Cell(1, 0)),
+      (CraftArt.crop(43, 11), const Cell(2, 0)),
+    ], workshop: Place.jeweller),
+    FurnishingKind('research-dyers-bench', 'Dyer’s swatch display', [
+      (CraftArt.crop(23, 3), const Cell(0, 0)),
+      (CraftArt.crop(23, 4), const Cell(1, 0)),
+      (CraftArt.crop(23, 7), const Cell(2, 0)),
+    ], workshop: Place.tailor),
+    FurnishingKind('research-archive-table', 'Archive cataloguing table', [
+      (crop(35, 3), const Cell(0, 1)),
+      (crop(35, 4), const Cell(1, 1)),
+      (crop(35, 7), const Cell(2, 1)),
+      (FrontierLifeArt.dining[0], const Cell(0, 0)),
+      (FrontierLifeArt.dining[8], const Cell(2, 0)),
+    ]),
+    FurnishingKind('research-column-pair', 'Paired fluted columns', [
+      for (final entry in FrontierLifeArt.landmark(1).entries) ...[
+        (entry.value, entry.key),
+        (entry.value, Cell(entry.key.x + 2, entry.key.y)),
+      ],
+    ]),
+    FurnishingKind('research-field-table', 'Surveyor’s field table', [
+      ('court-table', const Cell(0, 0)),
+      (JourneyArt.crop(24, 31), const Cell(1, 0)),
+      (JourneyArt.crop(37, 1), const Cell(0, 1)),
+    ]),
   ];
   static final byId = {for (final k in kinds) k.id: k};
   static final sprites = {
@@ -225,6 +282,8 @@ class RoomFurnishings {
   final Map<String, RoomLayout> layouts = {};
   final List<Map<String, RoomLayout>> undoStack = [], redoStack = [];
   List<Cell> Function(String)? defaultCells;
+  bool Function(String)? available;
+  bool canCommission(String kind) => available?.call(kind) ?? true;
   void Function()? onChanged;
   final Map<Place, FurnishingOrder?> _pendingByWorkshop = {};
   FurnishingOrder? get pending => orders.where((o) => !o.complete).firstOrNull;
@@ -266,6 +325,7 @@ class RoomFurnishings {
   bool commission(Landscape w, String owner, String kind) {
     if (!RoomArt.editable(w, owner) ||
         !RoomArt.byId.containsKey(kind) ||
+        !canCommission(kind) ||
         orders.length >= 20000 ||
         orders.where((o) => !o.complete).length >= 64) {
       return false;

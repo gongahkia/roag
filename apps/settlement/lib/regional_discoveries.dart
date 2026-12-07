@@ -2,29 +2,82 @@ part of 'region.dart';
 
 extension SeasonalDiscoveries on SettlementRegion {
   bool toolAvailable(Tool tool) {
+    if (researchOnlyConstruction) {
+      final node = constructionResearch(tool);
+      return node != null && hasTechnology(node);
+    }
     if (freeBuild) return true;
+    if (usesKnowledge) {
+      if (ConstructionProgression.foundation.contains(tool)) return true;
+      if (!usesPaidTechnology &&
+          ConstructionProgression.villageTrades.contains(tool) &&
+          capital.stage.index >= DevelopmentStage.village.index) {
+        return true;
+      }
+      if (capital.colony.world.generation?.preset ==
+              EnvironmentPreset.caverns &&
+          ConstructionProgression.cavernFoundation.contains(tool)) {
+        return true;
+      }
+    }
+    if (tool == Tool.lumberCamp &&
+        charterDistricts.keys.any(
+          (id) =>
+              (patronBonds[id] == PatronBond.sponsor ||
+                  patronBonds[id] == PatronBond.rival) &&
+              RegionalPatron.kindFor(districtParcel(id)!.biome) ==
+                  CharterKind.woods,
+        )) {
+      return true;
+    }
+    final technology = Technology.byTool[tool];
+    if (technology != null && hasTechnology(technology)) return true;
     if ([Tool.mineTrack, Tool.mineDepot].contains(tool)) {
       return toolAvailable(Tool.mineralWorks);
     }
     final direct = ConstructionProgression.direct[tool];
     if (direct != null) return discoveries.contains(direct);
+    if (technology != null && usesPaidTechnology) return false;
     if (constructionVersion == 0 || progression != ProgressionMode.discovery) {
       return true;
     }
-    return ConstructionProgression.starter.contains(tool) ||
+    return !usesKnowledge && ConstructionProgression.starter.contains(tool) ||
         (ConstructionProgression.sources[tool]?.any(discoveries.contains) ??
             false);
   }
 
   List<Tool> constructionUnlocks(Discovery discovery) =>
-      constructionVersion == 0
+      researchOnlyConstruction
+      ? const []
+      : constructionVersion == 0
       ? [if (discovery.tool != null) discovery.tool!]
       : ConstructionProgression.unlocks(discovery)
-            .where((tool) => !toolAvailable(tool))
+            .where(
+              (tool) =>
+                  !toolAvailable(tool) &&
+                  (!usesPaidTechnology ||
+                      !Technology.byTool.containsKey(tool) ||
+                      ConstructionProgression.direct.containsKey(tool) ||
+                      tool == Tool.mineTrack ||
+                      tool == Tool.mineDepot),
+            )
             .toList();
 
   bool eligibleDiscovery(Discovery d, {bool existingOffer = false}) {
     if (discoveries.contains(d)) return false;
+    final research = d.tool == null ? null : constructionResearch(d.tool!);
+    if (researchOnlyConstruction &&
+        !existingOffer &&
+        research != null &&
+        hasTechnology(research)) {
+      return false;
+    }
+    if (!existingOffer &&
+        usesKnowledge &&
+        capital.stage.index < DevelopmentStage.town.index &&
+        ConstructionProgression.townStudies.contains(d)) {
+      return false;
+    }
     if (d.environment?.newFrontier == true && contentVersion == 0) return false;
     if (!existingOffer && !freeBuild && d.environment != null) {
       final id = NewFrontierContent.environmentSite(d.environment!);
@@ -68,11 +121,21 @@ extension SeasonalDiscoveries on SettlementRegion {
     }
     String? milestone;
     if (!discoveryMilestones.contains('first')) {
-      if (clock + 1e-9 >= nextDiscoveryAt ||
-          earlyDiscovery &&
-              capital.stage.index >= DevelopmentStage.village.index) {
+      if (usesKnowledge
+          ? capital.stage.index >= DevelopmentStage.village.index
+          : clock + 1e-9 >= nextDiscoveryAt ||
+                earlyDiscovery &&
+                    capital.stage.index >= DevelopmentStage.village.index) {
         milestone = 'first';
       }
+    } else if (usesKnowledge &&
+        !discoveryMilestones.contains('town-council') &&
+        capital.stage.index >= DevelopmentStage.town.index) {
+      milestone = 'town-council';
+    } else if (usesKnowledge &&
+        !discoveryMilestones.contains('first-charter') &&
+        charterDistricts.isNotEmpty) {
+      milestone = 'first-charter';
     } else if (!discoveryMilestones.contains('second-town') &&
         towns.length >= 2) {
       milestone = 'second-town';
@@ -120,7 +183,7 @@ extension SeasonalDiscoveries on SettlementRegion {
     remember(
       'discovery-chosen',
       activeId,
-      '${choice.label}: ${choice.description}',
+      '${choice.label}: ${discoveryDescription(choice)}',
     );
     return true;
   }
@@ -218,7 +281,7 @@ extension SeasonalDiscoveries on SettlementRegion {
     for (final m in raw['milestones']) {
       if (m is! String ||
           !RegExp(
-            r'^(first|second-town|trade-network|season-[1-9][0-9]?|fixture-[1-9][0-9]?)$',
+            r'^(first|town-council|first-charter|second-town|trade-network|season-[1-9][0-9]?|fixture-[1-9][0-9]?)$',
           ).hasMatch(m) ||
           !discoveryMilestones.add(m)) {
         bad();
@@ -290,8 +353,11 @@ extension NewFrontierContent on SettlementRegion {
   void _seedNativeCommunity(RegionalTown town) {
     final w = town.colony.world, p = w.generation?.preset;
     if (p == null || !p.newFrontier) return;
-    final village = FrontierGeneration.create(w.generation!.seedText, p).$2
-      ..nextGrowthAt = clock + Rules.day;
+    final village = FrontierGeneration.create(
+      w.generation!.seedText,
+      p,
+      variedNames: variedNames,
+    ).$2..nextGrowthAt = clock + Rules.day;
     if (!w.villageRoots.contains(village.root) ||
         village.homes.any((id) => !w.cottages.containsKey(id))) {
       throw StateError('Native community does not match generated terrain.');

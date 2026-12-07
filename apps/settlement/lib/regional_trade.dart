@@ -227,14 +227,21 @@ extension RegionalCommerce on SettlementRegion {
         c.world.at(approach).road == RoadKind.causeway;
   }
 
-  String? connectionReason(RegionalConnection edge) {
-    if (!discovered.contains(edge.a) || !discovered.contains(edge.b)) {
+  String? connectionReason(RegionalConnection edge, {bool charting = false}) {
+    if (!charting &&
+        (!discovered.contains(edge.a) || !discovered.contains(edge.b))) {
       return null;
     }
     if (edge.terrain == 'sea') {
       for (final site in [edge.a, edge.b]) {
         final town = towns[site];
         if (town != null && harbour(town) == null) {
+          final incident = town.colony.incident;
+          if (incident != null &&
+              incident.kind.maritimeDisruption &&
+              incident.state == 'disrupted') {
+            return '${incident.title} interrupted sailings at ${town.name}.';
+          }
           return '${town.name} needs a connected Cargo Wharf with an open-sea approach.';
         }
       }
@@ -262,12 +269,13 @@ extension RegionalCommerce on SettlementRegion {
           incident.state == 'warning') {
         continue;
       }
-      if (incident.kind == IncidentKind.raiders &&
-          incident.state == 'grazing') {
+      if (incident.kind.isRaid &&
+          incident.state == 'grazing' &&
+          !(edge.terrain == 'pass' && hasPatronEscort(edge))) {
         return 'Brigands interrupt ${town.name}’s Market approach. A trained Watchpost guard must reach them, or wait for retreat.';
       }
-      if (incident.kind == IncidentKind.flood && market(town) == null) {
-        return 'Storm surge cut ${town.name}’s Market connection. Restore Stone/bridge approaches or wait for recession.';
+      if (incident.kind.waterFlood && market(town) == null) {
+        return '${incident.title} cut ${town.name}’s Market connection. Restore Stone/bridge approaches or wait for recession.';
       }
       if (town.colony.contextualRoadIncident(incident.kind) &&
           town.colony.world.closures.isNotEmpty &&
@@ -285,7 +293,24 @@ extension RegionalCommerce on SettlementRegion {
 
   double edgeWeather(RegionalConnection edge) =>
       math.max(weatherAt(edge.a).travel, weatherAt(edge.b).travel) *
-      (discoveries.contains(Discovery.routes) ? .8 : 1);
+      (discoveries.contains(Discovery.routes) ? .8 : 1) *
+      (_technologies.contains(Technology.roads) ? .9 : 1) *
+      (switch (edge.terrain) {
+        'sea' || 'crossing' when hasTechnology(Technology.harbourOffice) => .85,
+        'pass' when hasTechnology(Technology.frontierLifelines) => .85,
+        _ => 1,
+      }) *
+      patronTravel(edge) *
+      _civicTravel(edge) *
+      (hasTechnology(Technology.regionalCartography) &&
+              (edge.terrain == 'pass' || edge.terrain == 'shaft')
+          ? .9
+          : 1) *
+      (edge.terrain == 'sea' &&
+              (towns[edge.a]?.signet == Technology.pilotTally ||
+                  towns[edge.b]?.signet == Technology.pilotTally)
+          ? .85
+          : 1);
   double? journey(String a, String b) {
     final route = freightPath(a, b);
     if (route == null) return null;
@@ -295,7 +320,7 @@ extension RegionalCommerce on SettlementRegion {
     });
   }
 
-  String? connectionIssue(String a, String b) {
+  String? connectionIssue(String a, String b, {bool checkPrice = true}) {
     if (a == b || !towns.containsKey(a) || !towns.containsKey(b)) {
       return 'Choose two different founded settlements.';
     }
@@ -303,20 +328,23 @@ extension RegionalCommerce on SettlementRegion {
       return 'Discover a land route or a direct sea lane between these towns.';
     }
     final pair = [a, b]..sort();
+    if (tradeRoutes.length >= 128) {
+      return 'The region’s trade register is full.';
+    }
     if (tradeRoutes.containsKey('trade-${pair[0]}-${pair[1]}')) {
       return 'This trading relationship already exists.';
     }
-    if (!freeBuild && capital.colony.session.money < 3000) {
+    if (checkPrice && !freeBuild && capital.colony.session.money < 3000) {
       return 'Establishing a relationship costs 3 coins from the founding treasury.';
     }
     return null;
   }
 
-  bool connectTrade(String a, String b) {
-    if (connectionIssue(a, b) != null) return false;
+  bool connectTrade(String a, String b, {bool sponsored = false}) {
+    if (connectionIssue(a, b, checkPrice: !sponsored) != null) return false;
     final pair = [a, b]..sort(),
         id = 'trade-${pair[0]}-${pair[1]}',
-        paid = freeBuild ? 0 : 3000;
+        paid = freeBuild || sponsored ? 0 : 3000;
     capital.colony.session.money -= paid;
     tradeRoutes[id] = RegionalTradeRoute(
       id,
@@ -328,7 +356,9 @@ extension RegionalCommerce on SettlementRegion {
     remember(
       'trade-route',
       a,
-      'Automatic trade established with ${towns[b]!.name}.',
+      sponsored
+          ? 'Caravans began trading between ${towns[a]!.name} and ${towns[b]!.name}.'
+          : 'Automatic trade established with ${towns[b]!.name}.',
     );
     return true;
   }
@@ -398,8 +428,18 @@ extension RegionalCommerce on SettlementRegion {
     if (journey(route.a, route.b) == null) return;
     final maritime = seaLane(route.a, route.b) != null;
     final directions = [(route.a, route.b), (route.b, route.a)];
-    for (var offset = 0; offset < 6; offset++) {
-      final slot = (route.cursor + offset) % 6;
+    final priorities = <int>[
+      for (final (side, pair) in directions.indexed)
+        if (activeCivicOrder(pair.$1) case final order?
+            when order.mandate != CivicMandate.harbour || maritime)
+          side * TradeGood.values.length + order.mandate.good.index,
+    ];
+    for (final slot in [
+      ...priorities,
+      for (var offset = 0; offset < 6; offset++)
+        if (!priorities.contains((route.cursor + offset) % 6))
+          (route.cursor + offset) % 6,
+    ]) {
       final (from, to) = directions[slot ~/ 3];
       final good = TradeGood.values[slot % 3];
       final source = towns[from]!, destination = towns[to]!;
@@ -502,6 +542,7 @@ extension RegionalCommerce on SettlementRegion {
       route.value += s.price;
       s.state = ShipmentState.delivered;
       s.finished = clock;
+      _creditCivicOrder(s);
       for (final town in [source, destination]) {
         town.journal.record(
           FieldReport(
@@ -515,6 +556,25 @@ extension RegionalCommerce on SettlementRegion {
             List.unmodifiable(s.path),
           ),
         );
+      }
+      if (s.maritime) {
+        if (source.colony.world.places[s.originMarket] case final harbour?) {
+          recordExpedition(
+            source,
+            harbour,
+            ExpeditionTerrain.coast,
+            guaranteed: true,
+          );
+        }
+        if (destination.colony.world.places[s.destinationMarket]
+            case final harbour?) {
+          recordExpedition(
+            destination,
+            harbour,
+            ExpeditionTerrain.coast,
+            guaranteed: true,
+          );
+        }
       }
       s.reason =
           'Delivered at the staffed ${s.maritime ? 'Cargo Wharf' : 'Market'}';
@@ -542,9 +602,9 @@ extension RegionalCommerce on SettlementRegion {
           : 'Travelling between settlements';
       _routeFromNode(s);
     } else if (!exporting && s.state == ShipmentState.unloading && !served) {
+      s.node = s.target;
       s.returning = true;
       s.state = ShipmentState.transit;
-      s.node = s.destination;
       s.path = [];
       s.leg = 0;
       s.progress = 0;
@@ -595,7 +655,11 @@ extension RegionalCommerce on SettlementRegion {
     s.reason = reason;
     if (s.blockedSince < 0) s.blockedSince = clock;
     if (clock - s.blockedSince >=
-            (projects.contains('resilient') ? 240 : 180) &&
+            (projects.contains('resilient') ||
+                    hasCharterRefuge(s.origin) ||
+                    hasCharterRefuge(s.destination)
+                ? 240
+                : 180) &&
         (towns[s.origin]!.colony.incidentMode == IncidentMode.standard ||
             towns[s.destination]!.colony.incidentMode ==
                 IncidentMode.standard)) {
@@ -686,19 +750,28 @@ extension RegionalCommerce on SettlementRegion {
       return;
     }
     var edge = geography.connections.firstWhere((e) => e.id == s.path[s.leg]);
-    if (closed.contains(edge.id)) {
+    if (closed.contains(edge.id) && !_galePilot(edge, s)) {
       if (s.progress <= 1e-9) {
         _routeFromNode(s);
         if (s.path.isNotEmpty) {
           edge = geography.connections.firstWhere((e) => e.id == s.path[s.leg]);
         }
       }
-      if (closed.contains(edge.id)) {
-        _blocked(
-          s,
-          connectionReason(edge) ??
-              'Waiting for the regional connection to reopen',
-        );
+      if (closed.contains(edge.id) && !_galePilot(edge, s)) {
+        final reason =
+            connectionReason(edge) ??
+            'Waiting for the regional connection to reopen';
+        if (politicsVersion > 0 &&
+            s.blockedSince < 0 &&
+            edge.terrain == 'pass' &&
+            reason.startsWith('Brigands')) {
+          remember(
+            'merchant-warning',
+            s.destination,
+            'A merchant sent word from the mountain pass. “Bandits on the road. We’ve pulled the wagons back and will wait until it’s safe.”',
+          );
+        }
+        _blocked(s, reason);
         return;
       }
     }
@@ -708,7 +781,10 @@ extension RegionalCommerce on SettlementRegion {
         : s.maritime
         ? 'Sailing between harbours'
         : 'Travelling through ${edge.terrain}';
-    s.progress += dt / edgeWeather(edge);
+    final guided =
+        s.maritime &&
+        (pilotReady(towns[s.origin]!) || pilotReady(towns[s.destination]!));
+    s.progress += dt / (edgeWeather(edge) * (guided ? .85 : 1));
     if (s.progress >= edge.seconds - 1e-9) {
       s.node = edge.other(s.node);
       s.progress = 0;
@@ -740,7 +816,8 @@ extension RegionalCommerce on SettlementRegion {
       nextTradeAt = clock + 10;
       for (final r in tradeRoutes.values) {
         if (clock + 1e-9 < r.nextAt) continue;
-        r.nextAt = clock + 20;
+        r.nextAt =
+            clock + (hasTechnology(Technology.exchangeLicences) ? 10 : 20);
         _dispatch(r);
       }
       final terminal = shipments.values

@@ -99,6 +99,27 @@ class InteriorTarget {
     return null;
   }
 
+  static InteriorTarget? forResident(Colony colony, Resident person) {
+    final ferry = person.ferryRide;
+    if (ferry != null && colony.ferryById(ferry) != null) {
+      return InteriorTarget(InteriorKind.ferryDeck, ferry);
+    }
+    final home = InteriorTarget(InteriorKind.house, person.homeId);
+    if (home.occupied(colony)) return home;
+    final workplace = switch (person.activity) {
+      Activity.working => person.workId,
+      Activity.socialising || Activity.gathering => person.destination,
+      _ => null,
+    };
+    if (workplace != null &&
+        buildings.contains(colony.kind(workplace)) &&
+        colony.placeAccess(workplace) == person.cell &&
+        !person.moving) {
+      return InteriorTarget(InteriorKind.building, workplace);
+    }
+    return null;
+  }
+
   Resident? occupant(Colony colony) =>
       kind == InteriorKind.house ? colony.people[id] : null;
   List<Resident> attendees(Colony colony) {

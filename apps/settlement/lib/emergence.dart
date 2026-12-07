@@ -181,7 +181,7 @@ extension Emergence on Colony {
   }
 
   bool flooded(String? id) =>
-      incident?.kind == IncidentKind.flood &&
+      (incident?.kind.waterFlood ?? false) &&
       incident!.state != 'warning' &&
       incident!.flood.contains(buildingCell(id));
 
@@ -256,6 +256,7 @@ extension Emergence on Colony {
     IncidentKind.coldSnap ||
     IncidentKind.caveObstruction ||
     IncidentKind.caveBats => _contextTargets(kind),
+    _ => _regionalIncidentTargets(kind),
   };
 
   bool get farSideWorking => people.values.any(
@@ -269,10 +270,14 @@ extension Emergence on Colony {
 
   void _prepareEncounter(Incident e) {
     if (contextualRoadIncident(e.kind)) {
-      final center = buildingCell(e.target)!;
+      final building = buildingCell(e.target)!;
+      final center =
+          e.kind == IncidentKind.avalanche || e.kind == IncidentKind.rockfall
+          ? _passNear(building, 5, exposedOnly: true) ?? building
+          : building;
       e.floodSource = center;
       e.flood.addAll([center, ...center.neighbours.where(world.contains)]);
-    } else if (e.kind == IncidentKind.flood) {
+    } else if (e.kind.waterFlood) {
       final target = buildingCell(e.target)!;
       final waters =
           world.cells
@@ -297,29 +302,31 @@ extension Emergence on Colony {
         if (d < 3) queue.addAll(c.neighbours.map((n) => (n, d + 1)));
       }
       e.floodSource = start;
-    } else {
+    } else if (!e.kind.localDisruption) {
       final spider =
           e.kind == IncidentKind.caveBats &&
           kind(e.target) == Place.mineralWorks;
       e.animal =
           Resident(
               'animal-${int.parse(e.id.split('-').last)}',
-              world.arrival,
+              e.kind == IncidentKind.mountainBandits
+                  ? _passNear(buildingCell(e.target)!, 7) ?? world.arrival
+                  : world.arrival,
               Activity.emergencyWaiting,
             )
             ..bodyId = e.kind == IncidentKind.groveCat
                 ? 'cat-body-v1'
                 : e.kind == IncidentKind.caveBats
                 ? (spider ? 'cave-spider-body-v1' : 'bat-body-v1')
-                : e.kind == IncidentKind.raiders
+                : e.kind.isRaid
                 ? 'hood-v1'
                 : 'merchant-body-v1'
             ..name = e.kind == IncidentKind.groveCat
                 ? 'Grove cat'
                 : e.kind == IncidentKind.caveBats
                 ? (spider ? 'Cavern spider' : 'Cavern bats')
-                : e.kind == IncidentKind.raiders
-                ? 'Road brigand'
+                : e.kind.isRaid
+                ? e.title
                 : 'Caravan traveller'
             ..trait = Trait.sociable
             ..arrived = true;
@@ -364,8 +371,21 @@ extension Emergence on Colony {
   }
 
   void _encounterTick(Incident e, double dt) {
+    if (e.kind.localDisruption) {
+      _localDisruptionTick(e, dt);
+      return;
+    }
     if (contextualRoadIncident(e.kind)) {
       if (clock < e.activeAt) return;
+      final site = buildingCell(e.target);
+      if (e.kind == IncidentKind.riot &&
+          site != null &&
+          _communityRelief(site) &&
+          _watchNear(site)) {
+        _applyFlood(e, ending: true);
+        _finishIncident('the watch and neighbours reopened the street');
+        return;
+      }
       e.state = 'disrupted';
       _applyFlood(e);
       e.animalProgress = math.min(45, e.animalProgress + dt);
@@ -414,7 +434,7 @@ extension Emergence on Colony {
       if (clock - e.starts > 100 && e.state != 'retreating') _retreatAnimal(e);
       return;
     }
-    if (e.kind == IncidentKind.flood) {
+    if (e.kind.waterFlood) {
       if (clock < e.activeAt) return;
       if (e.state == 'warning') e.state = 'flooding';
       _applyFlood(e);
@@ -440,7 +460,7 @@ extension Emergence on Colony {
       return;
     }
     if (e.animal == null || e.state != 'grazing') {
-      if ((e.kind == IncidentKind.caravan || e.kind == IncidentKind.raiders) &&
+      if ((e.kind == IncidentKind.caravan || e.kind.isRaid) &&
           clock - e.starts > 100 &&
           e.state != 'retreating') {
         _retreatAnimal(e);
@@ -454,7 +474,7 @@ extension Emergence on Colony {
       return;
     }
     dt = math.min(dt, math.max(0, clock - e.grazingAt));
-    if (e.kind == IncidentKind.raiders) {
+    if (e.kind.isRaid) {
       e.animalProgress = math.min(10, e.animalProgress + dt);
       if (e.animalProgress >= 2 && !e.paid) {
         e.paid = true;

@@ -108,10 +108,18 @@ enum Tool {
   barFence,
   boundaryTower,
   frontierGate,
-  wideFrontierGate;
+  wideFrontierGate,
+  fieldClinic,
+  councilHouse,
+  surveyCamp,
+  mountainCut,
+  retainedPass;
 
   String get label => switch (this) {
     mineTrack => 'Mine Track',
+    surveyCamp => 'Survey Camp',
+    mountainCut => 'Mountain Cut',
+    retainedPass => 'Retained Pass',
     cottage => 'Cottage',
     path => 'Path',
     remove => 'Remove',
@@ -121,6 +129,8 @@ enum Tool {
     boundaryTower => 'Boundary Tower',
     frontierGate => 'Frontier Gate',
     wideFrontierGate => 'Wide Frontier Gate',
+    fieldClinic => 'Field Clinic',
+    councilHouse => 'Council House',
     garden => 'Farm',
     green => 'Park',
     workshop => 'Workshop',
@@ -238,8 +248,14 @@ enum Tool {
     causeway,
     lanternRoad,
     mineTrack,
+    mountainCut,
+    retainedPass,
   ].contains(this);
-  RoadKind get roadKind => this == mineTrack
+  RoadKind get roadKind => this == mountainCut
+      ? RoadKind.mountainCut
+      : this == retainedPass
+      ? RoadKind.retainedPass
+      : this == mineTrack
       ? RoadKind.mineTrack
       : this == stoneRoad
       ? RoadKind.stone
@@ -336,9 +352,17 @@ enum Tool {
     jeweller => Place.jeweller,
     foodStall => Place.foodStall,
     festivalGarden => Place.festivalGarden,
+    fieldClinic => Place.fieldClinic,
+    councilHouse => Place.councilHouse,
+    surveyCamp => Place.surveyCamp,
     _ => null,
   };
   String get purpose => switch (this) {
+    surveyCamp => 'One surveyor works near a ridge. A staffed camp lets crews cut and retain mountain roads within eight tiles.',
+    mountainCut => 'Cut a straight road through a ridge up to three rock tiles wide. Start at a connected bank and finish on the opposite side.',
+    retainedPass => 'Line a mountain cut with retaining stone and a snow fence. The protected road stays open during rockfalls and avalanches.',
+    fieldClinic => 'A worker prepares care from Provisions. Reaches sick homes up to eleven tiles away.',
+    councilHouse => 'Six covered gathering spaces. Helps end unrest and shortens mourning in nearby homes.',
     boundaryPanel || stockade || barFence || boundaryTower => 'Native boundary piece · build adjoining roads or a connected boundary chain. Blocks its own ground cell; no shelter or defence bonus.',
     frontierGate => 'Gate beside an ordinary road on its right · inspect to open/close · closure requires safe return access · 4 coins.',
     wideFrontierGate => 'Two native gate halves: one pier cell and its road cell on the right · inspect to open/close · 6 coins.',
@@ -458,7 +482,18 @@ enum Tool {
   };
 }
 
-enum RoadKind { dirt, stone, gardenPath, causeway, lantern, mineTrack }
+enum RoadKind {
+  dirt,
+  stone,
+  gardenPath,
+  causeway,
+  lantern,
+  mineTrack,
+  mountainCut,
+  retainedPass;
+
+  bool get mountainPass => this == mountainCut || this == retainedPass;
+}
 
 enum Place {
   garden,
@@ -544,7 +579,10 @@ enum Place {
   barFence,
   boundaryTower,
   frontierGate,
-  wideFrontierGate;
+  wideFrontierGate,
+  fieldClinic,
+  councilHouse,
+  surveyCamp;
 
   String get label => switch (this) {
     boundaryPanel => 'Boundary Panel',
@@ -553,6 +591,9 @@ enum Place {
     boundaryTower => 'Boundary Tower',
     frontierGate => 'Frontier Gate',
     wideFrontierGate => 'Wide Frontier Gate',
+    fieldClinic => 'Field Clinic',
+    councilHouse => 'Council House',
+    surveyCamp => 'Survey Camp',
     garden => 'Farm',
     green => 'Park',
     workshop => 'Workshop',
@@ -666,13 +707,15 @@ enum Place {
     tailor ||
     wardrobe ||
     cistern ||
-    washPlace => 1,
+    washPlace ||
+    fieldClinic ||
+    surveyCamp => 1,
     market || watchpost || inn || cargoWharf => 1,
     firehouse || forge => 2,
     _ => 0,
   };
   int get visitorCapacity => switch (this) {
-    communityKitchen => 4,
+    communityKitchen || fieldClinic => 4,
     bakehouse || foodStall || apothecary || wardrobe || washPlace => 2,
     green || fountainSquare => Rules.greenCapacity,
     hall || musicHall || festivalGarden => 8,
@@ -691,7 +734,7 @@ enum Place {
     potteryStall ||
     leatherStall ||
     toolStall => 2,
-    forum => 6,
+    forum || councilHouse => 6,
     pyramidalHall => 4,
     domedPavilion => 4,
     terracedShrine => 2,
@@ -717,12 +760,12 @@ enum Place {
     garden || mushroomFarm => Rules.workIncomePerSecond,
     bakehouse || communityKitchen => 200,
     foodStall => 150,
-    apothecary => 175,
+    apothecary || fieldClinic => 175,
     alchemist => 300,
     jeweller => 350,
     foragingCamp => 125,
     rangerLodge => 200,
-    mineDepot => 100,
+    mineDepot || surveyCamp => 100,
     tailor => 300,
     wardrobe || washPlace => 150,
     cistern => 100,
@@ -776,11 +819,13 @@ enum Place {
   ].contains(this);
   bool get natureVenue =>
       habitatPlant || this == duckPond || this == wetlandSanctuary;
+  bool get healthService => this == apothecary || this == fieldClinic;
   bool get protective => this == firehouse || this == watchpost;
   bool get coveredLeisure =>
       this == washPlace ||
       this == wardrobe ||
-      this == apothecary ||
+      healthService ||
+      this == councilHouse ||
       this == bakehouse ||
       this == communityKitchen ||
       this == foodStall ||
@@ -896,6 +941,10 @@ class Lot {
   });
 
   String? get buildingId => cottageId ?? placeId;
+  bool get clearable =>
+      terrain == Terrain.forest ||
+      terrain == Terrain.marsh ||
+      scenery == Scenery.oak;
 
   List<Object?> toJson([String? identity]) => [
     'grass$grass',
@@ -1208,7 +1257,8 @@ class Landscape {
     return lot.path &&
         (lot.bridge != null
             ? completeBridgeCells.contains(c)
-            : lot.terrain.roadAllowed);
+            : lot.terrain.roadAllowed ||
+                  lot.terrain == Terrain.rock && lot.road.mountainPass);
   }
 
   bool physicalRoadStep(Cell from, Cell to) =>
@@ -1413,6 +1463,21 @@ class Landscape {
       ..waterOccupied = waterOccupied;
   }
 
+  static const villageRootLimit = 24;
+
+  bool _baseCell(Cell c) =>
+      c.x >= 0 && c.y >= 0 && c.x < baseWidth && c.y < baseHeight;
+
+  int get _villageRootVersion {
+    final native =
+        generation?.preset.newFrontier == true && generation!.version >= 6;
+    final legacyLimit = generation?.preset.newFrontier == true ? 13 : 10;
+    return villageRoots.length > legacyLimit ||
+            !native && villageRoots.any(_baseCell)
+        ? 2
+        : 1;
+  }
+
   Map<String, Object> headerJson() => {
     'schema': 3,
     'nextCottageId': nextCottageId,
@@ -1439,7 +1504,7 @@ class Landscape {
       },
     if (villageRoots.isNotEmpty)
       'villageRoots': {
-        'version': 1,
+        'version': _villageRootVersion,
         'cells': [
           for (final root in villageRoots) [root.x, root.y],
         ],
@@ -1451,6 +1516,7 @@ class Landscape {
     for (final c in cells)
       at(c).toJson(at(c).cottage != null ? cottageKey(c) : null),
   ];
+
   Map<String, Object> terrainPalette() {
     final palette = <List<Object?>>[];
     final indices = Uint8List(lots.length * 2);
@@ -1608,7 +1674,11 @@ class Landscape {
                   (l.terrain != Terrain.water ||
                       !l.path ||
                       l.road != RoadKind.dirt)) ||
-              (l.path && l.bridge == null && !l.terrain.roadAllowed) ||
+              (l.path &&
+                  l.bridge == null &&
+                  (l.road.mountainPass
+                      ? l.terrain != Terrain.rock
+                      : !l.terrain.roadAllowed)) ||
               ((l.cottage != null || l.place != null) &&
                   !l.terrain.buildable) ||
               (l.terrain == Terrain.forest && l.scenery != Scenery.oak) ||
@@ -1616,6 +1686,10 @@ class Landscape {
                   l.scenery != Scenery.none) ||
               (!l.path && row[8] != null))) {
         throw const FormatException('Inconsistent terrain footprint.');
+      }
+      if (l.road.mountainPass &&
+          (!extended || !l.path || l.terrain != Terrain.rock)) {
+        throw const FormatException('Mountain roads need a rock footprint.');
       }
       if (row.length == 9 && !l.path) {
         throw const FormatException('Road kind without a road.');
@@ -1675,10 +1749,14 @@ class Landscape {
     if (d['villageRoots'] != null) {
       final raw = d['villageRoots'];
       if (raw is! Map ||
-          raw['version'] != 1 ||
+          ![1, 2].contains(raw['version']) ||
           raw['cells'] is! List ||
           raw['cells'].length >
-              (generation?.preset.newFrontier == true ? 13 : 10)) {
+              (raw['version'] == 2
+                  ? villageRootLimit
+                  : generation?.preset.newFrontier == true
+                  ? 13
+                  : 10)) {
         throw const FormatException('Invalid village arrival points.');
       }
       for (final value in raw['cells']) {
@@ -1688,14 +1766,15 @@ class Landscape {
           throw const FormatException('Invalid village arrival point.');
         }
         final root = Cell(value[0], value[1]);
-        final native =
-            generation?.preset.newFrontier == true &&
-            generation!.version >= 6 &&
+        final base =
+            (raw['version'] == 2 ||
+                generation?.preset.newFrontier == true &&
+                    generation!.version >= 6) &&
             root.x >= 0 &&
             root.y >= 0 &&
             root.x < layout.$2 &&
             root.y < layout.$3;
-        if ((!native && !layout.$1.any((p) => p.contains(root.x, root.y))) ||
+        if ((!base && !layout.$1.any((p) => p.contains(root.x, root.y))) ||
             villageRoots.contains(root)) {
           throw const FormatException(
             'Village arrival outside purchased land or duplicated.',
@@ -1784,6 +1863,16 @@ Tool? buildingTool(Lot lot) => lot.cottage != null
     ? null
     : Tool.values.firstWhere((t) => t.place == lot.place);
 
+Tool? copyTileTool(Lot lot) =>
+    buildingTool(lot) ??
+    (lot.bridge != null
+        ? Tool.bridge
+        : lot.path
+        ? Tool.values.firstWhere((t) => t.isRoad && t.roadKind == lot.road)
+        : lot.scenery == Scenery.oak
+        ? Tool.plant
+        : null);
+
 Placement evaluateMove(Landscape world, Cell from, Cell to) {
   Placement no(String why) => Placement(world, null, to, why, null, from);
   if (!world.contains(from) || buildingTool(world.at(from)) == null) {
@@ -1862,6 +1951,40 @@ int nearbyTimber(Landscape world, Cell cell) {
   return count;
 }
 
+bool _shortRidge(Landscape world, Cell cell) {
+  for (final (dx, dy) in const [(1, 0), (0, 1)]) {
+    final first = Cell(cell.x - dx, cell.y - dy);
+    final second = Cell(cell.x + dx, cell.y + dy);
+    if (!world.activePaths.contains(first) &&
+        !world.activePaths.contains(second)) {
+      continue;
+    }
+    var width = 1, dryBanks = 0;
+    for (final direction in [-1, 1]) {
+      for (var distance = 1; distance <= 3; distance++) {
+        final next = Cell(
+          cell.x + dx * distance * direction,
+          cell.y + dy * distance * direction,
+        );
+        if (!world.contains(next)) break;
+        final lot = world.at(next);
+        if (lot.terrain == Terrain.rock) {
+          width++;
+          continue;
+        }
+        if (lot.terrain == Terrain.ground &&
+            lot.buildingId == null &&
+            lot.scenery != Scenery.oak) {
+          dryBanks++;
+        }
+        break;
+      }
+    }
+    if (width <= 3 && dryBanks == 2) return true;
+  }
+  return false;
+}
+
 Placement evaluate(
   Landscape world,
   Tool tool,
@@ -1869,13 +1992,12 @@ Placement evaluate(
   Map<String, BuildingCondition>? conditions,
   bool Function(String)? unsafe,
   bool Function(Tool)? available,
+  bool Function(Cell)? mountainCrew,
 }) {
   Placement no(String why) => Placement(world, null, c, why);
   if (!world.contains(c)) return no('Stay within the landscape.');
   if (available != null && !available(tool)) {
-    return no(
-      'Choose the matching Seasonal Discovery to unlock ${tool.label}.',
-    );
+    return no('Look for ${tool.label} in the tech tree or a seasonal letter.');
   }
   final old = world.at(c);
   if (tool == Tool.bridge) {
@@ -1885,9 +2007,7 @@ Placement evaluate(
     if (world.occupied(c)) {
       return no('Remove the road or building before preparing this ground.');
     }
-    if (old.terrain != Terrain.forest &&
-        old.terrain != Terrain.marsh &&
-        old.scenery != Scenery.oak) {
+    if (!old.clearable) {
       return no('Clear prepares trees or wet ground; water and rock stay.');
     }
     return Placement(
@@ -1955,6 +2075,7 @@ Placement evaluate(
   if (tool == Tool.remove) {
     if (c == world.arrival) return no('The arrival lane is protected.');
     if (!old.path && old.cottage == null && old.place == null) {
+      if (old.clearable) return no('Choose Clear to prepare this ground.');
       return no('Nothing to remove here.');
     }
     final next = world.replace(
@@ -1985,8 +2106,60 @@ Placement evaluate(
   if (old.bridge != null) {
     return no('Use Remove for bridges; complete a crossing with Bridge.');
   }
+  if (tool == Tool.mountainCut || tool == Tool.retainedPass) {
+    if (old.terrain != Terrain.rock ||
+        world.biomeAt(c) == EnvironmentPreset.caverns) {
+      return no('Choose surface mountain rock. Caverns use their own routes.');
+    }
+    if (!(mountainCrew?.call(c) ?? true)) {
+      return no('Staff a connected Survey Camp within eight tiles first.');
+    }
+    if (tool == Tool.retainedPass) {
+      if (!old.path || old.road != RoadKind.mountainCut) {
+        return no('Lay a Mountain Cut here before adding retaining stone.');
+      }
+    } else if (old.path || !_shortRidge(world, c)) {
+      return no(
+        'Start at a connected lane and cut straight through at most three rock tiles between dry banks.',
+      );
+    }
+    return Placement(
+      world,
+      world.replace(
+        c,
+        Lot(
+          grass: old.grass,
+          terrain: Terrain.rock,
+          path: true,
+          road: tool.roadKind,
+        ),
+      ),
+      c,
+      tool == Tool.mountainCut
+          ? 'Cut the surveyed ridge'
+          : 'Retain the mountain road',
+      null,
+      null,
+      Rules.cost(tool.name),
+    );
+  }
+  if (tool == Tool.surveyCamp &&
+      !c.neighbours.any(
+        (n) => world.contains(n) && world.at(n).terrain == Terrain.rock,
+      )) {
+    return no(
+      'Build the Survey Camp next to surface rock and a connected road.',
+    );
+  }
   if (tool.isRoad && !old.terrain.roadAllowed ||
       !tool.isRoad && !old.terrain.buildable) {
+    if (tool.isRoad &&
+        old.terrain == Terrain.rock &&
+        world.generation?.preset != EnvironmentPreset.caverns) {
+      return no(
+        'Research Mountain Surveying to cut a road through a narrow ridge.',
+      );
+    }
     return no(old.terrain.instruction);
   }
   if ([Tool.lanternRoad, Tool.mineTrack, Tool.mineDepot].contains(tool) &&
@@ -2275,6 +2448,7 @@ class LandscapeSession {
   final Map<String, BuildingCondition> conditions = {};
   bool Function(String)? unsafeBuilding;
   bool Function(Tool)? available;
+  bool Function(Cell)? mountainCrew;
   double Function()? clock;
   BrushStroke? stroke;
   BuildingCondition condition(String id) =>
@@ -2285,7 +2459,8 @@ class LandscapeSession {
     c,
     conditions: conditions,
     unsafe: unsafeBuilding,
-    available: unlimited ? null : available,
+    available: available,
+    mountainCrew: mountainCrew,
   );
   int revision = 0;
   int money;
@@ -2314,9 +2489,7 @@ class LandscapeSession {
         (lot.path
             ? Tool.values.firstWhere((t) => t.isRoad && t.roadKind == lot.road)
             : null);
-    if (!unlimited &&
-        builtTool != null &&
-        !(available?.call(builtTool) ?? true)) {
+    if (builtTool != null && !(available?.call(builtTool) ?? true)) {
       return false;
     }
     if (identical(plan.before, plan.after)) {
@@ -2474,7 +2647,8 @@ class LandscapeSession {
               world.villageRoots.contains(root),
         ) ||
         {...villageRoots}.length != villageRoots.length ||
-        world.villageRoots.length + villageRoots.length > 10) {
+        world.villageRoots.length + villageRoots.length >
+            Landscape.villageRootLimit) {
       return false;
     }
     if (!identical(world, expected) ||
@@ -2527,6 +2701,14 @@ class LandscapeSession {
   }) {
     if (!identical(world, expected) ||
         stroke != null ||
+        world.villageRoots.length + roots.length > Landscape.villageRootLimit ||
+        roots.toSet().length != roots.length ||
+        roots.any(
+          (root) =>
+              root == world.arrival ||
+              world.villageRoots.contains(root) ||
+              patch[root]?.path != true,
+        ) ||
         money < price ||
         price < 0 ||
         patch.keys.any((cell) => !world.contains(cell)) ||
@@ -2588,7 +2770,7 @@ class LandscapeSession {
     revision++;
   }
 
-  void beginStroke(Tool tool, Cell start) {
+  void beginStroke(Tool tool, Cell start, {bool copying = false}) {
     cancelStroke();
     stroke = BrushStroke(
       world,
@@ -2597,15 +2779,22 @@ class LandscapeSession {
       free: unlimited,
       conditions: conditions,
       unsafe: unsafeBuilding,
-      available: unlimited ? null : available,
-    )..paintTo(start);
+      available: available,
+      mountainCrew: mountainCrew,
+      source: copying ? start : null,
+    );
+    if (copying) {
+      stroke!.last = start;
+    } else {
+      stroke!.paintTo(start);
+    }
   }
 
   bool finishStroke() {
     final edit = stroke;
     stroke = null;
     if (edit == null ||
-        !unlimited && !(available?.call(edit.tool) ?? true) ||
+        !(available?.call(edit.tool) ?? true) ||
         edit.changed.isEmpty ||
         !identical(edit.before, world) ||
         edit.price > money) {
@@ -2689,6 +2878,7 @@ class BrushStroke {
   final Landscape before;
   Landscape staged;
   final Tool tool;
+  final Cell? source;
   final Set<Cell> changed = {};
   Cell? last, bridgeStart;
   Placement? firstInvalid;
@@ -2697,6 +2887,7 @@ class BrushStroke {
   final Map<String, BuildingCondition>? conditions;
   final bool Function(String)? unsafe;
   final bool Function(Tool)? available;
+  final bool Function(Cell)? mountainCrew;
   final List<RepairChange> repairChanges = [];
   int price = 0;
   BrushStroke(
@@ -2707,9 +2898,15 @@ class BrushStroke {
     this.conditions,
     this.unsafe,
     this.available,
+    this.mountainCrew,
+    this.source,
   }) : staged = before;
   void paintTo(Cell target) {
     if (tool == Tool.bridge) {
+      if (source case final template?) {
+        _copyBridges(template, target);
+        return;
+      }
       bridgeStart ??= target;
       final plan = evaluateBridge(before, bridgeStart!, target);
       changed.clear();
@@ -2735,22 +2932,46 @@ class BrushStroke {
       return;
     }
     for (final c in cardinalStroke(last ?? target, target)) {
-      if (changed.contains(c)) continue;
+      if (c == source || changed.contains(c)) continue;
       if (tool.isRoad &&
           staged.contains(c) &&
           staged.at(c).path &&
           staged.at(c).road == tool.roadKind) {
         continue;
       }
-      final plan = evaluate(
-        staged,
-        tool,
+      Placement attempt(Landscape world, Tool choice) => evaluate(
+        world,
+        choice,
         c,
         conditions: conditions,
         unsafe: unsafe,
         available: available,
+        mountainCrew: mountainCrew,
       );
-      final cost = free ? 0 : plan.cost;
+      final contains = staged.contains(c);
+      final lot = contains ? staged.at(c) : const Lot();
+      if (contains &&
+          tool == Tool.clear &&
+          !lot.clearable &&
+          !staged.occupied(c)) {
+        continue;
+      }
+      Placement? clearing;
+      var plan = attempt(staged, tool);
+      if (!plan.valid && source != null && contains) {
+        if (lot.clearable && !staged.occupied(c)) {
+          final prepared = attempt(staged, Tool.clear);
+          if (prepared.after case final ground?) {
+            clearing = prepared;
+            plan = attempt(ground, tool);
+          } else {
+            plan = prepared;
+          }
+        } else if (tool.isRoad && !lot.path && lot.terrain == Terrain.rock) {
+          plan = attempt(staged, Tool.mountainCut);
+        }
+      }
+      final cost = free ? 0 : plan.cost + (clearing?.cost ?? 0);
       if (plan.valid && price + cost > budget) {
         firstInvalid ??= Placement(
           staged,
@@ -2775,6 +2996,56 @@ class BrushStroke {
       }
     }
     last = target;
+  }
+
+  void _copyBridges(Cell template, Cell target) {
+    final axis = before.at(template).bridge!;
+    final horizontal = axis == BridgeAxis.horizontal;
+    for (final point in cardinalStroke(last ?? template, target)) {
+      final cell = horizontal
+          ? Cell(template.x, point.y)
+          : Cell(point.x, template.y);
+      if (cell == template ||
+          !staged.contains(cell) ||
+          staged.at(cell).terrain != Terrain.water ||
+          staged.at(cell).bridge != null) {
+        continue;
+      }
+      final start = _bridgeBank(cell, horizontal, -1);
+      final end = _bridgeBank(cell, horizontal, 1);
+      if (start == null || end == null) continue;
+      final plan = evaluateBridge(staged, start, end);
+      final cost = free ? 0 : plan.cost;
+      if (!plan.valid) {
+        firstInvalid ??= plan;
+      } else if (price + cost > budget) {
+        firstInvalid ??= Placement(
+          staged,
+          null,
+          cell,
+          'Stroke budget used · release before using new income.',
+        );
+      } else {
+        changed.addAll(
+          cardinalStroke(start, end).where((c) => !staged.at(c).path),
+        );
+        staged = plan.after!;
+        price += cost;
+      }
+    }
+    last = target;
+  }
+
+  Cell? _bridgeBank(Cell from, bool horizontal, int direction) {
+    for (var step = 1; step <= 6; step++) {
+      final offset = step * direction;
+      final cell = horizontal
+          ? Cell(from.x + offset, from.y)
+          : Cell(from.x, from.y + offset);
+      if (!staged.contains(cell)) return null;
+      if (staged.at(cell).terrain != Terrain.water) return cell;
+    }
+    return null;
   }
 }
 

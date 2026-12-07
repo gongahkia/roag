@@ -2,6 +2,8 @@ part of 'region.dart';
 
 enum FrontierKind { ruins, treasure, village }
 
+enum FrontierResolution { explore, supplies, stewardship }
+
 // only new discoveries receive themes; legacy marker art and rewards are retained.
 enum RuinTheme {
   colonnade('Lost colonnade', 'civic-column', Tool.ancientColumn),
@@ -14,18 +16,87 @@ enum RuinTheme {
   const RuinTheme(this.label, this.sprite, this.tool);
 }
 
+enum ExpeditionTerrain {
+  woodland(
+    'Woodland',
+    'Woodcutters uncovered something while clearing the trees.',
+  ),
+  mountain(
+    'Mountain',
+    'The survey crew saw something on the far side of the ridge.',
+  ),
+  coast('Coastal', 'Sailors came back with a report from the coast.'),
+  river('Riverside', 'The crossing crew spotted something on the new bank.'),
+  marsh(
+    'Marsh',
+    'The crew found something above the waterline while opening the marsh.',
+  ),
+  cavern(
+    'Cavern',
+    'Lantern light revealed signs of earlier travellers in the rock.',
+  ),
+  drylands(
+    'Drylands',
+    'The road crew spotted traces of an old stop beyond the dry flats.',
+  ),
+  upland(
+    'Upland',
+    'Road builders found traces of settlement beyond the high ground.',
+  );
+
+  const ExpeditionTerrain(this.label, this.report);
+  final String label, report;
+
+  String discoveryName(FrontierKind kind) => switch ((this, kind)) {
+    (woodland, FrontierKind.treasure) => 'Woodcutter’s cache',
+    (mountain, FrontierKind.treasure) => 'Climber’s cairn',
+    (coast, FrontierKind.treasure) => 'Castaway’s chest',
+    (river, FrontierKind.treasure) => 'Ferryman’s strongbox',
+    (marsh, FrontierKind.treasure) => 'Reedbank hoard',
+    (cavern, FrontierKind.treasure) => 'Lamplighter’s cache',
+    (drylands, FrontierKind.treasure) => 'Caravan’s buried chest',
+    (upland, FrontierKind.treasure) => 'Shepherd’s cache',
+    (_, FrontierKind.village) => '$label homesteads',
+    (_, FrontierKind.ruins) => '$label ruins',
+  };
+}
+
 class FrontierFind {
   final String site;
   final int parcel;
   final Cell cell;
   final FrontierKind kind;
   double? claimedAt;
+  double? reportedAt;
+  bool reportRead = false;
+  bool keptSupplies = false;
   String? villageSite;
   LocalVillage? localVillage;
   RuinTheme? ruinTheme;
-  FrontierFind(this.site, this.parcel, this.cell, this.kind);
-  String get id => '$site/$parcel/${kind.name}';
+  final ExpeditionTerrain? expedition;
+  final Cell? expeditionOrigin;
+  FrontierFind(
+    this.site,
+    this.parcel,
+    this.cell,
+    this.kind, {
+    this.expedition,
+    this.expeditionOrigin,
+  });
+  String get id {
+    final source = expeditionOrigin;
+    return source == null
+        ? '$site/$parcel/${kind.name}'
+        : '$site/expedition/${source.x}/${source.y}';
+  }
+
   bool get claimed => claimedAt != null;
+  TradeGood? get supplyReward => switch (kind) {
+    FrontierKind.ruins => TradeGood.materials,
+    FrontierKind.treasure => TradeGood.provisions,
+    FrontierKind.village => null,
+  };
+
   Cell get focusCell => localVillage?.root ?? cell;
   bool visibleIn(Landscape world) {
     if (localVillage != null) return false;
@@ -47,29 +118,98 @@ class FrontierFind {
       };
   String get label =>
       localVillage?.name ??
+      expedition?.discoveryName(kind) ??
       ruinTheme?.label ??
       switch (kind) {
         FrontierKind.ruins => 'Ancient ruins',
         FrontierKind.treasure => 'Hidden treasure',
         FrontierKind.village => 'Wayside village',
       };
+
   Map<String, Object?> toJson() => {
     'site': site,
     'parcel': parcel,
     'cell': [cell.x, cell.y],
     'kind': kind.name,
+    if (expedition case final terrain?) 'expedition': terrain.name,
+    if (expeditionOrigin case final origin?) 'origin': [origin.x, origin.y],
     if (ruinTheme != null) 'ruinTheme': ruinTheme!.name,
     if (claimedAt != null) 'claimedAt': claimedAt,
+    if (keptSupplies) 'keptSupplies': true,
+    if (reportedAt != null) 'reportedAt': reportedAt,
+    if (reportRead) 'reportRead': true,
     if (villageSite != null) 'village': villageSite,
     if (localVillage != null) 'local': localVillage!.toJson(),
   };
 }
 
+LandParcel _findArea(Landscape world, int parcel) => parcel >= 0
+    ? world.parcels[parcel]
+    : LandParcel.area(
+        0,
+        0,
+        world.baseWidth,
+        world.baseHeight,
+        world.generation?.preset ?? EnvironmentPreset.plains,
+        LandDirection.east,
+      );
+
+bool _nearExpedition(Cell a, Cell b, int range) =>
+    (a.x - b.x).abs() + (a.y - b.y).abs() <= range;
+
 extension FrontierExploration on SettlementRegion {
   Iterable<FrontierFind> get localFinds =>
       frontier.where((f) => f.site == activeId);
-  FrontierFind? frontierAt(Cell cell) =>
-      localFinds.where((f) => f.cell == cell).firstOrNull;
+  Iterable<FrontierFind> get knownLocalFinds => localFinds.where(
+    (f) => !connectedCharters || f.reportedAt != null || f.claimed,
+  );
+  FrontierFind? get pendingFrontierReport => knownLocalFinds
+      .where((f) => f.reportedAt != null && !f.reportRead && !f.claimed)
+      .firstOrNull;
+  Iterable<FrontierFind> get openFrontierChoices =>
+      localFinds.where((f) => f.reportedAt != null && !f.claimed);
+
+  FrontierFind? frontierAt(Cell cell) => knownLocalFinds
+      .where((f) => f.cell == cell || f.focusCell == cell)
+      .firstOrNull;
+
+  void _reportFrontier() {
+    if (!connectedCharters ||
+        frontier.isEmpty ||
+        !freeBuild && active.stage == DevelopmentStage.hamlet) {
+      return;
+    }
+    final world = active.colony.world;
+    final scan = (activeId, world, world.connectivityRevision, frontier.length);
+    if (_lastFrontierScan == scan) return;
+    _lastFrontierScan = scan;
+    final routes = world.villageRoots.isEmpty
+        ? world.activePaths
+        : world.pathComponent(world.arrival);
+    for (final find in localFinds) {
+      if (find.reportedAt != null || find.claimed) continue;
+      final cell = find.focusCell;
+      const range = SettlementRegion.frontierReportRange;
+      if (![
+        for (var y = -range; y <= range; y++)
+          for (var x = -range + y.abs(); x <= range - y.abs(); x++)
+            Cell(cell.x + x, cell.y + y),
+      ].any(routes.contains)) {
+        continue;
+      }
+      find.reportedAt = clock;
+      frontierReportRevision++;
+      remember('frontier-report', find.site, switch (find.kind) {
+        FrontierKind.ruins =>
+          'The road crew saw old stonework beyond the road. They call it ${find.label}.',
+        FrontierKind.treasure =>
+          'A surveyor found a buried cache near the new road.',
+        FrontierKind.village =>
+          'People from ${find.label} sent a greeting when the road crew came near.',
+      });
+    }
+  }
+
   void revealFrontier(LandParcel parcel, {LocalVillage? village}) {
     final world = active.colony.world;
     final candidates =
@@ -93,6 +233,10 @@ extension FrontierExploration on SettlementRegion {
     final used = <Cell>[];
     for (final kind in FrontierKind.values) {
       if (kind == FrontierKind.village && village != null) {
+        village.name = ResidentIdentity.reserveLabel(
+          village.name,
+          _settlementNames(),
+        );
         village.nextGrowthAt = clock + Rules.day;
         final find = FrontierFind(
           activeId,
@@ -122,11 +266,17 @@ extension FrontierExploration on SettlementRegion {
     }
   }
 
-  String? frontierIssue(FrontierFind find) {
+  String? frontierIssue(
+    FrontierFind find, {
+    FrontierResolution resolution = FrontierResolution.explore,
+  }) {
     if (!frontier.contains(find) || find.site != activeId) {
       return 'Visit the discovery’s town first.';
     }
     if (find.claimed) return 'Already explored; its outcome is saved.';
+    if (connectedCharters && find.reportedAt == null) {
+      return 'Reach the frontier with a connected road so the surveyors can report what they find.';
+    }
     final c = active.colony;
     if (c.session.stroke != null) {
       return 'Finish the current construction first.';
@@ -141,11 +291,20 @@ extension FrontierExploration on SettlementRegion {
         )) {
       return 'Extend a connected road to this discovery first.';
     }
-    return null;
+    return switch (resolution) {
+      FrontierResolution.explore => null,
+      FrontierResolution.supplies when find.supplyReward == null =>
+        'There are no supplies to collect here.',
+      FrontierResolution.supplies when frontierSupplyAmount(find) == 0 =>
+        'The town stores are full.',
+      FrontierResolution.stewardship when find.localVillage?.managed != false =>
+        'There is no independent village to manage here.',
+      _ => null,
+    };
   }
 
   int frontierCoins(String site) => frontier
-      .where((f) => f.site == site && f.claimed)
+      .where((f) => f.site == site && f.claimed && !f.keptSupplies)
       .fold(0, (total, find) => total + frontierReward(find));
 
   int frontierReward(FrontierFind find) => switch (find.kind) {
@@ -161,10 +320,33 @@ extension FrontierExploration on SettlementRegion {
           1000,
     FrontierKind.village => 0,
   };
-  bool exploreFrontier(FrontierFind find) {
-    if (frontierIssue(find) != null) return false;
+  int frontierSupplyAmount(FrontierFind find) {
+    final good = find.supplyReward;
+    return good == null
+        ? 0
+        : math.min(6, 32 - towns[find.site]!.supplied[good]!);
+  }
+
+  bool exploreFrontier(
+    FrontierFind find, {
+    FrontierResolution resolution = FrontierResolution.explore,
+  }) {
+    if (frontierIssue(find, resolution: resolution) != null) return false;
+    String? account;
     if (find.kind == FrontierKind.village) {
       if (find.localVillage == null) return _revealLocalVillage(find);
+      if (resolution == FrontierResolution.stewardship) {
+        find.localVillage!.managed = true;
+        account = '${find.label} asked your town to take charge of building.';
+      } else {
+        account = 'Your town exchanged greetings with ${find.label}.';
+      }
+    } else if (resolution == FrontierResolution.supplies) {
+      final good = find.supplyReward!, amount = frontierSupplyAmount(find);
+      active.supplied[good] = active.supplied[good]! + amount;
+      find.keptSupplies = true;
+      account =
+          'The crew brought back $amount ${good.label.toLowerCase()} from ${find.label}.';
     } else {
       active.colony.session.money += frontierReward(find);
       if (find.kind == FrontierKind.ruins) {
@@ -178,7 +360,8 @@ extension FrontierExploration on SettlementRegion {
     remember(
       'frontier',
       find.site,
-      '${find.label} explored at ${find.cell.x + 1}, ${find.cell.y + 1}${find.villageSite == null ? '' : '; met ${towns[find.villageSite]!.name}'}.',
+      account ??
+          '${find.label} explored at ${find.cell.x + 1}, ${find.cell.y + 1}.',
     );
     return true;
   }
@@ -235,14 +418,7 @@ extension FrontierExploration on SettlementRegion {
   Colony _regionalColony(RegionalSite site) {
     final c =
         Colony(
-            LandscapeSession(
-              _preparedTerrain?.foundingLand(site) ??
-                  WorldGeneration.create(
-                    site.terrainSeed,
-                    site.environment,
-                    ecological: ecologicalTerrain,
-                  ),
-            ),
+            LandscapeSession(charterLandscape(site)),
             nativeFrontier: site.environment.newFrontier,
           )
           ..clock = clock
@@ -289,12 +465,13 @@ extension FrontierExploration on SettlementRegion {
   bool _revealLocalVillage(FrontierFind find) {
     final c = active.colony,
         world = c.world,
-        parcel = world.parcels[find.parcel];
+        parcel = _findArea(world, find.parcel);
     final plan = VillagePlan.generate(
       world,
       parcel,
       const [],
       existing: true,
+      variedNames: c.households.enabled,
       avoid: {for (final f in localFinds.where((f) => f != find)) f.cell},
     );
     if (plan == null ||
@@ -307,7 +484,12 @@ extension FrontierExploration on SettlementRegion {
       return false;
     }
     c.reconcile(c.session.world);
-    find.localVillage = plan.village..nextGrowthAt = clock + Rules.day;
+    final village = plan.village;
+    village.name = ResidentIdentity.reserveLabel(
+      village.name,
+      _settlementNames(),
+    );
+    find.localVillage = village..nextGrowthAt = clock + Rules.day;
     _arriveLocalVillage(c, plan.village.homes);
     remember(
       'village-revealed',
@@ -429,7 +611,9 @@ extension FrontierExploration on SettlementRegion {
   }
 
   Map<String, Object> frontierJson() => {
-    'version': frontier.any((f) => f.parcel == -1)
+    'version': frontier.any((f) => f.expedition != null)
+        ? 5
+        : frontier.any((f) => f.parcel == -1)
         ? 4
         : frontier.any((f) => f.ruinTheme != null)
         ? 3
@@ -441,7 +625,7 @@ extension FrontierExploration on SettlementRegion {
   void restoreFrontier(dynamic raw) {
     Never bad() => throw const FormatException('Invalid frontier discoveries.');
     if (raw is! Map ||
-        ![1, 2, 3, 4].contains(raw['version']) ||
+        ![1, 2, 3, 4, 5].contains(raw['version']) ||
         raw['finds'] is! List ||
         raw['finds'].length > 960) {
       bad();
@@ -461,28 +645,49 @@ extension FrontierExploration on SettlementRegion {
           index = value['parcel'] as int;
       final native =
           index == -1 &&
-          raw['version'] == 4 &&
+          raw['version'] >= 4 &&
           world.generation?.preset.newFrontier == true &&
           value['kind'] == 'village' &&
           value['local'] != null;
-      if (!native && (index < 0 || index >= world.parcels.length)) bad();
-      final area = native
-          ? LandParcel.area(
-              0,
-              0,
-              world.baseWidth,
-              world.baseHeight,
-              world.generation!.preset,
-              LandDirection.east,
-            )
-          : world.parcels[index];
+      ExpeditionTerrain? expedition;
+      Cell? origin;
+      if (value.containsKey('expedition') || value.containsKey('origin')) {
+        expedition = ExpeditionTerrain.values
+            .where((e) => e.name == value['expedition'])
+            .firstOrNull;
+        final source = value['origin'];
+        if (raw['version'] != 5 ||
+            expedition == null ||
+            source is! List ||
+            source.length != 2 ||
+            source[0] is! int ||
+            source[1] is! int) {
+          bad();
+        }
+        origin = Cell(source[0], source[1]);
+        if (!world.contains(origin) || value['reportedAt'] == null) bad();
+      }
+      if (index >= world.parcels.length ||
+          index < -1 ||
+          index == -1 && !native && expedition == null) {
+        bad();
+      }
+      final area = _findArea(world, index);
       final cell = Cell(value['cell'][0], value['cell'][1]);
       if (!area.contains(cell.x, cell.y)) bad();
       final kind = FrontierKind.values
           .where((k) => k.name == value['kind'])
           .firstOrNull;
       if (kind == null) bad();
-      final find = FrontierFind(value['site'], index, cell, kind);
+      final find = FrontierFind(
+        value['site'],
+        index,
+        cell,
+        kind,
+        expedition: expedition,
+        expeditionOrigin: origin,
+      );
+      if (origin != null && !_nearExpedition(cell, origin, 9)) bad();
       if (!ids.add(find.id) || !cells.add('${find.site}/${cell.x}/${cell.y}')) {
         bad();
       }
@@ -504,6 +709,29 @@ extension FrontierExploration on SettlementRegion {
         bad();
       }
       find.claimedAt = (at as num?)?.toDouble();
+      if (value.containsKey('keptSupplies')) {
+        if (value['keptSupplies'] != true ||
+            at == null ||
+            kind == FrontierKind.village) {
+          bad();
+        }
+        find.keptSupplies = true;
+      }
+      final report = value['reportedAt'];
+      if (report != null &&
+          (report is! num ||
+              !report.isFinite ||
+              report < 0 ||
+              report > clock + .001 ||
+              at is num && report > at + .001)) {
+        bad();
+      }
+      if (value.containsKey('reportRead') &&
+          (value['reportRead'] != true || report == null)) {
+        bad();
+      }
+      find.reportedAt = (report as num?)?.toDouble();
+      find.reportRead = value['reportRead'] == true;
       final village = value['village'];
       if (village != null &&
           (kind != FrontierKind.village ||

@@ -8,13 +8,16 @@ void main() {
   test(
     'compact fields preserve original distances and exact weighted route ties',
     () {
+      final roads = RoadKind.values
+          .where((road) => !road.mountainPass)
+          .toList();
       for (var seed = 0; seed < 8; seed++) {
         final world = Landscape(seed, 24, 16, [
           for (var y = 0; y < 16; y++)
             for (var x = 0; x < 24; x++)
               Lot(
                 path: y.isOdd || x % 5 == 0,
-                road: RoadKind.values[(x + y + seed) % RoadKind.values.length],
+                road: roads[(x + y + seed) % roads.length],
                 terrain: (x + y) % 7 == 0 ? Terrain.marsh : Terrain.ground,
               ),
         ]);

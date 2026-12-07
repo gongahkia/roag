@@ -27,7 +27,7 @@ extension AdjoiningLand on SettlementRegion {
     LandDirection direction = LandDirection.east,
   }) {
     final session = active.colony.session, world = session.world;
-    if (!world.canExpand(direction)) {
+    if (!canSurveyEdge(active, direction)) {
       return 'The ${direction.label.toLowerCase()} edge has reached this town’s map limit. Choose another edge.';
     }
     if (world.generation?.preset == EnvironmentPreset.caverns) {
@@ -56,22 +56,42 @@ extension AdjoiningLand on SettlementRegion {
     LandDirection direction = LandDirection.east,
   }) {
     if (expansionIssue(biome, direction: direction) != null) return false;
-    final c = active.colony, before = active.colony.session.world;
-    final parcel = before.adjoining(direction, biome);
-    final terrain = ParcelTerrain.generate(
-      before,
+    return appendAdjoiningParcel(
+      active,
       biome,
-      direction: direction,
-      fields: preparedFields(before),
-      ecologicalFields: preparedEcology(before),
+      direction,
+      freeBuild ? 0 : parcelPrice,
     );
-    final village = VillagePlan.generate(before, parcel, terrain);
+  }
+
+  bool appendAdjoiningParcel(
+    RegionalTown town,
+    EnvironmentPreset biome,
+    LandDirection direction,
+    int cost, {
+    bool charter = false,
+  }) {
+    final c = town.colony, before = c.session.world;
+    if (town != active ||
+        !canSurveyEdge(town, direction) ||
+        c.session.stroke != null ||
+        c.session.money < cost) {
+      return false;
+    }
+    final parcel = before.adjoining(direction, biome);
+    final terrain = adjoiningTerrain(town, biome, direction, charter: charter);
+    final village = VillagePlan.generate(
+      before,
+      parcel,
+      terrain,
+      variedNames: active.colony.households.enabled,
+    );
     village?.stamp(terrain, parcel);
     if (!c.session.purchaseParcel(
       before,
       parcel,
       terrain,
-      freeBuild ? 0 : parcelPrice,
+      cost,
       counter: village?.counter,
       villageRoots: [if (village != null) village.village.root],
     )) {
@@ -85,6 +105,46 @@ extension AdjoiningLand on SettlementRegion {
       '${biome.label} joined ${active.name} along its ${direction.label.toLowerCase()} edge.',
     );
     return true;
+  }
+
+  List<Lot> adjoiningTerrain(
+    RegionalTown town,
+    EnvironmentPreset biome,
+    LandDirection direction, {
+    bool charter = false,
+  }) {
+    final world = town.colony.world;
+    final terrain = ParcelTerrain.generate(
+      world,
+      biome,
+      direction: direction,
+      fields: preparedFields(world),
+      ecologicalFields: preparedEcology(world),
+    );
+    if (!charter ||
+        (biome != EnvironmentPreset.river &&
+            biome != EnvironmentPreset.braidedRiver)) {
+      return terrain;
+    }
+    final area = world.adjoining(direction, biome);
+    for (var y = area.top; y < area.bottom; y++) {
+      for (var x = area.start; x < area.right; x++) {
+        final side = switch (direction) {
+          LandDirection.east => x - area.start,
+          LandDirection.west => area.right - x - 1,
+          LandDirection.north => area.bottom - y - 1,
+          LandDirection.south => y - area.top,
+        };
+        final along = direction.horizontal ? y : x;
+        final centre = 8 + (along ~/ 8).abs() % 3 - 1;
+        if (side >= centre && side <= centre + 1) {
+          terrain[(y - area.top) * area.width + x - area.start] = const Lot(
+            terrain: Terrain.water,
+          );
+        }
+      }
+    }
+    return terrain;
   }
 }
 

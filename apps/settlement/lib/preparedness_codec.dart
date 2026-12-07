@@ -150,6 +150,22 @@ extension PreparednessCodec on Colony {
             'retreated without reaching Market',
             'assisted and departed',
             'departed without assistance',
+            'worksite removed',
+            'the harbour watch drove off the sail',
+            'the sail moved on and trade resumed',
+            'the wind dropped and the harbour reopened',
+            'the fields recovered',
+            'the frost lifted',
+            'the hail passed',
+            'woodland work resumed with the surviving trees',
+            'the illness subsided',
+            'work resumed after the stoppage',
+            'the attacks stopped and neighbours ventured out',
+            'care reached the households',
+            'the Watch restored safety to the streets',
+            'neighbours reached an agreement and work resumed',
+            'new planting restored the timber stand',
+            'the watch and neighbours reopened the street',
           ].contains(h['outcome']) ||
           !['fixture', 'scheduled'].contains(h['origin'])) {
         r.bad();
@@ -205,7 +221,9 @@ extension PreparednessCodec on Colony {
         a,
         'animalProgress',
         0,
-        kind == IncidentKind.flood || contextualRoadIncident(kind) ? 45 : 10.01,
+        kind.waterFlood || contextualRoadIncident(kind) || kind.localDisruption
+            ? 45
+            : 10.01,
       )
       ..shoo = r.number(a, 'shoo', 0, 2.1)
       ..damage = r.integer(a, 'damage', 0, 210)
@@ -264,7 +282,7 @@ extension PreparednessCodec on Colony {
       }
       e.fires.add(site);
     }
-    if (kind == IncidentKind.fire) {
+    if (kind.isFire) {
       if (!['warning', 'burning'].contains(e.state) ||
           e.fires.isEmpty ||
           e.fires.fold<int>(0, (n, f) => n + f.damage) != e.damage ||
@@ -296,7 +314,7 @@ extension PreparednessCodec on Colony {
         r.bad();
       }
       if (e.state == 'disrupted') world.closeRoads(incidentClosures(e, world));
-    } else if (kind == IncidentKind.flood) {
+    } else if (kind.waterFlood) {
       if (!['warning', 'flooding'].contains(e.state) ||
           e.flood.isEmpty ||
           e.floodSource == null ||
@@ -337,6 +355,31 @@ extension PreparednessCodec on Colony {
               .toSet(),
         );
       }
+    } else if (kind.localDisruption) {
+      final expectedTarget = switch (kind) {
+        IncidentKind.piracy || IncidentKind.harbourGale =>
+          e.target.startsWith('cargoWharf-') ||
+              e.target.startsWith('fishingWharf-'),
+        IncidentKind.woodlandDecline => e.target.startsWith('lumberCamp-'),
+        IncidentKind.outbreak || IncidentKind.violentCrime =>
+          e.target.startsWith('home-') || e.target.startsWith('legacy-'),
+        IncidentKind.strike =>
+          e.target.startsWith('market-') || e.target.startsWith('workshop-'),
+        _ => e.target.startsWith('garden-'),
+      };
+      if (!expectedTarget ||
+          !['warning', 'disrupted'].contains(e.state) ||
+          e.flood.isNotEmpty ||
+          e.floodSource != null ||
+          e.losses.isNotEmpty ||
+          e.damage != 0 ||
+          e.fires.isNotEmpty ||
+          a['animal'] != null ||
+          e.moneyLost != 0 ||
+          e.paid ||
+          e.driven) {
+        r.bad();
+      }
     } else {
       if (![
             'warning',
@@ -367,7 +410,7 @@ extension PreparednessCodec on Colony {
           ? (spider ? 'cave-spider-body-v1' : 'bat-body-v1')
           : kind == IncidentKind.wildlife
           ? (snake ? 'marsh-snake-body-v1' : 'rabbit-body-v1')
-          : kind == IncidentKind.raiders
+          : kind.isRaid
           ? 'hood-v1'
           : 'merchant-body-v1';
       final name = kind == IncidentKind.groveCat
@@ -376,8 +419,8 @@ extension PreparednessCodec on Colony {
           ? (spider ? 'Cavern spider' : 'Cavern bats')
           : kind == IncidentKind.wildlife
           ? (snake ? 'Marsh snake' : 'Wild rabbit')
-          : kind == IncidentKind.raiders
-          ? 'Road brigand'
+          : kind.isRaid
+          ? e.title
           : 'Caravan traveller';
       if (key != 'animal-${int.parse(id.split('-').last)}' ||
           v['bodyId'] != body ||

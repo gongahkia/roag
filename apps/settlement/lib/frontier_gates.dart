@@ -28,11 +28,7 @@ extension FrontierGates on Colony {
 
   Set<Cell> hazardClosures(Landscape target) =>
       incident != null &&
-          [
-            IncidentKind.flood,
-            IncidentKind.coldSnap,
-            IncidentKind.caveObstruction,
-          ].contains(incident!.kind) &&
+          (incident!.kind.waterFlood || incident!.kind.roadObstruction) &&
           ['flooding', 'disrupted'].contains(incident!.state)
       ? incidentClosures(incident!, target)
       : <Cell>{};

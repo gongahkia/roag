@@ -1,8 +1,10 @@
 import 'model.dart';
+import 'resident_identity.dart';
 import 'rules.dart';
 
 class LocalVillage {
-  final String name, layout;
+  String name;
+  final String layout;
   final int orientation;
   final Cell origin, root;
   final List<String> homes;
@@ -196,6 +198,7 @@ class VillagePlan {
     bool existing = false,
     Set<Cell> avoid = const {},
     String? layout,
+    bool variedNames = false,
   }) {
     final saltCell = Cell(area.start, area.top), seed = world.seed;
     final chosen =
@@ -339,8 +342,17 @@ class VillagePlan {
       _ => 'Meadow',
     };
     const suffix = ['Bend', 'Fold', 'Green', 'Cross', 'Hollow', 'Rise'];
-    final name =
-        '$prefix ${suffix[hash(seed, saltCell, 10091) % suffix.length]}';
+    final name = variedNames
+        ? ResidentIdentity.landName('$seed:${saltCell.x}:${saltCell.y}', [
+            ...suffix,
+            'Brook',
+            'Mill',
+            'Combe',
+            'Well',
+            'Heath',
+            'Mead',
+          ])
+        : '$prefix ${suffix[hash(seed, saltCell, 10091) % suffix.length]}';
     return VillagePlan(
       LocalVillage(
         name,

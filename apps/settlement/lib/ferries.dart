@@ -324,6 +324,9 @@ extension PassengerFerries on Colony {
             1000000000,
             f.delivered + (f.returning ? 0 : f.passengers.length),
           );
+          if (!f.returning && f.passengers.isNotEmpty) {
+            onPassengerCrossing?.call(f.arrivalRoad);
+          }
           f.passengers.clear();
           if (!f.returning) f.side = 1 - f.side;
           f.returning = false;
@@ -355,7 +358,15 @@ extension PassengerFerries on Colony {
       if (waiting.isNotEmpty) {
         f.boarding += dt;
         if (f.boarding + 1e-9 < Rules.ferryBoarding) continue;
-        for (final r in waiting.take(Rules.ferryCapacity)) {
+        final priority = (ferryWorkPriority?.call() ?? false)
+            ? waiting
+                  .where((r) => r.activity == Activity.workTravel)
+                  .firstOrNull
+            : null;
+        final boarding = priority == null
+            ? waiting
+            : [priority, ...waiting.where((r) => r != priority)];
+        for (final r in boarding.take(Rules.ferryCapacity)) {
           r.ferryRide = f.id;
           r.segmentSpeed = 0;
           r.segmentGarden = false;

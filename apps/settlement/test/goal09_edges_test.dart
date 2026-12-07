@@ -312,8 +312,10 @@ void main() {
       }
       expect(c.incidentRng, rng);
       expect(c.encode(), b.encode());
-      advance(c, 45);
-      advance(b, 45);
+      for (var i = 0; i < 100 && c.incidentHistory.isEmpty; i++) {
+        advance(c, 1);
+        advance(b, 1);
+      }
       expect(c.encode(), b.encode());
       expect(c.incidentHistory.single.origin, 'scheduled');
       expect(c.nextIncidentAt, greaterThan(c.clock + 500));

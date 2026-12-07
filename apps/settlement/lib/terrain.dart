@@ -295,6 +295,18 @@ class LandParcel {
     EnvironmentPreset.wetlands,
     EnvironmentPreset.tundra,
   ];
+  static const charterBiomes = [
+    ...biomes,
+    EnvironmentPreset.river,
+    EnvironmentPreset.pineUplands,
+    EnvironmentPreset.deepForest,
+    EnvironmentPreset.highlands,
+    EnvironmentPreset.braidedRiver,
+    EnvironmentPreset.heatherMoor,
+    EnvironmentPreset.chalkHollows,
+    EnvironmentPreset.honeywoodGlades,
+    EnvironmentPreset.paintedBadlands,
+  ];
   final int start, top, width, height;
   final EnvironmentPreset biome;
   final LandDirection direction;
@@ -383,7 +395,7 @@ class LandParcel {
   for (final raw in value['parcels']) {
     if (raw is! Map ||
         !['start', 'top', 'width', 'height'].every((k) => raw[k] is int) ||
-        !LandParcel.biomes.any((b) => b.name == raw['biome']) ||
+        !LandParcel.charterBiomes.any((b) => b.name == raw['biome']) ||
         !LandDirection.values.any((d) => d.name == raw['direction'])) {
       bad();
     }
@@ -412,7 +424,7 @@ class LandParcel {
         y,
         raw['width'],
         raw['height'],
-        LandParcel.biomes.firstWhere((b) => b.name == raw['biome']),
+        LandParcel.charterBiomes.firstWhere((b) => b.name == raw['biome']),
         side,
       ),
     );

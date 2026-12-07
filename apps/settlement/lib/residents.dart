@@ -218,7 +218,8 @@ class Residents {
       if (r.activity == Activity.settling) {
         if (r.settleTarget != null &&
             world.contains(r.settleTarget!) &&
-            world.roadCell(r.settleTarget!)) {
+            (world.roadCell(r.settleTarget!) ||
+                _unpavedRecovery(r) && _recoveryGround(r.settleTarget!))) {
           continue;
         }
       }
@@ -253,12 +254,14 @@ class Residents {
       if (r.route.isNotEmpty) r.route.first,
       ...r.cell.neighbours,
     };
+    final recover = _unpavedRecovery(r);
     final legal =
         candidates
             .where(
               (c) =>
                   world.contains(c) &&
                   world.roadCell(c) &&
+                  (!recover || world.activePaths.contains(c)) &&
                   (c.x + .5 - r.x).abs() + (c.y + .5 - r.y).abs() <= 1.01,
             )
             .toList()
@@ -272,12 +275,51 @@ class Residents {
     r.replanAfterEdge = false;
     r.destination = null;
     if (legal.isEmpty) {
-      r.activity = Activity.waiting;
-      r.settleTarget = null;
+      final step = recover ? _recoveryStep(r.cell) : null;
+      r.activity = step == null ? Activity.waiting : Activity.settling;
+      r.settleTarget = step;
       return;
     }
     r.settleTarget = legal.first;
     r.activity = Activity.settling;
+  }
+
+  bool _unpavedRecovery(Resident r) {
+    final home = world.cottages[r.homeId];
+    return r.arrived &&
+        home != null &&
+        world.access(home) != null &&
+        world.contains(r.cell) &&
+        !world.at(r.cell).path &&
+        world.at(r.cell).terrain.buildable;
+  }
+
+  bool _recoveryGround(Cell c) =>
+      world.contains(c) &&
+      !world.closures.contains(c) &&
+      world.at(c).terrain.buildable &&
+      !world.occupied(c) &&
+      world.at(c).scenery != Scenery.oak;
+
+  Cell? _recoveryStep(Cell start) {
+    // A demolished road can leave a resident a few steps off the rebuilt lane.
+    // The detour is walked one cell at a time and never crosses an obstacle.
+    final pending = <(Cell, Cell, int)>[(start, start, 0)];
+    final seen = {start};
+    for (var i = 0; i < pending.length; i++) {
+      final (cell, first, distance) = pending[i];
+      for (final next in cell.neighbours) {
+        if (!seen.add(next)) continue;
+        final step = distance == 0 ? next : first;
+        if (world.activePaths.contains(next) && world.roadCell(next)) {
+          return step;
+        }
+        if (distance < 2 && _recoveryGround(next)) {
+          pending.add((next, step, distance + 1));
+        }
+      }
+    }
+    return null;
   }
 
   bool go(Resident r, Cell target, Activity activity) {
@@ -377,8 +419,12 @@ class Residents {
       if (target != null &&
           moveSegment(r, target, dt, Rules.settleSpeed) >= 0) {
         r.settleTarget = null;
-        r.activity = Activity.returning;
-        plan(r);
+        if (!world.roadCell(r.cell)) {
+          _settle(r);
+        } else {
+          r.activity = Activity.returning;
+          plan(r);
+        }
       }
       return;
     }

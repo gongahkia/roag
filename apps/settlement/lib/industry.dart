@@ -28,7 +28,7 @@ class TownIndustry {
   static bool buffered(Place? kind) => service(kind) || kind == Place.cistern;
   static bool service(Place? kind) =>
       foods.contains(kind) ||
-      kind == Place.apothecary ||
+      kind?.healthService == true ||
       kind == Place.wardrobe ||
       kind == Place.washPlace;
   static TradeGood input(Place kind) =>
@@ -110,13 +110,21 @@ class TownIndustry {
     }
     b.portions--;
     b.served++;
-    if (b.kind == Place.apothecary ||
+    if (b.kind.healthService ||
         b.kind == Place.wardrobe ||
         b.kind == Place.washPlace) {
       person.careBenefitUntil = colony.clock + 75;
     } else {
       person.mealBenefitUntil = colony.clock + 75;
     }
+  }
+
+  bool treat(String id) {
+    final b = batches[id];
+    if (b == null || !b.kind.healthService || b.portions <= 0) return false;
+    b.portions--;
+    b.served++;
+    return true;
   }
 
   String describe(RegionalTown town, String id) {
@@ -138,7 +146,7 @@ class TownIndustry {
         ? 'Wash visits'
         : kind == Place.wardrobe
         ? 'Wardrobe fittings'
-        : kind == Place.apothecary
+        : kind?.healthService == true
         ? 'Care visits'
         : 'Completed meals';
     return '${input(kind!) == TradeGood.wares ? 'Wares' : 'Provisions'}: ${town.stock[input(kind)]} · Prepared servings: ${b?.portions ?? 0}/4 · '

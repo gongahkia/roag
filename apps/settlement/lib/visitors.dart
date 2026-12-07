@@ -17,6 +17,7 @@ enum VisitorRole {
       place == Place.green ||
           place == Place.hall ||
           place == Place.commons ||
+          place == Place.councilHouse ||
           place == Place.fountainSquare ||
           place == Place.ruinCourt,
     guide => place == Place.gatePlaza,
@@ -92,6 +93,7 @@ class Visit {
 
 class VisitMemory {
   final String visit, venue;
+  final String? name;
   final VisitorRole role;
   final double at;
   final int reward, attendees;
@@ -101,8 +103,9 @@ class VisitMemory {
     this.venue,
     this.at,
     this.reward,
-    this.attendees,
-  );
+    this.attendees, {
+    this.name,
+  });
   Map<String, Object> toJson() => {
     'visit': visit,
     'role': role.name,
@@ -110,10 +113,40 @@ class VisitMemory {
     'at': at,
     'reward': reward,
     'attendees': attendees,
+    'name': ?name,
   };
 }
 
 extension LivingVisitors on Colony {
+  String _visitorName(String id, VisitorRole role, {bool expanded = true}) =>
+      ResidentIdentity.variedName(
+        '${world.seed}:$id:${role.name}',
+        expanded: expanded,
+      );
+
+  bool _visitorNameMatches(Object? name, String id, VisitorRole role) {
+    if (name is! String || !ResidentIdentity.validName(name)) return false;
+    final parts = name.split(' ');
+    final surname = int.tryParse(parts.last) != null && parts.length > 1
+        ? parts[parts.length - 2]
+        : parts.last;
+    return [
+      _visitorName(id, role),
+      _visitorName(id, role, expanded: false),
+      role.personName,
+    ].any((expected) => expected.split(' ').last == surname);
+  }
+
+  void _nameVisitor(Visit visit) {
+    if (households.enabled) {
+      visit.actor.name = ResidentIdentity.reserveName(
+        visit.id,
+        _visitorName(visit.id, visit.role),
+        {...livingNames, ...?neighbourNames?.call()},
+      );
+    }
+  }
+
   String? startFreight(
     String shipment,
     String venue, {
@@ -135,6 +168,7 @@ extension LivingVisitors on Colony {
           )
           ..freight = shipment
           ..exporting = exporting;
+    _nameVisitor(visit);
     visit.actor.destination = venue;
     visits[visit.id] = visit;
     plan(visit.actor);
@@ -232,6 +266,7 @@ extension LivingVisitors on Colony {
       clock,
       visitorEntry,
     );
+    _nameVisitor(v);
     visits[v.id] = v;
     visitorCooldown[v.role] =
         clock +
@@ -479,6 +514,7 @@ extension LivingVisitors on Colony {
                 clock,
                 reward,
                 v.awarded.length,
+                name: v.actor.name == v.role.personName ? null : v.actor.name,
               ),
             );
             if (visitHistory.length > 24) visitHistory.removeAt(0);
@@ -668,7 +704,11 @@ extension LivingVisitors on Colony {
     for (final h in history) {
       if (h is! Map) bad();
       final vid = id(h['visit']);
-      if (!historyIds.add(vid)) bad();
+      final name = h['name'];
+      if (!historyIds.add(vid) ||
+          name != null && !_visitorNameMatches(name, vid, role(h['role']))) {
+        bad();
+      }
       visitHistory.add(
         VisitMemory(
           vid,
@@ -677,6 +717,7 @@ extension LivingVisitors on Colony {
           numAt(h, 'at', 0, clock),
           intAt(h, 'reward', 0, 2000),
           intAt(h, 'attendees', 0, 20000),
+          name: name as String?,
         ),
       );
     }
@@ -750,13 +791,15 @@ extension LivingVisitors on Colony {
       final a = row['actor'] as Map, r = v.actor;
       if (a['id'] != vid ||
           a['bodyId'] != type.body ||
-          a['name'] != type.personName ||
+          (a['name'] != type.personName &&
+              !_visitorNameMatches(a['name'], vid, type)) ||
           a['active'] != true ||
           a['arrived'] != true ||
           a['workId'] != null) {
         bad();
       }
       r
+        ..name = a['name'] as String
         ..cell = cell(a['cell'])
         ..x = numAt(a, 'x', world.left.toDouble(), world.right.toDouble())
         ..y = numAt(a, 'y', world.top.toDouble(), world.bottom.toDouble())

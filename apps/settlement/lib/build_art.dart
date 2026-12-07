@@ -74,6 +74,8 @@ class BuildArt {
     'ferry-landing',
   ];
   static const civicSprites = [
+    'field-clinic',
+    'council-house',
     'landmark-pyramid',
     'landmark-pavilion',
     'landmark-terrace',
@@ -682,7 +684,11 @@ class BuildArt {
     final road = scene.at(c).road;
     final color = Color.lerp(
       const Color(0xff7b7660),
-      road == RoadKind.lantern
+      road == RoadKind.retainedPass
+          ? const Color(0xffc5d9dc)
+          : road == RoadKind.mountainCut
+          ? const Color(0xffbda28b)
+          : road == RoadKind.lantern
           ? const Color(0xffb5a08c)
           : road == RoadKind.causeway
           ? const Color(0xffb9c1b6)
@@ -730,6 +736,17 @@ class BuildArt {
       canvas.drawRect(Rect.fromLTWH(x, y, 12, 12), Paint()..color = color);
       frame(canvas, 'dirt', c, const Color(0xff777058), opacity: opacity);
       canvas.restore();
+    }
+    if (road.mountainPass) {
+      frame(
+        canvas,
+        road == RoadKind.retainedPass
+            ? 'mountain-retaining-wall'
+            : 'mountain-trail-marker',
+        c,
+        const Color(0xffd5c5a2),
+        opacity: opacity,
+      );
     }
     if (road == RoadKind.lantern) {
       canvas.drawRect(
@@ -836,6 +853,8 @@ class BuildArt {
     Place.tailor: ('weaver-house', Color(0xffc6aacb)),
     Place.wardrobe: ('weaver-house', Color(0xffb0c0d0)),
     Place.apothecary: ('weaver-house', Color(0xffa6c6a3)),
+    Place.fieldClinic: ('field-clinic', Color(0xffa9c3c8)),
+    Place.councilHouse: ('council-house', Color(0xffe2bf88)),
     Place.alchemist: ('civic-archive', Color(0xffb6a2d0)),
     Place.jeweller: ('stall-tools', Color(0xffdfc18c)),
     Place.bakehouse: ('carpenter-shop', Color(0xffd4af81)),
@@ -865,6 +884,7 @@ class BuildArt {
     Place.waysideChapel: ('civic-cross-chapel', Color(0xffc7bb92)),
     Place.starShrine: ('civic-star-chapel', Color(0xffa8bcb7)),
     Place.memorial: ('civic-memorial', Color(0xffc8ad94)),
+    Place.surveyCamp: ('mountain-survey-camp', Color(0xffe0bb7c)),
     Place.workshop: ('workshop', Color(0xffb5beb6)),
     Place.lumberCamp: ('workshop', Color(0xffa7be83)),
     Place.mineralWorks: ('workshop', Color(0xffa5bac5)),
@@ -1111,6 +1131,8 @@ class BuildArt {
     Tool.repair => 'workshop',
     Tool.remove || Tool.clear => 'clear',
     Tool.bridge => 'bridge-h',
+    Tool.mountainCut => 'mountain-trail-marker',
+    Tool.retainedPass => 'mountain-retaining-wall',
     _ => exteriors[tool.place]?.$1 ?? 'road2',
   };
   static final Map<Tool, Landscape> samples = {

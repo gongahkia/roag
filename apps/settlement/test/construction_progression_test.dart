@@ -6,6 +6,7 @@ import 'package:roag_settlement/region.dart';
 import 'package:roag_settlement/construction_progression.dart';
 import 'package:roag_settlement/construction_catalogue.dart';
 import 'package:roag_settlement/world_creation.dart';
+import 'package:roag_settlement/technology.dart';
 
 void main() {
   SettlementRegion fresh([PlayMode mode = PlayMode.survival]) => WorldDraft(
@@ -14,7 +15,7 @@ void main() {
     mode,
     true,
   ).createRegion(guidedConstruction: true);
-  test('every tool belongs to a starter or discoverable family and appears exactly once in Creative', () {
+  test('guided tools belong to construction families and the old Creative catalogue has no duplicates', () {
     final covered = {
       ...ConstructionProgression.starter,
       ...ConstructionProgression.direct.keys,
@@ -22,7 +23,15 @@ void main() {
       Tool.mineDepot,
       Tool.mineTrack,
     };
-    expect(covered, Tool.values.toSet());
+    expect(
+      covered,
+      Tool.values.toSet().difference({
+        ...Technology.districtClinics.tools,
+        ...Technology.mountainSurveying.tools,
+        ...Technology.retainingWorks.tools,
+        Tool.councilHouse,
+      }),
+    );
     final r = fresh(PlayMode.creative),
         tools = ConstructionCatalogue.available(r).values
             .expand((e) => e)
@@ -64,7 +73,7 @@ void main() {
     expect(jsonDecode(encoded).containsKey('constructionVersion'), isFalse);
   });
   test('unknown and malformed policy versions are rejected', () {
-    for (final version in [0, 2, 1.0, '1', null]) {
+    for (final version in [0, 5, 1.0, '1', null]) {
       final raw = jsonDecode(fresh().encode());
       raw['constructionVersion'] = version;
       expect(

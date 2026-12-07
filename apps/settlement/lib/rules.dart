@@ -16,6 +16,9 @@ abstract final class Rules {
   static const morningEnd = 15.0, eveningStart = 90.0, nightStart = 125.0;
   static const startingMoney = 200000;
   static const costs = {
+    'surveyCamp': 14000,
+    'mountainCut': 5000,
+    'retainedPass': 4000,
     'firehouse': 18000,
     'watchpost': 14000,
     'refuge': 10000,
@@ -28,6 +31,8 @@ abstract final class Rules {
     'communityKitchen': 14000,
     'foodStall': 10000,
     'apothecary': 18000,
+    'fieldClinic': 26000,
+    'councilHouse': 20000,
     'alchemist': 22000,
     'jeweller': 20000,
     'foragingCamp': 12000,

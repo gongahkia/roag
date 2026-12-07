@@ -3,6 +3,40 @@ import 'discoveries.dart';
 
 // only new guided regions use these families; existing saves retain their access.
 abstract final class ConstructionProgression {
+  static const foundation = {
+    Tool.cottage,
+    Tool.path,
+    Tool.garden,
+    Tool.workshop,
+    Tool.market,
+    Tool.green,
+    Tool.clear,
+    Tool.bridge,
+    Tool.remove,
+  };
+  static const villageTrades = {
+    Tool.chimneyCottage,
+    Tool.clayCottage,
+    Tool.stoneRoad,
+    Tool.gardenPath,
+    Tool.plant,
+    Tool.repair,
+    Tool.watchpost,
+    Tool.firehouse,
+    Tool.refuge,
+  };
+  static const townStudies = {
+    Discovery.civicPalace,
+    Discovery.mineralWorks,
+    Discovery.mushroomFarm,
+    Discovery.lanternRoad,
+    Discovery.stonefolk,
+    Discovery.tundra,
+    Discovery.caverns,
+    Discovery.emberlands,
+  };
+  static const cavernFoundation = {Tool.mushroomFarm, Tool.lanternRoad};
+
   static const starter = {
     Tool.cottage,
     Tool.path,

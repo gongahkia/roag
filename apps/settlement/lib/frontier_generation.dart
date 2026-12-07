@@ -5,8 +5,9 @@ import 'local_village.dart';
 abstract final class FrontierGeneration {
   static (Landscape, LocalVillage) create(
     String input,
-    EnvironmentPreset preset,
-  ) {
+    EnvironmentPreset preset, {
+    bool variedNames = false,
+  }) {
     if (!preset.newFrontier) {
       throw ArgumentError('A new frontier preset is required.');
     }
@@ -119,7 +120,12 @@ abstract final class FrontierGeneration {
       for (var y = area.top; y < area.bottom; y++)
         for (var x = area.start; x < area.right; x++) bare.at(Cell(x, y)),
     ];
-    final plan = VillagePlan.generate(bare, area, terrain);
+    final plan = VillagePlan.generate(
+      bare,
+      area,
+      terrain,
+      variedNames: variedNames,
+    );
     if (plan == null) throw StateError('Missing frontier community.');
     for (final e in plan.patch.entries) {
       put(e.key, e.value);

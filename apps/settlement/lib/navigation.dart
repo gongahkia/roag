@@ -14,7 +14,12 @@ double terrainRoadCost(
   double? weatherCost,
   double marshCost = 1.5,
 }) {
-  if (lot.road == RoadKind.causeway) return 1;
+  if (lot.road == RoadKind.causeway || lot.road == RoadKind.retainedPass) {
+    return 1;
+  }
+  if (lot.road == RoadKind.mountainCut) {
+    return 1.15 * (weatherCost ?? (rain ? Rules.rainCost : 1));
+  }
   if (lot.road == RoadKind.lantern) return 1 / 1.35;
   if (lot.road == RoadKind.stone) return roadCost(lot.road, rain);
   // wet ground subsumes the lesser rain penalty; bridges behave like dry paths.

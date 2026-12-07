@@ -31,6 +31,7 @@ abstract final class ConstructionCatalogue {
     ],
     'Preparedness': [Tool.firehouse, Tool.watchpost, Tool.refuge, Tool.repair],
     'Social': [
+      Tool.councilHouse,
       Tool.green,
       Tool.hall,
       Tool.commons,
@@ -93,7 +94,12 @@ abstract final class ConstructionCatalogue {
       Tool.frontierGate,
       Tool.wideFrontierGate,
     ],
-    'Specialist workshops': [Tool.apothecary, Tool.alchemist, Tool.jeweller],
+    'Specialist workshops': [
+      Tool.apothecary,
+      Tool.fieldClinic,
+      Tool.alchemist,
+      Tool.jeweller,
+    ],
     'Farming and crafts': [
       Tool.windmill,
       Tool.apiary,
@@ -113,6 +119,7 @@ abstract final class ConstructionCatalogue {
       Tool.cistern,
       Tool.washPlace,
     ],
+    'Mountain works': [Tool.surveyCamp, Tool.mountainCut, Tool.retainedPass],
     'Mine logistics': [Tool.mineralWorks, Tool.mineDepot, Tool.mineTrack],
     'Roads': [
       Tool.path,
@@ -145,5 +152,17 @@ abstract final class ConstructionCatalogue {
               if (region.toolAvailable(t) && seen.add(t)) t,
           ],
     };
+  }
+
+  static List<Tool> ranked(SettlementRegion region, Map<String, int> uses) {
+    final options = {
+      ...basics.where(region.toolAvailable),
+      ...available(region).values.expand((tools) => tools),
+    }.toList();
+    final order = {for (var i = 0; i < options.length; i++) options[i]: i};
+    return options..sort((a, b) {
+      final frequency = (uses[b.name] ?? 0).compareTo(uses[a.name] ?? 0);
+      return frequency == 0 ? order[a]!.compareTo(order[b]!) : frequency;
+    });
   }
 }

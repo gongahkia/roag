@@ -20,6 +20,14 @@ class SpecialEvent {
     SpecialKind.harvest => 'Good harvest',
     SpecialKind.marketDay => 'Market day',
   };
+  String get news => newsFor(kind);
+  static String newsFor(SpecialKind kind) => switch (kind) {
+    SpecialKind.rain =>
+      'A shower swept through town. The stone roads stayed firm underfoot.',
+    SpecialKind.harvest => 'The farms brought in an unusually good harvest.',
+    SpecialKind.marketDay =>
+      'It was Market day, and the stalls drew more interest than usual.',
+  };
   String get effect => switch (kind) {
     SpecialKind.rain => 'Dirt and Garden Paths are 20% slower. Stone Roads stay quick; covered Halls are preferred.',
     SpecialKind.harvest => 'Actual Farm work earns 25% more. Connected Farms need workers, not just ownership.',
