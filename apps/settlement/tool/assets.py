@@ -8,10 +8,38 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'tools'))
 from asset_catalog import Png, encode_rgba_png
+from almanac_copy import annotate_frames
 
 APP = ROOT / 'apps/settlement'
 SOURCE = 'assets/urizen/urizen_onebit_tileset__v2d0.png'
+SIGNETS = {
+    'signet-seed-casket': (25, 42),
+    'signet-loom-weight': (24, 29),
+    'signet-care-cup': (25, 43),
+    'signet-pilot-tally': (25, 39),
+    'signet-guest': (44, 7),
+    'signet-granary': (43, 8),
+    'signet-grove': (44, 1),
+    'signet-ward': (47, 34),
+    'signet-tide': (43, 9),
+    'signet-archive': (14, 35),
+    'signet-ferry-writ': (14, 34),
+    'signet-sluice-key': (45, 12),
+    'signet-merchant-ledger': (42, 9),
+}
+LETTER_ART = {
+    'initiative-oven': (3, 14),
+    'initiative-sluice': (3, 56),
+    'initiative-healing-leaf': (6, 41),
+    'initiative-care-case': (9, 60),
+    'initiative-pilot-boat': (24, 32),
+}
 FRAMES = {
+    'mountain-survey-camp': (6, 64),
+    'mountain-trail-marker': (6, 56),
+    'mountain-retaining-wall': (25, 38),
+    'field-clinic': (6, 54),
+    'council-house': (6, 62),
     'district-r33-c007': (33, 7),
     'district-r33-c008': (33, 8),
     'district-r33-c009': (33, 9),
@@ -915,7 +943,7 @@ def runtime_atlas(native):
 def products():
     png = Png(ROOT / SOURCE)
     frames, output, native = {}, {}, {}
-    for name, (row, col) in FRAMES.items():
+    for name, (row, col) in (FRAMES | SIGNETS | LETTER_ART).items():
         rect = [1 + col * 13, 1 + row * 13, 12, 12]
         rgba = bytearray(png.crop(rect))  # validates every exact source rectangle
         for i in range(0, len(rgba), 4):
@@ -923,7 +951,9 @@ def products():
                 rgba[i+3] = 0
         data = encode_rgba_png(12, 12, rgba)
         output[f'assets/images/{name}.png'] = data
-        native[name] = (12, 12, bytes(rgba))
+        # research icons load in the tech tree with Flutter image assets.
+        if name not in SIGNETS and name not in LETTER_ART:
+            native[name] = (12, 12, bytes(rgba))
         frames[name] = {
             'id': f'urizen-onebit-r{row:02d}-c{col:03d}',
             'source': SOURCE, 'rect': rect, 'footprint': [1, 1],
@@ -1021,6 +1051,10 @@ def products():
                         'story-circle':'visitor-torch is shown in the storyteller inspector'},
         'animation':'no source animation order verified; existing procedural travel and gestures only',
     }
+    annotate_frames(ROOT, frames)
+    field_notes = {name: {'file': frame['file'], 'almanac': frame.pop('almanac')}
+                   for name, frame in frames.items()}
+    output['assets/almanac.json'] = (json.dumps(field_notes, ensure_ascii=False, separators=(',', ':'))+'\n').encode()
     output['assets/manifest.json'] = (json.dumps(manifest, indent=2)+'\n').encode()
     output['assets/SourceCodePro-Regular.otf'] = (ROOT/'assets/fonts/SourceCodePro-Regular.otf').read_bytes()
     output['assets/LICENSE-SourceCodePro.md'] = (ROOT/'assets/fonts/LICENSE-SourceCodePro.md').read_bytes()
@@ -1039,4 +1073,4 @@ if __name__ == '__main__':
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
-    print(f'Verified {len(FRAMES)+len(ICONS)} source crops and {len(BODIES) + len(EXTRA_BODIES)} actor bodies and {len(WORK_POSES)} work stances × {len(PALETTES)} palettes, manifest and unmodified font.' if check else 'Exported small settlement asset set.')
+    print(f'Verified {len(FRAMES) + len(SIGNETS) + len(ICONS)} source crops and {len(BODIES) + len(EXTRA_BODIES)} actor bodies and {len(WORK_POSES)} work stances × {len(PALETTES)} palettes, manifest and unmodified font.' if check else 'Exported small settlement asset set.')
