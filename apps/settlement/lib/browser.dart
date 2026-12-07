@@ -58,3 +58,10 @@ void exportFile(String text) => _export(text.toJS);
 Future<String> importFile() async => (await _import().toDart).toDart;
 void sound(String kind) => _sound(kind.toJS);
 void mute(bool value) => _mute(value.toJS);
+
+@JS('settlementPlatform.buildUsage')
+external JSString _buildUsage();
+@JS('settlementPlatform.saveBuildUsage')
+external void _saveBuildUsage(JSString value);
+String buildUsage() => _buildUsage().toDart;
+void saveBuildUsage(String value) => _saveBuildUsage(value.toJS);

@@ -1,8 +1,6 @@
 import 'model.dart';
 import 'colony.dart';
 import 'region.dart';
-import 'local_development.dart';
-import 'land_expansion.dart';
 import 'rules.dart';
 
 class GuideChoice {
@@ -20,7 +18,6 @@ class OpeningGuide {
   const OpeningGuide(this.title, this.message, this.choice, this.requirements);
   factory OpeningGuide.of(SettlementRegion r) {
     final town = r.active, c = town.colony, w = c.world;
-    final development = LocalDevelopment.of(town);
     final homes = w.cottages.entries
         .where((e) => w.access(e.value) != null && c.usable(e.key))
         .length;
@@ -44,38 +41,29 @@ class OpeningGuide {
       ),
       (label: 'A staffed, road-connected Market', met: market),
       (label: 'Village reached', met: village),
-      if (r.progression == ProgressionMode.discovery) ...[
+      if (r.hasLandOffer)
         (
           label:
-              'Connected improved tiles · ${development.tiles}/${r.parcelImprovements}',
-          met: development.tiles >= r.parcelImprovements,
+              'Regional budget · ${Rules.coins(r.capital.colony.session.money)}/${Rules.coins(SettlementRegion.foundingCost)} coins',
+          met: r.capital.colony.session.money >= SettlementRegion.foundingCost,
         ),
-        (
-          label:
-              'Housing, work and social/safety types · ${development.kinds}/3',
-          met: development.kinds >= 3,
-        ),
-      ],
-      (
-        label:
-            'Land budget · ${Rules.coins(c.session.money)}/${Rules.coins(r.parcelPrice)} coins',
-        met: c.session.money >= r.parcelPrice,
-      ),
     ];
     OpeningGuide guide(String title, String message, GuideChoice choice) =>
         OpeningGuide(title, message, choice, needs);
     if (r.freeBuild) {
       return guide(
         'Build freely',
-        'Creative includes all construction. Open a category to find its tools; there are no development or coin requirements.',
+        r.researchOnlyConstruction
+            ? 'Build with the tools you know. Learn more in the tech tree without spending coins.'
+            : 'Creative includes all construction. Open a category to find its tools; there are no development or coin requirements.',
         const GuideChoice.build(Tool.cottage),
       );
     }
     if (c.session.money < Rules.cost('cottage') && homes < 4) {
       return guide(
         'Recover your building budget',
-        'Undo can reverse recent construction while preserving time and earned income. Otherwise, run at 1× to receive the town grant; built workplaces also need residents and road access.',
-        GuideChoice.action(c.session.canUndo ? 'undo' : 'resume'),
+        'Let the town grant refill the treasury. Connected workplaces also earn income once residents arrive and start work.',
+        const GuideChoice.action('resume'),
       );
     }
     if (w.cottages.length > homes) {
@@ -108,7 +96,7 @@ class OpeningGuide {
             ? 'Build a Market beside the connected path. It needs a resident to arrive and work there.'
             : !connectedMarket
             ? 'The Market needs a path back to the arrival lane. Repair that connection before adding another Market.'
-            : 'A resident must reach the Market and work there. Run at 1× to watch staffing; at night, wait for morning. If everyone already has a job, add another connected home.',
+            : 'A resident must reach the Market and work there. Run at 2× to watch staffing; at night, wait for morning. If everyone already has a job, add another connected home.',
         markets.isEmpty
             ? const GuideChoice.build(Tool.market)
             : !connectedMarket
@@ -119,7 +107,7 @@ class OpeningGuide {
     if (!village) {
       return guide(
         'Let real work earn the milestone',
-        'Use 1× while watching the first work shifts. Village needs four residents, three earned work coins and a staffed Market. Grants and building placement do not count as work.',
+        'Use 2× while watching the first work shifts. Village needs four residents, three earned work coins and a staffed Market. Grants and building placement do not count as work.',
         const GuideChoice.action('guide'),
       );
     }
@@ -130,24 +118,16 @@ class OpeningGuide {
         const GuideChoice.action('discoveries'),
       );
     }
-    if (!development.meets(r.parcelImprovements)) {
-      return guide(
-        'Prepare the first parcel',
-        'Connected homes, workplaces and social/safety spaces count. Add a Park and a Workshop or another home; ordinary dirt paths do not add improvement tiles.',
-        const GuideChoice.build(Tool.green),
-      );
-    }
-    if (w.parcels.isEmpty) {
-      return guide(
-        'Explore adjoining land',
-        'Open Expand land and check the requirements. Confirming spends the quoted coins; reaching the requirements does not spend automatically.',
-        const GuideChoice.action('land'),
-      );
-    }
-    return guide(
-      'Connect your new neighbours',
-      'Extend roads into the new parcel. Discovered villages share this town; the Region map founds separate settlements with their own construction and residents.',
-      const GuideChoice.build(Tool.path),
-    );
+    return r.hasLandOffer
+        ? guide(
+            'Review the land offer',
+            'Choose a charter to found a separate settlement with its own residents and treasury.',
+            const GuideChoice.action('land-offer'),
+          )
+        : guide(
+            'Village established',
+            'Keep building and let residents put your workplaces and public spaces to use.',
+            const GuideChoice.action('guide'),
+          );
   }
 }

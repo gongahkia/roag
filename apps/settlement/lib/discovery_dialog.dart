@@ -1,7 +1,9 @@
 import 'dart:math' as math;
-import 'dart:ui' show PointerDeviceKind;
 
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide Text;
+
+import 'coin_text.dart' show Text;
+import 'decision_dialogue.dart';
 
 import 'region.dart';
 import 'model.dart';
@@ -21,6 +23,7 @@ class DiscoveryDialog extends StatelessWidget {
           offer,
           celebrate: celebrate,
           unlocks: region.constructionUnlocks,
+          describe: region.discoveryDescription,
         ),
       );
     }
@@ -35,16 +38,18 @@ class DiscoveryDialog extends StatelessWidget {
             children: [
               Text(
                 region.freeBuild
-                    ? 'Creative includes every discoverable building and environment.'
+                    ? 'Creative includes every discoverable environment. Learn building plans for free in the tech tree.'
                     : region.progression != ProgressionMode.discovery
-                    ? 'This saved region keeps its original construction catalogue and discovery rules.'
+                    ? (region.researchOnlyConstruction
+                          ? 'Building plans are available through the tech tree.'
+                          : 'This saved region keeps its original construction catalogue and discovery rules.')
                     : 'Keep building. The first discovery comes with Village development or three days; later offers follow every two seasons, plus regional milestones.',
               ),
               if (region.discoveries.isNotEmpty) const SizedBox(height: 12),
               for (final d in region.discoveries)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
-                  child: Text('${d.label}\n${d.description}'),
+                  child: Text('${d.label}\n${region.discoveryDescription(d)}'),
                 ),
             ],
           ),
@@ -64,327 +69,275 @@ class _DiscoveryOfferDialog extends StatelessWidget {
   final DiscoveryOffer offer;
   final bool celebrate;
   final List<Tool> Function(Discovery) unlocks;
+  final String Function(Discovery) describe;
   const _DiscoveryOfferDialog(
     this.offer, {
     required this.celebrate,
     required this.unlocks,
+    required this.describe,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Dialog(
-      constraints: const BoxConstraints(maxWidth: 1016),
-      insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 18),
-      backgroundColor: Colors.transparent,
-      elevation: 0,
-      child: LayoutBuilder(
-        builder: (context, viewport) {
-          final narrow = viewport.maxWidth < 720;
-          const minCardWidth = 192.0;
-          const gap = 13.0;
-          final padding = narrow ? 14.0 : 25.0;
-          final totalGaps = gap * (offer.choices.length - 1);
-          final lane =
-              ((viewport.maxWidth -
-                          2 * (padding + 1) -
-                          minCardWidth * offer.choices.length -
-                          totalGaps) /
-                      2)
-                  .clamp(17.0, 60.0);
-          final innerWidth = math.max(
-            0.0,
-            viewport.maxWidth - 2 * (lane + padding + 1),
-          );
-          final cardWidth = ((innerWidth - totalGaps) / offer.choices.length)
-              .clamp(minCardWidth, 274.0);
-          final scrolls =
-              (cardWidth + gap) * offer.choices.length - gap > innerWidth + .5;
-          return Stack(
-            children: [
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: lane),
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: const Color(0xff222d25),
-                    borderRadius: BorderRadius.circular(22),
-                    border: Border.all(color: const Color(0xff7f704d)),
-                    boxShadow: const [
-                      BoxShadow(
-                        color: Color(0x660f130f),
-                        blurRadius: 28,
-                        offset: Offset(0, 12),
-                      ),
-                    ],
-                  ),
-                  child: SingleChildScrollView(
-                    padding: EdgeInsets.fromLTRB(padding, 24, padding, 12),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Semantics(
-                          header: true,
-                          child: const Text(
-                            'Seasonal Discoveries',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 25,
-                              color: Color(0xfff3dfad),
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        const Text(
-                          'Choose one lasting opportunity for your region.',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Color(0xffcbd0b9),
-                            height: 1.35,
-                          ),
-                        ),
-                        const SizedBox(height: 23),
-                        ScrollConfiguration(
-                          behavior: ScrollConfiguration.of(context).copyWith(
-                            dragDevices: {
-                              ...ScrollConfiguration.of(context).dragDevices,
-                              PointerDeviceKind.mouse,
-                            },
-                          ),
-                          child: SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: ConstrainedBox(
-                              constraints: BoxConstraints(minWidth: innerWidth),
-                              child: IntrinsicHeight(
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  spacing: gap,
-                                  children: [
-                                    for (final discovery in offer.choices)
-                                      SizedBox(
-                                        width: cardWidth,
-                                        child: _DiscoveryCard(
-                                          discovery,
-                                          unlocks(discovery),
-                                        ),
-                                      ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        if (scrolls)
-                          const Padding(
-                            padding: EdgeInsets.only(top: 10),
-                            child: Text(
-                              'Scroll sideways to see every card.',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(color: Color(0xffcbd0b9)),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              if (celebrate)
-                Positioned.fill(
-                  child: IgnorePointer(child: CoinCelebration(lane: lane)),
-                ),
-            ],
-          );
-        },
-      ),
+    return DecisionOffersDialog(
+      title: 'Seasonal Discoveries',
+      description: 'Choose one lasting opportunity for your region.',
+      dialogue: const [
+        (
+          name: 'The travelling chronicler',
+          sprite: 'person-storyteller-body-v1-cream',
+          words: 'I bring word from the next towns. Which of these leads shall we follow?',
+        ),
+      ],
+      offers: [
+        for (final discovery in offer.choices)
+          _DiscoveryOffer(discovery, unlocks(discovery), describe(discovery)),
+      ],
+      actions: [
+        for (final discovery in offer.choices)
+          FilledButton(
+            onPressed: () => Navigator.pop(context, discovery.id),
+            child: Text('Choose ${discovery.label}'),
+          ),
+      ],
+      celebrate: celebrate,
     );
   }
 }
 
-class _DiscoveryCard extends StatelessWidget {
+class DecisionOffersDialog extends StatelessWidget {
+  const DecisionOffersDialog({
+    super.key,
+    required this.title,
+    required this.offers,
+    this.description = '',
+    this.dialogue = const [],
+    this.celebrate = false,
+    this.actions = const [],
+  });
+
+  final String title, description;
+  final List<Widget> offers;
+  final List<DecisionLine> dialogue;
+  final bool celebrate;
+  final List<Widget> actions;
+
+  @override
+  Widget build(BuildContext context) => Dialog(
+    constraints: const BoxConstraints(maxWidth: 790),
+    alignment: Alignment.center,
+    insetPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 18),
+    backgroundColor: const Color(0xf2222d25),
+    child: Stack(
+      children: [
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Flexible(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(22, 20, 22, 14),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        title,
+                        style: const TextStyle(
+                          fontSize: 24,
+                          color: Color(0xfff3dfad),
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    if (description.isNotEmpty) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        description,
+                        style: const TextStyle(color: Color(0xffcbd0b9)),
+                      ),
+                    ],
+                    if (dialogue.isNotEmpty) ...[
+                      const SizedBox(height: 14),
+                      DecisionDialogue(dialogue),
+                    ],
+                    for (final offer in offers) ...[
+                      const SizedBox(height: 8),
+                      const Divider(color: Color(0xff625e45)),
+                      offer,
+                    ],
+                  ],
+                ),
+              ),
+            ),
+            if (actions.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(22, 0, 22, 14),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Divider(color: Color(0xff625e45)),
+                    DecisionActions(actions),
+                  ],
+                ),
+              ),
+          ],
+        ),
+        if (celebrate)
+          const Positioned.fill(
+            child: IgnorePointer(child: CoinCelebration(lane: 24)),
+          ),
+      ],
+    ),
+  );
+}
+
+class DecisionActions extends StatelessWidget {
+  const DecisionActions(this.actions, {super.key});
+
+  final List<Widget> actions;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    alignment: WrapAlignment.center,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    spacing: 8,
+    runSpacing: 4,
+    children: actions,
+  );
+}
+
+class DecisionUtility extends StatelessWidget {
+  const DecisionUtility({
+    super.key,
+    required this.label,
+    required this.sprite,
+    required this.onPressed,
+  });
+
+  final String label, sprite;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+    tooltip: label,
+    onPressed: onPressed,
+    icon: Image.asset(
+      'assets/images/$sprite.png',
+      width: 24,
+      height: 24,
+      filterQuality: FilterQuality.none,
+      color: const Color(0xffcbd0b9),
+      excludeFromSemantics: true,
+    ),
+  );
+}
+
+class _DiscoveryOffer extends StatelessWidget {
   final Discovery discovery;
   final List<Tool> unlocks;
-  const _DiscoveryCard(this.discovery, this.unlocks);
+  final String description;
+  const _DiscoveryOffer(this.discovery, this.unlocks, this.description);
 
   @override
   Widget build(BuildContext context) {
-    final (suit, category, accent) = switch (discovery.category) {
-      DiscoveryCategory.building => (
-        Icons.square_rounded,
-        'Building',
-        const Color(0xff834834),
-      ),
-      DiscoveryCategory.infrastructure => (
-        Icons.change_history_rounded,
-        'Infrastructure',
-        const Color(0xff5f5839),
-      ),
-      DiscoveryCategory.peoples => (
-        Icons.favorite,
-        'People',
-        const Color(0xff863d4b),
-      ),
-      DiscoveryCategory.biome => (
-        Icons.park,
-        'Environment',
-        const Color(0xff345843),
-      ),
-      DiscoveryCategory.regional => (
-        Icons.diamond,
-        'Regional',
-        const Color(0xff486055),
-      ),
-    };
+    return DecisionOffer(
+      identifier: 'discovery-card-${discovery.name}',
+      title: discovery.label,
+      terms: [('Gain', description)],
+      details: unlocks.isNotEmpty
+          ? DecisionUtility(
+              label: 'View ${unlocks.length} construction unlocks',
+              sprite: 'round3-written-scroll',
+              onPressed: () => showDialog<void>(
+                context: context,
+                builder: (_) => AlertDialog(
+                  title: Text('${discovery.label} · construction'),
+                  content: SizedBox(
+                    width: 420,
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          for (final tool in unlocks)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 10),
+                              child: Text('${tool.label}\n${tool.purpose}'),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('Back to choices'),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          : null,
+    );
+  }
+}
+
+class DecisionOffer extends StatelessWidget {
+  const DecisionOffer({
+    super.key,
+    required this.identifier,
+    required this.title,
+    this.terms = const [],
+    this.details,
+  });
+
+  final String identifier, title;
+  final List<(String, String)> terms;
+  final Widget? details;
+
+  @override
+  Widget build(BuildContext context) {
     return Semantics(
       container: true,
-      identifier: 'discovery-card-${discovery.name}',
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: const Color(0xffeee0b8),
-          borderRadius: BorderRadius.circular(15),
-          border: Border.all(color: const Color(0xffd0b681)),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(5),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: accent.withValues(alpha: .54)),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(13, 11, 13, 9),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    children: [
-                      Icon(suit, size: 15, color: accent),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: Text(
-                          category,
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: accent,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 13),
-                  Align(
-                    alignment: Alignment.center,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: const Color(0xff293229),
-                        border: Border.all(color: accent, width: 2),
-                        borderRadius: BorderRadius.circular(13),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(11),
-                        child: Image.asset(
-                          'assets/images/${discovery.icon}.png',
-                          width: 48,
-                          height: 48,
-                          fit: BoxFit.contain,
-                          filterQuality: FilterQuality.none,
-                          color: const Color(0xfff3d795),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 15),
-                  Text(
-                    discovery.label,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: Color(0xff35291b),
-                      fontSize: 17,
-                      height: 1.16,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    discovery.description,
-                    style: const TextStyle(
-                      color: Color(0xff413625),
-                      fontSize: 12,
-                      height: 1.44,
-                    ),
-                  ),
-                  const Spacer(),
-                  if (unlocks.isNotEmpty)
-                    TextButton(
-                      style: TextButton.styleFrom(
-                        foregroundColor: const Color(0xff2c392f),
-                      ),
-                      onPressed: () => showDialog<void>(
-                        context: context,
-                        builder: (_) => AlertDialog(
-                          title: Text('${discovery.label} · construction'),
-                          content: SizedBox(
-                            width: 420,
-                            child: SingleChildScrollView(
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  for (final tool in unlocks)
-                                    Padding(
-                                      padding: const EdgeInsets.only(
-                                        bottom: 10,
-                                      ),
-                                      child: Text(
-                                        '${tool.label}\n${tool.purpose}',
-                                      ),
-                                    ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          actions: [
-                            TextButton(
-                              onPressed: () => Navigator.pop(context),
-                              child: const Text('Back to choices'),
-                            ),
-                          ],
-                        ),
-                      ),
-                      child: Text(
-                        'View ${unlocks.length} construction unlocks',
-                      ),
-                    ),
-                  const SizedBox(height: 18),
-                  FilledButton(
-                    style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xff2c392f),
-                      foregroundColor: const Color(0xfff9e9bf),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                    onPressed: () => Navigator.pop(context, discovery.id),
-                    child: Text(
-                      'Choose',
-                      semanticsLabel: 'Choose ${discovery.label}',
-                    ),
-                  ),
-                  Align(
-                    alignment: Alignment.bottomRight,
-                    child: RotatedBox(
-                      quarterTurns: 2,
-                      child: Icon(suit, size: 15, color: accent),
-                    ),
-                  ),
-                ],
+      identifier: identifier,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 7,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 15,
+                  color: Color(0xfff3dfad),
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
-          ),
+            for (final (label, value) in terms)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: 92,
+                    child: Text(
+                      label,
+                      style: const TextStyle(color: Color(0xffd9b983)),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(child: Text(value)),
+                ],
+              ),
+            ?details,
+          ],
         ),
       ),
     );
@@ -392,6 +345,7 @@ class _DiscoveryCard extends StatelessWidget {
 }
 
 class CoinCelebration extends StatefulWidget {
+  static const duration = Duration(milliseconds: 1650);
   final double lane;
   const CoinCelebration({required this.lane, super.key});
 
@@ -403,7 +357,7 @@ class CoinCelebrationState extends State<CoinCelebration>
     with SingleTickerProviderStateMixin {
   late final progress = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1650),
+    duration: CoinCelebration.duration,
   );
 
   @override

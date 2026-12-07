@@ -64,6 +64,8 @@
     if (queuedPack) {const next = queuedPack; queuedPack = null; startPack(next);}
   }
   window.settlementPlatform = {
+    buildUsage() { return localStorage.getItem(key + '.build-usage') || '{}'; },
+    saveBuildUsage(value) { localStorage.setItem(key + '.build-usage', value); },
     showLoading() { window.settlementLoading?.start(); },
     loadingProgress(value) { window.settlementLoading?.update(value); },
     hideLoading() {

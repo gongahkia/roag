@@ -72,6 +72,9 @@ class _RoomEditorState extends State<RoomEditor> {
             .toList(),
         layout = store.layouts[owner],
         plan = InteriorPlan.forTarget(widget.target, widget.colony);
+    final designs = designItems
+        .where((item) => store.canCommission(item.value!))
+        .toList();
     return AlertDialog(
       title: const Text('Furnish room'),
       content: SizedBox(
@@ -126,20 +129,20 @@ class _RoomEditorState extends State<RoomEditor> {
                 children: [
                   DropdownButton<String>(
                     value: kind,
-                    items: designItems,
+                    items: designs,
                     menuWidth: (MediaQuery.sizeOf(context).width - 80).clamp(
                       240.0,
                       560.0,
                     ),
                     // hidden catalogue labels must not participate in every closed-button layout.
                     selectedItemBuilder: (context) => [
-                      for (final k in RoomArt.kinds)
-                        if (k.id == kind)
+                      for (final design in designs)
+                        if (design.value == kind)
                           SizedBox(
                             width: (MediaQuery.sizeOf(context).width - 140)
                                 .clamp(160.0, 360.0),
                             child: Text(
-                              designLabel(k),
+                              designLabel(RoomArt.byId[kind]!),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -192,18 +195,6 @@ class _RoomEditorState extends State<RoomEditor> {
                           ? 'Restore default furniture'
                           : 'Use empty layout',
                     ),
-                  ),
-                  TextButton(
-                    onPressed: store.undoStack.isEmpty
-                        ? null
-                        : () => edit(store.undo),
-                    child: const Text('Undo room edit'),
-                  ),
-                  TextButton(
-                    onPressed: store.redoStack.isEmpty
-                        ? null
-                        : () => edit(store.redo),
-                    child: const Text('Redo room edit'),
                   ),
                   if (item != null)
                     TextButton(

@@ -1,5 +1,7 @@
 import 'package:flame/components.dart' show Sprite, Vector2;
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide Text;
+
+import 'coin_text.dart' show Text;
 
 import 'model.dart';
 import 'region.dart';

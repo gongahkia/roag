@@ -1,18 +1,21 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide Text;
+
+import 'coin_text.dart' show Text;
 
 import 'model.dart';
 import 'colony.dart';
 import 'region.dart';
+import 'resident_identity.dart';
 import 'world_generation.dart';
 
 enum PlayMode {
   survival(
     'Survival',
-    'Earn coins, choose discoveries and prepare for incidents.',
+    'Earn coins, research technology and prepare for incidents.',
   ),
   creative(
     'Creative',
-    'Build freely with all tools and non-destructive events.',
+    'Build and research for free. Events are non-destructive.',
   );
 
   final String label, description;
@@ -37,7 +40,10 @@ class WorldDraft {
   // recorded/programmatic drafts retain their catalogue unless creation opts in.
   SettlementRegion createRegion({
     bool guidedConstruction = false,
+    bool knowledgeProgression = false,
+    bool paidTechnology = false,
     bool ecologicalTerrain = false,
+    bool livingTowns = false,
   }) {
     final r = SettlementRegion.fromColony(
       Colony(
@@ -49,13 +55,34 @@ class WorldDraft {
         ..incidentMode = mode == PlayMode.creative
             ? IncidentMode.peaceful
             : IncidentMode.standard,
+      name: !livingTowns || seed == '202'
+          ? 'First Hearth'
+          : ResidentIdentity.landName(seed, const [
+              'Hearth',
+              'Rise',
+              'Green',
+              'Landing',
+              'Cross',
+              'Well',
+              'Fold',
+              'Haven',
+            ]),
+      variedNames: livingTowns,
+      expandedNames: livingTowns,
       progression: mode == PlayMode.creative
           ? ProgressionMode.freeBuild
           : ProgressionMode.discovery,
     );
+    if (livingTowns) {
+      r.enableHouseholdLife(fresh: true);
+    }
     if (frontiers || preset.newFrontier) r.enableFrontiers();
-    if (guidedConstruction) {
-      r.constructionVersion = 1;
+    if (guidedConstruction || knowledgeProgression || paidTechnology) {
+      if (paidTechnology) {
+        r.enableResearchConstruction();
+      } else {
+        r.constructionVersion = knowledgeProgression ? 2 : 1;
+      }
       r.journeyVersion = 1;
     }
     return r;

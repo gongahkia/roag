@@ -3,7 +3,10 @@ import 'dart:convert';
 
 import 'package:flame/game.dart';
 import 'package:flutter/gestures.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide Text, Tooltip;
+
+import 'coin_text.dart' show Text, Tooltip;
+
 import 'package:flutter/services.dart';
 
 import 'browser.dart' as browser;
@@ -12,24 +15,31 @@ import 'colony.dart';
 import 'ferry_dialog.dart';
 import 'rules.dart';
 import 'appearance.dart';
+import 'climate.dart' show Season, WeatherKind;
+import 'world_banner.dart';
 import 'settlement_game.dart';
-import 'build_thumbnail.dart';
 import 'build_art.dart';
-import 'dialogue.dart';
 import 'resident_request.dart';
+import 'town_life_dialog.dart';
 import 'world_creation.dart';
 import 'region.dart';
 import 'region_map.dart';
 import 'discovery_dialog.dart';
+import 'decision_dialogue.dart';
+import 'founding_audience.dart';
 import 'construction_catalogue.dart';
+import 'almanac_dialog.dart';
+import 'civic_mandates_dialog.dart';
+import 'radial_build_menu.dart';
 import 'opening_guide.dart';
 import 'opening_guide_widgets.dart';
+import 'knowledge_dialog.dart';
+import 'technology.dart';
 import 'interior.dart';
 import 'frontier_dialog.dart';
 import 'interior_view.dart';
 import 'vessel_presentation.dart';
-import 'land_expansion.dart';
-import 'land_expansion_dialog.dart';
+import 'region_unlock_dialog.dart';
 import 'hud_scene_cache.dart';
 
 void main() => runApp(const SettlementApp());
@@ -67,11 +77,115 @@ class LandscapePage extends StatefulWidget {
   State<LandscapePage> createState() => _LandscapePageState();
 }
 
+enum _MapPressKind { build, inspect, pan, secondary }
+
+class _MapPress {
+  final int pointer;
+  final _MapPressKind kind;
+  final Cell tile;
+  final Offset origin;
+  final Duration startedAt;
+  Offset last;
+  bool dragged = false, painting = false;
+  Tool? heldTool;
+
+  _MapPress(this.pointer, this.kind, this.tile, this.origin, this.startedAt)
+    : last = origin;
+
+  bool get movesCamera =>
+      kind == _MapPressKind.pan || kind == _MapPressKind.secondary && !painting;
+}
+
 class _LandscapePageState extends State<LandscapePage> {
   late SettlementRegion region;
+  Timer? charterCelebration, seasonBannerTimer, landBannerTimer, areaArrival;
+  Timer? visitCheckpoint;
+  String? unlockedLand;
+  String? visitedArea, connectedArea;
+  int visitNumber = 0, charterNumber = 0;
+  late (RegionalTown, Season, int) lastSeason;
+  (Season, int)? pendingSeason, seasonBanner;
+  String? ambience;
+  (RegionalTown, int, int, String?)? lastAudioState;
+  bool audioMuted = false;
+
+  void syncAudio() {
+    final town = region.active;
+    final centre = game.pick(
+      Offset(game.canvasSize.x / 2, game.canvasSize.y / 2),
+    );
+    final world = session.world;
+    final biome = world.contains(centre) ? world.biomeAt(centre) : null;
+    final incident = colony.incident;
+    final bed = switch (colony.weather) {
+      _ when biome == EnvironmentPreset.caverns => 'cave',
+      WeatherKind.rain => 'rain',
+      WeatherKind.wind || WeatherKind.snow => 'wind',
+      _
+          when incident?.kind == IncidentKind.fire ||
+              incident?.kind == IncidentKind.forestFire =>
+        'fire',
+      _
+          when biome == EnvironmentPreset.saltCoast ||
+              biome == EnvironmentPreset.tidalIsles ||
+              biome == EnvironmentPreset.graniteFjord =>
+        'shore',
+      _ when biome == EnvironmentPreset.river => 'river',
+      _ when colony.season == Season.winter => 'wind',
+      _ when colony.timeOfDay >= Rules.nightStart => 'night',
+      _ => 'birds',
+    };
+    if (bed != ambience) {
+      ambience = bed;
+      browser.sound('ambience/$bed');
+    }
+    final previous = lastAudioState;
+    lastAudioState = (town, town.deliveries, colony.tradeEarned, incident?.id);
+    if (previous != null && identical(previous.$1, town)) {
+      if (incident != null && incident.id != previous.$4) {
+        browser.sound('warning');
+      } else if (town.deliveries > previous.$2 ||
+          colony.tradeEarned > previous.$3) {
+        browser.sound('trade');
+      }
+    }
+  }
+
+  (RegionalTown, Season, int) get currentSeason => (
+    region.active,
+    colony.season,
+    colony.climate.calendar.year(colony.clock),
+  );
+
+  void updateSeasonBanner() {
+    final now = currentSeason;
+    if (lastSeason.$1 != now.$1) {
+      seasonBannerTimer?.cancel();
+      seasonBanner = pendingSeason = null;
+    } else if (lastSeason != now) {
+      pendingSeason = (now.$2, now.$3);
+    }
+    lastSeason = now;
+    if (menuOpen ||
+        unlockedLand != null ||
+        visitedArea != null ||
+        connectedArea != null ||
+        pendingSeason == null) {
+      return;
+    }
+    seasonBanner = pendingSeason;
+    browser.sound('season');
+    pendingSeason = null;
+    seasonBannerTimer?.cancel();
+    seasonBannerTimer = Timer(WorldBanner.duration, () {
+      if (mounted) setState(() => seasonBanner = null);
+    });
+  }
+
   Colony get colony => region.active.colony;
   LandscapeSession get session => colony.session;
   bool migrationSafe = true, needsMigrationSave = false;
+  bool foundingPending = false;
   late final SettlementGame game;
   final focus = FocusNode();
   Tool tool = Tool.cottage;
@@ -79,25 +193,25 @@ class _LandscapePageState extends State<LandscapePage> {
   String saveStatus = 'Autosave in this browser';
   String notice = '';
   int noticeId = 0;
-  bool muted = false, space = false, menuOpen = false;
-  bool introduction = false;
-  bool celebratingLand = false;
-  int landCelebrationId = 0;
-  int landSpent = 0;
+  bool space = false, menuOpen = false;
   DiscoveryOffer? presentedDiscovery;
   bool discoveryPresentationQueued = false;
-  final catalogueKey = GlobalKey();
+  bool brushArmed = false;
+  Cell? radialTile;
+  Offset? radialPoint;
+  List<Tool> radialTools = const [];
+  int? radialPage, radialHighlight;
+  final Map<String, int> buildUsage = {};
   final hudScroll = ScrollController();
-  Offset? inspectionStart;
-  bool inspectionDragged = false;
-  Offset? last;
-  int? pointer;
-  bool panning = false, reportedInvalid = false;
-  Conversation? conversation;
-  InteriorTarget? interior, interiorCandidate;
+  final chronicleSearch = FocusNode();
+  static const _buildHold = Duration(milliseconds: 250);
+  static const _dragSlop = 6.0;
+  _MapPress? mapPress;
+  final holdCursor = ValueNotifier<Offset?>(null);
+  bool reportedInvalid = false;
+  InteriorTarget? interior;
   Colony? interiorColony;
-  Cell? contextBuilding;
-  Offset? contextAnchor;
+  bool followingInterior = false;
   bool preparingTerrain = false,
       terrainLoadStarted = false,
       browserActive = true;
@@ -106,15 +220,20 @@ class _LandscapePageState extends State<LandscapePage> {
   void initState() {
     super.initState();
     HardwareKeyboard.instance.addHandler(hardwareKey);
-    region = const WorldDraft(
-      '202',
-      EnvironmentPreset.plains,
-      PlayMode.survival,
-      true,
-    ).createRegion(guidedConstruction: true, ecologicalTerrain: true);
+    region =
+        const WorldDraft(
+          '202',
+          EnvironmentPreset.plains,
+          PlayMode.survival,
+          true,
+        ).createRegion(
+          paidTechnology: true,
+          ecologicalTerrain: true,
+          livingTowns: true,
+        );
     try {
       final saved = browser.loadLocal();
-      introduction = saved.isEmpty;
+      foundingPending = saved.isEmpty;
       if (saved.isNotEmpty) {
         region = SettlementRegion.decode(saved);
         if (jsonDecode(saved)['discoveries'] == null) {
@@ -147,11 +266,35 @@ class _LandscapePageState extends State<LandscapePage> {
       saveStatus = 'Saved landscape could not be opened';
       notice = 'Temporary landscape. Your saved copy is protected; export before leaving.';
     }
+    if (region.speed != 4) region.setSpeed(2);
+    region.politicsVersion = 1;
+    region.enableConnectedCharters();
+    region.enableHouseholdLife();
+    region.enableResearchConstruction();
+    region.almanac.enabled = true;
     presentedDiscovery = null;
+    try {
+      final usage = jsonDecode(browser.buildUsage());
+      if (usage is Map) {
+        for (final tool in Tool.values) {
+          final count = usage[tool.name];
+          if (count is int && count > 0 && count <= 1000000000) {
+            buildUsage[tool.name] = count;
+          }
+        }
+      }
+    } catch (_) {
+      // construction stays available if preferences cannot be read.
+    }
+    lastSeason = currentSeason;
     game = SettlementGame(
       colony,
       (p) {
-        if (mounted) setState(() => preview = p);
+        if (mounted && (session.stroke != null || game.movingFrom != null)) {
+          setState(() => preview = p);
+        } else {
+          preview = p;
+        }
       },
       onReady: () {
         if (needsMigrationSave && migrationSafe) {
@@ -165,7 +308,7 @@ class _LandscapePageState extends State<LandscapePage> {
           game.suspended = true;
           game.pauseEngine();
           WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted) unawaited(prepareWorld(() => loaded));
+            if (mounted) unawaited(openInitialWorld(loaded));
           });
         }
       },
@@ -175,16 +318,24 @@ class _LandscapePageState extends State<LandscapePage> {
           closeInterior();
         }
         if (mounted) {
-          setState(() {});
+          syncFollowInterior();
+          setState(updateSeasonBanner);
+          syncAudio();
+          if (foundingPending) return;
+          final offerChanged = region.issueLandOffer();
+          final announced = region.unannouncedLandOffer && canPresentDiscovery;
+          if (announced) region.announceLandOffer();
+          if (offerChanged || announced) save();
           queueDiscoveryPresentation();
         }
       },
       onCheckpoint: () {
         if (mounted) unawaited(saveAutomatic());
       },
+      onEnterTown: (id, centre) => visitTown(id, cameraCentre: centre),
     );
     game.region = region;
-    game.introductionVisible = introduction;
+    game.discoveryVisible = foundingPending;
     browser.watchActivity((active) {
       browserActive = active;
       game.suspended = !active || preparingTerrain;
@@ -194,6 +345,24 @@ class _LandscapePageState extends State<LandscapePage> {
         if (game.canvasReady && migrationSafe) save();
       }
     });
+  }
+
+  Future<void> openInitialWorld(SettlementRegion loaded) async {
+    await prepareWorld(() => loaded);
+    if (mounted && foundingPending) await holdFoundingAudience();
+  }
+
+  Future<void> holdFoundingAudience() async {
+    game.discoveryVisible = true;
+    await showDecision<bool>(
+      (_) => FoundingAudience(region),
+      dismissible: false,
+    );
+    if (!mounted) return;
+    setState(() => foundingPending = false);
+    game.discoveryVisible = false;
+    save();
+    focus.requestFocus();
   }
 
   Future<SettlementRegion?> prepareWorld(
@@ -236,13 +405,16 @@ class _LandscapePageState extends State<LandscapePage> {
   }
 
   Future<void> saveAutomatic() async {
-    if (!migrationSafe) return;
+    if (!migrationSafe || foundingPending) return;
     final source = region;
     try {
       final written = await browser.saveLocalAsync(
         source.encode(compactTerrain: true),
       );
-      if (written && mounted && identical(source, region)) {
+      if (written &&
+          mounted &&
+          identical(source, region) &&
+          saveStatus != 'Saved in this browser') {
         setState(() => saveStatus = 'Saved in this browser');
       }
     } catch (_) {
@@ -251,7 +423,7 @@ class _LandscapePageState extends State<LandscapePage> {
         setState(() => saveStatus = 'Not saved · export a copy');
         if (firstFailure) {
           tell(
-            'Browser storage is unavailable or full. Export a portable copy from the menu.',
+            'Browser storage is unavailable or full. Export a portable copy from World files in the regional map.',
           );
         }
       }
@@ -259,6 +431,8 @@ class _LandscapePageState extends State<LandscapePage> {
   }
 
   bool save() {
+    visitCheckpoint?.cancel();
+    if (foundingPending) return false;
     try {
       if (!migrationSafe) throw StateError('Original save is protected.');
       browser.saveLocal(region.encode(compactTerrain: true));
@@ -269,14 +443,14 @@ class _LandscapePageState extends State<LandscapePage> {
       saveStatus = 'Not saved · export a copy';
       if (firstFailure) {
         tell(
-          'Browser storage is unavailable or full. Export a portable copy from the menu.',
+          'Browser storage is unavailable or full. Export a portable copy from World files in the regional map.',
         );
       }
       return false;
     }
   }
 
-  void openInterior(InteriorTarget target) {
+  void openInterior(InteriorTarget target, {bool tracking = false}) {
     if (!target.exists(colony)) return;
     if (target.kind == InteriorKind.shipDeck &&
         !vesselPoses(
@@ -286,41 +460,78 @@ class _LandscapePageState extends State<LandscapePage> {
       tell('The ship is away from the local shore.');
       return;
     }
+    region.almanac.see('interior:${target.kind.name}');
+    if (!tracking) {
+      game.following = null;
+      switch (target.kind) {
+        case InteriorKind.house:
+          browser.sound('door');
+        case InteriorKind.shipDeck || InteriorKind.ferryDeck:
+          browser.sound('deck');
+        case InteriorKind.building:
+          break;
+      }
+    }
     cancelGesture();
     game.clearPreview();
     setState(() {
       interior = target;
+      followingInterior = tracking;
       interiorColony = colony;
       game.interiorVisible = true;
     });
     focus.requestFocus();
   }
 
-  void closeInterior() {
+  void closeInterior({bool stopFollowing = true}) {
     if (!mounted || interior == null) return;
+    if (stopFollowing) game.following = null;
     setState(() {
       interior = null;
+      followingInterior = false;
       interiorColony = null;
       game.interiorVisible = false;
     });
     focus.requestFocus();
   }
 
+  void syncFollowInterior() {
+    final id = game.following;
+    if (id == null) {
+      if (followingInterior) closeInterior(stopFollowing: false);
+      return;
+    }
+    final person = colony.actor(id);
+    final target = person == null
+        ? null
+        : InteriorTarget.forResident(colony, person);
+    if (target == null) {
+      if (interior != null) closeInterior(stopFollowing: false);
+    } else if (target.id != interior?.id || target.kind != interior?.kind) {
+      openInterior(target, tracking: true);
+    }
+  }
+
+  String lockedToolMessage(Tool tool) {
+    final technology = Technology.byTool[tool];
+    if (technology != null && region.usesPaidTechnology) {
+      return 'Research ${technology.label} in the tech tree to build ${tool.label}.';
+    }
+    return 'Look for ${tool.label} in the tech tree or a seasonal letter.';
+  }
+
   void select(Tool next) {
     if (!region.toolAvailable(next)) {
-      tell(
-        'Choose a Seasonal Discovery that unlocks ${next.label}. View the construction list on each card.',
-      );
+      tell(lockedToolMessage(next));
       return;
     }
     cancelGesture();
     setState(() {
       tool = next;
       game.tool = next;
+      brushArmed = true;
       game.inspectMode = false;
       game.clearInspection();
-      conversation = null;
-      game.dialogueOpen = false;
     });
     game.clearPreview();
     focus.requestFocus();
@@ -347,178 +558,260 @@ class _LandscapePageState extends State<LandscapePage> {
     setState(() {});
   }
 
+  RadialBuildLayout get radialLayout => RadialBuildLayout(
+    Size(game.canvasSize.x, game.canvasSize.y),
+    game.tileCenter(radialTile!),
+    radialTools,
+    radialPage,
+  );
+
+  void openRadial(Cell cell, {Offset? point}) {
+    game.clearPreview();
+    game.highlightedTile = cell;
+    final choices = ConstructionCatalogue.ranked(region, buildUsage);
+    final lot = session.world.at(cell);
+    final naturalTool = lot.clearable
+        ? Tool.clear
+        : lot.terrain == Terrain.rock
+        ? Tool.mountainCut
+        : null;
+    if (naturalTool != null &&
+        !session.world.occupied(cell) &&
+        choices.remove(naturalTool)) {
+      choices.remove(Tool.remove);
+      choices.insert(0, naturalTool);
+    }
+    setState(() {
+      radialTile = cell;
+      radialPoint = point ?? game.tileCenter(cell);
+      radialTools = choices;
+      radialPage = radialHighlight = null;
+    });
+  }
+
+  void closeRadial() {
+    if (radialTile == null) return;
+    setState(() {
+      radialTile = null;
+      radialPoint = null;
+    });
+    game.highlightedTile = null;
+    focus.requestFocus();
+  }
+
+  void chooseRadial(int index) {
+    if (radialTile case final cell?) {
+      final choice = radialLayout.choices[index];
+      if (choice == null) {
+        setState(() {
+          radialPage = radialPage == null ? 0 : null;
+          radialHighlight = null;
+        });
+        return;
+      }
+      closeRadial();
+      if (!session.world.contains(cell) || !region.toolAvailable(choice)) {
+        return;
+      }
+      if (choice == Tool.bridge) {
+        select(choice);
+        tell('Drag across the water from one bank to the other.');
+        return;
+      }
+      brushArmed = false;
+      placeOnce(choice, cell);
+    }
+  }
+
+  void placeOnce(Tool choice, Cell cell) {
+    session.beginStroke(choice, cell);
+    if (session.stroke?.firstInvalid case final problem?) {
+      game.invalid(problem.cell, problem.message);
+      tell(problem.message);
+    }
+    finishGesture();
+  }
+
+  bool openFrontierAt(Cell cell) {
+    final find = region.frontierAt(cell);
+    if (find == null ||
+        find.localVillage == null && !find.visibleIn(session.world) ||
+        (find.claimed &&
+            find.kind != FrontierKind.village &&
+            !game.inspectMode) ||
+        session.world.at(cell).buildingId != null) {
+      return false;
+    }
+    unawaited(menu('frontier', frontierFind: find));
+    return true;
+  }
+
+  void inspectTile(Cell cell, Offset position, {bool preferBuilding = false}) {
+    if (game.movingFrom != null) {
+      commitMove(position);
+    } else if (HardwareKeyboard.instance.isAltPressed) {
+      game.inspect(position);
+      revealHud();
+    } else if (!openFrontierAt(cell)) {
+      if (preferBuilding && buildingTool(session.world.at(cell)) != null) {
+        game.inspectBuilding(cell);
+        game.inspectMode = false;
+      } else if (game.interiorAt(position) case final target?) {
+        openInterior(target);
+      } else {
+        game.inspect(position);
+      }
+      revealHud();
+    }
+  }
+
   void pointerDown(PointerDownEvent e) {
     if (menuOpen ||
         interior != null ||
-        celebratingLand ||
-        pointer != null ||
+        mapPress != null ||
         !game.canvasReady ||
         !inside(e.localPosition)) {
       return;
     }
-    final pan =
-        space || e.buttons & (kSecondaryMouseButton | kMiddleMouseButton) != 0;
-    if (!pan && e.buttons & kPrimaryMouseButton == 0) return;
-    final picked = game.pick(e.localPosition);
-    if (!pan && !session.world.contains(picked)) {
-      final world = session.world;
-      final side = LandDirection.values
-          .where(
-            (d) =>
-                world.canExpand(d) &&
-                world
-                    .adjoining(d, EnvironmentPreset.plains)
-                    .contains(picked.x, picked.y),
-          )
-          .firstOrNull;
-      if (side != null) {
-        unawaited(menu('land', landDirection: side));
-        return;
+    final kind = switch (e.buttons) {
+      kMiddleMouseButton => _MapPressKind.pan,
+      kSecondaryMouseButton =>
+        space ? _MapPressKind.pan : _MapPressKind.secondary,
+      kPrimaryMouseButton =>
+        space
+            ? _MapPressKind.pan
+            : game.movingFrom != null ||
+                  game.inspectMode ||
+                  HardwareKeyboard.instance.isAltPressed
+            ? _MapPressKind.inspect
+            : _MapPressKind.build,
+      _ => null,
+    };
+    if (kind == null) return;
+    final cameraPress =
+        kind == _MapPressKind.pan || kind == _MapPressKind.secondary;
+    if (radialTile != null && !cameraPress) return;
+    if (!cameraPress) game.enterTownAtScreen(e.localPosition);
+    final cell = game.pick(e.localPosition);
+    if (!cameraPress && !session.world.contains(cell)) return;
+    if (radialTile != null) closeRadial();
+    focus.requestFocus();
+    final press = _MapPress(
+      e.pointer,
+      kind,
+      cell,
+      e.localPosition,
+      e.timeStamp,
+    );
+    if (kind == _MapPressKind.secondary && game.hasLandAt(e.localPosition)) {
+      press.heldTool = Tool.clear;
+    } else if (kind == _MapPressKind.build &&
+        session.world.contains(cell) &&
+        session.world.occupied(cell) &&
+        !(brushArmed && tool == Tool.bridge)) {
+      final lot = session.world.at(cell);
+      final source = copyTileTool(lot);
+      if (source != null && region.toolAvailable(source)) {
+        press.heldTool = source;
       }
     }
-    final find = region.frontierAt(picked);
-    if (!pan &&
-        find != null &&
-        find.visibleIn(session.world) &&
-        (!find.claimed ||
-            find.kind == FrontierKind.village ||
-            game.inspectMode) &&
-        !HardwareKeyboard.instance.isAltPressed &&
-        game.movingFrom == null &&
-        (game.inspectMode ||
-            tool != Tool.remove && tool != Tool.repair && !tool.isLandscape) &&
-        session.world.at(picked).buildingId == null) {
-      unawaited(menu('frontier', frontierFind: find));
-      return;
-    }
-    focus.requestFocus();
-    final entry =
-        !pan &&
-            game.movingFrom == null &&
-            !HardwareKeyboard.instance.isAltPressed &&
-            (game.inspectMode ||
-                tool != Tool.remove && tool != Tool.repair && !tool.isLandscape)
-        ? game.interiorAt(e.localPosition)
-        : null;
-    if (entry != null) {
-      pointer = e.pointer;
-      last = e.localPosition;
-      inspectionStart = e.localPosition;
-      inspectionDragged = false;
-      interiorCandidate = entry;
-      return;
-    }
-    if (!pan &&
-        (game.movingFrom != null ||
-            game.inspectMode ||
-            HardwareKeyboard.instance.isAltPressed)) {
-      pointer = e.pointer;
-      inspectionStart = e.localPosition;
-      inspectionDragged = false;
-      last = e.localPosition;
-      return;
-    }
-    pointer = e.pointer;
-    last = e.localPosition;
-    panning = pan;
-    game.cameraGesture = pan;
-    final cell = game.pick(e.localPosition);
-    if (!space &&
-        e.buttons == kSecondaryMouseButton &&
-        game.movingFrom == null &&
-        session.world.contains(cell) &&
-        buildingTool(session.world.at(cell)) != null) {
-      contextBuilding = cell;
-      contextAnchor = e.position;
-    }
+    mapPress = press;
+    holdCursor.value = press.heldTool == null ? null : press.origin;
     reportedInvalid = false;
-    if (!pan) {
-      session.beginStroke(tool, game.pick(e.localPosition));
-      paintAt(e.localPosition);
+    if (!cameraPress) game.highlightedTile = cell;
+  }
+
+  void updateMapPress(_MapPress press, Offset position, Duration now) {
+    if (press.last == position) return;
+    if (!press.dragged) {
+      if ((position - press.origin).distance <= _dragSlop) {
+        if (press.heldTool != null) holdCursor.value = position;
+        return;
+      }
+      press.dragged = true;
+      final bridge =
+          press.kind == _MapPressKind.build &&
+          brushArmed &&
+          tool == Tool.bridge;
+      final heldTool = press.heldTool;
+      if (bridge || (heldTool != null && now - press.startedAt >= _buildHold)) {
+        press.painting = true;
+        game.following = null;
+        var tile = press.tile;
+        if (press.kind == _MapPressKind.secondary) {
+          game.enterTownAtScreen(press.origin);
+          tile = game.pick(press.origin);
+        }
+        session.beginStroke(
+          bridge ? Tool.bridge : heldTool!,
+          tile,
+          copying: !bridge && press.kind == _MapPressKind.build,
+        );
+      }
+      if (press.movesCamera) game.cameraGesture = true;
     }
+    if (press.movesCamera) {
+      game.pan(position - press.last);
+    } else if (press.painting && inside(position)) {
+      paintAt(position);
+    } else if (game.movingFrom != null) {
+      game.hover(position);
+    }
+    holdCursor.value = press.painting && press.heldTool != null
+        ? position
+        : null;
+    press.last = position;
   }
 
   void pointerMove(PointerMoveEvent e) {
-    if (pointer != e.pointer || last == null) return;
-    if (inspectionStart != null) {
-      if ((e.localPosition - inspectionStart!).distance > 5) {
-        inspectionDragged = true;
-        if (interiorCandidate != null && !game.inspectMode) {
-          final start = inspectionStart!;
-          interiorCandidate = null;
-          inspectionStart = null;
-          session.beginStroke(tool, game.pick(start));
-          paintAt(e.localPosition);
-          last = e.localPosition;
-          return;
-        }
-      }
-      if (game.movingFrom != null) game.hover(e.localPosition);
-      return;
+    if (mapPress case final press? when press.pointer == e.pointer) {
+      updateMapPress(press, e.localPosition, e.timeStamp);
     }
-    if (contextBuilding != null) {
-      if ((e.position - contextAnchor!).distance <= 5) return;
-      contextBuilding = null;
-    }
-    if (!inside(e.localPosition)) {
-      finishGesture();
-      return;
-    }
-    if (panning) {
-      game.pan(e.localPosition - last!);
-    } else {
-      paintAt(e.localPosition);
-    }
-    last = e.localPosition;
   }
 
   void pointerUp(PointerUpEvent e) {
-    if (pointer != e.pointer) return;
-    if (inspectionStart != null) {
-      if (!inspectionDragged &&
-          (e.localPosition - inspectionStart!).distance <= 5) {
-        if (interiorCandidate != null) {
-          final entry = interiorCandidate!;
-          interiorCandidate = null;
-          inspectionStart = null;
-          pointer = null;
-          last = null;
-          openInterior(entry);
-          return;
-        }
-        if (game.movingFrom != null) {
-          commitMove(e.localPosition);
-        } else {
-          conversation = null;
-          game.dialogueOpen = false;
-          game.inspect(e.localPosition);
-          revealHud();
-        }
-      }
-      interiorCandidate = null;
-      inspectionStart = null;
-      pointer = null;
-      last = null;
-      setState(() {});
-      return;
-    }
-    if (contextBuilding != null &&
-        (e.position - contextAnchor!).distance <= 5) {
-      final cell = contextBuilding!;
+    final press = mapPress;
+    if (press == null || press.pointer != e.pointer) return;
+    updateMapPress(press, e.localPosition, e.timeStamp);
+    if (press.dragged) {
       finishGesture();
-      contextBuilding = null;
-      buildingMenu(cell, e.position);
       return;
     }
-    if (!panning && inside(e.localPosition)) paintAt(e.localPosition);
-    finishGesture();
+    mapPress = null;
+    holdCursor.value = null;
+    if (!inside(e.localPosition)) return;
+    var tile = press.tile;
+    if (press.kind == _MapPressKind.secondary) {
+      game.enterTownAtScreen(press.origin);
+      tile = game.pick(press.origin);
+    }
+    if (!session.world.contains(tile)) return;
+    switch (press.kind) {
+      case _MapPressKind.build:
+        openRadial(press.tile, point: e.localPosition);
+      case _MapPressKind.secondary:
+        if (session.world.occupied(tile)) {
+          placeOnce(Tool.remove, tile);
+        } else if (session.world.at(tile).clearable) {
+          placeOnce(Tool.clear, tile);
+        } else if (session.world.at(tile).terrain == Terrain.rock &&
+            session.world.generation?.preset != EnvironmentPreset.caverns) {
+          game.invalid(
+            tile,
+            'Research Mountain Surveying to cut a road through a narrow ridge.',
+          );
+        }
+      case _MapPressKind.inspect:
+        inspectTile(press.tile, e.localPosition);
+      case _MapPressKind.pan:
+        break;
+    }
   }
 
   void finishGesture() {
     final stroke = session.stroke;
-    pointer = null;
-    last = null;
-    panning = false;
+    mapPress = null;
+    holdCursor.value = null;
     game.cameraGesture = false;
     final committed = session.finishStroke();
     game.clearPreview();
@@ -532,26 +825,57 @@ class _LandscapePageState extends State<LandscapePage> {
         ),
       );
       game.reconcile();
-      game.feedback(stroke.changed.last, true, stroke.tool == Tool.remove);
-      final saved = save();
-      browser.sound(
-        stroke.tool == Tool.remove
-            ? 'remove'
-            : stroke.tool.isRoad
-            ? 'path'
-            : 'place',
+      region.discoverFromConstruction(stroke);
+      game.constructionFeedback(
+        stroke.changed,
+        removed: stroke.tool == Tool.remove || stroke.tool == Tool.clear,
       );
+      final news = switch (stroke.tool) {
+        Tool.clear => 'A patch of land was cleared.',
+        Tool.remove => 'Part of the settlement was taken down.',
+        Tool.repair => 'The builders made repairs around town.',
+        _ when stroke.tool.isRoad =>
+          'The town laid more ${stroke.tool.label.toLowerCase()}.',
+        _ => 'The builders put in ${stroke.tool.label.toLowerCase()}.',
+      };
+      region.active.chronicle.add(colony.clock, news);
+      final name = stroke.tool.name;
+      final count = buildUsage[name] ?? 0;
+      buildUsage[name] = (count + 1).clamp(1, 1000000000);
+      try {
+        browser.saveBuildUsage(jsonEncode(buildUsage));
+      } catch (_) {
+        // the current session still remembers frequently used tools.
+      }
+      final saved = save();
+      browser.sound(switch (stroke.tool) {
+        Tool.remove => 'remove',
+        Tool.clear => 'clear',
+        Tool.bridge => 'bridge',
+        Tool.repair => 'repair',
+        _
+            when stroke.changed.any(
+              (cell) => session.world.at(cell).road.mountainPass,
+            ) =>
+          'cut',
+        _ when stroke.tool.isRoad => 'path',
+        _ => 'build',
+      });
       if (saved) {
         final noun = stroke.tool == Tool.path
             ? 'path cell'
             : stroke.tool == Tool.remove
             ? 'piece'
+            : stroke.tool == Tool.clear
+            ? 'tile'
             : stroke.tool.label.toLowerCase();
         tell(
           '${stroke.changed.length} $noun${stroke.changed.length == 1 ? '' : 's'} ${stroke.tool == Tool.repair
               ? 'repaired'
               : stroke.tool == Tool.remove
               ? 'removed'
+              : stroke.tool == Tool.clear
+              ? 'cleared'
               : 'placed'} · ${Rules.coins(stroke.price)} coins',
         );
       }
@@ -564,16 +888,13 @@ class _LandscapePageState extends State<LandscapePage> {
   }
 
   void cancelGesture({bool cancelMove = true}) {
-    interiorCandidate = null;
-    inspectionStart = null;
-    inspectionDragged = false;
+    radialTile = null;
+    radialPoint = null;
+    game.highlightedTile = null;
     session.cancelStroke();
-    pointer = null;
-    last = null;
-    panning = false;
+    mapPress = null;
+    holdCursor.value = null;
     game.cameraGesture = false;
-    contextBuilding = null;
-    contextAnchor = null;
     if (cancelMove) game.movingFrom = null;
     game.clearPreview();
   }
@@ -581,25 +902,6 @@ class _LandscapePageState extends State<LandscapePage> {
   void cameraAction(void Function() action) {
     cancelGesture(cancelMove: false);
     action();
-    focus.requestFocus();
-  }
-
-  void history(bool redo) {
-    if (session.stroke != null) {
-      cancelGesture();
-      return;
-    }
-    cancelGesture();
-    if (redo ? session.redo() : session.undo()) {
-      game.reconcile(restored: true);
-      final saved = save();
-      game.clearPreview();
-      browser.sound('undo');
-      if (saved) tell(redo ? 'Redone' : 'Undone');
-      setState(() {});
-    } else if (session.historyError != null) {
-      tell(session.historyError!);
-    }
     focus.requestFocus();
   }
 
@@ -611,11 +913,8 @@ class _LandscapePageState extends State<LandscapePage> {
       }
       return KeyEventResult.ignored;
     }
-    if (menuOpen) return KeyEventResult.ignored;
+    if (menuOpen || chronicleSearch.hasFocus) return KeyEventResult.ignored;
     if (e.logicalKey == LogicalKeyboardKey.space) {
-      if (conversation != null && !focus.hasPrimaryFocus) {
-        return KeyEventResult.ignored;
-      }
       space = e is! KeyUpEvent;
       return KeyEventResult.handled;
     }
@@ -624,14 +923,6 @@ class _LandscapePageState extends State<LandscapePage> {
     final modifier =
         HardwareKeyboard.instance.isControlPressed ||
         HardwareKeyboard.instance.isMetaPressed;
-    if (modifier && k == LogicalKeyboardKey.keyZ) {
-      history(HardwareKeyboard.instance.isShiftPressed);
-      return KeyEventResult.handled;
-    }
-    if (modifier && k == LogicalKeyboardKey.keyY) {
-      history(true);
-      return KeyEventResult.handled;
-    }
     if (modifier) return KeyEventResult.ignored;
     if (k == LogicalKeyboardKey.digit1 || k == LogicalKeyboardKey.keyC) {
       select(Tool.cottage);
@@ -653,17 +944,13 @@ class _LandscapePageState extends State<LandscapePage> {
       select(Tool.stoneRoad);
     } else if (k == LogicalKeyboardKey.digit0) {
       select(Tool.gardenPath);
-    } else if (k == LogicalKeyboardKey.keyB) {
+    } else if (k == LogicalKeyboardKey.keyB && game.canvasReady) {
+      final cell =
+          game.highlightedTile ??
+          game.pick(Offset(game.canvasSize.x / 2, game.canvasSize.y / 2));
       cancelGesture();
-      final catalogue = catalogueKey.currentContext;
-      if (catalogue != null) {
-        Scrollable.ensureVisible(
-          catalogue,
-          duration: game.reducedMotion
-              ? Duration.zero
-              : const Duration(milliseconds: 160),
-        );
-      }
+      brushArmed = false;
+      openRadial(session.world.contains(cell) ? cell : session.world.arrival);
     } else if (k == LogicalKeyboardKey.keyW) {
       menu('region');
     } else if (k == LogicalKeyboardKey.keyI) {
@@ -671,12 +958,7 @@ class _LandscapePageState extends State<LandscapePage> {
     } else if (k == LogicalKeyboardKey.keyM && game.movableSelection) {
       beginMove(game.inspectedCell!);
     } else if (k == LogicalKeyboardKey.keyT) {
-      setSpeed(switch (colony.speed) {
-        0 => 1,
-        1 => 2,
-        2 => 4,
-        _ => 0,
-      });
+      setSpeed(colony.speed == 4 ? 2 : 4);
     } else if (k == LogicalKeyboardKey.home || k == LogicalKeyboardKey.keyH) {
       cameraAction(() => game.home());
     } else if (k == LogicalKeyboardKey.equal ||
@@ -694,11 +976,12 @@ class _LandscapePageState extends State<LandscapePage> {
     } else if (k == LogicalKeyboardKey.arrowDown) {
       cameraAction(() => game.pan(const Offset(0, -48)));
     } else if (k == LogicalKeyboardKey.escape) {
+      game.following = null;
+      game.clampCamera();
       cancelGesture();
+      brushArmed = false;
       game.inspectMode = false;
       game.clearInspection();
-      conversation = null;
-      game.dialogueOpen = false;
       setState(() {});
     } else {
       return KeyEventResult.ignored;
@@ -707,45 +990,82 @@ class _LandscapePageState extends State<LandscapePage> {
   }
 
   bool hardwareKey(KeyEvent event) =>
-      !preparingTerrain && key(focus, event) == KeyEventResult.handled;
+      !preparingTerrain &&
+      !foundingPending &&
+      key(focus, event) == KeyEventResult.handled;
 
   bool get canPresentDiscovery =>
       interior == null &&
       !menuOpen &&
-      !celebratingLand &&
-      !introduction &&
-      conversation == null &&
-      pointer == null &&
+      game.following == null &&
+      !chronicleSearch.hasFocus &&
+      mapPress == null &&
+      seasonBanner == null &&
+      unlockedLand == null &&
+      visitedArea == null &&
+      connectedArea == null &&
+      charterCelebration == null &&
       session.stroke == null &&
+      radialTile == null &&
       game.movingFrom == null &&
+      !game.travellingBetweenTowns &&
       !game.suspended;
 
   void queueDiscoveryPresentation() {
-    final offer = region.pendingDiscovery;
-    if (offer == null ||
-        identical(presentedDiscovery, offer) ||
-        discoveryPresentationQueued ||
-        !canPresentDiscovery) {
+    final discovery = region.pendingDiscovery;
+    final newDiscovery =
+        discovery != null && !identical(presentedDiscovery, discovery);
+    if (discoveryPresentationQueued ||
+        saveStatus == 'Not saved · export a copy' ||
+        !canPresentDiscovery ||
+        (!newDiscovery &&
+            region.pendingPatron == null &&
+            region.pendingFrontierReport == null)) {
       return;
     }
     discoveryPresentationQueued = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       discoveryPresentationQueued = false;
       if (!mounted ||
-          !identical(region.pendingDiscovery, offer) ||
-          identical(presentedDiscovery, offer) ||
+          saveStatus == 'Not saved · export a copy' ||
           !canPresentDiscovery ||
           ModalRoute.of(context)?.isCurrent != true) {
         return;
       }
-      unawaited(menu('discoveries', celebrateDiscovery: true));
+      final offer = region.pendingDiscovery;
+      if (offer != null && !identical(presentedDiscovery, offer)) {
+        unawaited(menu('discoveries', celebrateDiscovery: true));
+      } else if (region.pendingPatron != null) {
+        unawaited(menu('patron'));
+      } else if (region.pendingFrontierReport case final find?) {
+        unawaited(menu('frontier', frontierFind: find));
+      }
     });
+  }
+
+  Future<T?> showDecision<T>(
+    WidgetBuilder builder, {
+    bool dismissible = true,
+  }) async {
+    game.showModalBackdrop(true);
+    try {
+      return await showDialog<T>(
+        context: context,
+        barrierColor: const Color(0xa90b1612),
+        barrierDismissible: dismissible,
+        builder: (context) => DecisionVoice(
+          play: (tone) => browser.sound('speech/$tone'),
+          child: builder(context),
+        ),
+      );
+    } finally {
+      game.showModalBackdrop(false);
+    }
   }
 
   Future<void> menu(
     String action, {
     bool celebrateDiscovery = false,
-    LandDirection landDirection = LandDirection.east,
     FrontierFind? frontierFind,
   }) async {
     cancelGesture();
@@ -753,17 +1073,86 @@ class _LandscapePageState extends State<LandscapePage> {
     game.clearPreview();
     game.menuVisible = true;
     try {
-      if (action == 'guide') {
+      if (action == 'almanac') {
+        browser.sound('almanac');
+        region.collectAlmanac();
+        game.showModalBackdrop(true);
+        try {
+          await showDialog<void>(
+            context: context,
+            builder: (_) => AlmanacDialog(region, game.art),
+          );
+        } finally {
+          game.showModalBackdrop(false);
+        }
+        if (mounted) save();
+      } else if (RegionalLetter.values
+              .where((letter) => letter.action == action)
+              .firstOrNull
+          case final letter?) {
+        browser.sound('letter');
+        game.discoveryVisible = true;
+        await showDecision<void>(
+          (_) => CivicMandatesDialog(
+            region,
+            letter,
+            onChanged: () => save(),
+            onVisitPost: visitMapLocation,
+          ),
+        );
+      } else if (action == 'knowledge') {
+        browser.sound('tech');
+        game.discoveryVisible = true;
+        final next = await showDialog<String>(
+          context: context,
+          builder: (_) => KnowledgeDialog(region, game.art, (node) {
+            if (!region.researchTechnology(node)) return false;
+            save();
+            browser.sound('unlock');
+            return true;
+          }, onSignetChanged: () => save()),
+        );
+        if (next != null && mounted) await menu(next);
+      } else if (action == 'files') {
+        final next = await showDialog<String>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('World files'),
+            content: Text(saveStatus),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  audioMuted = !audioMuted;
+                  browser.mute(audioMuted);
+                  Navigator.pop(context);
+                },
+                child: Text(audioMuted ? 'Enable sound' : 'Mute sound'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(context, 'export'),
+                child: const Text('Export'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(context, 'import'),
+                child: const Text('Import'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(context, 'new'),
+                child: const Text('New landscape'),
+              ),
+            ],
+          ),
+        );
+        if (next != null && mounted) await menu(next);
+      } else if (action == 'guide') {
         final choice = await showDialog<GuideChoice>(
           context: context,
           builder: (_) => OpeningGuideDialog(region),
         );
         if (choice?.tool != null) {
           select(choice!.tool!);
-        } else if (choice?.action == 'undo') {
-          history(false);
         } else if (choice?.action == 'resume') {
-          setSpeed(1);
+          setSpeed(2);
         } else if (choice?.action != null) {
           await menu(choice!.action!);
         }
@@ -807,66 +1196,94 @@ class _LandscapePageState extends State<LandscapePage> {
           return;
         }
         game.discoveryVisible = offer != null;
-        final choice = await showDialog<String>(
-          context: context,
-          barrierDismissible: offer == null,
-          builder: (_) =>
-              DiscoveryDialog(region, celebrate: celebrateDiscovery),
-        );
+        final choice = offer == null
+            ? await showDialog<String>(
+                context: context,
+                builder: (_) => DiscoveryDialog(region),
+              )
+            : await showDecision<String>(
+                (_) => DiscoveryDialog(region, celebrate: celebrateDiscovery),
+                dismissible: false,
+              );
+        final previouslyCharted = region.discovered.toSet();
         if (choice != null &&
             offer != null &&
             region.chooseDiscovery(offer.milestone, choice)) {
           save();
-          tell(
-            'Discovery chosen. ${Discovery.decode(choice).label} is active across this region.',
-          );
-        }
-      } else if (action == 'land') {
-        game.discoveryVisible = true;
-        final choice = await showDialog<LandSelection>(
-          context: context,
-          builder: (_) =>
-              LandExpansionDialog(region, initialDirection: landDirection),
-        );
-        final cost = region.freeBuild ? 0 : region.parcelPrice;
-        if (choice != null &&
-            region.unlockParcel(choice.biome, direction: choice.direction)) {
-          landSpent = cost;
-          game.reconcile();
-          final saved = save();
-          game.revealParcel();
-          browser.sound('unlock');
-          setState(() => celebratingLand = true);
-          final token = ++landCelebrationId;
-          if (saved) {
-            tell(
-              region.freeBuild
-                  ? '${choice.biome.label} unlocked · Free'
-                  : '${choice.biome.label} unlocked · −${Rules.coins(cost)} coins',
+          final discovery = Discovery.decode(choice);
+          final site = region.geography.sites
+              .where(
+                (site) =>
+                    site.environment == discovery.environment &&
+                    region.discovered.contains(site.id) &&
+                    !previouslyCharted.contains(site.id),
+              )
+              .firstOrNull;
+          if (site != null && mounted) {
+            await showDialog<void>(
+              context: context,
+              builder: (_) => RegionMapDialog(
+                region: region,
+                art: game.art,
+                visit: visitMapLocation,
+                revealedSite: site,
+              ),
             );
           }
-          Future<void>.delayed(const Duration(milliseconds: 2500), () {
-            if (mounted && token == landCelebrationId) {
-              setState(() => celebratingLand = false);
-            }
-          });
-        } else if (choice != null) {
-          tell(
-            region.expansionIssue(choice.biome, direction: choice.direction) ??
-                'The land could not be unlocked.',
-          );
         }
       } else if (action == 'society') {
         await showDialog<void>(
           context: context,
           builder: (_) => SocietyDialog(region.active),
         );
-      } else if (action == 'frontier') {
+      } else if (action == 'frontier' && frontierFind != null) {
+        if (frontierFind.reportedAt != null && !frontierFind.reportRead) {
+          frontierFind.reportRead = true;
+          save();
+        }
+        if (!frontierFind.claimed) {
+          game.discoveryVisible = true;
+          final choice = await showDecision<FrontierChoiceResult>(
+            (_) => FrontierChoiceDialog(
+              region,
+              frontierFind,
+              art: game.art,
+              choose: (resolution) {
+                if (!region.exploreFrontier(
+                  frontierFind,
+                  resolution: resolution,
+                )) {
+                  return false;
+                }
+                save();
+                browser.sound(
+                  frontierFind.kind == FrontierKind.treasure
+                      ? 'find'
+                      : 'unlock',
+                );
+                setState(() {});
+                return true;
+              },
+            ),
+          );
+          game.discoveryVisible = false;
+          if (!mounted || choice == null) return;
+          if (choice == FrontierChoiceResult.locate ||
+              frontierFind.kind == FrontierKind.village) {
+            game.panToLand(frontierFind.focusCell, keepZoom: true);
+            return;
+          }
+          if (frontierFind.kind != FrontierKind.ruins) return;
+        }
+        if (frontierFind.localVillage != null) {
+          game.panToLand(frontierFind.focusCell, keepZoom: true);
+          return;
+        }
         final action = await showDialog<FrontierAction>(
           context: context,
           builder: (_) => FrontierDialog(
             region,
-            selected: frontierFind,
+            find: frontierFind,
             art: game.art,
             onChanged: () {
               save();
@@ -875,14 +1292,7 @@ class _LandscapePageState extends State<LandscapePage> {
             restore: (find) {
               if (!region.restoreRuin(find)) return false;
               save();
-              browser.sound('build');
-              setState(() {});
-              return true;
-            },
-            explore: (find) {
-              if (!region.exploreFrontier(find)) return false;
-              save();
-              browser.sound('unlock');
+              browser.sound('repair');
               setState(() {});
               return true;
             },
@@ -890,35 +1300,117 @@ class _LandscapePageState extends State<LandscapePage> {
         );
         if (action != null) {
           if (action.visit && action.find.villageSite != null) {
-            visitTown(action.find.villageSite!);
+            visitMapLocation(action.find.villageSite!);
           } else {
-            game.locate(action.find.focusCell);
+            game.panToLand(action.find.focusCell, keepZoom: true);
           }
         }
+      } else if (action == 'land-offer' && region.hasLandOffer) {
+        browser.sound('letter');
+        if (region.landOfferTown case final town?) visitTown(town);
+        region.announceLandOffer();
+        save();
+        game.discoveryVisible = true;
+        final site = await showDecision<String>(
+          (_) => RegionUnlockDialog(region, game.art),
+        );
+        if (site != null && mounted) {
+          final before = region.surveyedLand.group(region.activeId);
+          final survey =
+              region.connectedCharters && region.towns.containsKey(site);
+          if (region.unlockRegion(site)) {
+            final joined = region.surveyedLand
+                .group(region.activeId)
+                .difference(before);
+            final name = survey
+                ? region.towns[site]!.name
+                : region.charterTitle(site);
+            final parcel = survey
+                ? session.world.parcel
+                : region.districtParcel(site);
+            if (joined.isNotEmpty) {
+              final neighbours = joined
+                  .map((id) => region.towns[id]!.name)
+                  .join(' · ');
+              showUnlockedLand('Connected to $neighbours', connection: true);
+            } else {
+              showUnlockedLand(survey ? 'New land toward $name' : name);
+            }
+            if (parcel != null) {
+              final focus = Cell(
+                parcel.start + parcel.width ~/ 2,
+                parcel.top + parcel.height ~/ 2,
+              );
+              game.panToLand(focus);
+            } else {
+              visitMapLocation(site);
+            }
+            save();
+            browser.sound('charter');
+            charterCelebration?.cancel();
+            charterNumber++;
+            charterCelebration = Timer(CoinCelebration.duration, () {
+              if (mounted) setState(() => charterCelebration = null);
+            });
+          } else {
+            tell(
+              (region.connectedCharters
+                      ? region.connectedCharterIssue(site)
+                      : region.regionalUnlockIssue(site)) ??
+                  'The offer changed.',
+            );
+          }
+        }
+      } else if (action == 'patron' && region.pendingPatron != null) {
+        final site = region.pendingPatron!;
+        if (!save()) return;
+        game.discoveryVisible = true;
+        final terms = await showDecision<PatronBond>(
+          (_) => PatronPactDialog(region, site),
+          dismissible: false,
+        );
+        if (terms != null && mounted && region.choosePatron(site, terms)) {
+          save();
+        }
       } else if (action == 'region') {
-        await showDialog<void>(
+        browser.sound('map');
+        final next = await showDialog<String>(
           context: context,
           builder: (_) => RegionMapDialog(
             region: region,
             art: game.art,
-            changed: () {
-              save();
-              setState(() {});
-            },
-            visit: visitTown,
+            visit: visitMapLocation,
+            showWorldFiles: true,
           ),
         );
+        if (next != null && mounted) await menu(next);
+      } else if (action == 'rename-town') {
+        await renameCurrentTown();
+      } else if (action == 'regional-projects') {
+        await showRegionalProjects();
       } else if (action == 'incidents') {
         await showPreparedness();
+      } else if (action == 'people') {
+        browser.sound('people');
+        game.showModalBackdrop(true);
+        final String? id;
+        try {
+          id = await showDialog<String>(
+            context: context,
+            builder: (_) =>
+                TownLifeDialog(region: region, atlas: game.residentAtlas),
+          );
+        } finally {
+          game.showModalBackdrop(false);
+        }
+        if (id != null && mounted) {
+          browser.sound('follow');
+          game.following = id;
+          game.centerOnFollower();
+          syncFollowInterior();
+        }
       } else if (action == 'stories') {
         await showHistory();
-      } else if (action == 'yearwatch') {
-        setSpeed(colony.speed == 16 ? 1 : 16);
-        tell(
-          'Year watch: ${colony.speed}×. Ordinary speed buttons still work.',
-        );
-      } else if (action == 'climate') {
-        await showClimate();
       } else if (action == 'export') {
         browser.exportFile(region.snapshot().text);
         tell('Exported a portable landscape copy.');
@@ -931,7 +1423,7 @@ class _LandscapePageState extends State<LandscapePage> {
             builder: (context) => AlertDialog(
               title: const Text('Replace the active settlement?'),
               content: const Text(
-                'This import replaces your entire current region, all its towns and undo history. Export your current copy first to keep it.',
+                'This import replaces your entire current region, including all its towns. Export your current copy first to keep it.',
               ),
               actions: [
                 TextButton(
@@ -952,8 +1444,6 @@ class _LandscapePageState extends State<LandscapePage> {
           if (confirmed != true || !mounted) return;
           replaceRegion(imported);
           migrationSafe = true;
-          introduction = false;
-          game.introductionVisible = false;
           final saved = save();
           game.home();
           if (saved) tell('Landscape imported.');
@@ -980,18 +1470,17 @@ class _LandscapePageState extends State<LandscapePage> {
         if (draft != null && mounted) {
           final prepared = await prepareWorld(
             () => draft.createRegion(
-              guidedConstruction: true,
+              paidTechnology: true,
               ecologicalTerrain: true,
+              livingTowns: true,
             ),
           );
           if (prepared == null || !mounted) return;
+          foundingPending = true;
           replaceRegion(prepared);
           migrationSafe = true;
-          introduction = true;
-          game.introductionVisible = true;
-          final saved = save();
           game.home();
-          if (saved) tell('${draft.preset.label} · seed ${draft.seed}');
+          await holdFoundingAudience();
         }
       } else if (action == 'world') {
         final info = session.world.generation;
@@ -1047,16 +1536,16 @@ class _LandscapePageState extends State<LandscapePage> {
             content: SingleChildScrollView(
               child: Text(
                 '1 Cottage (5 coins) · 2 Path · 3 Remove · 4/G Farm (8) · 5/V Park (6)\n'
-                'Click or drag, release to commit one stroke. Escape cancels. Undo during a stroke cancels it first.\n\n'
+                'Left-click for the build menu. Hold left-click on a placed tile until the circle fills, then drag to copy it. Woodland clears as you build. Hold right-click until the circle fills, then drag to clear woodland or wet ground. A quick right-drag pans. Right-click a tile to clear or remove it. Release to commit, or press Escape to cancel.\n\n'
                 'Farms have ${Rules.gardenCapacity} work positions: people must reach them and work to earn ${Rules.coins(Rules.workIncomePerSecond)} coins/second each. The settlement grant adds 20 coins per 150-second day. Paths and demolition are free.\n\n'
                 'Parks have ${Rules.greenCapacity} visitor spaces for actual social visits and relaxation. Work and leisure improve mood after real activity; newcomers get 75 seconds of grace. Connected, successful neighbourhoods can gather in the evening.\n\n'
                 'Landscape: Clear trees/wet ground (1), Plant a tree (1), Bridge a straight bank-to-bank span (3/water cell). Water blocks travel until the whole bridge connects. Clear marsh for buildings; roads can use it slowly. Stone mitigates wet ground and rain.\n\n'
                 'New landscape lets you choose Survival or Creative, an environment and a seed. Export before replacing your town. World information shows the mode, terrain rules and a copyable seed.\n\n'
-                'Preparedness (B): Firehouse 18 coins / 2 automatic staff; Watchpost 14 / 1 guard; Refuge 10 / 8 temporary shelter spaces. Inn 16 / 1 worker, 4 social spaces. Repair damaged safe buildings for 1–5 coins. Fresh unused repairs can be undone; used work and new damage remain forward.\n\n'
+                'Preparedness (B): Firehouse 18 coins / 2 automatic staff; Watchpost 14 / 1 guard; Refuge 10 / 8 temporary shelter spaces. Inn 16 / 1 worker, 4 social spaces. Repair damaged safe buildings for 1–5 coins.\n\n'
                 'Survival gives new towns three days before destructive incidents. Creative runs non-destructive events. Prepare roads, staff and shelter. Inhabitants respond on their own.\n\n'
-                'W: regional map, discovery, founding, trade and projects. B: scroll to the sidebar build catalogue. 6 Workshop · 7 Market · 8 Hall · 9 Stone Road · 0 Garden Path.\n\n'
-                'I: inspect; Talk opens a short optional conversation. Move (M) relocates an inspected building for free; right-click offers the same shortcut. Escape cancels. Click again to cycle overlapping people. Alt-click: quick inspection. T cycles pause/1×/2×/4×. People follow their routines automatically.\n\n'
-                'Right/middle or Space-drag pans. Scroll or +/− zooms. H returns to the lane. Ctrl/⌘ Z undoes; Shift Z redoes. Undo changes construction charges, not earned income or time.\n\n'
+                'W: regional map, discovery, founding, trade and projects. B opens the radial build menu. 6 Workshop · 7 Market · 8 Hall · 9 Stone Road · 0 Garden Path.\n\n'
+                'I toggles inspection. Townsfolk lists the people who live here. Chronicle records their news. Use Tile details in the radial menu to inspect a building. Move (M) relocates an inspected building for free. Escape cancels. Click again to cycle overlapping people. Alt-click: quick inspection. T switches between 2× and 4×. People follow their routines automatically.\n\n'
+                'Middle-drag or Space-drag pans. Scroll or +/− zooms. H returns to the lane.\n\n'
                 'Automatic checkpoints belong to this browser and origin. Export is portable. Old saves are backed up before migration. No ROAG dungeon storage is used.',
               ),
             ),
@@ -1089,7 +1578,7 @@ class _LandscapePageState extends State<LandscapePage> {
     await showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('${colony.scenario.label} · settlement history'),
+        title: Text(colony.scenario.label),
         content: SizedBox(
           width: 440,
           child: SingleChildScrollView(
@@ -1105,31 +1594,6 @@ class _LandscapePageState extends State<LandscapePage> {
                       '${colony.scenarioCompleted.contains(i) ? '✓' : '○'} ${colony.scenario.objectives[i]}',
                     ),
                   ),
-                const SizedBox(height: 12),
-                const Text(
-                  'Objectives are optional, remain completed and never end the town. Peaceful keeps destructive incident goals optional. History records actual outcomes; no repeatable reward claims.',
-                ),
-                if (colony.stories.isEmpty && colony.incidentHistory.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.only(top: 12),
-                    child: Text('No major memories yet. Keep building.'),
-                  ),
-                for (final s in colony.stories.reversed)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 10),
-                    child: Text(
-                      'Day ${(s.time / Rules.day).floor() + 1} · ${s.time.toStringAsFixed(1)}s · (${s.cell.x + 1}, ${s.cell.y + 1})\n${s.outcome}',
-                    ),
-                  ),
-                for (final h in colony.incidentHistory.reversed.where(
-                  (h) => !colony.stories.any((s) => s.source == h.id),
-                ))
-                  Padding(
-                    padding: const EdgeInsets.only(top: 10),
-                    child: Text(
-                      'Earlier · Day ${(h.ends / Rules.day).floor() + 1}\n${h.kind}: ${h.outcome}; ${h.damage} damage, ${h.responders} arrived responders.',
-                    ),
-                  ),
               ],
             ),
           ),
@@ -1142,6 +1606,85 @@ class _LandscapePageState extends State<LandscapePage> {
         ],
       ),
     );
+  }
+
+  Future<void> renameCurrentTown() async {
+    final town = region.active;
+    var name = town.name;
+    final confirmed = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Name this settlement'),
+        content: TextFormField(
+          initialValue: name,
+          maxLength: 32,
+          decoration: const InputDecoration(labelText: 'Settlement name'),
+          onChanged: (value) => name = value,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, name),
+            child: const Text('Rename'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == null || !mounted) return;
+    try {
+      if (region.rename(town.siteId, confirmed)) save();
+    } on FormatException catch (error) {
+      tell(error.message);
+    }
+  }
+
+  List<(String, String)> get availableProjects => [
+    for (final (id, title) in const [
+      ('network', 'Trade Network'),
+      ('landmark', 'Wayfarer Monument'),
+      ('resilient', 'Resilient Region'),
+    ])
+      if (region.projectIssue(id, region.activeId) == null) (id, title),
+  ];
+
+  Future<void> showRegionalProjects() async {
+    final site = region.activeId;
+    final projects = availableProjects;
+    final chosen = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Regional projects'),
+        scrollable: true,
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final (id, title) in projects) ...[
+              Text(region.projectRules(id)),
+              TextButton(
+                onPressed: () => Navigator.pop(context, id),
+                child: Text('Complete $title'),
+              ),
+            ],
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Close'),
+          ),
+        ],
+      ),
+    );
+    if (chosen != null && mounted) {
+      if (region.completeProject(chosen, site)) {
+        save();
+      } else {
+        tell('Conditions changed while the offer was open.');
+      }
+    }
   }
 
   Future<void> showPreparedness() async {
@@ -1159,15 +1702,15 @@ class _LandscapePageState extends State<LandscapePage> {
                 Text(
                   colony.incidentMode == IncidentMode.peaceful
                       ? 'This town schedules non-destructive events. An incident already underway continues.'
-                      : 'This town schedules occasional destructive incidents after an introductory grace period. Pause with Ⅱ while planning.',
+                      : 'As the town grows, local weather, terrain and town conditions can bring trouble.',
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  colony.incident?.description ?? 'No active incident. Build connected Firehouses, Watchposts and Refuges through B. Staff train by actually reaching work; no individual commands.',
+                  colony.incident?.description ?? 'No active incident. Staff your Firehouses, Watchposts and Apothecaries, and keep Refuges connected.',
                 ),
                 const SizedBox(height: 12),
                 const Text(
-                  'Fire: gaps stop spread. Floods: coherent bank overflow; Stone Roads and complete bridges stay open, ordinary roads close temporarily. Wildlife and brigands: guards within 10 weighted road steps must arrive. Caravan: real Inn service or spare Refuge space. Repair after danger passes.',
+                  'Firebreaks limit woodland fires. Stone approaches stay open in floods. Apothecaries need provisions to prepare care. Watchposts and shared gathering places help settle unrest. Repair damage after the danger passes.',
                 ),
                 for (final h in colony.incidentHistory.reversed.take(6))
                   Padding(
@@ -1193,74 +1736,121 @@ class _LandscapePageState extends State<LandscapePage> {
   void replaceColony(Colony next) =>
       replaceRegion(SettlementRegion.fromColony(next));
 
+  void showUnlockedLand(String name, {bool connection = false}) {
+    if (seasonBanner != null) pendingSeason = seasonBanner;
+    seasonBannerTimer?.cancel();
+    seasonBanner = null;
+    visitedArea = null;
+    unlockedLand = connection ? null : name;
+    connectedArea = connection ? name : null;
+    landBannerTimer?.cancel();
+    landBannerTimer = Timer(WorldBanner.duration, () {
+      if (mounted) setState(() => unlockedLand = connectedArea = null);
+    });
+  }
+
   void replaceRegion(SettlementRegion next) {
     cancelGesture();
+    visitCheckpoint?.cancel();
     final revision = colony.navigation.revision;
     for (final town in next.towns.values) {
       town.colony.rebaseNavigation(revision);
     }
+    if (next.speed != 4) next.setSpeed(2);
+    next.politicsVersion = 1;
+    next.enableConnectedCharters();
+    next.enableHouseholdLife();
+    next.enableResearchConstruction();
+    next.almanac.enabled = true;
+    charterCelebration?.cancel();
+    charterCelebration = null;
+    landBannerTimer?.cancel();
+    areaArrival?.cancel();
+    unlockedLand = visitedArea = connectedArea = null;
     region = next;
+    updateSeasonBanner();
+    brushArmed = false;
     presentedDiscovery = null;
     game.region = region;
-    game.introductionVisible = introduction;
     game.colony = colony;
     game.resetPresentation();
-    conversation = null;
     revealHud();
   }
 
-  void visitTown(String id) {
+  void visitMapLocation(String id) {
+    final district = region.charterDistricts[id];
+    final town = region.towns[district?.$1 ?? id];
+    if (town == null) return;
+    final cell = region.charterFocus(id);
+    areaArrival?.cancel();
+    if (seasonBanner != null) pendingSeason = seasonBanner;
+    seasonBannerTimer?.cancel();
+    landBannerTimer?.cancel();
+    setState(() {
+      seasonBanner = null;
+      unlockedLand = connectedArea = null;
+      visitedArea = district == null ? town.name : region.charterTitle(id);
+      visitNumber++;
+    });
+    landBannerTimer = Timer(WorldBanner.duration, () {
+      if (mounted) setState(() => visitedArea = null);
+    });
+    if (game.panToRegionalTown(town.siteId, cell: cell)) return;
+    void arrive() {
+      visitTown(town.siteId);
+      if (cell != null) game.locate(cell);
+    }
+
+    if (game.reducedMotion) {
+      arrive();
+    } else {
+      areaArrival = Timer(const Duration(milliseconds: 540), arrive);
+    }
+  }
+
+  void visitTown(String id, {Offset? cameraCentre}) {
     if (id == region.activeId || !region.towns.containsKey(id)) return;
-    cancelGesture();
+    final panning = game.cameraGesture;
+    if (cameraCentre == null) cancelGesture();
     final camera = game.camera.viewfinder;
-    region.active.camera = [camera.position.x, camera.position.y, camera.zoom];
+    game.rememberLocalCamera();
     region.visit(id);
+    updateSeasonBanner();
     game.colony = colony;
     game.resetPresentation();
-    conversation = null;
     final remembered = region.active.camera;
-    if (remembered == null) {
+    if (cameraCentre != null) {
+      camera.position = Vector2(cameraCentre.dx, cameraCentre.dy);
+      game.cameraGesture = panning;
+    } else if (remembered == null) {
       game.home();
     } else {
-      camera.position.setValues(remembered[0], remembered[1]);
+      camera.position = Vector2(remembered[0], remembered[1]);
       camera.zoom = remembered[2];
+      game.clampCamera();
     }
     revealHud();
-    save();
+    if (panning) {
+      scheduleVisitCheckpoint();
+    } else {
+      save();
+    }
     setState(() {});
   }
 
-  Future<void> showClimate() async {
-    final calendar = colony.climate.calendar;
-    await showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(
-          '${colony.season.label} ${calendar.seasonDay(colony.clock)} · Year ${calendar.year(colony.clock)}',
-        ),
-        content: SizedBox(
-          width: 370,
-          child: Text(
-            'Day ${colony.day} · ${colony.phase}\n${colony.weather.label}: ${colony.weather.effect}\n\n${colony.climate.forecast(colony.clock)}\n\n'
-            '${calendar.daysPerSeason} days per season · 150 seconds per day. Farm output: Spring +10%, Summer ordinary, Autumn +15%, Winter −20%; Wind −5%, Snow −10%; Good Harvest ×1.25. Combined output is capped at 65–150%. Current Farm multiplier: ${(colony.climate.farmMultiplier(colony.clock, harvest: colony.special?.kind.name == 'harvest' && colony.special!.active(colony.clock)) * 100).round()}%.\n\n'
-            'Wet ground and weather use the larger travel penalty, once. Stone Roads stay quick. Winter, Rain and Snow favour covered Halls; Summer favours Parks. Existing trips finish their current segment.\n\n'
-            '${colony.habitatSummary}\n${colony.civicSummary}\nConnected habitats and craft facilities attract eight new communities to new homes. Existing residents keep their identities.\n\n'
-            'Without habitat or discovery attraction, new homes attract Humans (60%), Imps (20%, Workshop preference) and Djinn (20%, Hall preference), seeded by home identity. Existing residents keep their identities.\n\n'
-            'Markets attract merchants. Parks, Community Halls and Fountain Squares attract storytellers. Gate Plazas, Reading Rooms and Music Halls attract their own visiting specialists. Guests need a connected route and space to visit. Completed visits: ${colony.guestCompletions.values.fold<int>(0, (a, b) => a + b)}. Visitor trade: ${Rules.coins(colony.visitorEarned)} coins.',
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Back to settlement'),
-          ),
-        ],
-      ),
-    );
+  void scheduleVisitCheckpoint() {
+    visitCheckpoint?.cancel();
+    visitCheckpoint = Timer(const Duration(milliseconds: 260), () {
+      if (game.cameraGesture) {
+        scheduleVisitCheckpoint();
+      } else {
+        unawaited(saveAutomatic());
+      }
+    });
   }
 
   void setSpeed(int speed) {
-    if (![0, 1, 2, 4, 16].contains(speed)) return;
+    if (speed != 2 && speed != 4) return;
     setState(() => region.setSpeed(speed));
     save();
     focus.requestFocus();
@@ -1271,8 +1861,6 @@ class _LandscapePageState extends State<LandscapePage> {
     setState(() {
       game.inspectMode = !game.inspectMode;
       if (!game.inspectMode) game.clearInspection();
-      conversation = null;
-      game.dialogueOpen = false;
     });
     revealHud();
     focus.requestFocus();
@@ -1285,8 +1873,6 @@ class _LandscapePageState extends State<LandscapePage> {
     }
     cancelGesture();
     setState(() {
-      conversation = null;
-      game.dialogueOpen = false;
       game.movingFrom = from;
       game.inspectMode = false;
       game.clearInspection();
@@ -1309,84 +1895,17 @@ class _LandscapePageState extends State<LandscapePage> {
     game.clearPreview();
     game.reconcile();
     game.feedback(plan.cell, true, false);
-    save();
-    browser.sound('place');
-    tell('Building moved · Free · identity and past earnings retained');
-  }
-
-  Future<void> buildingMenu(Cell cell, Offset position) async {
-    cancelGesture();
-    conversation = null;
-    game.dialogueOpen = false;
-    setState(() => menuOpen = true);
-    game.menuVisible = true;
-    final label = buildingTool(session.world.at(cell))!.label;
-    final action = await showMenu<String>(
-      context: context,
-      position: RelativeRect.fromRect(
-        Rect.fromLTWH(position.dx, position.dy, 1, 1),
-        Offset.zero & MediaQuery.sizeOf(context),
-      ),
-      items: [
-        PopupMenuItem(value: 'inspect', child: Text('Inspect $label')),
-        PopupMenuItem(value: 'move', child: Text('Move $label · Free')),
-      ],
+    region.active.chronicle.add(
+      colony.clock,
+      'A building was moved to a new site.',
     );
-    if (!mounted) return;
-    setState(() => menuOpen = false);
-    game.menuVisible = false;
-    if (action == 'move') {
-      beginMove(cell);
-    } else if (action == 'inspect') {
-      game.inspectBuilding(cell);
-      revealHud();
-    }
-    focus.requestFocus();
-  }
-
-  void talk({String? resident, bool civic = false}) {
-    final id = resident ?? game.inspectedResident;
-    if (id == null ||
-        (!colony.people.containsKey(id) && !colony.visits.containsKey(id))) {
-      return;
-    }
-    cancelGesture();
-    setState(() {
-      conversation = Conversation(
-        id,
-        node: colony.visits.containsKey(id)
-            ? 'visitor'
-            : civic
-            ? 'civic'
-            : 'hello',
-        event: civic ? colony.special?.id : null,
-      );
-      game.dialogueOpen = true;
-    });
-    revealHud();
+    save();
+    browser.sound('build');
+    tell('Building moved · Free · identity and past earnings retained');
   }
 
   void revealHud() {
     if (hudScroll.hasClients) hudScroll.jumpTo(0);
-  }
-
-  void chooseDialogue(String id) {
-    if (conversation == null) return;
-    final result = Dialogues.choose(colony, conversation!, id);
-    setState(() {
-      conversation = result.conversation;
-      game.dialogueOpen = conversation != null;
-      if (conversation == null && id == 'done') {
-        game.clearInspection();
-        game.inspectMode = false;
-      }
-    });
-    if (result.changed) {
-      save();
-      browser.sound('place');
-    }
-    if (result.notice != null) tell(result.notice!);
-    focus.requestFocus();
   }
 
   void locateConcern(String resident) {
@@ -1404,9 +1923,7 @@ class _LandscapePageState extends State<LandscapePage> {
   }
 
   Widget inspectionPanel() {
-    final chat = conversation;
-    final person = colony.actor(chat?.resident ?? game.inspectedResident);
-    final view = chat == null ? null : Dialogues.view(colony, chat);
+    final person = colony.actor(game.inspectedResident);
     final cell = game.inspectedCell;
     final lot = person == null && cell != null && colony.world.contains(cell)
         ? colony.world.at(cell)
@@ -1444,209 +1961,120 @@ class _LandscapePageState extends State<LandscapePage> {
                   fit: BoxFit.contain,
                   filterQuality: FilterQuality.none,
                 ),
-              if (view == null) ...[
-                Text(
-                  game.inspection ?? '',
-                  style: const TextStyle(
-                    fontSize: 11,
-                    color: Color(0xffeadfbd),
-                  ),
-                ),
-                if (contents.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  const Text(
-                    'Contents',
-                    style: TextStyle(fontSize: 11, color: Color(0xffd8c78f)),
-                  ),
-                  Wrap(
-                    spacing: 12,
-                    runSpacing: 4,
-                    children: [
-                      for (final (sprite, label) in contents)
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Image.asset(
-                              'assets/images/$sprite.png',
-                              width: 24,
-                              height: 24,
-                              filterQuality: FilterQuality.none,
-                              color: const Color(0xffddd0ab),
-                              colorBlendMode: BlendMode.srcIn,
-                            ),
-                            const SizedBox(width: 4),
-                            Text(label, style: const TextStyle(fontSize: 10)),
-                          ],
-                        ),
-                    ],
-                  ),
-                ],
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 6,
-                  children: [
-                    if (person == null &&
-                        game.inspectedCell != null &&
-                        InteriorTarget.forBuilding(
-                              colony,
-                              game.inspectedCell!,
-                            ) !=
-                            null)
-                      TextButton(
-                        onPressed: () => openInterior(
-                          InteriorTarget.forBuilding(
-                            colony,
-                            game.inspectedCell!,
-                          )!,
-                        ),
-                        child: Text(
-                          colony.world.at(game.inspectedCell!).place ==
-                                  Place.cargoWharf
-                              ? 'Open ship deck'
-                              : 'Open interior',
-                        ),
-                      ),
-                    if (person == null &&
-                        lot != null &&
-                        [
-                          Place.frontierGate,
-                          Place.wideFrontierGate,
-                        ].contains(lot.place))
-                      TextButton(
-                        onPressed: () {
-                          final id = lot.placeId!, issue = colony.gateIssue(id);
-                          if (issue != null) {
-                            tell(issue);
-                            return;
-                          }
-                          if (colony.toggleGate(id)) {
-                            save();
-                            setState(() {});
-                          }
-                        },
-                        child: Text(
-                          colony.gates[lot.placeId]?.closed == true
-                              ? 'Open frontier gate'
-                              : 'Close frontier gate',
-                        ),
-                      ),
-                    if (person == null && game.cottageOccupant != null)
-                      TextButton(
-                        onPressed: game.inspectCottageOccupant,
-                        child: const Text('Inspect resident'),
-                      ),
-                    if (person != null &&
-                        (colony.people.containsKey(person.homeId) ||
-                            colony.visits.containsKey(person.homeId)))
-                      TextButton(
-                        onPressed: () => talk(),
-                        child: const Text('Talk'),
-                      ),
-                    if (person != null &&
-                        colony.requests
-                            .forResident(person.homeId)
-                            .any((r) => r.state == RequestState.accepted))
-                      TextButton(
-                        onPressed: () => locateConcern(person.homeId),
-                        child: const Text('Locate request'),
-                      ),
-                    if (game.movableSelection)
-                      TextButton(
-                        onPressed: () => beginMove(game.inspectedCell!),
-                        child: const Text('Move building · Free (M)'),
-                      ),
-                    if (game.inspectedEvent &&
-                        colony.civicAvailable(colony.special?.id))
-                      TextButton(
-                        onPressed: () =>
-                            talk(resident: colony.civicHost, civic: true),
-                        child: const Text('Discuss Market day'),
-                      ),
-                    TextButton(
-                      onPressed: () {
-                        setState(() {
-                          game.clearInspection();
-                          game.inspectMode = false;
-                        });
-                        focus.requestFocus();
-                      },
-                      child: const Text('Close'),
-                    ),
-                  ],
-                ),
-                const Text(
-                  'Escape closes · I toggles inspect mode',
-                  style: TextStyle(fontSize: 10, color: Color(0xffa4b39d)),
-                ),
-              ] else ...[
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        person?.name ?? 'Conversation',
-                        style: const TextStyle(color: Color(0xffead39b)),
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: 'Close conversation',
-                      onPressed: () {
-                        setState(() {
-                          conversation = null;
-                          game.dialogueOpen = false;
-                        });
-                        focus.requestFocus();
-                      },
-                      icon: const Icon(Icons.close, size: 16),
-                    ),
-                  ],
-                ),
-                if (person != null)
-                  Text(
-                    '${person.trait.label} · ${game.activityLabel(person.activity)}',
-                    style: const TextStyle(
-                      fontSize: 10,
-                      color: Color(0xffb9c4ad),
-                    ),
-                  ),
+              Text(
+                game.inspection ?? '',
+                style: const TextStyle(fontSize: 11, color: Color(0xffeadfbd)),
+              ),
+              if (contents.isNotEmpty) ...[
                 const SizedBox(height: 10),
-                Text(
-                  view.line,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    height: 1.35,
-                    color: Color(0xffeadfbd),
-                  ),
+                const Text(
+                  'Contents',
+                  style: TextStyle(fontSize: 11, color: Color(0xffd8c78f)),
                 ),
-                const SizedBox(height: 8),
-                for (final (choice, disabled) in view.choices) ...[
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: TextButton(
-                      onPressed: disabled == null
-                          ? () => chooseDialogue(choice.id)
-                          : null,
-                      child: Text(
-                        choice.label,
-                        style: const TextStyle(fontSize: 11),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 4,
+                  children: [
+                    for (final (sprite, label) in contents)
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Image.asset(
+                            'assets/images/$sprite.png',
+                            width: 24,
+                            height: 24,
+                            filterQuality: FilterQuality.none,
+                            color: const Color(0xffddd0ab),
+                            colorBlendMode: BlendMode.srcIn,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(label, style: const TextStyle(fontSize: 10)),
+                        ],
                       ),
-                    ),
-                  ),
-                  if (disabled != null)
-                    Text(
-                      disabled,
-                      style: const TextStyle(
-                        fontSize: 10,
-                        color: Color(0xffc89e82),
-                      ),
-                    ),
-                ],
-                Text(
-                  colony.speed == 0
-                      ? 'Simulation paused by you.'
-                      : 'The town keeps living while we talk.',
-                  style: const TextStyle(fontSize: 9, color: Color(0xffa4b39d)),
+                  ],
                 ),
               ],
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 6,
+                children: [
+                  if (person == null &&
+                      game.inspectedCell != null &&
+                      InteriorTarget.forBuilding(colony, game.inspectedCell!) !=
+                          null)
+                    TextButton(
+                      onPressed: () => openInterior(
+                        InteriorTarget.forBuilding(
+                          colony,
+                          game.inspectedCell!,
+                        )!,
+                      ),
+                      child: Text(
+                        colony.world.at(game.inspectedCell!).place ==
+                                Place.cargoWharf
+                            ? 'Open ship deck'
+                            : 'Open interior',
+                      ),
+                    ),
+                  if (person == null &&
+                      lot != null &&
+                      [
+                        Place.frontierGate,
+                        Place.wideFrontierGate,
+                      ].contains(lot.place))
+                    TextButton(
+                      onPressed: () {
+                        final id = lot.placeId!, issue = colony.gateIssue(id);
+                        if (issue != null) {
+                          tell(issue);
+                          return;
+                        }
+                        if (colony.toggleGate(id)) {
+                          browser.sound('gate');
+                          save();
+                          setState(() {});
+                        }
+                      },
+                      child: Text(
+                        colony.gates[lot.placeId]?.closed == true
+                            ? 'Open frontier gate'
+                            : 'Close frontier gate',
+                      ),
+                    ),
+                  if (person == null && game.cottageOccupant != null)
+                    TextButton(
+                      onPressed: game.inspectCottageOccupant,
+                      child: const Text('Inspect resident'),
+                    ),
+                  if (person != null &&
+                      colony.requests
+                          .forResident(person.homeId)
+                          .any((r) => r.state == RequestState.accepted))
+                    TextButton(
+                      onPressed: () => locateConcern(person.homeId),
+                      child: const Text('Locate request'),
+                    ),
+                  if (game.movableSelection)
+                    TextButton(
+                      onPressed: () => beginMove(game.inspectedCell!),
+                      child: const Text('Move building · Free (M)'),
+                    ),
+                  TextButton(
+                    onPressed: () {
+                      setState(() {
+                        game.clearInspection();
+                        game.inspectMode = false;
+                      });
+                      focus.requestFocus();
+                    },
+                    child: const Text('Close'),
+                  ),
+                ],
+              ),
+              const Text(
+                'Escape closes · I toggles inspect mode',
+                style: TextStyle(fontSize: 10, color: Color(0xffa4b39d)),
+              ),
             ],
           ),
         ),
@@ -1654,133 +2082,7 @@ class _LandscapePageState extends State<LandscapePage> {
     );
   }
 
-  Widget button(
-    String label,
-    String tip,
-    VoidCallback? press, {
-    Widget? icon,
-  }) => Tooltip(
-    message: tip,
-    child: TextButton(
-      onPressed: press,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (icon != null) ...[icon, const SizedBox(width: 6)],
-          Text(label),
-        ],
-      ),
-    ),
-  );
-
-  final Set<String> expandedCatalogueGroups = {}, collapsedCatalogueGroups = {};
-  (Tool, bool, int, String, String)? _catalogueInputs;
-  Widget? _catalogue;
-
-  bool catalogueGroupOpen(String group) =>
-      expandedCatalogueGroups.contains(group) ||
-      (!collapsedCatalogueGroups.contains(group) &&
-          (region.freeBuild ||
-              region.constructionVersion == 0 ||
-              group == 'Start here'));
-
-  Widget constructionCatalogue() {
-    final inputs = (
-      tool,
-      session.unlimited,
-      game.art.length,
-      '${region.freeBuild}:${region.constructionVersion}:${region.progression.name}:${region.discoveries.map((d) => d.id).join(',')}',
-      '${expandedCatalogueGroups.join(',')}|${collapsedCatalogueGroups.join(',')}',
-    );
-    if (inputs != _catalogueInputs) {
-      _catalogueInputs = inputs;
-      // ordinary clock/treasury updates do not change the construction controls.
-      _catalogue = Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            'Construction',
-            key: catalogueKey,
-            style: const TextStyle(fontSize: 14, color: Color(0xffeadfbd)),
-          ),
-          const SizedBox(height: 6),
-          for (final group in ConstructionCatalogue.available(
-            region,
-          ).entries) ...[
-            TextButton(
-              onPressed: () => setState(() {
-                if (catalogueGroupOpen(group.key)) {
-                  expandedCatalogueGroups.remove(group.key);
-                  collapsedCatalogueGroups.add(group.key);
-                } else {
-                  collapsedCatalogueGroups.remove(group.key);
-                  expandedCatalogueGroups.add(group.key);
-                }
-              }),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  '${group.key} · ${group.value.length}${catalogueGroupOpen(group.key) ? ' ▾' : ' ▸'}',
-                  style: const TextStyle(
-                    fontSize: 11,
-                    color: Color(0xffd8c78f),
-                  ),
-                ),
-              ),
-            ),
-            if (catalogueGroupOpen(group.key))
-              for (final t in group.value)
-                Semantics(
-                  selected: tool == t,
-                  child: Material(
-                    color: tool == t
-                        ? const Color(0xff303e32)
-                        : Colors.transparent,
-                    child: ListTile(
-                      selected: tool == t,
-                      selectedTileColor: const Color(0xff303e32),
-                      selectedColor: const Color(0xffead39b),
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 7,
-                      ),
-                      leading: BuildThumbnail(t, game.art),
-                      title: Text(
-                        '${t.index > 9 ? '' : '${t.index == 9 ? 0 : t.index + 1} '}${t.label} · ${session.unlimited
-                            ? 'Free'
-                            : t == Tool.repair
-                            ? '1–5 coins/building'
-                            : Rules.cost(t.name) == 0
-                            ? 'Free'
-                            : '${Rules.coins(Rules.cost(t.name))} coins${t == Tool.bridge ? '/water cell' : ''}'}',
-                        style: const TextStyle(fontSize: 12),
-                      ),
-                      subtitle: Padding(
-                        padding: const EdgeInsets.only(top: 5),
-                        child: Text(
-                          t.purpose,
-                          style: const TextStyle(
-                            fontSize: 10,
-                            height: 1.4,
-                            color: Color(0xffb9c4ad),
-                          ),
-                        ),
-                      ),
-                      trailing: tool == t
-                          ? const Icon(Icons.check, size: 14)
-                          : null,
-                      onTap: () => select(t),
-                    ),
-                  ),
-                ),
-          ],
-        ],
-      );
-    }
-    return _catalogue!;
-  }
-
-  Widget settlementHud(String hint, int lost) {
+  Widget settlementHud(String? hint, int lost) {
     final happiness = colony.happinessMean;
     final mood = happiness >= 70
         ? 'Content'
@@ -1790,421 +2092,263 @@ class _LandscapePageState extends State<LandscapePage> {
     return _settlementHud(hint, lost, happiness, mood);
   }
 
-  Widget _settlementHud(
-    String hint,
-    int lost,
-    int happiness,
-    String mood,
-  ) => Container(
-    decoration: const BoxDecoration(
-      color: Color(0xff202a25),
-      border: Border(left: BorderSide(color: Color(0xff475441))),
-    ),
-    child: Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 12, 8),
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: TextButton.icon(
-                      style: TextButton.styleFrom(
-                        minimumSize: const Size(0, 28),
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
-                      ),
-                      onPressed: () => menu('region'),
-                      icon: const Icon(Icons.public, size: 16),
-                      label: Text(
-                        'Region · ${region.active.name}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 11),
+  Widget _settlementHud(String? hint, int lost, int happiness, String mood) {
+    final frontierChoices = region.openFrontierChoices.toList(growable: false);
+    return Container(
+      decoration: const BoxDecoration(
+        color: Color(0xff202a25),
+        border: Border(left: BorderSide(color: Color(0xff475441))),
+      ),
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 12, 8),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextButton.icon(
+                        style: TextButton.styleFrom(
+                          minimumSize: const Size(0, 28),
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                        ),
+                        onPressed: () => menu('region'),
+                        icon: const Icon(Icons.public, size: 16),
+                        label: Text(
+                          'Region · ${region.active.name}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontSize: 11),
+                        ),
                       ),
                     ),
-                  ),
-                  Tooltip(
-                    message: 'Regional map (W)',
-                    child: Text(
-                      region.active.stage.label,
-                      style: const TextStyle(
-                        fontSize: 9,
-                        color: Color(0xffa4b39d),
+                    Tooltip(
+                      message: 'Regional map (W)',
+                      child: Text(
+                        region.active.stage.label,
+                        style: const TextStyle(
+                          fontSize: 9,
+                          color: Color(0xffa4b39d),
+                        ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-              Wrap(
-                spacing: 4,
-                children: [
-                  TextButton.icon(
-                    onPressed: () => menu('discoveries'),
-                    icon: const Icon(Icons.auto_awesome, size: 14),
-                    label: Text(
-                      region.pendingDiscovery == null
-                          ? 'Discoveries'
-                          : 'New discovery · choose now',
-                      style: const TextStyle(fontSize: 10),
-                    ),
-                  ),
-                  TextButton.icon(
-                    onPressed: celebratingLand ? null : () => menu('land'),
-                    icon: const Icon(Icons.open_in_full, size: 14),
-                    label: Text(
-                      'Expand land',
-                      style: const TextStyle(fontSize: 10),
-                    ),
-                  ),
-                  if (region.localFinds.isNotEmpty)
+                  ],
+                ),
+                Wrap(
+                  spacing: 4,
+                  children: [
                     TextButton.icon(
-                      onPressed: () => menu('frontier'),
-                      icon: const Icon(Icons.explore, size: 14),
-                      label: Text(
-                        'Frontier finds · ${region.localFinds.where((f) => !f.claimed).length}',
-                        style: const TextStyle(fontSize: 10),
-                      ),
-                    ),
-                  if (colony.places(Place.ferryLanding).isNotEmpty ||
-                      colony.ferries.isNotEmpty)
-                    TextButton.icon(
-                      onPressed: () => menu('ferries'),
-                      icon: const Icon(Icons.directions_boat, size: 14),
+                      onPressed: () => menu('knowledge'),
+                      icon: const Icon(Icons.account_tree_outlined, size: 14),
                       label: const Text(
-                        'Ferries',
+                        'Tech tree',
                         style: TextStyle(fontSize: 10),
                       ),
                     ),
-                  TextButton.icon(
-                    onPressed: () => menu('society'),
-                    icon: const Icon(Icons.groups, size: 14),
-                    label: const Text(
-                      'Community',
-                      style: TextStyle(fontSize: 10),
+                    TextButton.icon(
+                      onPressed: () => menu('almanac'),
+                      icon: const SizedBox.square(
+                        dimension: 16,
+                        child: CustomPaint(painter: _AlmanacBookIcon()),
+                      ),
+                      label: const Text(
+                        'Almanac',
+                        style: TextStyle(fontSize: 10),
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              Row(
-                children: [
-                  Tooltip(
-                    message:
-                        'Productive work: ${Rules.coins(colony.workEarned)} coins. Completed Market trade: ${Rules.coins(colony.tradeEarned)} coins. Grant: ${Rules.coins(colony.grantEarned)} coins.${colony.civicSpent == 0 ? '' : ' Civic support: ${Rules.coins(colony.civicSpent)} coins spent.'} Frontier finds: ${Rules.coins(region.frontierCoins(region.activeId))} coins. No maintenance.',
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Semantics(
-                          label:
-                              'Treasury: ${Rules.coins(session.money)} coins',
-                          excludeSemantics: true,
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Image.asset(
-                                'assets/images/coin.png',
-                                width: 16,
-                                height: 16,
-                                filterQuality: FilterQuality.none,
-                                color: const Color(0xffead39b),
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                Rules.coins(session.money),
-                                style: const TextStyle(
-                                  color: Color(0xffead39b),
-                                ),
-                              ),
-                            ],
-                          ),
+                    if (colony.places(Place.ferryLanding).isNotEmpty ||
+                        colony.ferries.isNotEmpty)
+                      TextButton.icon(
+                        onPressed: () => menu('ferries'),
+                        icon: const Icon(Icons.directions_boat, size: 14),
+                        label: const Text(
+                          'Ferries',
+                          style: TextStyle(fontSize: 10),
                         ),
-                        const Text(
-                          'Grant +20/day',
-                          style: TextStyle(
-                            fontSize: 9,
-                            color: Color(0xffa4b39d),
+                      ),
+                    TextButton.icon(
+                      onPressed: () => menu('people'),
+                      icon: const Icon(Icons.groups, size: 14),
+                      label: const Text(
+                        'Townsfolk',
+                        style: TextStyle(fontSize: 10),
+                      ),
+                    ),
+                  ],
+                ),
+                Row(
+                  children: [
+                    Tooltip(
+                      message:
+                          'Productive work: ${Rules.coins(colony.workEarned)} coins. Completed Market trade: ${Rules.coins(colony.tradeEarned)} coins. Grant: ${Rules.coins(colony.grantEarned)} coins.${colony.civicSpent == 0 ? '' : ' Civic support: ${Rules.coins(colony.civicSpent)} coins spent.'} Frontier finds: ${Rules.coins(region.frontierCoins(region.activeId))} coins. No maintenance.',
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Semantics(
+                            label:
+                                'Treasury: ${Rules.coins(session.money)} coins',
+                            excludeSemantics: true,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Image.asset(
+                                  'assets/images/coin.png',
+                                  width: 16,
+                                  height: 16,
+                                  filterQuality: FilterQuality.none,
+                                  color: const Color(0xffead39b),
+                                ),
+                                const SizedBox(width: 6),
+                                Text(
+                                  Rules.coins(session.money),
+                                  style: const TextStyle(
+                                    color: Color(0xffead39b),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Text(
+                            'Grant +20 coins/day',
+                            style: TextStyle(
+                              fontSize: 9,
+                              color: Color(0xffa4b39d),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Spacer(),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          '${colony.householdPopulation} people${lost > 0 ? ' · $lost cut off' : ''}',
+                          style: const TextStyle(fontSize: 11),
+                        ),
+                        const SizedBox(height: 4),
+                        Tooltip(
+                          message: 'Base 50 · recent work +15 · leisure +15 · gathering +10. Persistent connection −20; missed work/leisure −10 each after grace. I inspects actual causes.',
+                          child: Text(
+                            '$mood $happiness',
+                            style: const TextStyle(
+                              color: Color(0xffbcd7ac),
+                              fontSize: 11,
+                            ),
                           ),
                         ),
                       ],
                     ),
-                  ),
-                  const Spacer(),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        '${colony.people.length} people${lost > 0 ? ' · $lost cut off' : ''}',
-                        style: const TextStyle(fontSize: 11),
-                      ),
-                      const SizedBox(height: 4),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    for (final speed in [2, 4])
                       Tooltip(
-                        message: 'Base 50 · recent work +15 · leisure +15 · gathering +10. Persistent connection −20; missed work/leisure −10 each after grace. I inspects actual causes.',
-                        child: Text(
-                          '$mood $happiness',
-                          style: const TextStyle(
-                            color: Color(0xffbcd7ac),
-                            fontSize: 11,
+                        message: '$speed× simulation',
+                        child: TextButton(
+                          style: TextButton.styleFrom(
+                            minimumSize: const Size(30, 32),
+                            padding: const EdgeInsets.symmetric(horizontal: 6),
+                            foregroundColor: colony.speed == speed
+                                ? const Color(0xfff0dba0)
+                                : const Color(0xff809078),
+                          ),
+                          onPressed: () => setSpeed(speed),
+                          child: Text(
+                            '$speed×',
+                            style: const TextStyle(fontSize: 12),
                           ),
                         ),
                       ),
-                    ],
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                    child: TextButton(
-                      onPressed: () => menu('climate'),
-                      style: TextButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
-                      ),
-                      child: Text(
-                        'Day ${colony.day} · ${colony.phase}\n${colony.season.label} · ${colony.weather.label}${colony.speed > 4 ? ' · ${colony.speed}×' : ''}',
-                        style: const TextStyle(fontSize: 10),
-                      ),
-                    ),
-                  ),
-                  IconButton(
-                    tooltip: 'Inspect (I)',
-                    onPressed: toggleInspection,
-                    icon: const Icon(Icons.info_outline, size: 18),
-                  ),
-                  IconButton(
-                    tooltip: muted ? 'Unmute' : 'Mute',
-                    onPressed: () {
-                      setState(() => muted = !muted);
-                      browser.mute(muted);
-                      focus.requestFocus();
-                    },
-                    icon: Icon(
-                      muted
-                          ? Icons.volume_off_outlined
-                          : Icons.volume_up_outlined,
-                      size: 20,
-                    ),
-                  ),
-                  PopupMenuButton<String>(
-                    tooltip: 'Landscape menu',
-                    onOpened: () {
-                      menuOpen = true;
-                      game.menuVisible = true;
-                      space = false;
-                      cancelGesture();
-                    },
-                    onCanceled: () => setState(() {
-                      menuOpen = false;
-                      game.menuVisible = false;
-                    }),
-                    onSelected: menu,
-                    itemBuilder: (context) => [
-                      PopupMenuItem(
-                        enabled: false,
-                        child: Text(
-                          saveStatus,
-                          style: const TextStyle(fontSize: 11),
-                        ),
-                      ),
-                      const PopupMenuItem(
-                        value: 'export',
-                        child: Text('Export landscape…'),
-                      ),
-                      const PopupMenuItem(
-                        value: 'import',
-                        child: Text('Import landscape…'),
-                      ),
-                      const PopupMenuItem(
-                        value: 'new',
-                        child: Text('New landscape…'),
-                      ),
-                      const PopupMenuItem(
-                        value: 'incidents',
-                        child: Text('Preparedness & incidents'),
-                      ),
-                      const PopupMenuItem(
-                        value: 'stories',
-                        child: Text('Scenario & settlement history'),
-                      ),
-                      const PopupMenuItem(
-                        value: 'guide',
-                        child: Text('Settlement guide'),
-                      ),
-                      PopupMenuItem(
-                        value: 'communities',
-                        enabled: region.journeyVersion == 0,
-                        child: Text(
-                          region.journeyVersion == 0
-                              ? 'Welcome regional communities'
-                              : 'Regional communities welcomed',
-                        ),
-                      ),
-                      const PopupMenuItem(
-                        value: 'world',
-                        child: Text('World information & seed'),
-                      ),
-                      const PopupMenuItem(
-                        value: 'climate',
-                        child: Text('Calendar & forecast'),
-                      ),
-                      PopupMenuItem(
-                        value: 'yearwatch',
-                        child: Text(
-                          'Watch a year · ${colony.speed == 16 ? 'Return to 1×' : '16×'}',
-                        ),
-                      ),
-                      const PopupMenuDivider(),
-                      PopupMenuItem(
-                        value: 'simulation',
-                        child: Text(
-                          'Simulation detail · ${colony.adaptivePlanning ? 'Adaptive' : 'Full'}',
-                        ),
-                      ),
-                      const PopupMenuItem(
-                        value: 'help',
-                        child: Text('Controls & about'),
-                      ),
-                    ],
-                    icon: const Icon(Icons.more_horiz),
-                  ),
-                ],
-              ),
-              Row(
-                children: [
-                  for (final speed in [0, 1, 2, 4])
-                    Tooltip(
-                      message: speed == 0
-                          ? 'Pause simulation'
-                          : '$speed× simulation',
-                      child: TextButton(
-                        style: TextButton.styleFrom(
-                          minimumSize: const Size(30, 32),
-                          padding: const EdgeInsets.symmetric(horizontal: 6),
-                          foregroundColor: colony.speed == speed
-                              ? const Color(0xfff0dba0)
-                              : const Color(0xff809078),
-                        ),
-                        onPressed: () => setSpeed(speed),
-                        child: Text(
-                          speed == 0 ? 'Ⅱ' : '$speed×',
-                          style: const TextStyle(fontSize: 12),
-                        ),
-                      ),
-                    ),
-                  const Spacer(),
-                  IconButton(
-                    tooltip: 'Zoom out (−)',
-                    constraints: const BoxConstraints.tightFor(
-                      width: 32,
-                      height: 40,
-                    ),
-                    padding: EdgeInsets.zero,
-                    onPressed: () => cameraAction(() => game.zoom(-1)),
-                    icon: const Icon(Icons.remove, size: 17),
-                  ),
-                  IconButton(
-                    tooltip: 'Return to lane (H)',
-                    constraints: const BoxConstraints.tightFor(
-                      width: 32,
-                      height: 40,
-                    ),
-                    padding: EdgeInsets.zero,
-                    onPressed: () => cameraAction(game.home),
-                    icon: const Icon(Icons.center_focus_weak, size: 17),
-                  ),
-                  IconButton(
-                    tooltip: 'Zoom in (+)',
-                    constraints: const BoxConstraints.tightFor(
-                      width: 32,
-                      height: 40,
-                    ),
-                    padding: EdgeInsets.zero,
-                    onPressed: () => cameraAction(() => game.zoom(1)),
-                    icon: const Icon(Icons.add, size: 17),
-                  ),
-                ],
-              ),
-              Row(
-                children: [
-                  button(
-                    'Undo',
-                    'Undo (Ctrl/⌘ Z)',
-                    session.canUndo ? () => history(false) : null,
-                    icon: const Icon(Icons.undo, size: 17),
-                  ),
-                  button(
-                    'Redo',
-                    'Redo (Ctrl/⌘ Shift Z)',
-                    session.canRedo ? () => history(true) : null,
-                    icon: const Icon(Icons.redo, size: 17),
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           ),
-        ),
-        const Divider(height: 1, color: Color(0xff475441)),
-        Expanded(
-          child: Scrollbar(
-            controller: hudScroll,
-            thumbVisibility: true,
-            child: SingleChildScrollView(
+          const Divider(height: 1, color: Color(0xff475441)),
+          Expanded(
+            child: TownChroniclePanel(
+              town: region.active,
+              region: region,
               controller: hudScroll,
-              padding: const EdgeInsets.fromLTRB(12, 12, 12, 20),
-              child: Column(
+              searchFocus: chronicleSearch,
+              landOffer: region.hasLandOffer ? () => menu('land-offer') : null,
+              letters: {
+                for (final letter in RegionalLetter.values)
+                  if (letter.pendingCount(region) case final count?)
+                    letter.label: (
+                      open: () => menu(letter.action),
+                      pending: count,
+                    ),
+              },
+              frontierChoices: frontierChoices,
+              readFrontier: (find) => menu('frontier', frontierFind: find),
+              header: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (game.inspection != null || conversation != null) ...[
+                  if (game.following case final id?)
+                    TextButton(
+                      onPressed: () {
+                        game.following = null;
+                        game.clampCamera();
+                        setState(() {});
+                      },
+                      child: Text(
+                        'Stop following ${colony.actor(id)?.name ?? 'resident'}',
+                      ),
+                    ),
+                  if (game.inspection != null) ...[
                     inspectionPanel(),
                     const Divider(color: Color(0xff475441)),
                   ],
-                  Text(
-                    game.movingFrom != null
-                        ? 'Move building'
-                        : game.inspectMode
-                        ? 'Inspect'
-                        : tool.label,
-                    style: const TextStyle(
-                      color: Color(0xffead39b),
-                      fontSize: 13,
+                  if (hint != null) ...[
+                    Text(hint, style: const TextStyle(fontSize: 11)),
+                    const SizedBox(height: 8),
+                  ],
+                  if (brushArmed) ...[
+                    Text(
+                      '${(session.stroke?.tool ?? tool).label} brush',
+                      style: const TextStyle(
+                        fontSize: 10,
+                        height: 1.5,
+                        color: Color(0xff94a28b),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    hint,
-                    style: TextStyle(
-                      fontSize: 11,
-                      height: 1.4,
-                      color: preview?.valid == false
-                          ? const Color(0xffdca487)
-                          : const Color(0xffb4c3a5),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Drag to build · B finds tools\nSpace + drag to pan · Scroll world to zoom\nClick homes, craft buildings, Inns, Farms or ships to enter',
-                    style: TextStyle(
-                      fontSize: 10,
-                      height: 1.5,
-                      color: Color(0xff94a28b),
-                    ),
-                  ),
-                  const SizedBox(height: 18),
+                    const SizedBox(height: 12),
+                  ],
                   if (region.constructionVersion > 0 &&
                       !region.freeBuild &&
-                      colony.world.parcels.isEmpty)
+                      region.towns.length == 1 &&
+                      region.charterDistricts.isEmpty)
                     OpeningGuidePanel(
                       OpeningGuide.of(region),
                       open: () => menu('guide'),
                     ),
-                  constructionCatalogue(),
                 ],
               ),
             ),
           ),
-        ),
-      ],
-    ),
+        ],
+      ),
+    );
+  }
+
+  Widget withSeasonBanner(Widget scene) => Stack(
+    fit: StackFit.expand,
+    children: [
+      scene,
+      if (visitedArea case final name?)
+        WorldBanner.visit(name, key: ValueKey(visitNumber))
+      else if (connectedArea case final message?)
+        WorldBanner.connection(message, key: ValueKey(message))
+      else if (unlockedLand case final name?)
+        WorldBanner.land(name, key: ValueKey(name))
+      else if (seasonBanner case final season?)
+        WorldBanner.season(season.$1, season.$2, key: ValueKey(season)),
+    ],
   );
 
   final _hudScene = HudSceneCache();
@@ -2213,406 +2357,370 @@ class _LandscapePageState extends State<LandscapePage> {
     game.reducedMotion = MediaQuery.disableAnimationsOf(context);
     final scene = session.view;
     final lost = _hudScene.disconnectedHomes(scene);
-    String hint = preview?.message ?? tool.purpose;
-    if (session.stroke != null) {
-      hint =
-          'Release: ${session.stroke!.changed.length} pieces · ${session.stroke!.free ? 'Free' : '${Rules.coins(session.stroke!.price)} / ${Rules.coins(session.stroke!.budget)} coins'} · Escape cancels';
-    }
-    if (game.movingFrom != null) {
-      hint =
-          preview?.message ??
-          'Move building · Free · choose a connected plot · Escape cancels';
-    } else if (game.inspectMode) {
-      hint = 'Click a house or sailing ship to enter · click people to inspect · Escape closes.';
-    }
-    if (preview != null &&
-        scene.contains(preview!.cell) &&
-        scene.at(preview!.cell).cottage != null) {
-      hint = scene.access(preview!.cell) == null
-          ? '${buildingTool(scene.at(preview!.cell))!.label} · No access · reconnect a path'
-          : hint;
-    }
+    final stroke = session.stroke;
+    final hint = stroke != null
+        ? 'Release: ${stroke.changed.length} pieces · ${stroke.free ? 'Free' : '${Rules.coins(stroke.price)} / ${Rules.coins(stroke.budget)} coins'} · Escape cancels'
+        : game.movingFrom != null
+        ? preview?.message ?? 'Choose a connected plot · Escape cancels'
+        : null;
     return Scaffold(
-      body: Focus(
-        autofocus: true,
-        focusNode: focus,
-        onFocusChange: (focused) {
-          if (!focused) {
-            space = false;
-            cancelGesture();
-          }
-        },
-        child: LayoutBuilder(
-          builder: (context, constraints) => Row(
-            children: [
-              Expanded(
-                child: Semantics(
-                  container: true,
-                  explicitChildNodes: true,
-                  label: 'Settlement world',
-                  child: ClipRect(
-                    child: Stack(
-                      children: [
-                        Positioned.fill(
-                          child: ExcludeFocus(
-                            excluding: interior != null,
-                            child: ExcludeSemantics(
-                              excluding: interior != null,
-                              child: Stack(
-                                children: [
-                                  Positioned.fill(
-                                    child: MouseRegion(
-                                      onExit: (event) {
-                                        // only physical boundary crossings finish a stroke;
-                                        // the activity handler cancels on focus loss.
-                                        if (pointer != null &&
-                                            !inside(event.localPosition)) {
-                                          finishGesture();
-                                        } else if (pointer == null) {
-                                          game.clearPreview();
-                                        }
-                                      },
-                                      onHover: (e) {
-                                        if (!menuOpen) {
-                                          game.hover(e.localPosition);
-                                        }
-                                      },
-                                      child: Listener(
-                                        onPointerDown: pointerDown,
-                                        onPointerMove: pointerMove,
-                                        onPointerUp: pointerUp,
-                                        onPointerCancel: (_) => cancelGesture(),
-                                        onPointerSignal: (e) {
-                                          if (e is PointerScrollEvent &&
-                                              !menuOpen) {
-                                            GestureBinding
-                                                .instance
-                                                .pointerSignalResolver
-                                                .register(e, (event) {
-                                                  cameraAction(
-                                                    () => game.zoom(
-                                                      e.scrollDelta.dy < 0
-                                                          ? 1
-                                                          : -1,
-                                                      e.localPosition,
-                                                    ),
-                                                  );
-                                                });
-                                          }
-                                        },
-                                        child: GameWidget(
-                                          game: game,
-                                          autofocus: false,
-                                          loadingBuilder: (_) => const Center(
-                                            child: Text(
-                                              'Opening the landscape…',
-                                            ),
-                                          ),
-                                          errorBuilder: (_, error) {
-                                            browser.hideLoading();
-                                            return Center(
-                                              child: Text(
-                                                'Could not open the landscape. Reload to try again.\n$error',
-                                              ),
-                                            );
+      body: withSeasonBanner(
+        Focus(
+          autofocus: true,
+          focusNode: focus,
+          onFocusChange: (focused) {
+            if (!focused) {
+              space = false;
+              cancelGesture();
+            }
+          },
+          child: LayoutBuilder(
+            builder: (context, constraints) => Row(
+              children: [
+                Expanded(
+                  child: Semantics(
+                    container: true,
+                    explicitChildNodes: true,
+                    label: 'Settlement world',
+                    child: ClipRect(
+                      child: Listener(
+                        onPointerDown: (event) {
+                          if (radialTile != null) pointerDown(event);
+                        },
+                        onPointerMove: pointerMove,
+                        onPointerUp: pointerUp,
+                        onPointerCancel: (event) {
+                          if (mapPress?.pointer == event.pointer) {
+                            setState(cancelGesture);
+                          }
+                        },
+                        child: Stack(
+                          children: [
+                            Positioned.fill(
+                              child: ExcludeFocus(
+                                excluding: interior != null,
+                                child: ExcludeSemantics(
+                                  excluding: interior != null,
+                                  child: Stack(
+                                    children: [
+                                      Positioned.fill(
+                                        child: MouseRegion(
+                                          onExit: (_) {
+                                            if (mapPress == null &&
+                                                radialTile == null) {
+                                              game.highlightedTile = null;
+                                              game.clearPreview();
+                                            }
                                           },
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  if (celebratingLand) ...[
-                                    const Positioned.fill(
-                                      child: IgnorePointer(
-                                        child: CoinCelebration(lane: 100),
-                                      ),
-                                    ),
-                                    Positioned(
-                                      left: 20,
-                                      bottom: 24,
-                                      child: Card(
-                                        child: Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 14,
-                                            vertical: 8,
-                                          ),
-                                          child: Row(
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              Text(
-                                                region.freeBuild
-                                                    ? 'New land · Free'
-                                                    : 'New land · −${Rules.coins(landSpent)} coins',
-                                              ),
-                                              const SizedBox(width: 12),
-                                              TextButton(
-                                                onPressed: () {
-                                                  game.finishParcelReveal();
-                                                  landCelebrationId++;
-                                                  setState(
-                                                    () =>
-                                                        celebratingLand = false,
-                                                  );
-                                                },
-                                                child: const Text(
-                                                  'Continue building',
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                  if (colony.visits.isNotEmpty && !introduction)
-                                    Positioned(
-                                      left: 24,
-                                      top:
-                                          colony.special?.active(
-                                                colony.clock,
-                                              ) ==
-                                              true
-                                          ? 76
-                                          : 38,
-                                      right: 24,
-                                      child: Wrap(
-                                        spacing: 6,
-                                        children: [
-                                          for (final v in colony.visits.values)
-                                            TextButton(
-                                              onPressed: () {
-                                                game.inspectedResident = v.id;
-                                                game.inspectedCell = null;
-                                                cameraAction(
-                                                  () =>
-                                                      game.locate(v.actor.cell),
-                                                );
-                                                setState(() {});
-                                                revealHud();
-                                              },
-                                              child: Text(
-                                                '${v.role.label} · ${v.state}',
-                                                style: const TextStyle(
-                                                  fontSize: 10,
-                                                ),
-                                              ),
-                                            ),
-                                        ],
-                                      ),
-                                    ),
-                                  if (colony.incident != null)
-                                    Positioned(
-                                      left: 20,
-                                      top: 112,
-                                      child: SizedBox(
-                                        width: 320,
-                                        child: Card(
-                                          color: const Color(0xee202a25),
-                                          child: TextButton(
-                                            onPressed: () {
-                                              final c = colony.buildingCell(
-                                                colony.incident!.target,
+                                          onHover: (e) {
+                                            if (!menuOpen &&
+                                                radialTile == null &&
+                                                game.canvasReady) {
+                                              final cell = game.pick(
+                                                e.localPosition,
                                               );
-                                              if (c != null) {
-                                                game.locate(c);
-                                                game.inspectBuilding(c);
+                                              game.highlightedTile =
+                                                  session.world.contains(cell)
+                                                  ? cell
+                                                  : null;
+                                              if (brushArmed ||
+                                                  game.movingFrom != null) {
+                                                game.hover(e.localPosition);
                                               }
-                                              menu('incidents');
+                                            }
+                                          },
+                                          child: Listener(
+                                            onPointerDown: pointerDown,
+                                            onPointerSignal: (e) {
+                                              if (e is PointerScrollEvent &&
+                                                  !menuOpen) {
+                                                GestureBinding
+                                                    .instance
+                                                    .pointerSignalResolver
+                                                    .register(e, (event) {
+                                                      cameraAction(
+                                                        () => game.zoom(
+                                                          e.scrollDelta.dy < 0
+                                                              ? 1
+                                                              : -1,
+                                                          e.localPosition,
+                                                        ),
+                                                      );
+                                                    });
+                                              }
                                             },
-                                            child: Text(
-                                              '${colony.incident!.title} · ${colony.incident!.phaseLabel} · locate / details',
-                                              style: const TextStyle(
-                                                color: Color(0xffe3b586),
-                                                fontSize: 11,
+                                            child: GameWidget(
+                                              game: game,
+                                              autofocus: false,
+                                              loadingBuilder: (_) =>
+                                                  const Center(
+                                                    child: Text(
+                                                      'Opening the landscape…',
+                                                    ),
+                                                  ),
+                                              errorBuilder: (_, error) {
+                                                browser.hideLoading();
+                                                return Center(
+                                                  child: Text(
+                                                    'Could not open the landscape. Reload to try again.\n$error',
+                                                  ),
+                                                );
+                                              },
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      if (colony.incident != null)
+                                        Positioned(
+                                          left: 20,
+                                          top: 112,
+                                          child: SizedBox(
+                                            width: 320,
+                                            child: Card(
+                                              color: const Color(0xee202a25),
+                                              child: TextButton(
+                                                onPressed: () {
+                                                  final c = colony.buildingCell(
+                                                    colony.incident!.target,
+                                                  );
+                                                  if (c != null) {
+                                                    game.locate(c);
+                                                    game.inspectBuilding(c);
+                                                  }
+                                                  menu('incidents');
+                                                },
+                                                child: Text(
+                                                  '${colony.incident!.title} · ${colony.incident!.phaseLabel} · locate / details',
+                                                  style: const TextStyle(
+                                                    color: Color(0xffe3b586),
+                                                    fontSize: 11,
+                                                  ),
+                                                ),
                                               ),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                    ),
-                                  if (colony.incident == null &&
-                                      colony.incidentHistory.isNotEmpty &&
-                                      colony.clock -
-                                              colony.incidentHistory.last.ends <
-                                          12)
-                                    Positioned(
-                                      left: 20,
-                                      top: 112,
-                                      child: SizedBox(
-                                        width: 320,
-                                        child: Card(
-                                          color: const Color(0xee202a25),
-                                          child: TextButton(
-                                            onPressed: () => menu('incidents'),
-                                            child: Text(
-                                              '${colony.incidentHistory.last.kind}: ${colony.incidentHistory.last.outcome} · ${colony.incidentHistory.last.damage} damage · inspect recovery',
-                                              style: const TextStyle(
-                                                color: Color(0xffd4c795),
-                                                fontSize: 11,
+                                      if (colony.incident == null &&
+                                          colony.incidentHistory.isNotEmpty &&
+                                          colony.clock -
+                                                  colony
+                                                      .incidentHistory
+                                                      .last
+                                                      .ends <
+                                              12)
+                                        Positioned(
+                                          left: 20,
+                                          top: 112,
+                                          child: SizedBox(
+                                            width: 320,
+                                            child: Card(
+                                              color: const Color(0xee202a25),
+                                              child: TextButton(
+                                                onPressed: () =>
+                                                    menu('incidents'),
+                                                child: Text(
+                                                  '${colony.incidentHistory.last.kind}: ${colony.incidentHistory.last.outcome} · ${colony.incidentHistory.last.damage} damage · inspect recovery',
+                                                  style: const TextStyle(
+                                                    color: Color(0xffd4c795),
+                                                    fontSize: 11,
+                                                  ),
+                                                ),
                                               ),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                    ),
-                                  if (introduction)
-                                    Positioned(
-                                      top: 36,
-                                      left: 16,
-                                      child: SizedBox(
-                                        width: 302,
-                                        child: Card(
-                                          color: const Color(0xf0202a25),
-                                          child: Padding(
-                                            padding: const EdgeInsets.all(12),
-                                            child: Column(
-                                              mainAxisSize: MainAxisSize.min,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                const Text(
-                                                  'A place to begin',
-                                                  style: TextStyle(
-                                                    color: Color(0xffead39b),
-                                                  ),
-                                                ),
-                                                const SizedBox(height: 6),
-                                                Text(
-                                                  region.freeBuild
-                                                      ? 'Creative starts when you choose Start building. Every tool is available and construction is free. Open any catalogue category, then click or drag beside paths. Escape cancels an unfinished stroke; Undo reverses construction.'
-                                                      : 'The town is paused until you start. Build four Cottages beside the existing path, then add a Farm, Market and Park. The settlement checklist explains work, Village and your first parcel. Construction is charged when you release; Escape cancels and Undo reverses mistakes.',
-                                                ),
-                                                TextButton(
-                                                  onPressed: () => setState(() {
-                                                    introduction = false;
-                                                    game.introductionVisible =
-                                                        false;
-                                                  }),
-                                                  child: const Text(
-                                                    'Start building',
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  if (colony.special?.active(colony.clock) ==
-                                      true)
-                                    Positioned(
-                                      left: 24,
-                                      top: 40,
-                                      right: 24,
-                                      child: Align(
-                                        alignment: Alignment.centerLeft,
-                                        child: Tooltip(
-                                          message: colony.special!.effect,
-                                          child: TextButton(
-                                            onPressed: () {
-                                              cancelGesture();
-                                              game.clearInspection();
-                                              game.inspectedEvent = true;
-                                              setState(() {});
-                                              revealHud();
-                                            },
+                                      if (notice.isNotEmpty)
+                                        Positioned(
+                                          bottom: 16,
+                                          left: 24,
+                                          right: 180,
+                                          child: IgnorePointer(
                                             child: Text(
-                                              '${colony.special!.title} · ${(colony.special!.ends - colony.clock).ceil()}s left · ${colony.clock - colony.special!.starts < 5 ? colony.special!.shortEffect : 'inspect'}',
+                                              notice,
                                               style: const TextStyle(
-                                                fontSize: 11,
-                                                color: Color(0xffe4d29b),
+                                                color: Color(0xfff3d9a0),
+                                                fontSize: 12,
                                                 backgroundColor: Color(
-                                                  0xdd202a25,
+                                                  0xee202a25,
                                                 ),
                                               ),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                    ),
-                                  if (notice.isNotEmpty)
-                                    Positioned(
-                                      bottom: 16,
-                                      left: 24,
-                                      right: 180,
-                                      child: IgnorePointer(
-                                        child: Text(
-                                          notice,
-                                          style: const TextStyle(
-                                            color: Color(0xfff3d9a0),
-                                            fontSize: 12,
-                                            backgroundColor: Color(0xee202a25),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                ],
+                                    ],
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                        ),
-                        if (interior != null)
-                          Positioned.fill(
-                            child: InteriorView(
-                              target: interior!,
-                              colony: colony,
-                              art: game.art,
-                              onExit: closeInterior,
-                              onChanged: () {
-                                setState(() {});
-                                save();
-                              },
-                              onLocateResident: () {
-                                final target = interior!;
-                                final resident = target.occupant(colony);
-                                final home = target.location(colony);
-                                if (resident == null || home == null) return;
-                                closeInterior();
-                                game.inspectBuilding(home);
-                                game.inspectCottageOccupant();
-                                final ferry = colony.ferryById(
-                                  resident.ferryRide,
-                                );
-                                game.locate(
-                                  ferry == null
-                                      ? resident.cell
-                                      : Cell(
-                                          (ferry.position.dx / 12).floor(),
-                                          (ferry.position.dy / 12).floor(),
+                            Positioned.fill(
+                              child: IgnorePointer(
+                                child: ValueListenableBuilder<Offset?>(
+                                  valueListenable: holdCursor,
+                                  builder: (_, position, _) => position == null
+                                      ? const SizedBox.shrink()
+                                      : Stack(
+                                          children: [
+                                            Positioned(
+                                              left: position.dx + 13,
+                                              top: position.dy + 12,
+                                              child: TweenAnimationBuilder<double>(
+                                                key: ObjectKey(mapPress),
+                                                duration: _buildHold,
+                                                tween: Tween(begin: 0, end: 1),
+                                                builder: (_, value, _) =>
+                                                    SizedBox.square(
+                                                      dimension: 17,
+                                                      child:
+                                                          CircularProgressIndicator(
+                                                            value: value,
+                                                            strokeWidth: 2.5,
+                                                            backgroundColor:
+                                                                const Color(
+                                                                  0xff34443b,
+                                                                ),
+                                                            color: Color.lerp(
+                                                              const Color(
+                                                                0xffecd399,
+                                                              ),
+                                                              const Color(
+                                                                0xffd2e5b0,
+                                                              ),
+                                                              value,
+                                                            ),
+                                                          ),
+                                                    ),
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                );
-                              },
-                              onSpeed: setSpeed,
+                                ),
+                              ),
                             ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              Semantics(
-                container: true,
-                explicitChildNodes: true,
-                label: 'Settlement controls',
-                child: SizedBox(
-                  width: (constraints.maxWidth * .28)
-                      .clamp(300.0, 380.0)
-                      .clamp(0.0, constraints.maxWidth * .45),
-                  child: ExcludeFocus(
-                    excluding: interior != null,
-                    child: ExcludeSemantics(
-                      excluding: interior != null,
-                      child: IgnorePointer(
-                        ignoring: interior != null,
-                        child: Opacity(
-                          opacity: interior == null ? 1 : .4,
-                          child: settlementHud(hint, lost),
+                            if (radialTile != null)
+                              Positioned.fill(
+                                child: RadialBuildMenu(
+                                  layout: radialLayout,
+                                  art: game.art,
+                                  page: radialPage,
+                                  highlighted: radialHighlight,
+                                  free: session.unlimited,
+                                  tileSize:
+                                      SettlementGame.tile *
+                                      game.camera.viewfinder.zoom,
+                                  onHover: (index) {
+                                    if (radialHighlight != index) {
+                                      setState(() => radialHighlight = index);
+                                    }
+                                  },
+                                  onBackgroundTap: (point) {
+                                    final cell = game.pick(point);
+                                    if (cell == radialTile ||
+                                        !session.world.contains(cell)) {
+                                      closeRadial();
+                                    } else {
+                                      openRadial(cell, point: point);
+                                    }
+                                  },
+                                  onInspect: () {
+                                    final cell = radialTile!,
+                                        point = radialPoint!;
+                                    closeRadial();
+                                    inspectTile(
+                                      cell,
+                                      point,
+                                      preferBuilding: true,
+                                    );
+                                  },
+                                  onSelect: chooseRadial,
+                                  onPage: (page) => setState(() {
+                                    radialPage = page;
+                                    radialHighlight = null;
+                                  }),
+                                ),
+                              ),
+                            if (interior != null)
+                              Positioned.fill(
+                                child: InteriorView(
+                                  book: region.almanac,
+                                  target: interior!,
+                                  colony: colony,
+                                  art: game.art,
+                                  onExit: closeInterior,
+                                  onChanged: () {
+                                    setState(() {});
+                                    save();
+                                  },
+                                  onLocateResident: () {
+                                    final target = interior!;
+                                    final resident = target.occupant(colony);
+                                    final home = target.location(colony);
+                                    if (resident == null || home == null) {
+                                      return;
+                                    }
+                                    closeInterior();
+                                    game.inspectBuilding(home);
+                                    game.inspectCottageOccupant();
+                                    final ferry = colony.ferryById(
+                                      resident.ferryRide,
+                                    );
+                                    game.locate(
+                                      ferry == null
+                                          ? resident.cell
+                                          : Cell(
+                                              (ferry.position.dx / 12).floor(),
+                                              (ferry.position.dy / 12).floor(),
+                                            ),
+                                    );
+                                  },
+                                  onSpeed: setSpeed,
+                                ),
+                              ),
+                            if (charterCelebration != null)
+                              Positioned.fill(
+                                child: IgnorePointer(
+                                  child: Semantics(
+                                    identifier: 'charter-coin-celebration',
+                                    label: connectedArea != null
+                                        ? 'Settlements connected'
+                                        : 'Land charter accepted',
+                                    child: CoinCelebration(
+                                      key: ValueKey(charterNumber),
+                                      lane: 76,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
                         ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
+                Semantics(
+                  container: true,
+                  explicitChildNodes: true,
+                  label: 'Settlement controls',
+                  child: SizedBox(
+                    width: (constraints.maxWidth * .28)
+                        .clamp(300.0, 380.0)
+                        .clamp(0.0, constraints.maxWidth * .45),
+                    child: ExcludeFocus(
+                      excluding: interior != null,
+                      child: ExcludeSemantics(
+                        excluding: interior != null,
+                        child: IgnorePointer(
+                          ignoring: interior != null,
+                          child: Opacity(
+                            opacity: interior == null ? 1 : .4,
+                            child: settlementHud(hint, lost),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -2621,10 +2729,53 @@ class _LandscapePageState extends State<LandscapePage> {
 
   @override
   void dispose() {
+    visitCheckpoint?.cancel();
+    charterCelebration?.cancel();
+    seasonBannerTimer?.cancel();
+    landBannerTimer?.cancel();
+    areaArrival?.cancel();
     browser.unwatchActivity();
     HardwareKeyboard.instance.removeHandler(hardwareKey);
+    holdCursor.dispose();
     hudScroll.dispose();
+    chronicleSearch.dispose();
     focus.dispose();
     super.dispose();
   }
+}
+
+class _AlmanacBookIcon extends CustomPainter {
+  const _AlmanacBookIcon();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final ink = Paint()..color = const Color(0xffe8d096);
+    canvas.save();
+    canvas.scale(size.width / 16, size.height / 16);
+    canvas.drawPath(
+      Path()
+        ..moveTo(1, 3)
+        ..lineTo(5, 3)
+        ..lineTo(8, 5)
+        ..lineTo(11, 3)
+        ..lineTo(15, 3)
+        ..lineTo(15, 12)
+        ..lineTo(11, 12)
+        ..lineTo(8, 14)
+        ..lineTo(5, 12)
+        ..lineTo(1, 12)
+        ..close(),
+      ink,
+    );
+    ink.color = const Color(0xff202b24);
+    canvas.drawRect(const Rect.fromLTWH(7, 5, 2, 7), ink);
+    canvas.drawRect(const Rect.fromLTWH(3, 6, 3, 1), ink);
+    canvas.drawRect(const Rect.fromLTWH(10, 6, 3, 1), ink);
+    canvas.drawRect(const Rect.fromLTWH(3, 8, 3, 1), ink);
+    canvas.drawRect(const Rect.fromLTWH(10, 8, 3, 1), ink);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_AlmanacBookIcon oldDelegate) => false;
 }

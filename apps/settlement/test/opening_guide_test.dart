@@ -25,24 +25,21 @@ void main() {
     mode,
     true,
   ).createRegion(guidedConstruction: true);
-  test(
-    'guide follows homes, road cuts, Undo and recovery without mutating a save',
-    () {
-      final r = fresh(), c = r.capital.colony, initial = r.encode();
-      expect(OpeningGuide.of(r).choice.tool, Tool.cottage);
-      expect(r.encode(), initial);
-      paint(c, Tool.cottage, const Cell(2, 14));
-      paint(c, Tool.remove, const Cell(2, 15));
-      expect(OpeningGuide.of(r).choice.tool, Tool.path);
-      expect(c.session.undo(), isTrue);
-      c.reconcile(c.session.world);
-      c.session.money = 1000;
-      expect(OpeningGuide.of(r).choice.action, 'undo');
-      final poor = fresh();
-      poor.capital.colony.session.money = 1000;
-      expect(OpeningGuide.of(poor).choice.action, 'resume');
-    },
-  );
+  test('guide follows homes, road cuts and budget recovery without mutating a save', () {
+    final r = fresh(), c = r.capital.colony, initial = r.encode();
+    expect(OpeningGuide.of(r).choice.tool, Tool.cottage);
+    expect(r.encode(), initial);
+    paint(c, Tool.cottage, const Cell(2, 14));
+    paint(c, Tool.remove, const Cell(2, 15));
+    expect(OpeningGuide.of(r).choice.tool, Tool.path);
+    expect(c.session.undo(), isTrue);
+    c.reconcile(c.session.world);
+    c.session.money = 1000;
+    expect(OpeningGuide.of(r).choice.action, 'resume');
+    final poor = fresh();
+    poor.capital.colony.session.money = 1000;
+    expect(OpeningGuide.of(poor).choice.action, 'resume');
+  });
   test('Creative guide has no Survival gate or price requirement', () {
     final r = fresh(PlayMode.creative), text = r.encode();
     expect(OpeningGuide.of(r).title, 'Build freely');

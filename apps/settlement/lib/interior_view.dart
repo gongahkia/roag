@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:flame/components.dart' show Sprite, Vector2;
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide Text;
+
+import 'coin_text.dart' show Text;
 
 import 'appearance.dart';
 import 'work_appearance.dart';
@@ -13,11 +15,13 @@ import 'housing_appearance.dart';
 import 'model.dart';
 import 'room_layout.dart';
 import 'room_editor.dart';
+import 'almanac_records.dart';
 import 'field_journal_view.dart';
 import 'residents.dart';
 
 class InteriorView extends StatelessWidget {
   final InteriorTarget target;
+  final AlmanacRecords? book;
   final Colony colony;
   final Map<String, Sprite> art;
   final VoidCallback onExit;
@@ -27,6 +31,7 @@ class InteriorView extends StatelessWidget {
   const InteriorView({
     super.key,
     required this.target,
+    this.book,
     required this.colony,
     required this.art,
     required this.onExit,
@@ -120,15 +125,9 @@ class InteriorView extends StatelessWidget {
                       ],
                     ),
                   ),
-                  IconButton(
-                    tooltip: colony.speed == 0
-                        ? 'Resume simulation'
-                        : 'Pause simulation',
-                    onPressed: () => onSpeed(colony.speed == 0 ? 1 : 0),
-                    icon: Icon(
-                      colony.speed == 0 ? Icons.play_arrow : Icons.pause,
-                      size: 18,
-                    ),
+                  TextButton(
+                    onPressed: () => onSpeed(colony.speed == 4 ? 2 : 4),
+                    child: Text('${colony.speed == 4 ? 2 : 4}×'),
                   ),
                   IconButton(
                     tooltip: 'Back to town',
@@ -283,6 +282,7 @@ class InteriorView extends StatelessWidget {
                                           plan,
                                           art,
                                           zoom.toDouble(),
+                                          book: book,
                                           wallColour: home || building
                                               ? houseColour
                                               : null,
@@ -346,7 +346,8 @@ class InteriorPainter extends CustomPainter {
   final Map<String, Sprite> art;
   final double zoom;
   final Color? wallColour;
-  InteriorPainter(this.plan, this.art, this.zoom, {this.wallColour});
+  InteriorPainter(this.plan, this.art, this.zoom, {this.wallColour, this.book});
+  final AlmanacRecords? book;
   void frame(
     Canvas canvas,
     String name,
@@ -357,6 +358,7 @@ class InteriorPainter extends CustomPainter {
     canvas.save();
     canvas.translate(cell.x * 12.0 + 6, cell.y * 12.0 + 6);
     canvas.rotate(turns * math.pi / 2);
+    if (art.containsKey(name)) book?.see('sprite:$name');
     art[name]?.render(
       canvas,
       position: Vector2(-6, -6),
@@ -450,5 +452,6 @@ class InteriorPainter extends CustomPainter {
       old.plan.celebrating != plan.celebrating ||
       old.zoom != zoom ||
       old.wallColour != wallColour ||
+      !identical(old.book, book) ||
       !identical(old.art, art);
 }

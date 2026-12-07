@@ -22,11 +22,14 @@ import 'rules.dart';
 import 'reasons.dart';
 import 'speech.dart';
 import 'appearance.dart';
+import 'actor_atlas.dart';
 import 'work_appearance.dart';
 import 'resident_presentation.dart';
 import 'outdoor_animals.dart';
+import 'wilderness_motion.dart';
 import 'special_event.dart';
 import 'build_art.dart';
+import 'almanac_records.dart';
 import 'terrain_view_cache.dart';
 import 'climate.dart';
 import 'region.dart';
@@ -34,6 +37,48 @@ import 'vessel_presentation.dart';
 import 'interior.dart';
 import 'terrain_chunks.dart';
 import 'spatial_grid.dart';
+import 'regional_viewport.dart';
+
+class _LandPan {
+  static const duration = 1.5;
+  final Vector2 origin, destination;
+  final double startZoom, endZoom;
+  final String? town;
+  final List<Vector2> crossings;
+  double elapsed = 0;
+  _LandPan(
+    this.origin,
+    this.destination,
+    this.startZoom,
+    this.endZoom, {
+    this.town,
+    this.crossings = const [],
+  });
+
+  late final _points = [origin, ...crossings, destination];
+  late final _lengths = [
+    for (var i = 1; i < _points.length; i++)
+      _points[i].distanceTo(_points[i - 1]),
+  ];
+  late final _length = _lengths.fold<double>(
+    0,
+    (total, length) => total + length,
+  );
+
+  Vector2 position(double progress) {
+    if (crossings.isEmpty) return origin + (destination - origin) * progress;
+    var remaining = progress * _length;
+    for (var i = 0; i < _lengths.length; i++) {
+      final length = _lengths[i];
+      if (length > 0 && remaining < length) {
+        return _points[i] +
+            (_points[i + 1] - _points[i]) * (remaining / length);
+      }
+      remaining -= length;
+    }
+    return destination;
+  }
+}
 
 class SettlementGame extends FlameGame {
   Colony colony;
@@ -43,17 +88,46 @@ class SettlementGame extends FlameGame {
   final void Function()? onReady;
   Colony get residents => colony;
   final void Function()? onState, onCheckpoint;
+  final void Function(String, Offset)? onEnterTown;
   SpeechDirector speech = SpeechDirector();
   bool inspectMode = false, reducedMotion = false, menuVisible = false;
+  bool _modalBackdropVisible = false, _capturingBackdrop = false;
+  Image? _modalBackdrop;
+  int _backdropRevision = 0;
   bool cameraGesture = false;
+  _LandPan? _landPan;
+  RegionalViewport? _regionalViewport;
+  String? _viewportTown;
+  RegionalViewport? get regionalViewport {
+    final current = region;
+    if (current == null ||
+        !current.connectedCharters ||
+        current.towns.length < 2) {
+      return null;
+    }
+    final land = current.surveyedLand;
+    if (identical(_regionalViewport?.land, land) &&
+        _regionalViewport!.bounds.containsKey(current.activeId)) {
+      return _regionalViewport;
+    }
+    if (identical(_viewportLand, land) && _viewportTown == current.activeId) {
+      return null;
+    }
+    _viewportTown = current.activeId;
+    _viewportLand = land;
+    final group = land.group(current.activeId);
+    _regionalViewport = group.length > 1 ? RegionalViewport(land, group) : null;
+    return _regionalViewport;
+  }
+
+  Object? _viewportLand;
+
+  bool get travellingBetweenTowns => _landPan?.town != null;
   bool discoveryVisible = false;
-  bool introductionVisible = false;
   bool interiorVisible = false;
-  double parcelRevealAge = 3;
-  bool dialogueOpen = false;
   Cell? movingFrom;
   ResidentPresentation presentation = ResidentPresentation();
-  String? inspectedResident;
+  String? inspectedResident, following;
   Cell? inspectedCell;
   double _stateAge = 0, _saveAge = 0, _lastCheckpointClock = 0;
   bool suspended = false;
@@ -82,12 +156,14 @@ class SettlementGame extends FlameGame {
     this.onReady,
     this.onState,
     this.onCheckpoint,
+    this.onEnterTown,
   });
   Tool tool = Tool.cottage;
   Placement? preview;
   Offset? _hoverPoint;
   int? _previewBudget;
   final Map<String, Sprite> art = {};
+  final AlmanacArtScope _almanacArt = AlmanacArtScope();
   Image? residentAtlas;
   final List<_Pulse> _pulses = [];
   bool canvasReady = false;
@@ -158,8 +234,10 @@ class SettlementGame extends FlameGame {
     final sheet = await images.load('world-props-atlas.png');
     for (final name in names) {
       final rect = List<int>.from(frames[name] as List);
-      art[name] = Sprite(
+      art[name] = AlmanacSprite(
         sheet,
+        _almanacArt,
+        name,
         srcPosition: Vector2(rect[0].toDouble(), rect[1].toDouble()),
         srcSize: Vector2(rect[2].toDouble(), rect[3].toDouble()),
       );
@@ -173,11 +251,14 @@ class SettlementGame extends FlameGame {
   }
 
   void home() {
+    _landPan = null;
+    following = null;
     camera.viewfinder.position = Vector2(
       foundingCameraX(canvasSize.x),
       (session.world.arrival.y + .5) * tile,
     );
     camera.viewfinder.zoom = 4;
+    clampCamera();
     clearPreview();
   }
 
@@ -203,12 +284,23 @@ class SettlementGame extends FlameGame {
     return Cell((p.x / tile).floor(), (p.y / tile).floor());
   }
 
+  Cell? highlightedTile;
+
+  Offset tileCenter(Cell cell) {
+    final p = camera.localToGlobal(
+      Vector2((cell.x + .5) * tile, (cell.y + .5) * tile),
+    );
+    return Offset(p.x, p.y);
+  }
+
   void hover(Offset point) {
     if (!canvasReady) return;
-    if (inspectMode) return;
+    if (inspectMode && session.stroke == null) return;
+    final tool = session.stroke?.tool ?? this.tool;
     _hoverPoint = point;
     final c = pick(point);
-    if (session.stroke?.changed.contains(c) == true) {
+    if (session.stroke?.changed.contains(c) == true ||
+        tool == Tool.bridge && session.stroke?.source != null) {
       clearPreview();
       return;
     }
@@ -268,60 +360,142 @@ class SettlementGame extends FlameGame {
     onPreview(null);
   }
 
-  void revealParcel() {
-    clearPreview();
-    clearInspection();
-    camera.viewfinder.zoom = 2;
-    camera.viewfinder.position = Vector2(
-      (session.world.parcel!.start + session.world.parcel!.width / 2) * tile,
-      (session.world.parcel!.top + session.world.parcel!.height / 2) * tile,
-    );
-    parcelRevealAge = reducedMotion ? 3 : 0;
-  }
-
-  void finishParcelReveal() => parcelRevealAge = 3;
-  // Furthest tile delay (.55 + .35), followed by its .65-second rise.
-  bool get revealingParcel => !reducedMotion && parcelRevealAge < 1.55;
-
-  double parcelRevealDelay(Cell cell, LandParcel area) {
-    final depth = switch (area.direction) {
-      LandDirection.east => (cell.x - area.start) / area.width,
-      LandDirection.west => (area.right - 1 - cell.x) / area.width,
-      LandDirection.south => (cell.y - area.top) / area.height,
-      LandDirection.north => (area.bottom - 1 - cell.y) / area.height,
-    };
-    final along = area.direction.horizontal
-        ? (cell.y - area.top + .5) / area.height
-        : (cell.x - area.start + .5) / area.width;
-    return depth * .55 + (along - .5).abs() * .7;
-  }
-
   void pan(Offset delta) {
+    _landPan = null;
+    following = null;
+    rememberLocalCamera();
     camera.viewfinder.position -=
         Vector2(delta.dx, delta.dy) / camera.viewfinder.zoom;
-    final p = camera.viewfinder.position;
-    p.x = p.x.clamp(
-      (session.world.left - 16) * tile - 30,
-      (session.world.right + 16) * tile + 30,
-    );
-    p.y = p.y.clamp(
-      (session.world.top - 16) * tile - 30,
-      (session.world.bottom + 16) * tile + 30,
-    );
+    clampCamera();
+    highlightedTile = null;
     clearPreview();
+    enterTownAt(camera.viewfinder.position);
+  }
+
+  void rememberLocalCamera() {
+    final current = region;
+    final view = camera.viewfinder, position = view.position;
+    if (current != null &&
+        landscapeBounds(session.world)
+            .contains(Offset(position.x, position.y))) {
+      current.active.camera = [position.x, position.y, view.zoom];
+    }
+  }
+
+  void enterTownAt(Vector2 point) {
+    final current = region;
+    final layout = regionalViewport;
+    if (current == null || layout == null) return;
+    final origin = layout.origins[current.activeId]!;
+    final destination = layout.townAt(origin + Offset(point.x, point.y));
+    if (destination == null || destination == current.activeId) return;
+    _enterTown(destination, layout);
+  }
+
+  bool hasLandAt(Offset point) {
+    final local = camera.globalToLocal(Vector2(point.dx, point.dy));
+    final position = Offset(local.x, local.y);
+    if (landscapeBounds(session.world).contains(position)) return true;
+    final layout = regionalViewport;
+    return layout != null &&
+        layout.townAt(position + layout.origins[region!.activeId]!) != null;
+  }
+
+  void enterTownAtScreen(Offset point) =>
+      enterTownAt(camera.globalToLocal(Vector2(point.dx, point.dy)));
+
+  void _enterTown(String id, RegionalViewport layout) {
+    final current = region!;
+    final p = camera.viewfinder.position;
+    onEnterTown?.call(
+      id,
+      Offset(p.x, p.y) +
+          layout.origins[current.activeId]! -
+          layout.origins[id]!,
+    );
+  }
+
+  void clampCamera() {
+    final world = session.world;
+    final view = camera.viewfinder;
+    final fit = math.max(
+      canvasSize.x / (world.width * tile),
+      canvasSize.y / (world.height * tile),
+    );
+    final layout = regionalViewport;
+    view.zoom = view.zoom.clamp(
+      layout == null ? fit.ceil().clamp(2, 6).toDouble() : 2.0,
+      6,
+    );
+    if (following != null) {
+      centerOnFollower();
+      if (following != null) return;
+    }
+    double center(double value, double start, double end, double pixels) {
+      final half = pixels / (2 * view.zoom);
+      final min = start + half, max = end - half;
+      return min >= max ? (start + end) / 2 : value.clamp(min, max);
+    }
+
+    final p = camera.viewfinder.position;
+    final area = layout == null
+        ? landscapeBounds(world)
+        : layout.extent.shift(-layout.origins[region!.activeId]!);
+    var point = Offset(
+      center(p.x, area.left, area.right, canvasSize.x),
+      center(p.y, area.top, area.bottom, canvasSize.y),
+    );
+    if (layout != null) {
+      final origin = layout.origins[region!.activeId]!;
+      point = layout.nearestLand(point + origin) - origin;
+    }
+    view.position = Vector2(point.dx, point.dy);
+  }
+
+  @override
+  void onGameResize(Vector2 size) {
+    super.onGameResize(size);
+    _clearModalBackdrop();
+    if (canvasReady) clampCamera();
+  }
+
+  void showModalBackdrop(bool visible) {
+    _modalBackdropVisible = visible;
+    _clearModalBackdrop();
+  }
+
+  void _clearModalBackdrop() {
+    _backdropRevision++;
+    _modalBackdrop?.dispose();
+    _modalBackdrop = null;
+    _capturingBackdrop = false;
   }
 
   void zoom(int direction, [Offset? anchor]) {
+    _landPan = null;
+    rememberLocalCamera();
     final p = anchor ?? Offset(size.x / 2, size.y / 2);
     final before = camera.globalToLocal(Vector2(p.dx, p.dy));
     camera.viewfinder.zoom = (camera.viewfinder.zoom + direction).clamp(2, 6);
     final after = camera.globalToLocal(Vector2(p.dx, p.dy));
     camera.viewfinder.position += before - after;
+    clampCamera();
+    highlightedTile = null;
     clearPreview();
+    enterTownAt(camera.viewfinder.position);
   }
 
   void feedback(Cell c, bool valid, bool removed) {
     _pulses.add(_Pulse(c, valid, removed));
+    if (_pulses.length > 24) _pulses.removeAt(0);
+  }
+
+  void constructionFeedback(Set<Cell> cells, {required bool removed}) {
+    final interval = (cells.length / 24).ceil();
+    var index = 0;
+    for (final cell in cells) {
+      if (index++ % interval == 0) feedback(cell, true, removed);
+    }
   }
 
   void reconcile({bool restored = false, bool reset = false}) {
@@ -336,9 +510,16 @@ class SettlementGame extends FlameGame {
   void update(double dt) {
     _actorGridReady = false;
     super.update(dt);
-    if (parcelRevealAge < 3) parcelRevealAge += dt.clamp(0.0, .1);
     if (!suspended && canvasReady) {
-      if (!discoveryVisible && !introductionVisible) {
+      if (_landPan != null) {
+        if (cameraGesture || following != null) {
+          _landPan = null;
+        } else {
+          _advanceLandPan(dt);
+        }
+      }
+      final previousDay = colony.day;
+      if (!discoveryVisible) {
         if (region == null) {
           residents.update(dt);
         } else {
@@ -349,8 +530,9 @@ class SettlementGame extends FlameGame {
       _saveAge += dt.clamp(0.0, .1);
       final view = camera.visibleWorldRect.inflate(24);
       presentation.update(dt, nearbyActors(view).where(residentOutside));
+      if (following != null) centerOnFollower();
       updateSpeech(dt);
-      if (_stateAge >= .25) {
+      if (_stateAge >= .25 || colony.day != previousDay) {
         _stateAge = 0;
         if (_hoverPoint != null && session.stroke == null && !inspectMode) {
           hover(_hoverPoint!);
@@ -370,17 +552,17 @@ class SettlementGame extends FlameGame {
     for (final p in _pulses) {
       p.age += dt;
     }
-    _pulses.removeWhere((p) => p.age > .3);
+    _pulses.removeWhere((p) => p.age > .45);
   }
 
   void resetPresentation() {
-    finishParcelReveal();
+    _landPan = null;
+    following = null;
     speech = SpeechDirector();
     _actorGridReady = false;
     presentation = ResidentPresentation();
     inspectMode = false;
     cameraGesture = false;
-    dialogueOpen = false;
     movingFrom = null;
     _pulses.clear();
     _notice = null;
@@ -428,7 +610,6 @@ class SettlementGame extends FlameGame {
 
   Offset? _inspectionPoint;
   int nearbyPeople = 0;
-  bool inspectedEvent = false;
   bool get movableSelection =>
       inspectedResident == null &&
       inspectedCell != null &&
@@ -454,8 +635,99 @@ class SettlementGame extends FlameGame {
     onState?.call();
   }
 
+  void centerOnFollower() {
+    final person = colony.actor(following);
+    if (person == null || !person.active) {
+      following = null;
+      return;
+    }
+    final position = actorPosition(person);
+    camera.viewfinder.position = Vector2(position.dx, position.dy);
+  }
+
+  void panToLand(Cell cell, {bool keepZoom = false}) {
+    following = null;
+    final view = camera.viewfinder;
+    final from = view.position.clone(), startZoom = view.zoom;
+    if (!keepZoom) view.zoom = math.max(4.0, view.zoom);
+    locate(cell);
+    if (reducedMotion) return;
+    final to = view.position.clone(), endZoom = view.zoom;
+    if (from == to && startZoom == endZoom) return;
+    view.position = from;
+    view.zoom = startZoom;
+    _landPan = _LandPan(from, to, startZoom, endZoom);
+  }
+
+  bool panToRegionalTown(String id, {Cell? cell}) {
+    final current = region;
+    final layout = regionalViewport;
+    if (current == null || !current.towns.containsKey(id)) return false;
+    if (id == current.activeId) {
+      panToLand(cell ?? session.world.arrival);
+      return true;
+    }
+    if (layout == null || !layout.bounds.containsKey(id)) {
+      _landPan = null;
+      return false;
+    }
+    rememberLocalCamera();
+    following = null;
+    clearPreview();
+    highlightedTile = null;
+    final town = current.towns[id]!;
+    final remembered = town.camera;
+    final destination = cell != null
+        ? Offset((cell.x + .5) * tile, (cell.y + .5) * tile)
+        : remembered == null
+        ? Offset(
+            foundingCameraX(canvasSize.x),
+            (town.colony.world.arrival.y + .5) * tile,
+          )
+        : Offset(remembered[0], remembered[1]);
+    final target =
+        destination + layout.origins[id]! - layout.origins[current.activeId]!;
+    final origin = layout.origins[current.activeId]!;
+    final view = camera.viewfinder;
+    _landPan = _LandPan(
+      view.position.clone(),
+      Vector2(target.dx, target.dy),
+      view.zoom,
+      remembered?[2] ?? math.max(4.0, view.zoom),
+      town: id,
+      crossings: [
+        for (final crossing in layout.crossings(current.activeId, id))
+          Vector2(crossing.dx - origin.dx, crossing.dy - origin.dy),
+      ],
+    );
+    if (reducedMotion) _advanceLandPan(0);
+    return true;
+  }
+
+  void _advanceLandPan(double dt) {
+    final pan = _landPan!;
+    pan.elapsed += dt.clamp(0.0, .1);
+    final progress = reducedMotion
+        ? 1.0
+        : (pan.elapsed / _LandPan.duration).clamp(0.0, 1.0);
+    final eased = progress * progress * (3 - 2 * progress);
+    camera.viewfinder
+      ..position = pan.position(eased)
+      ..zoom = lerpDouble(pan.startZoom, pan.endZoom, eased)!;
+    clampCamera();
+    if (progress == 1) {
+      _landPan = null;
+      if (pan.town case final id?) {
+        if (regionalViewport case final layout?) _enterTown(id, layout);
+      }
+    }
+  }
+
   void locate(Cell c) {
+    _landPan = null;
+    following = null;
     camera.viewfinder.position = Vector2((c.x + .5) * 12, (c.y + .5) * 12);
+    clampCamera();
     clearPreview();
   }
 
@@ -480,7 +752,6 @@ class SettlementGame extends FlameGame {
         : ids[cycle ? (ids.indexOf(inspectedResident!) + 1) % ids.length : 0];
     nearbyPeople = ids.length;
     _inspectionPoint = point;
-    inspectedEvent = false;
     inspectedCell = pick(point);
     onState?.call();
   }
@@ -490,14 +761,9 @@ class SettlementGame extends FlameGame {
     inspectedCell = null;
     _inspectionPoint = null;
     nearbyPeople = 0;
-    inspectedEvent = false;
   }
 
   String? get inspection {
-    if (inspectedEvent && colony.special != null) {
-      final e = colony.special!;
-      return '${e.title}\n${e.effect}\n${e.civicChoice == null ? '' : 'Town choice: ${e.civicChoice}. ${e.civicAwarded.length} hospitality benefits.\n'}${e.active(colony.clock) ? 'Ends in ${(e.ends - colony.clock).ceil()} seconds.' : 'This event has ended.'}';
-    }
     final v = colony.visits[inspectedResident];
     if (v != null) {
       return '${v.actor.name} · ${v.role.label}\n${v.state}\n${colony.visitorStory(v)}\nTemporary guest; no cottage or permanent population slot.';
@@ -611,18 +877,28 @@ class SettlementGame extends FlameGame {
     }
     if (lot.path) {
       if (session.world.closures.contains(c)) {
-        return '${colony.incident?.title ?? 'Obstruction'} · road temporarily closed\nResidents reroute or wait. Stone Roads and Causeways keep this approach open${colony.incident?.kind == IncidentKind.caveObstruction ? '; Lantern Roads also support cavern passages' : ''}. Restore infrastructure or wait for reopening. Underlying terrain is preserved.';
+        final incident = colony.incident;
+        return '${incident?.title ?? 'Obstruction'} · road temporarily closed\n'
+            '${incident?.kind.regionalDescription ?? 'Residents reroute or wait. Raised roads and complete bridges stay open in floods.'}';
       }
       final title = lot.road == RoadKind.dirt
           ? 'Dirt path'
           : lot.road == RoadKind.stone
           ? 'Stone Road'
+          : lot.road == RoadKind.mountainCut
+          ? 'Mountain Cut'
+          : lot.road == RoadKind.retainedPass
+          ? 'Retained Pass'
           : lot.road == RoadKind.causeway
           ? 'Causeway'
           : lot.road == RoadKind.lantern
           ? 'Lantern Road'
           : 'Garden Path';
-      final speed = lot.road == RoadKind.causeway
+      final speed = lot.road == RoadKind.mountainCut
+          ? 'Steep road exposed to rockfall and avalanches. Retain the cut to keep it open.'
+          : lot.road == RoadKind.retainedPass
+          ? 'Reinforced road. Retaining walls keep mountain debris off the lane.'
+          : lot.road == RoadKind.causeway
           ? 'Raised approach: ordinary pace in all weather and on wet ground; remains open in floods.'
           : lot.road == RoadKind.lantern
           ? '35% quicker cavern travel; supports loose-stone passages and deters cavern wildlife.'
@@ -719,25 +995,100 @@ class SettlementGame extends FlameGame {
       avoid: [
         const Rect.fromLTWH(16, 12, 700, 80),
         // matches the existing top-right read-only inspector, with safe padding.
-        if (inspection != null || dialogueOpen)
-          Rect.fromLTWH(size.x - 332, 0, 332, size.y),
+        if (inspection != null) Rect.fromLTWH(size.x - 332, 0, 332, size.y),
       ],
     );
   }
 
+  final Paint _backdropPaint = Paint()..filterQuality = FilterQuality.none;
+
   @override
   void render(Canvas canvas) {
+    if (_modalBackdrop case final backdrop?) {
+      canvas.drawImageRect(
+        backdrop,
+        Rect.fromLTWH(
+          0,
+          0,
+          backdrop.width.toDouble(),
+          backdrop.height.toDouble(),
+        ),
+        Rect.fromLTWH(0, 0, size.x, size.y),
+        _backdropPaint,
+      );
+      return;
+    }
     // the opaque room covers this canvas; the engine still advances every town.
     if (interiorVisible) {
       if (terrainView.pixelBytes > 0) terrainView.clear();
       return;
     }
-    super.render(canvas);
-    renderOverlays(canvas);
+    final capture =
+        _modalBackdropVisible &&
+        !_capturingBackdrop &&
+        canvasReady &&
+        size.x > 0 &&
+        size.y > 0;
+    final recorder = capture ? PictureRecorder() : null;
+    final scale = capture
+        ? math.min(1.0, 2000 / math.max(size.x, size.y))
+        : 1.0;
+    final target = recorder == null ? canvas : (Canvas(recorder)..scale(scale));
+    final book = region?.almanac;
+    try {
+      if (book?.enabled == true && session.stroke == null) {
+        _almanacArt.active = book;
+      }
+      super.render(target);
+    } finally {
+      _almanacArt.active = null;
+    }
+    renderOverlays(target);
+    if (recorder != null) {
+      _storeBackdrop(canvas, recorder.endRecording(), scale);
+    }
+  }
+
+  void _storeBackdrop(Canvas canvas, Picture picture, double scale) {
+    _capturingBackdrop = true;
+    final revision = _backdropRevision;
+    canvas.save();
+    canvas.scale(1 / scale);
+    canvas.drawPicture(picture);
+    canvas.restore();
+    picture
+        .toImage((size.x * scale).ceil(), (size.y * scale).ceil())
+        .then<void>(
+          (image) {
+            if (_modalBackdropVisible && revision == _backdropRevision) {
+              _modalBackdrop = image;
+            } else {
+              image.dispose();
+            }
+          },
+          onError: (Object error, StackTrace stack) {
+            // keep rendering the live world if the renderer cannot make a snapshot.
+          },
+        )
+        .whenComplete(picture.dispose);
   }
 
   void renderOverlays(Canvas canvas) {
     if (!canvasReady) return;
+    if (highlightedTile case final cell?) {
+      final side = tile * camera.viewfinder.zoom;
+      canvas.drawRect(
+        Rect.fromCenter(
+          center: tileCenter(cell),
+          width: side,
+          height: side,
+        ).deflate(1),
+        Paint()
+          ..color = const Color(0xc8ead39b)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.5,
+      );
+    }
     if (colony.phase == 'Night') {
       canvas.drawRect(
         Offset.zero & Size(size.x, size.y),
@@ -833,12 +1184,22 @@ class _LandscapeLayer extends Component {
   _LandscapeLayer(this.game);
   Landscape? _cachedScene;
   final _objectGrid = SpatialGrid<Cell>();
+  final _meadowGrid = SpatialGrid<Cell>();
+  final _regionalChunks = <String, TerrainChunks>{};
+  SettlementRegion? _cachedRegion;
+  List<Cell> _visibleMeadow = const [];
+  Picture? _meadowPicture;
+  double? _windTime;
+  int _windCanopies = 0;
   Rect? _objectView;
   List<Cell> _visibleObjects = const [], _animalSites = const [];
   void updateObjectView(Landscape scene, Rect visible) {
     if (_objectView == visible) return;
     _objectView = visible;
     _visibleObjects = _objectGrid.query(visible.inflate(24)).toList();
+    _visibleMeadow = _meadowGrid.query(visible).toList();
+    _meadowPicture?.dispose();
+    _meadowPicture = null;
     // the animal pass only needs places. Activities still resolve each frame.
     _animalSites = [
       for (final cell in _visibleObjects)
@@ -846,29 +1207,9 @@ class _LandscapeLayer extends Component {
     ];
   }
 
-  final Map<LandDirection, (double, TextPainter)> _expansionLabels = {};
   static const green = Color(0xff658052), gold = Color(0xffd9c58d);
 
   late final drawings = BuildArt(game.art);
-  TextPainter expansionLabel(LandDirection side, double width) {
-    final cached = _expansionLabels[side];
-    if (cached != null && cached.$1 == width) return cached.$2;
-    cached?.$2.dispose();
-    final label = TextPainter(
-      text: TextSpan(
-        text: '${side.label} land\nClick to unlock',
-        style: const TextStyle(
-          fontFamily: 'BigBlue',
-          fontSize: 4,
-          color: Color(0xffd2c598),
-        ),
-      ),
-      textAlign: TextAlign.center,
-      textDirection: TextDirection.ltr,
-    )..layout(maxWidth: width);
-    _expansionLabels[side] = (width, label);
-    return label;
-  }
 
   void frame(
     Canvas canvas,
@@ -877,6 +1218,107 @@ class _LandscapeLayer extends Component {
     Color tint, {
     double opacity = 1,
   }) => drawings.frame(canvas, name, c, tint, opacity: opacity);
+  final _plantPaint = Paint()
+    ..filterQuality = FilterQuality.none
+    ..isAntiAlias = false;
+  Color? _plantTint;
+
+  void plant(Canvas canvas, String name, Cell cell, Color tint) {
+    final sprite = game.art[name];
+    if (sprite == null) return;
+    if (_plantTint != tint) {
+      _plantTint = tint;
+      _plantPaint.colorFilter = ColorFilter.mode(tint, BlendMode.srcIn);
+    }
+    final source = sprite.src;
+    final x = cell.x * 12.0, y = cell.y * 12.0;
+    final time = _windTime;
+    var lean = 0;
+    if (time != null && _windCanopies > 0 && (cell.x + 2 * cell.y) % 3 == 0) {
+      _windCanopies--;
+      lean = (1.8 * math.sin(time * 4 + cell.x * .41 + cell.y * .33)).round();
+    }
+    if (lean == 0) {
+      canvas.drawImageRect(
+        sprite.image,
+        source,
+        Rect.fromLTWH(x, y, 12, 12),
+        _plantPaint,
+      );
+      return;
+    }
+    // bend the canopy in whole pixels while keeping the stem rooted.
+    for (var band = 0; band < 3; band++) {
+      final shift = band == 0
+          ? lean
+          : band == 1
+          ? lean.sign
+          : 0;
+      final top = band * 4;
+      canvas.drawImageRect(
+        sprite.image,
+        Rect.fromLTWH(
+          source.left,
+          source.top + top * source.height / 12,
+          source.width,
+          source.height / 3,
+        ),
+        Rect.fromLTWH(x + shift, y + top, 12, 4),
+        _plantPaint,
+      );
+    }
+  }
+
+  final _wilderness = WildernessMotion();
+  final _ripplePaint = Paint()..isAntiAlias = false;
+
+  void drawWaterMotion(Canvas canvas) {
+    if (game.reducedMotion || game.colony.speed == 0) return;
+    final tick = (game.presentation.time * 7).floor();
+    for (final ripple in _wilderness.visibleWater) {
+      final (
+        cell: cell,
+        direction: direction,
+        phase: phase,
+        lane: lane,
+        sea: sea,
+      ) = ripple;
+      final step = (tick + phase) % 18;
+      if (step < 3 || step > 14) continue;
+      final offset = (step - 3) ~/ 2;
+      final x = cell.x * 12.0, y = cell.y * 12.0;
+      _ripplePaint.color = sea
+          ? const Color(0x8393c4c7)
+          : const Color(0x8a8cbabd);
+      if (direction == null) {
+        final width = step % 6 + 1.0;
+        canvas.drawRect(
+          Rect.fromLTWH(x + 6 - width / 2, y + lane, width, 1),
+          _ripplePaint,
+        );
+      } else if (direction.y != 0) {
+        final along = direction.y > 0 ? 2 + offset : 9 - offset;
+        canvas.drawRect(Rect.fromLTWH(x + lane, y + along, 3, 1), _ripplePaint);
+      } else {
+        final along = direction.x > 0 ? 2 + offset : 9 - offset;
+        canvas.drawRect(Rect.fromLTWH(x + along, y + lane, 1, 3), _ripplePaint);
+      }
+    }
+  }
+
+  void drawMeadow(Canvas canvas) {
+    const tint = Color(0xff9f9f5a);
+    if (_visibleMeadow.isEmpty) return;
+    if (_meadowPicture == null) {
+      final recorder = PictureRecorder(), layer = Canvas(recorder);
+      for (final cell in _visibleMeadow) {
+        frame(layer, 'vegetables', cell, tint);
+      }
+      _meadowPicture = recorder.endRecording();
+    }
+    canvas.drawPicture(_meadowPicture!);
+  }
+
   void road(Canvas canvas, Landscape scene, Cell c, {double opacity = 1}) =>
       drawings.road(canvas, scene, c, opacity: opacity);
   void cottage(
@@ -961,6 +1403,7 @@ class _LandscapeLayer extends Component {
   }
 
   void animalSprite(Canvas canvas, OutdoorAnimalPose pose) {
+    game._almanacArt.active?.see('fauna:${pose.animal.species}');
     final feet = pose.feet;
     canvas.drawOval(
       Rect.fromCenter(center: feet, width: 7, height: 1.6),
@@ -1077,17 +1520,24 @@ class _LandscapeLayer extends Component {
     }
   }
 
-  void drawLandscape(Canvas canvas, Landscape scene, {Rect? visible}) {
+  void drawLandscape(
+    Canvas canvas,
+    Landscape scene, {
+    Rect? visible,
+    bool outline = true,
+  }) {
     final bounds = Rect.fromLTWH(
       scene.left * 12.0,
       scene.top * 12.0,
       scene.width * 12.0,
       scene.height * 12.0,
     );
-    canvas.drawRect(
-      bounds.inflate(2),
-      Paint()..color = const Color(0xff56634a),
-    );
+    if (outline) {
+      canvas.drawRect(
+        bounds.inflate(2),
+        Paint()..color = const Color(0xff56634a),
+      );
+    }
     canvas.drawRect(bounds, Paint()..color = const Color(0xff2e4032));
     if (!game.terrainChunks.draw(
       canvas,
@@ -1109,11 +1559,12 @@ class _LandscapeLayer extends Component {
   void drawLandscapeCells(
     Canvas canvas,
     Landscape scene,
-    Iterable<Cell> cells,
-  ) {
+    Iterable<Cell> cells, {
+    TerrainChunks? chunks,
+  }) {
     for (final c in cells) {
       final l = scene.at(c), x = c.x * 12.0, y = c.y * 12.0;
-      drawGround(canvas, scene, c, l.terrain);
+      drawGround(canvas, scene, c, l.terrain, chunks: chunks);
       if (l.trace == Trace.pad) {
         canvas.drawRect(
           Rect.fromLTWH(x + 1, y + 3, 10, 9),
@@ -1130,7 +1581,7 @@ class _LandscapeLayer extends Component {
           Paint()..color = const Color(0xff575f42),
         );
       }
-      if (l.scenery == Scenery.vegetables) {
+      if (l.scenery == Scenery.vegetables && l.path) {
         frame(canvas, 'vegetables', c, const Color(0xff9f9f5a));
       }
       if (l.path) road(canvas, scene, c);
@@ -1143,14 +1594,124 @@ class _LandscapeLayer extends Component {
     }
   }
 
-  void drawGround(Canvas canvas, Landscape scene, Cell cell, Terrain terrain) {
-    drawings.ground(
-      canvas,
-      scene,
+  void drawGround(
+    Canvas canvas,
+    Landscape scene,
+    Cell cell,
+    Terrain terrain, {
+    TerrainChunks? chunks,
+  }) => drawings.ground(
+    canvas,
+    scene,
+    cell,
+    transition: (chunks ?? game.terrainChunks).biomeTransitions.at(
       cell,
-      transition: game.terrainChunks.biomeTransitions.at(cell, terrain),
+      terrain,
+    ),
+  );
+
+  void drawRegionalLandscape(
+    Canvas canvas,
+    RegionalViewport layout,
+    Rect view,
+  ) {
+    final region = game.region!, active = region.activeId;
+    if (!identical(_cachedRegion, region)) {
+      clearRegionalChunks();
+      _cachedRegion = region;
+    }
+    final origin = layout.origins[active]!;
+    final visible = view.shift(origin);
+    if (layout.bounds[active]!.intersect(visible) == visible) {
+      return;
+    }
+    final drawn = <String>{};
+    for (final entry in layout.bounds.entries) {
+      if (entry.key == active || !entry.value.overlaps(visible)) continue;
+      final town = region.towns[entry.key]!;
+      final scene = town.colony.world;
+      final offset = layout.origins[entry.key]! - origin;
+      final area = view.shift(-offset).intersect(landscapeBounds(scene));
+      final chunks = _regionalChunks.remove(entry.key) ?? TerrainChunks();
+      _regionalChunks[entry.key] = chunks;
+      drawn.add(entry.key);
+      canvas.save();
+      canvas.translate(offset.dx, offset.dy);
+      drawings.season = town.colony.season;
+      final tint = switch (town.colony.season) {
+        Season.autumn => const Color(0xffad874f),
+        Season.winter => const Color(0xffa9b7af),
+        _ => green,
+      };
+      void paint(Canvas layer, Iterable<Cell> cells) {
+        drawLandscapeCells(layer, scene, cells, chunks: chunks);
+        for (final c in cells) {
+          final lot = scene.at(c);
+          if (lot.scenery == Scenery.oak) {
+            frame(layer, canopySprite(scene, c, town.colony.season), c, tint);
+          }
+          if (lot.cottage case final variant?) {
+            cottage(layer, scene, c, variant, bodyOnly: true);
+          }
+          if (lot.place != null) drawings.place(layer, scene, c);
+        }
+      }
+
+      const ground = Color(0xff2e4032);
+      if (!chunks.draw(
+        canvas,
+        scene,
+        town.colony.season,
+        visible: area,
+        background: ground,
+        paintCells: paint,
+      )) {
+        canvas.drawRect(area, Paint()..color = ground);
+        paint(canvas, [
+          for (
+            var y = (area.top / 12).floor();
+            y < (area.bottom / 12).ceil();
+            y++
+          )
+            for (
+              var x = (area.left / 12).floor();
+              x < (area.right / 12).ceil();
+              x++
+            )
+              Cell(x, y),
+        ]);
+      }
+      canvas.restore();
+    }
+    var retainedBytes = _regionalChunks.values.fold<int>(
+      0,
+      (bytes, chunks) => bytes + chunks.pixelBytes,
     );
+    // Retain recently viewed towns across camera movements, within one terrain cache budget.
+    for (final id in _regionalChunks.keys.toList()) {
+      if (retainedBytes <= TerrainChunks.byteLimit) break;
+      if (drawn.contains(id)) continue;
+      final chunks = _regionalChunks.remove(id)!;
+      retainedBytes -= chunks.pixelBytes;
+      chunks.clear();
+    }
   }
+
+  void clearRegionalChunks() {
+    _cachedRegion = null;
+    for (final chunks in _regionalChunks.values) {
+      chunks.clear();
+    }
+    _regionalChunks.clear();
+  }
+
+  String canopySprite(Landscape scene, Cell c, Season season) =>
+      switch (scene.biomeAt(c)) {
+        EnvironmentPreset.sunlands ||
+        EnvironmentPreset.tidalIsles => 'habitat-palm-a',
+        EnvironmentPreset.pineUplands || EnvironmentPreset.tundra => 'spruce',
+        _ => season == Season.winter ? 'oak-winter' : 'oak',
+      };
 
   @override
   void render(Canvas canvas) {
@@ -1159,11 +1720,20 @@ class _LandscapeLayer extends Component {
     final scene = stroke?.tool == Tool.remove
         ? game.session.world
         : game.session.view;
+    final view = game.camera.visibleWorldRect;
+    final regionalLayout = game.regionalViewport;
+    if (regionalLayout case final layout?) {
+      drawRegionalLandscape(canvas, layout, view);
+      if (!landscapeBounds(scene).inflate(14).overlaps(view)) return;
+    } else if (_regionalChunks.isNotEmpty) {
+      clearRegionalChunks();
+    }
     drawings.season = game.colony.season;
     if (!identical(scene, _cachedScene)) {
       _cachedScene = scene;
       _objectView = null;
       _objectGrid.clear();
+      _meadowGrid.clear();
       for (final c in scene.cells) {
         final lot = scene.at(c);
         if (lot.cottage != null ||
@@ -1171,137 +1741,61 @@ class _LandscapeLayer extends Component {
             lot.scenery == Scenery.oak) {
           _objectGrid.add(c, Offset(c.x * 12.0, c.y * 12.0));
         }
+        if (lot.scenery == Scenery.vegetables && !lot.path) {
+          _meadowGrid.add(c, Offset(c.x * 12.0, c.y * 12.0));
+        }
       }
     }
-    final parcel = scene.parcel;
-    final paint = Paint()
-      ..filterQuality = FilterQuality.none
-      ..isAntiAlias = false;
     final imageBounds = Rect.fromLTWH(
       scene.left * 12.0 - 6,
       scene.top * 12.0 - 6,
       scene.width * 12.0 + 12,
       scene.height * 12.0 + 12,
     );
+    final outline = regionalLayout == null;
     void terrain(Canvas layer, Rect area) =>
-        drawLandscape(layer, scene, visible: area);
-    if (parcel != null && game.revealingParcel) {
-      final revealView = game.camera.visibleWorldRect.inflate(12);
-      final area = Rect.fromLTWH(
-        parcel.start * 12.0,
-        parcel.top * 12.0,
-        parcel.width * 12.0,
-        parcel.height * 12.0,
-      );
-      final bounds = Rect.fromLTWH(
-        scene.left * 12.0 - 6,
-        scene.top * 12.0 - 6,
-        scene.width * 12.0 + 12,
-        scene.height * 12.0 + 12,
-      );
-      canvas.save();
-      canvas.clipPath(
-        Path.combine(
-          PathOperation.difference,
-          Path()..addRect(bounds),
-          Path()..addRect(area),
-        ),
-      );
-      terrain(canvas, revealView);
-      canvas.restore();
-      canvas.save();
-      canvas.clipRect(area);
-      canvas.drawRect(area, Paint()..color = const Color(0xff162624));
-      final left = math.max(parcel.start, (revealView.left / 12).floor()),
-          right = math.min(parcel.right, (revealView.right / 12).ceil()),
-          top = math.max(parcel.top, ((revealView.top - 7) / 12).floor()),
-          bottom = math.min(parcel.bottom, (revealView.bottom / 12).ceil());
-      for (var y = top; y < bottom; y++) {
-        for (var x = left; x < right; x++) {
-          final cell = Cell(x, y);
-          final t =
-              ((game.parcelRevealAge - game.parcelRevealDelay(cell, parcel)) /
-                      .65)
-                  .clamp(0.0, 1.0);
-          if (t == 0) continue;
-          final rise = 7 * (1 - t) * (1 - t);
-          final destination = Rect.fromLTWH(x * 12.0, y * 12.0 + rise, 12, 12);
-          if (!revealView.overlaps(destination)) continue;
-          if (!game.terrainChunks.drawTile(
-            canvas,
-            cell,
-            destination,
-            paint..color = Color.fromRGBO(255, 255, 255, t),
-          )) {
-            canvas.save();
-            canvas.clipRect(destination);
-            canvas.saveLayer(destination, paint);
-            canvas.translate(0, rise);
-            drawLandscapeCells(canvas, scene, [
-              for (var dy = y - 1; dy <= y + 1; dy++)
-                for (var dx = x - 1; dx <= x + 1; dx++)
-                  if (scene.contains(Cell(dx, dy))) Cell(dx, dy),
-            ]);
-            canvas.restore();
-            canvas.restore();
-          }
-        }
-      }
-      canvas.restore();
-    } else {
-      final ratio = PlatformDispatcher.instance.views.first.devicePixelRatio;
-      final pixelScale = game.camera.viewfinder.zoom * ratio;
-      final scale = pixelScale.round();
-      // gestures keep the original terrain path, without raster builds or cached sampling.
-      if (game.cameraGesture ||
-          (pixelScale - scale).abs() > 1e-6 ||
-          !game.terrainView.drawScene(
-            canvas,
-            (scene, game.colony.season, scene.connectivityRevision),
-            imageBounds,
-            game.camera.visibleWorldRect,
-            scale,
-            allowBuild: stroke == null,
-            paint: terrain,
-          )) {
-        terrain(canvas, game.camera.visibleWorldRect);
-      }
+        drawLandscape(layer, scene, visible: area, outline: outline);
+    final ratio = PlatformDispatcher.instance.views.first.devicePixelRatio;
+    final pixelScale = game.camera.viewfinder.zoom * ratio;
+    final scale = pixelScale.round();
+    // gestures keep the original terrain path, without raster builds or cached sampling.
+    if (game.cameraGesture ||
+        game._landPan != null ||
+        (pixelScale - scale).abs() > 1e-6 ||
+        !game.terrainView.drawScene(
+          canvas,
+          (scene, game.colony.season, scene.connectivityRevision, outline),
+          imageBounds,
+          game.camera.visibleWorldRect,
+          scale,
+          allowBuild: stroke == null,
+          paint: terrain,
+        )) {
+      terrain(canvas, game.camera.visibleWorldRect);
     }
     final visible = game.camera.visibleWorldRect.inflate(14);
     updateObjectView(scene, visible);
-    if (scene.generation?.preset != EnvironmentPreset.caverns) {
-      for (final side in LandDirection.values.where(scene.canExpand)) {
-        final area = scene.adjoining(side, EnvironmentPreset.plains);
-        final rect = Rect.fromLTWH(
-          area.start * 12.0,
-          area.top * 12.0,
-          area.width * 12.0,
-          area.height * 12.0,
-        );
-        if (!visible.overlaps(rect)) continue;
-        canvas.drawRect(rect, Paint()..color = const Color(0xff172724));
-        canvas.drawRect(
-          rect.deflate(1),
-          Paint()
-            ..color = const Color(0xff9b9167)
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = .5,
-        );
-        final label = expansionLabel(side, rect.width - 12);
-        label.paint(
-          canvas,
-          rect.center - Offset(label.width / 2, label.height / 2),
-        );
-      }
-    }
+    _wilderness.update(game.session.world, visible);
+    drawWaterMotion(canvas);
+    // only a fixed sample of nearby canopies needs to bend to read as gusts.
+    _windCanopies = 48;
+    _windTime =
+        game.colony.weather == WeatherKind.wind &&
+            !game.reducedMotion &&
+            game.camera.viewfinder.zoom >= 4
+        ? (game.presentation.time * 10).floor() / 10
+        : null;
+    drawMeadow(canvas);
     if (game.region?.journeyVersion == 1) {
-      if (!identical(_lifeWorld, scene)) {
+      if (!identical(_lifeWorld, scene) ||
+          _lifeReportRevision != game.region!.frontierReportRevision) {
         _lifeWorld = scene;
+        _lifeReportRevision = game.region!.frontierReportRevision;
         _lifeView = null;
         _lifeGrid.clear();
         for (final e in FrontierLifeArt.world(
           scene,
-          game.region!.localFinds,
+          game.region!.knownLocalFinds,
         ).entries) {
           _lifeGrid.add((
             e.key,
@@ -1333,7 +1827,7 @@ class _LandscapeLayer extends Component {
       _lifePicture = null;
       _lifeGrid.clear();
     }
-    for (final find in game.region?.localFinds ?? <FrontierFind>[]) {
+    for (final find in game.region?.knownLocalFinds ?? <FrontierFind>[]) {
       if (!find.visibleIn(scene)) continue;
       final rect = Rect.fromLTWH(
         find.cell.x * 12.0,
@@ -1377,28 +1871,22 @@ class _LandscapeLayer extends Component {
     }
     final hazard = game.colony.incident;
     if (hazard != null &&
-        [
-          IncidentKind.flood,
-          IncidentKind.coldSnap,
-          IncidentKind.caveObstruction,
-        ].contains(hazard.kind)) {
+        (hazard.kind.waterFlood || hazard.kind.roadObstruction)) {
       for (final c in hazard.flood) {
         final rect = Rect.fromLTWH(c.x * 12.0 + .5, c.y * 12.0 + .5, 11, 11);
         if (!visible.overlaps(rect)) continue;
-        final lot = scene.at(c),
-            elevated =
-                lot.path &&
-                (lot.bridge != null ||
-                    [RoadKind.stone, RoadKind.causeway].contains(lot.road) ||
-                    hazard.kind == IncidentKind.caveObstruction &&
-                        lot.road == RoadKind.lantern);
+        final elevated =
+            scene.at(c).path &&
+            hazard.state != 'warning' &&
+            !game.colony.world.closures.contains(c);
         canvas.drawRect(
           rect,
           Paint()
             ..style = elevated ? PaintingStyle.stroke : PaintingStyle.fill
             ..strokeWidth = .5
             ..color = Color(
-              hazard.kind == IncidentKind.caveObstruction
+              hazard.kind.roadObstruction &&
+                      hazard.kind != IncidentKind.coldSnap
                   ? (hazard.state == 'warning' ? 0x24c6a481 : 0x77b99d87)
                   : hazard.state == 'warning'
                   ? 0x2456b9cf
@@ -1425,8 +1913,13 @@ class _LandscapeLayer extends Component {
             .map((entry) => (entry, game.actorPosition(entry.$1).dy))
             .toList()
           ..sort((a, b) => a.$2.compareTo(b.$2));
-    final animals = outdoorAnimals(scene, visible).toList()
-      ..sort((a, b) => a.feet.dy.compareTo(b.feet.dy));
+    final still = game.reducedMotion || game.colony.speed == 0;
+    final animals = [
+      ...outdoorAnimals(scene, visible),
+      ..._wilderness.visibleAnimals
+          .map((route) => route.pose(game.presentation.time, still: still))
+          .where((pose) => visible.contains(pose.feet)),
+    ]..sort((a, b) => a.feet.dy.compareTo(b.feet.dy));
     var actor = 0, animal = 0;
     final band = <(Resident, double)>[];
     void actorsThrough(double depth) {
@@ -1446,13 +1939,13 @@ class _LandscapeLayer extends Component {
       band.clear();
     }
 
+    final season = game.colony.season;
+    final treeTint = switch (season) {
+      Season.autumn => const Color(0xffad874f),
+      Season.winter => const Color(0xffa9b7af),
+      _ => green,
+    };
     for (final c in _visibleObjects) {
-      if (parcel != null &&
-          parcel.contains(c.x, c.y) &&
-          game.revealingParcel &&
-          game.parcelRevealAge < game.parcelRevealDelay(c, parcel) + .65) {
-        continue;
-      }
       if (!visible.overlaps(
         Rect.fromLTWH(
           c.x * 12.0,
@@ -1470,28 +1963,7 @@ class _LandscapeLayer extends Component {
       } else if (l.place != null) {
         place(canvas, scene, c);
       } else {
-        frame(
-          canvas,
-          [
-                EnvironmentPreset.sunlands,
-                EnvironmentPreset.tidalIsles,
-              ].contains(scene.biomeAt(c))
-              ? 'habitat-palm-a'
-              : [
-                  EnvironmentPreset.pineUplands,
-                  EnvironmentPreset.tundra,
-                ].contains(scene.biomeAt(c))
-              ? 'spruce'
-              : game.colony.season == Season.winter
-              ? 'oak-winter'
-              : 'oak',
-          c,
-          game.colony.season == Season.autumn
-              ? const Color(0xffad874f)
-              : game.colony.season == Season.winter
-              ? const Color(0xffa9b7af)
-              : green,
-        );
+        plant(canvas, canopySprite(scene, c, season), c, treeTint);
       }
       buildingHistory(canvas, c, l);
     }
@@ -1607,32 +2079,34 @@ class _LandscapeLayer extends Component {
       );
     }
     for (final p in game._pulses) {
-      final a = (1 - p.age / .3).clamp(0.0, 1.0);
+      final x = p.cell.x * 12.0, y = p.cell.y * 12.0;
+      final bounds = Rect.fromLTWH(x, y, 12, 12);
+      if (!visible.overlaps(bounds.inflate(3))) continue;
+      final a = (1 - p.age / .45).clamp(0.0, 1.0);
       final color = p.valid ? gold : const Color(0xffee9873);
+      final age = game.reducedMotion ? 0.0 : p.age;
+      final paint = Paint()
+        ..color = color.withValues(alpha: a)
+        ..isAntiAlias = false;
       canvas.drawRect(
-        Rect.fromLTWH(
-          p.cell.x * 12.0 + 1,
-          p.cell.y * 12.0 + 1,
-          10,
-          10,
-        ).inflate(p.age * (p.removed ? 7 : 3)),
-        Paint()
-          ..color = color.withValues(alpha: a)
+        bounds.deflate(1).inflate(age * (p.removed ? 7 : 3)),
+        paint
           ..style = PaintingStyle.stroke
-          ..strokeWidth = .6,
+          ..strokeWidth = .7,
       );
-      if (p.valid) {
+      if (p.valid && !game.reducedMotion) {
+        paint.style = PaintingStyle.fill;
         for (var i = 0; i < 4; i++) {
           final angle = i * math.pi / 2 + .6;
-          final r = p.age * 13;
+          final r = 3.5 + age * 10;
           canvas.drawRect(
             Rect.fromLTWH(
-              p.cell.x * 12 + 6 + math.cos(angle) * r,
-              p.cell.y * 12 + 6 + math.sin(angle) * r,
-              .8,
-              .8,
+              x + 6 + math.cos(angle) * r,
+              y + 6 + math.sin(angle) * r,
+              1.1,
+              1.1,
             ),
-            Paint()..color = color.withValues(alpha: a),
+            paint,
           );
         }
       }
@@ -1760,24 +2234,11 @@ class _LandscapeLayer extends Component {
   }
 
   Landscape? _lifeWorld;
+  int? _lifeReportRevision;
   Rect? _lifeView;
   Picture? _lifePicture;
 
   final _lifeGrid = SpatialGrid<(Cell, String)>();
-  final _atlasRects = List<Rect>.generate(
-    (Appearance.renderBodies.length +
-            WorkAppearance.poses.length +
-            Appearance.frontierBodies.length +
-            Appearance.regionalBodies.length) *
-        8,
-    (i) => Rect.fromLTWH(
-      i % 8 * 52.0,
-      (i ~/ 8 + (i >= 32 ? 1 : 0)) * 52.0,
-      52,
-      52,
-    ),
-    growable: false,
-  );
   final _peoplePaint = Paint()
     ..filterQuality = FilterQuality.none
     ..isAntiAlias = false;
@@ -1788,7 +2249,6 @@ class _LandscapeLayer extends Component {
     final transforms = <RSTransform>[], rects = <Rect>[], colors = <Color>[];
     for (final (r, alpha) in people) {
       final pose = game.pose(r), feet = pose.feet;
-      final resolved = Appearance.resolveBody(r.bodyId);
       final color = alpha == 1
           ? const Color(0xffffffff)
           : Color.fromRGBO(255, 255, 255, alpha);
@@ -1798,20 +2258,6 @@ class _LandscapeLayer extends Component {
       rects.add(const Rect.fromLTWH(0, 208, 26, 7));
       colors.add(color);
       final work = WorkAppearance.index(r, game.colony.world);
-      final body = work == null
-          ? Appearance.regionalBodies.contains(resolved)
-                ? Appearance.renderBodies.length +
-                      WorkAppearance.poses.length +
-                      Appearance.frontierBodies.length +
-                      Appearance.regionalBodies.indexOf(resolved)
-                : Appearance.frontierBodies.contains(resolved)
-                ? Appearance.renderBodies.length +
-                      WorkAppearance.poses.length +
-                      Appearance.frontierBodies.indexOf(resolved)
-                : Appearance.renderBodies.indexOf(resolved)
-          : Appearance.renderBodies.length + work;
-      final index =
-          (body * 4 + r.palette.clamp(0, 3)) * 2 + (pose.facing < 0 ? 1 : 0);
       transforms.add(
         RSTransform.fromComponents(
           rotation: -pose.lean * pose.facing,
@@ -1822,7 +2268,14 @@ class _LandscapeLayer extends Component {
           translateY: feet.dy - pose.lift,
         ),
       );
-      rects.add(_atlasRects[index]);
+      rects.add(
+        ActorAtlas.frame(
+          r.bodyId,
+          r.palette,
+          workPose: work,
+          mirrored: pose.facing < 0,
+        ),
+      );
       colors.add(color);
     }
     canvas.drawAtlas(
@@ -1933,12 +2386,10 @@ class _LandscapeLayer extends Component {
   @override
   void onRemove() {
     _lifePicture?.dispose();
+    _meadowPicture?.dispose();
+    clearRegionalChunks();
     game.terrainChunks.clear();
     game.terrainView.clear();
-    for (final (_, label) in _expansionLabels.values) {
-      label.dispose();
-    }
-    _expansionLabels.clear();
     super.onRemove();
   }
 }

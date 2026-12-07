@@ -1,4 +1,4 @@
-// Disposable local contexts: boot illustration, both new-world modes and land purchases.
+// Disposable local contexts: boot illustration, both new-world modes and Crown charters.
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
 const {chromium} = require('playwright');
 const out = process.env.LOADING_OUT, url = process.env.SETTLEMENT_URL;
@@ -33,7 +33,9 @@ assert(['127.0.0.1', 'localhost'].includes(new URL(url).hostname));
     await page.locator('#loading').waitFor({state: 'detached', timeout: 180000});
     const placeholder = page.locator('flt-semantics-placeholder');
     if (await placeholder.count()) await placeholder.press('Enter');
-    await page.getByRole('button', {name: /^Region ·/}).waitFor({timeout: 180000});
+    await page.getByRole('button', {name: /^Region ·/})
+      .or(page.getByText('An offer from the Crown', {exact: true})).first()
+      .waitFor({timeout: 180000});
   }
   const state = page => page.evaluate(() => JSON.parse(window.settlementPlatform.load()));
   const town = s => s.towns.find(t => t.site === s.active);
@@ -162,9 +164,16 @@ assert(['127.0.0.1', 'localhost'].includes(new URL(url).hostname));
       assert(await page.evaluate(() => !('settlementDebug' in window) &&
         !('settlementMetrics' in window) && !('reportMetrics' in settlementPlatform) &&
         !('registerDebug' in settlementPlatform)), 'Legacy profile URL exposed development hooks');
-      assert(await page.evaluate(() => window.settlementPlatform.load()) === fixture, 'Opening changed the authored export');
+      const authored = JSON.parse(fixture);
+      const loaded = await state(page);
+      delete loaded.landOffer;
+      assert.deepEqual(loaded, authored, 'Opening changed the authored landscape');
+      const crown = page.getByText('An offer from the Crown', {exact: true});
+      if (mode === 'Creative') await crown.waitFor();
+      if (await crown.isVisible()) await btn('Consider later').click();
+      const original = await page.evaluate(() => settlementPlatform.load());
       await page.reload(); await ready(page);
-      assert(await page.evaluate(() => window.settlementPlatform.load()) === fixture, 'Reload changed the canonical authored export');
+      assert.equal(await page.evaluate(() => settlementPlatform.load()), original);
       await btn(/^Landscape menu/).click();
       assert.equal(await page.getByRole('menuitem', {name: 'Sudo / Debug view', exact: true}).count(), 0);
       await page.getByRole('menuitem', {name: 'New landscape…', exact: true}).click();
@@ -176,61 +185,58 @@ assert(['127.0.0.1', 'localhost'].includes(new URL(url).hostname));
       await page.locator('#loading').waitFor({state: 'visible'});
       await page.screenshot({path: path.join(out, `${mode}-creating.png`)});
       await ready(page);
-      await btn('Start building').click();
+      assert.equal(await btn('Start building').count(), 0);
+      assert.equal(await btn('Expand land').count(), 0);
       await btn('Ⅱ').click();
       const before = await state(page);
       assert.equal(before.discoveries.mode, mode === 'Creative' ? 'freeBuild' : 'discovery');
-      await btn('Expand land').click();
-      const unlock = btn(/^Unlock land ·/);
-      if (mode === 'Survival') {
-        assert.equal(await unlock.isEnabled(), false);
-        for (const text of ['Requirements', 'Needed · Reach Village', 'Four residents',
-          'Earn 3 coins from work', 'A staffed, road-connected Market', 'Connected improved tiles',
-          'Different improvement types', 'coins from First Hearth']) {
-          await page.getByText(text, {exact: false}).first().waitFor();
-        }
-      } else {
-        assert.equal(await unlock.isEnabled(), true);
-        assert.equal(await page.getByText(/Connected improved tiles/).count(), 0);
-      }
-      await page.screenshot({path: path.join(out, `${mode}-requirements.png`)});
-      await page.setViewportSize({width: 800, height: 640});
-      await page.screenshot({path: path.join(out, `${mode}-requirements-narrow.png`)});
+      assert.equal(await btn('Unlock a region').count(), 0);
+      assert.equal(await btn('Land offer').count(), 0);
+      assert.equal(await crown.count(), 0);
+      const world = page.getByRole('group', {name: 'Settlement world', exact: true});
       if (mode === 'Creative') {
-        await unlock.click();
+        const bounds = await world.boundingBox();
+        const x = bounds.x + bounds.width / 2 + (2.5 - Math.max(5, bounds.width / 96)) * 48;
+        const y = bounds.y + bounds.height / 2 - 48;
+        await page.keyboard.press('1');
+        await page.mouse.move(x, y);
+        await page.mouse.down();
+        await page.mouse.move(x + 144, y, {steps: 10});
+        await page.mouse.up();
+        await crown.waitFor();
+        const unlock = btn('Unlock free');
+        assert.equal(await unlock.count(), 3);
+        await unlock.first().click();
         const bought = await state(page);
-        assert.equal(town(bought).colony.expansion.parcels.length, 1);
-        assert.equal(town(bought).colony.colony.money, town(before).colony.colony.money);
-      } else {
-        await btn('Keep building').click();
-        assert.deepEqual(await state(page), before);
+        assert.equal(bought.towns.length, before.towns.length + 1);
+        assert.equal(bought.towns[0].colony.colony.money, before.towns[0].colony.colony.money);
+        assert.deepEqual(bought.towns[0].colony.expansion, before.towns[0].colony.expansion);
       }
       const saved = await page.evaluate(() => window.settlementPlatform.load());
       await page.reload(); await ready(page);
       assert.equal(await page.evaluate(() => window.settlementPlatform.load()), saved);
-      results.push({mode, exactAuthoredRoomReload: true, newWorld: true, landChecklist: true,
+      results.push({mode, exactAuthoredRoomReload: true, newWorld: true, milestoneOffer: true,
         creativeFreePurchase: mode === 'Creative', openingMs, canvasBackend: 'CanvasKit CPU, GPU disabled'});
       await ctx.close();
-      console.log('PASS', mode, 'loading and requirements');
+      console.log('PASS', mode, 'loading and regional choices');
     }
     // A developed Survival town enables the existing paid transaction.
     const fixture = fs.readFileSync(process.env.LOADING_DEVELOPED_FIXTURE, 'utf8');
     const {context: ctx, page} = await context(fixture);
     await page.goto(url); await ready(page);
     const before = await state(page), money = town(before).colony.colony.money;
-    const parcels = town(before).colony.expansion.parcels.length;
-    let price = 40000;
-    for (let i = 0; i < parcels; i++) price = Math.ceil(price * 1.5 / 1000) * 1000;
-    await page.getByRole('button', {name: 'Expand land', exact: true}).click();
-    const unlock = page.getByRole('button', {name: /^Unlock land ·/});
+    await page.getByText('An offer from the Crown', {exact: true}).waitFor();
+    const unlock = page.getByRole('button', {name: /^Unlock ·/}).first();
     assert.equal(await unlock.isEnabled(), true);
-    await page.screenshot({path: path.join(out, 'Survival-ready-requirements.png')});
+    await page.screenshot({path: path.join(out, 'Survival-ready-regional-choices.png')});
     await unlock.click();
     const bought = await state(page);
-    assert.equal(town(bought).colony.expansion.parcels.length, parcels + 1);
-    assert.equal(town(bought).colony.colony.money, money - price);
-    for (const old of town(before).colony.colony.residents)
-      assert(town(bought).colony.colony.residents.some(r => r.id === old.id && r.bodyId === old.bodyId && r.palette === old.palette));
+    assert.equal(bought.towns.length, before.towns.length + 1);
+    const previousTown = bought.towns.find(t => t.site === before.active);
+    assert.deepEqual(previousTown.colony.expansion, town(before).colony.expansion);
+    assert.equal(bought.towns[0].colony.colony.money, money - 60000);
+    assert.equal(town(bought).colony.colony.money, 50000);
+    assert.deepEqual(previousTown.colony.colony.residents, town(before).colony.colony.residents);
     const saved = await page.evaluate(() => window.settlementPlatform.load());
     await page.reload(); await ready(page);
     assert.equal(await page.evaluate(() => window.settlementPlatform.load()), saved);

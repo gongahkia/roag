@@ -172,12 +172,10 @@ void main() {
         );
         await tester.pump();
         expect(exits, before + 2);
-        final paused = c.speed == 0;
-        await tester.tap(
-          find.byTooltip(paused ? 'Resume simulation' : 'Pause simulation'),
-        );
+        final nextSpeed = c.speed == 4 ? 2 : 4;
+        await tester.tap(find.widgetWithText(TextButton, '$nextSpeed×'));
         await tester.pump();
-        expect(speed, paused ? 1 : 0);
+        expect(speed, nextSpeed);
       }
     },
   );

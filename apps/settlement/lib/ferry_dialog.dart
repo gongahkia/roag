@@ -1,6 +1,8 @@
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide Text;
+
+import 'coin_text.dart' show Text;
 
 import 'colony.dart';
 import 'model.dart';

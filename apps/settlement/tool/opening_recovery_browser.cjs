@@ -19,7 +19,7 @@ fs.mkdirSync(out,{recursive:true});
    await page.screenshot({path:`${out}/legacy-catalogue.png`});
    results.push({legacy:true,constructionVersionAbsent:true,baseCatalogueAvailable:true,errors});
   }else{
-   await btn('Start building').click();await btn('Ⅱ').click();
+   await btn('Ⅱ').click();
    const startingMoney=(await state()).towns[0].colony.colony.money;
    async function point(x,y){const w=await page.getByRole('group',{name:'Settlement world',exact:true}).boundingBox();return [w.x+w.width/2+(x+.5-Math.max(5,(w.width/2-24)/48))*48,w.y+w.height/2+(y+.5-15.5)*48];}
    async function stroke(key,a,b=a){await page.keyboard.press(key);await page.mouse.move(...await point(...a));await page.mouse.down();await page.mouse.move(...await point(...b),{steps:Math.max(2,Math.abs(a[0]-b[0])*4)});await page.mouse.up();await page.waitForTimeout(100);}
