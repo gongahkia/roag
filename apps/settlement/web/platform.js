@@ -1,7 +1,7 @@
 // Browser capabilities only. Landscape rules and saved-world validation live in Dart.
 (() => {
   const key = 'roag.settlement.landscape.v1';
-  let context, muted = false, stopWatching;
+  let stopWatching;
   // repeated resident field names dominate regional saves; dictionary packing
   // retains localStorage's single-key atomic write and keeps exports ordinary JSON.
   const {packRegion, unpackRegion} = settlementSaveCodec;
@@ -137,37 +137,8 @@
         input.click();
       });
     },
-    mute(value) { muted = value; },
-    sound(kind) {
-      if (muted) return;
-      try {
-        context ||= new AudioContext();
-        context.resume();
-        const t = context.currentTime;
-        if (kind === 'unlock') {
-          for (const [i, frequency] of [659.25, 987.77, 1318.51].entries()) {
-            const voice = context.createOscillator(), volume = context.createGain();
-            const start = t + i * .065;
-            voice.type = 'triangle';
-            voice.frequency.setValueAtTime(frequency, start);
-            volume.gain.setValueAtTime(.0001, start);
-            volume.gain.exponentialRampToValueAtTime(.045, start + .008);
-            volume.gain.exponentialRampToValueAtTime(.0001, start + .24);
-            voice.connect(volume).connect(context.destination);
-            voice.start(start); voice.stop(start + .25);
-          }
-          return;
-        }
-        const osc = context.createOscillator(), gain = context.createGain();
-        const notes = {place:[440,660], path:[280,420], remove:[230,110], invalid:[130,100], undo:[320,260]};
-        const pair = notes[kind] || notes.place;
-        osc.type = 'triangle'; osc.frequency.setValueAtTime(pair[0], t);
-        osc.frequency.exponentialRampToValueAtTime(pair[1], t + .065);
-        gain.gain.setValueAtTime(.0001,t); gain.gain.linearRampToValueAtTime(.035,t+.008);
-        gain.gain.exponentialRampToValueAtTime(.0001,t+.11);
-        osc.connect(gain).connect(context.destination); osc.start(t); osc.stop(t+.12);
-      } catch (_) { /* audio is optional; never block a landscape edit */ }
-    }
+    mute(value) { globalThis.settlementAudio?.mute(value); },
+    sound(kind) { globalThis.settlementAudio?.play(kind); }
   };
   document.addEventListener('contextmenu', e => e.preventDefault());
 })();
