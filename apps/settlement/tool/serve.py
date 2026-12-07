@@ -21,6 +21,11 @@ class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *handler_args, **kwargs):
         super().__init__(*handler_args, directory=str(build), **kwargs)
 
+    def end_headers(self):
+        if self.path.split('?', 1)[0].endswith(('/', '.html', '.js')):
+            self.send_header('Cache-Control', 'no-store')
+        super().end_headers()
+
     def route(self):
         if self.path == '/':
             self.send_response(302)
