@@ -1,6 +1,6 @@
 import 'dart:js_interop';
 
-@JS('settlementPlatform.load')
+@JS('settlementPlatform.restore')
 external JSString _load();
 @JS('settlementPlatform.save')
 external void _save(JSString text);

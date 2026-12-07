@@ -1,5 +1,6 @@
 import 'dart:collection';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'rules.dart';
 import 'terrain.dart';
@@ -1450,6 +1451,58 @@ class Landscape {
     for (final c in cells)
       at(c).toJson(at(c).cottage != null ? cottageKey(c) : null),
   ];
+  Map<String, Object> terrainPalette() {
+    final palette = <List<Object?>>[];
+    final indices = Uint8List(lots.length * 2);
+    final entries = <Object, int>{};
+    for (var i = 0; i < lots.length; i++) {
+      final lot = lots[i];
+      final identity = lot.cottage == null ? null : cottageKey(cellAtIndex(i));
+      final key = (
+        lot.terrain,
+        lot.bridge,
+        lot.grass,
+        lot.scenery,
+        lot.trace,
+        lot.path,
+        lot.road,
+        lot.cottage,
+        identity,
+        lot.place,
+        lot.placeId,
+      );
+      final index = entries.putIfAbsent(key, () {
+        palette.add(lot.toJson(identity));
+        return palette.length - 1;
+      });
+      indices[i * 2] = index >> 8;
+      indices[i * 2 + 1] = index & 255;
+    }
+    return {
+      r'$tiles': [palette, base64Encode(indices)],
+    };
+  }
+
+  static List<dynamic> _expandTerrainPalette(Map raw, int size) {
+    Never invalid() => throw const FormatException('Invalid terrain palette.');
+    final table = raw[r'$tiles'];
+    if (raw.length != 1 || table is! List || table.length != 2) invalid();
+    final palette = table[0], encoded = table[1];
+    if (palette is! List ||
+        palette.isEmpty ||
+        palette.length > size ||
+        encoded is! String ||
+        encoded.length != 4 * ((size * 2 + 2) ~/ 3)) {
+      invalid();
+    }
+    final indices = base64Decode(encoded);
+    if (indices.length != size * 2) invalid();
+    return List.generate(size, (i) {
+      final index = indices[i * 2] * 256 + indices[i * 2 + 1];
+      return index < palette.length ? palette[index] : invalid();
+    }, growable: false);
+  }
+
   Map<String, Object> toJson() => {...headerJson(), 'lots': lotsJson()};
   String encode() => jsonEncode(toJson());
 
@@ -1479,7 +1532,10 @@ class Landscape {
     final legacy = d['schema'] == 1;
     final modern = [3, 4, 5, 6].contains(d['schema']);
     final nextId = legacy ? 1 : integer('nextCottageId', 1, 1000000000);
-    final data = d['lots'];
+    final rawLots = d['lots'];
+    final data = modern && rawLots is Map
+        ? _expandTerrainPalette(rawLots, w * h)
+        : rawLots;
     if (data is! List || data.length != w * h) {
       throw const FormatException('Invalid landscape dimensions.');
     }

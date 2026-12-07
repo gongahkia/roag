@@ -1861,18 +1861,22 @@ class Colony extends Residents {
   };
   Landscape? _encodedWorld;
   JsonFragment? _encodedLots;
-  JsonFragment _lotsForEncoding() {
+  JsonFragment? _encodedTerrainPalette;
+  JsonFragment _lotsForEncoding({required bool compactTerrain}) {
     if (!identical(_encodedWorld, world)) {
-      _encodedLots = JsonFragment.value(world.lotsJson());
       _encodedWorld = world;
+      _encodedLots = null;
+      _encodedTerrainPalette = null;
     }
-    return _encodedLots!;
+    return compactTerrain
+        ? _encodedTerrainPalette ??= JsonFragment.value(world.terrainPalette())
+        : _encodedLots ??= JsonFragment.value(world.lotsJson());
   }
 
   String encode() => encoded().text;
-  JsonFragment encoded() => JsonFragment.object({
+  JsonFragment encoded({bool compactTerrain = false}) => JsonFragment.object({
     ...world.headerJson(),
-    'lots': _lotsForEncoding(),
+    'lots': _lotsForEncoding(compactTerrain: compactTerrain),
     'schema': 6,
     'colony': {
       if (society.initialised) 'society': society.toJson(),

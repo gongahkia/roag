@@ -82,6 +82,7 @@
     },
     unwatchActivity() { stopWatching?.();stopWatching=null; },
     load() { return unpackRegion(localStorage.getItem(key) || ''); },
+    restore() { return unpackRegion(localStorage.getItem(key) || '', true); },
     backupLegacy(text) {
       const backup = key + '.before-colony-v3';
       if (localStorage.getItem(backup) === null) localStorage.setItem(backup, text);

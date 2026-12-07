@@ -239,7 +239,9 @@ class _LandscapePageState extends State<LandscapePage> {
     if (!migrationSafe) return;
     final source = region;
     try {
-      final written = await browser.saveLocalAsync(source.encode());
+      final written = await browser.saveLocalAsync(
+        source.encode(compactTerrain: true),
+      );
       if (written && mounted && identical(source, region)) {
         setState(() => saveStatus = 'Saved in this browser');
       }
@@ -259,7 +261,7 @@ class _LandscapePageState extends State<LandscapePage> {
   bool save() {
     try {
       if (!migrationSafe) throw StateError('Original save is protected.');
-      browser.saveLocal(region.encode());
+      browser.saveLocal(region.encode(compactTerrain: true));
       saveStatus = 'Saved in this browser';
       return true;
     } catch (_) {

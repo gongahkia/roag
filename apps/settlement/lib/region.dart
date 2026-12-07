@@ -120,7 +120,9 @@ class RegionalTown {
   }
 
   Map<String, Object?> toJson() => _json(jsonDecode(colony.encode()));
-  JsonFragment encoded() => JsonFragment.object(_json(colony.encoded()));
+  JsonFragment encoded({bool compactTerrain = false}) => JsonFragment.object(
+    _json(colony.encoded(compactTerrain: compactTerrain)),
+  );
   Map<String, Object?> _json(Object colonyState) => {
     'site': siteId,
     'name': name,
@@ -696,7 +698,7 @@ class SettlementRegion {
     return true;
   }
 
-  String encode() => JsonFragment.object({
+  String encode({bool compactTerrain = false}) => JsonFragment.object({
     'schema': schema,
     'regionalVersion': 1,
     if (constructionVersion > 0) 'constructionVersion': constructionVersion,
@@ -705,7 +707,9 @@ class SettlementRegion {
     'geography': geography.toJson(),
     'active': activeId,
     'discovered': discovered.toList(),
-    'towns': JsonFragment.array(towns.values.map((t) => t.encoded())),
+    'towns': JsonFragment.array(
+      towns.values.map((town) => town.encoded(compactTerrain: compactTerrain)),
+    ),
     'clock': clock,
     'nextRegionalAt': nextRegionalAt,
     'nextFact': nextFact,

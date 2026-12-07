@@ -8,7 +8,7 @@ function setup(workerMode = 'normal') {
     postMessage(data) { this.requests.push(data); }
     terminate() { this.stopped = true; }
   }
-  const scope = {URL, setTimeout, clearTimeout,
+  const scope = {URL, atob, setTimeout, clearTimeout,
     window:{location:{href:'http://localhost/platform.js'}},
     document:{currentScript:{src:'http://localhost/platform.js'},addEventListener(){}},
     localStorage:{getItem:k=>values.get(k)??null,setItem(k,v){if(quota)throw Error('Quota denied');values.set(k,v);}},
@@ -37,8 +37,21 @@ const text = n => JSON.stringify({schema:7,n,unicode:'森林 🏘️',nested:{'_
   await assert.rejects(denied,/Quota/); s.quota(false); assert.equal(p.load(),text(5));
   const invalid = p.saveAsync(text(7)); s.deliver(true); await assert.rejects(invalid,/packing/); assert.equal(p.load(),text(5));
   const fallback = p.saveAsync(text(9)); s.workers[0].onerror(); assert.equal(await fallback,true); assert.equal(p.load(),text(9));
+  const lot = ['grass', false, null, null, null, false, null, null];
+  const compact = JSON.stringify({schema:7,towns:[{colony:{lots:{$tiles:[[lot],'AAAAAA==']}}}]});
+  p.save(compact);
+  assert.equal(JSON.parse(s.values.get('roag.settlement.landscape.v1')).storageFormat,'roag-region-dictionary-v2');
+  assert.equal(p.restore(),compact);
+  assert.deepEqual(JSON.parse(p.load()).towns[0].colony.lots,[lot,lot]);
+  const broken = compact.replace('AAAAAA==','AAIAAA==');
+  p.save(broken);
+  assert.throws(()=>p.load(),/terrain index/);
+  const worker = setup();
+  const checkpoint = worker.p.saveAsync(compact); worker.deliver();
+  assert.equal(await checkpoint,true);
+  assert.equal(worker.p.restore(),compact);
   for (const mode of ['denied','absent']) {
     const x = setup(mode); assert.equal(await x.p.saveAsync(text(10)),true); assert.equal(x.p.load(),text(10));
   }
-  console.log(JSON.stringify({passed:true,checks:9,exactPackedBytes:true,latestWriteWins:true,quotaPreservesPrior:true,workerFallback:true}));
+  console.log(JSON.stringify({passed:true,exactPackedBytes:true,latestWriteWins:true,quotaPreservesPrior:true,workerFallback:true,compactTerrain:true}));
 })().catch(e=>{console.error(e);process.exitCode=1;});
