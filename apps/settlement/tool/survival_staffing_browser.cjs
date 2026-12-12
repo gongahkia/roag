@@ -1,0 +1,88 @@
+// run against make settlement-serve with SETTLEMENT_URL set to its local URL.
+// each viewport starts with an empty Chromium context.
+const assert = require('node:assert/strict');
+const {chromium} = require('playwright');
+
+async function play(browser, viewport, useChecklist) {
+  const page = await browser.newPage({viewport});
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const button = name => page.getByRole('button', {name, exact: typeof name === 'string'});
+  async function ready() {
+    await page.locator('#loading').waitFor({state: 'detached', timeout: 60000});
+    await page.locator('flt-semantics-placeholder').evaluate(el => el.click());
+  }
+  async function click(name) {
+    const target = button(name);
+    await target.waitFor();
+    const box = await target.boundingBox();
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await page.waitForTimeout(350);
+  }
+  // at founding zoom the road starts at the left edge, halfway down the map.
+  async function stroke(x, row, end = x) {
+    const y = viewport.height / 2 + row * 48;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    if (x !== end) await page.mouse.move(end, y, {steps: 6});
+    await page.mouse.up();
+    await page.waitForTimeout(200);
+  }
+  const jobs = () => page.evaluate(() =>
+    JSON.parse(settlementPlatform.load()).towns[0].colony.colony.residents.map(r => r.workId));
+  try {
+    await page.goto(process.env.SETTLEMENT_URL);
+    await ready();
+    await click('Accept the land');
+    await click('View settlement checklist');
+    await click('Choose Cottage');
+    await stroke(120, -1, 264);
+    await page.getByRole('group', {name: /Next · Cottage planned/}).waitFor();
+    await page.keyboard.press('4');
+    await stroke(120, 1, 168);
+    await click('4×');
+    await page.waitForFunction(() => {
+      const residents = JSON.parse(settlementPlatform.load()).towns[0].colony.colony.residents;
+      return residents.length === 4 && residents.every(r => r.workId?.startsWith('garden-'));
+    }, null, {timeout: 60000, polling: 500});
+    await page.keyboard.press('7');
+    await stroke(264, 1);
+    await page.getByRole('group', {name: /Next · Find a Market keeper/}).waitFor();
+    await click('1×');
+    await page.keyboard.press('Escape');
+    if (useChecklist) {
+      await click('View settlement checklist');
+      await button('Choose Cottage').waitFor();
+    } else {
+      await stroke(264, 1);
+      await click('Tile details');
+    }
+    await click(/^Move .+ from Farm$/);
+    const assigned = await jobs();
+    assert.equal(assigned.filter(id => id.startsWith('market-')).length, 1);
+    assert.equal(assigned.filter(id => id.startsWith('garden-')).length, 3);
+    await page.reload();
+    await ready();
+    await page.getByRole('heading', {name: 'Seasonal Discoveries'}).waitFor({timeout: 60000});
+    assert.deepEqual(await jobs(), assigned);
+    assert.equal(await page.evaluate(() => JSON.parse(settlementPlatform.load()).towns[0].stage), 'village');
+    assert.deepEqual(errors, []);
+    console.log(viewport.width, useChecklist ? 'Checklist' : 'Tile details', 'reached Village after reload');
+  } finally {
+    await page.close();
+  }
+}
+
+(async () => {
+  if (!process.env.SETTLEMENT_URL) throw Error('Set SETTLEMENT_URL to the local release URL.');
+  const browser = await chromium.launch({executablePath: process.env.CHROMIUM || '/usr/bin/chromium'});
+  try {
+    await play(browser, {width: 1280, height: 868}, false);
+    await play(browser, {width: 820, height: 540}, true);
+  } finally {
+    await browser.close();
+  }
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
