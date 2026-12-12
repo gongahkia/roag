@@ -417,66 +417,84 @@ class _TownChroniclePanelState extends State<TownChroniclePanel> {
           ),
     ];
     final pending = inbox.fold(0, (count, entry) => count + entry.pending);
+    final date = Text(
+      'Day ${colony.day} · ${colony.phase}',
+      style: const TextStyle(
+        fontSize: 11,
+        fontWeight: FontWeight.bold,
+        color: Color(0xffe8d096),
+      ),
+    );
+    final inboxButton = inbox.isEmpty
+        ? null
+        : TextButton(
+            style: TextButton.styleFrom(
+              minimumSize: const Size(0, 30),
+              padding: const EdgeInsets.symmetric(horizontal: 3),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            onPressed: () => openNoticeboard([
+              ...inbox.where((notice) => notice.pending > 0),
+              ...inbox.where((notice) => notice.pending == 0),
+            ]),
+            child: _InboxLabel(pending),
+          );
     return Column(
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 10, 12, 5),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Text('Town chronicle', style: TextStyle(fontSize: 13)),
-              const SizedBox(height: 6),
-              Row(
+          child: LayoutBuilder(
+            builder: (_, constraints) {
+              final narrow = constraints.maxWidth < 240;
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(
-                    child: Text(
-                      'Day ${colony.day} · ${colony.phase}',
-                      style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xffe8d096),
-                      ),
+                  const Text('Town chronicle', style: TextStyle(fontSize: 13)),
+                  const SizedBox(height: 6),
+                  if (narrow || inboxButton == null)
+                    date
+                  else
+                    Row(
+                      children: [
+                        Expanded(child: date),
+                        Flexible(child: inboxButton),
+                      ],
+                    ),
+                  Text(
+                    '${colony.season.label} · ${colony.weather.label}',
+                    style: const TextStyle(
+                      fontSize: 10,
+                      color: Color(0xffb8b894),
                     ),
                   ),
-                  if (inbox.isNotEmpty)
-                    Flexible(
-                      child: TextButton(
-                        style: TextButton.styleFrom(
-                          minimumSize: const Size(0, 30),
-                          padding: const EdgeInsets.symmetric(horizontal: 3),
-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        ),
-                        onPressed: () => openNoticeboard([
-                          ...inbox.where((notice) => notice.pending > 0),
-                          ...inbox.where((notice) => notice.pending == 0),
-                        ]),
-                        child: _InboxLabel(pending),
+                  if (narrow && inboxButton != null) inboxButton,
+                  TextField(
+                    focusNode: widget.searchFocus,
+                    style: const TextStyle(fontSize: 11),
+                    decoration: InputDecoration(
+                      isDense: true,
+                      label: Text(
+                        constraints.maxWidth < 142
+                            ? 'Search'
+                            : 'Search chronicle',
+                        semanticsLabel: 'Search chronicle',
                       ),
+                      labelStyle: const TextStyle(fontSize: 12),
+                      prefixIcon: narrow
+                          ? null
+                          : const Icon(Icons.search, size: 16),
                     ),
+                    onChanged: (value) => setState(() {
+                      final query = value.trim().toLowerCase();
+                      terms = query.isEmpty
+                          ? const []
+                          : query.split(RegExp(r'\s+'));
+                      filter();
+                    }),
+                  ),
                 ],
-              ),
-              Text(
-                '${colony.season.label} · ${colony.weather.label}',
-                style: const TextStyle(fontSize: 10, color: Color(0xffb8b894)),
-              ),
-              TextField(
-                focusNode: widget.searchFocus,
-                style: const TextStyle(fontSize: 11),
-                decoration: const InputDecoration(
-                  isDense: true,
-                  labelText: 'Search chronicle',
-                  labelStyle: TextStyle(fontSize: 12),
-                  prefixIcon: Icon(Icons.search, size: 16),
-                ),
-                onChanged: (value) => setState(() {
-                  final query = value.trim().toLowerCase();
-                  terms = query.isEmpty
-                      ? const []
-                      : query.split(RegExp(r'\s+'));
-                  filter();
-                }),
-              ),
-            ],
+              );
+            },
           ),
         ),
         Expanded(

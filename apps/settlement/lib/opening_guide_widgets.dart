@@ -23,9 +23,14 @@ class OpeningGuidePanel extends StatelessWidget {
           ),
           TextButton(
             onPressed: open,
-            child: const Text(
-              'View settlement checklist',
-              style: TextStyle(fontSize: 10),
+            child: LayoutBuilder(
+              builder: (_, bounds) => Text(
+                bounds.maxWidth < 115
+                    ? 'Checklist'
+                    : 'View settlement checklist',
+                semanticsLabel: 'View settlement checklist',
+                style: const TextStyle(fontSize: 10),
+              ),
             ),
           ),
         ],

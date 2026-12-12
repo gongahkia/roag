@@ -2115,26 +2115,25 @@ class _LandscapePageState extends State<LandscapePage> {
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextButton.icon(
-                        style: TextButton.styleFrom(
-                          minimumSize: const Size(0, 28),
-                          padding: const EdgeInsets.symmetric(horizontal: 4),
-                        ),
-                        onPressed: () => menu('region'),
-                        icon: const Icon(Icons.public, size: 16),
-                        label: Text(
-                          'Region · ${region.active.name}',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 11),
-                        ),
+                LayoutBuilder(
+                  builder: (_, bounds) {
+                    final button = TextButton.icon(
+                      style: TextButton.styleFrom(
+                        minimumSize: const Size(0, 28),
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
                       ),
-                    ),
-                    Tooltip(
+                      onPressed: () => menu('region'),
+                      icon: const Icon(Icons.public, size: 16),
+                      label: Text(
+                        'Region · ${region.active.name}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 11),
+                      ),
+                    );
+                    final stage = Tooltip(
                       message: 'Regional map (W)',
                       child: Text(
                         region.active.stage.label,
@@ -2143,8 +2142,21 @@ class _LandscapePageState extends State<LandscapePage> {
                           color: Color(0xffbdd1b3),
                         ),
                       ),
-                    ),
-                  ],
+                    );
+                    if (bounds.maxWidth < 200) {
+                      return Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [button, stage],
+                      );
+                    }
+                    return Row(
+                      children: [
+                        Expanded(child: button),
+                        stage,
+                      ],
+                    );
+                  },
                 ),
                 Wrap(
                   spacing: 4,
@@ -2188,7 +2200,11 @@ class _LandscapePageState extends State<LandscapePage> {
                     ),
                   ],
                 ),
-                Row(
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 6,
+                  runSpacing: 4,
                   children: [
                     Tooltip(
                       message:
@@ -2211,10 +2227,15 @@ class _LandscapePageState extends State<LandscapePage> {
                                   color: const Color(0xffead39b),
                                 ),
                                 const SizedBox(width: 6),
-                                Text(
-                                  Rules.coins(session.money),
-                                  style: const TextStyle(
-                                    color: Color(0xffead39b),
+                                Flexible(
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      Rules.coins(session.money),
+                                      style: const TextStyle(
+                                        color: Color(0xffead39b),
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ],
@@ -2230,7 +2251,6 @@ class _LandscapePageState extends State<LandscapePage> {
                         ],
                       ),
                     ),
-                    const Spacer(),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
@@ -2254,40 +2274,47 @@ class _LandscapePageState extends State<LandscapePage> {
                   ],
                 ),
                 const SizedBox(height: 8),
-                Row(
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    for (final speed in [1, 2, 4])
-                      Tooltip(
-                        message: '$speed× simulation',
-                        child: TextButton(
-                          style: TextButton.styleFrom(
-                            minimumSize: const Size(36, 32),
-                            padding: const EdgeInsets.symmetric(horizontal: 6),
-                            backgroundColor: colony.speed == speed
-                                ? const Color(0xff46543a)
-                                : null,
-                            foregroundColor: const Color(0xffeed396),
-                          ),
-                          onPressed: () => setSpeed(speed),
-                          child: Text(
-                            '$speed×',
-                            style: const TextStyle(fontSize: 12),
-                          ),
-                        ),
-                      ),
-                    if (project != null)
-                      Expanded(
-                        child: Tooltip(
-                          message: 'Right-click a plan to cancel it and reclaim the reserved coins.',
-                          child: Text(
-                            '${board.orders.length} · ${project.label} ${(project.fraction * 100).floor()}%',
-                            textAlign: TextAlign.end,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 10,
-                              color: Color(0xffedd49d),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (final speed in [1, 2, 4])
+                          Tooltip(
+                            message: '$speed× simulation',
+                            child: TextButton(
+                              style: TextButton.styleFrom(
+                                minimumSize: const Size(36, 32),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                ),
+                                backgroundColor: colony.speed == speed
+                                    ? const Color(0xff46543a)
+                                    : null,
+                                foregroundColor: const Color(0xffeed396),
+                              ),
+                              onPressed: () => setSpeed(speed),
+                              child: Text(
+                                '$speed×',
+                                style: const TextStyle(fontSize: 12),
+                              ),
                             ),
+                          ),
+                      ],
+                    ),
+                    if (project != null)
+                      Tooltip(
+                        message: 'Right-click a plan to cancel it and reclaim the reserved coins.',
+                        child: Text(
+                          '${board.orders.length} · ${project.label} ${(project.fraction * 100).floor()}%',
+                          textAlign: TextAlign.end,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 10,
+                            color: Color(0xffedd49d),
                           ),
                         ),
                       ),

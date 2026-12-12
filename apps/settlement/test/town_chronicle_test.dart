@@ -35,11 +35,11 @@ void main() {
     var openedCommission = false;
     addTearDown(scroll.dispose);
     addTearDown(focus.dispose);
-    Future<void> render() => tester.pumpWidget(
+    Future<void> render({double width = 280}) => tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
           body: SizedBox(
-            width: 280,
+            width: width,
             child: TownChroniclePanel(
               region: region,
               town: town,
@@ -82,6 +82,12 @@ void main() {
     expect(find.text('3'), findsOneWidget);
     expect(commissions, findsNothing);
     expect(treasure, findsNothing);
+    await render(width: 200);
+    expect(
+      tester.getTopLeft(inbox).dy,
+      greaterThan(tester.getBottomLeft(date).dy),
+    );
+    expect(tester.getSize(inbox).height, lessThan(20));
     await tester.tap(inbox);
     await tester.pumpAndSettle();
     expect(find.text('Town noticeboard'), findsOneWidget);
