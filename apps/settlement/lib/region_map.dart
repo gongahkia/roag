@@ -186,7 +186,7 @@ class RegionMapDialog extends StatelessWidget {
   final SettlementRegion region;
   final Map<String, Sprite> art;
   final void Function(String) visit;
-  final bool showWorldFiles;
+  final bool showWorldFiles, showProjects;
   final RegionalSite? revealedSite;
 
   const RegionMapDialog({
@@ -195,6 +195,7 @@ class RegionMapDialog extends StatelessWidget {
     required this.art,
     required this.visit,
     this.showWorldFiles = false,
+    this.showProjects = false,
     this.revealedSite,
   });
 
@@ -213,6 +214,12 @@ class RegionMapDialog extends StatelessWidget {
               child: Row(
                 children: [
                   const Expanded(child: Text('Regional map')),
+                  if (showProjects)
+                    TextButton(
+                      onPressed: () =>
+                          Navigator.pop(context, 'regional-projects'),
+                      child: const Text('Projects'),
+                    ),
                   IconButton(
                     tooltip: 'Back to settlement',
                     onPressed: () => Navigator.pop(context),

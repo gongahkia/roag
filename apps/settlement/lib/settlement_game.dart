@@ -1746,6 +1746,17 @@ class _LandscapeLayer extends Component {
               Cell(x, y),
         ]);
       }
+      // a project changes without a terrain revision, so draw it above the cache.
+      if (town.landmark case final id?) {
+        final hall = scene.places[id];
+        if (hall != null && scene.at(hall).place == Place.hall) {
+          drawings.monument(
+            canvas,
+            hall,
+            connected: town.colony.placeAccess(id) != null,
+          );
+        }
+      }
       canvas.restore();
     }
     var retainedBytes = _regionalChunks.values.fold<int>(
@@ -2209,6 +2220,13 @@ class _LandscapeLayer extends Component {
     final id = lot.buildingId;
     if (id == null) return;
     final state = game.colony.status(id), x = c.x * 12.0, y = c.y * 12.0;
+    if (lot.place == Place.hall && game.region?.active.landmark == id) {
+      drawings.monument(
+        canvas,
+        c,
+        connected: game.colony.placeAccess(id) != null,
+      );
+    }
     if (lot.place == Place.communityKitchen && game.region != null) {
       final region = game.region!;
       final batch = region.active.industry.batches[id];

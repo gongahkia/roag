@@ -38,7 +38,24 @@ extension RegionalProgression on SettlementRegion {
     town.stock[good] = town.stock[good]! - (count - imported);
   }
 
-  List<bool> projectConditions(String project, String townId) {
+  String? _monumentHall(RegionalTown town, String? hallId) {
+    final colony = town.colony;
+    for (final hall in colony.places(Place.hall)) {
+      if (hallId != null && hallId != hall.key) continue;
+      if (colony.placeAccess(hall.key) != null &&
+          (colony.status(hall.key)?.health ?? 100) == 100 &&
+          colony.construction.orderAt(hall.value) == null) {
+        return hall.key;
+      }
+    }
+    return null;
+  }
+
+  List<bool> projectConditions(
+    String project,
+    String townId, {
+    String? hallId,
+  }) {
     final town = towns[townId];
     if (town == null) return [false];
     switch (project) {
@@ -56,13 +73,7 @@ extension RegionalProgression on SettlementRegion {
       case 'landmark':
         return [
           freeBuild || town.stage.index >= DevelopmentStage.town.index,
-          town.colony
-              .places(Place.hall)
-              .any(
-                (p) =>
-                    town.colony.placeAccess(p.key) != null &&
-                    (town.colony.status(p.key)?.health ?? 100) == 100,
-              ),
+          _monumentHall(town, hallId) != null,
           goodsAvailable(town, TradeGood.materials) >= 6 &&
               goodsAvailable(town, TradeGood.wares) >= 4,
           freeBuild || town.colony.session.money >= 40000,
@@ -91,53 +102,54 @@ extension RegionalProgression on SettlementRegion {
     }
   }
 
+  static const projectNames = {
+    'landmark': 'Wayfarer Monument',
+    'network': 'Trade Network',
+    'resilient': 'Resilient Region',
+  };
+
   String projectRules(String project) => switch (project) {
-    'network' => 'Three settlements, two reliable relationships, four actual deliveries; spend 4 Materials and 2 Crafted Wares. Regional cooperation gives +2 mood.',
-    'landmark' => 'A developed Town and a healthy connected Hall; spend 40 coins, 6 Materials and 4 Crafted Wares. A visible Wayfarer Monument draws more real visitor opportunities while the Hall stands.',
-    'resilient' => 'Two settlements with trained protection and accessible Refuges, no active incident and all extant damage repaired. Shared experience extends Standard cargo waiting to 240 seconds.',
+    'network' => 'Three settlements, two reliable routes and four deliveries. Spend 4 Materials and 2 Crafted Wares for +2 mood across the region.',
+    'landmark' =>
+      'Choose a fully repaired, connected Hall${freeBuild ? '' : ' in a Town'}. '
+          'Spend ${freeBuild ? '' : '40 coins, '}6 Materials and 4 Crafted Wares to draw visitors. '
+          'One per region. Demolishing this Hall removes the monument without a refund.',
+    'resilient' => 'Two settlements with trained protection and connected Refuges. Repair all damage and resolve incidents. Cargo waits up to 240 seconds in Standard.',
     _ => 'Unknown project.',
   };
-  String? projectIssue(String project, String townId) {
-    if (projects.contains(project)) {
-      return 'Already completed; recognition stays forward.';
+
+  String? projectIssue(String project, String townId, {String? hallId}) {
+    if (projects.contains(project)) return 'Already completed.';
+    final conditions = projectConditions(project, townId, hallId: hallId);
+    if (conditions.every((v) => v)) return null;
+    if (project == 'landmark' && towns.containsKey(townId)) {
+      if (!conditions[0]) return 'Grow this settlement to Town.';
+      if (!conditions[1]) {
+        return 'Finish any work, repair the Hall and connect its path.';
+      }
+      if (!conditions[2]) return 'Stock 6 Materials and 4 Crafted Wares here.';
+      return 'Save 40 coins in this town.';
     }
-    final conditions = projectConditions(project, townId);
-    return conditions.every((v) => v)
-        ? null
-        : '${conditions.where((v) => v).length}/${conditions.length} conditions met';
+    return '${conditions.where((v) => v).length}/${conditions.length} conditions met';
   }
 
-  bool completeProject(String project, String townId) {
-    if (projectIssue(project, townId) != null) return false;
+  bool completeProject(String project, String townId, {String? hallId}) {
+    if (projectIssue(project, townId, hallId: hallId) != null) return false;
     final town = towns[townId]!;
     if (project == 'network') {
       _useGoods(town, TradeGood.materials, 4);
       _useGoods(town, TradeGood.wares, 2);
     } else if (project == 'landmark') {
-      final hall = town.colony
-          .places(Place.hall)
-          .firstWhere(
-            (p) =>
-                town.colony.placeAccess(p.key) != null &&
-                (town.colony.status(p.key)?.health ?? 100) == 100,
-          );
+      final hall = _monumentHall(town, hallId)!;
       _useGoods(town, TradeGood.materials, 6);
       _useGoods(town, TradeGood.wares, 4);
       final cost = freeBuild ? 0 : 40000;
       town.colony.session.money -= cost;
       town.projectsSpent += cost;
-      town.landmark = hall.key;
+      town.landmark = hall;
     }
     projects.add(project);
-    remember(
-      'project',
-      townId,
-      '${switch (project) {
-        'network' => 'Trade Network',
-        'landmark' => 'Wayfarer Monument',
-        _ => 'Resilient Region',
-      }} completed.',
-    );
+    remember('project', townId, '${projectNames[project]} completed.');
     return true;
   }
 }

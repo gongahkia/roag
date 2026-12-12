@@ -5,6 +5,7 @@ import 'package:roag_settlement/region.dart';
 
 import '../tool/goal08_fixture.dart' show add;
 import 'goal11_trade_test.dart' show commerceFixture, runUntil;
+import 'settlement_continuity_test.dart' show plan;
 
 SettlementRegion threeTowns() {
   final r = commerceFixture();
@@ -97,6 +98,100 @@ void main() {
     expect(c.session.money, balance - 40000);
     expect(r.completeProject('landmark', 'site-00'), isFalse);
   });
+  test(
+    'a monument stays with the chosen Hall and never falls back to another one',
+    () {
+      final r = threeTowns(), town = r.capital, c = town.colony;
+      add(c, Tool.hall, const Cell(9, 14));
+      r.setFreeBuild(false);
+      final site = town.siteId;
+      runUntil(r, () => r.projectIssue('landmark', site) == null, limit: 1600);
+      final halls = c.places(Place.hall).toList();
+      expect(halls, hasLength(2));
+      final target = halls.last;
+      expect(r.projectIssue('landmark', site, hallId: target.key), isNull);
+      final saved = r.encode();
+
+      for (final block in ['damage', 'removal', 'wrong building', 'road']) {
+        final copy = SettlementRegion.decode(saved),
+            colony = copy.capital.colony;
+        var id = target.key;
+        switch (block) {
+          case 'damage':
+            colony.damageBuilding(id, 8);
+          case 'removal':
+            expect(plan(colony, Tool.remove, target.value), isTrue);
+          case 'wrong building':
+            id = colony.places(Place.market).first.key;
+          case 'road':
+            add(colony, Tool.remove, Cell(target.value.x, 15));
+        }
+        final before = copy.encode();
+        expect(copy.projectIssue('landmark', site), isNull, reason: block);
+        expect(copy.projectIssue('landmark', site, hallId: id), isNotNull);
+        expect(copy.completeProject('landmark', site, hallId: id), isFalse);
+        expect(copy.encode(), before);
+      }
+
+      final balance = c.session.money;
+      final materials = r.goodsAvailable(town, TradeGood.materials);
+      final wares = r.goodsAvailable(town, TradeGood.wares);
+      expect(r.completeProject('landmark', site, hallId: target.key), isTrue);
+      expect(town.landmark, target.key);
+      expect(c.session.money, balance - 40000);
+      expect(r.goodsAvailable(town, TradeGood.materials), materials - 6);
+      expect(r.goodsAvailable(town, TradeGood.wares), wares - 4);
+      final loaded = SettlementRegion.decode(r.encode(compactTerrain: true));
+      expect(loaded.capital.landmark, target.key);
+      final paid = loaded.encode();
+      expect(
+        loaded.completeProject('landmark', site, hallId: halls.first.key),
+        isFalse,
+      );
+      expect(loaded.encode(), paid);
+      runUntil(
+        loaded,
+        () => loaded.capital.stage == DevelopmentStage.centre,
+        limit: 10,
+      );
+    },
+  );
+
+  test('the Network and Monument share the town stock even in Creative', () {
+    final region = threeTowns(), town = region.capital;
+    final hall = town.colony.places(Place.hall).single.key;
+    runUntil(
+      region,
+      () =>
+          region.projectIssue('landmark', town.siteId) == null &&
+          region.projectIssue('network', town.siteId) == null,
+      limit: 1600,
+    );
+    expect(region.freeBuild, isTrue);
+    expect(region.projectRules('landmark'), isNot(contains('40 coins')));
+    final paid = SettlementRegion.decode(region.encode());
+    final balance = paid.capital.colony.session.money;
+    expect(paid.completeProject('landmark', town.siteId, hallId: hall), isTrue);
+    expect(paid.capital.colony.session.money, balance);
+    expect(paid.capital.projectsSpent, 0);
+    expect(
+      paid.goodsAvailable(paid.capital, TradeGood.materials),
+      region.goodsAvailable(town, TradeGood.materials) - 6,
+    );
+
+    expect(region.completeProject('network', town.siteId), isTrue);
+    final saved = region.encode();
+    expect(
+      region.projectIssue('landmark', town.siteId, hallId: hall),
+      contains('Stock'),
+    );
+    expect(
+      region.completeProject('landmark', town.siteId, hallId: hall),
+      isFalse,
+    );
+    expect(region.encode(), saved);
+  });
+
   test('Resilience recognises real trained, connected infrastructure instead of bare building counts', () {
     final r = commerceFixture(connect: false), c = r.towns['site-01']!.colony;
     add(c, Tool.watchpost, const Cell(4, 16));

@@ -77,6 +77,7 @@ class BuildArt {
     'ferry-landing',
   ];
   static const civicSprites = [
+    'regional-monument',
     'field-clinic',
     'council-house',
     'landmark-pyramid',
@@ -981,6 +982,26 @@ class BuildArt {
     Place.fishingWharf: [('fishing-rod', 'Fishing rod')],
     Place.cargoWharf: [('ship-helm', 'Helm'), ('ship-mast', 'Mast')],
   };
+
+  void monument(Canvas canvas, Cell cell, {required bool connected}) {
+    final x = cell.x * 12.0, y = cell.y * 12.0;
+    canvas.drawRect(
+      Rect.fromLTWH(x + 7, y + 4, 5, 8),
+      Paint()..color = const Color(0xff273328),
+    );
+    art['regional-monument']?.render(
+      canvas,
+      position: Vector2(x + 4, y + 4),
+      size: Vector2.all(8),
+      overridePaint: Paint()
+        ..filterQuality = FilterQuality.none
+        ..isAntiAlias = false
+        ..colorFilter = ColorFilter.mode(
+          connected ? const Color(0xffffd777) : const Color(0xffabb3aa),
+          BlendMode.srcIn,
+        ),
+    );
+  }
 
   final _cloth = Paint()..isAntiAlias = false;
   void _openMarket(Canvas canvas, double x, double y) {

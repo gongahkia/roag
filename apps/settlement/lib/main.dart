@@ -1090,6 +1090,7 @@ class _LandscapePageState extends State<LandscapePage> {
     String action, {
     bool celebrateDiscovery = false,
     FrontierFind? frontierFind,
+    String? hallId,
   }) async {
     setMenuOpen(true);
     try {
@@ -1403,13 +1404,18 @@ class _LandscapePageState extends State<LandscapePage> {
             art: game.art,
             visit: visitMapLocation,
             showWorldFiles: true,
+            showProjects:
+                region.towns.length > 1 ||
+                region.active.stage.index >= DevelopmentStage.town.index ||
+                region.freeBuild,
           ),
         );
         if (next != null && mounted) await menu(next);
       } else if (action == 'rename-town') {
         await renameCurrentTown();
       } else if (action == 'regional-projects') {
-        await showRegionalProjects();
+        game.discoveryVisible = true;
+        await showRegionalProjects(hallId);
       } else if (action == 'incidents') {
         await showPreparedness();
       } else if (action == 'people') {
@@ -1658,34 +1664,74 @@ class _LandscapePageState extends State<LandscapePage> {
     }
   }
 
-  List<(String, String)> get availableProjects => [
-    for (final (id, title) in const [
-      ('network', 'Trade Network'),
-      ('landmark', 'Wayfarer Monument'),
-      ('resilient', 'Resilient Region'),
-    ])
-      if (region.projectIssue(id, region.activeId) == null) (id, title),
-  ];
-
-  Future<void> showRegionalProjects() async {
-    final site = region.activeId;
-    final projects = availableProjects;
+  Future<void> showRegionalProjects(String? hallId) async {
+    final town = region.active, site = town.siteId;
+    final hall = town.colony.world.places[hallId];
+    final offers = [
+      for (final entry in RegionalProgression.projectNames.entries)
+        if (hallId == null || entry.key == 'landmark')
+          (
+            entry.key,
+            entry.value,
+            region.projectIssue(entry.key, site, hallId: hallId),
+          ),
+    ];
     final chosen = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Regional projects'),
+        title: Text(hallId == null ? 'Regional projects' : 'Wayfarer Monument'),
         scrollable: true,
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final (id, title) in projects) ...[
-              Text(region.projectRules(id)),
-              TextButton(
-                onPressed: () => Navigator.pop(context, id),
-                child: Text('Complete $title'),
+        content: SizedBox(
+          width: 440,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                hall == null
+                    ? town.name
+                    : '${town.name} · Hall ${hall.x + 1}, ${hall.y + 1}',
               ),
+              Text(
+                '${region.goodsAvailable(town, TradeGood.materials)} Materials · '
+                '${region.goodsAvailable(town, TradeGood.wares)} Crafted Wares'
+                "${region.freeBuild ? '' : ' · ${Rules.coins(town.colony.session.money)} coins'}",
+              ),
+              for (final (id, name, issue) in offers) ...[
+                const Divider(height: 24),
+                if (hallId == null)
+                  Text(name, style: const TextStyle(color: Color(0xffe8d096))),
+                if (region.projects.contains(id))
+                  const Text('Completed')
+                else ...[
+                  Text(region.projectRules(id)),
+                  if (id == 'landmark' && hallId == null)
+                    const Text(
+                      'Select a Community Hall on the street, then Tile details and Wayfarer Monument.',
+                      style: TextStyle(color: Color(0xffb8b894)),
+                    )
+                  else ...[
+                    if (issue != null)
+                      Text(
+                        issue,
+                        style: const TextStyle(color: Color(0xffb8b894)),
+                      ),
+                    const SizedBox(height: 8),
+                    FilledButton(
+                      onPressed: issue == null
+                          ? () => Navigator.pop(context, id)
+                          : null,
+                      child: Text(
+                        hallId == null
+                            ? 'Complete $name'
+                            : 'Raise at this Hall',
+                      ),
+                    ),
+                  ],
+                ],
+              ],
             ],
-          ],
+          ),
         ),
         actions: [
           TextButton(
@@ -1695,12 +1741,11 @@ class _LandscapePageState extends State<LandscapePage> {
         ],
       ),
     );
-    if (chosen != null && mounted) {
-      if (region.completeProject(chosen, site)) {
-        save();
-      } else {
-        tell('Conditions changed while the offer was open.');
-      }
+    if (chosen == null || !mounted) return;
+    if (region.completeProject(chosen, site, hallId: hallId)) {
+      save();
+    } else {
+      tell('Conditions changed while the offer was open.');
     }
   }
 
@@ -1949,7 +1994,7 @@ class _LandscapePageState extends State<LandscapePage> {
     final contents = <(String, String)>[
       ...?BuildArt.contents[lot?.place],
       if (lot?.placeId != null && lot?.placeId == region.active.landmark)
-        ('regional-monument', 'Regional monument'),
+        ('regional-monument', 'Wayfarer Monument'),
       if (person != null)
         ...switch (colony.visits[person.homeId]?.role) {
           VisitorRole.merchant => const [('visitor-bag', 'Travelling pack')],
@@ -2058,6 +2103,13 @@ class _LandscapePageState extends State<LandscapePage> {
                             ? 'Open frontier gate'
                             : 'Close frontier gate',
                       ),
+                    ),
+                  if (lot?.place == Place.hall &&
+                      !region.projects.contains('landmark'))
+                    TextButton(
+                      onPressed: () =>
+                          menu('regional-projects', hallId: lot!.placeId),
+                      child: const Text('Wayfarer Monument'),
                     ),
                   if (person == null && game.cottageOccupant != null)
                     TextButton(

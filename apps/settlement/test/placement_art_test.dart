@@ -24,6 +24,7 @@ void main() {
       containsAll({
         'plot-wheelbarrow',
         'room-basket',
+        'regional-monument',
         for (final exterior in BuildArt.exteriors.values) exterior.$1,
         for (final tool in Tool.values) BuildArt.frameFor(tool),
       }),
