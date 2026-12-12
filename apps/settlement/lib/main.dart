@@ -2270,7 +2270,14 @@ class _LandscapePageState extends State<LandscapePage> {
                   children: [
                     Tooltip(
                       message:
-                          'Productive work: ${Rules.coins(colony.workEarned)} coins. Completed Market trade: ${Rules.coins(colony.tradeEarned)} coins. Grant: ${Rules.coins(colony.grantEarned)} coins.${colony.civicSpent == 0 ? '' : ' Civic support: ${Rules.coins(colony.civicSpent)} coins spent.'} Frontier finds: ${Rules.coins(region.frontierCoins(region.activeId))} coins. No maintenance.',
+                          'Productive work · ${Rules.coins(colony.workEarned)} coins\n'
+                          'Market visits · ${Rules.coins(colony.tradeEarned)} coins\n'
+                          'Visiting merchants · ${Rules.coins(colony.visitorEarned)} coins\n'
+                          'Grants · ${Rules.coins(colony.grantEarned)} coins\n'
+                          'Frontier finds · ${Rules.coins(region.frontierCoins(region.activeId))} coins\n'
+                          "${colony.civicSpent == 0 ? '' : 'Civic support · −${Rules.coins(colony.civicSpent)} coins\n'}"
+                          "${colony.visitorSpent == 0 ? '' : 'Encores · −${Rules.coins(colony.visitorSpent)} coins\n'}"
+                          'No maintenance costs.',
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -2316,9 +2323,16 @@ class _LandscapePageState extends State<LandscapePage> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        Text(
-                          '$population ${population == 1 ? 'person' : 'people'}${lost > 0 ? ' · $lost cut off' : ''}',
-                          style: const TextStyle(fontSize: 11),
+                        Tooltip(
+                          message:
+                              'Home residents · ${colony.people.length}\n'
+                              'Family members · ${population - colony.people.length}\n'
+                              'Each home can send one worker.\n'
+                              'For another, place a Cottage beside a connected road.',
+                          child: Text(
+                            '$population ${population == 1 ? 'person' : 'people'}${lost > 0 ? ' · $lost cut off' : ''}',
+                            style: const TextStyle(fontSize: 11),
+                          ),
                         ),
                         const SizedBox(height: 4),
                         Tooltip(

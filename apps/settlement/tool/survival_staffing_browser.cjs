@@ -45,6 +45,9 @@ async function play(browser, viewport, reloadPlan) {
       const residents = JSON.parse(settlementPlatform.load()).towns[0].colony.colony.residents;
       return residents.length === 4 && residents.every(r => r.workId?.startsWith('garden-'));
     }, null, {timeout: 60000, polling: 500});
+    const hud = await page.locator('body').ariaSnapshot();
+    assert.match(hud, /Home residents · 4/);
+    assert.match(hud, /Visiting merchants ·/);
     if (reloadPlan) await click('1×');
     await page.keyboard.press('7');
     await stroke(264, 1);
