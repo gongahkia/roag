@@ -93,6 +93,43 @@ void main() {
     expect(ResidentPresentation.marketBasket(restored, copy.clock), isFalse);
   });
 
+  test('gathering and placement messages stay readable at the edge and at minimum zoom', () async {
+    final c = village();
+    const cell = Cell(10, 14);
+    final game = SettlementGame(c, (_) {})..onGameResize(Vector2(520, 540));
+    await game.onLoad();
+    final event = Gathering('test', c.places(Place.green).single.key, [], 15);
+    c.event = event;
+    final invitation = game.layoutMapLabel()!;
+    expect(invitation.text.plainText, contains('arriving'));
+    expect(invitation.bounds.right, lessThanOrEqualTo(514));
+    expect(invitation.bounds.left, greaterThanOrEqualTo(6));
+    expect(invitation.bounds.bottom, lessThan(game.tileCenter(cell).dy - 24));
+    event.state = 'active';
+    expect(game.layoutMapLabel()!.text.plainText, 'Evening gathering');
+
+    const problem = 'This ground is occupied.';
+    game.invalid(cell, problem);
+    final notice = game.layoutMapLabel()!;
+    expect(notice.text.plainText, problem);
+    game.zoom(-3);
+    expect(game.layoutMapLabel()!.bounds.size, notice.bounds.size);
+    game.onGameResize(Vector2(175.5, 375));
+    game.camera.viewfinder.position = Vector2(126, 352);
+    final narrow = game.layoutMapLabel()!;
+    expect(narrow.bounds.right, lessThanOrEqualTo(169.5));
+    expect(narrow.bounds.left, greaterThanOrEqualTo(6));
+    expect(narrow.bounds.top, greaterThan(game.tileCenter(cell).dy));
+    expect(narrow.bounds.height, greaterThan(notice.bounds.height));
+
+    game.camera.viewfinder.position = Vector2(430, 352);
+    expect(game.layoutMapLabel(), isNull);
+    game.resetPresentation();
+    game.home();
+    event.state = 'ended';
+    expect(game.layoutMapLabel(), isNull);
+  });
+
   test(
     'speech leaves the shop and the speaker visible at street zoom',
     () async {
@@ -111,6 +148,11 @@ void main() {
       final bubble = game.speech.visible.single;
       final topOfShop = game.camera.localToGlobal(Vector2(6 * 12, 14 * 12));
       expect(bubble.bounds.bottom, lessThanOrEqualTo(topOfShop.y));
+      game.invalid(const Cell(6, 14), 'This ground is occupied.');
+      final label = game.layoutMapLabel()!.bounds;
+      expect(bubble.bounds.overlaps(label), isTrue);
+      game.updateSpeech(.05);
+      expect(game.speech.visible.single.bounds.overlaps(label), isFalse);
     },
   );
 }

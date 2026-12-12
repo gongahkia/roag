@@ -971,6 +971,70 @@ class SettlementGame extends FlameGame {
     )..layout(maxWidth: 178),
   );
 
+  TextPainter? _mapLabel;
+
+  // temporary placement feedback takes priority over the gathering caption.
+  ({TextPainter text, Rect bounds})? layoutMapLabel() {
+    final event = colony.event;
+    final cell =
+        _notice?.cell ??
+        (event != null && event.state != 'ended'
+            ? colony.world.places[event.green]
+            : null);
+    if (cell == null || size.x <= 24 || size.y <= 12) return null;
+    final side = tile * camera.viewfinder.zoom;
+    final lot = Rect.fromCenter(
+      center: tileCenter(cell),
+      width: side,
+      height: side,
+    );
+    if (!(Offset.zero & Size(size.x, size.y)).overlaps(lot)) return null;
+
+    final line =
+        _notice?.text ??
+        (event?.state == 'active'
+            ? 'Evening gathering'
+            : 'Gathering · neighbours arriving');
+    final label = _mapLabel ??= TextPainter(
+      textDirection: TextDirection.ltr,
+      textAlign: TextAlign.center,
+      textWidthBasis: TextWidthBasis.longestLine,
+    );
+    if (label.plainText != line) {
+      label.text = TextSpan(
+        text: line,
+        style: const TextStyle(
+          fontFamily: 'BigBlue',
+          fontSize: 11,
+          height: 1.2,
+          color: Color(0xfff1d78e),
+        ),
+      );
+    }
+    label.layout(maxWidth: math.min(size.x - 24, 280));
+    final w = label.width.ceilToDouble() + 12;
+    final h = label.height.ceilToDouble() + 6;
+    if (w > size.x - 12 || h > size.y - 12) return null;
+    final x = (lot.center.dx - w / 2).clamp(6.0, size.x - w - 6);
+    final above = lot.top - h - 6;
+    final y = above >= 6 ? above : math.min(lot.bottom + 6, size.y - h - 6);
+    return (
+      text: label,
+      bounds: Rect.fromLTWH(x.floorToDouble(), y.floorToDouble(), w, h),
+    );
+  }
+
+  @override
+  void onRemove() {
+    _mapLabel?.dispose();
+    _mapLabel = null;
+    for (final text in _bubbleText.values) {
+      text.dispose();
+    }
+    _bubbleText.clear();
+    super.onRemove();
+  }
+
   void updateSpeech(double dt) {
     final candidates = <BubbleCandidate>[];
     if (!menuVisible) {
@@ -1015,6 +1079,7 @@ class SettlementGame extends FlameGame {
       candidates,
       avoid: [
         const Rect.fromLTWH(16, 12, 700, 80),
+        if (layoutMapLabel() case final label?) label.bounds.inflate(4),
         // matches the existing top-right read-only inspector, with safe padding.
         if (inspection != null) Rect.fromLTWH(size.x - 332, 0, 332, size.y),
       ],
@@ -1143,28 +1208,6 @@ class SettlementGame extends FlameGame {
         canvas.drawRect(Rect.fromLTWH(x, y, snow ? 2 : 9, 1), paint);
       }
     }
-    final e = colony.event;
-    if (e != null &&
-        e.state != 'ended' &&
-        colony.world.places.containsKey(e.green)) {
-      final c = colony.world.places[e.green]!,
-          p = camera.localToGlobal(Vector2((c.x + .5) * 12, c.y * 12));
-      final label = TextPainter(
-        text: TextSpan(
-          text: e.state == 'active'
-              ? 'Evening gathering'
-              : 'Gathering · neighbours arriving',
-          style: const TextStyle(
-            fontFamily: 'BigBlue',
-            fontSize: 11,
-            color: Color(0xfff1d78e),
-            backgroundColor: Color(0xdd202a25),
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      label.paint(canvas, Offset(p.x - label.width / 2, p.y - 18));
-    }
     for (final bubble in speech.visible) {
       final r = residents.people[bubble.residentId];
       if (r == null || !residentOutside(r)) continue;
@@ -1186,6 +1229,10 @@ class SettlementGame extends FlameGame {
       );
       final text = bubbleText(bubble.text);
       text.paint(canvas, bubble.bounds.topLeft + const Offset(7, 6));
+    }
+    if (layoutMapLabel() case final label?) {
+      canvas.drawRect(label.bounds, Paint()..color = const Color(0xee202a25));
+      label.text.paint(canvas, label.bounds.topLeft + const Offset(6, 3));
     }
   }
 }
@@ -2188,26 +2235,6 @@ class _LandscapeLayer extends Component {
       }
     }
     drawSleep(canvas, visible);
-    final notice = game._notice;
-    if (notice != null) {
-      final text = TextPainter(
-        text: TextSpan(
-          text: notice.text,
-          style: const TextStyle(
-            fontFamily: 'BigBlue',
-            fontSize: 3,
-            color: Color(0xfff3d9a0),
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout(maxWidth: 110);
-      final origin = Offset(notice.cell.x * 12.0, notice.cell.y * 12.0 - 7);
-      canvas.drawRect(
-        origin & Size(text.width + 2, text.height + 1),
-        Paint()..color = const Color(0xee202a25),
-      );
-      text.paint(canvas, origin + const Offset(1, 0));
-    }
   }
 
   final _sill = Paint()..color = const Color(0xffdbba88);
