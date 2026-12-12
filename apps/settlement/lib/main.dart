@@ -236,7 +236,8 @@ class _LandscapePageState extends State<LandscapePage> {
       foundingPending = saved.isEmpty;
       if (saved.isNotEmpty) {
         region = SettlementRegion.decode(saved);
-        if (jsonDecode(saved)['discoveries'] == null) {
+        final metadata = jsonDecode(saved);
+        if (metadata['discoveries'] == null) {
           try {
             browser.backupDiscoveries(saved);
             needsMigrationSave = true;
@@ -245,9 +246,9 @@ class _LandscapePageState extends State<LandscapePage> {
             notice = 'Could not preserve the pre-discovery save. Export a copy; autosave is paused.';
           }
         }
-        if (jsonDecode(saved)['schema'] != SettlementRegion.schema) {
+        if (metadata['schema'] != SettlementRegion.schema) {
           try {
-            final schema = jsonDecode(saved)['schema'] as int;
+            final schema = metadata['schema'] as int;
             if (schema < 3) browser.backupLegacy(saved);
             if (schema < 4) browser.backupLiving(saved);
             if (schema < 5) browser.backupIncidents(saved);

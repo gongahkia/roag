@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:collection';
 import 'dart:ui' show Offset;
 import 'dart:math' as math;
@@ -2049,7 +2048,7 @@ class Colony extends Residents {
   }
 
   factory Colony.decode(String text) {
-    final data = jsonDecode(text), world = Landscape.decode(text);
+    final (world, data) = Landscape.decodeCheckpoint(text);
     final colony = Colony(LandscapeSession(world));
     if (data['schema'] < 5) colony.incidentMode = IncidentMode.peaceful;
     if (![3, 4, 5, 6].contains(data['schema'])) {

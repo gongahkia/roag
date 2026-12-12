@@ -902,7 +902,7 @@ class Cell {
   bool operator ==(Object other) =>
       other is Cell && x == other.x && y == other.y;
   @override
-  int get hashCode => Object.hash(x, y);
+  int get hashCode => x * 65537 + y;
 }
 
 class Lot {
@@ -1147,7 +1147,7 @@ class Landscape {
   }
 
   Set<Cell>? _activePaths;
-  final Map<Cell, Cell?> _access = {};
+  final Map<int, Cell?> _access = {};
   final Map<Cell, Cell> _arrivalOrigins = {};
   Set<Cell> get activePaths => _activePaths ??= _connected();
   // temporary hazards never enter concrete terrain saves or construction history.
@@ -1410,7 +1410,7 @@ class Landscape {
     // immutable terrain and shared closures determine access for every actor.
     // outside approach queries remain uncached, bounding this map by lot count.
     return contains(c)
-        ? _access.putIfAbsent(c, () => _findAccess(c))
+        ? _access.putIfAbsent(indexOf(c), () => _findAccess(c))
         : _findAccess(c);
   }
 
@@ -1572,12 +1572,16 @@ class Landscape {
   Map<String, Object> toJson() => {...headerJson(), 'lots': lotsJson()};
   String encode() => jsonEncode(toJson());
 
-  factory Landscape.decode(String text) {
+  factory Landscape.decode(String text) => decodeCheckpoint(text).$1;
+
+  // validate the terrain and share the parsed checkpoint with the colony loader.
+  static (Landscape, Map<String, dynamic>) decodeCheckpoint(String text) {
     if (text.length > 2000000) {
       throw const FormatException('File is too large.');
     }
     final d = jsonDecode(text);
-    if (d is! Map || ![1, 2, 3, 4, 5, 6].contains(d['schema'])) {
+    if (d is! Map<String, dynamic> ||
+        ![1, 2, 3, 4, 5, 6].contains(d['schema'])) {
       throw const FormatException('Unsupported landscape format.');
     }
     int integer(String key, int min, int max) {
@@ -1798,7 +1802,7 @@ class Landscape {
     if (!result.roadCell(result.arrival)) {
       throw const FormatException('The arrival path is missing.');
     }
-    return result;
+    return (result, d);
   }
 }
 

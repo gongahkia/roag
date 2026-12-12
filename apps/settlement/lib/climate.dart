@@ -124,7 +124,18 @@ class Climate {
                     ? 20
                     : 0),
         ];
+  int? _scheduledDay;
+  late WeatherKind _scheduledWeather;
+
   WeatherKind scheduled(int absoluteDay) {
+    if (_scheduledDay != absoluteDay) {
+      _scheduledWeather = _schedule(absoluteDay);
+      _scheduledDay = absoluteDay;
+    }
+    return _scheduledWeather;
+  }
+
+  WeatherKind _schedule(int absoluteDay) {
     if (fixedWeather != null) return fixedWeather!;
     if (environment == EnvironmentPreset.caverns) return WeatherKind.clear;
     final season = calendar.season(absoluteDay * Rules.day);
