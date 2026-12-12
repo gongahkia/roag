@@ -144,9 +144,10 @@ class OpeningGuide {
           'This building is temporarily closed. Inspect it to see what happened.',
         );
       }
+      final cell = c.buildingCell(id)!;
       return guide(
         'Reconnect the $building',
-        'Extend a path from the arrival lane to the $building. A road beside it must join the rest of the town.',
+        'Extend a path from the arrival lane to the $building at ${cell.x + 1}, ${cell.y + 1}. A road beside it must join the rest of the town.',
         const GuideChoice.build(Tool.path),
       );
     }
@@ -224,22 +225,35 @@ class OpeningGuide {
       );
     }
     if (!progress[2]) {
-      final connected = markets.where((p) => c.placeAccess(p.key) != null);
+      final connected = {
+        for (final market in markets)
+          if (c.placeAccess(market.key) != null) market.key,
+      };
       if (connected.isEmpty) return restore(markets.first.key, 'Market');
-      if (connected.any((p) => c.jobs(p.key) > 0) ||
-          c.people.values.any((p) => p.workId == null)) {
+      final vacancy = connected.any((id) => c.jobs(id) == 0);
+      String? cutHome;
+      for (final person in c.people.values) {
+        final candidate = person.workId == null
+            ? vacancy
+            : connected.contains(person.workId);
+        if (!candidate) continue;
+        if (!c.connected(person) || !c.homeUsable(person)) {
+          cutHome ??= person.homeId;
+          continue;
+        }
         return guide(
           'Wait for the Market shift',
           'The Market counts when a resident is on site and working. At night, wait for morning.',
         );
       }
-      if (queuedHomes.isNotEmpty) return waiting(queuedHomes.first);
-      if (c.hasSpareStaff) {
+      if (vacancy && queuedHomes.isNotEmpty) return waiting(queuedHomes.first);
+      if (vacancy && c.hasSpareStaff) {
         return guide(
           'A Market shift is coming',
           'A neighbour can finish their shift and walk to the Market. One worker stays at the old workplace. At night, wait for morning.',
         );
       }
+      if (cutHome != null) return restore(cutHome, 'home');
       return build(
         Tool.cottage,
         'Welcome a Market keeper',

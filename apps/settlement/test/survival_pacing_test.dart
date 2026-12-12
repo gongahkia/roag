@@ -129,7 +129,7 @@ void main() {
     },
   );
 
-  test('when every workplace has one person a Cottage opens the Market', () {
+  SettlementRegion fourWorkshops() {
     final r = const WorldDraft(
       '202',
       EnvironmentPreset.plains,
@@ -138,6 +138,43 @@ void main() {
     paint(c, Tool.cottage, const Cell(2, 14), const Cell(5, 14));
     paint(c, Tool.workshop, const Cell(2, 16), const Cell(5, 16));
     until(r, () => c.people.values.every((p) => p.workId != null));
+    return r;
+  }
+
+  for (final assigned in [false, true]) {
+    test(
+      'the fifth home loses access ${assigned ? 'after' : 'before'} taking the Market shift',
+      () {
+        final r = fourWorkshops(), c = r.active.colony;
+        paint(c, Tool.cottage, const Cell(6, 14));
+        until(r, () => c.people.values.every((p) => p.arrived));
+
+        const stall = Cell(1, 16), lane = Cell(6, 15);
+        if (assigned) {
+          paint(c, Tool.market, stall);
+          until(r, () => c.jobs(c.places(Place.market).single.key) > 0);
+        }
+        paint(c, Tool.remove, lane);
+        if (!assigned) paint(c, Tool.market, stall);
+        final saved = r.encode(compactTerrain: true);
+        final copy = SettlementRegion.decode(saved);
+        final guide = OpeningGuide.of(copy);
+        expect(guide.choice.tool, Tool.path);
+        expect(guide.message, contains('home at 7, 15'));
+        expect(copy.encode(compactTerrain: true), saved);
+        expect(plan(copy.active.colony, Tool.path, lane), isTrue);
+        until(copy, () => copy.active.stage == DevelopmentStage.village);
+        expect(copy.active.colony.people.length, 5);
+
+        // a new arrival can only help if the disconnected keeper has no post.
+        paint(c, Tool.cottage, const Cell(1, 14));
+        expect(OpeningGuide.of(r).choice.tool, assigned ? Tool.path : isNull);
+      },
+    );
+  }
+
+  test('when every workplace has one person a Cottage opens the Market', () {
+    final r = fourWorkshops(), c = r.active.colony;
     paint(c, Tool.market, const Cell(6, 16));
     expect(OpeningGuide.of(r).choice.tool, Tool.cottage);
     expect(plan(c, Tool.cottage, const Cell(6, 14)), isTrue);
