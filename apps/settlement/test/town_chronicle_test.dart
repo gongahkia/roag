@@ -33,6 +33,7 @@ void main() {
     final focus = FocusNode();
     FrontierFind? opened;
     var openedCommission = false;
+    final changes = <bool>[];
     addTearDown(scroll.dispose);
     addTearDown(focus.dispose);
     Future<void> render({double width = 280}) => tester.pumpWidget(
@@ -45,6 +46,7 @@ void main() {
               town: town,
               controller: scroll,
               searchFocus: focus,
+              onNoticeboardChanged: changes.add,
               header: const SizedBox.shrink(),
               letters: {
                 if (RegionalLetter.commissions.notice(region)
@@ -58,6 +60,7 @@ void main() {
               },
               frontierChoices: region.openFrontierChoices.toList(),
               readFrontier: (find) {
+                expect(changes, [true, false]);
                 opened = find;
                 find.reportRead = true;
               },
@@ -91,6 +94,7 @@ void main() {
     await tester.tap(inbox);
     await tester.pumpAndSettle();
     expect(find.text('Town noticeboard'), findsOneWidget);
+    expect(changes, [true]);
     expect(find.byType(PopupMenuItem), findsNothing);
     expect(commissions, findsOneWidget);
     expect(
@@ -133,6 +137,14 @@ void main() {
     await tester.tap(commissions);
     await tester.pumpAndSettle();
     expect(openedCommission, isTrue);
+    expect(changes, [true, false, true, false]);
+
+    await tester.tap(inbox);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Close noticeboard'));
+    await tester.pumpAndSettle();
+    expect(changes, [true, false, true, false, true, false]);
+    expect(find.text('Town noticeboard'), findsNothing);
   });
 
   test('resident news records actual outcomes and round-trips apart from simulation', () {

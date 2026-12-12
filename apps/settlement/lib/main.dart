@@ -1068,15 +1068,30 @@ class _LandscapePageState extends State<LandscapePage> {
     }
   }
 
+  void setMenuOpen(bool open) {
+    if (open) cancelGesture();
+    setState(() => menuOpen = open);
+    game.menuVisible = open;
+    if (!open) {
+      game.discoveryVisible = false;
+      focus.requestFocus();
+    }
+  }
+
+  // the board lists a snapshot of time-limited offers for the current town.
+  void noticeboardChanged(bool open) {
+    if (!mounted) return;
+    setMenuOpen(open);
+    game.discoveryVisible = open;
+    game.showModalBackdrop(open);
+  }
+
   Future<void> menu(
     String action, {
     bool celebrateDiscovery = false,
     FrontierFind? frontierFind,
   }) async {
-    cancelGesture();
-    setState(() => menuOpen = true);
-    game.clearPreview();
-    game.menuVisible = true;
+    setMenuOpen(true);
     try {
       if (action == 'almanac') {
         browser.sound('almanac');
@@ -1572,12 +1587,7 @@ class _LandscapePageState extends State<LandscapePage> {
             : 'Could not export this landscape.',
       );
     } finally {
-      if (mounted) {
-        setState(() => menuOpen = false);
-        game.menuVisible = false;
-        game.discoveryVisible = false;
-        focus.requestFocus();
-      }
+      if (mounted) setMenuOpen(false);
     }
   }
 
@@ -2330,6 +2340,7 @@ class _LandscapePageState extends State<LandscapePage> {
               region: region,
               controller: hudScroll,
               searchFocus: chronicleSearch,
+              onNoticeboardChanged: noticeboardChanged,
               landOffer: region.hasLandOffer ? () => menu('land-offer') : null,
               letters: {
                 for (final letter in RegionalLetter.values)

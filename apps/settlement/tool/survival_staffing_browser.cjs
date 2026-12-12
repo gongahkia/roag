@@ -13,7 +13,7 @@ async function play(browser, viewport, reloadPlan) {
     await page.locator('flt-semantics-placeholder').evaluate(el => el.click());
   }
   async function click(name) {
-    const target = button(name);
+    const target = typeof name === 'string' ? button(name) : name;
     await target.waitFor();
     const box = await target.boundingBox();
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
@@ -68,6 +68,32 @@ async function play(browser, viewport, reloadPlan) {
     await discovery.waitFor({timeout: 60000});
     assert.deepEqual(await jobs(), assigned);
     assert.equal(await page.evaluate(() => JSON.parse(settlementPlatform.load()).towns[0].stage), 'village');
+    if (reloadPlan) {
+      await click(button(/^Choose /).first());
+      await discovery.waitFor({state: 'hidden'});
+      if (await button('Back to settlement').isVisible()) await click('Back to settlement');
+      await click('Town inbox');
+      const board = page.getByRole('heading', {name: 'Town noticeboard'});
+      await board.waitFor();
+      await page.keyboard.press('w');
+      await page.keyboard.press('4');
+
+      // Allow one last in-flight checkpoint, then hold past the next save.
+      const clock = () => page.evaluate(() => JSON.parse(settlementPlatform.load()).clock);
+      await page.waitForTimeout(3500);
+      const held = await clock();
+      await page.waitForTimeout(3500);
+      assert(await board.isVisible());
+      assert(!(await button('World files').isVisible()));
+      assert.equal(await clock(), held);
+      await click('Close noticeboard');
+      assert.doesNotMatch(await page.locator('body').ariaSnapshot(), /Farm brush/);
+      await page.waitForFunction(old => JSON.parse(settlementPlatform.load()).clock > old,
+        held, {timeout: 15000});
+      await page.keyboard.press('w');
+      await button('World files').waitFor();
+      await click('Back to settlement');
+    }
     assert.deepEqual(errors, []);
     console.log(viewport.width, reloadPlan ? 'Reloaded plan' : 'Live plan', 'reached Village with both Farms staffed');
   } finally {

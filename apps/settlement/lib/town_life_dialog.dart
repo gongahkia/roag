@@ -295,6 +295,7 @@ class TownChroniclePanel extends StatefulWidget {
     required this.searchFocus,
     required this.header,
     this.landOffer,
+    this.onNoticeboardChanged,
     this.letters = const {},
     this.frontierChoices = const [],
     this.readFrontier,
@@ -306,6 +307,7 @@ class TownChroniclePanel extends StatefulWidget {
   final FocusNode searchFocus;
   final Widget header;
   final VoidCallback? landOffer;
+  final ValueChanged<bool>? onNoticeboardChanged;
   final Map<
     String,
     ({VoidCallback open, int pending, String sprite, String? summary})
@@ -379,10 +381,18 @@ class _TownChroniclePanelState extends State<TownChroniclePanel> {
   }
 
   Future<void> openNoticeboard(List<TownNotice> notices) async {
-    final selected = await showDialog<TownNotice>(
-      context: context,
-      builder: (_) => TownNoticeboard(widget.town.name, notices),
-    );
+    final changed = widget.onNoticeboardChanged;
+    final TownNotice? selected;
+    changed?.call(true);
+    try {
+      selected = await showDialog<TownNotice>(
+        context: context,
+        builder: (_) => TownNoticeboard(widget.town.name, notices),
+      );
+    } finally {
+      // release the board before the selected letter opens its own decision.
+      changed?.call(false);
+    }
     if (mounted) selected?.open();
   }
 
