@@ -43,6 +43,8 @@ class DiscoveryDialog extends StatelessWidget {
                     ? (region.researchOnlyConstruction
                           ? 'Building plans are available through the tech tree.'
                           : 'This saved region keeps its original construction catalogue and discovery rules.')
+                    : region.usesKnowledge
+                    ? 'Your first discovery comes when the founding settlement reaches Village. More follow at milestones and every two seasons.'
                     : 'Keep building. The first discovery comes with Village development or three days; later offers follow every two seasons, plus regional milestones.',
               ),
               if (region.discoveries.isNotEmpty) const SizedBox(height: 12),

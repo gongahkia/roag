@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:roag_settlement/model.dart';
 import 'package:roag_settlement/region.dart';
 import 'package:roag_settlement/rules.dart';
+import 'package:roag_settlement/technology.dart';
 
 import 'colony_test.dart' show paint;
 import 'goal11_trade_test.dart' show runUntil;
@@ -122,6 +123,16 @@ void main() {
       ),
       isTrue,
     );
+    expect(region.toolAvailable(Tool.lumberCamp), isTrue);
+    expect(region.districtCommission(id), isNot(contains('Woodland Care')));
+    final current = SettlementRegion.decode(region.encode())
+      ..enableResearchConstruction();
+    expect(current.toolAvailable(Tool.lumberCamp), isFalse);
+    expect(current.districtCommission(id), contains('Woodland Care'));
+    expect(current.researchTechnology(Technology.husbandry), isTrue);
+    expect(current.researchTechnology(Technology.woodland), isTrue);
+    expect(current.toolAvailable(Tool.lumberCamp), isTrue);
+    expect(current.districtCommission(id), isNot(contains('Woodland Care')));
     expect(region.charterOutput('site-00', Place.lumberCamp), 0);
     paint(colony, Tool.cottage, const Cell(x + 1, -2), const Cell(x + 1, -3));
     paint(colony, Tool.lumberCamp, const Cell(x + 1, -4));

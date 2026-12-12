@@ -65,7 +65,7 @@ class OpeningGuide {
     if (town.stage.index >= DevelopmentStage.town.index) {
       return guide(
         'Town established',
-        'Open the Region map to explore trade with your neighbours.',
+        'Look for trading-post offers in the Town inbox. Build a Market on a connected road in each village so residents can start trading by land.',
       );
     }
 

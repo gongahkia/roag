@@ -36,6 +36,18 @@ const discoveryChoices = [
 }
 
 void main() {
+  testWidgets('current Survival names Village as the first discovery trigger', (
+    tester,
+  ) async {
+    final region = const WorldDraft(
+      '202',
+      EnvironmentPreset.plains,
+    ).createRegion(paidTechnology: true);
+    await tester.pumpWidget(MaterialApp(home: DiscoveryDialog(region)));
+    expect(find.textContaining('Village'), findsOneWidget);
+    expect(find.textContaining('three days'), findsNothing);
+  });
+
   test(
     'locating a report pans at the current zoom and respects reduced motion',
     () {

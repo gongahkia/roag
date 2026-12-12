@@ -161,11 +161,7 @@ extension SeasonalDiscoveries on SettlementRegion {
     pendingDiscovery = DiscoveryOffer(milestone, clock, choices);
     discoveryMilestones.add(milestone);
     earlyDiscovery = false;
-    remember(
-      'discovery-offer',
-      activeId,
-      'New discovery available — choose when ready.',
-    );
+    remember('discovery-offer', activeId, 'A new discovery has arrived.');
   }
 
   bool chooseDiscovery(String milestone, String id) {

@@ -297,7 +297,9 @@ extension RegionalPolitics on SettlementRegion {
       : charterTown(id)!.name;
 
   String districtCommission(String id) => switch (patronAt(id).kind) {
-    CharterKind.woods => 'My carpenters will show you how to build a Lumber Camp. Put it to work beside two connected homes in the district, and your forestry earnings will rise by 10%.',
+    CharterKind.woods =>
+      '${toolAvailable(Tool.lumberCamp) ? '' : 'Study ${Technology.woodland.label} to build a Lumber Camp. '}'
+          'Put a Lumber Camp to work and connect two homes in this district. Forestry earnings will rise by 10%.',
     CharterKind.river => 'Open a staffed Market and a working Farm in the district. Farm and Market earnings will rise by 10%.',
     CharterKind.pass => 'Give the pass a connected Refuge and a Watchpost with a trained guard. Watchpost earnings will rise by 10%, and caravans will wait a minute longer for blocked roads.',
   };
