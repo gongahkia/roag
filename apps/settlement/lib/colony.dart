@@ -571,15 +571,16 @@ class Colony extends Residents {
 
   int occupancy(String id) {
     _counts();
-    return (_visitors[id] ?? 0) +
-        visits.values
-            .where(
-              (v) =>
-                  v.actor.destination == id &&
-                  v.actor.activity == Activity.socialising,
-            )
-            .length;
+    return (_visitors[id] ?? 0) + _seatedGuests(id);
   }
+
+  int _seatedGuests(String id) => visits.values
+      .where(
+        (v) =>
+            v.actor.destination == id &&
+            v.actor.activity == Activity.socialising,
+      )
+      .length;
 
   int residentCapacity(String id) =>
       capacity(id) -
@@ -1788,11 +1789,19 @@ class Colony extends Residents {
     for (final p in venues.where((p) => kind(p.key) != Place.market)) {
       final access = placeAccess(p.key);
       if (access == null) continue;
+      // residents already here can join. visiting guests keep their seats.
+      final seats = residentCapacity(p.key) - _seatedGuests(p.key);
+      if (seats < Rules.gatheringStart) continue;
       final invited = active
-          .where((r) => route(r.cell, access) != null)
+          .where(
+            (r) =>
+                _availableLocally(r, access) &&
+                travelDistance(r.cell, access).isFinite,
+          )
           .take(Rules.gatheringGuests)
           .toList();
       if (invited.length < Rules.gatheringMinimum) continue;
+      if (invited.length > seats) invited.length = seats;
       eventRng = eventRng * 48271 % 2147483647;
       final cooperation =
           (societyMechanics?.call() ?? false) && society.initialised

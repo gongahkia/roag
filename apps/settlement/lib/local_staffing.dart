@@ -1,7 +1,7 @@
 part of 'colony.dart';
 
 extension LocalStaffing on Colony {
-  bool _localWorker(Resident r, Cell? entrance) {
+  bool _availableLocally(Resident r, Cell? entrance) {
     if (entrance == null ||
         !r.visible ||
         !r.arrived ||
@@ -29,7 +29,7 @@ extension LocalStaffing on Colony {
       if (id != null &&
           jobs(id) > 1 &&
           kind(id)?.protective == false &&
-          _localWorker(person, placeAccess(id)) &&
+          _availableLocally(person, placeAccess(id)) &&
           workSourceAvailable(id) &&
           !seen.add(id)) {
         return true;
@@ -70,13 +70,17 @@ extension LocalStaffing on Colony {
       return null;
     }
     final entrance = placeAccess(source);
-    if (!_localWorker(r, entrance) || !workSourceAvailable(source)) return null;
+    if (!_availableLocally(r, entrance) || !workSourceAvailable(source)) {
+      return null;
+    }
 
     var covered = false;
     for (final other in people.values) {
       if (other == r) continue;
-      if (other.workId == null && _localWorker(other, entrance)) return null;
-      if (other.workId == source && _localWorker(other, entrance)) {
+      if (other.workId == null && _availableLocally(other, entrance)) {
+        return null;
+      }
+      if (other.workId == source && _availableLocally(other, entrance)) {
         covered = true;
       }
     }
