@@ -2667,8 +2667,8 @@ class _LandscapePageState extends State<LandscapePage> {
                                       if (notice.isNotEmpty)
                                         Positioned(
                                           bottom: 16,
-                                          left: 24,
-                                          right: 180,
+                                          left: 12,
+                                          right: 12,
                                           child: IgnorePointer(
                                             child: Text(
                                               notice,
