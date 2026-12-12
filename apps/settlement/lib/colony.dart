@@ -26,6 +26,7 @@ part 'visitors.dart';
 part 'incidents.dart';
 part 'regional_hazards.dart';
 part 'households.dart';
+part 'local_staffing.dart';
 part 'preparedness_codec.dart';
 part 'emergence.dart';
 part 'habitats.dart';
