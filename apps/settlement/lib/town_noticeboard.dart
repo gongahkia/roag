@@ -1,6 +1,4 @@
-import 'package:material_ui/material_ui.dart' hide Text;
-
-import 'coin_text.dart' show Text;
+import 'package:material_ui/material_ui.dart';
 
 class TownNotice {
   const TownNotice({
@@ -23,6 +21,7 @@ class TownNoticeboard extends StatelessWidget {
 
   final String town;
   final List<TownNotice> notices;
+  int get pending => notices.fold(0, (count, notice) => count + notice.pending);
 
   @override
   Widget build(BuildContext context) => Dialog(
@@ -59,7 +58,7 @@ class TownNoticeboard extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        '$town · ${notices.length} ${notices.length == 1 ? 'notice' : 'notices'}',
+                        '$town · $pending pending',
                         style: const TextStyle(color: Color(0xffdcc4a0)),
                       ),
                     ],
@@ -176,7 +175,6 @@ class _PinnedFlyer extends StatelessWidget {
                       Flexible(
                         child: Text(
                           detail,
-                          semanticsLabel: detail,
                           maxLines: 5,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(

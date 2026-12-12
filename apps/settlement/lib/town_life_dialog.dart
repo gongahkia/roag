@@ -409,9 +409,8 @@ class _TownChroniclePanelState extends State<TownChroniclePanel> {
         for (final find in widget.frontierChoices)
           TownNotice(
             title: find.label,
-            category: 'Surveyor’s report',
-            detail:
-                '${find.surveySummary} · (${find.cell.x + 1}, ${find.cell.y + 1})',
+            category: 'Survey · ${find.cell.x + 1}, ${find.cell.y + 1}',
+            detail: find.surveySummary,
             sprite: find.sprite,
             pending: 1,
             open: () => read(find),
