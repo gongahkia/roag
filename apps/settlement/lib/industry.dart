@@ -47,10 +47,16 @@ class TownIndustry {
   final Map<String, IndustryBatch> batches = {};
 
   int portions(String id) => batches[id]?.portions ?? 0;
-  bool available(RegionalTown town, String id, Place kind) =>
-      (batches[id]?.reserved ?? false) ||
-      town.stock[input(kind)]! > 0 ||
-      (batches[id]?.ready(town.colony) ?? 0) > 0;
+  bool available(RegionalTown town, String id, Place kind) {
+    // crafters need room for output. a cook or carer still needs to
+    // attend a full counter to serve the waiting portions.
+    if (crafts.contains(kind)) return budget(town, id, kind) > 0;
+    final batch = batches[id];
+    return (batch?.reserved ?? false) ||
+        town.stock[input(kind)]! > 0 ||
+        (batch?.ready(town.colony) ?? 0) > 0;
+  }
+
   double budget(RegionalTown town, String id, Place kind) {
     final b = batches[id];
     final inputs = town.stock[input(kind)]! + (b?.reserved == true ? 1 : 0);
