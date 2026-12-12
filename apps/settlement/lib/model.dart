@@ -819,16 +819,15 @@ enum Place {
   ].contains(this);
   bool get natureVenue =>
       habitatPlant || this == duckPond || this == wetlandSanctuary;
+  bool get mealService =>
+      this == bakehouse || this == communityKitchen || this == foodStall;
+  bool get servesPortions =>
+      mealService || healthService || this == wardrobe || this == washPlace;
   bool get healthService => this == apothecary || this == fieldClinic;
   bool get protective => this == firehouse || this == watchpost;
   bool get coveredLeisure =>
-      this == washPlace ||
-      this == wardrobe ||
-      healthService ||
+      servesPortions ||
       this == councilHouse ||
-      this == bakehouse ||
-      this == communityKitchen ||
-      this == foodStall ||
       this == hall ||
       this == commons ||
       this == readingRoom ||
@@ -1381,6 +1380,10 @@ class Landscape {
           at(p.value).place!.visitorCapacity > 0,
     ),
   );
+  late final Map<String, Cell> serviceVenues = Map.unmodifiable({
+    for (final p in venues)
+      if (at(p.value).place!.servesPortions) p.key: p.value,
+  });
   bool occupied(Cell c) =>
       at(c).path || at(c).cottage != null || at(c).place != null;
   Landscape withCounter(int counter) =>

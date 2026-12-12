@@ -24,19 +24,10 @@ class IndustryBatch {
 }
 
 class TownIndustry {
-  static const foods = {
-    Place.bakehouse,
-    Place.communityKitchen,
-    Place.foodStall,
-  };
   static const crafts = {Place.alchemist, Place.jeweller, Place.tailor};
   static bool processor(Place? kind) => buffered(kind) || crafts.contains(kind);
   static bool buffered(Place? kind) => service(kind) || kind == Place.cistern;
-  static bool service(Place? kind) =>
-      foods.contains(kind) ||
-      kind?.healthService == true ||
-      kind == Place.wardrobe ||
-      kind == Place.washPlace;
+  static bool service(Place? kind) => kind?.servesPortions == true;
   static TradeGood input(Place kind) =>
       (kind == Place.wardrobe || kind == Place.washPlace)
       ? TradeGood.wares
@@ -126,6 +117,8 @@ class TownIndustry {
         b.ready(colony) <= 0 ||
         !service(b.kind) ||
         !identical(colony.actor(person.homeId), person) ||
+        person.workId == id ||
+        colony.recentService(person, b.kind) ||
         !person.active ||
         !person.arrived ||
         person.moving ||
@@ -146,9 +139,7 @@ class TownIndustry {
       b.portions--;
     }
     b.served++;
-    if (b.kind.healthService ||
-        b.kind == Place.wardrobe ||
-        b.kind == Place.washPlace) {
+    if (!b.kind.mealService) {
       person.careBenefitUntil = colony.clock + Rules.serviceBenefitDuration;
     } else {
       person.mealBenefitUntil = colony.clock + Rules.serviceBenefitDuration;

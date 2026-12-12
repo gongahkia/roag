@@ -279,12 +279,18 @@ class Colony extends Residents {
       special?.kind == SpecialKind.marketDay && special!.active(clock);
   bool _countsDirty = true;
   final Map<String, int> _jobs = {}, _workers = {}, _visitors = {};
+  final Map<String, Resident> _servers = {};
+  final Map<String, int> _approachingService = {};
   void _counts() {
     if (!_countsDirty) return;
     _countsDirty = false;
     _jobs.clear();
     _workers.clear();
     _visitors.clear();
+    _approachingService.clear();
+    _servers.clear();
+    final counters = world.serviceVenues;
+    final hasCounters = counters.isNotEmpty;
     _shelters.clear();
     for (final r in people.values) {
       if (r.safetyRole == 'evacuating' && r.safetyTarget != null) {
@@ -294,7 +300,20 @@ class Colony extends Residents {
         _jobs.update(r.workId!, (v) => v + 1, ifAbsent: () => 1);
       }
       if (r.activity == Activity.working && r.workId != null) {
+        if (hasCounters && counters.containsKey(r.workId)) {
+          _servers[r.workId!] = r;
+        }
         _workers.update(r.workId!, (v) => v + 1, ifAbsent: () => 1);
+      }
+      if (hasCounters &&
+          (r.activity == Activity.socialTravel ||
+              r.activity == Activity.socialWaiting) &&
+          counters.containsKey(r.destination)) {
+        _approachingService.update(
+          r.destination!,
+          (n) => n + 1,
+          ifAbsent: () => 1,
+        );
       }
       if ((r.activity == Activity.socialising ||
               r.activity == Activity.gathering) &&
@@ -312,16 +331,7 @@ class Colony extends Residents {
   Iterable<MapEntry<String, Cell>> get workplaces => world.workplaces;
   Iterable<MapEntry<String, Cell>> get venues => world.venues;
   int capacity(String? id) => socialCapacity(id);
-  bool staffed(String? id) =>
-      [
-        Place.bakehouse,
-        Place.communityKitchen,
-        Place.foodStall,
-        Place.apothecary,
-        Place.fieldClinic,
-        Place.wardrobe,
-        Place.washPlace,
-      ].contains(kind(id))
+  bool staffed(String? id) => kind(id)?.servesPortions == true
       ? usable(id) &&
             id != null &&
             workers(id) > 0 &&
@@ -1007,24 +1017,37 @@ class Colony extends Residents {
       }) *
       habitatMultiplier(id);
 
-  bool _seekSocial(Resident r, {bool shopping = false}) {
+  bool recentService(Resident r, Place place) =>
+      (place.mealService ? r.mealBenefitUntil : r.careBenefitUntil) > clock;
+
+  bool _seekSocial(
+    Resident r, {
+    bool shopping = false,
+    bool serviceOnly = false,
+  }) {
     final candidates = <(String, double)>[];
-    for (final p in venues) {
-      if ([
-            Place.bakehouse,
-            Place.communityKitchen,
-            Place.foodStall,
-            Place.apothecary,
-            Place.fieldClinic,
-            Place.wardrobe,
-            Place.washPlace,
-          ].contains(kind(p.key)) &&
-          (!staffed(p.key) || r.workId == p.key)) {
-        continue;
-      }
-      if (shopping && kind(p.key) != Place.market) continue;
+    for (final p in serviceOnly ? world.serviceVenues.entries : venues) {
+      final place = world.at(p.value).place!;
+      if (shopping && place != Place.market) continue;
       final access = placeAccess(p.key);
       if (access == null) continue;
+      if (place.servesPortions) {
+        if (recentService(r, place) || r.workId == p.key) continue;
+        final ready = servicePortions?.call(p.key) ?? 0;
+        if (ready == 0) continue;
+        _counts();
+        final server = _servers[p.key];
+        if (server == null) continue;
+        // a neighbour already walking here may take the last helping.
+        final guests = occupancy(p.key) + (_approachingService[p.key] ?? 0);
+        if (guests >= ready || guests >= residentCapacity(p.key)) continue;
+        // allow a full visit and an arrival tick before the shift ends.
+        final remaining = place.workDuration - server.workProgress;
+        final distance = travelDistance(r.cell, access);
+        final visit = distance / Rules.walkSpeed + Rules.socialDuration + .05;
+        if (visit < remaining) candidates.add((p.key, distance));
+        continue;
+      }
       if ([
             Place.archive,
             Place.civicPalace,
@@ -1032,7 +1055,7 @@ class Colony extends Residents {
             Place.inn,
             Place.duckPond,
             Place.wetlandSanctuary,
-          ].contains(kind(p.key)) &&
+          ].contains(place) &&
           (!staffed(p.key) || r.workId == p.key)) {
         continue;
       }
@@ -1040,28 +1063,40 @@ class Colony extends Residents {
       if (distance.isFinite) candidates.add((p.key, distance));
     }
     if (candidates.isEmpty) {
-      final reachable = venues.any(
-        (p) =>
-            world.access(p.value) != null &&
-            travelDistance(r.cell, world.access(p.value)!).isFinite,
-      );
+      if (serviceOnly) return false;
+      var reachable = false;
+      var needsVendor = false;
+      for (final p in venues) {
+        final market = world.at(p.value).place == Place.market;
+        if (reachable && !market) continue;
+        final lane = world.access(p.value);
+        if (lane == null || !travelDistance(r.cell, lane).isFinite) continue;
+        reachable = true;
+        if (market && !staffed(p.key)) {
+          needsVendor = true;
+          break;
+        }
+      }
       r.leisureIssue = venues.isEmpty
           ? Reason.noLeisure
-          : reachable
+          : !reachable
+          ? Reason.socialCut
+          : needsVendor
           ? Reason.marketUnstaffed
-          : Reason.socialCut;
+          : Reason.none;
       return false;
     }
     int preference(String id) {
       final place = kind(id);
-      if (r.peopleKind == PeopleKind.rootkin && kind(id) == Place.green) {
+      if (place?.servesPortions == true) return -1;
+      if (r.peopleKind == PeopleKind.rootkin && place == Place.green) {
         return 0;
       }
-      if (climate.covered(clock) && kind(id) == Place.inn) return 0;
+      if (climate.covered(clock) && place == Place.inn) return 0;
       if (visits.values.any(
         (v) => v.role.hosts && !v.leaving && v.venue == id,
       )) {
-        return -1;
+        return -2;
       }
       if (r.peopleKind.preferredVenue != null &&
           r.peopleKind.preferredVenue == place) {
@@ -1077,14 +1112,14 @@ class Colony extends Residents {
           !climate.covered(clock)) {
         return 0;
       }
-      if (kind(id) == Place.market &&
+      if (place == Place.market &&
           (marketDay ||
               regionalFair ||
               r.tradeDay != day &&
                   ResidentIdentity.hash(r.homeId, 379) % 2 == 0)) {
         return 1;
       }
-      return kind(id) == Place.market && r.tradeDay == day ? 3 : 2;
+      return place == Place.market && r.tradeDay == day ? 3 : 2;
     }
 
     candidates.sort((a, b) {
@@ -1181,22 +1216,22 @@ class Colony extends Residents {
         _seekSocial(r, shopping: true)) {
       return;
     }
-    if (workPeriod &&
-        r.workId == null &&
-        places(Place.market).isNotEmpty &&
-        clock - r.lastSocial > climate.socialRepeat(clock) &&
-        _seekSocial(r)) {
-      return;
-    }
-    if ((phase == 'Evening' || r.lastWork >= r.bornAt) &&
-        clock - r.lastSocial > climate.socialRepeat(clock)) {
-      if (_seekSocial(r)) return;
+    final idle = workPeriod && r.workId == null;
+    if (clock - r.lastSocial > climate.socialRepeat(clock)) {
+      if (phase == 'Evening' ||
+          r.lastWork >= r.bornAt ||
+          idle && places(Place.market).isNotEmpty) {
+        if (_seekSocial(r)) return;
+      } else if (idle &&
+          r.lastSocial >= r.bornAt &&
+          world.serviceVenues.isNotEmpty &&
+          _seekSocial(r, serviceOnly: true)) {
+        // the first park visit can finish before a cook prepares the first meal.
+        return;
+      }
     }
     // a fruitless work search also identifies a useful leisure opportunity.
-    if (workPeriod &&
-        r.workId == null &&
-        r.lastSocial < r.bornAt &&
-        _seekSocial(r)) {
+    if (idle && r.lastSocial < r.bornAt && _seekSocial(r)) {
       return;
     }
     r.activity = Activity.home;
@@ -1634,7 +1669,9 @@ class Colony extends Residents {
           r.activity = Activity.socialWaiting;
           r.timer = 4;
           r.socialProgress = 0;
-          r.leisureIssue = Reason.marketUnstaffed;
+          r.leisureIssue = kind(r.destination) == Place.market
+              ? Reason.marketUnstaffed
+              : Reason.none;
           _countsDirty = true;
           continue;
         }
