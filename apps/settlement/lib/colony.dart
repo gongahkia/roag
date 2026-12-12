@@ -1505,10 +1505,9 @@ class Colony extends Residents {
     _incidentOpportunity();
     _countsDirty = true;
     _earn(dt * Rules.grantPerDay / Rules.day, grant: true);
-    final workingBefore = <String>{}, socialBefore = <String>{};
+    // work and visits count only full ticks after arrival.
     for (final r in people.values) {
-      if (r.activity == Activity.working) workingBefore.add(r.homeId);
-      if (r.activity == Activity.socialising) socialBefore.add(r.homeId);
+      r.activityAtTickStart = r.activity;
     }
     super.update(dt);
     _countsDirty = true;
@@ -1526,20 +1525,21 @@ class Colony extends Residents {
         continue;
       }
       if (r.activity == Activity.working) {
-        if (!workSourceAvailable(r.workId) ||
+        final job = kind(r.workId);
+        if (job == null ||
+            !workSourceAvailable(r.workId) ||
             !connected(r) ||
             placeAccess(r.workId) != r.cell ||
-            workers(r.workId!) > (kind(r.workId)?.workCapacity ?? 0)) {
+            workers(r.workId!) > job.workCapacity) {
           r.workIssue = Reason.workCut;
           goHome(r);
           continue;
         }
-        if (!workingBefore.contains(r.homeId)) continue;
-        final duration = kind(r.workId)!.workDuration;
+        if (r.activityAtTickStart != Activity.working) continue;
+        final duration = job.workDuration;
         final bonus = workMultiplier(r.workId);
         final family =
-            householdOutput(r.homeId, workplace: kind(r.workId)) *
-            districtOutput(r);
+            householdOutput(r.homeId, workplace: job) * districtOutput(r);
         final factor =
             bonus *
             (status(r.workId)?.output ?? 1) *
@@ -1547,8 +1547,7 @@ class Colony extends Residents {
                 (worksiteBonus?.call(r.workId) ?? 0)) *
             societyOutput *
             family;
-        final budget =
-            industryBudget?.call(r.workId!, kind(r.workId)!) ?? double.infinity;
+        final budget = industryBudget?.call(r.workId!, job) ?? double.infinity;
         final productive = math.min(
           math.min(dt, duration - r.workProgress),
           family == 0
@@ -1568,7 +1567,7 @@ class Colony extends Residents {
         }
         r.earned += _earn(
           productive *
-              kind(r.workId)!.income *
+              job.income *
               bonus *
               (status(r.workId)?.output ?? 1) *
               ((productionBonus?.call(kind(r.workId)!) ?? 1) +
@@ -1580,7 +1579,7 @@ class Colony extends Residents {
         if (productive > 0) {
           onProductiveWork?.call(
             r.workId!,
-            kind(r.workId)!,
+            job,
             productive *
                 bonus *
                 (status(r.workId)?.output ?? 1) *
@@ -1590,7 +1589,7 @@ class Colony extends Residents {
                 family,
           );
         }
-        if (kind(r.workId)!.protective && productive > 0) {
+        if (job.protective && productive > 0) {
           r.dutyAt = clock;
           r.dutyBuilding = r.workId;
         }
@@ -1603,7 +1602,7 @@ class Colony extends Residents {
           if (onTownNews != null && r.lastWork < clock - timeOfDay) {
             onTownNews!(
               clock,
-              '${r.name} finished a shift at the ${kind(r.workId)!.label}.',
+              '${r.name} finished a shift at the ${job.label}.',
             );
           }
           r.lastWork = clock;
@@ -1639,7 +1638,7 @@ class Colony extends Residents {
           _countsDirty = true;
           continue;
         }
-        if (!socialBefore.contains(r.homeId)) continue;
+        if (r.activityAtTickStart != Activity.socialising) continue;
         _attendGuest(r, dt);
         r.socialProgress += dt;
         if (r.socialProgress >= Rules.socialDuration) {

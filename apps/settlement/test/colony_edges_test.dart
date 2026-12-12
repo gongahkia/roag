@@ -13,7 +13,7 @@ import 'package:roag_settlement/rules.dart';
 import 'colony_test.dart' as f;
 
 void main() {
-  test('arrival itself pays no work or social reward', () {
+  test('arrival at work earns no time or pay', () {
     final c = f.village();
     var witnessed = false;
     for (var i = 0; i < 400 && !witnessed; i++) {
@@ -31,6 +31,25 @@ void main() {
       }
     }
     expect(witnessed, isTrue);
+  });
+  test('a Park visit starts on the first full tick even after a reload', () {
+    final c = f.village(garden: false);
+    for (var i = 0; i < 500; i++) {
+      c.update(.05);
+      final guest = c.people.values
+          .where((r) => r.activity == Activity.socialising)
+          .firstOrNull;
+      if (guest == null) continue;
+      expect(c.kind(guest.destination), Place.green);
+      expect(guest.socialProgress, 0);
+      final copy = Colony.decode(c.encode());
+      for (final town in [c, copy]) {
+        town.update(.05);
+        expect(town.people[guest.homeId]!.socialProgress, closeTo(.05, 1e-9));
+      }
+      return;
+    }
+    fail('Nobody reached the Park.');
   });
   test('green seats describe real visits and a full-green complaint is physically waiting', () {
     final c = f.village(garden: false);

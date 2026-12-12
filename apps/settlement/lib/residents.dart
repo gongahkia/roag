@@ -97,6 +97,8 @@ class Resident {
   Cell cell;
   double x, y;
   Activity activity;
+  // captured before travel on each tick and omitted from checkpoints.
+  Activity activityAtTickStart = Activity.pending;
   final List<Cell> route = [];
   double timer = 0, flash = 0, age = 0;
   int trips = 0;
