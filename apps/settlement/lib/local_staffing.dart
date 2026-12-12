@@ -1,15 +1,25 @@
 part of 'colony.dart';
 
 extension LocalStaffing on Colony {
-  bool _localWorker(Resident r) =>
-      r.visible &&
-      r.arrived &&
-      r.safetyRole == null &&
-      !r.sheltered &&
-      !identical(construction.worker, r) &&
-      workforce.agreement?.includes(r) != true &&
-      connected(r) &&
-      homeUsable(r);
+  bool _localWorker(Resident r, Cell? entrance) {
+    if (entrance == null ||
+        !r.visible ||
+        !r.arrived ||
+        r.safetyRole != null ||
+        r.sheltered ||
+        identical(construction.worker, r) ||
+        workforce.agreement?.includes(r) == true ||
+        !homeUsable(r)) {
+      return false;
+    }
+    final home = world.cottages[r.homeId];
+    final lane = home == null ? null : world.access(home);
+    if (lane == null) return false;
+    // separate villages can each have active roads without a link between them.
+    if (world.villageRoots.isEmpty) return true;
+    return travelDistance(lane, entrance).isFinite &&
+        (lane == r.cell || travelDistance(r.cell, entrance).isFinite);
+  }
 
   // a second name on the roster may be away, displaced or on a building site.
   bool get hasSpareStaff {
@@ -19,8 +29,7 @@ extension LocalStaffing on Colony {
       if (id != null &&
           jobs(id) > 1 &&
           kind(id)?.protective == false &&
-          _localWorker(person) &&
-          placeAccess(id) != null &&
+          _localWorker(person, placeAccess(id)) &&
           workSourceAvailable(id) &&
           !seen.add(id)) {
         return true;
@@ -57,18 +66,19 @@ extension LocalStaffing on Colony {
         job.workCapacity < 2 ||
         job.protective ||
         jobs(source) < 2 ||
-        _jobs.length >= world.workplaces.length ||
-        !_localWorker(r) ||
-        placeAccess(source) == null ||
-        !workSourceAvailable(source)) {
+        _jobs.length >= world.workplaces.length) {
       return null;
     }
+    final entrance = placeAccess(source);
+    if (!_localWorker(r, entrance) || !workSourceAvailable(source)) return null;
 
     var covered = false;
     for (final other in people.values) {
       if (other == r) continue;
-      if (other.workId == null && _localWorker(other)) return null;
-      if (other.workId == source && _localWorker(other)) covered = true;
+      if (other.workId == null && _localWorker(other, entrance)) return null;
+      if (other.workId == source && _localWorker(other, entrance)) {
+        covered = true;
+      }
     }
     if (!covered) return null;
 

@@ -1,11 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roag_settlement/colony.dart';
+import 'package:roag_settlement/land_expansion.dart';
 import 'package:roag_settlement/model.dart';
 import 'package:roag_settlement/region.dart';
 import 'package:roag_settlement/residents.dart';
 import 'package:roag_settlement/world_creation.dart';
 
 import 'colony_test.dart' show advance, ordinaryClimate, paint, village;
+import 'local_village_test.dart' show advanceRegion;
 import 'settlement_continuity_test.dart' show plan;
 
 SettlementRegion busyHamlet() {
@@ -176,6 +178,55 @@ void main() {
     expect(current.map((p) => p.workId), everyElement(farm));
     expect(c.jobs(c.places(Place.market).single.key), 1);
   });
+
+  test(
+    'an idle resident in a separate village does not block a local shift',
+    () {
+      final r = WorldDraft(
+        '202',
+        EnvironmentPreset.plains,
+        PlayMode.creative,
+      ).createRegion();
+      final c = ordinaryClimate(r.active.colony);
+      paint(c, Tool.cottage, const Cell(2, 14), const Cell(3, 14));
+      paint(c, Tool.garden, const Cell(2, 16));
+      advanceRegion(r, 22);
+      final farm = c.workplaces.single.key;
+      expect(c.jobs(farm), 2);
+
+      expect(r.unlockParcel(EnvironmentPreset.plains), isTrue);
+      final village = r.frontier
+          .singleWhere((v) => v.localVillage != null)
+          .localVillage!;
+      final workshop = c
+          .places(Place.workshop)
+          .firstWhere((p) => village.contains(p.value));
+      paint(c, Tool.remove, workshop.value);
+      advanceRegion(r, 24);
+      expect(
+        village.homes.any(
+          (id) => c.people[id]!.workId == null && c.people[id]!.arrived,
+        ),
+        isTrue,
+      );
+      expect(c.world.pathRoute(village.root, c.world.arrival), isNull);
+      expect(c.jobs(farm), 2);
+
+      const site = Cell(5, 16);
+      paint(c, Tool.market, site);
+      final market = c.world.at(site).placeId!;
+      final copy = SettlementRegion.decode(r.encode(compactTerrain: true));
+      advanceRegion(copy, 180);
+      final town = copy.active.colony;
+      expect(town.jobs(market), 1);
+      expect(town.jobs(farm), 1);
+      expect(
+        village.homes.every((id) => town.people[id]!.workId != market),
+        isTrue,
+      );
+      expect(town.session.condition(market).productive, greaterThan(0));
+    },
+  );
 
   Colony pair([Tool workplace = Tool.garden]) {
     final c = ordinaryClimate(Colony(LandscapeSession(Landscape.create())));
