@@ -36,6 +36,9 @@ class BuildArt {
     'yard-chicken',
   ];
   static const workSprites = [
+    'mountain-survey-camp',
+    'mountain-trail-marker',
+    'mountain-retaining-wall',
     'windmill-a',
     'windmill-b',
     'stall-pottery',
