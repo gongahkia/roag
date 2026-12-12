@@ -58,9 +58,7 @@ void main() {
 
   test('a connected charter uses the survey price and leads to Town goals', () {
     final r = busyHamlet(), c = r.active.colony;
-    final offer = OpeningGuide.of(r).transfer!;
-    expect(c.transferWorker(offer), isTrue);
-    expect(OpeningGuide.of(r).transfer, isNull);
+    expect(OpeningGuide.of(r).title, 'A Market shift is coming');
     expect(OpeningGuide.of(r).choice.tool, isNull);
     until(r, () => r.active.stage == DevelopmentStage.village);
     expect(r.issueLandOffer(), isTrue);
@@ -88,47 +86,65 @@ void main() {
     expect(loaded.active.townRequirements, everyElement(isTrue));
   });
 
-  test('a closed Market needs a connection before it can take a transfer', () {
+  test('a closed Market needs a connection before anyone can work', () {
     final r = busyHamlet(), c = r.active.colony;
     paint(c, Tool.remove, const Cell(5, 15));
     final guide = OpeningGuide.of(r);
     expect(guide.choice.tool, Tool.path);
-    expect(guide.transfer, isNull);
   });
 
-  testWidgets('the compact checklist offers a named transfer or another home', (
-    tester,
-  ) async {
-    final r = busyHamlet(), before = r.encode();
-    final offer = OpeningGuide.of(r).transfer!;
-    tester.view.physicalSize = const Size(820, 540);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    GuideChoice? chosen;
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Builder(
-          builder: (context) => TextButton(
-            onPressed: () async {
-              chosen = await showDialog<GuideChoice>(
-                context: context,
-                builder: (_) => OpeningGuideDialog(r),
-              );
-            },
-            child: const Text('Checklist'),
+  testWidgets(
+    'the compact checklist explains autonomous shifts without orders',
+    (tester) async {
+      final r = busyHamlet(), before = r.encode();
+      tester.view.physicalSize = const Size(820, 540);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      GuideChoice? chosen;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) => TextButton(
+              onPressed: () async {
+                chosen = await showDialog<GuideChoice>(
+                  context: context,
+                  builder: (_) => OpeningGuideDialog(r),
+                );
+              },
+              child: const Text('Checklist'),
+            ),
           ),
         ),
-      ),
-    );
-    await tester.tap(find.text('Checklist'));
-    await tester.pumpAndSettle();
-    expect(find.text('Choose Cottage'), findsOneWidget);
-    await tester.tap(
-      find.text('Move ${r.active.colony.people[offer.homeId]!.name} from Farm'),
-    );
-    await tester.pumpAndSettle();
-    expect(chosen?.transfer, offer);
-    expect(r.encode(), before);
+      );
+      await tester.tap(find.text('Checklist'));
+      await tester.pumpAndSettle();
+      expect(find.text('A Market shift is coming'), findsOneWidget);
+      expect(find.textContaining('One worker stays'), findsOneWidget);
+      expect(find.textContaining('Move '), findsNothing);
+      expect(find.text('Choose Cottage'), findsNothing);
+      await tester.tap(find.text('Back to settlement'));
+      await tester.pumpAndSettle();
+      expect(chosen, isNull);
+      expect(r.encode(), before);
+    },
+  );
+
+  test('when every workplace has one person a Cottage opens the Market', () {
+    final r = const WorldDraft(
+      '202',
+      EnvironmentPreset.plains,
+    ).createRegion(paidTechnology: true)..setSpeed(1);
+    final c = r.active.colony;
+    paint(c, Tool.cottage, const Cell(2, 14), const Cell(5, 14));
+    paint(c, Tool.workshop, const Cell(2, 16), const Cell(5, 16));
+    until(r, () => c.people.values.every((p) => p.workId != null));
+    paint(c, Tool.market, const Cell(6, 16));
+    expect(OpeningGuide.of(r).choice.tool, Tool.cottage);
+    expect(plan(c, Tool.cottage, const Cell(6, 14)), isTrue);
+    expect(OpeningGuide.of(r).title, 'Cottage planned');
+    until(r, () => r.active.stage == DevelopmentStage.village);
+    expect(c.places(Place.workshop).map((e) => c.jobs(e.key)), everyElement(1));
+    expect(c.jobs(c.places(Place.market).single.key), 1);
   });
 }

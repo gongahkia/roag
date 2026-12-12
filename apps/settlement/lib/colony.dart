@@ -1167,16 +1167,11 @@ class Colony extends Residents {
         _seekSocial(r)) {
       return;
     }
-    if (workPeriod &&
-        (clock - r.lastWork >
-                (kind(r.workId) == Place.market ? 6 : Rules.workRetryAfter) ||
-            clock - r.lastSocial < climate.socialRepeat(clock))) {
-      if (_assign(r)) {
-        r.destination = r.workId;
-        if (go(r, placeAccess(r.workId)!, Activity.workTravel)) {
-          if (r.activity == Activity.workTravel) r.say(Reason.offWork);
-          return;
-        }
+    if (workPeriod && _startShift(r)) {
+      r.destination = r.workId;
+      if (go(r, placeAccess(r.workId)!, Activity.workTravel)) {
+        if (r.activity == Activity.workTravel) r.say(Reason.offWork);
+        return;
       }
     }
     if ((r.tradeDay != day ||

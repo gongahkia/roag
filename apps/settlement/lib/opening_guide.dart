@@ -6,10 +6,8 @@ import 'rules.dart';
 class GuideChoice {
   final Tool? tool;
   final String? action;
-  final JobTransfer? transfer;
-  const GuideChoice.build(this.tool) : action = null, transfer = null;
-  const GuideChoice.action(this.action) : tool = null, transfer = null;
-  const GuideChoice.move(this.transfer) : tool = null, action = null;
+  const GuideChoice.build(this.tool) : action = null;
+  const GuideChoice.action(this.action) : tool = null;
 }
 
 // guidance describes existing state; it never grants money or changes simulation.
@@ -17,14 +15,7 @@ class OpeningGuide {
   final String title, message;
   final GuideChoice choice;
   final List<({String label, bool met})> requirements;
-  final JobTransfer? transfer;
-  const OpeningGuide(
-    this.title,
-    this.message,
-    this.choice,
-    this.requirements, {
-    this.transfer,
-  });
+  const OpeningGuide(this.title, this.message, this.choice, this.requirements);
 
   factory OpeningGuide.of(SettlementRegion r) {
     final town = r.active, c = town.colony, w = c.world;
@@ -223,7 +214,7 @@ class OpeningGuide {
         return build(
           farm,
           'Give residents paid work',
-          'Build a ${farm.label} beside the path. Leave one resident free for the Market.',
+          'Build a ${farm.label} beside the path. Residents find work on their own.',
         );
       }
       return build(
@@ -243,15 +234,16 @@ class OpeningGuide {
         );
       }
       if (queuedHomes.isNotEmpty) return waiting(queuedHomes.first);
-      final offer = c.transferTo(connected.first.key);
-      return OpeningGuide(
-        'Find a Market keeper',
-        offer == null
-            ? 'Everyone has a job. Add a connected home or check again when a worker can change shifts.'
-            : 'Everyone has a job. Move a worker to the Market and leave one at the ${c.kind(offer.from)!.label}, or build a new home to keep both shifts full.',
-        const GuideChoice.build(Tool.cottage),
-        needs,
-        transfer: offer,
+      if (c.hasSpareStaff) {
+        return guide(
+          'A Market shift is coming',
+          'A neighbour can finish their shift and walk to the Market. One worker stays at the old workplace. At night, wait for morning.',
+        );
+      }
+      return build(
+        Tool.cottage,
+        'Welcome a Market keeper',
+        'No one can leave their post right now. Build a connected Cottage for another worker, or wait for a crew to return.',
       );
     }
     return guide(

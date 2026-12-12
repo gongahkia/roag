@@ -1156,9 +1156,7 @@ class _LandscapePageState extends State<LandscapePage> {
           builder: (_) => OpeningGuideDialog(region),
         );
         if (!mounted) return;
-        if (choice?.transfer case final transfer?) {
-          moveWorker(transfer);
-        } else if (choice?.tool != null) {
+        if (choice?.tool != null) {
           select(choice!.tool!);
         } else if (choice?.action == 'resume') {
           setSpeed(2);
@@ -1932,28 +1930,12 @@ class _LandscapePageState extends State<LandscapePage> {
     if (target != null) cameraAction(() => game.locate(target));
   }
 
-  void moveWorker(JobTransfer transfer) {
-    if (!colony.transferWorker(transfer)) {
-      tell('The shift changed. Check staffing again.');
-      return;
-    }
-    if (save()) {
-      tell(
-        '${colony.people[transfer.homeId]!.name} will work at the ${colony.kind(transfer.to)!.label}.',
-      );
-    }
-    focus.requestFocus();
-  }
-
   Widget inspectionPanel() {
     final person = colony.actor(game.inspectedResident);
     final cell = game.inspectedCell;
     final lot = person == null && cell != null && colony.world.contains(cell)
         ? colony.world.at(cell)
         : null;
-    final transfer = lot?.placeId == null
-        ? null
-        : colony.transferTo(lot!.placeId!);
     final contents = <(String, String)>[
       ...?BuildArt.contents[lot?.place],
       if (lot?.placeId != null && lot?.placeId == region.active.landmark)
@@ -2024,11 +2006,6 @@ class _LandscapePageState extends State<LandscapePage> {
               Wrap(
                 spacing: 6,
                 children: [
-                  if (transfer != null)
-                    FilledButton(
-                      onPressed: () => moveWorker(transfer),
-                      child: Text(transferLabel(colony, transfer)),
-                    ),
                   if (person == null &&
                       game.inspectedCell != null &&
                       InteriorTarget.forBuilding(colony, game.inspectedCell!) !=

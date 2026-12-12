@@ -5,7 +5,7 @@ import 'package:roag_settlement/region.dart';
 import 'package:roag_settlement/residents.dart';
 import 'package:roag_settlement/world_creation.dart';
 
-import 'colony_test.dart' show paint;
+import 'colony_test.dart' show advance, ordinaryClimate, paint, village;
 import 'settlement_continuity_test.dart' show plan;
 
 SettlementRegion busyHamlet() {
@@ -44,88 +44,213 @@ void until(SettlementRegion region, bool Function() done) {
 }
 
 void main() {
+  test('placing a Market opens it without moving a named worker or paying for the walk', () {
+    final r = busyHamlet(), c = r.active.colony;
+    final market = c.places(Place.market).single.key;
+    expect(c.jobs(market), 0);
+    final old = {for (final p in c.people.values) p.homeId: p.workId!};
+    final checkpoint = r.encode();
+    final loaded = SettlementRegion.decode(checkpoint);
+    expect(loaded.encode(), checkpoint);
+    for (var i = 0; i < 1800 && c.jobs(market) == 0; i++) {
+      final before = {
+        for (final p in c.people.values)
+          p.homeId: (p.cell, p.earned, p.workProgress, p.workedSeconds),
+      };
+      r.update(.05);
+      loaded.update(.05);
+      for (final p in c.people.values.where((p) => p.workId == market)) {
+        expect((
+          p.cell,
+          p.earned,
+          p.workProgress,
+          p.workedSeconds,
+        ), before[p.homeId]);
+        expect(p.workProgress, 0, reason: 'finish the old shift first');
+        expect(c.jobs(old[p.homeId]!), 1);
+      }
+    }
+    expect(c.jobs(market), 1);
+    final person = c.people.values.singleWhere((p) => p.workId == market);
+    expect(person.activity, Activity.workTravel);
+    expect(c.workers(market), 0);
+    expect(c.staffed(market), isFalse);
+    expect(r.active.stage, DevelopmentStage.hamlet);
+    expect(loaded.active.colony.people[person.homeId]!.workId, market);
+    final saved = r.encode(compactTerrain: true);
+    final copy = SettlementRegion.decode(saved);
+    final after = copy.active.colony;
+    final vendor = after.people[person.homeId]!;
+    expect(vendor.workId, market);
+    expect(vendor.activity, Activity.workTravel);
+    until(copy, () => vendor.activity == Activity.working);
+    expect(vendor.cell, after.placeAccess(market));
+    expect(vendor.earned, person.earned);
+    expect(after.staffed(market), isTrue);
+    until(copy, () => copy.active.stage == DevelopmentStage.village);
+    expect(copy.pendingDiscovery, isNotNull);
+    expect(copy.issueLandOffer(), isTrue);
+    expect(copy.hasLandOffer, isTrue);
+    final paid = vendor.earned;
+    until(copy, () => vendor.earned > paid);
+    expect(after.jobs(market), 1);
+    for (final farm in after.places(Place.garden)) {
+      expect(after.jobs(farm.key), greaterThanOrEqualTo(1));
+    }
+  });
+
   test(
-    'a spare farm worker can take the first Market job without a free shift',
+    'restoring a broken connection lets the Market open without another order',
     () {
       final r = busyHamlet(), c = r.active.colony;
       final market = c.places(Place.market).single.key;
-      expect(c.jobs(market), 0);
-      final before = r.encode();
-      final offer = c.transferTo(market)!;
-      expect(r.encode(), before);
-      final resident = c.people[offer.homeId]!;
-      final cell = resident.cell, paid = c.workEarned, earned = resident.earned;
-      expect(c.transferWorker(offer), isTrue);
-      expect(resident.cell, cell);
-      expect(c.jobs(offer.from), 1);
-      expect(c.jobs(market), 1);
-      expect(c.workers(market), 0);
-      expect(c.workEarned, paid);
-      expect(resident.earned, earned);
-      expect(c.transferTo(market), isNull);
-      expect(c.transferWorker(offer), isFalse);
-      expect(r.active.stage, DevelopmentStage.hamlet);
-      until(r, () => resident.activity == Activity.workTravel);
-      final saved = r.encode(compactTerrain: true);
-      final copy = SettlementRegion.decode(saved);
-      expect(copy.active.colony.people[offer.homeId]!.workId, market);
-      until(copy, () => copy.active.stage == DevelopmentStage.village);
-      final vendor = copy.active.colony.people[offer.homeId]!;
-      expect(vendor.cell, copy.active.colony.placeAccess(market));
-      expect(copy.active.colony.staffed(market), isTrue);
-      expect(copy.pendingDiscovery, isNotNull);
-      expect(copy.issueLandOffer(), isTrue);
-      expect(copy.hasLandOffer, isTrue);
-    },
-  );
-  test(
-    'a severed road invalidates the offer without changing the old assignment',
-    () {
-      final r = busyHamlet(), c = r.active.colony;
-      final market = c.places(Place.market).single.key;
-      final offer = c.transferTo(market)!;
       paint(c, Tool.remove, const Cell(5, 15));
-      final broken = r.encode();
-      expect(c.transferTo(market), isNull);
-      expect(c.transferWorker(offer), isFalse);
-      expect(r.encode(), broken);
-      expect(SettlementRegion.decode(broken).encode(), broken);
-      paint(c, Tool.path, const Cell(5, 15));
-      until(r, () => c.transferTo(market) != null);
-      expect(c.transferWorker(c.transferTo(market)!), isTrue);
-      until(r, () => r.active.stage == DevelopmentStage.village);
-    },
-  );
-  test(
-    'the last local worker, emergency crews and builders keep their jobs',
-    () {
-      final r = busyHamlet(), c = r.active.colony;
-      final market = c.places(Place.market).single.key;
-      final offer = c.transferTo(market)!;
-      final worker = c.people[offer.homeId]!;
-      final other = c.people.values.singleWhere(
-        (p) => p.workId == offer.from && p != worker,
-      );
-      other.safetyRole = 'evacuating';
-      expect(c.transferWorker(offer), isFalse);
-      other.safetyRole = null;
-      worker.safetyRole = 'evacuating';
-      expect(c.transferWorker(offer), isFalse);
-      worker.safetyRole = null;
-      expect(plan(c, Tool.green, const Cell(4, 16)), isTrue);
-      until(r, () => c.construction.worker != null);
-      final builder = c.construction.worker!;
-      expect(
-        c.transferWorker((
-          homeId: builder.homeId,
-          from: builder.workId!,
-          to: market,
-        )),
-        isFalse,
-      );
-      expect(c.transferTo(market)?.homeId, isNot(builder.homeId));
+      for (var i = 0; i < 1000; i++) {
+        r.update(.05);
+      }
       expect(c.jobs(market), 0);
-      expect(SettlementRegion.decode(r.encode()).encode(), r.encode());
+      expect(
+        c.people.values.map((p) => c.kind(p.workId)),
+        everyElement(Place.garden),
+      );
+      final copy = SettlementRegion.decode(r.encode());
+      paint(copy.active.colony, Tool.path, const Cell(5, 15));
+      until(copy, () => copy.active.stage == DevelopmentStage.village);
     },
   );
+
+  test(
+    'a new Workshop gets a spare hand while sole workers keep their jobs',
+    () {
+      final c = village(green: false);
+      paint(c, Tool.garden, const Cell(9, 14));
+      advance(c, 23);
+      final farms = c.places(Place.garden).map((p) => p.key).toList();
+      expect(farms.map(c.jobs), everyElement(2));
+      paint(c, Tool.workshop, const Cell(10, 14), const Cell(12, 14));
+      advance(c, 58);
+      expect(farms.map(c.jobs), everyElement(1));
+      final workshops = c.places(Place.workshop).map((p) => p.key).toList();
+      expect(workshops.map(c.jobs).toList()..sort(), [0, 1, 1]);
+      final settled = {for (final p in c.people.values) p.homeId: p.workId};
+      advance(c, 185);
+      expect({for (final p in c.people.values) p.homeId: p.workId}, settled);
+      paint(c, Tool.cottage, const Cell(6, 14));
+      advance(c, 190);
+      expect(workshops.map(c.jobs), everyElement(1));
+    },
+  );
+
+  test('an unemployed neighbour gets first chance at the next vacancy', () {
+    final c = village(green: false);
+    advance(c, 22);
+    final farm = c.places(Place.garden).single.key;
+    final current = c.people.values.where((p) => p.workId == farm).toList();
+    expect(current, hasLength(2));
+    paint(c, Tool.market, const Cell(11, 14));
+    advance(c, 40);
+    expect(current.map((p) => p.workId), everyElement(farm));
+    expect(c.jobs(c.places(Place.market).single.key), 1);
+  });
+
+  Colony pair([Tool workplace = Tool.garden]) {
+    final c = ordinaryClimate(Colony(LandscapeSession(Landscape.create())));
+    paint(c, Tool.cottage, const Cell(2, 14), const Cell(3, 14));
+    paint(c, workplace, const Cell(2, 16));
+    advance(c, 22);
+    expect(c.jobs(c.workplaces.single.key), 2);
+    return c;
+  }
+
+  test('a vacancy cannot interrupt an active shift or take its pay', () {
+    final c = ordinaryClimate(Colony(LandscapeSession(Landscape.create())));
+    paint(c, Tool.cottage, const Cell(2, 14), const Cell(3, 14));
+    paint(c, Tool.garden, const Cell(2, 16));
+    advance(c, 7);
+    final farm = c.places(Place.garden).single.key;
+    expect(c.workers(farm), 2);
+    paint(c, Tool.market, const Cell(5, 16));
+    final market = c.places(Place.market).single.key;
+    final earned = c.workEarned;
+    advance(c, 5);
+    expect(c.workEarned, greaterThan(earned));
+    expect(c.workers(farm), 2);
+    expect(c.jobs(market), 0);
+    advance(c, 10);
+    final vendor = c.people.values.singleWhere((p) => p.workId == market);
+    expect(vendor.lastWork, greaterThan(12));
+    expect(c.jobs(farm), 1);
+    expect(c.workers(market), 1);
+  });
+
+  test('the first Market takes precedence over a nearer second workplace', () {
+    final c = pair();
+    paint(c, Tool.workshop, const Cell(3, 16));
+    paint(c, Tool.market, const Cell(6, 16));
+    advance(c, 5);
+    expect(c.jobs(c.places(Place.market).single.key), 1);
+    expect(c.jobs(c.places(Place.workshop).single.key), 0);
+    expect(c.jobs(c.places(Place.garden).single.key), 1);
+  });
+
+  test('a building site, emergency or severed home leaves no spare hand', () {
+    final c = pair();
+    expect(c.hasSpareStaff, isTrue);
+    final person = c.people.values.first;
+    person.safetyRole = 'evacuating';
+    expect(c.hasSpareStaff, isFalse);
+    person.safetyRole = null;
+    paint(c, Tool.remove, const Cell(3, 15));
+    expect(c.hasSpareStaff, isFalse);
+    paint(c, Tool.path, const Cell(3, 15));
+    expect(c.hasSpareStaff, isTrue);
+    expect(plan(c, Tool.green, const Cell(5, 16)), isTrue);
+    advance(c, .5);
+    expect(c.construction.worker, isNotNull);
+    expect(c.hasSpareStaff, isFalse);
+    paint(c, Tool.market, const Cell(4, 16));
+    advance(c, .5);
+    expect(c.jobs(c.places(Place.market).single.key), 0);
+    expect(c.construction.cancelAt(const Cell(5, 16)), isTrue);
+    advance(c, 8);
+    expect(c.jobs(c.places(Place.market).single.key), 1);
+  });
+
+  test('a borrowed crew returns before anyone takes a local vacancy', () {
+    final c = pair();
+    expect(c.workforce.accept(WorkforceAssignment.roadCrew, 'site-01'), isTrue);
+    paint(c, Tool.market, const Cell(4, 16));
+    advance(c, 15);
+    expect(c.workforce.present, 2);
+    expect(c.hasSpareStaff, isFalse);
+    final market = c.places(Place.market).single.key;
+    expect(c.jobs(market), 0);
+    advance(c, 70);
+    expect(c.workforce.agreement, isNull);
+    expect(c.jobs(market), 1);
+    expect(c.jobs(c.places(Place.garden).single.key), 1);
+  });
+
+  test('a second firefighter keeps watch even with an empty Market', () {
+    final c = pair(Tool.firehouse);
+    paint(c, Tool.market, const Cell(4, 16));
+    advance(c, 185);
+    expect(c.hasSpareStaff, isFalse);
+    expect(c.jobs(c.places(Place.firehouse).single.key), 2);
+    expect(c.jobs(c.places(Place.market).single.key), 0);
+  });
+
+  test('a kitchen cannot recruit from a working Farm until supplied', () {
+    final c = pair();
+    var supplied = false;
+    c.industryAvailable = (_, _) => supplied;
+    paint(c, Tool.communityKitchen, const Cell(4, 16));
+    final kitchen = c.places(Place.communityKitchen).single.key;
+    advance(c, 9);
+    expect(c.jobs(kitchen), 0);
+    supplied = true;
+    advance(c, 8);
+    expect(c.workers(kitchen), 1);
+    expect(c.jobs(c.places(Place.garden).single.key), 1);
+  });
 }

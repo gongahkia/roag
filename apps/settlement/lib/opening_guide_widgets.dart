@@ -2,13 +2,9 @@ import 'package:material_ui/material_ui.dart' hide Text;
 
 import 'coin_text.dart' show Text;
 
-import 'colony.dart';
 import 'opening_guide.dart';
 import 'region.dart';
 import 'rules.dart';
-
-String transferLabel(Colony c, JobTransfer offer) =>
-    'Move ${c.people[offer.homeId]!.name} from ${c.kind(offer.from)!.label}';
 
 class OpeningGuidePanel extends StatelessWidget {
   final OpeningGuide guide;
@@ -73,15 +69,14 @@ class OpeningGuideDialog extends StatelessWidget {
                       '${row.met ? '✓ Met' : '○ Needed'} · ${row.label}',
                     ),
                   ),
-              if (choice.tool != null && guide.transfer == null) ...[
+              if (choice.tool != null) ...[
                 const SizedBox(height: 14),
                 const Text(
                   'Escape stops a stroke. Right-click a plan to cancel it and recover its cost.',
                 ),
               ],
               if (!region.freeBuild &&
-                  (choice.tool != null || choice.action == 'resume') &&
-                  guide.transfer == null) ...[
+                  (choice.tool != null || choice.action == 'resume')) ...[
                 const SizedBox(height: 10),
                 Text(
                   'The town receives ${Rules.coins(Rules.grantPerDay)} coins each day and productive work adds income.',
@@ -96,11 +91,6 @@ class OpeningGuideDialog extends StatelessWidget {
           onPressed: () => Navigator.pop(context),
           child: const Text('Back to settlement'),
         ),
-        if (guide.transfer case final transfer?)
-          FilledButton(
-            onPressed: () => Navigator.pop(context, GuideChoice.move(transfer)),
-            child: Text(transferLabel(region.active.colony, transfer)),
-          ),
         if (choice.action != 'guide')
           FilledButton(
             onPressed: () => Navigator.pop(context, choice),

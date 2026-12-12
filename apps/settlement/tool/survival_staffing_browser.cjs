@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
 
-async function play(browser, viewport, useChecklist) {
+async function play(browser, viewport, reloadPlan) {
   const page = await browser.newPage({viewport});
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -45,29 +45,31 @@ async function play(browser, viewport, useChecklist) {
       const residents = JSON.parse(settlementPlatform.load()).towns[0].colony.colony.residents;
       return residents.length === 4 && residents.every(r => r.workId?.startsWith('garden-'));
     }, null, {timeout: 60000, polling: 500});
+    if (reloadPlan) await click('1×');
     await page.keyboard.press('7');
     await stroke(264, 1);
-    await page.getByRole('group', {name: /Next · Find a Market keeper/}).waitFor();
-    await click('1×');
-    await page.keyboard.press('Escape');
-    if (useChecklist) {
-      await click('View settlement checklist');
-      await button('Choose Cottage').waitFor();
-    } else {
-      await stroke(264, 1);
-      await click('Tile details');
+    if (reloadPlan) {
+      await page.getByRole('group', {name: /Next · Market planned/}).waitFor();
+      await page.reload();
+      await ready();
+      await click('4×');
     }
-    await click(/^Move .+ from Farm$/);
+    // Placing the Market is the last order. The next interaction is the
+    // Village discovery, even if the player reloads while building.
+    const discovery = page.getByRole('heading', {name: 'Seasonal Discoveries'});
+    await discovery.waitFor({timeout: 60000});
     const assigned = await jobs();
     assert.equal(assigned.filter(id => id.startsWith('market-')).length, 1);
-    assert.equal(assigned.filter(id => id.startsWith('garden-')).length, 3);
+    const farms = assigned.filter(id => id.startsWith('garden-'));
+    assert.equal(farms.length, 3);
+    assert.equal(new Set(farms).size, 2);
     await page.reload();
     await ready();
-    await page.getByRole('heading', {name: 'Seasonal Discoveries'}).waitFor({timeout: 60000});
+    await discovery.waitFor({timeout: 60000});
     assert.deepEqual(await jobs(), assigned);
     assert.equal(await page.evaluate(() => JSON.parse(settlementPlatform.load()).towns[0].stage), 'village');
     assert.deepEqual(errors, []);
-    console.log(viewport.width, useChecklist ? 'Checklist' : 'Tile details', 'reached Village after reload');
+    console.log(viewport.width, reloadPlan ? 'Reloaded plan' : 'Live plan', 'reached Village with both Farms staffed');
   } finally {
     await page.close();
   }
