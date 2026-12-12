@@ -50,6 +50,7 @@ fixture_dir="$(mktemp -d)"
 (
   cd apps/settlement
   CONNECTED_LOAD_OUT="$fixture_dir" flutter test --no-pub tool/connected_load_fixtures.dart
+  flutter test --no-pub tool/connected_load_queue.dart
   CONNECTED_LOAD_OUT="$fixture_dir" CONNECTED_MODEL_OUT="$fixture_dir/native" \
     flutter test --no-pub tool/connected_load_model.dart
 )
@@ -60,5 +61,7 @@ SETTLEMENT_FOREGROUND=1 CONNECTED_CPU_PROFILE=1 CONNECTED_REQUIRE_PERSISTENCE=1 
 ```
 
 Run the same browser command against the old release directory to compare builds. Omit `CONNECTED_REQUIRE_PERSISTENCE` when measuring a release known to fail the saves. Pass `maximum` as the fourth argument to run only the larger case. Set `CONNECTED_SAMPLE_MS=30000` for a longer period at 4× or `CONNECTED_SAMPLE_2X=1` to measure the default 2× speed as well. On Linux, `CONNECTED_ACCELERATED=1` requests ANGLE Vulkan. Check `machine.json` to confirm which adapter Chromium used before comparing timings.
+
+For a new town and the largest fixture, pass `fresh,maximum` as the fourth argument and set `CONNECTED_SAMPLE_ALL=1`. This samples 4×, 2× and 1× before holding the camera at minimum zoom for six seconds at 4×. The empty town stops there. The separate queue probe times a 237-tile road plan, the preview after reloading and a minute of simulated construction. Discard the first queue sample for warm-up.
 
 The browser script starts its own server and uses an isolated profile. It imports through World files, samples at 4×, right-drags across a town boundary, zooms, builds a Park, scrolls and searches Townsfolk, scrolls the Almanac with undiscovered entries shown, navigates the tech tree, visits a settlement across the regional map, exports, and reloads. Phase JSON includes frame gaps, input delivery and an input-to-two-frame proxy, save timings, JS heap, and Linux host pressure. The input proxy includes two animation-frame callbacks and is distinct from Interaction to Next Paint. The Dart probe times a fixed 32 seconds of simulated time and writes a portable checkpoint for deterministic comparison.

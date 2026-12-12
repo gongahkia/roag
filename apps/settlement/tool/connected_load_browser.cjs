@@ -1,4 +1,6 @@
 // Run against an isolated release. This never opens the user's browser profile.
+// Include fresh in the selection for an empty town. CONNECTED_SAMPLE_ALL=1
+// adds steady 2× and 1× runs and a fixed maximum zoom-out at 4×.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -8,12 +10,13 @@ const {chromium} = require('playwright');
 
 const [release, fixtureDir, output, selection = 'connected,maximum'] = process.argv.slice(2);
 if (!release || !fixtureDir || !output) {
-  throw Error('Usage: node connected_load_browser.cjs RELEASE_DIR FIXTURE_DIR OUTPUT_DIR [connected,maximum]');
+  throw Error('Usage: node connected_load_browser.cjs RELEASE_DIR FIXTURE_DIR OUTPUT_DIR [fresh,connected,maximum]');
 }
 const fixturePath = path.resolve(fixtureDir);
 const outputPath = path.resolve(output);
 const fixtureInfo = JSON.parse(fs.readFileSync(path.join(fixturePath, 'connected-load.json')));
 const accelerated = process.env.CONNECTED_ACCELERATED === '1';
+const sampleAll = process.env.CONNECTED_SAMPLE_ALL === '1';
 fs.mkdirSync(outputPath, {recursive: true});
 const key = 'roag.settlement.landscape.v1';
 const now = () => performance.now();
@@ -147,7 +150,8 @@ function summarize(values) {
 }
 
 async function probe(browser, url, scenario) {
-  const info = fixtureInfo[scenario];
+  const fresh = scenario === 'fresh';
+  const info = fresh ? {towns:1} : fixtureInfo[scenario];
   assert.ok(info, scenario);
   const context = await browser.newContext({viewport:{width:1280,height:868},deviceScaleFactor:1});
   const page = await context.newPage(), errors = [], failures = [];
@@ -161,7 +165,7 @@ async function probe(browser, url, scenario) {
   let transferBytes=0;
   session.on('Network.loadingFinished', request => {transferBytes+=request.encodedDataLength;});
   const result = {scenario,info,phases:{},checks:{},errors,failures};
-  const initial = JSON.parse(fs.readFileSync(path.join(fixturePath, scenario+'.json')));
+  const initial = fresh ? null : JSON.parse(fs.readFileSync(path.join(fixturePath, scenario+'.json')));
   function worldChecks(save) {
     const colony=save.towns?.find(town=>town.site===info.active)?.colony;
     const [x,y]=info.build;
@@ -284,20 +288,24 @@ async function probe(browser, url, scenario) {
     await ready();
     result.coldStartMs=now()-start;
     result.initialTransferBytes=transferBytes;
-    let imported;
-    result.checks.importDisplayed=await phase('import',async()=>{
-      await click(button(/^Region/));
-      await click(button('World files'));
-      const uploading=page.waitForEvent('filechooser');
-      await click(button('Import'));
-      await (await uploading).setFiles(path.join(fixturePath,scenario+'.json'));
-      await click(button('Replace settlement'));
-      await page.waitForFunction(()=>connectedLoad.saves.some(s=>s.clock>=120 && s.end));
-      imported=await page.evaluate(()=>connectedLoad.saves.find(s=>s.clock>=120 && s.end));
-      await hud(info.names[info.active]).waitFor();
-    });
-    result.checks.importPersisted=imported?.written===true;
-    if (!imported) throw Error('The stress fixture never reached the live game');
+    if (fresh) {
+      await click(button(/^4×/));
+    } else {
+      let imported;
+      result.checks.importDisplayed=await phase('import',async()=>{
+        await click(button(/^Region/));
+        await click(button('World files'));
+        const uploading=page.waitForEvent('filechooser');
+        await click(button('Import'));
+        await (await uploading).setFiles(path.join(fixturePath,scenario+'.json'));
+        await click(button('Replace settlement'));
+        await page.waitForFunction(()=>connectedLoad.saves.some(s=>s.clock>=120 && s.end));
+        imported=await page.evaluate(()=>connectedLoad.saves.find(s=>s.clock>=120 && s.end));
+        await hud(info.names[info.active]).waitFor();
+      });
+      result.checks.importPersisted=imported?.written===true;
+      if (!imported) throw Error('The stress fixture never reached the live game');
+    }
     await sleep(1700);
     await phase('steady4x', async()=>sleep(Number(process.env.CONNECTED_SAMPLE_MS ?? 8000)));
     if (process.env.CONNECTED_CPU_PROFILE==='1') {
@@ -307,12 +315,26 @@ async function probe(browser, url, scenario) {
       const {profile}=await session.send('Profiler.stop');
       fs.writeFileSync(path.join(outputPath,scenario+'.cpuprofile'),JSON.stringify(profile));
     }
-    if (process.env.CONNECTED_SAMPLE_2X==='1') {
+    if (process.env.CONNECTED_SAMPLE_2X==='1' || sampleAll) {
       await click(button(/^2×/));
       await sleep(700);
       await phase('steady2x', async()=>sleep(10000));
+      if (sampleAll) {
+        await click(button(/^1×/));
+        await sleep(700);
+        await phase('steady1x', async()=>sleep(10000));
+      }
       await click(button(/^4×/));
     }
+    if (sampleAll) {
+      await page.mouse.move(460,434);
+      for(let i=0;i<4;i++) { await page.mouse.wheel(0,210); await sleep(200); }
+      await phase('overview',async()=>sleep(6000));
+      await page.screenshot({path:path.join(outputPath,scenario+'-overview.png')});
+      await page.keyboard.press('h');
+      await sleep(500);
+    }
+    if (fresh) return result;
     await phase('pan-and-zoom',async()=>{
       await page.keyboard.press('h');
       for (let i=0;i<8;i++) {
@@ -437,6 +459,10 @@ async function probe(browser, url, scenario) {
         assert.ok(!result.error && !result.errors.length && !result.failures.length);
         assert.deepEqual(Object.entries(result.phases)
           .filter(([,phase])=>phase.error || !phase.foreground).map(([name])=>name), []);
+        if (scenario==='fresh') {
+          assert.ok(result.phases.steady4x.simulatedPerSecond>0);
+          continue;
+        }
         assert.equal(result.checks.importPersisted,true);
         assert.equal(result.checks.crossedSeam,true);
         assert.equal(result.checks.exportedWorld.constructionAtTarget,true);
