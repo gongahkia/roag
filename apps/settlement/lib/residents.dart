@@ -89,8 +89,11 @@ class Resident {
   String? awardedEvent;
   Reason problem = Reason.none, message = Reason.none;
   Reason workIssue = Reason.none, leisureIssue = Reason.none;
-  void say(Reason reason) {
+  // a later reassignment must not change what the speaker just did.
+  Place? messagePlace;
+  void say(Reason reason, {Place? at}) {
     message = reason;
+    messagePlace = at;
     signalSerial++;
   }
 

@@ -143,9 +143,9 @@ class TownIndustry {
     if (b.kind.healthService ||
         b.kind == Place.wardrobe ||
         b.kind == Place.washPlace) {
-      person.careBenefitUntil = colony.clock + 75;
+      person.careBenefitUntil = colony.clock + Rules.serviceBenefitDuration;
     } else {
-      person.mealBenefitUntil = colony.clock + 75;
+      person.mealBenefitUntil = colony.clock + Rules.serviceBenefitDuration;
     }
   }
 

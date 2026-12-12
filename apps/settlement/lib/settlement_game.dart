@@ -90,7 +90,9 @@ class SettlementGame extends FlameGame {
   Colony get residents => colony;
   final void Function()? onState, onCheckpoint;
   final void Function(String, Offset)? onEnterTown;
-  SpeechDirector speech = SpeechDirector();
+  late SpeechDirector speech = _newSpeech();
+  SpeechDirector _newSpeech() =>
+      SpeechDirector(seed: colony.world.seed ^ (colony.clock * 20).round());
   bool inspectMode = false, reducedMotion = false, menuVisible = false;
   bool _modalBackdropVisible = false, _capturingBackdrop = false;
   Image? _modalBackdrop;
@@ -462,6 +464,7 @@ class SettlementGame extends FlameGame {
     final oldWidth = _lastWidth;
     _lastWidth = size.x;
     super.onGameResize(size);
+    if (oldWidth != size.x) _clearBubbleText();
     _clearModalBackdrop();
     if (!canvasReady) return;
     // keep the founding road in sight when the sidebar changes width.
@@ -575,7 +578,7 @@ class SettlementGame extends FlameGame {
   void resetPresentation() {
     _landPan = null;
     following = null;
-    speech = SpeechDirector();
+    speech = _newSpeech();
     _actorGridReady = false;
     presentation = ResidentPresentation();
     inspectMode = false;
@@ -603,26 +606,80 @@ class SettlementGame extends FlameGame {
       ResidentPresentation.outside(r, session.world);
 
   Reason speechReason(Resident r) {
-    if (colony.people.containsKey(r.homeId) &&
-        colony.society.initialised &&
-        r.arrived &&
-        r.safetyRole == null &&
-        !r.feedback.problem) {
+    var reason = r.feedback;
+    if (reason == Reason.visitorHosting ||
+        reason == Reason.visitorTrading ||
+        reason == Reason.visitorTelling) {
+      final visit = colony.visits[r.homeId];
+      if (visit == null ||
+          visit.leaving ||
+          visit.completed ||
+          r.activity != Activity.socialising ||
+          r.destination != visit.venue ||
+          colony.placeAccess(visit.venue) != r.cell ||
+          !colony.staffed(visit.venue)) {
+        return Reason.none;
+      }
+      return reason;
+    }
+    if (r.safetyRole != null || !colony.people.containsKey(r.homeId)) {
+      return reason;
+    }
+
+    // routine complaints can outlive the failed search. Keep actual access and
+    // safety warnings, and let a fresh event speak before the next search.
+    final routine =
+        reason == Reason.noWork ||
+        reason == Reason.workFull ||
+        reason == Reason.marketUnstaffed ||
+        reason == Reason.noLeisure;
+    if (!reason.problem || routine) {
+      if (identical(colony.construction.worker, r)) return Reason.none;
+      if (r.message == Reason.workDone && colony.clock - r.lastWork < 6) {
+        return r.message;
+      }
+      if (r.message == Reason.socialDone && colony.clock - r.lastSocial < 6) {
+        return r.message;
+      }
+      if (r.message == Reason.offWork && r.activity == Activity.workTravel) {
+        return r.message;
+      }
+      if (reason == Reason.workDone && r.lastWork >= 0 ||
+          reason == Reason.socialDone &&
+              r.lastSocial >= 0 &&
+              r.messagePlace != null) {
+        reason = Reason.none;
+      }
+      if (routine &&
+          (r.activity == Activity.working ||
+              r.activity == Activity.workTravel)) {
+        return Reason.none;
+      }
+      if (reason == Reason.marketUnstaffed &&
+          (r.activity != Activity.socialWaiting ||
+              colony.kind(r.destination) != Place.market ||
+              colony.placeAccess(r.destination) != r.cell ||
+              colony.staffed(r.destination))) {
+        reason = Reason.noLeisure;
+      }
+    }
+    if (reason == Reason.none && colony.society.initialised && r.arrived) {
       if (colony.society.anxiety >= 35) return Reason.communityAnxiety;
       if (colony.society.serviceAccess < .4 &&
           colony.clock - r.bornAt > Rules.grace) {
         return Reason.communityServices;
       }
       if (colony.society.relations >= 75 &&
-          [Activity.socialising, Activity.gathering].contains(r.activity)) {
+          (r.activity == Activity.socialising ||
+              r.activity == Activity.gathering)) {
         return Reason.communityCooperation;
       }
     }
-    return r.feedback == Reason.noWork &&
+    return reason == Reason.noWork &&
             colony.workplaces.isNotEmpty &&
             colony.workplaces.every((p) => colony.world.access(p.value) == null)
         ? Reason.farmsCut
-        : r.feedback;
+        : reason;
   }
 
   Offset? _inspectionPoint;
@@ -952,23 +1009,26 @@ class SettlementGame extends FlameGame {
   String activityLabel(Activity activity) => activity.label;
   final Map<String, TextPainter> _bubbleText = {};
   bool get overviewDetail => camera.viewfinder.zoom <= 2;
-  bool showSpeech(Resident r, Reason reason) =>
-      reason != Reason.none &&
+  bool showSpeech(Resident r, Reason reason, {bool hasTopic = false}) =>
+      (reason != Reason.none || hasTopic) &&
       (!overviewDetail || reason.problem || inspectedResident == r.homeId);
   TextPainter bubbleText(String line) => _bubbleText.putIfAbsent(
     line,
-    () => TextPainter(
-      text: TextSpan(
-        text: line,
-        style: const TextStyle(
-          fontFamily: 'BigBlue',
-          fontSize: 11,
-          height: 1.2,
-          color: Color(0xff26392c),
+    () =>
+        TextPainter(
+          text: TextSpan(
+            text: line,
+            style: const TextStyle(
+              fontFamily: 'BigBlue',
+              fontSize: 11,
+              height: 1.2,
+              color: Color(0xff26392c),
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout(
+          maxWidth: math.min(178.0, math.max(1.0, size.x.floorToDouble() - 30)),
         ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout(maxWidth: 178),
   );
 
   TextPainter? _mapLabel;
@@ -1028,11 +1088,27 @@ class SettlementGame extends FlameGame {
   void onRemove() {
     _mapLabel?.dispose();
     _mapLabel = null;
+    _clearBubbleText();
+    super.onRemove();
+  }
+
+  void _clearBubbleText() {
     for (final text in _bubbleText.values) {
       text.dispose();
     }
     _bubbleText.clear();
-    super.onRemove();
+  }
+
+  // finish an utterance over the doorway when the speaker steps indoors.
+  Offset? speechAnchor(Resident r) {
+    if (residentOutside(r)) return actorPosition(r).translate(0, -12);
+    if (!r.visible ||
+        r.activity != Activity.home ||
+        !speech.finishing(r.homeId)) {
+      return null;
+    }
+    final home = colony.world.cottages[r.homeId];
+    return home == null ? null : Offset((home.x + .5) * tile, home.y * tile);
   }
 
   void updateSpeech(double dt) {
@@ -1041,15 +1117,21 @@ class SettlementGame extends FlameGame {
       // leave the speaker and the shopfront on the far side of the lane clear.
       final zoom = camera.viewfinder.zoom;
       final gap = 7 * zoom + 6;
-      for (final r in nearbyActors(
-        camera.visibleWorldRect.inflate(24),
-      ).where(residentOutside)) {
+      for (final r in nearbyActors(camera.visibleWorldRect.inflate(24))) {
+        final position = speechAnchor(r);
+        if (position == null) continue;
         final reason = speechReason(r);
-        if (!showSpeech(r, reason)) continue;
-        final position = actorPosition(r),
-            p = camera.localToGlobal(Vector2(position.dx, position.dy - 12));
+        final topic = speechTopic(colony, r, reason);
+        if (!showSpeech(
+          r,
+          reason,
+          hasTopic: topic != null || speech.finishing(r.homeId),
+        )) {
+          continue;
+        }
+        final p = camera.localToGlobal(Vector2(position.dx, position.dy));
         if (p.x < 0 || p.y < 0 || p.x > size.x || p.y > size.y) continue;
-        final text = bubbleText(speech.lineFor(r.homeId, reason)),
+        final text = bubbleText(speech.lineFor(r.homeId, reason, topic: topic)),
             w = text.width.ceilToDouble() + 14,
             h = text.height.ceilToDouble() + 12;
         final x = (p.x - w / 2)
@@ -1071,7 +1153,9 @@ class SettlementGame extends FlameGame {
                       b.bottom <= size.y - 8,
                 )
                 .toList();
-        candidates.add(BubbleCandidate(r, options, displayReason: reason));
+        candidates.add(
+          BubbleCandidate(r, options, displayReason: reason, topic: topic),
+        );
       }
     }
     speech.update(
@@ -1209,10 +1293,10 @@ class SettlementGame extends FlameGame {
       }
     }
     for (final bubble in speech.visible) {
-      final r = residents.people[bubble.residentId];
-      if (r == null || !residentOutside(r)) continue;
-      final actor = actorPosition(r),
-          point = camera.localToGlobal(Vector2(actor.dx, actor.dy - 12));
+      final r = colony.actor(bubble.residentId);
+      final anchor = r == null ? null : speechAnchor(r);
+      if (anchor == null) continue;
+      final point = camera.localToGlobal(Vector2(anchor.dx, anchor.dy));
       canvas.drawLine(
         Offset(
           point.x.clamp(bubble.bounds.left + 5, bubble.bounds.right - 5),

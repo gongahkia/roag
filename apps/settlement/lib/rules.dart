@@ -124,6 +124,7 @@ abstract final class Rules {
   static const heritageDuration = 75.0, archiveResearch = 30.0;
   static const natureBenefit = 4;
   static const natureDuration = 75.0;
+  static const serviceBenefitDuration = 75.0;
   static const grantPerDay = 20000;
   static const workIncomePerSecond = 200;
   static const gardenCapacity = 2, greenCapacity = 6;

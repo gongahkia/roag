@@ -1606,7 +1606,7 @@ class Colony extends Residents {
             );
           }
           r.lastWork = clock;
-          r.say(helped ? Reason.requestThanks : Reason.workDone);
+          r.say(helped ? Reason.requestThanks : Reason.workDone, at: job);
           tended[r.workId!] = clock;
           if (event != null &&
               event!.state != 'ended' &&
@@ -1676,7 +1676,10 @@ class Colony extends Residents {
               );
             }
           }
-          r.say(helped ? Reason.requestThanks : Reason.socialDone);
+          r.say(
+            helped ? Reason.requestThanks : Reason.socialDone,
+            at: kind(r.destination),
+          );
           goHome(r);
         }
       } else if (r.activity == Activity.socialWaiting) {
