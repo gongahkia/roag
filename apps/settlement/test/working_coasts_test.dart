@@ -3,6 +3,7 @@ import 'package:roag_settlement/colony.dart';
 import 'package:roag_settlement/model.dart';
 import 'package:roag_settlement/outdoor_animals.dart';
 import 'package:roag_settlement/region.dart';
+import 'package:roag_settlement/settlement_game.dart';
 import 'package:roag_settlement/world_creation.dart';
 
 import 'colony_test.dart' show ordinaryClimate, paint;
@@ -66,6 +67,46 @@ void main() {
     expect(bridge.after!.reachesSea(inlet), isFalse);
     expect(bridge.after!.navigableWater(inlet), isTrue);
   });
+
+  test(
+    'a coastal road charts the harbour and two staffed Wharves open trade',
+    () {
+      final r =
+          const WorldDraft(
+              '5',
+              EnvironmentPreset.saltCoast,
+              PlayMode.creative,
+            ).createRegion()
+            ..politicsVersion = 1
+            ..setSpeed(1);
+      final shore = r.capital.colony;
+      final dock = buildCoast(shore);
+      const offshore = RegionalCommerce.offshoreSite;
+      final game = SettlementGame(shore, (_) {})..inspectBuilding(dock.cargo);
+      expect(r.discovered, isNot(contains(offshore)));
+      expect(r.harbour(r.capital, staffed: true), isNull);
+      r.update(.05);
+      expect(r.discovered, contains(offshore));
+      expect(r.harbour(r.capital, staffed: true), isNull);
+      expect(r.charterTradePost(offshore), isTrue);
+      final destination = r.towns[offshore]!;
+      buildCoast(destination.colony, fishing: false);
+      expect(r.tradeRoutes, isEmpty);
+      for (var i = 0; i < 1200 && r.tradeRoutes.isEmpty; i++) {
+        r.update(.05);
+      }
+      expect(r.tradeRoutes, hasLength(1));
+      expect(r.harbour(r.capital, staffed: true), isNotNull);
+      expect(r.harbour(destination, staffed: true), isNotNull);
+      expect(game.inspection, contains('1 work position\n'));
+      expect(game.inspection, contains('0.15 coin/second'));
+      expect(game.inspection, contains('automatically chart'));
+      expect(game.inspection, contains('staffed Cargo Wharf at each port'));
+      expect(game.inspection, isNot(contains('in the Region map')));
+      game.inspectBuilding(dock.fish);
+      expect(game.inspection, contains('0.225 coin/second'));
+    },
+  );
 
   for (final mode in PlayMode.values) {
     test('${mode.label} charts, staffs and settles a real sea shipment', () {

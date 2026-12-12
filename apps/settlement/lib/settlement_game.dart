@@ -831,7 +831,7 @@ class SettlementGame extends FlameGame {
       final id = lot.placeId!;
       final condition = conditionInfo(id);
       final work = place.workCapacity > 0
-          ? '${place.workCapacity} work positions\n${colony.workers(id)} working · ${colony.jobs(id)} assigned. Base income: ${Rules.coins(place.income)} coin/second per actual worker.${place == Place.garden && colony.special?.kind == SpecialKind.harvest && colony.special!.active(colony.clock) ? ' Good harvest: ${Rules.exactCoins((place.income * 1.25).round())}/second.' : ''}\n'
+          ? '${place.workCapacity} work position${place.workCapacity == 1 ? '' : 's'}\n${colony.workers(id)} working · ${colony.jobs(id)} assigned. Base income · ${place.income / 1000} coin/second per actual worker.${place == Place.garden && colony.special?.kind == SpecialKind.harvest && colony.special!.active(colony.clock) ? ' Good harvest: ${Rules.exactCoins((place.income * 1.25).round())}/second.' : ''}\n'
           : '';
       final farm = [Place.garden, Place.mushroomFarm].contains(place)
           ? 'Current ${place.label} rate: ${(place.income * (colony.usable(id) ? colony.status(id)?.output ?? 1 : 0) * colony.workMultiplier(id) * (colony.productionBonus?.call(place) ?? 1) * colony.societyOutput / 1000).toStringAsFixed(3)} coin/second per actual worker; ${place == Place.garden ? '${colony.season.label}, ${colony.weather.label}' : 'sheltered underground growing'}.${colony.pollinated(id) ? ' Pollination adds ${(Rules.pollinationBonus * 100).round()}%.' : ''}\n'
@@ -873,13 +873,13 @@ class SettlementGame extends FlameGame {
               : 'Clear a water berth so fishing can resume.\n',
         Place.cargoWharf =>
           colony.workSourceAvailable(id)
-              ? 'Open-sea berth. Chart an offshore harbour in the Region map or connect a maritime trade route.\n'
+              ? 'Connected Cargo Wharves on the Salt Coast or Tidal Isles automatically chart the offshore harbour. Sea trade needs a staffed Cargo Wharf at each port.\n'
               : 'The sea approach is blocked. Clear an unbridged path to the open sea.\n',
         Place.ruinCourt =>
           'Residents gather around the remains of the old column.\n',
         _ => '',
       };
-      return '${place.label} · $condition\n${colony.industryDescription?.call(id) ?? ''}${colony.habitatDetails(id)}${colony.civicDetails(id)}${colony.ferryDetails(id)}${preparednessInfo(id)}$work$farm$visits$trade$regional$animals${place.coveredLeisure ? 'Covered; preferred in rain.\n' : ''}${place.workCapacity > 0 ? '${colony.people.values.where((r) => r.workIssue != Reason.none).length} residents seeking reachable work.\n' : ''}${access == null ? 'Restore a path to the arrival lane.' : 'Residents follow their routines automatically.'}';
+      return '${place.label} · $condition\n${colony.industryDescription?.call(id) ?? ''}${colony.habitatDetails(id)}${colony.civicDetails(id)}${colony.ferryDetails(id)}${preparednessInfo(id)}$work$farm$visits$trade$regional$animals${place.coveredLeisure ? 'Covered; preferred in rain.\n' : ''}${place.workCapacity > 0 ? 'Seeking reachable work · ${colony.people.values.where((r) => r.workIssue != Reason.none).length}\n' : ''}${access == null ? 'Restore a path to the arrival lane.' : 'Residents follow their routines automatically.'}';
     }
     if (lot.cottage != null) {
       return '${buildingTool(lot)!.label} · one resident\n${conditionInfo(lot.cottageId!)}\n${access == null ? 'Disconnected. Restore a path to the arrival lane.' : 'Connected. Inspect its resident for work and leisure needs.'}';
