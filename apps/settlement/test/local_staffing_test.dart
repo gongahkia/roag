@@ -119,6 +119,30 @@ void main() {
     },
   );
 
+  test('cutting the road during a shift change keeps the keeper unpaid until reopening', () {
+    final r = busyHamlet(), c = r.active.colony;
+    final market = c.places(Place.market).single.key;
+    until(r, () => c.jobs(market) > 0);
+    final keeper = c.people.values.singleWhere((p) => p.workId == market);
+    expect(keeper.activity, Activity.workTravel);
+    final earned = keeper.earned;
+    const approach = Cell(5, 15);
+    paint(c, Tool.remove, approach);
+    final cut = SettlementRegion.decode(r.encode());
+    for (var i = 0; i < 580; i++) {
+      cut.update(.05);
+    }
+    final stopped = cut.active.colony;
+    expect(stopped.workers(market), 0);
+    expect(stopped.people[keeper.homeId]!.earned, earned);
+    expect(cut.active.stage, DevelopmentStage.hamlet);
+    expect(plan(stopped, Tool.path, approach), isTrue);
+    final repaired = SettlementRegion.decode(cut.encode(compactTerrain: true));
+    until(repaired, () => repaired.active.stage == DevelopmentStage.village);
+    expect(repaired.active.colony.jobs(market), 1);
+    expect(repaired.active.colony.workers(market), 1);
+  });
+
   test(
     'a new Workshop gets a spare hand while sole workers keep their jobs',
     () {
