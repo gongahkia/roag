@@ -59,7 +59,7 @@ class TownNoticeboard extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        town,
+                        '$town · ${notices.length} ${notices.length == 1 ? 'notice' : 'notices'}',
                         style: const TextStyle(color: Color(0xffdcc4a0)),
                       ),
                     ],
@@ -82,10 +82,11 @@ class TownNoticeboard extends StatelessWidget {
                     primary: false,
                     shrinkWrap: true,
                     padding: const EdgeInsets.fromLTRB(14, 12, 14, 16),
+                    addAutomaticKeepAlives: false,
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: bounds.maxWidth >= 600
+                      crossAxisCount: bounds.maxWidth >= 690
                           ? 3
-                          : bounds.maxWidth >= 400
+                          : bounds.maxWidth >= 470
                           ? 2
                           : 1,
                       mainAxisExtent:
@@ -175,6 +176,7 @@ class _PinnedFlyer extends StatelessWidget {
                       Flexible(
                         child: Text(
                           detail,
+                          semanticsLabel: detail,
                           maxLines: 5,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(

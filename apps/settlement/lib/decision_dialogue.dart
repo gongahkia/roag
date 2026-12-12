@@ -119,6 +119,7 @@ class _DecisionDialogueState extends State<DecisionDialogue> {
 
   @override
   Widget build(BuildContext context) {
+    final compact = MediaQuery.sizeOf(context).shortestSide < 600;
     final offset = _shown == 0 ? 0 : _ends[_shown - 1];
     final motion = complete ? 0.0 : math.sin(_shown * .43);
     return RepaintBoundary(
@@ -141,8 +142,8 @@ class _DecisionDialogueState extends State<DecisionDialogue> {
                   angle: motion * .035,
                   child: Image(
                     image: portrait(line.sprite),
-                    height: 104,
-                    width: 86,
+                    height: compact ? 60 : 96,
+                    width: compact ? 60 : 84,
                     fit: BoxFit.contain,
                     filterQuality: FilterQuality.none,
                     excludeFromSemantics: true,
@@ -167,6 +168,8 @@ class _DecisionDialogueState extends State<DecisionDialogue> {
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(maxHeight: 94),
                         child: SingleChildScrollView(
+                          key: ValueKey(line),
+                          primary: false,
                           child: ui.Text.rich(
                             TextSpan(
                               children: [

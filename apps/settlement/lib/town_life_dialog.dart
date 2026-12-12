@@ -135,14 +135,18 @@ class _TownLifeDialogState extends State<TownLifeDialog> {
                           : 'No one lives here yet.',
                     ),
                   )
-                : ListView.separated(
+                : Scrollbar(
                     controller: _scroll,
-                    primary: false,
-                    addAutomaticKeepAlives: false,
-                    itemCount: _visible.length,
-                    separatorBuilder: (_, _) => const Divider(height: 16),
-                    itemBuilder: (context, index) =>
-                        _row(context, _visible[index]),
+                    thumbVisibility: true,
+                    child: ListView.separated(
+                      controller: _scroll,
+                      primary: false,
+                      addAutomaticKeepAlives: false,
+                      itemCount: _visible.length,
+                      separatorBuilder: (_, _) => const Divider(height: 16),
+                      itemBuilder: (context, index) =>
+                          _row(context, _visible[index]),
+                    ),
                   ),
           ),
         ],
@@ -406,7 +410,8 @@ class _TownChroniclePanelState extends State<TownChroniclePanel> {
           TownNotice(
             title: find.label,
             category: 'Surveyor’s report',
-            detail: find.surveySummary,
+            detail:
+                '${find.surveySummary} · (${find.cell.x + 1}, ${find.cell.y + 1})',
             sprite: find.sprite,
             pending: 1,
             open: () => read(find),
@@ -461,6 +466,7 @@ class _TownChroniclePanelState extends State<TownChroniclePanel> {
                 decoration: const InputDecoration(
                   isDense: true,
                   labelText: 'Search chronicle',
+                  labelStyle: TextStyle(fontSize: 12),
                   prefixIcon: Icon(Icons.search, size: 16),
                 ),
                 onChanged: (value) => setState(() {
@@ -477,6 +483,7 @@ class _TownChroniclePanelState extends State<TownChroniclePanel> {
         Expanded(
           child: Scrollbar(
             controller: widget.controller,
+            thumbVisibility: true,
             child: CustomScrollView(
               controller: widget.controller,
               slivers: [
@@ -587,7 +594,7 @@ class _ChronicleRow extends StatelessWidget {
           children: [
             Text(
               date,
-              style: const TextStyle(fontSize: 9, color: Color(0xffb8b894)),
+              style: const TextStyle(fontSize: 10, color: Color(0xffc5c6a6)),
             ),
             if (notable)
               Row(

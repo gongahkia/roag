@@ -656,7 +656,11 @@ class _RegionalPainter extends CustomPainter {
           text: _placeName(region, site),
           style: TextStyle(
             fontFamily: 'BigBlue',
-            fontSize: size.width < 420 ? 10 : 11,
+            fontSize: active
+                ? 12
+                : size.width < 420
+                ? 10
+                : 11,
             height: 1.25,
             color: active ? const Color(0xfff5dba1) : const Color(0xfff0efdd),
           ),
@@ -700,7 +704,10 @@ class _RegionalPainter extends CustomPainter {
         RRect.fromRectAndRadius(rect, const Radius.circular(3)),
         background,
       );
-      text.paint(canvas, rect.topLeft + const Offset(5, 3));
+      text.paint(
+        canvas,
+        Offset((rect.left + 5).roundToDouble(), (rect.top + 3).roundToDouble()),
+      );
       text.dispose();
     }
   }

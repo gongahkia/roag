@@ -724,17 +724,24 @@ class BuildArt {
         }
       }
     } else {
-      // The source set has no ends. Clip existing dirt to a real center + ports.
+      // clip a matching straight road to a short, stepped end cap.
       final x = c.x * 12.0, y = c.y * 12.0;
-      final path = Path()..addRect(Rect.fromLTWH(x + 3, y + 3, 6, 6));
-      if (mask & 1 != 0) path.addRect(Rect.fromLTWH(x + 3, y, 6, 6));
-      if (mask & 2 != 0) path.addRect(Rect.fromLTWH(x + 6, y + 3, 6, 6));
-      if (mask & 4 != 0) path.addRect(Rect.fromLTWH(x + 3, y + 6, 6, 6));
-      if (mask & 8 != 0) path.addRect(Rect.fromLTWH(x, y + 3, 6, 6));
+      final cap = Path()
+        ..addRect(Rect.fromLTWH(x + 4, y + 3, 4, 6))
+        ..addRect(Rect.fromLTWH(x + 3, y + 4, 6, 4));
+      if (mask == 1) cap.addRect(Rect.fromLTWH(x, y, 12, 6));
+      if (mask == 2) cap.addRect(Rect.fromLTWH(x + 6, y, 6, 12));
+      if (mask == 4) cap.addRect(Rect.fromLTWH(x, y + 6, 12, 6));
+      if (mask == 8) cap.addRect(Rect.fromLTWH(x, y, 6, 12));
       canvas.save();
-      canvas.clipPath(path, doAntiAlias: false);
-      canvas.drawRect(Rect.fromLTWH(x, y, 12, 12), Paint()..color = color);
-      frame(canvas, 'dirt', c, const Color(0xff777058), opacity: opacity);
+      canvas.clipPath(cap, doAntiAlias: false);
+      frame(
+        canvas,
+        mask == 1 || mask == 4 ? 'road0' : 'road2',
+        c,
+        color,
+        opacity: opacity,
+      );
       canvas.restore();
     }
     if (road.mountainPass) {

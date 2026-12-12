@@ -267,7 +267,9 @@ class _LandscapePageState extends State<LandscapePage> {
       saveStatus = 'Saved landscape could not be opened';
       notice = 'Temporary landscape. Your saved copy is protected; export before leaving.';
     }
-    if (region.speed != 4) region.setSpeed(2);
+    if (foundingPending || ![1, 2, 4].contains(region.speed)) {
+      region.setSpeed(2);
+    }
     region.politicsVersion = 1;
     region.enableConnectedCharters();
     region.enableHouseholdLife();
@@ -882,7 +884,8 @@ class _LandscapePageState extends State<LandscapePage> {
       }
     } else if (session.historyError != null) {
       tell(session.historyError!);
-    } else if (stroke?.firstInvalid != null) {
+    } else if (stroke?.firstInvalid case final invalid?) {
+      tell(invalid.message);
       browser.sound('invalid');
     }
     if (mounted) setState(() {});
@@ -1478,7 +1481,7 @@ class _LandscapePageState extends State<LandscapePage> {
           );
           if (prepared == null || !mounted) return;
           foundingPending = true;
-          replaceRegion(prepared);
+          replaceRegion(prepared..setSpeed(2));
           migrationSafe = true;
           game.home();
           await holdFoundingAudience();
@@ -1757,7 +1760,7 @@ class _LandscapePageState extends State<LandscapePage> {
     for (final town in next.towns.values) {
       town.colony.rebaseNavigation(revision);
     }
-    if (next.speed != 4) next.setSpeed(2);
+    if (![1, 2, 4].contains(next.speed)) next.setSpeed(2);
     next.politicsVersion = 1;
     next.enableConnectedCharters();
     next.enableHouseholdLife();
@@ -1851,7 +1854,7 @@ class _LandscapePageState extends State<LandscapePage> {
   }
 
   void setSpeed(int speed) {
-    if (speed != 2 && speed != 4) return;
+    if (![1, 2, 4].contains(speed)) return;
     setState(() => region.setSpeed(speed));
     save();
     focus.requestFocus();
@@ -2095,6 +2098,9 @@ class _LandscapePageState extends State<LandscapePage> {
 
   Widget _settlementHud(String? hint, int lost, int happiness, String mood) {
     final frontierChoices = region.openFrontierChoices.toList(growable: false);
+    final board = colony.construction;
+    final project = board.active ?? board.orders.firstOrNull;
+    final population = colony.householdPopulation;
     return Container(
       decoration: const BoxDecoration(
         color: Color(0xff202a25),
@@ -2103,7 +2109,7 @@ class _LandscapePageState extends State<LandscapePage> {
       child: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 12, 8),
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
             child: Column(
               children: [
                 Row(
@@ -2129,8 +2135,8 @@ class _LandscapePageState extends State<LandscapePage> {
                       child: Text(
                         region.active.stage.label,
                         style: const TextStyle(
-                          fontSize: 9,
-                          color: Color(0xffa4b39d),
+                          fontSize: 11,
+                          color: Color(0xffbdd1b3),
                         ),
                       ),
                     ),
@@ -2225,7 +2231,7 @@ class _LandscapePageState extends State<LandscapePage> {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(
-                          '${colony.householdPopulation} people${lost > 0 ? ' · $lost cut off' : ''}',
+                          '$population ${population == 1 ? 'person' : 'people'}${lost > 0 ? ' · $lost cut off' : ''}',
                           style: const TextStyle(fontSize: 11),
                         ),
                         const SizedBox(height: 4),
@@ -2246,21 +2252,38 @@ class _LandscapePageState extends State<LandscapePage> {
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    for (final speed in [2, 4])
+                    for (final speed in [1, 2, 4])
                       Tooltip(
                         message: '$speed× simulation',
                         child: TextButton(
                           style: TextButton.styleFrom(
-                            minimumSize: const Size(30, 32),
+                            minimumSize: const Size(36, 32),
                             padding: const EdgeInsets.symmetric(horizontal: 6),
-                            foregroundColor: colony.speed == speed
-                                ? const Color(0xfff0dba0)
-                                : const Color(0xff809078),
+                            backgroundColor: colony.speed == speed
+                                ? const Color(0xff46543a)
+                                : null,
+                            foregroundColor: const Color(0xffeed396),
                           ),
                           onPressed: () => setSpeed(speed),
                           child: Text(
                             '$speed×',
                             style: const TextStyle(fontSize: 12),
+                          ),
+                        ),
+                      ),
+                    if (project != null)
+                      Expanded(
+                        child: Tooltip(
+                          message: 'Right-click a plan to cancel it and reclaim the reserved coins.',
+                          child: Text(
+                            '${board.orders.length} · ${project.label} ${(project.fraction * 100).floor()}%',
+                            textAlign: TextAlign.end,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 10,
+                              color: Color(0xffedd49d),
+                            ),
                           ),
                         ),
                       ),

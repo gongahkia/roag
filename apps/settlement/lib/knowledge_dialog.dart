@@ -20,7 +20,7 @@ const _line = Color(0xff3d5145);
 const _gold = Color(0xffe5cb8c);
 const _green = Color(0xffb6d199);
 const _muted = Color(0xffa9b8aa);
-const _unlearned = Color(0xff849187);
+const _unlearned = Color(0xffa6b3a7);
 
 class KnowledgeDialog extends StatefulWidget {
   const KnowledgeDialog(
@@ -190,6 +190,7 @@ class _KnowledgeDialogState extends State<KnowledgeDialog> {
     final buildable = tools.where(region.toolAvailable).toList();
     final unlocks = tools.where((tool) => !buildable.contains(tool));
     return DecoratedBox(
+      key: ValueKey(selected),
       decoration: const BoxDecoration(
         border: Border(
           left: BorderSide(color: _line),
@@ -355,7 +356,7 @@ class _KnowledgeDialogState extends State<KnowledgeDialog> {
                 children: [
                   BuildThumbnail(tool, widget.art, size: 18),
                   const SizedBox(width: 4),
-                  Text(tool.label, style: const TextStyle(fontSize: 9)),
+                  Text(tool.label, style: const TextStyle(fontSize: 11)),
                 ],
               ),
           ],
@@ -411,9 +412,7 @@ class _TechnologyGraphState extends State<_TechnologyGraph> {
   double _minScale(Size area) => math.min(.23, _fit(area));
 
   void _frame(Size area, {required bool overview}) {
-    final scale = overview
-        ? _fit(area)
-        : (area.shortestSide / 520).clamp(.58, .90);
+    final scale = overview ? _fit(area) : 1.0;
     final start = area.center(Offset.zero) - _layout.hub * scale;
     _view.value = Matrix4.identity()
       ..translateByDouble(start.dx, start.dy, 0, 1)
@@ -699,7 +698,7 @@ class _TechnologyNode extends StatelessWidget {
                           price == 0
                               ? (issue == null ? 'Ready' : 'Locked')
                               : '$price coins',
-                          style: TextStyle(fontSize: 9, color: accent),
+                          style: TextStyle(fontSize: 10, color: accent),
                         ),
                     ],
                   ),

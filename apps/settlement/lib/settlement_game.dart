@@ -452,11 +452,25 @@ class SettlementGame extends FlameGame {
     view.position = Vector2(point.dx, point.dy);
   }
 
+  double _lastWidth = 0;
+
   @override
   void onGameResize(Vector2 size) {
+    final oldWidth = _lastWidth;
+    _lastWidth = size.x;
     super.onGameResize(size);
     _clearModalBackdrop();
-    if (canvasReady) clampCamera();
+    if (!canvasReady) return;
+    // keep the founding road in sight when the sidebar changes width.
+    final view = camera.viewfinder;
+    final left = landscapeBounds(session.world).left;
+    if (oldWidth > 0 &&
+        following == null &&
+        regionalViewport == null &&
+        (view.position.x - oldWidth / (2 * view.zoom) - left).abs() < .001) {
+      view.position = Vector2(left + size.x / (2 * view.zoom), view.position.y);
+    }
+    clampCamera();
   }
 
   void showModalBackdrop(bool visible) {
@@ -1089,10 +1103,14 @@ class SettlementGame extends FlameGame {
           ..strokeWidth = 1.5,
       );
     }
-    if (colony.phase == 'Night') {
+    final hour = colony.timeOfDay;
+    final shade = math
+        .min((hour - Rules.nightStart + 10) / 10, (Rules.day - hour) / 8)
+        .clamp(0.0, 1.0);
+    if (shade > 0) {
       canvas.drawRect(
         Offset.zero & Size(size.x, size.y),
-        Paint()..color = const Color(0x15131c30),
+        Paint()..color = const Color(0xff111c39).withValues(alpha: .25 * shade),
       );
     }
     if (colony.raining && !reducedMotion && size.x > 0 && size.y > 0) {
@@ -2134,6 +2152,12 @@ class _LandscapeLayer extends Component {
     }
   }
 
+  final _sill = Paint()..color = const Color(0xffdbba88);
+  final _foliage = Paint()..color = const Color(0xffa9b982);
+  final _litWindow = Paint()..color = const Color(0xffffd077);
+  final _awning = Paint()..color = const Color(0xffc4ab7b);
+  final _trim = Paint()..color = const Color(0xffa1b27d);
+
   void buildingHistory(Canvas canvas, Cell c, Lot lot) {
     final id = lot.buildingId;
     if (id == null) return;
@@ -2160,27 +2184,20 @@ class _LandscapeLayer extends Component {
               : const Color(0xffcc856c),
       );
     }
+    if (lot.cottage != null &&
+        game.colony.timeOfDay >= Rules.nightStart &&
+        game.colony.people[id]?.activity == Activity.resting) {
+      canvas.drawRect(Rect.fromLTWH(x + 7, y + 7, 2, 2), _litWindow);
+    }
     if (state?.developed == true) {
       if (lot.cottage != null) {
-        for (final dx in [1.0, 9.0]) {
-          canvas.drawRect(
-            Rect.fromLTWH(x + dx, y + 9, 2, 1),
-            Paint()..color = const Color(0xffdbba88),
-          );
-          canvas.drawRect(
-            Rect.fromLTWH(x + dx, y + 8, 1, 1),
-            Paint()..color = const Color(0xffa9b982),
-          );
+        for (final dx in const [1.0, 9.0]) {
+          canvas.drawRect(Rect.fromLTWH(x + dx, y + 9, 2, 1), _sill);
+          canvas.drawRect(Rect.fromLTWH(x + dx, y + 8, 1, 1), _foliage);
         }
       } else {
-        canvas.drawRect(
-          Rect.fromLTWH(x + 1, y + 10, 3, 1),
-          Paint()..color = const Color(0xffc4ab7b),
-        );
-        canvas.drawRect(
-          Rect.fromLTWH(x + 2, y + 9, 1, 1),
-          Paint()..color = const Color(0xffa1b27d),
-        );
+        canvas.drawRect(Rect.fromLTWH(x + 1, y + 10, 3, 1), _awning);
+        canvas.drawRect(Rect.fromLTWH(x + 2, y + 9, 1, 1), _trim);
       }
     }
     final site = game.colony.incident?.fires
@@ -2294,6 +2311,28 @@ class _LandscapeLayer extends Component {
 
   void personAccents(Canvas canvas, Resident r, double alpha) {
     final pose = game.pose(r), position = pose.feet;
+    if (r.activity == Activity.constructing &&
+        pose.gesture > .55 &&
+        identical(game.colony.construction.worker, r)) {
+      final site = game.colony.construction.active!.intent.cell;
+      final strike = Offset.lerp(
+        position,
+        Offset(site.x * 12 + 6, site.y * 12 + 6),
+        .45,
+      )!;
+      final lift = (pose.gesture * 4).round();
+      final dust = Paint()
+        ..color = gold.withValues(alpha: alpha)
+        ..isAntiAlias = false;
+      canvas.drawRect(
+        Rect.fromLTWH(strike.dx - 1, strike.dy - lift, 1, 1),
+        dust,
+      );
+      canvas.drawRect(
+        Rect.fromLTWH(strike.dx + 1, strike.dy - lift + 2, 1, 1),
+        dust,
+      );
+    }
     if (r.safetyRole != null) {
       final target = game.colony.buildingCell(r.safetyTarget);
       canvas.drawCircle(
