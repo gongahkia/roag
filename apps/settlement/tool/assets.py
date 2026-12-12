@@ -593,6 +593,7 @@ FRAMES = {
     'atlas-tent': (33, 24),
     'atlas-volcano': (34, 16),
 
+    'winter-grain': (24, 2), 'winter-crock': (9, 71),
     'inn-cheese': (17, 7),
     'inn-meat': (17, 1),
     'inn-egg': (17, 8),

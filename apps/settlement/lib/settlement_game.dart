@@ -19,6 +19,7 @@ import 'caravan_presentation.dart';
 import 'residents.dart';
 import 'colony.dart';
 import 'rules.dart';
+import 'technology.dart';
 import 'reasons.dart';
 import 'speech.dart';
 import 'appearance.dart';
@@ -189,6 +190,8 @@ class SettlementGame extends FlameGame {
       'season-flowers',
       'autumn-leaf',
       'oak-winter',
+      'winter-grain',
+      'winter-crock',
       'grass0',
       'grass1',
       'dirt',
@@ -2162,6 +2165,32 @@ class _LandscapeLayer extends Component {
     final id = lot.buildingId;
     if (id == null) return;
     final state = game.colony.status(id), x = c.x * 12.0, y = c.y * 12.0;
+    if (lot.place == Place.communityKitchen && game.region != null) {
+      final region = game.region!;
+      final batch = region.active.industry.batches[id];
+      if (batch != null &&
+          (batch.crockSealed ||
+              batch.reserved &&
+                  game.colony.season == Season.autumn &&
+                  region.hasTechnology(Technology.grainReserves))) {
+        canvas.drawRect(
+          Rect.fromLTWH(x + 5, y + 5, 8, 8),
+          Paint()..color = const Color(0xff263829),
+        );
+        game.art[batch.crockSealed ? 'winter-crock' : 'winter-grain']?.render(
+          canvas,
+          position: Vector2(x + 6, y + 6),
+          size: Vector2.all(6),
+          overridePaint: Paint()
+            ..filterQuality = FilterQuality.none
+            ..isAntiAlias = false
+            ..colorFilter = const ColorFilter.mode(
+              Color(0xfff1cd75),
+              BlendMode.srcIn,
+            ),
+        );
+      }
+    }
     if (state?.scorched == true) {
       canvas.drawRect(
         Rect.fromLTWH(x + 1, y + 10, 10, 2),

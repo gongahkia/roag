@@ -5,6 +5,11 @@ class IndustryBatch {
   final Place kind;
   int consumed = 0, completed = 0, served = 0, portions = 0;
   double progress = 0;
+  bool crockSealed = false;
+  int crocksOpened = 0;
+  int ready(Colony colony) =>
+      crockSealed && colony.season != Season.winter ? portions - 1 : portions;
+
   IndustryBatch(this.kind);
   bool get reserved => consumed > completed;
   Map<String, Object> toJson() => {
@@ -14,6 +19,7 @@ class IndustryBatch {
     'served': served,
     'portions': portions,
     'progress': progress,
+    if (crockSealed || crocksOpened > 0) 'harvest': [crockSealed, crocksOpened],
   };
 }
 
@@ -44,7 +50,7 @@ class TownIndustry {
   bool available(RegionalTown town, String id, Place kind) =>
       (batches[id]?.reserved ?? false) ||
       town.stock[input(kind)]! > 0 ||
-      portions(id) > 0;
+      (batches[id]?.ready(town.colony) ?? 0) > 0;
   double budget(RegionalTown town, String id, Place kind) {
     final b = batches[id];
     final inputs = town.stock[input(kind)]! + (b?.reserved == true ? 1 : 0);
@@ -57,7 +63,13 @@ class TownIndustry {
     );
   }
 
-  void work(RegionalTown town, String id, Place kind, double seconds) {
+  void work(
+    RegionalTown town,
+    String id,
+    Place kind,
+    double seconds, {
+    bool grainReserves = false,
+  }) {
     if (town.colony.kind(id) != kind ||
         town.colony.workers(id) == 0 ||
         town.colony.placeAccess(id) == null ||
@@ -86,6 +98,17 @@ class TownIndustry {
           town.produced[TradeGood.wares] = town.produced[TradeGood.wares]! + 1;
         } else {
           b.portions++;
+          if (kind == Place.communityKitchen &&
+              grainReserves &&
+              town.colony.season == Season.autumn &&
+              !b.crockSealed &&
+              b.portions >= 2) {
+            b.crockSealed = true;
+            town.chronicle.add(
+              town.colony.clock,
+              'The cook sealed a Harvest Crock. One shelf is set aside for two winter guests.',
+            );
+          }
         }
       }
     }
@@ -94,7 +117,7 @@ class TownIndustry {
   void serve(Colony colony, String id, Resident person) {
     final b = batches[id];
     if (b == null ||
-        b.portions <= 0 ||
+        b.ready(colony) <= 0 ||
         !service(b.kind) ||
         !identical(colony.actor(person.homeId), person) ||
         !person.active ||
@@ -108,7 +131,14 @@ class TownIndustry {
         !colony.staffed(id)) {
       return;
     }
-    b.portions--;
+    person.socialProgress = 0;
+    if (b.crockSealed && colony.season == Season.winter) {
+      // opening the crock serves this diner and leaves the second helping on the shelf.
+      b.crockSealed = false;
+      b.crocksOpened++;
+    } else {
+      b.portions--;
+    }
     b.served++;
     if (b.kind.healthService ||
         b.kind == Place.wardrobe ||
@@ -142,6 +172,11 @@ class TownIndustry {
     if (kind == Place.cistern) {
       return 'Materials: ${town.stock[TradeGood.materials]} · Ready maintenance: ${b?.portions ?? 0}/4 · Used charges: ${b?.served ?? 0}. Each charge supports twenty productive seconds through a staffed straight line.\n';
     }
+    final harvest = b?.crockSealed != true
+        ? ''
+        : town.colony.season == Season.winter
+        ? 'Harvest Crock ready for two winter guests. '
+        : 'One shelf holds a Harvest Crock for winter. ';
     final label = kind == Place.washPlace
         ? 'Wash visits'
         : kind == Place.wardrobe
@@ -149,9 +184,9 @@ class TownIndustry {
         : kind?.healthService == true
         ? 'Care visits'
         : 'Completed meals';
-    return '${input(kind!) == TradeGood.wares ? 'Wares' : 'Provisions'}: ${town.stock[input(kind)]} · Prepared servings: ${b?.portions ?? 0}/4 · '
+    return '${input(kind!) == TradeGood.wares ? 'Wares' : 'Provisions'}: ${town.stock[input(kind)]} · Prepared servings: ${b?.ready(town.colony) ?? 0}/4 · '
         '$label: ${b?.served ?? 0} · Input units used: ${b?.consumed ?? 0}. '
-        'Service requires a present worker and an actual six-second visit.\n';
+        '${harvest}Service requires a present worker and an actual six-second visit.\n';
   }
 
   Map<String, Object> toJson() => {
@@ -174,7 +209,7 @@ class TownIndustry {
       if (entry.key is! String ||
           entry.key.length > 64 ||
           d is! Map ||
-          d.length != 6) {
+          d.length != (d.containsKey('harvest') ? 7 : 6)) {
         bad();
       }
       final kinds = Place.values.where(
@@ -201,6 +236,25 @@ class TownIndustry {
         ..completed = integer('completed', 1000000000)
         ..served = integer('served', 1000000000)
         ..portions = integer('portions', 4);
+      if (d.containsKey('harvest')) {
+        final harvest = d['harvest'];
+        if (kind != Place.communityKitchen ||
+            harvest is! List ||
+            harvest.length != 2 ||
+            harvest[0] is! bool ||
+            harvest[1] is! int) {
+          bad();
+        }
+        b.crockSealed = harvest[0];
+        b.crocksOpened = harvest[1];
+        if (b.crocksOpened < 0 ||
+            b.crocksOpened > b.served ||
+            b.crocksOpened + (b.crockSealed ? 1 : 0) >= b.completed ||
+            (b.crockSealed && b.portions == 0) ||
+            (!b.crockSealed && b.crocksOpened == 0)) {
+          bad();
+        }
+      }
       final progress = d['progress'];
       if (progress is! num ||
           !progress.isFinite ||
@@ -212,7 +266,7 @@ class TownIndustry {
       if (b.consumed < b.completed ||
           b.consumed > b.completed + 1 ||
           (buffered(kind)
-              ? b.served + b.portions != b.completed
+              ? b.served + b.portions != b.completed + b.crocksOpened
               : b.served != 0 || b.portions != 0) ||
           b.reserved != (b.progress > 0)) {
         bad();

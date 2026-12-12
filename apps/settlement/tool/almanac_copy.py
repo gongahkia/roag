@@ -37,6 +37,8 @@ PEOPLE = {
     'marsh-snake': 'Marsh snake', 'cave-spider': 'Cave spider',
 }
 SPECIAL = {
+    'winter-grain': ('Last sheaf', 'After Grain Reserves, a cook can put aside an autumn surplus. The first meal stays on the table. Each batch takes one Provision and eight seconds of work.'),
+    'winter-crock': ('Harvest Crock', 'One spare meal occupies a kitchen shelf until winter. A cook opens the crock for the first winter guest and serves the second helping on another visit.'),
     'mountain-survey-camp': ('Ridge survey camp', 'One surveyor runs a camp beside rock and marks nearby cuts and retaining works.'),
     'mountain-trail-marker': ('Mountain trail cairn', 'Surveyors mark the route cut through a narrow ridge with small cairns.'),
     'mountain-retaining-wall': ('Pass retaining wall', 'Stone bracing and fences keep the cut open when snow slides or loose rock comes down.'),

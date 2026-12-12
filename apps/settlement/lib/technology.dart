@@ -269,6 +269,7 @@ enum Technology {
     [],
     icon: Tool.windmill,
     output: [Place.garden, Place.windmill],
+    benefit: 'In autumn a Community Kitchen seals one spare meal in a Harvest Crock. It takes up one shelf and feeds two winter guests.',
   ),
   habitatReserves(
     'Habitat Reserves',

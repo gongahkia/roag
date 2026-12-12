@@ -8723,6 +8723,38 @@
       "file": "images/atlas-volcano.png",
       "sha256": "a263dc7892b09fa783a8d570eb9dbb3fdc6cffb7926635d1fa731cbcd72bf69b"
     },
+    "winter-grain": {
+      "id": "urizen-onebit-r24-c002",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        27,
+        313,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/winter-grain.png",
+      "sha256": "65a22e955f76373ca008fc04374007b2a7e09df0a88f9daa5b03422dfefbfc37"
+    },
+    "winter-crock": {
+      "id": "urizen-onebit-r09-c071",
+      "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
+      "rect": [
+        924,
+        118,
+        12,
+        12
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "file": "images/winter-crock.png",
+      "sha256": "d53b51603776de8028895fce83f498ab557f3ad270162aea09587791bf16e4b1"
+    },
     "inn-cheese": {
       "id": "urizen-onebit-r17-c007",
       "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
@@ -22061,7 +22093,7 @@
   "runtime_atlas": {
     "file": "images/world-props-atlas.png",
     "width": 512,
-    "height": 334,
+    "height": 348,
     "padding": 1,
     "frames": {
       "arctic-ground": [
@@ -26954,86 +26986,98 @@
         12,
         12
       ],
-      "workshop": [
+      "winter-crock": [
         323,
         321,
         12,
         12
       ],
-      "yard-chicken": [
+      "winter-grain": [
         337,
         321,
         12,
         12
       ],
-      "yard-dog": [
+      "workshop": [
         351,
         321,
         12,
         12
       ],
-      "yard-fence": [
+      "yard-chicken": [
         365,
         321,
         12,
         12
       ],
-      "yard-fork": [
+      "yard-dog": [
         379,
         321,
         12,
         12
       ],
-      "yard-gate": [
+      "yard-fence": [
         393,
         321,
         12,
         12
       ],
-      "yard-goat": [
+      "yard-fork": [
         407,
         321,
         12,
         12
       ],
-      "yard-gravel": [
+      "yard-gate": [
         421,
         321,
         12,
         12
       ],
-      "yard-horse": [
+      "yard-goat": [
         435,
         321,
         12,
         12
       ],
-      "yard-kennel": [
+      "yard-gravel": [
         449,
         321,
         12,
         12
       ],
-      "yard-llama": [
+      "yard-horse": [
         463,
         321,
         12,
         12
       ],
-      "yard-nest": [
+      "yard-kennel": [
         477,
         321,
         12,
         12
       ],
-      "yard-pig": [
+      "yard-llama": [
         491,
         321,
         12,
         12
+      ],
+      "yard-nest": [
+        1,
+        335,
+        12,
+        12
+      ],
+      "yard-pig": [
+        15,
+        335,
+        12,
+        12
       ]
     },
-    "sha256": "f53a0d67da67635f772907784142cafeef4bce931db3ada2a7a9e19d5fddaeea"
+    "sha256": "3d817344787fe62052a335c02bf53264eba647d5fe3c3a26078f1896925bfbb6"
   },
   "resident_atlas": {
     "file": "images/resident-atlas.png",

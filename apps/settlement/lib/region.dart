@@ -639,7 +639,8 @@ class SettlementRegion {
         : kind == Place.mineDepot && !town.mine.depotWork(town, id)
         ? 0
         : double.infinity;
-    town.colony.servicePortions = town.industry.portions;
+    town.colony.servicePortions = (id) =>
+        town.industry.batches[id]?.ready(town.colony) ?? 0;
     town.colony.onServiceVisit = (id, p) =>
         town.industry.serve(town.colony, id, p);
     town.colony.industryDescription = (id) {
@@ -715,7 +716,15 @@ class SettlementRegion {
             town.water.spend(town, id, seconds) < seconds - 1e-6) {
           throw StateError('Missing wash water.');
         }
-        town.industry.work(town, id, kind, seconds);
+        town.industry.work(
+          town,
+          id,
+          kind,
+          seconds,
+          grainReserves:
+              kind == Place.communityKitchen &&
+              hasTechnology(Technology.grainReserves),
+        );
         return;
       }
       final good = switch (kind) {
@@ -1701,6 +1710,14 @@ class SettlementRegion {
       )) {
         bad();
       }
+    }
+    if (!region.hasTechnology(Technology.grainReserves) &&
+        towns.values.any(
+          (town) => town.industry.batches.values.any(
+            (batch) => batch.crockSealed || batch.crocksOpened > 0,
+          ),
+        )) {
+      bad();
     }
     for (final value in raw['towns'] as List) {
       if (!(value as Map).containsKey('signet')) continue;
