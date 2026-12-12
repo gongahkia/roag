@@ -2,9 +2,13 @@ import 'package:material_ui/material_ui.dart' hide Text;
 
 import 'coin_text.dart' show Text;
 
+import 'colony.dart';
 import 'opening_guide.dart';
 import 'region.dart';
 import 'rules.dart';
+
+String transferLabel(Colony c, JobTransfer offer) =>
+    'Move ${c.people[offer.homeId]!.name} from ${c.kind(offer.from)!.label}';
 
 class OpeningGuidePanel extends StatelessWidget {
   final OpeningGuide guide;
@@ -45,6 +49,7 @@ class OpeningGuideDialog extends StatelessWidget {
         choice.tool?.label ??
         switch (choice.action) {
           'resume' => 'Run at 2×',
+          'knowledge' => 'Open tech tree',
           'land-offer' => 'Review land offer',
           'discoveries' => 'Review discoveries',
           _ => 'Back to building',
@@ -68,18 +73,20 @@ class OpeningGuideDialog extends StatelessWidget {
                       '${row.met ? '✓ Met' : '○ Needed'} · ${row.label}',
                     ),
                   ),
-              const SizedBox(height: 14),
-              const Text(
-                'Escape cancels an unfinished stroke. Use Remove to take down completed construction.',
-              ),
-              if (!region.freeBuild) ...[
-                const SizedBox(height: 10),
-                Text(
-                  'Run at 2× to watch work and recovery. The town grant is ${Rules.coins(Rules.grantPerDay)} coins per day; productive work adds income.',
+              if (choice.tool != null && guide.transfer == null) ...[
+                const SizedBox(height: 14),
+                const Text(
+                  'Escape stops a stroke. Right-click a plan to cancel it and recover its cost.',
                 ),
               ],
-              const SizedBox(height: 10),
-              const Text('The Region map lets you visit your settlements.'),
+              if (!region.freeBuild &&
+                  (choice.tool != null || choice.action == 'resume') &&
+                  guide.transfer == null) ...[
+                const SizedBox(height: 10),
+                Text(
+                  'The town receives ${Rules.coins(Rules.grantPerDay)} coins each day and productive work adds income.',
+                ),
+              ],
             ],
           ),
         ),
@@ -89,6 +96,11 @@ class OpeningGuideDialog extends StatelessWidget {
           onPressed: () => Navigator.pop(context),
           child: const Text('Back to settlement'),
         ),
+        if (guide.transfer case final transfer?)
+          FilledButton(
+            onPressed: () => Navigator.pop(context, GuideChoice.move(transfer)),
+            child: Text(transferLabel(region.active.colony, transfer)),
+          ),
         if (choice.action != 'guide')
           FilledButton(
             onPressed: () => Navigator.pop(context, choice),
