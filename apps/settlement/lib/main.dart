@@ -711,7 +711,7 @@ class _LandscapePageState extends State<LandscapePage> {
     } else if (kind == _MapPressKind.build &&
         session.world.contains(cell) &&
         session.world.occupied(cell) &&
-        !(brushArmed && tool == Tool.bridge)) {
+        !brushArmed) {
       final lot = session.world.at(cell);
       final source = copyTileTool(lot);
       if (source != null && region.toolAvailable(source)) {
@@ -732,12 +732,9 @@ class _LandscapePageState extends State<LandscapePage> {
         return;
       }
       press.dragged = true;
-      final bridge =
-          press.kind == _MapPressKind.build &&
-          brushArmed &&
-          tool == Tool.bridge;
+      final brush = press.kind == _MapPressKind.build && brushArmed;
       final heldTool = press.heldTool;
-      if (bridge || (heldTool != null && now - press.startedAt >= _buildHold)) {
+      if (brush || (heldTool != null && now - press.startedAt >= _buildHold)) {
         press.painting = true;
         game.following = null;
         var tile = press.tile;
@@ -746,9 +743,9 @@ class _LandscapePageState extends State<LandscapePage> {
           tile = game.pick(press.origin);
         }
         session.beginStroke(
-          bridge ? Tool.bridge : heldTool!,
+          brush ? tool : heldTool!,
           tile,
-          copying: !bridge && press.kind == _MapPressKind.build,
+          copying: !brush && press.kind == _MapPressKind.build,
         );
       }
       if (press.movesCamera) game.cameraGesture = true;
@@ -791,7 +788,11 @@ class _LandscapePageState extends State<LandscapePage> {
     if (!session.world.contains(tile)) return;
     switch (press.kind) {
       case _MapPressKind.build:
-        openRadial(press.tile, point: e.localPosition);
+        if (brushArmed && tool != Tool.bridge) {
+          placeOnce(tool, tile);
+        } else {
+          openRadial(press.tile, point: e.localPosition);
+        }
       case _MapPressKind.secondary:
         if (session.world.occupied(tile)) {
           placeOnce(Tool.remove, tile);
@@ -1863,6 +1864,7 @@ class _LandscapePageState extends State<LandscapePage> {
   void toggleInspection() {
     cancelGesture();
     setState(() {
+      brushArmed = false;
       game.inspectMode = !game.inspectMode;
       if (!game.inspectMode) game.clearInspection();
     });
