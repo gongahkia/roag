@@ -982,6 +982,22 @@ class BuildArt {
     Place.cargoWharf: [('ship-helm', 'Helm'), ('ship-mast', 'Mast')],
   };
 
+  final _cloth = Paint()..isAntiAlias = false;
+  void _openMarket(Canvas canvas, double x, double y) {
+    const cream = Color(0xffffebae), red = Color(0xffdc7450);
+    canvas.drawRect(Rect.fromLTWH(x + 1, y + 1, 4, 1), _cloth..color = cream);
+    for (var i = 0; i < 3; i++) {
+      canvas.drawRect(
+        Rect.fromLTWH(x + i * 2, y + 2, 2, i == 1 ? 4 : 3),
+        _cloth..color = i == 1 ? cream : red,
+      );
+    }
+    canvas.drawRect(
+      Rect.fromLTWH(x + 8, y + 4, 2, 2),
+      _cloth..color = const Color(0xffffd060),
+    );
+  }
+
   void place(
     Canvas canvas,
     Landscape scene,
@@ -1061,6 +1077,9 @@ class BuildArt {
         exterior.$2,
         opacity: opacity,
       );
+      if (place == Place.market && working && opacity == 1) {
+        _openMarket(canvas, x, y);
+      }
     } else if (place == Place.apiary) {
       for (var i = 0; i < 3; i++) {
         canvas.drawRect(

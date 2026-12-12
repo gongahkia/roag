@@ -32,6 +32,18 @@ class ResidentPresentation {
     Offset(3, 1.5),
   ];
 
+  // lastShopping is recorded only after a full Market visit. Use the saved
+  // simulation clock so pausing or reloading cannot restart the reaction.
+  static bool marketBasket(Resident r, double clock) =>
+      (r.activity == Activity.returning || r.activity == Activity.home) &&
+      r.visible &&
+      r.safetyRole == null &&
+      r.lastShopping >= 0 &&
+      r.lastShopping == r.lastSocial &&
+      r.lastShopping > r.lastWork &&
+      clock >= r.lastShopping &&
+      clock - r.lastShopping < 3;
+
   static bool sleeping(Resident r, Landscape world) =>
       r.active &&
       r.arrived &&

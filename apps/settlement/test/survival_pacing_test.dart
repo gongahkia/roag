@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:roag_settlement/colony.dart';
 import 'package:roag_settlement/model.dart';
 import 'package:roag_settlement/opening_guide.dart';
 import 'package:roag_settlement/opening_guide_widgets.dart';

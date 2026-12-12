@@ -1,10 +1,16 @@
+import 'dart:ui';
+
 import 'package:flame/components.dart' show Vector2;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roag_settlement/build_art.dart';
+import 'package:roag_settlement/colony.dart';
 import 'package:roag_settlement/model.dart';
+import 'package:roag_settlement/reasons.dart';
+import 'package:roag_settlement/resident_presentation.dart';
+import 'package:roag_settlement/residents.dart';
 import 'package:roag_settlement/settlement_game.dart';
 
-import 'colony_test.dart' show village;
+import 'colony_test.dart' show advance, paint, village;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -16,9 +22,94 @@ void main() {
     expect(
       game.art.keys,
       containsAll({
+        'plot-wheelbarrow',
+        'room-basket',
         for (final exterior in BuildArt.exteriors.values) exterior.$1,
         for (final tool in Tool.values) BuildArt.frameFor(tool),
       }),
     );
   });
+
+  test(
+    'only an open Market gets an awning, never a construction ghost',
+    () async {
+      final c = village();
+      const cell = Cell(11, 14);
+      paint(c, Tool.market, cell);
+      final game = SettlementGame(c, (_) {})..onGameResize(Vector2(820, 540));
+      await game.onLoad();
+      final drawings = BuildArt(game.art);
+      Future<List<int>> market(bool working, {double opacity = 1}) async {
+        final recorder = PictureRecorder();
+        final canvas = Canvas(recorder)
+          ..translate(-cell.x * 12.0, -cell.y * 12.0);
+        drawings.place(
+          canvas,
+          c.world,
+          cell,
+          working: working,
+          opacity: opacity,
+        );
+        final picture = recorder.endRecording();
+        final image = await picture.toImage(12, 12);
+        final data = await image.toByteData();
+        image.dispose();
+        picture.dispose();
+        return data!.buffer.asUint8List();
+      }
+
+      final closed = await market(false);
+      expect(await market(true), isNot(closed));
+      expect(await market(false), closed);
+      expect(
+        await market(true, opacity: .75),
+        await market(false, opacity: .75),
+      );
+    },
+  );
+
+  test('a completed Market visit leaves a brief basket through a reload', () {
+    final c = village(green: false);
+    paint(c, Tool.market, const Cell(12, 14));
+    Resident? customer;
+    for (var i = 0; i < 2000 && customer == null; i++) {
+      for (final r in c.people.values) {
+        expect(ResidentPresentation.marketBasket(r, c.clock), isFalse);
+      }
+      c.update(.05);
+      customer = c.people.values.where((r) => r.lastShopping >= 0).firstOrNull;
+    }
+    final shopper = customer!;
+    expect(shopper.activity, Activity.returning);
+    expect(c.tradeEarned, greaterThan(0));
+    final checkpoint = c.encode();
+    expect(ResidentPresentation.marketBasket(shopper, c.clock), isTrue);
+    expect(c.encode(), checkpoint);
+    final copy = Colony.decode(checkpoint);
+    final restored = copy.people[shopper.homeId]!;
+    expect(ResidentPresentation.marketBasket(restored, copy.clock), isTrue);
+    advance(copy, 3.1);
+    expect(ResidentPresentation.marketBasket(restored, copy.clock), isFalse);
+  });
+
+  test(
+    'speech leaves the shop and the speaker visible at street zoom',
+    () async {
+      final c = village();
+      final game = SettlementGame(c, (_) {})..onGameResize(Vector2(520, 540));
+      await game.onLoad();
+      final p = c.people.values.first;
+      p
+        ..arrived = true
+        ..cell = const Cell(6, 15)
+        ..x = 6.5
+        ..y = 15.5
+        ..activity = Activity.returning
+        ..say(Reason.socialDone);
+      game.updateSpeech(.05);
+      final bubble = game.speech.visible.single;
+      final topOfShop = game.camera.localToGlobal(Vector2(6 * 12, 14 * 12));
+      expect(bubble.bounds.bottom, lessThanOrEqualTo(topOfShop.y));
+    },
+  );
 }

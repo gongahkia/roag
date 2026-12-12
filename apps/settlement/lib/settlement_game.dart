@@ -974,13 +974,16 @@ class SettlementGame extends FlameGame {
   void updateSpeech(double dt) {
     final candidates = <BubbleCandidate>[];
     if (!menuVisible) {
+      // leave the speaker and the shopfront on the far side of the lane clear.
+      final zoom = camera.viewfinder.zoom;
+      final gap = 7 * zoom + 6;
       for (final r in nearbyActors(
         camera.visibleWorldRect.inflate(24),
       ).where(residentOutside)) {
         final reason = speechReason(r);
         if (!showSpeech(r, reason)) continue;
         final position = actorPosition(r),
-            p = camera.localToGlobal(Vector2(position.dx, position.dy - 8));
+            p = camera.localToGlobal(Vector2(position.dx, position.dy - 12));
         if (p.x < 0 || p.y < 0 || p.x > size.x || p.y > size.y) continue;
         final text = bubbleText(speech.lineFor(r.homeId, reason)),
             w = text.width.ceilToDouble() + 14,
@@ -990,10 +993,11 @@ class SettlementGame extends FlameGame {
             .toDouble();
         final options =
             [
-                  Rect.fromLTWH(x, p.y - h - 10, w, h),
-                  Rect.fromLTWH(p.x + 14, p.y - h / 2, w, h),
-                  Rect.fromLTWH(p.x - w - 14, p.y - h / 2, w, h),
-                  Rect.fromLTWH(x, p.y + 40, w, h),
+                  Rect.fromLTWH(x, p.y - h - gap, w, h),
+                  Rect.fromLTWH(p.x + gap, p.y - h / 2, w, h),
+                  Rect.fromLTWH(p.x - w - gap, p.y - h / 2, w, h),
+                  Rect.fromLTWH(x, p.y + tile * zoom + 6, w, h),
+                  Rect.fromLTWH(x, p.y - h - 6, w, h),
                 ]
                 .where(
                   (b) =>
@@ -1165,7 +1169,7 @@ class SettlementGame extends FlameGame {
       final r = residents.people[bubble.residentId];
       if (r == null || !residentOutside(r)) continue;
       final actor = actorPosition(r),
-          point = camera.localToGlobal(Vector2(actor.dx, actor.dy - 8));
+          point = camera.localToGlobal(Vector2(actor.dx, actor.dy - 12));
       canvas.drawLine(
         Offset(
           point.x.clamp(bubble.bounds.left + 5, bubble.bounds.right - 5),
@@ -1359,22 +1363,62 @@ class _LandscapeLayer extends Component {
     bodyOnly: bodyOnly,
     groundOnly: groundOnly,
   );
+  final _propPaint = Paint()
+    ..filterQuality = FilterQuality.none
+    ..isAntiAlias = false;
+  void _workProp(Canvas canvas, String sprite, double x, double y, Color tint) {
+    game.art[sprite]?.render(
+      canvas,
+      position: Vector2(x, y),
+      size: Vector2.all(6),
+      overridePaint: _propPaint
+        ..colorFilter = ColorFilter.mode(tint, BlendMode.srcIn),
+    );
+  }
+
   void place(Canvas canvas, Landscape scene, Cell c, {double opacity = 1}) {
     final lot = scene.at(c), id = lot.placeId;
-    final tended = game.colony.tended[id];
     final active =
         opacity == 1 && id != null && game.colony.placeAccess(id) != null;
+    final tended = active ? game.colony.tended[id] : null;
+    final age = tended == null ? null : game.colony.clock - tended;
     drawings.place(
       canvas,
       scene,
       c,
       opacity: opacity,
-      harvestAge: tended == null ? null : game.colony.clock - tended,
+      harvestAge: age,
       working:
           active && lot.place!.workCapacity > 0 && game.colony.workers(id) > 0,
       gatheringActive:
           game.colony.event?.green == scene.at(c).placeId &&
           game.colony.event?.state == 'active',
+    );
+    if (age != null &&
+        age >= 0 &&
+        age < 3 &&
+        !game.overviewDetail &&
+        (lot.place == Place.garden || lot.place == Place.mushroomFarm)) {
+      final step = game.reducedMotion ? 2 : (age * 2).floor();
+      final x = c.x * 12.0 + step, y = c.y * 12.0 + 6;
+      canvas.drawRect(Rect.fromLTWH(x, y + 1, 6, 5), _cartShade);
+      _workProp(canvas, 'plot-wheelbarrow', x, y, const Color(0xffffdf91));
+    }
+  }
+
+  final _cartShade = Paint()..color = const Color(0xff4c402e);
+  final _wicker = Paint()..isAntiAlias = false;
+
+  void _basket(Canvas canvas, double x, double y, {double alpha = 1}) {
+    _wicker.color = const Color(0xff442d24).withValues(alpha: alpha);
+    canvas.drawRect(Rect.fromLTWH(x + .5, y + 2.5, 6, 3), _wicker);
+    canvas.drawRect(Rect.fromLTWH(x + 1.5, y + 5.5, 4, 1), _wicker);
+    _workProp(
+      canvas,
+      'room-basket',
+      x,
+      y,
+      const Color(0xffffc770).withValues(alpha: alpha),
     );
   }
 
@@ -2213,10 +2257,16 @@ class _LandscapeLayer extends Component {
               : const Color(0xffcc856c),
       );
     }
-    if (lot.cottage != null &&
-        game.colony.timeOfDay >= Rules.nightStart &&
-        game.colony.people[id]?.activity == Activity.resting) {
-      canvas.drawRect(Rect.fromLTWH(x + 7, y + 7, 2, 2), _litWindow);
+    if (lot.cottage != null) {
+      final resident = game.colony.people[id];
+      if (game.colony.timeOfDay >= Rules.nightStart &&
+          resident?.activity == Activity.resting) {
+        canvas.drawRect(Rect.fromLTWH(x + 7, y + 7, 2, 2), _litWindow);
+      } else if (!game.overviewDetail &&
+          resident?.activity == Activity.home &&
+          ResidentPresentation.marketBasket(resident!, game.colony.clock)) {
+        _basket(canvas, x + 5, y + 5);
+      }
     }
     if (state?.developed == true) {
       if (lot.cottage != null) {
@@ -2340,6 +2390,16 @@ class _LandscapeLayer extends Component {
 
   void personAccents(Canvas canvas, Resident r, double alpha) {
     final pose = game.pose(r), position = pose.feet;
+    if (!game.overviewDetail &&
+        r.activity == Activity.returning &&
+        ResidentPresentation.marketBasket(r, game.colony.clock)) {
+      _basket(
+        canvas,
+        position.dx + (pose.facing < 0 ? -7 : 1),
+        position.dy - pose.lift - 7,
+        alpha: alpha,
+      );
+    }
     if (r.activity == Activity.constructing &&
         pose.gesture > .55 &&
         identical(game.colony.construction.worker, r)) {
