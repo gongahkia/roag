@@ -1409,12 +1409,24 @@ class SettlementRegion {
       },
     if (frontier.isNotEmpty) 'frontier': frontierJson(),
   }).text;
-  factory SettlementRegion.decode(String text) {
+  factory SettlementRegion.decode(String text) => decodeCheckpoint(text).region;
+
+  static ({SettlementRegion region, int schema, bool hasDiscoveries})
+  decodeCheckpoint(String text) {
     final raw = jsonDecode(text);
-    if (raw is! Map) throw const FormatException('Invalid regional save.');
-    if (raw['schema'] != schema) {
-      return SettlementRegion.fromColony(Colony.decode(text));
+    if (raw is! Map || raw['schema'] is! int) {
+      throw const FormatException('Invalid regional save.');
     }
+    return (
+      region: raw['schema'] == schema
+          ? SettlementRegion._restore(raw)
+          : SettlementRegion.fromColony(Colony.decode(text)),
+      schema: raw['schema'] as int,
+      hasDiscoveries: raw['discoveries'] != null,
+    );
+  }
+
+  factory SettlementRegion._restore(Map raw) {
     Never bad() => throw const FormatException('Invalid regional checkpoint.');
     int integer(dynamic n, [int maximum = 1000000000000]) {
       if (n is! int || n < 0 || n > maximum) bad();
@@ -1458,7 +1470,9 @@ class SettlementRegion {
           value['name'] is! String) {
         bad();
       }
-      final c = Colony.decode(jsonEncode(value['colony']));
+      final data = value['colony'];
+      if (data is! Map) bad();
+      final c = Colony.fromRegion(data);
       final site = geography.site(value['site']);
       if (value['site'] != 'site-00' &&
           (c.world.seed != seedNumber(site.terrainSeed) ||

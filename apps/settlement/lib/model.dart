@@ -1575,11 +1575,13 @@ class Landscape {
   factory Landscape.decode(String text) => decodeCheckpoint(text).$1;
 
   // validate the terrain and share the parsed checkpoint with the colony loader.
-  static (Landscape, Map<String, dynamic>) decodeCheckpoint(String text) {
-    if (text.length > 2000000) {
+  static (Landscape, Map<String, dynamic>) decodeCheckpoint(Object source) {
+    // nested towns are already parsed. keep the same per-town encoded size limit.
+    final length = source is String ? source.length : jsonEncode(source).length;
+    if (length > 2000000) {
       throw const FormatException('File is too large.');
     }
-    final d = jsonDecode(text);
+    final d = source is String ? jsonDecode(source) : source;
     if (d is! Map<String, dynamic> ||
         ![1, 2, 3, 4, 5, 6].contains(d['schema'])) {
       throw const FormatException('Unsupported landscape format.');

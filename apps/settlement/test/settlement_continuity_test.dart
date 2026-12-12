@@ -16,6 +16,32 @@ bool plan(Colony town, Tool tool, Cell start, [Cell? end]) {
 }
 
 void main() {
+  test(
+    'regional loading validates nested towns and keeps migration metadata',
+    () {
+      final region = commerceFixture();
+      final text = region.encode(compactTerrain: true);
+      final checkpoint = SettlementRegion.decodeCheckpoint(text);
+      expect(checkpoint.schema, SettlementRegion.schema);
+      expect(checkpoint.hasDiscoveries, isTrue);
+      expect(checkpoint.region.encode(compactTerrain: true), text);
+      final raw = jsonDecode(text);
+      final town = raw['towns'].first;
+      final data = town['colony'];
+      town['colony'] = jsonEncode(data);
+      expect(
+        () => SettlementRegion.decode(jsonEncode(raw)),
+        throwsFormatException,
+      );
+      town['colony'] = data;
+      data['padding'] = 'x' * 2000000;
+      expect(
+        () => SettlementRegion.decode(jsonEncode(raw)),
+        throwsFormatException,
+      );
+    },
+  );
+
   Colony founding() =>
       ordinaryClimate(Colony(LandscapeSession(Landscape.create())));
 

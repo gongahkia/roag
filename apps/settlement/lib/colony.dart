@@ -2047,8 +2047,11 @@ class Colony extends Residents {
     return true;
   }
 
-  factory Colony.decode(String text) {
-    final (world, data) = Landscape.decodeCheckpoint(text);
+  factory Colony.decode(String text) => Colony._restore(text);
+  factory Colony.fromRegion(Map town) => Colony._restore(town);
+
+  factory Colony._restore(Object source) {
+    final (world, data) = Landscape.decodeCheckpoint(source);
     final colony = Colony(LandscapeSession(world));
     if (data['schema'] < 5) colony.incidentMode = IncidentMode.peaceful;
     if (![3, 4, 5, 6].contains(data['schema'])) {
