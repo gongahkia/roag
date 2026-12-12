@@ -343,6 +343,7 @@ extension Emergence on Colony {
       return;
     }
     world.closeRoads(closed);
+    _reconcileConstruction();
     e.passageHeld &= world.activePaths.any((c) => c.x >= 20);
     navigation.invalidate(
       world,

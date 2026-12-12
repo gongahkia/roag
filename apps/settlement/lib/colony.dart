@@ -756,8 +756,29 @@ class Colony extends Residents {
     }
     _reconcileVisitors();
     _reconcileSafety();
+    _reconcileConstruction();
     pruneFerryPassengers();
     _problems();
+  }
+
+  void _reconcileConstruction() {
+    final worker = construction.worker;
+    if (worker == null) return;
+    if (identical(worker, construction.charterWorker)) {
+      // the founding builder travels outside the resident movement loop.
+      var previous = worker.cell;
+      for (final next in worker.route) {
+        if (!world.roadStep(previous, next)) {
+          construction._release();
+          return;
+        }
+        previous = next;
+      }
+    } else if (!identical(people[worker.homeId], worker) ||
+        worker.safetyRole != null ||
+        worker.activity == Activity.waiting) {
+      construction._release();
+    }
   }
 
   void _syncJobs() {
@@ -2588,6 +2609,14 @@ class Colony extends Residents {
           flag(request, 'plan'),
         ),
       );
+    }
+    for (final resident in colony.people.values) {
+      if ((resident.activity == Activity.constructing ||
+              resident.activity == Activity.constructionTravel) &&
+          resident.safetyRole == null &&
+          !identical(resident, colony.construction.worker)) {
+        throw const FormatException('Construction worker has no assigned site.');
+      }
     }
     colony._countsDirty = true;
     colony.validatePreparedness();
