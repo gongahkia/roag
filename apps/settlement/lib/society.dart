@@ -79,7 +79,9 @@ class Society {
       for (final r in entry.value) {
         final connected = colony.connected(r) && colony.homeUsable(r);
         if (connected) homes++;
-        if (connected && r.arrived) {
+        if (connected &&
+            r.arrived &&
+            colony.workforce.agreement?.includes(r) != true) {
           state.labour++;
           if (r.workId != null &&
               colony.placeAccess(r.workId) != null &&

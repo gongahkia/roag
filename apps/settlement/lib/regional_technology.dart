@@ -1,7 +1,31 @@
 part of 'region.dart';
 
 extension RegionalTechnology on SettlementRegion {
-  void enableResearchConstruction() => constructionVersion = 4;
+  void enableResearchConstruction() {
+    constructionVersion = 4;
+    _refreshStudyOffer();
+  }
+
+  void _refreshStudyOffer() {
+    final offer = pendingDiscovery;
+    if (!researchOnlyConstruction || offer == null) return;
+    final remaining = offer.choices.where((choice) {
+      final study = choice.tool == null
+          ? null
+          : constructionResearch(choice.tool!);
+      return study == null || !hasTechnology(study);
+    }).toList();
+    if (remaining.length == offer.choices.length) return;
+    // a deferred grant cannot fund a completed study. keep the other choices
+    // and the original milestone without consuming the next seasonal draw.
+    if (remaining.isEmpty) {
+      final replacement = Discovery.values.where(eligibleDiscovery).firstOrNull;
+      if (replacement != null) remaining.add(replacement);
+    }
+    pendingDiscovery = remaining.isEmpty
+        ? null
+        : DiscoveryOffer(offer.milestone, offer.at, remaining);
+  }
 
   Iterable<Tool> technologyTools(Technology node) sync* {
     yield* node.tools;
@@ -77,6 +101,7 @@ extension RegionalTechnology on SettlementRegion {
     final price = technologyPrice(node);
     active.colony.session.money -= price;
     _grantTechnology(node);
+    _refreshStudyOffer();
     remember(
       'technology-learned',
       activeId,

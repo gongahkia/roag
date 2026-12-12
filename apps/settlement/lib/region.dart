@@ -1875,6 +1875,7 @@ class SettlementRegion {
         bad();
       }
     }
+    region._refreshStudyOffer();
     return region;
   }
 }
