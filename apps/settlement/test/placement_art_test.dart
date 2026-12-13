@@ -4,6 +4,7 @@ import 'package:flame/components.dart' show Vector2;
 import 'package:flame/game.dart' show GameWidgetState;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roag_settlement/build_art.dart';
+import 'package:roag_settlement/build_planning.dart';
 import 'package:roag_settlement/colony.dart';
 import 'package:roag_settlement/model.dart';
 import 'package:roag_settlement/reasons.dart';
@@ -84,6 +85,13 @@ void main() {
     expect(preview, isNot(grass));
     expect(preview, await sample(expected: planned));
     expect(await sample(), grass);
+    c.construction.begin(Tool.cottage, cell);
+    expect(await sample(), preview);
+    c.session.cancelStroke();
+    game.selection = BuildSelection(c, Tool.cottage)..toggle(cell);
+    expect(await sample(), preview);
+    game.selection!.toggle(cell);
+    expect(await sample(), grass);
     expect(c.world.at(cell).cottage, isNull);
   });
 
@@ -122,6 +130,28 @@ void main() {
         await market(true, opacity: .75),
         await market(false, opacity: .75),
       );
+    },
+  );
+
+  test(
+    'a player pause leaves the selected speed and queued crew intact',
+    () async {
+      final town = village()..speed = 4;
+      final game = SettlementGame(town, (_) {})
+        ..onGameResize(Vector2(820, 540));
+      await game.onLoad();
+      town.construction.begin(Tool.cottage, const Cell(11, 14));
+      expect(town.construction.queueStroke(), isTrue);
+      game.playerPaused = true;
+      final save = town.encode();
+      for (var i = 0; i < 20; i++) {
+        game.update(.05);
+      }
+      expect(town.encode(), save);
+      game.playerPaused = false;
+      game.update(.05);
+      expect(town.clock, closeTo(.2, 1e-9));
+      expect(town.construction.orders, hasLength(1));
     },
   );
 

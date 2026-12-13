@@ -30,6 +30,7 @@ import 'outdoor_animals.dart';
 import 'wilderness_motion.dart';
 import 'special_event.dart';
 import 'build_art.dart';
+import 'build_planning.dart';
 import 'almanac_records.dart';
 import 'terrain_view_cache.dart';
 import 'climate.dart';
@@ -127,6 +128,8 @@ class SettlementGame extends FlameGame {
 
   bool get travellingBetweenTowns => _landPan?.town != null;
   bool discoveryVisible = false;
+  bool playerPaused = false;
+  BuildSelection? selection;
   bool interiorVisible = false;
   Cell? movingFrom;
   ResidentPresentation presentation = ResidentPresentation();
@@ -304,18 +307,21 @@ class SettlementGame extends FlameGame {
     final tool = session.stroke?.tool ?? this.tool;
     _hoverPoint = point;
     final c = pick(point);
-    if (session.stroke?.changed.contains(c) == true ||
+    final draft = selection?.stroke;
+    if (draft?.changed.contains(c) == true ||
+        session.stroke?.changed.contains(c) == true ||
         tool == Tool.bridge && session.stroke?.source != null) {
       clearPreview();
       return;
     }
+    final planned = draft?.staged ?? session.view;
     final budget = session.stroke == null
-        ? session.money
+        ? session.money - (draft?.price ?? 0)
         : tool == Tool.bridge
         ? session.stroke!.budget
         : session.stroke!.budget - session.stroke!.price;
     if (preview?.cell == c &&
-        identical(preview?.before, session.view) &&
+        identical(preview?.before, planned) &&
         _previewBudget == budget &&
         tool != Tool.repair &&
         movingFrom == null) {
@@ -326,7 +332,7 @@ class SettlementGame extends FlameGame {
         ? tool == Tool.bridge && session.stroke?.bridgeStart != null
               ? evaluateBridge(session.world, session.stroke!.bridgeStart!, c)
               : evaluate(
-                  session.view,
+                  planned,
                   tool,
                   c,
                   conditions: session.conditions,
@@ -539,7 +545,7 @@ class SettlementGame extends FlameGame {
         }
       }
       final previousDay = colony.day;
-      if (!discoveryVisible) {
+      if (!discoveryVisible && !playerPaused) {
         if (region == null) {
           residents.update(dt);
         } else {
@@ -576,6 +582,7 @@ class SettlementGame extends FlameGame {
   }
 
   void resetPresentation() {
+    selection = null;
     _landPan = null;
     following = null;
     speech = _newSpeech();
@@ -1206,7 +1213,9 @@ class SettlementGame extends FlameGame {
     final target = recorder == null ? canvas : (Canvas(recorder)..scale(scale));
     final book = region?.almanac;
     try {
-      if (book?.enabled == true && session.stroke == null) {
+      if (book?.enabled == true &&
+          session.stroke == null &&
+          selection == null) {
         _almanacArt.active = book;
       }
       super.render(target);
@@ -1920,13 +1929,33 @@ class _LandscapeLayer extends Component {
         _ => season == Season.winter ? 'oak-winter' : 'oak',
       };
 
+  void drawProposal(Canvas canvas, Landscape next, Cell c, Tool tool) {
+    final x = c.x * 12.0, y = c.y * 12.0;
+    if (tool == Tool.clear || tool == Tool.plant) {
+      canvas.drawRect(
+        Rect.fromLTWH(x, y, 12, 12),
+        Paint()..color = const Color(0xff2e4032),
+      );
+      final lot = next.at(c);
+      drawGround(canvas, next, c, lot.terrain);
+      if (lot.scenery == Scenery.oak) {
+        frame(canvas, 'oak', c, green, opacity: .8);
+      }
+    }
+    if (next.at(c).path) road(canvas, next, c, opacity: .8);
+    if (next.at(c).place != null) {
+      place(canvas, next, c, opacity: .75);
+    }
+    if (next.at(c).cottage != null) {
+      cottage(canvas, next, c, next.at(c).cottage!, opacity: .75);
+    }
+  }
+
   @override
   void render(Canvas canvas) {
-    final stroke = game.session.stroke;
-    // removals stay provisional: residents still use the committed roads.
-    final scene = stroke?.tool == Tool.remove
-        ? game.session.world
-        : game.session.view;
+    final stroke = game.session.stroke ?? game.selection?.stroke;
+    // Residents keep using the existing street under the translucent plans.
+    final scene = game.session.world;
     final view = game.camera.visibleWorldRect;
     final regionalLayout = game.regionalViewport;
     if (regionalLayout case final layout?) {
@@ -2197,6 +2226,8 @@ class _LandscapeLayer extends Component {
       for (final c in stroke.changed) {
         final removed = stroke.tool == Tool.remove;
         final rect = Rect.fromLTWH(c.x * 12.0 + .5, c.y * 12.0 + .5, 11, 11);
+        if (!visible.overlaps(rect)) continue;
+        if (!removed) drawProposal(canvas, stroke.staged, c, stroke.tool);
         canvas.drawRect(
           rect,
           Paint()
@@ -2226,7 +2257,7 @@ class _LandscapeLayer extends Component {
     if (plan != null && scene.contains(plan.cell)) {
       final c = plan.cell, x = c.x * 12.0, y = c.y * 12.0;
       final color = plan.valid ? gold : const Color(0xffe1987b);
-      if (plan.valid && stroke == null) {
+      if (plan.valid && game.session.stroke == null) {
         final next = plan.after!;
         for (final n in plan.affected) {
           if (n == c) continue;
@@ -2246,24 +2277,7 @@ class _LandscapeLayer extends Component {
               ..strokeWidth = .35,
           );
         }
-        if (game.tool == Tool.clear || game.tool == Tool.plant) {
-          canvas.drawRect(
-            Rect.fromLTWH(x, y, 12, 12),
-            Paint()..color = const Color(0xff2e4032),
-          );
-          final lot = next.at(c);
-          drawGround(canvas, next, c, lot.terrain);
-          if (lot.scenery == Scenery.oak) {
-            frame(canvas, 'oak', c, green, opacity: .8);
-          }
-        }
-        if (next.at(c).path) road(canvas, next, c, opacity: .8);
-        if (next.at(c).place != null) {
-          place(canvas, next, c, opacity: .75);
-        }
-        if (next.at(c).cottage != null) {
-          cottage(canvas, next, c, next.at(c).cottage!, opacity: .75);
-        }
+        drawProposal(canvas, next, c, game.tool);
       }
       if (plan.movingFrom != null) {
         final from = plan.movingFrom!;
