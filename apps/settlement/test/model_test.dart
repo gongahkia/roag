@@ -51,6 +51,66 @@ void main() {
   });
 
   test(
+    'village growth keeps western plots and respects changes to a crossing',
+    () {
+      const bridge = Cell(1, 1), bank = Cell(2, 1), home = Cell(-2, 0);
+      final original = Landscape(
+        202,
+        7,
+        3,
+        [
+          for (var y = 0; y < 3; y++)
+            for (var x = -2; x < 5; x++)
+              Cell(x, y) == bridge
+                  ? const Lot(
+                      path: true,
+                      terrain: Terrain.water,
+                      bridge: BridgeAxis.horizontal,
+                    )
+                  : Lot(path: y == 1),
+        ],
+        baseWidth: 5,
+        parcels: const [
+          LandParcel.area(
+            -2,
+            0,
+            2,
+            3,
+            EnvironmentPreset.plains,
+            LandDirection.west,
+          ),
+        ],
+      );
+      final town = LandscapeSession(original);
+      expect(original.activePaths, hasLength(7));
+      expect(
+        town.installCommunity(original, {
+          home: const Lot(cottage: 1, cottageId: 'home-1'),
+          const Cell(4, 0): const Lot(place: Place.market, placeId: 'market-1'),
+        }, 2),
+        isTrue,
+      );
+      final grown = town.world;
+      expect(original.cottages, isEmpty);
+      expect(grown.cottages['home-1'], home);
+      expect(grown.places['market-1'], const Cell(4, 0));
+      expect(grown.access(home), const Cell(-2, 1));
+      expect(grown.completeBridgeCells, {bridge});
+      expect(grown.activePaths, original.activePaths);
+      grown.closeRoads({bank});
+      expect(grown.activePaths, isNot(contains(const Cell(4, 1))));
+      expect(original.activePaths, hasLength(7));
+      grown.closeRoads({});
+      expect(grown.activePaths, hasLength(7));
+      expect(town.installCommunity(grown, {bank: const Lot()}, 2), isTrue);
+      expect(town.world.completeBridgeCells, isEmpty);
+      expect(town.world.activePaths, isNot(contains(bridge)));
+      expect(town.world.access(const Cell(4, 0)), isNull);
+      expect(grown.activePaths, hasLength(7));
+    },
+  );
+
+  test(
     'seeded ground, variants and guaranteed clear lane are reproducible',
     () {
       expect(session.world.encode(), Landscape.create(202).encode());

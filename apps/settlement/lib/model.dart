@@ -1223,6 +1223,7 @@ class Landscape {
   Set<Cell> closures = const {};
   void closeRoads(Set<Cell> cells) {
     connectivityRevision++;
+    if (cells.isEmpty && closures.isEmpty) return;
     closures = Set.unmodifiable(cells);
     _activePaths = null;
     _arrivalPaths = null;
@@ -1291,9 +1292,11 @@ class Landscape {
   };
   Set<Cell> _completeBridges() {
     final valid = <Cell>{};
-    for (final c in cells) {
-      final axis = at(c).bridge;
-      if (axis == null || valid.contains(c)) continue;
+    for (var i = 0; i < lots.length; i++) {
+      final axis = lots[i].bridge;
+      if (axis == null) continue;
+      final c = cellAtIndex(i);
+      if (valid.contains(c)) continue;
       final dx = axis == BridgeAxis.horizontal ? 1 : 0, dy = 1 - dx;
       Cell offset(Cell p, int n) => Cell(p.x + dx * n, p.y + dy * n);
       var start = c;
@@ -1421,12 +1424,13 @@ class Landscape {
 
   String cottageKey(Cell c) => at(c).cottageId ?? 'legacy-${c.x}-${c.y}';
   late final Map<String, Cell> cottages = Map.unmodifiable({
-    for (final c in cells)
-      if (at(c).cottage != null) cottageKey(c): c,
+    for (var i = 0; i < lots.length; i++)
+      if (lots[i].cottage != null)
+        (lots[i].cottageId ?? cottageKey(cellAtIndex(i))): cellAtIndex(i),
   });
   late final Map<String, Cell> places = Map.unmodifiable({
-    for (final c in cells)
-      if (at(c).place != null) at(c).placeId!: c,
+    for (var i = 0; i < lots.length; i++)
+      if (lots[i].place != null) lots[i].placeId!: cellAtIndex(i),
   });
   late final Map<Place, List<MapEntry<String, Cell>>> placesByKind =
       _indexPlaces();
@@ -2819,18 +2823,43 @@ class LandscapeSession {
     )) {
       return false;
     }
-    Landscape merge(Landscape old) => Landscape(
-      old.seed,
-      old.width,
-      old.height,
-      [for (final cell in old.cells) patch[cell] ?? old.at(cell)],
-      nextCottageId: old.nextCottageId > counter ? old.nextCottageId : counter,
-      generation: old.generation,
-      parcels: old.parcels,
-      baseWidth: old.baseWidth,
-      baseHeight: old.baseHeight,
-      villageRoots: [...old.villageRoots, ...roots],
-    )..closeRoads(old.closures);
+    Landscape merge(Landscape old) {
+      final lots = old.lots.toList(growable: false);
+      for (final entry in patch.entries) {
+        lots[old.indexOf(entry.key)] = entry.value;
+      }
+      final next = Landscape(
+        old.seed,
+        old.width,
+        old.height,
+        lots,
+        nextCottageId: old.nextCottageId > counter
+            ? old.nextCottageId
+            : counter,
+        generation: old.generation,
+        parcels: old.parcels,
+        baseWidth: old.baseWidth,
+        baseHeight: old.baseHeight,
+        villageRoots: [...old.villageRoots, ...roots],
+      )..closeRoads(old.closures);
+      // Adding cottages off the road leaves the immutable road components
+      // intact. Ferry links, closures and village entrances can change them.
+      if (roots.isEmpty &&
+          old._ferryLinks.isEmpty &&
+          old.closures.isEmpty &&
+          patch.entries.every((entry) {
+            final before = old.at(entry.key), after = entry.value;
+            return !before.path &&
+                !after.path &&
+                before.bridge == null &&
+                after.bridge == null;
+          })) {
+        next._activePaths = old._activePaths;
+        next._arrivalPaths = old._arrivalPaths;
+      }
+      return next;
+    }
+
     ConstructionEdit mergeEdit(ConstructionEdit edit) => ConstructionEdit(
       merge(edit.before),
       merge(edit.after),
