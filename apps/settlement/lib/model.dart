@@ -1412,9 +1412,11 @@ class Landscape {
   Cell? access(Cell c) {
     // immutable terrain and shared closures determine access for every actor.
     // outside approach queries remain uncached, bounding this map by lot count.
-    return contains(c)
-        ? _access.putIfAbsent(indexOf(c), () => _findAccess(c))
-        : _findAccess(c);
+    if (!contains(c)) return _findAccess(c);
+    final index = indexOf(c);
+    final value = _access[index];
+    if (value != null || _access.containsKey(index)) return value;
+    return _access[index] = _findAccess(c);
   }
 
   Cell? _findAccess(Cell c) {

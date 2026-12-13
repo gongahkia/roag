@@ -296,14 +296,13 @@ class Colony extends Residents {
       if (r.safetyRole == 'evacuating' && r.safetyTarget != null) {
         _shelters.update(r.safetyTarget!, (v) => v + 1, ifAbsent: () => 1);
       }
-      if (r.workId != null) {
-        _jobs.update(r.workId!, (v) => v + 1, ifAbsent: () => 1);
-      }
-      if (r.activity == Activity.working && r.workId != null) {
-        if (hasCounters && counters.containsKey(r.workId)) {
-          _servers[r.workId!] = r;
+      final job = r.workId;
+      if (job != null) {
+        _jobs[job] = (_jobs[job] ?? 0) + 1;
+        if (r.activity == Activity.working) {
+          if (hasCounters && counters.containsKey(job)) _servers[job] = r;
+          _workers[job] = (_workers[job] ?? 0) + 1;
         }
-        _workers.update(r.workId!, (v) => v + 1, ifAbsent: () => 1);
       }
       if (hasCounters &&
           (r.activity == Activity.socialTravel ||
@@ -331,26 +330,28 @@ class Colony extends Residents {
   Iterable<MapEntry<String, Cell>> get workplaces => world.workplaces;
   Iterable<MapEntry<String, Cell>> get venues => world.venues;
   int capacity(String? id) => socialCapacity(id);
-  bool staffed(String? id) => kind(id)?.servesPortions == true
-      ? usable(id) &&
-            id != null &&
-            workers(id) > 0 &&
-            (servicePortions?.call(id) ?? 0) > 0
-      : usable(id) &&
-            (![
-                  Place.archive,
-                  Place.civicPalace,
-                  Place.market,
-                  Place.inn,
-                  Place.cargoWharf,
-                  Place.duckPond,
-                  Place.wetlandSanctuary,
-                  Place.potteryStall,
-                  Place.leatherStall,
-                  Place.toolStall,
-                  Place.windmill,
-                ].contains(kind(id)) ||
-                id != null && workers(id) > 0 && workSourceAvailable(id));
+  bool staffed(String? id) {
+    if (id == null || !usable(id)) return false;
+    final place = kind(id);
+    if (place?.servesPortions == true) {
+      return workers(id) > 0 && (servicePortions?.call(id) ?? 0) > 0;
+    }
+    return !const [
+          Place.archive,
+          Place.civicPalace,
+          Place.market,
+          Place.inn,
+          Place.cargoWharf,
+          Place.duckPond,
+          Place.wetlandSanctuary,
+          Place.potteryStall,
+          Place.leatherStall,
+          Place.toolStall,
+          Place.windmill,
+        ].contains(place) ||
+        workers(id) > 0 && workSourceAvailable(id);
+  }
+
   void _enqueue(Resident r, bool plan) {
     if (!r.active || !_queued.add(r.homeId)) return;
     planning.add(PlanningRequest(r.homeId, navigation.revision, plan));
@@ -1584,12 +1585,14 @@ class Colony extends Residents {
         final bonus = workMultiplier(r.workId);
         final family =
             householdOutput(r.homeId, workplace: job) * districtOutput(r);
+        final buildingCondition = status(r.workId)?.output ?? 1.0;
+        final societyMultiplier = societyOutput;
         final factor =
             bonus *
-            (status(r.workId)?.output ?? 1) *
+            buildingCondition *
             ((productionBonus?.call(kind(r.workId)!) ?? 1) +
                 (worksiteBonus?.call(r.workId) ?? 0)) *
-            societyOutput *
+            societyMultiplier *
             family;
         final budget = industryBudget?.call(r.workId!, job) ?? double.infinity;
         final productive = math.min(
@@ -1613,10 +1616,10 @@ class Colony extends Residents {
           productive *
               job.income *
               bonus *
-              (status(r.workId)?.output ?? 1) *
+              buildingCondition *
               ((productionBonus?.call(kind(r.workId)!) ?? 1) +
                   (worksiteBonus?.call(r.workId) ?? 0)) *
-              societyOutput *
+              societyMultiplier *
               family,
         );
         session.condition(r.workId!).productive += productive;
@@ -1626,10 +1629,10 @@ class Colony extends Residents {
             job,
             productive *
                 bonus *
-                (status(r.workId)?.output ?? 1) *
+                buildingCondition *
                 ((productionBonus?.call(kind(r.workId)!) ?? 1) +
                     (worksiteBonus?.call(r.workId) ?? 0)) *
-                societyOutput *
+                societyMultiplier *
                 family,
           );
         }

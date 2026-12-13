@@ -56,6 +56,26 @@ void main() {
       );
     },
   );
+  test(
+    'cached approaches recover after a closure and ignore outside plots',
+    () {
+      final world = Landscape.create();
+      const plot = Cell(5, 14), gate = Cell(5, 15);
+      // this outside coordinate would share the plot's index without a bounds check.
+      final outside = Cell(plot.x + world.width, plot.y - 1);
+      expect(world.indexOf(outside), world.indexOf(plot));
+      expect(world.access(plot), gate);
+      expect(world.access(outside), isNull);
+      expect(world.access(plot), gate);
+      world.closeRoads({gate});
+      expect(world.access(plot), isNull);
+      expect(world.access(plot), isNull);
+      world.closeRoads({});
+      expect(world.access(outside), isNull);
+      expect(world.access(plot), gate);
+    },
+  );
+
   test('arrival origins refresh for directed ferries and road closures', () {
     final world = Landscape(
       202,
