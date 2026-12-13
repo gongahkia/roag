@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settlement sprite catalog</title>
+<style>
+  :root { color-scheme: dark; --paper: #efe0b8; --gold: #ebc579; --line: #556053; --quiet: #c0c8b2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #18231d; color: var(--paper); font: 15px/1.45 system-ui, sans-serif; }
+  main { max-width: 1280px; margin: auto; padding: 32px clamp(14px, 4vw, 48px) 52px; }
+  h1, h2 { margin: 0 0 .35em; font-family: Georgia, serif; }
+  h1 { font-size: clamp(2rem, 6vw, 3.3rem); }
+  p { margin: .45em 0 1em; }
+  .quiet, small { color: var(--quiet); }
+  .intro { max-width: 69ch; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 24px 0 12px; align-items: end; }
+  label { display: grid; gap: 4px; }
+  .search { flex: 1 1 240px; }
+  input, select, button { border: 1px solid var(--line); border-radius: 4px; background: #25332a; color: var(--paper); padding: 8px 10px; font: inherit; }
+  button:not(:disabled), select { cursor: pointer; }
+  button:disabled { opacity: .45; }
+  button:hover:not(:disabled), button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .options { display: flex; flex-wrap: wrap; gap: 14px 25px; align-items: center; margin-bottom: 16px; }
+  .options label { display: inline-flex; align-items: center; }
+  #group-help { min-height: 1.5em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 174px), 1fr)); gap: 9px; }
+  .card { text-align: left; display: grid; gap: 8px; align-content: start; padding: 10px; min-height: 158px; }
+  .card strong { overflow-wrap: anywhere; font-size: .92rem; }
+  .curated { border-color: #a78952; }
+  .sample { background: #111b16; padding: 8px; display: grid; place-items: center; }
+  .sprite { display: block; image-rendering: pixelated; width: 48px; height: 48px; background-image: url(data:image/png;base64,ATLAS_BASE64); }
+  #pages { display: flex; gap: 12px; align-items: center; justify-content: center; margin: 18px 0; }
+  dialog { width: min(540px, calc(100% - 24px)); padding: 22px; background: #223127; color: var(--paper); border: 1px solid #a78952; border-radius: 8px; }
+  dialog::backdrop { background: #090f0bd1; }
+  dialog header { display: flex; gap: 12px; align-items: start; justify-content: space-between; }
+  dialog .sample { margin: 12px 0; height: 112px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 0; list-style: none; }
+  .chips li { border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; }
+  details { margin-top: 29px; }
+  summary { cursor: pointer; }
+</style>
+<main>
+  <h1>Settlement sprite catalog</h1>
+  <p class="intro quiet">Browse spare art from the Urizen sheet Settlement uses. Group by what a sprite depicts or by gameplay it could support. Open any tile to see its other uses and source reference.</p>
+  <div class="controls">
+    <label class="search">Search <input id="query" type="search" placeholder="Try grain, ledger, or r24-c002"></label>
+    <label>Group by
+      <select id="axis"><option value="use">Gameplay use</option><option value="form">Sprite type</option></select>
+    </label>
+    <label>Group <select id="group" aria-describedby="group-help"></select></label>
+    <label>Source match
+      <select id="match">
+        <option value="unbound">Spare art</option>
+        <option value="silhouette_matches_bound">Variants of current silhouettes</option>
+        <option value="exact_pixels_already_bound">Pixel duplicates of current art</option>
+        <option value="all">All unbound source locations</option>
+      </select>
+    </label>
+  </div>
+  <p id="group-help" class="quiet"></p>
+  <div class="options">
+    <label><input id="curated" type="checkbox"> Gameplay shortlist</label>
+    <span id="count" aria-live="polite"></span>
+  </div>
+  <section id="grid" class="grid" aria-label="Sprite results"></section>
+  <div id="pages"><button id="previous">Previous</button><span id="page"></span><button id="next">Next</button></div>
+  <details>
+    <summary>How this catalog was built</summary>
+    <p id="method"></p>
+    <p>Sprite identities draw from Urizen metadata and the repository’s pixel review. Gameplay uses are proposals. Abstract shapes and fragments may need a second look at their neighbours before use.</p>
+  </details>
+</main>
+<dialog id="detail">
+  <header><h2 id="detail-title"></h2><form method="dialog"><button>Close</button></form></header>
+  <div class="sample" id="detail-sprite"></div><p id="proposal"></p>
+  <p id="detail-info"></p><ul id="chips" class="chips"></ul>
+  <p id="reference" class="quiet"></p>
+</dialog>
+<script>
+const catalog = /* CATALOG_DATA */;
+const get = id => document.getElementById(id);
+const query = get('query'), axis = get('axis'), group = get('group'), match = get('match');
+const curated = get('curated'), grid = get('grid'), detail = get('detail');
+const labels = {
+  unbound: 'Spare source art',
+  silhouette_matches_bound: 'Similar silhouette already in Settlement',
+  exact_pixels_already_bound: 'Exact pixels already in Settlement'
+};
+const groupNames = () => axis.value === 'form' ? catalog.forms : catalog.uses;
+const size = 72;
+let page = 0, results = [];
+const availableMatches = new Set(catalog.rows.map(row => row.status));
+for (const option of [...match.options]) {
+  if (option.value !== 'all' && !availableMatches.has(option.value)) option.remove();
+}
+for (const row of catalog.rows) {
+  const uses = row.uses.map(index => catalog.uses[index][0]);
+  row.search = [row.name, row.title, row.proposal, row.id, row.where, catalog.forms[row.form][0], ...uses, ...row.tags].join(' ').toLowerCase();
+}
+catalog.rows.sort((a, b) => Number(Boolean(b.title)) - Number(Boolean(a.title)));
+get('method').textContent = 'The audit compared Settlement’s ' + catalog.used + ' source crops with the canonical pixel inventory. This page includes all ' + catalog.rows.length.toLocaleString() + ' unbound crop locations from the same Urizen sheet, including alternate silhouettes and exact copies in the Source match filter. A source binding can support several in-game states.';
+function sprite(row, scale) {
+  const image = document.createElement('span');
+  image.className = 'sprite';
+  image.style.width = image.style.height = 12 * scale + 'px';
+  image.style.backgroundSize = catalog.width * scale + 'px ' + catalog.height * scale + 'px';
+  image.style.backgroundPosition = -row.xy[0] * scale + 'px ' + -row.xy[1] * scale + 'px';
+  return image;
+}
+function open(row) {
+  get('detail-title').textContent = row.title || row.name;
+  get('detail-sprite').replaceChildren(sprite(row, 7));
+  get('proposal').textContent = row.proposal || '';
+  get('detail-info').textContent = catalog.forms[row.form][0] + ' · ' + labels[row.status];
+  get('chips').replaceChildren(...row.uses.map(index => {
+    const tag = document.createElement('li');
+    tag.textContent = catalog.uses[index][0];
+    return tag;
+  }));
+  get('reference').textContent = row.name + ' · urizen-onebit-' + row.id + ' · ' + row.confidence + ' confidence';
+  detail.showModal();
+}
+function render(scroll) {
+  const total = Math.max(1, Math.ceil(results.length / size));
+  get('count').textContent = results.length.toLocaleString() + (results.length === 1 ? ' sprite' : ' sprites');
+  get('page').textContent = 'Page ' + (page + 1) + ' of ' + total;
+  get('previous').disabled = page === 0;
+  get('next').disabled = page >= total - 1;
+  grid.replaceChildren(...results.slice(page * size, (page + 1) * size).map(row => {
+    const card = document.createElement('button');
+    card.className = 'card' + (row.title ? ' curated' : '');
+    const art = document.createElement('span'), title = document.createElement('strong'), note = document.createElement('small');
+    art.className = 'sample';
+    art.append(sprite(row, 4));
+    title.textContent = row.title || row.name;
+    note.textContent = row.title ? row.proposal : catalog.forms[row.form][0];
+    card.append(art, title, note);
+    card.addEventListener('click', () => open(row));
+    return card;
+  }));
+  if (scroll) grid.scrollIntoView({block:'start'});
+}
+function filter() {
+  const index = group.value === '' ? null : Number(group.value);
+  get('group-help').textContent = index == null ? '' : groupNames()[index][1];
+  const terms = query.value.toLowerCase().trim().split(/\s+/);
+  results = catalog.rows.filter(row => {
+    const groupFits = index == null || (axis.value === 'form' ? row.form === index : row.uses.includes(index));
+    return groupFits && (match.value === 'all' || row.status === match.value) && (!curated.checked || row.title) && terms.every(term => row.search.includes(term));
+  });
+  page = 0;
+  render(false);
+}
+function chooseAxis() {
+  group.replaceChildren(new Option('All groups', ''), ...groupNames().map(([name], index) => new Option(name, index)));
+  filter();
+}
+axis.addEventListener('change', chooseAxis);
+for (const target of [group, match, curated]) target.addEventListener('change', filter);
+query.addEventListener('input', filter);
+get('previous').addEventListener('click', () => { page--; render(true); });
+get('next').addEventListener('click', () => { page++; render(true); });
+chooseAxis();
+</script>
+</html>
