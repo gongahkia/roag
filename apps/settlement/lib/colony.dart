@@ -657,7 +657,12 @@ class Colony extends Residents {
   }
 
   @override
-  void reconcile(Landscape next, {bool restored = false, bool reset = false}) {
+  void reconcile(
+    Landscape next, {
+    bool restored = false,
+    bool reset = false,
+    Set<String>? reservedNames,
+  }) {
     if (reset || !identical(next, world)) {
       roadTravel.reconcile(next, reset: reset);
     }
@@ -736,14 +741,16 @@ class Colony extends Residents {
         if (places(kind.preferredVenue!).any((p) => placeAccess(p.key) != null))
           kind.id,
     };
-    late final usedNames = {
-      ...?neighbourNames?.call(),
-      for (final r in people.values)
-        if (known.contains(r.homeId)) r.name,
-      for (final v in visits.values) v.actor.name,
-      for (final house in households.homes.values)
-        for (final member in house.members) member.name,
-    };
+    late final usedNames =
+        reservedNames ??
+        {
+          ...?neighbourNames?.call(),
+          for (final r in people.values)
+            if (known.contains(r.homeId)) r.name,
+          for (final v in visits.values) v.actor.name,
+          for (final house in households.homes.values)
+            for (final member in house.members) member.name,
+        };
     for (final r in people.values) {
       if (!known.contains(r.homeId)) {
         r.bornAt = clock;

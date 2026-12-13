@@ -546,6 +546,11 @@ extension FrontierExploration on SettlementRegion {
   }
 
   void growVillages() {
+    // Villages can grow on the same tick. Reserve names in arrival order,
+    // without scanning the entire region again for each new cottage.
+    late final names = {
+      for (final town in towns.values) ...town.colony.livingNames,
+    };
     for (final find in frontier.where((f) => f.localVillage != null)) {
       final village = find.localVillage!, c = towns[find.site]!.colony;
       if (village.managed || clock < village.nextGrowthAt) continue;
@@ -589,7 +594,8 @@ extension FrontierExploration on SettlementRegion {
         )) {
           continue;
         }
-        c.reconcile(c.session.world);
+        c.reconcile(c.session.world, reservedNames: names);
+        names.add(c.people[id]!.name);
         village.homes.add(id);
         village.growthPlots.remove(cell);
         _arriveLocalVillage(c, [id]);

@@ -22,6 +22,43 @@ void advanceRegion(SettlementRegion r, double seconds) {
 }
 
 void main() {
+  test(
+    'villages growing together reserve the same names as ordered arrivals',
+    () {
+      final region = WorldDraft(
+        '202',
+        EnvironmentPreset.plains,
+        PlayMode.creative,
+      ).createRegion(livingTowns: true);
+      final town = ordinaryClimate(region.active.colony);
+      region.active.stage = DevelopmentStage.village;
+      for (var i = 0; i < 5; i++) {
+        expect(region.unlockParcel(EnvironmentPreset.plains), isTrue);
+      }
+      advanceRegion(region, 100);
+      final saved = region.encode(compactTerrain: true);
+      final together = SettlementRegion.decode(saved);
+      final separate = SettlementRegion.decode(saved);
+      for (final find in together.frontier) {
+        find.localVillage?.nextGrowthAt = together.clock;
+      }
+      together.growVillages();
+      for (final find in separate.frontier) {
+        if (find.localVillage == null) continue;
+        find.localVillage!.nextGrowthAt = separate.clock;
+        separate.growVillages();
+      }
+      final people = together.active.colony.people.values;
+      expect(people.length, greaterThan(town.people.length + 1));
+      expect(people.map((r) => r.name).toSet(), hasLength(people.length));
+      expect(together.encode(), separate.encode());
+      final copy = SettlementRegion.decode(
+        together.encode(compactTerrain: true),
+      );
+      expect(copy.encode(), together.encode());
+    },
+  );
+
   test('automatic local growth preserves unrelated player history and only refunds the player edit', () {
     final r = WorldDraft('202', EnvironmentPreset.plains).createRegion(),
         c = ordinaryClimate(r.active.colony);
