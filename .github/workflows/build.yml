@@ -25,7 +25,7 @@ jobs:
         run: xvfb-run -a make gui
       - name: Package only the Lua game and current artwork
         run: make package
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: classic-roag
