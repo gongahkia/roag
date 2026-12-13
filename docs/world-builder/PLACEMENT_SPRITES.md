@@ -162,10 +162,14 @@ I checked all nine packed prop keys outside the world loading list separately.
   [inspection details](../../apps/settlement/lib/main.dart). The torch also
   has a [discovery use](../../apps/settlement/lib/discoveries.dart).
 - [Almanac collection](../../apps/settlement/lib/regional_almanac.dart) records
-  `sprite:grid`. [Asset generation](../../apps/settlement/tool/assets.py) includes
-  the Godot `hammer` icon. [Unverified] I could not confirm that either icon is
-  actually displayed in play. Both remain bound. The distinct `craft-hammer`
-  and `work-hammer` are a workshop fitting and an actor pose.
+  `sprite:grid`. Searching for “surveyor” in a disposable Town showed the
+  Surveyor’s square and loaded `grid.png` in release Chromium.
+- [Asset generation](../../apps/settlement/tool/assets.py) includes the Godot
+  `hammer` icon. Searching that Town for “hammer” found nothing. Adding
+  `sprite:hammer` to a separate test copy made the Almanac display Hammer
+  and load `hammer.png`. [Unverified] I could not find an ordinary play action
+  that records this key. It remains bound. The distinct `craft-hammer` and
+  `work-hammer` are a workshop fitting and an actor pose.
 
 Original art by vurmux, pixel-boy and Hyohnoo. See the repository credits for
 source links, licence records and separate font attribution.
