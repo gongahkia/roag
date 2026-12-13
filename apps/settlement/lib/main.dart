@@ -237,6 +237,15 @@ class _LandscapePageState extends State<LandscapePage> {
       if (saved.isNotEmpty) {
         final checkpoint = SettlementRegion.decodeCheckpoint(saved);
         region = checkpoint.region;
+        if (checkpoint.recovered) {
+          try {
+            browser.backupRecovery();
+            needsMigrationSave = true;
+          } catch (_) {
+            migrationSafe = false;
+            notice = 'Your town reopened. Autosave is paused to protect the original. Export a copy from World files.';
+          }
+        }
         if (!checkpoint.hasDiscoveries) {
           try {
             browser.backupDiscoveries(saved);
@@ -260,7 +269,9 @@ class _LandscapePageState extends State<LandscapePage> {
             notice = 'Could not preserve the old save backup. Export a copy; autosave is paused.';
           }
         }
-        saveStatus = 'Saved in this browser';
+        saveStatus = migrationSafe
+            ? 'Saved in this browser'
+            : 'Not saved · export a copy';
       }
     } catch (_) {
       migrationSafe = false;

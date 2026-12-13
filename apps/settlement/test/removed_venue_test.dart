@@ -40,7 +40,10 @@ void checkOldVisit(SettlementRegion r, Resident person) {
     (p) => p['id'] == person.homeId,
   );
   row['activity'] = 'socialTravel';
-  expect(SettlementRegion.decode(jsonEncode(data)).encode(), r.encode());
+  final checkpoint = SettlementRegion.decodeCheckpoint(jsonEncode(data));
+  expect(checkpoint.recovered, isTrue);
+  expect(checkpoint.region.encode(), r.encode());
+  expect(SettlementRegion.decodeCheckpoint(r.encode()).recovered, isFalse);
 
   void rejects(void Function() edit) {
     edit();

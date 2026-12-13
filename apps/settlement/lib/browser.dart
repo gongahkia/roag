@@ -30,6 +30,9 @@ void backupRegion(String text) => _backupRegion(text.toJS);
 external void _backupDiscoveries(JSString text);
 void backupDiscoveries(String text) => _backupDiscoveries(text.toJS);
 
+@JS('settlementPlatform.backupRecovery')
+external void backupRecovery();
+
 @JS('settlementPlatform.exportFile')
 external void _export(JSString text);
 @JS('settlementPlatform.importFile')

@@ -1433,22 +1433,30 @@ class SettlementRegion {
   }).text;
   factory SettlementRegion.decode(String text) => decodeCheckpoint(text).region;
 
-  static ({SettlementRegion region, int schema, bool hasDiscoveries})
+  static ({
+    SettlementRegion region,
+    int schema,
+    bool hasDiscoveries,
+    bool recovered,
+  })
   decodeCheckpoint(String text) {
     final raw = jsonDecode(text);
     if (raw is! Map || raw['schema'] is! int) {
       throw const FormatException('Invalid regional save.');
     }
+    var recovered = false;
+    final region = raw['schema'] == schema
+        ? SettlementRegion._restore(raw, () => recovered = true)
+        : SettlementRegion.fromColony(Colony.decode(text));
     return (
-      region: raw['schema'] == schema
-          ? SettlementRegion._restore(raw)
-          : SettlementRegion.fromColony(Colony.decode(text)),
+      region: region,
       schema: raw['schema'] as int,
       hasDiscoveries: raw['discoveries'] != null,
+      recovered: recovered,
     );
   }
 
-  factory SettlementRegion._restore(Map raw) {
+  factory SettlementRegion._restore(Map raw, void Function() onRecovery) {
     Never bad() => throw const FormatException('Invalid regional checkpoint.');
     int integer(dynamic n, [int maximum = 1000000000000]) {
       if (n is! int || n < 0 || n > maximum) bad();
@@ -1495,7 +1503,7 @@ class SettlementRegion {
       }
       final data = value['colony'];
       if (data is! Map) bad();
-      final c = Colony.fromRegion(data);
+      final c = Colony.fromRegion(data, onRecovery: onRecovery);
       final site = geography.site(value['site']);
       if (value['site'] != 'site-00' &&
           (c.world.seed != seedNumber(site.terrainSeed) ||
@@ -1860,6 +1868,7 @@ class SettlementRegion {
     }
     for (final (town, good) in overfilled) {
       if (!region._recoverFairReturn(town, good)) bad();
+      onRecovery();
     }
     if (raw.containsKey('civicOrders')) {
       region._restoreCivicOrders(raw['civicOrders']);

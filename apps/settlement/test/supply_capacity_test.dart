@@ -90,7 +90,13 @@ void main() {
       final raw = jsonDecode(r.encode());
       final supplies = raw['towns'][0]['supplied'];
       supplies['provisions'] = 35;
-      final copy = SettlementRegion.decode(jsonEncode(raw));
+      final checkpoint = SettlementRegion.decodeCheckpoint(jsonEncode(raw));
+      expect(checkpoint.recovered, isTrue);
+      final copy = checkpoint.region;
+      expect(
+        SettlementRegion.decodeCheckpoint(copy.encode()).recovered,
+        isFalse,
+      );
       expect(copy.capital.supplied[food], 32);
       expect(copy.initiatives(t.siteId)!.fairImports, 3);
       expect(SettlementRegion.decode(copy.encode()).encode(), copy.encode());

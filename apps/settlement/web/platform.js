@@ -105,6 +105,17 @@
       const backup = key + '.before-discoveries-v1';
       if (localStorage.getItem(backup) === null) localStorage.setItem(backup, localStorage.getItem(key) ?? text);
     },
+    backupRecovery() {
+      const original = localStorage.getItem(key);
+      if (!original) throw new Error('Missing recovery source.');
+      const base = key + '.before-recovery-v1';
+      for (let i = 1; ; i++) {
+        const slot = i === 1 ? base : base + '.' + i;
+        const prior = localStorage.getItem(slot);
+        if (prior === original) return;
+        if (prior === null) return localStorage.setItem(slot, original);
+      }
+    },
     backupLiving(text) {
       const backup = key + '.before-living-v4';
       if (localStorage.getItem(backup) === null) localStorage.setItem(backup, text);

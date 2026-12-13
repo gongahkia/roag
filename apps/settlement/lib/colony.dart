@@ -2100,9 +2100,10 @@ class Colony extends Residents {
   }
 
   factory Colony.decode(String text) => Colony._restore(text);
-  factory Colony.fromRegion(Map town) => Colony._restore(town);
+  factory Colony.fromRegion(Map town, {void Function()? onRecovery}) =>
+      Colony._restore(town, onRecovery: onRecovery);
 
-  factory Colony._restore(Object source) {
+  factory Colony._restore(Object source, {void Function()? onRecovery}) {
     final (world, data) = Landscape.decodeCheckpoint(source);
     final colony = Colony(LandscapeSession(world));
     if (data['schema'] < 5) colony.incidentMode = IncidentMode.peaceful;
@@ -2447,6 +2448,7 @@ class Colony extends Residents {
           interruptedAtStop.add(id);
           r.activity = Activity.returning;
         }
+        if (r.activity == Activity.returning) onRecovery?.call();
       }
       if ([
             Activity.socialTravel,
