@@ -33,6 +33,7 @@ import 'build_art.dart';
 import 'build_planning.dart';
 import 'almanac_records.dart';
 import 'terrain_view_cache.dart';
+import 'canopy_rows.dart';
 import 'climate.dart';
 import 'region.dart';
 import 'vessel_presentation.dart';
@@ -1452,6 +1453,7 @@ class _LandscapeLayer extends Component {
   Landscape? _cachedScene;
   final _objectGrid = SpatialGrid<Cell>();
   final _meadowGrid = SpatialGrid<Cell>();
+  final _canopies = CanopyRows();
   final _regionalChunks = <String, TerrainChunks>{};
   SettlementRegion? _cachedRegion;
   List<Cell> _visibleMeadow = const [];
@@ -2244,7 +2246,9 @@ class _LandscapeLayer extends Component {
     }
     drawWornPaths(canvas, game.colony, scene, view);
     final visible = view.inflate(14);
+    final stillOverview = game.overviewDetail && _objectView == visible;
     updateObjectView(scene, visible);
+    _canopies.prepare(_visibleObjects, game.colony.season);
     _wilderness.update(game.session.world, visible);
     drawWaterMotion(canvas);
     // only a fixed sample of nearby canopies needs to bend to read as gusts.
@@ -2395,7 +2399,10 @@ class _LandscapeLayer extends Component {
       Season.winter => const Color(0xffa9b7af),
       _ => green,
     };
-    for (final c in _visibleObjects) {
+    void tree(Canvas layer, Cell cell) =>
+        plant(layer, canopySprite(scene, cell, season), cell, treeTint);
+    for (var i = 0; i < _visibleObjects.length; i++) {
+      final c = _visibleObjects[i];
       if (!visible.overlaps(
         Rect.fromLTWH(
           c.x * 12.0,
@@ -2412,8 +2419,10 @@ class _LandscapeLayer extends Component {
         cottage(canvas, scene, c, l.cottage!, bodyOnly: true);
       } else if (l.place != null) {
         place(canvas, scene, c);
+      } else if (stillOverview) {
+        i = _canopies.draw(canvas, scene, i, tree);
       } else {
-        plant(canvas, canopySprite(scene, c, season), c, treeTint);
+        tree(canvas, c);
       }
       buildingHistory(canvas, c, l);
     }
@@ -2872,6 +2881,7 @@ class _LandscapeLayer extends Component {
   void onRemove() {
     _lifePicture?.dispose();
     _meadowPicture?.dispose();
+    _canopies.clear();
     clearRegionalChunks();
     game.terrainChunks.clear();
     game.terrainView.clear();
