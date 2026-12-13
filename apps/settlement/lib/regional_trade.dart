@@ -427,10 +427,8 @@ extension RegionalCommerce on SettlementRegion {
     final target = good == TradeGood.materials
         ? (town.landmark == null ? 8 : 2)
         : 6;
-    return math.max(
-      0,
-      target - town.stock[good]! - town.supplied[good]! - _incoming(town, good),
-    );
+    final missing = target - town.stock[good]! - town.supplied[good]!;
+    return missing <= 0 ? 0 : math.max(0, missing - _incoming(town, good));
   }
 
   void _dispatch(RegionalTradeRoute route) {
@@ -438,7 +436,6 @@ extension RegionalCommerce on SettlementRegion {
         shipments.values.any((s) => s.route == route.id && !s.terminal)) {
       return;
     }
-    if (journey(route.a, route.b) == null) return;
     final maritime = seaLane(route.a, route.b) != null;
     final directions = [(route.a, route.b), (route.b, route.a)];
     final priorities = <int>[
@@ -456,10 +453,7 @@ extension RegionalCommerce on SettlementRegion {
       final (from, to) = directions[slot ~/ 3];
       final good = TradeGood.values[slot % 3];
       final source = towns[from]!, destination = towns[to]!;
-      final originMarket = _tradeVenue(source, maritime),
-          destinationMarket = _tradeVenue(destination, maritime);
-      if (originMarket == null ||
-          destinationMarket == null ||
+      if (source.stock[good]! <= 2 ||
           source.colony.visits.length >= 4 ||
           destination.colony.people.length < 2) {
         continue;
@@ -475,6 +469,12 @@ extension RegionalCommerce on SettlementRegion {
         ),
       );
       if (quantity <= 0) continue;
+      // both directions need the same two venues and an open connection.
+      final originMarket = _tradeVenue(source, maritime),
+          destinationMarket = _tradeVenue(destination, maritime);
+      if (originMarket == null || destinationMarket == null) return;
+      final localPath = freightPath(from, to);
+      if (localPath == null) return;
       final id = 'shipment-${nextShipment++}';
       final ship = RegionalShipment(
         id,
@@ -488,7 +488,6 @@ extension RegionalCommerce on SettlementRegion {
         originMarket,
         destinationMarket,
       );
-      final localPath = freightPath(from, to)!;
       if (source.colony.startFreight(
             id,
             originMarket,

@@ -99,6 +99,51 @@ void main() {
     add(c, Tool.plant, const Cell(2, 10));
     runUntil(r, () => town.produced[TradeGood.materials]! > before!);
   });
+  test('stocked partners skip path searches and resume deliveries when demand returns', () {
+    final setup = commerceFixture();
+    for (final town in setup.towns.values) {
+      for (final good in TradeGood.values) {
+        town.stock[good] = 12;
+        town.produced[good] = 12;
+      }
+    }
+    runUntil(
+      setup,
+      () => setup.towns.values.every((t) => setup.market(t) != null),
+    );
+    expect(setup.shipments, isEmpty);
+    setup.nextTradeAt = setup.tradeRoutes.values.single.nextAt = setup.clock;
+    final save = setup.encode();
+    final idle = SettlementRegion.decode(save),
+        live = SettlementRegion.decode(save);
+    idle.tradeRoutes.values.single.enabled = false;
+
+    int searches(SettlementRegion r) =>
+        r.towns.values.fold(0, (n, t) => n + t.colony.routeSearches);
+    idle.update(.05);
+    live.update(.05);
+    expect(live.shipments, isEmpty);
+    expect(searches(live), searches(idle));
+
+    const materials = TradeGood.materials;
+    final buyer = live.capital;
+    buyer.stock[materials] = 5;
+    expect(live.demand(buyer, materials), 3);
+    final initial = cash(live) - minted(live);
+    runUntil(live, () => live.shipments.isNotEmpty);
+    final order = live.shipments.values.single;
+    expect(order.origin, 'site-01');
+    expect(order.destination, buyer.siteId);
+    expect(order.good, materials);
+    expect(order.quantity, 3);
+    expect(live.demand(buyer, materials), 0);
+    final again = SettlementRegion.decode(live.encode(compactTerrain: true));
+    runUntil(again, () => again.tradeRoutes.values.single.deliveries == 1);
+    expect(again.capital.supplied[materials], 3);
+    expect(again.shipments.values.single.state, ShipmentState.delivered);
+    expect(cash(again) - minted(again), initial);
+  });
+
   test('automatic trade reserves real goods, pays once at actual arrival and is zero-sum', () {
     final r = commerceFixture(), initialCash = cash(r), initialMint = minted(r);
     runUntil(r, () => r.tradeRoutes.values.single.deliveries >= 3);
