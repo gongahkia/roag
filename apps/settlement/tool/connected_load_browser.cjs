@@ -186,7 +186,12 @@ async function probe(browser, url, scenario) {
       advancedShipments,offscreenTownsThatEarned};
   }
   const button = name => page.getByRole('button',{name,exact:typeof name==='string'}).first();
-  const hud = name => button(new RegExp('^Region.*'+name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
+  const legacyHud = name => button(new RegExp('^Region.*'+name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
+  const hud = id => page.locator('[flt-semantics-identifier="region-button-'+id+'"]')
+    .or(legacyHud(info.names[id])).first();
+  const savedTown = () => page.evaluate(()=>connectedLoad.saves.findLast(save=>save.written)?.active);
+  const waitForTown = (id, timeout=20000) => page.waitForFunction(id=>
+    connectedLoad.saves.findLast(save=>save.written)?.active===id,id,{timeout});
   async function click(target) {
     await target.waitFor({state:'visible'});
     let box=await target.boundingBox();
@@ -297,9 +302,9 @@ async function probe(browser, url, scenario) {
     await click(tool);
   }
   async function headHome() {
-    await townAction(/^Region/);
+    await townAction(/^Region(?: ·|$)/);
     await click(page.locator('[flt-semantics-identifier="regional-'+info.active+'"]'));
-    await hud(info.names[info.active]).waitFor();
+    await waitForTown(info.active);
   }
   async function quickPan(from, to) {
     const y=394;
@@ -331,7 +336,7 @@ async function probe(browser, url, scenario) {
     } else {
       let imported;
       result.checks.importDisplayed=await phase('import',async()=>{
-        await townAction(/^Region/);
+        await townAction(/^Region(?: ·|$)/);
         await click(button('World files'));
         const uploading=page.waitForEvent('filechooser');
         await click(button('Import'));
@@ -339,7 +344,7 @@ async function probe(browser, url, scenario) {
         await click(button('Replace settlement'));
         await page.waitForFunction(()=>connectedLoad.saves.some(s=>s.clock>=120 && s.end));
         imported=await page.evaluate(()=>connectedLoad.saves.find(s=>s.clock>=120 && s.end));
-        await hud(info.names[info.active]).waitFor();
+        await hud(info.active).waitFor();
       });
       result.checks.importPersisted=imported?.written===true;
       if (!imported) throw Error('The stress fixture never reached the live game');
@@ -379,8 +384,8 @@ async function probe(browser, url, scenario) {
         const forward=i%2===0;
         await quickPan(forward?115:805,forward?805:115);
         if (i===0) {
-          result.checks.crossedSeam=await hud(info.names[info.west])
-            .waitFor({timeout:6000}).then(()=>true,()=>false);
+          result.checks.crossedSeam=await waitForTown(info.west,6000)
+            .then(()=>true,()=>false);
         }
       }
       await page.mouse.move(510,425);
@@ -390,7 +395,7 @@ async function probe(browser, url, scenario) {
       }
     });
     result.checks.panVisitedTowns=await page.evaluate(()=>[...new Set(connectedLoad.saves.map(s=>s.active).filter(Boolean))]);
-    if (!(await hud(info.names[info.active]).isVisible())) await headHome();
+    if (await savedTown()!==info.active) await headHome();
     await phase('construction',place);
     await page.keyboard.press('Escape');
     await phase('townsfolk',async()=>{
@@ -430,12 +435,12 @@ async function probe(browser, url, scenario) {
       await click(button('Back to town'));
     });
     await phase('regional-map-and-travel',async()=>{
-      await townAction(/^Region/);
+      await townAction(/^Region(?: ·|$)/);
       await click(page.locator('[flt-semantics-identifier="regional-'+info.far+'"]'));
-      await hud(info.names[info.far]).waitFor({timeout:30000});
+      await waitForTown(info.far,30000);
     });
     await phase('export',async()=>{
-      await townAction(/^Region/);
+      await townAction(/^Region(?: ·|$)/);
       await click(button('World files'));
       const download=page.waitForEvent('download');
       await click(button('Export'));
@@ -454,7 +459,7 @@ async function probe(browser, url, scenario) {
     start=now();
     await page.reload();
     await ready();
-    if (terminal.active) await hud(info.names[terminal.active]).waitFor();
+    if (terminal.active) await hud(terminal.active).waitFor();
     result.restartMs=now()-start;
     result.checks.restartTowns=await page.evaluate(()=> {
       try {return JSON.parse(settlementPlatform.load()).towns?.length;}
