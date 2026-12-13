@@ -256,25 +256,66 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(DecisionOffer), findsNWidgets(2));
       expect(find.text('Woodcutter’s cache'), findsOneWidget);
+      expect(
+        find.text(
+          'Build or reopen a road from your town to a tile beside this site.',
+        ),
+        findsOneWidget,
+      );
       final actions = find.byType(DecisionActions);
       expect(
-        find.descendant(
-          of: actions,
-          matching: find.byTooltip('Consider later'),
-        ),
+        find.descendant(of: actions, matching: find.text('Consider later')),
         findsOneWidget,
       );
       expect(
         tester
             .widgetList<FilledButton>(find.byType(FilledButton))
             .where((button) => button.enabled),
-        isEmpty,
+        hasLength(2),
       );
-      expect(find.text('Show on map'), findsNothing);
-      await tester.tap(find.byTooltip('Show on map'));
+      expect(find.text('Survey landscape'), findsNothing);
+      await tester.tap(find.text('Show on map'));
       await tester.pumpAndSettle();
       expect(result, FrontierChoiceResult.locate);
       expect(region.openFrontierChoices, [findSite]);
+    },
+  );
+
+  testWidgets(
+    'the road surveyor reports the outcome and updates after restoration',
+    (tester) async {
+      final region = ridge()..setFreeBuild(true);
+      const cell = Cell(4, 16);
+      final ruins = FrontierFind(region.activeId, -1, cell, FrontierKind.ruins)
+        ..ruinTheme = RuinTheme.colonnade
+        ..reportedAt = 0;
+      region.frontier.add(ruins);
+      expect(region.exploreFrontier(ruins), isTrue);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: FrontierDialog(
+              region,
+              find: ruins,
+              restore: region.restoreRuin,
+            ),
+          ),
+        ),
+      );
+      expect(find.text('The road surveyor'), findsOneWidget);
+      await tester.tap(find.text('Show full line'));
+      await tester.pump();
+      expect(
+        find.textContaining('We finished studying the ruins'),
+        findsOneWidget,
+      );
+      expect(find.text('Show on map'), findsOneWidget);
+      expect(find.text('Survey ruins'), findsNothing);
+      await tester.tap(find.text('Restore heritage site'));
+      await tester.pump();
+      expect(region.active.colony.world.at(cell).place, Place.ancientColumn);
+      expect(find.text('Restored as Ancient Column.'), findsOneWidget);
+      expect(find.text('Restore heritage site'), findsNothing);
     },
   );
 

@@ -106,7 +106,7 @@ enum Technology {
     4,
     16,
     [founding],
-    [Tool.stoneRoad, Tool.repair],
+    [Tool.stoneRoad, Tool.roadLantern, Tool.repair],
     benefit: 'Regional trade journeys take 10% less time.',
   ),
   watch(

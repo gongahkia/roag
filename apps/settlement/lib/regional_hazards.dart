@@ -196,7 +196,7 @@ extension RegionalHazards on Colony {
   bool _watchNear(Cell cell) => people.values.any(
     (r) =>
         r.activity == Activity.working &&
-        kind(r.workId) == Place.watchpost &&
+        kind(r.workId)?.watchStation == true &&
         ready(r) &&
         _nearDistrict(r.cell, cell, 6),
   );
@@ -422,7 +422,7 @@ extension RegionalHazards on Colony {
         when e.kind == IncidentKind.piracy) {
       final protected = people.values.any(
         (r) =>
-            kind(r.workId) == Place.watchpost &&
+            kind(r.workId)?.watchStation == true &&
             r.activity == Activity.working &&
             ready(r) &&
             travelDistance(r.cell, pier) <= 4,

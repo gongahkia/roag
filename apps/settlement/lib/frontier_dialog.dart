@@ -2,18 +2,19 @@ import 'dart:async';
 
 import 'package:flame/components.dart' show Sprite;
 
-import 'ruin_view.dart';
-import 'frontier_life_view.dart';
-
 import 'package:material_ui/material_ui.dart' hide Text;
 
 import 'coin_text.dart' show Text;
 
+import 'decision_dialogue.dart' show DecisionLine;
 import 'discovery_dialog.dart';
 import 'region.dart';
 import 'rules.dart';
 
 enum FrontierChoiceResult { locate, resolved }
+
+DecisionLine _surveyor(String words) =>
+    (name: 'The road surveyor', sprite: 'person-hood-v1-teal', words: words);
 
 class FrontierChoiceDialog extends StatefulWidget {
   const FrontierChoiceDialog(
@@ -79,7 +80,7 @@ class _FrontierChoiceDialogState extends State<FrontierChoiceDialog> {
         : stewardship
         ? FrontierResolution.stewardship
         : null;
-    final alternateIssue = alternate == null
+    final alternateIssue = alternate == null || issue != null
         ? null
         : region.frontierIssue(find, resolution: alternate);
     final amount = region.frontierSupplyAmount(find);
@@ -89,7 +90,7 @@ class _FrontierChoiceDialogState extends State<FrontierChoiceDialog> {
             ? 'Stock the pantry'
             : 'Salvage loose stone',
       FrontierResolution.stewardship => 'Take stewardship',
-      _ => 'Survey the landscape',
+      _ => '',
     };
     final survey =
         find.expedition?.report ??
@@ -103,19 +104,13 @@ class _FrontierChoiceDialogState extends State<FrontierChoiceDialog> {
 
     return DecisionOffersDialog(
       title: find.label,
-      description: notice ?? '',
-      dialogue: [
-        (
-          name: 'The road surveyor',
-          sprite: 'person-hood-v1-teal',
-          words: survey,
-        ),
-      ],
+      description: notice ?? issue ?? '',
+      dialogue: [_surveyor(survey)],
       offers: [
         DecisionOffer(
           identifier: 'frontier-explore',
           title: title,
-          terms: [('Gain', outcome), if (issue != null) ('Required', issue)],
+          terms: [('Gain', outcome)],
         ),
         if (alternate != null)
           DecisionOffer(
@@ -137,30 +132,17 @@ class _FrontierChoiceDialogState extends State<FrontierChoiceDialog> {
       actions: [
         DecisionUtility(
           label: 'Consider later',
-          sprite: 'round3-scroll',
           onPressed: () => Navigator.pop(context),
         ),
         DecisionUtility(
           label: 'Show on map',
-          sprite: 'gate-sign',
           onPressed: () => Navigator.pop(context, FrontierChoiceResult.locate),
         ),
-        if (alternate == null)
-          DecisionUtility(
-            label: alternateTitle,
-            sprite: 'round3-written-scroll',
-            onPressed: () => showDialog<void>(
-              context: context,
-              builder: (_) => FrontierLifeView(
-                find,
-                region.active.colony.world.seed,
-                widget.art,
-              ),
-            ),
-          )
-        else
+        if (alternate != null)
           FilledButton(
-            onPressed: alternateIssue == null ? () => resolve(alternate) : null,
+            onPressed: issue == null && alternateIssue == null
+                ? () => resolve(alternate)
+                : null,
             child: Text(alternateTitle),
           ),
         FilledButton(
@@ -217,159 +199,158 @@ class _FrontierDialogState extends State<FrontierDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final region = widget.region;
-    final find = widget.find;
-    return AlertDialog(
-      title: Text(find.label),
-      content: SizedBox(
-        width: 540,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (notice.isNotEmpty) Text(notice),
-              Row(
-                children: [
-                  Image.asset(
-                    'assets/images/${find.sprite}.png',
-                    width: 36,
-                    height: 36,
-                    fit: BoxFit.contain,
-                    filterQuality: FilterQuality.none,
-                    color: const Color(0xffe4cc92),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Text(
-                      'Surveyed at ${find.focusCell.x + 1}, ${find.focusCell.y + 1}',
-                      style: const TextStyle(color: Color(0xffead39b)),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              Text(
-                find.localVillage != null
-                    ? '${find.localVillage!.homes.where(region.active.colony.world.cottages.containsKey).length} homes · ${find.localVillage!.layout}. '
-                          '${region.active.colony.world.pathComponent(region.active.colony.world.arrival).contains(find.localVillage!.root) ? 'Connected to your town.' : 'Independent local lanes; join them to your town with roads.'} '
-                          'Click any house to inspect its resident. People use real local jobs and social spaces. '
-                          '${find.localVillage!.managed ? 'You are managing further building.' : 'This community can grow toward six homes; building here puts you in charge.'}'
-                    : find.kind == FrontierKind.village
-                    ? find.villageSite != null
-                          ? 'Previously discovered regional village: ${region.towns[find.villageSite]!.name}. Its existing map, residents and progress are preserved.'
-                          : 'Reveal an older discovery in an available clearing on this map. Existing buildings and roads are kept.'
-                    : 'The expedition has returned from this site.',
-              ),
-              const SizedBox(height: 8),
-              if (!find.claimed && region.frontierIssue(find) != null)
-                Text(
-                  region.frontierIssue(find)!,
-                  style: const TextStyle(color: Color(0xffd6b797)),
-                ),
-              if (find.claimed) const Text('Explored · outcome saved'),
-              if (find.ruinTheme != null) ...[
-                const SizedBox(height: 8),
-                Text(
-                  'Restore as ${find.ruinTheme!.tool.label}: ${region.freeBuild ? 'free' : '${Rules.coins(Rules.cost(find.ruinTheme!.tool.name))} coins'}. '
-                  'The restored site uses ordinary construction and can house residents. Exploration rewards are not repeated. Keep the site cell clear and a connected road beside it.',
-                ),
-                if (region.ruinRestored(find))
-                  const Text('Restored · civic site on the town map')
-                else if (find.claimed &&
-                    region.ruinRestorationIssue(find) != null)
-                  Text(region.ruinRestorationIssue(find)!),
-                if (find.claimed &&
-                    !region.ruinRestored(find) &&
-                    widget.restore != null)
-                  FilledButton(
-                    onPressed: region.ruinRestorationIssue(find) == null
-                        ? () {
-                            notice = widget.restore!(find)
-                                ? 'Restored on the town map.'
-                                : 'Restoration could not be completed; the map was kept.';
-                            setState(() {});
-                          }
-                        : null,
-                    child: const Text('Restore heritage site'),
-                  ),
-              ],
+    final region = widget.region, find = widget.find;
+    final plan = find.ruinTheme?.tool;
+    final restored = plan != null && region.ruinRestored(find);
+    final restoreIssue = plan != null && find.claimed && !restored
+        ? region.ruinRestorationIssue(find)
+        : null;
+    final issue = find.claimed ? null : region.frontierIssue(find);
+    final canRequestConservation =
+        find.kind == FrontierKind.ruins && find.claimed && !restored;
+    final conservation = region.active.conservation.orders[find.id];
+    final conservationIssue = canRequestConservation && conservation == null
+        ? region.conservationIssue(find)
+        : null;
+    final words = notice.isNotEmpty
+        ? notice
+        : restored
+        ? 'The crew finished the ${plan.label}. You can see our work on the town map.'
+        : switch (find.kind) {
+            FrontierKind.ruins when find.keptSupplies =>
+              'We salvaged the loose stone and sent it to the town stores.',
+            FrontierKind.ruins when find.claimed => 'We finished studying the ruins and brought our finds back to town.',
+            FrontierKind.treasure when find.keptSupplies =>
+              'We took the provisions from the cache to the town stores.',
+            FrontierKind.treasure when find.claimed =>
+              'We opened the cache and brought the coins back to town.',
+            FrontierKind.village when find.villageSite != null =>
+              'I marked ${region.towns[find.villageSite]!.name} on the regional map. You can visit the village from here.',
+            FrontierKind.village =>
+              'I’ve marked the settlement our crew heard about.',
+            _ => 'I’ve marked the site the crew reported.',
+          };
+    final proposal = plan == null || restored
+        ? ''
+        : 'We can restore the site as a ${plan.label}. Leave the site clear and keep a connected road beside it.';
 
-              Wrap(
-                spacing: 12,
-                children: [
-                  TextButton(
-                    onPressed: () =>
-                        Navigator.pop(context, FrontierAction(find)),
-                    child: Text(
-                      find.localVillage != null
-                          ? 'View village'
-                          : 'Show on map',
-                    ),
-                  ),
-                  if (region.journeyVersion > 0)
-                    TextButton(
-                      onPressed: () => showDialog<void>(
-                        context: context,
-                        builder: (_) => FrontierLifeView(
-                          find,
-                          region.active.colony.world.seed,
-                          widget.art,
-                        ),
-                      ),
-                      child: const Text('Survey landscape'),
-                    ),
-                  if (region.journeyVersion > 0)
-                    TextButton(
-                      onPressed: () => showDialog<void>(
-                        context: context,
-                        builder: (_) => FrontierLifeView(
-                          find,
-                          region.active.colony.world.seed,
-                          widget.art,
-                          district: true,
-                        ),
-                      ),
-                      child: const Text('Survey working district'),
-                    ),
-                  if (find.claimed && find.kind == FrontierKind.ruins)
-                    TextButton(
-                      onPressed: () async {
-                        final started = await showDialog<bool>(
-                          context: context,
-                          builder: (_) => RuinView(
-                            region: region,
-                            find: find,
-                            art: widget.art,
-                            onChanged: () {
-                              widget.onChanged?.call();
-                            },
-                          ),
-                        );
-                        if (context.mounted && started == true) {
-                          Navigator.pop(context);
-                        }
-                      },
-                      child: const Text('Survey ruins'),
-                    ),
-                  if (find.villageSite != null)
-                    FilledButton(
-                      onPressed: () => Navigator.pop(
-                        context,
-                        FrontierAction(find, visit: true),
-                      ),
-                      child: const Text('Visit village'),
-                    ),
-                ],
-              ),
-            ],
+    return DecisionOffersDialog(
+      title: find.label,
+      dialogue: [
+        _surveyor([words, proposal].where((text) => text.isNotEmpty).join(' ')),
+      ],
+      offers: [
+        DecisionOffer(
+          identifier: 'frontier-site-report',
+          title: 'Survey notes',
+          terms: [
+            (
+              'Location',
+              'Surveyed at ${find.focusCell.x + 1}, ${find.focusCell.y + 1}',
+            ),
+            if (restored)
+              ('Status', 'Restored as ${plan.label}.')
+            else if (find.claimed)
+              ('Status', 'Expedition complete. The reward has been collected.'),
+            if (issue != null) ('Required', issue),
+          ],
+          details: Align(
+            alignment: Alignment.centerLeft,
+            child: Image.asset(
+              'assets/images/${find.sprite}.png',
+              width: 32,
+              height: 32,
+              filterQuality: FilterQuality.none,
+              color: const Color(0xffe4cc92),
+              excludeFromSemantics: true,
+            ),
           ),
         ),
-      ),
+        if (plan != null && !restored)
+          DecisionOffer(
+            identifier: 'frontier-restoration',
+            title: 'Restore as ${plan.label}',
+            terms: [
+              (
+                'Cost',
+                region.freeBuild
+                    ? 'Free'
+                    : '${Rules.coins(Rules.cost(plan.name))} coins',
+              ),
+              (
+                'Outcome',
+                'A functioning ${plan.label} built through ordinary construction.',
+              ),
+              if (restoreIssue != null) ('Required', restoreIssue),
+            ],
+          ),
+        if (canRequestConservation)
+          DecisionOffer(
+            identifier: 'frontier-conservation',
+            title: 'Conserve as a Ruin Court',
+            terms: [
+              (
+                'Cost',
+                region.freeBuild
+                    ? 'One Material and one Ware.'
+                    : 'One Material, one Ware and 7 coins.',
+              ),
+              (
+                'Work',
+                '24 productive seconds at an Archive after studying the records.',
+              ),
+              if (conservationIssue != null) ('Required', conservationIssue),
+              if (conservation != null)
+                (
+                  'Status',
+                  conservation.complete
+                      ? 'The Ruin Court is open to visitors.'
+                      : '${conservation.progress.toStringAsFixed(1)} of 24 productive seconds.',
+                ),
+            ],
+          ),
+      ],
       actions: [
-        TextButton(
+        DecisionUtility(
+          label: 'Back to town',
           onPressed: () => Navigator.pop(context),
-          child: const Text('Back to town'),
         ),
+        DecisionUtility(
+          label: find.localVillage != null ? 'View village' : 'Show on map',
+          onPressed: () => Navigator.pop(context, FrontierAction(find)),
+        ),
+        if (find.villageSite != null)
+          DecisionUtility(
+            label: 'Visit village',
+            onPressed: () =>
+                Navigator.pop(context, FrontierAction(find, visit: true)),
+          ),
+        if (canRequestConservation && conservation == null)
+          FilledButton(
+            onPressed: conservationIssue == null
+                ? () {
+                    if (!region.conserveRuin(find)) return;
+                    widget.onChanged?.call();
+                    setState(
+                      () => notice =
+                          'We’ll conserve the remains as a Ruin Court.',
+                    );
+                  }
+                : null,
+            child: const Text('Choose conservation'),
+          ),
+        if (plan != null && find.claimed && !restored && widget.restore != null)
+          FilledButton(
+            onPressed: restoreIssue == null
+                ? () => setState(() {
+                    notice = widget.restore!(find)
+                        ? 'We’ll send builders to restore the site.'
+                        : widget.region.active.colony.session.historyError ??
+                              'The crew couldn’t schedule the restoration.';
+                  })
+                : null,
+            child: const Text('Restore heritage site'),
+          ),
       ],
     );
   }

@@ -1,5 +1,6 @@
 // all tunable colony rules use simulation seconds and thousandths of a coin.
 abstract final class Rules {
+  static const minCameraZoom = 1.0, maxCameraZoom = 6.0;
   static const ferrySpeed = 1.5, ferryBoarding = 1.5;
   static const ferryCapacity = 2, ferryLimit = 8, ferryCourseLimit = 129;
   static const simulationSpeeds = [0, 1, 2, 4, 8, 12, 16, 20];
@@ -9,6 +10,9 @@ abstract final class Rules {
   static const planningBudget = 8;
   static const adaptivePlanningPopulation = 150, planningCohortTicks = 5;
   static const stoneSpeed = 1.18, rainCost = 1.25, briskSpeed = 1.08;
+  static const wornRoadTrips = 12, wornRoadSpeed = 1.10;
+  static const nightJourneyLength = 10, roadLanternRadius = 2;
+  static const restedTravelSpeed = 1.10;
   static const gardenPathBenefit = 3, sociableBenefit = 3;
   static const tradeCredit = 250, marketDayBonus = 250;
   static const specialDuration = 25.0, specialCooldown = 15.0;
@@ -16,6 +20,7 @@ abstract final class Rules {
   static const morningEnd = 15.0, eveningStart = 90.0, nightStart = 125.0;
   static const startingMoney = 200000;
   static const costs = {
+    'roadLantern': 4000,
     'surveyCamp': 14000,
     'mountainCut': 5000,
     'retainedPass': 4000,

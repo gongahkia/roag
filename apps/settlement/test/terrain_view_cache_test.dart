@@ -65,7 +65,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test('screen-resolution terrain preserves nearest pixels, alpha borders, fractional pans and every integer zoom', () async {
     final image = source(), cache = TerrainViewCache();
-    for (final zoom in [2, 3, 4, 5, 6, 8, 12]) {
+    for (final zoom in [1, 2, 3, 4, 5, 6, 8, 12]) {
       for (final pan in [
         const Offset(-8, -4),
         const Offset(3.125, 9.875),
@@ -87,7 +87,7 @@ void main() {
     for (var i = 0; i < 3; i++) {
       await frame(image, pan, 4, cache: cache);
     }
-    for (final zoom in [3, 12, 2, 8, 6, 4]) {
+    for (final zoom in [3, 12, 1, 2, 8, 6, 4]) {
       for (final allow in [true, false, true, true]) {
         expect(
           await frame(image, pan, zoom, cache: cache, allow: allow),

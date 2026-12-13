@@ -16,6 +16,20 @@ class TownNotice {
   final VoidCallback open;
 }
 
+class PendingNoticeBadge extends StatelessWidget {
+  const PendingNoticeBadge(this.count, {super.key});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) => Badge.count(
+    count: count,
+    backgroundColor: const Color(0xffaa4738),
+    textColor: const Color(0xfffff1df),
+    textStyle: const TextStyle(fontFamily: 'BigBlue', fontSize: 10),
+  );
+}
+
 class TownNoticeboard extends StatelessWidget {
   const TownNoticeboard(this.town, this.notices, {super.key});
 
@@ -152,11 +166,7 @@ class _PinnedFlyer extends StatelessWidget {
                         ],
                         if (notice.pending > 1) ...[
                           const Spacer(),
-                          Badge.count(
-                            count: notice.pending,
-                            backgroundColor: const Color(0xffaa4738),
-                            textColor: const Color(0xfffff1df),
-                          ),
+                          PendingNoticeBadge(notice.pending),
                         ],
                       ],
                     ),

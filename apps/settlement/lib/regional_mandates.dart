@@ -55,12 +55,88 @@ class CivicOrder {
 }
 
 extension RegionalMandates on SettlementRegion {
-  String? tradePostIssue(String id, {bool checkPrice = true}) {
+  ({RegionalTown town, WorkforceAssignment assignment})? workforceOffer(
+    RegionalTown sender,
+  ) {
+    final colony = sender.colony;
+    if (colony.day < 3 ||
+        colony.people.length < 6 ||
+        colony.workforce.agreement != null ||
+        colony.workforce.nextOffer > colony.clock) {
+      return null;
+    }
+    RegionalTown? harvest;
+    for (final destination in towns.values) {
+      if (destination == sender ||
+          !destination.colony.world.roadCell(
+            destination.colony.world.arrival,
+          ) ||
+          freightPath(sender.siteId, destination.siteId) == null) {
+        continue;
+      }
+      if (destination.colony.construction.orders.isNotEmpty) {
+        return (town: destination, assignment: WorkforceAssignment.roadCrew);
+      }
+      if (destination.colony.world.workplaces.any((entry) {
+        final place = destination.colony.kind(entry.key);
+        return (place?.producesProvisions == true ||
+                place == Place.communityKitchen) &&
+            destination.colony.placeAccess(entry.key) != null;
+      })) {
+        harvest ??= destination;
+      }
+    }
+    return harvest == null
+        ? null
+        : (town: harvest, assignment: WorkforceAssignment.harvestCrew);
+  }
+
+  bool acceptWorkforce(
+    RegionalTown sender,
+    String destination,
+    WorkforceAssignment assignment,
+  ) {
+    final offer = workforceOffer(sender);
+    if (offer?.town.siteId != destination ||
+        offer?.assignment != assignment ||
+        !sender.colony.workforce.accept(assignment, destination)) {
+      return false;
+    }
+    sender.chronicle.add(
+      clock,
+      'Two residents volunteered to help ${offer!.town.name}.',
+    );
+    offer.town.chronicle.add(
+      clock,
+      '${sender.name} is sending a ${assignment.label.toLowerCase()}.',
+    );
+    return true;
+  }
+
+  int _loanedWorkers(String destination, WorkforceAssignment assignment) {
+    var count = 0;
+    for (final source in towns.values) {
+      final dispatch = source.colony.workforce;
+      final agreement = dispatch.agreement;
+      if (agreement?.destination == destination &&
+          agreement?.assignment == assignment) {
+        count += dispatch.present;
+      }
+    }
+    return count;
+  }
+
+  String? tradePostIssue(
+    String id, {
+    bool checkPrice = true,
+    RegionalTown? from,
+  }) {
     if (!geography.sites.any((s) => s.id == id)) return 'Unknown location.';
     if (charterDistricts.containsKey(id)) {
       return 'This district already has a charter.';
     }
-    if (!freeBuild && active.stage.index < DevelopmentStage.town.index) {
+    if (!freeBuild &&
+        (from ?? active).stage.index < DevelopmentStage.town.index) {
       return 'Reach Town to petition for a trading post.';
     }
     return _foundingIssue(
@@ -71,11 +147,13 @@ extension RegionalMandates on SettlementRegion {
     );
   }
 
-  Iterable<RegionalSite> get tradePostSites => geography.sites.where(
-    (site) =>
-        !towns.containsKey(site.id) &&
-        tradePostIssue(site.id, checkPrice: false) == null,
-  );
+  Iterable<RegionalSite> get tradePostSites => tradePostSitesFrom(active);
+  Iterable<RegionalSite> tradePostSitesFrom(RegionalTown town) =>
+      geography.sites.where(
+        (site) =>
+            !towns.containsKey(site.id) &&
+            tradePostIssue(site.id, checkPrice: false, from: town) == null,
+      );
 
   bool charterTradePost(String id) {
     if (tradePostIssue(id) != null) return false;

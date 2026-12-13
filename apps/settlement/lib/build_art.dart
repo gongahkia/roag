@@ -896,6 +896,7 @@ class BuildArt {
     Place.starShrine: ('civic-star-chapel', Color(0xffa8bcb7)),
     Place.memorial: ('civic-memorial', Color(0xffc8ad94)),
     Place.surveyCamp: ('mountain-survey-camp', Color(0xffe0bb7c)),
+    Place.roadLantern: ('reading-lantern', Color(0xffeed196)),
     Place.workshop: ('workshop', Color(0xffb5beb6)),
     Place.lumberCamp: ('workshop', Color(0xffa7be83)),
     Place.mineralWorks: ('workshop', Color(0xffa5bac5)),

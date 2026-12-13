@@ -31,10 +31,18 @@ enum Activity {
   emergencyWaiting,
   incidentTravel,
   disturbing,
+  constructionTravel,
+  constructing,
+  regionalDutyTravel,
+  awayOnDuty,
 }
 
 extension ActivityDescription on Activity {
   String get label => switch (this) {
+    Activity.constructionTravel => 'Walking to a construction site',
+    Activity.constructing => 'Working on construction',
+    Activity.regionalDutyTravel => 'Leaving for a regional work assignment',
+    Activity.awayOnDuty => 'On a regional work assignment',
     Activity.responseTravel => 'Responding along the roads',
     Activity.responding => 'At the incident, helping',
     Activity.shelterTravel => 'Walking to safety',
@@ -81,6 +89,7 @@ class Resident {
   double segmentSpeed = 0;
   bool segmentGarden = false;
   String? workId;
+  Tool? constructionTool;
   double bornAt = 0, lastWork = -10000, lastSocial = -10000;
   double workProgress = 0, socialProgress = 0, workedSeconds = 0;
   double connectionLostAt = -1, eventBenefitUntil = -1;
@@ -124,7 +133,10 @@ class Resident {
       ? Reason.none
       : message;
   bool get visible =>
-      active && activity != Activity.pending && ferryRide == null;
+      active &&
+      activity != Activity.pending &&
+      activity != Activity.awayOnDuty &&
+      ferryRide == null;
   bool get moving =>
       ferryRide != null || route.isNotEmpty || activity == Activity.settling;
   double facing = 1;
@@ -214,7 +226,9 @@ class Residents {
         r.replanAfterEdge = true;
         continue;
       }
-      if (r.activity == Activity.pending) continue;
+      if (r.activity == Activity.pending || r.activity == Activity.awayOnDuty) {
+        continue;
+      }
       if (r.destination != null &&
           !homes.containsKey(r.destination) &&
           !world.places.containsKey(r.destination)) {

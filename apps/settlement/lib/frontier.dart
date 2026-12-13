@@ -98,6 +98,14 @@ class FrontierFind {
   };
 
   Cell get focusCell => localVillage?.root ?? cell;
+  Cell? roadApproach(Landscape world) {
+    if (!world.contains(focusCell)) return null;
+    final roads = world.arrivalPaths;
+    if (roads.contains(focusCell)) return focusCell;
+    if (localVillage != null) return null;
+    return cell.neighbours.where(roads.contains).firstOrNull;
+  }
+
   bool visibleIn(Landscape world) {
     if (localVillage != null) return false;
     if (!world.contains(cell) || claimed && kind == FrontierKind.treasure) {
@@ -171,14 +179,19 @@ bool _nearExpedition(Cell a, Cell b, int range) =>
 extension FrontierExploration on SettlementRegion {
   Iterable<FrontierFind> get localFinds =>
       frontier.where((f) => f.site == activeId);
-  Iterable<FrontierFind> get knownLocalFinds => localFinds.where(
-    (f) => !connectedCharters || f.reportedAt != null || f.claimed,
+  Iterable<FrontierFind> get knownLocalFinds => knownFindsAt(activeId);
+  Iterable<FrontierFind> knownFindsAt(String townId) => frontier.where(
+    (f) =>
+        f.site == townId &&
+        (!connectedCharters || f.reportedAt != null || f.claimed),
   );
   FrontierFind? get pendingFrontierReport => knownLocalFinds
       .where((f) => f.reportedAt != null && !f.reportRead && !f.claimed)
       .firstOrNull;
-  Iterable<FrontierFind> get openFrontierChoices =>
-      localFinds.where((f) => f.reportedAt != null && !f.claimed);
+  Iterable<FrontierFind> get openFrontierChoices => frontierChoicesAt(activeId);
+  Iterable<FrontierFind> frontierChoicesAt(String townId) => frontier.where(
+    (f) => f.site == townId && f.reportedAt != null && !f.claimed,
+  );
 
   FrontierFind? frontierAt(Cell cell) => knownLocalFinds
       .where((f) => f.cell == cell || f.focusCell == cell)
@@ -194,9 +207,7 @@ extension FrontierExploration on SettlementRegion {
     final scan = (activeId, world, world.connectivityRevision, frontier.length);
     if (_lastFrontierScan == scan) return;
     _lastFrontierScan = scan;
-    final routes = world.villageRoots.isEmpty
-        ? world.activePaths
-        : world.pathComponent(world.arrival);
+    final routes = world.arrivalPaths;
     for (final find in localFinds) {
       if (find.reportedAt != null || find.claimed) continue;
       final cell = find.focusCell;
@@ -292,15 +303,10 @@ extension FrontierExploration on SettlementRegion {
     if (c.session.stroke != null) {
       return 'Finish the current construction first.';
     }
-    if (find.localVillage != null) {
-      if (c.world.pathRoute(c.world.arrival, find.localVillage!.root) == null) {
-        return 'Connect this village’s lanes to your town with a continuous road first.';
-      }
-    } else if (!c.world.pathComponent(c.world.arrival).contains(find.cell) &&
-        !find.cell.neighbours.any(
-          c.world.pathComponent(c.world.arrival).contains,
-        )) {
-      return 'Extend a connected road to this discovery first.';
+    if (find.roadApproach(c.world) == null) {
+      return find.localVillage != null
+          ? 'Connect this village’s lanes to your town with a continuous road first.'
+          : 'Build or reopen a road from your town to a tile beside this site.';
     }
     return switch (resolution) {
       FrontierResolution.explore => null,
@@ -389,6 +395,9 @@ extension FrontierExploration on SettlementRegion {
       return 'Explore the ruins first; exploration rewards are collected once.';
     }
     if (ruinRestored(find)) return 'This site is already restored.';
+    if (active.colony.construction.orderAt(find.cell) != null) {
+      return 'The builders have this site on their work list.';
+    }
     if (active.conservation.orders.containsKey(find.id)) {
       return 'Conservation was chosen for this site; its paid work and record are retained.';
     }
@@ -510,17 +519,19 @@ extension FrontierExploration on SettlementRegion {
   void takeVillageControl({
     Iterable<Cell> edited = const [],
     bool localBuildingEdit = true,
+    RegionalTown? town,
   }) {
-    if (active.selfGrowing) {
-      active.selfGrowing = false;
+    final local = town ?? active;
+    if (local.selfGrowing) {
+      local.selfGrowing = false;
       remember(
         'village-management',
-        activeId,
-        '${active.name} now follows your construction plans.',
+        local.siteId,
+        '${local.name} now follows your construction plans.',
       );
     }
     if (!localBuildingEdit) return;
-    for (final find in localFinds) {
+    for (final find in frontier.where((find) => find.site == local.siteId)) {
       final village = find.localVillage;
       if (village == null || village.managed || !edited.any(village.contains)) {
         continue;
@@ -528,7 +539,7 @@ extension FrontierExploration on SettlementRegion {
       village.managed = true;
       remember(
         'village-management',
-        activeId,
+        local.siteId,
         '${village.name} now follows your construction plans.',
       );
     }

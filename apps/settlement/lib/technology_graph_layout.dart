@@ -4,6 +4,8 @@ import 'dart:ui';
 import 'technology.dart';
 
 class TechnologyGraphLayout {
+  static const ringSpacing = 128.0;
+
   TechnologyGraphLayout() {
     final children = {
       for (final node in Technology.values)
@@ -60,7 +62,10 @@ class TechnologyGraphLayout {
       for (final node in ring) {
         final angle = angles[node]!;
         final (start, end) = sectors[roots[node]]!;
-        final radius = tier * 180.0;
+        final parentRadius = node.requires.fold<double>(
+          0,
+          (radius, parent) => math.max(radius, nodes[parent]!.center.distance),
+        );
         Rect at(double angle, double radius) => Rect.fromCenter(
           center: Offset.fromDirection(angle, radius),
           width: card.width,
@@ -68,18 +73,21 @@ class TechnologyGraphLayout {
         );
         bool fits(Rect rect) =>
             !nodes.values.any((other) => other.inflate(7).overlaps(rect));
-        final places = [
-          for (var step = 0; step <= 14; step++) ...[
-            at((angle + step * .02).clamp(start, end), radius),
-            if (step != 0) at((angle - step * .02).clamp(start, end), radius),
+        final candidateAngles = [
+          angle,
+          for (var step = 1; step <= 14; step++) ...[
+            (angle + step * .02).clamp(start, end),
+            (angle - step * .02).clamp(start, end),
           ],
         ];
-        var position = places.where(fits).firstOrNull;
-        var distance = radius;
+        Rect? position;
+        var distance = math.max(tier * ringSpacing, parentRadius + 34);
         while (position == null) {
-          distance += 18;
-          final next = at(angle, distance);
-          if (fits(next)) position = next;
+          position = candidateAngles
+              .map((candidate) => at(candidate, distance))
+              .where(fits)
+              .firstOrNull;
+          distance += 12;
         }
         nodes[node] = position;
       }
@@ -92,7 +100,7 @@ class TechnologyGraphLayout {
       0,
       (extent, rect) => math.max(extent, math.max(rect.top.abs(), rect.bottom)),
     );
-    size = Size((halfWidth + 52) * 2, (halfHeight + 52) * 2);
+    size = Size((halfWidth + 40) * 2, (halfHeight + 40) * 2);
     hub = size.center(Offset.zero);
     rects = {
       for (final entry in nodes.entries) entry.key: entry.value.shift(hub),

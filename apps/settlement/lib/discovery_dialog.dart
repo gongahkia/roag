@@ -216,26 +216,15 @@ class DecisionUtility extends StatelessWidget {
   const DecisionUtility({
     super.key,
     required this.label,
-    required this.sprite,
     required this.onPressed,
   });
 
-  final String label, sprite;
+  final String label;
   final VoidCallback onPressed;
 
   @override
-  Widget build(BuildContext context) => IconButton(
-    tooltip: label,
-    onPressed: onPressed,
-    icon: Image.asset(
-      'assets/images/$sprite.png',
-      width: 24,
-      height: 24,
-      filterQuality: FilterQuality.none,
-      color: const Color(0xffcbd0b9),
-      excludeFromSemantics: true,
-    ),
-  );
+  Widget build(BuildContext context) =>
+      FilledButton(onPressed: onPressed, child: Text(label));
 }
 
 class _DiscoveryOffer extends StatelessWidget {
@@ -249,41 +238,11 @@ class _DiscoveryOffer extends StatelessWidget {
     return DecisionOffer(
       identifier: 'discovery-card-${discovery.name}',
       title: discovery.label,
-      terms: [('Gain', description)],
-      details: unlocks.isNotEmpty
-          ? DecisionUtility(
-              label: 'View ${unlocks.length} construction unlocks',
-              sprite: 'round3-written-scroll',
-              onPressed: () => showDialog<void>(
-                context: context,
-                builder: (_) => AlertDialog(
-                  title: Text('${discovery.label} · construction'),
-                  content: SizedBox(
-                    width: 420,
-                    child: SingleChildScrollView(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          for (final tool in unlocks)
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 10),
-                              child: Text('${tool.label}\n${tool.purpose}'),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  actions: [
-                    TextButton(
-                      onPressed: () => Navigator.pop(context),
-                      child: const Text('Back to choices'),
-                    ),
-                  ],
-                ),
-              ),
-            )
-          : null,
+      terms: [
+        ('Gain', description),
+        if (unlocks.isNotEmpty)
+          ('Construction', unlocks.map((tool) => tool.label).join(', ')),
+      ],
     );
   }
 }

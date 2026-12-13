@@ -107,6 +107,14 @@ abstract final class WorkAppearance {
     Place.surveyCamp: 1,
     Place.garden: 2,
     Place.inn: 3,
+    Place.washPlace: 3,
+    Place.loadingYard: 6,
+    Place.cargoWharf: 6,
+    Place.watchpost: 10,
+    Place.citadel: 10,
+    Place.chapel: 5,
+    Place.waysideChapel: 5,
+    Place.starShrine: 5,
     Place.pasture: 4,
     Place.chickenCoop: 4,
     Place.duckPond: 5,
@@ -123,6 +131,15 @@ abstract final class WorkAppearance {
         person.moving ||
         person.sheltered) {
       return null;
+    }
+    if (person.constructionTool case final tool?
+        when person.activity == Activity.constructing) {
+      return switch (tool) {
+        Tool.mountainCut || Tool.retainedPass => 1,
+        Tool.clear => 8,
+        final tool when tool.isRoad => 2,
+        _ => 0,
+      };
     }
     final performing = person.activity == Activity.socialising;
     final target = performing ? person.destination : person.workId;

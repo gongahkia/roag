@@ -367,6 +367,7 @@ class _LandscapePageState extends State<LandscapePage> {
       onEnterTown: (id, centre) => visitTown(id, cameraCentre: centre),
     );
     game.region = region;
+    bindConstructionFeedback();
     game.discoveryVisible = foundingPending;
     browser.watchActivity((active) {
       browserActive = active;
@@ -659,7 +660,7 @@ class _LandscapePageState extends State<LandscapePage> {
   }
 
   void placeOnce(Tool choice, Cell cell) {
-    session.beginStroke(choice, cell);
+    colony.construction.begin(choice, cell);
     if (session.stroke?.firstInvalid case final problem?) {
       game.invalid(problem.cell, problem.message);
       tell(problem.message);
@@ -791,7 +792,7 @@ class _LandscapePageState extends State<LandscapePage> {
           game.enterTownAtScreen(press.origin);
           tile = game.pick(press.origin);
         }
-        session.beginStroke(
+        colony.construction.begin(
           brush ? tool : heldTool!,
           tile,
           copying: !brush && press.kind == _MapPressKind.build,
@@ -858,7 +859,11 @@ class _LandscapePageState extends State<LandscapePage> {
           openRadial(press.tile, point: e.localPosition);
         }
       case _MapPressKind.secondary:
-        if (session.world.occupied(tile)) {
+        if (colony.construction.cancelAt(tile)) {
+          save();
+          tell('Construction cancelled. The reserved coins were returned.');
+          setState(() {});
+        } else if (session.world.occupied(tile)) {
           placeOnce(Tool.remove, tile);
         } else if (session.world.at(tile).clearable) {
           placeOnce(Tool.clear, tile);
@@ -883,72 +888,17 @@ class _LandscapePageState extends State<LandscapePage> {
     mapPress = null;
     holdCursor.value = null;
     game.cameraGesture = false;
-    final committed = session.finishStroke();
+    final queued = colony.construction.queueStroke();
     game.clearPreview();
-    if (committed && stroke != null) {
-      region.takeVillageControl(
-        edited: stroke.changed,
-        localBuildingEdit: stroke.changed.any(
-          (cell) =>
-              stroke.before.at(cell).buildingId != null ||
-              session.world.at(cell).buildingId != null,
-        ),
-      );
-      game.reconcile();
-      region.discoverFromConstruction(stroke);
-      game.constructionFeedback(
-        stroke.changed,
-        removed: stroke.tool == Tool.remove || stroke.tool == Tool.clear,
-      );
-      final news = switch (stroke.tool) {
-        Tool.clear => 'A patch of land was cleared.',
-        Tool.remove => 'Part of the settlement was taken down.',
-        Tool.repair => 'The builders made repairs around town.',
-        _ when stroke.tool.isRoad =>
-          'The town laid more ${stroke.tool.label.toLowerCase()}.',
-        _ => 'The builders put in ${stroke.tool.label.toLowerCase()}.',
-      };
-      region.active.chronicle.add(colony.clock, news);
+    if (queued && stroke != null) {
       final name = stroke.tool.name;
-      final count = buildUsage[name] ?? 0;
-      buildUsage[name] = (count + 1).clamp(1, 1000000000);
+      buildUsage[name] = ((buildUsage[name] ?? 0) + 1).clamp(1, 1000000000);
       try {
         browser.saveBuildUsage(jsonEncode(buildUsage));
       } catch (_) {
         // the current session still remembers frequently used tools.
       }
-      final saved = save();
-      browser.sound(switch (stroke.tool) {
-        Tool.remove => 'remove',
-        Tool.clear => 'clear',
-        Tool.bridge => 'bridge',
-        Tool.repair => 'repair',
-        _
-            when stroke.changed.any(
-              (cell) => session.world.at(cell).road.mountainPass,
-            ) =>
-          'cut',
-        _ when stroke.tool.isRoad => 'path',
-        _ => 'build',
-      });
-      if (saved) {
-        final noun = stroke.tool == Tool.path
-            ? 'path cell'
-            : stroke.tool == Tool.remove
-            ? 'piece'
-            : stroke.tool == Tool.clear
-            ? 'tile'
-            : stroke.tool.label.toLowerCase();
-        tell(
-          '${stroke.changed.length} $noun${stroke.changed.length == 1 ? '' : 's'} ${stroke.tool == Tool.repair
-              ? 'repaired'
-              : stroke.tool == Tool.remove
-              ? 'removed'
-              : stroke.tool == Tool.clear
-              ? 'cleared'
-              : 'placed'} · ${Rules.coins(stroke.price)} coins',
-        );
-      }
+      if (save()) tell(session.historyError ?? 'Work planned.');
     } else if (session.historyError != null) {
       tell(session.historyError!);
     } else if (stroke?.firstInvalid case final invalid?) {
@@ -957,6 +907,23 @@ class _LandscapePageState extends State<LandscapePage> {
     }
     if (stroke != null) rememberOrders(first);
     if (mounted) setState(() {});
+  }
+
+  void bindConstructionFeedback() {
+    region.onConstructionCompleted = (town, intent, cells) {
+      if (town != region.activeId) return;
+      final removed = intent.tool == Tool.clear || intent.tool == Tool.remove;
+      game.constructionFeedback(cells.toSet(), removed: removed);
+      browser.sound(switch (intent.tool) {
+        Tool.remove => 'remove',
+        Tool.clear => 'clear',
+        Tool.bridge => 'bridge',
+        Tool.repair => 'repair',
+        Tool.mountainCut || Tool.retainedPass => 'cut',
+        final tool when tool.isRoad => 'path',
+        _ => 'build',
+      });
+    };
   }
 
   void cancelGesture({bool cancelMove = true, bool clearSelection = true}) {
@@ -1424,9 +1391,8 @@ class _LandscapePageState extends State<LandscapePage> {
           game.panToLand(frontierFind.focusCell, keepZoom: true);
           return;
         }
-        final action = await showDialog<FrontierAction>(
-          context: context,
-          builder: (_) => FrontierDialog(
+        final action = await showDecision<FrontierAction>(
+          (_) => FrontierDialog(
             region,
             find: frontierFind,
             art: game.art,
@@ -1435,9 +1401,10 @@ class _LandscapePageState extends State<LandscapePage> {
               setState(() {});
             },
             restore: (find) {
-              if (!region.restoreRuin(find)) return false;
+              if (region.ruinRestorationIssue(find) != null) return false;
+              colony.construction.begin(find.ruinTheme!.tool, find.cell);
+              if (!colony.construction.queueStroke()) return false;
               save();
-              browser.sound('repair');
               setState(() {});
               return true;
             },
@@ -1936,6 +1903,7 @@ class _LandscapePageState extends State<LandscapePage> {
     brushArmed = false;
     presentedDiscovery = null;
     game.region = region;
+    bindConstructionFeedback();
     game.colony = colony;
     game.resetPresentation();
     revealHud();
@@ -2052,24 +2020,20 @@ class _LandscapePageState extends State<LandscapePage> {
   void commitMove(Offset point) {
     final from = game.movingFrom;
     if (from == null) return;
-    final plan = evaluateMove(session.world, from, game.pick(point));
-    if (!session.relocate(plan)) {
-      game.invalid(plan.cell, plan.message);
-      tell(plan.message);
+    final target = game.pick(point);
+    if (!colony.construction.queueMove(from, target)) {
+      game.invalid(
+        target,
+        session.historyError ?? 'The crew cannot move this building there.',
+      );
       return;
     }
-    region.takeVillageControl(edited: [from, plan.cell]);
     game.movingFrom = null;
     game.clearPreview();
-    game.reconcile();
-    game.feedback(plan.cell, true, false);
-    region.active.chronicle.add(
-      colony.clock,
-      'A building was moved to a new site.',
-    );
     save();
-    browser.sound('build');
-    tell('Building moved · Free · identity and past earnings retained');
+    tell(
+      'Move planned. The movers will keep the building’s identity and earnings.',
+    );
   }
 
   void revealHud() {
@@ -2269,7 +2233,9 @@ class _LandscapePageState extends State<LandscapePage> {
     controller: hudScroll,
     searchFocus: chronicleSearch,
     onNoticeboardChanged: noticeboardChanged,
-    landOffer: region.hasLandOffer ? () => menu('land-offer') : null,
+    landOffer: RegionalLetter.hasCharterLetter(region, region.active)
+        ? () => menu('land-offer')
+        : null,
     letters: {
       for (final letter in RegionalLetter.values)
         if (letter.notice(region) case final notice?)
@@ -2313,18 +2279,19 @@ class _LandscapePageState extends State<LandscapePage> {
               children: [
                 LayoutBuilder(
                   builder: (_, bounds) {
-                    final button = TextButton.icon(
-                      style: TextButton.styleFrom(
-                        minimumSize: const Size(0, 28),
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
-                      ),
-                      onPressed: () => menu('region'),
-                      icon: const Icon(Icons.public, size: 16),
-                      label: Text(
-                        'Region · ${region.active.name}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 11),
+                    final button = Semantics(
+                      identifier: 'region-button-${region.activeId}',
+                      child: TextButton.icon(
+                        style: TextButton.styleFrom(
+                          minimumSize: const Size(0, 28),
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                        ),
+                        onPressed: () => menu('region'),
+                        icon: const Icon(Icons.public, size: 16),
+                        label: const Text(
+                          'Region',
+                          style: TextStyle(fontSize: 11),
+                        ),
                       ),
                     );
                     final stage = Tooltip(

@@ -314,7 +314,10 @@ class SettlementGame extends FlameGame {
       clearPreview();
       return;
     }
-    final planned = draft?.staged ?? session.view;
+    final planned =
+        draft?.staged ??
+        session.stroke?.staged ??
+        colony.construction.projectedWorld;
     final budget = session.stroke == null
         ? session.money - (draft?.price ?? 0)
         : tool == Tool.bridge
@@ -330,13 +333,19 @@ class SettlementGame extends FlameGame {
     _previewBudget = budget;
     preview = movingFrom == null
         ? tool == Tool.bridge && session.stroke?.bridgeStart != null
-              ? evaluateBridge(session.world, session.stroke!.bridgeStart!, c)
+              ? evaluateBridge(
+                  session.stroke!.before,
+                  session.stroke!.bridgeStart!,
+                  c,
+                )
               : evaluate(
                   planned,
                   tool,
                   c,
                   conditions: session.conditions,
                   unsafe: session.unsafeBuilding,
+                  available: session.available,
+                  mountainCrew: session.mountainCrew,
                 )
         : (session.unsafeBuilding?.call(
                 session.world.at(movingFrom!).buildingId!,
@@ -349,6 +358,12 @@ class SettlementGame extends FlameGame {
             'The incident is active here. Move this building after it is safe.',
           )
         : evaluateMove(session.world, movingFrom!, c);
+    if (movingFrom == null && session.stroke == null && preview!.valid) {
+      if (colony.construction.siteIssue(planned, ConstructionIntent(tool, c, 0))
+          case final issue?) {
+        preview = Placement(planned, null, c, issue);
+      }
+    }
     final free = session.stroke?.free ?? session.unlimited;
     final cost = free || movingFrom != null ? 0 : preview!.cost;
     if (preview!.valid && cost > budget) {
@@ -429,15 +444,8 @@ class SettlementGame extends FlameGame {
   void clampCamera() {
     final world = session.world;
     final view = camera.viewfinder;
-    final fit = math.max(
-      canvasSize.x / (world.width * tile),
-      canvasSize.y / (world.height * tile),
-    );
     final layout = regionalViewport;
-    view.zoom = view.zoom.clamp(
-      layout == null ? fit.ceil().clamp(2, 6).toDouble() : 2.0,
-      6,
-    );
+    view.zoom = view.zoom.clamp(Rules.minCameraZoom, Rules.maxCameraZoom);
     if (following != null) {
       centerOnFollower();
       if (following != null) return;
@@ -502,7 +510,10 @@ class SettlementGame extends FlameGame {
     rememberLocalCamera();
     final p = anchor ?? Offset(size.x / 2, size.y / 2);
     final before = camera.globalToLocal(Vector2(p.dx, p.dy));
-    camera.viewfinder.zoom = (camera.viewfinder.zoom + direction).clamp(2, 6);
+    camera.viewfinder.zoom = (camera.viewfinder.zoom + direction).clamp(
+      Rules.minCameraZoom,
+      Rules.maxCameraZoom,
+    );
     final after = camera.globalToLocal(Vector2(p.dx, p.dy));
     camera.viewfinder.position += before - after;
     clampCamera();
@@ -882,6 +893,10 @@ class SettlementGame extends FlameGame {
     }
     final c = inspectedCell;
     if (c == null || !session.world.contains(c)) return null;
+    if (colony.construction.orderAt(c) case final order?) {
+      return '${order.label} · ${(order.fraction * 100).floor()}% complete\n'
+          '${colony.construction.status(order)} Right-click to cancel and return the reserved coins.';
+    }
     if (c == const Cell(1, 15) &&
         region != null &&
         region!.geography
@@ -941,6 +956,8 @@ class SettlementGame extends FlameGame {
               : 'The sea approach is blocked. Clear an unbridged path to the open sea.\n',
         Place.ruinCourt =>
           'Residents gather around the remains of the old column.\n',
+        Place.roadLantern => '${Tool.roadLantern.purpose}\n',
+        Place.inn => 'With a worker assigned, overnight guests leave at dawn and travel 10% faster for the rest of that leg.\n',
         _ => '',
       };
       return '${place.label} · $condition\n${colony.industryDescription?.call(id) ?? ''}${colony.habitatDetails(id)}${colony.civicDetails(id)}${colony.ferryDetails(id)}${preparednessInfo(id)}$work$farm$visits$trade$regional$animals${place.coveredLeisure ? 'Covered; preferred in rain.\n' : ''}${place.workCapacity > 0 ? 'Seeking reachable work · ${colony.people.values.where((r) => r.workIssue != Reason.none).length}\n' : ''}${access == null ? 'Restore a path to the arrival lane.' : 'Residents follow their routines automatically.'}';
@@ -962,8 +979,11 @@ class SettlementGame extends FlameGame {
         return '${incident?.title ?? 'Obstruction'} · road temporarily closed\n'
             '${incident?.kind.regionalDescription ?? 'Residents reroute or wait. Raised roads and complete bridges stay open in floods.'}';
       }
+      final worn = colony.roadTravel.worn(c);
       final title = lot.road == RoadKind.dirt
-          ? 'Dirt path'
+          ? worn
+                ? 'Well-trodden path'
+                : 'Dirt path'
           : lot.road == RoadKind.stone
           ? 'Stone Road'
           : lot.road == RoadKind.mountainCut
@@ -985,6 +1005,8 @@ class SettlementGame extends FlameGame {
           ? '35% quicker cavern travel; supports loose-stone passages and deters cavern wildlife.'
           : lot.road == RoadKind.stone
           ? '18% quicker travel; unaffected by wet ground or weather.'
+          : worn
+          ? '10% quicker in dry weather from repeated use. Rain still slows travel.'
           : lot.terrain == Terrain.marsh
           ? 'Wet ground: ${colony.marshTravel}× travel time; weather uses the larger penalty once. Wetlands reach 2× after prolonged rain.'
           : 'Ordinary pace; rain slows travel.';
@@ -1002,7 +1024,7 @@ class SettlementGame extends FlameGame {
     final type = colony.kind(id);
     if (type?.protective == true) {
       final staff = colony.people.values.where((r) => r.workId == id);
-      return '${staff.where(colony.ready).length}/${type!.workCapacity} trained on-call · ${staff.where((r) => r.safetyRole != null).length} responding.\n${type == Place.firehouse ? 'Two employees; at most four town-wide. Suppression only after actual arrival.' : 'One guard; at most one per disturbance. The threatened workplace must be within 10 weighted road steps.'}\n';
+      return '${staff.where(colony.ready).length}/${type!.workCapacity} trained on-call · ${staff.where((r) => r.safetyRole != null).length} responding.\n${type == Place.firehouse ? 'Up to four firefighters respond after reaching the fire.' : 'One guard responds per disturbance within 10 weighted road steps.'}\n';
     }
     if (type == Place.refuge) {
       return '${colony.shelterCapacity(id)} temporary shelter spaces · ${colony.people.values.where((r) => r.safetyTarget == id && r.safetyRole == 'evacuating').length} reserved. Residents must reach shelter.\n';
@@ -1252,6 +1274,83 @@ class SettlementGame extends FlameGame {
         .whenComplete(picture.dispose);
   }
 
+  static const _glowFrame = Rect.fromLTWH(0, 0, 64, 64);
+  static final _glowInk = Paint()..filterQuality = FilterQuality.low;
+  static final _roadGlow = _makeRoadGlow();
+
+  static Image _makeRoadGlow() {
+    final recorder = PictureRecorder();
+    Canvas(recorder).drawRect(
+      _glowFrame,
+      Paint()
+        ..shader = const RadialGradient(
+          colors: [Color(0x78ffd18a), Color(0x30ffbb69), Color(0x00ffbb69)],
+          stops: [0, .36, 1],
+        ).createShader(_glowFrame),
+    );
+    final picture = recorder.endRecording();
+    final image = picture.toImageSync(64, 64);
+    picture.dispose();
+    return image;
+  }
+
+  void _renderRoadLights(Canvas canvas) {
+    const radius = (Rules.roadLanternRadius + .25) * 12;
+    final area = camera.visibleWorldRect.inflate(radius);
+    final layout = regionalViewport;
+    const limit = 32;
+    final transforms = <RSTransform>[];
+    final zoom = camera.viewfinder.zoom;
+    final origin = camera.localToGlobal(Vector2.zero());
+    void draw(Colony town, Offset offset) {
+      if (transforms.length == limit ||
+          town.world.placesByKind[Place.roadLantern]?.isNotEmpty != true) {
+        return;
+      }
+      for (final cell in town.roadTravel.lanternsIn(
+        town.world,
+        area.shift(-offset),
+      )) {
+        transforms.add(
+          RSTransform(
+            radius * 2 * zoom / _glowFrame.width,
+            0,
+            origin.x + ((cell.x + .5) * 12 + offset.dx - radius) * zoom,
+            origin.y + ((cell.y + .5) * 12 + offset.dy - radius) * zoom,
+          ),
+        );
+        if (transforms.length == limit) return;
+      }
+    }
+
+    draw(colony, Offset.zero);
+    if (layout != null && transforms.length < limit) {
+      final active = region!.activeId;
+      final townOrigin = layout.origins[active]!;
+      final regionalArea = area.shift(townOrigin);
+      for (final entry in layout.bounds.entries) {
+        if (entry.key == active || !entry.value.overlaps(regionalArea)) {
+          continue;
+        }
+        draw(
+          region!.towns[entry.key]!.colony,
+          layout.origins[entry.key]! - townOrigin,
+        );
+        if (transforms.length == limit) break;
+      }
+    }
+    if (transforms.isEmpty) return;
+    canvas.drawAtlas(
+      _roadGlow,
+      transforms,
+      List.filled(transforms.length, _glowFrame),
+      null,
+      null,
+      null,
+      _glowInk,
+    );
+  }
+
   void renderOverlays(Canvas canvas) {
     if (!canvasReady) return;
     if (highlightedTile case final cell?) {
@@ -1277,6 +1376,9 @@ class SettlementGame extends FlameGame {
         Offset.zero & Size(size.x, size.y),
         Paint()..color = const Color(0xff111c39).withValues(alpha: .25 * shade),
       );
+    }
+    if (colony.phase == 'Night') {
+      _renderRoadLights(canvas);
     }
     if (colony.raining && !reducedMotion && size.x > 0 && size.y > 0) {
       final paint = Paint()
@@ -1897,6 +1999,9 @@ class _LandscapeLayer extends Component {
           );
         }
       }
+      drawWornPaths(canvas, town.colony, scene, area);
+      drawFinds(canvas, scene, area, region.knownFindsAt(town.siteId));
+      drawConstruction(canvas, town.colony, area);
       canvas.restore();
     }
     var retainedBytes = _regionalChunks.values.fold<int>(
@@ -1915,6 +2020,7 @@ class _LandscapeLayer extends Component {
 
   void clearRegionalChunks() {
     _cachedRegion = null;
+    _wornGeometry.clear();
     for (final chunks in _regionalChunks.values) {
       chunks.clear();
     }
@@ -1928,6 +2034,133 @@ class _LandscapeLayer extends Component {
         EnvironmentPreset.pineUplands || EnvironmentPreset.tundra => 'spruce',
         _ => season == Season.winter ? 'oak-winter' : 'oak',
       };
+
+  static final _wornColor = Paint()..color = const Color(0xaa866744);
+  static final _planOutline = Paint()
+    ..color = const Color(0xb7ead39b)
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = .5;
+  static final _planTrack = Paint()..color = const Color(0xe51d2721);
+  static final _planFill = Paint()..color = const Color(0xffe6cc8e);
+
+  void drawFinds(
+    Canvas canvas,
+    Landscape scene,
+    Rect visible,
+    Iterable<FrontierFind> finds,
+  ) {
+    for (final find in finds) {
+      final rect = Rect.fromLTWH(
+        find.cell.x * 12.0,
+        find.cell.y * 12.0,
+        12,
+        12,
+      );
+      if (!visible.overlaps(rect)) continue;
+      if (find.roadApproach(scene) case final road?
+          when road != find.cell &&
+              find.localVillage == null &&
+              !scene.occupied(find.cell) &&
+              scene.at(find.cell).terrain.buildable &&
+              scene.at(find.cell).scenery == Scenery.none) {
+        final from = Offset(road.x * 12 + 6, road.y * 12 + 6);
+        final to = Offset.lerp(from, rect.center, .8)!;
+        final ground = switch (scene.at(road).road) {
+          RoadKind.stone => const Color(0xffa3b2ad),
+          RoadKind.gardenPath => const Color(0xff8f9f65),
+          _ => const Color(0xffbba47d),
+        };
+        canvas.drawLine(
+          from,
+          to,
+          Paint()
+            ..color = ground
+            ..strokeWidth = 4,
+        );
+      }
+      if (!find.visibleIn(scene)) continue;
+      game.art[find.sprite]?.render(
+        canvas,
+        position: Vector2(rect.left, rect.top),
+        size: Vector2.all(12),
+        overridePaint: Paint()
+          ..filterQuality = FilterQuality.none
+          ..isAntiAlias = false
+          ..colorFilter = ColorFilter.mode(
+            find.kind == FrontierKind.treasure
+                ? const Color(0xffe4ca86)
+                : const Color(0xffb8b99a),
+            BlendMode.srcIn,
+          ),
+      );
+    }
+  }
+
+  void drawConstruction(Canvas canvas, Colony colony, Rect view) {
+    for (final order in colony.construction.orders) {
+      final cell = order.intent.cell;
+      final tile = Rect.fromLTWH(cell.x * 12.0, cell.y * 12.0, 12, 12);
+      if (!view.overlaps(tile)) continue;
+      final tool = order.intent.tool;
+      if (tool.place != null || tool.housingVariant != null) {
+        drawings.frame(
+          canvas,
+          BuildArt.frameFor(tool),
+          cell,
+          const Color(0xffe6cc8e),
+          opacity: .39,
+        );
+      }
+      canvas.drawRect(tile.deflate(1), _planOutline);
+      final track = Rect.fromLTWH(tile.left + 1, tile.bottom - 2, 10, 1.5);
+      canvas.drawRect(track, _planTrack);
+      if (order.progress > 0) {
+        canvas.drawRect(
+          Rect.fromLTWH(
+            track.left,
+            track.top,
+            track.width * order.fraction,
+            track.height,
+          ),
+          _planFill,
+        );
+      }
+    }
+  }
+
+  final _wornGeometry = <Colony, (Landscape, Rect, int, Path)>{};
+
+  void drawWornPaths(Canvas canvas, Colony colony, Landscape scene, Rect view) {
+    if (!colony.roadTravel.hasWear) return;
+    final revision = colony.roadTravel.wearRevision;
+    final cached = _wornGeometry[colony];
+    if (cached != null &&
+        identical(cached.$1, scene) &&
+        cached.$2 == view &&
+        cached.$3 == revision) {
+      canvas.drawPath(cached.$4, _wornColor);
+      return;
+    }
+    final cells = colony.roadTravel.wornIn(view.inflate(6)).iterator;
+    final traces = Path()..fillType = PathFillType.nonZero;
+    while (cells.moveNext()) {
+      final cell = cells.current;
+      if (!scene.contains(cell)) continue;
+      final lot = scene.at(cell);
+      if (!lot.path || lot.bridge != null || lot.road != RoadKind.dirt) {
+        continue;
+      }
+      final x = cell.x * 12.0, y = cell.y * 12.0;
+      final mask = scene.roadMask(cell);
+      traces.addRect(Rect.fromLTWH(x + 5, y + 5, 2, 2));
+      if (mask & 1 != 0) traces.addRect(Rect.fromLTWH(x + 5, y + 1, 1, 4));
+      if (mask & 2 != 0) traces.addRect(Rect.fromLTWH(x + 7, y + 6, 4, 1));
+      if (mask & 4 != 0) traces.addRect(Rect.fromLTWH(x + 6, y + 7, 1, 4));
+      if (mask & 8 != 0) traces.addRect(Rect.fromLTWH(x + 1, y + 5, 4, 1));
+    }
+    _wornGeometry[colony] = (scene, view, revision, traces);
+    canvas.drawPath(traces, _wornColor);
+  }
 
   void drawProposal(Canvas canvas, Landscape next, Cell c, Tool tool) {
     final x = c.x * 12.0, y = c.y * 12.0;
@@ -2009,7 +2242,8 @@ class _LandscapeLayer extends Component {
         )) {
       terrain(canvas, game.camera.visibleWorldRect);
     }
-    final visible = game.camera.visibleWorldRect.inflate(14);
+    drawWornPaths(canvas, game.colony, scene, view);
+    final visible = view.inflate(14);
     updateObjectView(scene, visible);
     _wilderness.update(game.session.world, visible);
     drawWaterMotion(canvas);
@@ -2063,31 +2297,11 @@ class _LandscapeLayer extends Component {
       _lifePicture = null;
       _lifeGrid.clear();
     }
-    for (final find in game.region?.knownLocalFinds ?? <FrontierFind>[]) {
-      if (!find.visibleIn(scene)) continue;
-      final rect = Rect.fromLTWH(
-        find.cell.x * 12.0,
-        find.cell.y * 12.0,
-        12,
-        12,
-      );
-      if (!visible.overlaps(rect)) continue;
-      game.art[find.sprite]?.render(
-        canvas,
-        position: Vector2(rect.left, rect.top),
-        size: Vector2.all(12),
-        overridePaint: Paint()
-          ..filterQuality = FilterQuality.none
-          ..isAntiAlias = false
-          ..colorFilter = ColorFilter.mode(
-            find.kind == FrontierKind.treasure
-                ? const Color(0xffe4ca86)
-                : const Color(0xffb8b99a),
-            BlendMode.srcIn,
-          ),
-      );
+    if (game.region case final region?) {
+      drawFinds(canvas, scene, visible, region.knownLocalFinds);
     }
     drawVessels(canvas, visible);
+    drawConstruction(canvas, game.colony, visible);
     if (game.region != null &&
         game.region!.geography
             .neighbours(game.region!.activeId)

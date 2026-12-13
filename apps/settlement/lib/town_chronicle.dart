@@ -5,12 +5,15 @@ typedef TownNews = ({double at, String text});
 class TownChronicle {
   static const capacity = 800;
   final _entries = ListQueue<TownNews>();
+  int _revision = 0;
 
   Iterable<TownNews> get entries => _entries;
+  int get revision => _revision;
   TownNews? get latest => _entries.isEmpty ? null : _entries.last;
   bool get isNotEmpty => _entries.isNotEmpty;
 
   void add(double at, String text) {
+    _revision++;
     _entries.addLast((at: at, text: text));
     if (_entries.length > capacity) _entries.removeFirst();
   }

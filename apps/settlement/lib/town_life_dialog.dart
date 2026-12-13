@@ -7,6 +7,7 @@ import 'coin_text.dart' show Text;
 
 import 'actor_atlas.dart';
 import 'appearance.dart';
+import 'climate.dart' show Calendar;
 import 'colony.dart';
 import 'model.dart' show Place;
 import 'resident_identity.dart';
@@ -373,8 +374,9 @@ class TownChroniclePanel extends StatefulWidget {
 class _TownChroniclePanelState extends State<TownChroniclePanel> {
   Timer? refresh;
   Object? stamp;
-  List<ChronicleNews> entries = const [];
-  List<ChronicleNews> filtered = const [];
+  Calendar? calendar;
+  Map<Key, _ChronicleLine> entries = const {};
+  Widget? newsList;
   List<String> terms = const [];
 
   @override
@@ -389,7 +391,12 @@ class _TownChroniclePanelState extends State<TownChroniclePanel> {
   @override
   void didUpdateWidget(TownChroniclePanel oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.town != widget.town) syncNews();
+    if (!identical(oldWidget.town, widget.town) ||
+        !identical(oldWidget.region, widget.region)) {
+      entries = const {};
+      stamp = null;
+      syncNews();
+    }
   }
 
   @override
@@ -400,9 +407,11 @@ class _TownChroniclePanelState extends State<TownChroniclePanel> {
 
   bool syncNews() {
     final town = widget.town, colony = town.colony, region = widget.region;
+    final currentCalendar = colony.climate.calendar;
     final current = (
       town,
-      town.chronicle.latest,
+      town.chronicle.revision,
+      currentCalendar,
       colony.special,
       colony.stories.lastOrNull,
       colony.incidentHistory.lastOrNull,
@@ -414,20 +423,51 @@ class _TownChroniclePanelState extends State<TownChroniclePanel> {
     );
     if (stamp == current) return false;
     stamp = current;
-    entries = townNews(region, town);
+    final previous = identical(calendar, currentCalendar)
+        ? entries
+        : const <Key, _ChronicleLine>{};
+    calendar = currentCalendar;
+    final occurrences = <ChronicleNews, int>{};
+    final next = <Key, _ChronicleLine>{};
+    for (final entry in townNews(region, town)) {
+      final occurrence = occurrences.update(
+        entry,
+        (count) => count + 1,
+        ifAbsent: () => 0,
+      );
+      final key = ValueKey((entry, occurrence));
+      next[key] = previous[key] ?? _ChronicleLine(key, entry, currentCalendar);
+    }
+    entries = next;
     filter();
     return true;
   }
 
   void filter() {
-    filtered = terms.isEmpty
-        ? entries
-        : entries.where((entry) {
-            final text =
-                '${newsDate(entry.at)} ${entry.tone.label} ${entry.text}'
-                    .toLowerCase();
-            return terms.every(text.contains);
-          }).toList();
+    final rows = entries.values
+        .where((row) => terms.isEmpty || terms.every(row.searchText.contains))
+        .toList(growable: false);
+    final indices = {for (final (index, row) in rows.indexed) row.key: index};
+    newsList = rows.isEmpty
+        ? null
+        : SliverPadding(
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 18),
+            sliver: SliverList.builder(
+              addAutomaticKeepAlives: false,
+              itemCount: rows.length,
+              findChildIndexCallback: (key) => indices[key],
+              itemBuilder: (_, index) => rows[index].widget,
+            ),
+          );
+  }
+
+  void search(String value) {
+    final query = value.trim().toLowerCase();
+    setState(() {
+      terms = query.isEmpty ? const [] : query.split(RegExp(r'\s+'));
+      filter();
+    });
+    if (widget.controller.hasClients) widget.controller.jumpTo(0);
   }
 
   @override
@@ -499,13 +539,7 @@ class _TownChroniclePanelState extends State<TownChroniclePanel> {
                           ? null
                           : const Icon(Icons.search, size: 16),
                     ),
-                    onChanged: (value) => setState(() {
-                      final query = value.trim().toLowerCase();
-                      terms = query.isEmpty
-                          ? const []
-                          : query.split(RegExp(r'\s+'));
-                      filter();
-                    }),
+                    onChanged: search,
                   ),
                 ],
               );
@@ -523,7 +557,9 @@ class _TownChroniclePanelState extends State<TownChroniclePanel> {
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   sliver: SliverToBoxAdapter(child: widget.header),
                 ),
-                if (filtered.isEmpty)
+                if (newsList case final list?)
+                  list
+                else
                   SliverPadding(
                     padding: const EdgeInsets.all(12),
                     sliver: SliverToBoxAdapter(
@@ -533,21 +569,6 @@ class _TownChroniclePanelState extends State<TownChroniclePanel> {
                             : 'No matches.',
                         style: const TextStyle(fontSize: 11),
                       ),
-                    ),
-                  )
-                else
-                  SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 18),
-                    sliver: SliverList.builder(
-                      itemCount: filtered.length,
-                      itemBuilder: (_, index) {
-                        final entry = filtered[index];
-                        return _ChronicleRow(
-                          entry: entry,
-                          date:
-                              '${newsDate(entry.at)} · ${colony.climate.calendar.season(entry.at).label}',
-                        );
-                      },
                     ),
                   ),
               ],
@@ -592,14 +613,7 @@ class _InboxLabel extends StatelessWidget {
           ),
           if (pending > 0) ...[
             const SizedBox(width: 7),
-            ExcludeSemantics(
-              child: Badge.count(
-                count: pending,
-                backgroundColor: const Color(0xffaa4738),
-                textColor: const Color(0xfffff1df),
-                textStyle: const TextStyle(fontSize: 10),
-              ),
-            ),
+            ExcludeSemantics(child: PendingNoticeBadge(pending)),
           ],
         ],
       ),
@@ -607,8 +621,21 @@ class _InboxLabel extends StatelessWidget {
   }
 }
 
+class _ChronicleLine {
+  _ChronicleLine(this.key, this.entry, this.calendar);
+
+  final Key key;
+  final ChronicleNews entry;
+  final Calendar calendar;
+  late final date =
+      '${newsDate(entry.at)} · ${calendar.season(entry.at).label}';
+  late final searchText = '$date ${entry.tone.label} ${entry.text}'
+      .toLowerCase();
+  late final widget = _ChronicleRow(key: key, entry: entry, date: date);
+}
+
 class _ChronicleRow extends StatelessWidget {
-  const _ChronicleRow({required this.entry, required this.date});
+  const _ChronicleRow({super.key, required this.entry, required this.date});
   final ChronicleNews entry;
   final String date;
 
@@ -795,10 +822,15 @@ String residentNotes(Colony colony, Resident person) {
       : mood >= 45
       ? 'Seems settled.'
       : 'Seems uneasy.';
-  final work = workplace == null
+  final constructionRole = colony.construction.roleOf(person);
+  final work = constructionRole != null
+      ? 'Working as a ${constructionRole.toLowerCase()}.'
+      : workplace == null
       ? 'Looking for work.'
       : workplace == Place.surveyCamp
       ? 'Surveys ridges and checks retaining works at the Survey Camp.'
+      : workplace.occupation != null
+      ? 'Works at the ${workplace.label} as ${workplace.occupation}'
       : 'Works at the ${workplace.label}.';
   final home = !person.arrived
       ? 'Still moving in.'

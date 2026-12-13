@@ -131,6 +131,7 @@ abstract final class ConstructionProgression {
     },
     Discovery.routes: {
       Tool.stoneRoad,
+      Tool.roadLantern,
       Tool.gardenPath,
       Tool.fishingWharf,
       Tool.cargoWharf,

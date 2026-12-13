@@ -463,12 +463,72 @@ class SettlementRegion {
     }
   }
 
+  void Function(String, ConstructionIntent, List<Cell>)?
+  onConstructionCompleted;
+
   void _wireTown(RegionalTown town) {
     town.colony.neighbourNames = () => {
       for (final other in towns.values)
         if (other != town) ...other.colony.livingNames,
     };
     town.colony.onTownNews = town.chronicle.add;
+    town.colony.onConstructionFinished = (intent, before, cells) {
+      final world = town.colony.world;
+      takeVillageControl(
+        edited: cells,
+        localBuildingEdit: cells.any(
+          (cell) =>
+              before.at(cell).buildingId != null ||
+              world.at(cell).buildingId != null,
+        ),
+        town: town,
+      );
+      discoverFromWork(town, before, cells);
+      var recovered = 0;
+      for (final cell in cells) {
+        final old = before.at(cell), next = world.at(cell);
+        if (old.scenery == Scenery.oak && next.scenery != Scenery.oak) {
+          recovered += 2;
+        } else if (!old.path && next.road == RoadKind.mountainCut) {
+          recovered += 2;
+        }
+      }
+      final stored = town.stock[TradeGood.materials]!;
+      final salvaged = math.min(recovered, math.max(0, 24 - stored));
+      if (salvaged > 0) {
+        town.stock[TradeGood.materials] = stored + salvaged;
+        town.produced[TradeGood.materials] =
+            town.produced[TradeGood.materials]! + salvaged;
+      }
+      final message = intent.move
+          ? 'The movers finished relocating the ${intent.tool.label}.'
+          : switch (intent.tool) {
+              Tool.clear => 'The crew cleared the land.',
+              Tool.remove => 'The crew finished taking down the old structure.',
+              Tool.repair => 'The menders finished repairing the building.',
+              final tool when tool.isRoad =>
+                'The crew completed the ${tool.label.toLowerCase()}.',
+              final tool => 'The builders finished the ${tool.label}.',
+            };
+      town.chronicle.add(
+        clock,
+        salvaged == 0
+            ? message
+            : '$message The crew saved $salvaged Materials for trade.',
+      );
+      for (final find in frontier.where(
+        (f) => f.site == town.siteId && f.claimed && f.cell == intent.cell,
+      )) {
+        if (find.ruinTheme?.tool == intent.tool) {
+          remember(
+            'ruin-restored',
+            town.siteId,
+            '${find.label} restored as ${intent.tool.label}.',
+          );
+        }
+      }
+      onConstructionCompleted?.call(town.siteId, intent, cells);
+    };
     town.rooms.available = furnishingAvailable;
     town.colony.arrivalAvailable = () =>
         town.colony.world.generation?.preset != EnvironmentPreset.caverns ||
@@ -486,10 +546,15 @@ class SettlementRegion {
     town.colony.societyMechanics = () =>
         progression == ProgressionMode.discovery;
     town.colony.session.available = toolAvailable;
+    town.colony.regionalConstructionHelp = () =>
+        .20 * _loanedWorkers(town.siteId, WorkforceAssignment.roadCrew);
     town.colony.productionBonus = (place) =>
         1 +
         charterOutput(town.siteId, place) +
         _civicWork(town.siteId, place) +
+        (place.producesProvisions || place == Place.communityKitchen
+            ? .15 * _loanedWorkers(town.siteId, WorkforceAssignment.harvestCrew)
+            : 0) +
         .10 * (_researchOutput[place] ?? 0) +
         (switch (town._signet) {
           Technology.granaryToken
@@ -1643,7 +1708,7 @@ class SettlementRegion {
             math.min(-1000, (c.world.top - 16) * 12 - 30).toDouble(),
             10000,
           ),
-          number(camera[2], 2, 6),
+          number(camera[2], Rules.minCameraZoom, Rules.maxCameraZoom),
         ];
       }
       towns[town.siteId] = town;
@@ -1872,6 +1937,13 @@ class SettlementRegion {
     }
     if (raw.containsKey('civicOrders')) {
       region._restoreCivicOrders(raw['civicOrders']);
+    }
+    for (final town in towns.values) {
+      final destination = town.colony.workforce.agreement?.destination;
+      if (destination != null &&
+          (destination == town.siteId || !towns.containsKey(destination))) {
+        bad();
+      }
     }
     if (raw.containsKey('expandedNames')) {
       if (raw['expandedNames'] != true || raw['variedNames'] != true) bad();

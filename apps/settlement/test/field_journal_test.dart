@@ -76,7 +76,7 @@ void main() {
               expect(s.collected, isTrue);
               expect(s.terminal, isFalse);
               expect(s.maritime, isFalse);
-              expect(p.bounds.width, 12);
+              expect(p.bounds.width, closeTo(12, 1e-9));
               expect(p.position.dx, actor.x * 12 + 6);
               saw = true;
             }

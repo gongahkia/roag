@@ -37,6 +37,8 @@ SettlementRegion start({bool paid = true, PlayMode mode = PlayMode.survival}) =>
 void main() {
   test('the radial chart keeps every node in a distinct branch and card', () {
     final layout = TechnologyGraphLayout();
+    expect(layout.size.width, lessThan(1800));
+    expect(layout.size.height, lessThan(1720));
     expect(layout.rects.keys, unorderedEquals(Technology.values));
     expect(layout.rects[Technology.founding]!.center, layout.hub);
     final rootDirections = layout.roots.values.toSet().map(

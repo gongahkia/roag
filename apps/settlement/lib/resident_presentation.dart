@@ -138,7 +138,10 @@ class ResidentPresentation {
     if (motion && r.moving) {
       lift = math.sin(time * 15 + phase).abs() * .55;
       lean = math.sin(time * 15 + phase) * .025;
-    } else if (motion && r.activity == Activity.working) {
+    } else if (motion &&
+        (r.activity == Activity.working ||
+            r.activity == Activity.constructing &&
+                r.constructionTool != null)) {
       gesture = math.max(0, math.sin(t * 5.2));
       lean = gesture * .075;
     } else if (motion && social) {

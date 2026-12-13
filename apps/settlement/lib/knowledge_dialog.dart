@@ -189,6 +189,7 @@ class _KnowledgeDialogState extends State<KnowledgeDialog> {
     final tools = region.technologyTools(selected);
     final buildable = tools.where(region.toolAvailable).toList();
     final unlocks = tools.where((tool) => !buildable.contains(tool));
+    final requirements = selected.requires;
     return DecoratedBox(
       key: ValueKey(selected),
       decoration: const BoxDecoration(
@@ -219,12 +220,11 @@ class _KnowledgeDialogState extends State<KnowledgeDialog> {
               ],
             ),
             const SizedBox(height: 9),
-            if (selected.requires.isNotEmpty &&
-                selected.requires.every(region.hasTechnology))
+            if (requirements.any(region.hasTechnology))
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Text(
-                  'Follows ${selected.requires.map((node) => node.label).join(' and ')}',
+                  '${requirements.length > 1 ? 'Prerequisites ·' : 'Follows'} ${requirements.map((node) => node.label).join(' and ')}',
                   style: const TextStyle(
                     fontSize: 10,
                     color: _muted,
@@ -731,55 +731,38 @@ class _Branches extends CustomPainter {
     paint.color = const Color(0xff23302a);
     paint.strokeWidth = 1;
     for (var ring = 1; ring <= 6; ring++) {
-      canvas.drawCircle(_layout.hub, ring * 180.0, paint);
+      canvas.drawCircle(
+        _layout.hub,
+        ring * TechnologyGraphLayout.ringSpacing,
+        paint,
+      );
     }
     paint.strokeCap = StrokeCap.round;
-    for (final node in Technology.values) {
+    for (final node in Technology.values.where(
+      (node) => node.requires.isNotEmpty,
+    )) {
       final inBox = _layout.rects[node]!;
-      for (final parent in node.requires) {
-        final outBox = _layout.rects[parent]!;
-        final start = edge(outBox, inBox.center);
-        final end = edge(inBox, outBox.center);
-        final primary = parent == node.requires.first;
-        final focused = node == selected || parent == selected;
-        final branch = _branchColors[_layout.roots[node]] ?? _green;
-        final inherited = learned.contains(parent);
-        paint.color = primary
-            ? branch.withValues(alpha: focused || inherited ? .92 : .54)
-            : _muted.withValues(alpha: focused ? .74 : .15);
-        paint.strokeWidth = focused
-            ? 2.5
-            : primary
-            ? 1.8
-            : 1.3;
-        final delta = end - start;
-        final arrive = (inBox.center - _layout.hub).direction;
-        final leave = parent == Technology.founding
-            ? arrive
-            : (outBox.center - _layout.hub).direction;
-        final control = delta.distance * .36;
-        final a = primary
-            ? start + Offset.fromDirection(leave, control)
-            : start + delta * .31;
-        final b = primary
-            ? end - Offset.fromDirection(arrive, control)
-            : end - delta * .31;
-        final path = Path()
-          ..moveTo(start.dx, start.dy)
-          ..cubicTo(a.dx, a.dy, b.dx, b.dy, end.dx, end.dy);
-        if (primary) {
-          canvas.drawPath(path, paint);
-        } else {
-          for (final metric in path.computeMetrics()) {
-            for (var step = 0.0; step < metric.length; step += 11) {
-              canvas.drawPath(
-                metric.extractPath(step, math.min(step + 5, metric.length)),
-                paint,
-              );
-            }
-          }
-        }
-      }
+      final parent = node.requires.first;
+      final outBox = _layout.rects[parent]!;
+      final start = edge(outBox, inBox.center);
+      final end = edge(inBox, outBox.center);
+      final focused = node == selected || parent == selected;
+      final branch = _branchColors[_layout.roots[node]] ?? _green;
+      final inherited = learned.contains(parent);
+      paint.color = branch.withValues(alpha: focused || inherited ? .92 : .54);
+      paint.strokeWidth = focused ? 2.5 : 1.8;
+      final delta = end - start;
+      final arrive = (inBox.center - _layout.hub).direction;
+      final leave = parent == Technology.founding
+          ? arrive
+          : (outBox.center - _layout.hub).direction;
+      final control = delta.distance * .36;
+      final a = start + Offset.fromDirection(leave, control);
+      final b = end - Offset.fromDirection(arrive, control);
+      final path = Path()
+        ..moveTo(start.dx, start.dy)
+        ..cubicTo(a.dx, a.dy, b.dx, b.dy, end.dx, end.dy);
+      canvas.drawPath(path, paint);
     }
   }
 

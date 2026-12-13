@@ -3,13 +3,108 @@ import 'package:material_ui/material_ui.dart';
 import 'package:roag_settlement/civic_mandates_dialog.dart';
 import 'package:roag_settlement/model.dart' show Cell;
 import 'package:roag_settlement/region.dart';
+import 'package:roag_settlement/region_map.dart';
 import 'package:roag_settlement/special_event.dart';
 import 'package:roag_settlement/town_chronicle.dart';
 import 'package:roag_settlement/town_life_dialog.dart';
 
 import 'colony_test.dart' show village;
+import 'goal11_trade_test.dart' show commerceFixture;
 
 void main() {
+  testWidgets('regional badges show each town’s inbox count above its marker', (
+    tester,
+  ) async {
+    final region = commerceFixture(connect: false);
+    final home = region.capital, post = region.towns['site-01']!;
+    final baseline = {
+      for (final town in [home, post])
+        town.siteId: RegionalLetter.pendingInbox(region, town),
+    };
+    for (final (town, x) in [(home, 4), (home, 5), (post, 7)]) {
+      region.frontier.add(
+        FrontierFind(town.siteId, -1, Cell(x, 16), FrontierKind.ruins)
+          ..reportedAt = 0,
+      );
+    }
+    expect(region.visit(post.siteId), isTrue);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: RegionalMap(
+            region: region,
+            art: const {},
+            selected: post.siteId,
+            onSelect: (_) {},
+          ),
+        ),
+      ),
+    );
+    final badges = find.byType(Badge);
+    expect(badges, findsNWidgets(2));
+    for (final (index, town) in [home, post].indexed) {
+      final count = baseline[town.siteId]! + 2 - index;
+      final badge = badges.at(index);
+      expect(tester.widget<Badge>(badge).textStyle?.fontFamily, 'BigBlue');
+      expect(
+        find.descendant(of: badge, matching: find.text('$count')),
+        findsOneWidget,
+      );
+      final marker = find.byWidgetPredicate(
+        (widget) =>
+            widget is Semantics &&
+            widget.properties.identifier == 'regional-${town.siteId}',
+      );
+      expect(tester.getCenter(badge).dy, lessThan(tester.getCenter(marker).dy));
+      expect(
+        tester.getCenter(badge).dx,
+        closeTo(tester.getCenter(marker).dx, .01),
+      );
+    }
+  });
+
+  testWidgets('chronicle reuses visible rows and keeps search current', (
+    tester,
+  ) async {
+    final region = SettlementRegion.fromColony(village());
+    final town = region.active;
+    for (var i = 0; i < TownChronicle.capacity; i++) {
+      town.chronicle.add(i.toDouble(), 'Town news $i');
+    }
+    final scroll = ScrollController();
+    final focus = FocusNode();
+    addTearDown(scroll.dispose);
+    addTearDown(focus.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: TownChroniclePanel(
+            region: region,
+            town: town,
+            controller: scroll,
+            searchFocus: focus,
+            header: const SizedBox.shrink(),
+          ),
+        ),
+      ),
+    );
+    final recent = find.text('Town news 799');
+    final row = tester.widget(recent);
+    expect(find.text('Town news 1'), findsNothing);
+    town.chronicle.add(800, 'The road reopened.');
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('The road reopened.'), findsOneWidget);
+    expect(tester.widget(recent), same(row));
+    await tester.enterText(find.byType(TextField), 'news 147');
+    await tester.pump();
+    expect(find.text('Town news 147'), findsOneWidget);
+    expect(recent, findsNothing);
+    town.chronicle.add(801, 'Fresh news 147');
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Fresh news 147'), findsOneWidget);
+    expect(find.text('Town news 147'), findsOneWidget);
+  });
+
   testWidgets('the Town inbox sits beside the date and opens pinned notices', (
     tester,
   ) async {

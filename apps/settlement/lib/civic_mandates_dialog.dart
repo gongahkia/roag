@@ -4,6 +4,7 @@ import 'coin_text.dart';
 import 'discovery_dialog.dart';
 import 'decision_dialogue.dart';
 
+import 'colony.dart' show WorkforceAssignment;
 import 'region.dart';
 import 'model.dart';
 import 'technology.dart';
@@ -16,16 +17,34 @@ enum RegionalLetter {
     'signet-merchant-ledger',
   ),
   posts('Trading-post offers', 'civic-posts', 'signet-ferry-writ'),
-  petitions('Local petitions', 'civic-petitions', 'round3-written-scroll');
+  petitions('Local petitions', 'civic-petitions', 'round3-written-scroll'),
+  workforce('Workforce request', 'civic-workforce', 'gate-sign');
 
   const RegionalLetter(this.label, this.action, this.sprite);
   final String label, action, sprite;
 
+  static bool hasCharterLetter(SettlementRegion region, RegionalTown town) =>
+      region.hasLandOffer &&
+      (region.landOfferTown ?? region.capital.siteId) == town.siteId;
+
+  static int pendingInbox(SettlementRegion region, RegionalTown town) =>
+      (hasCharterLetter(region, town) ? 1 : 0) +
+      region.frontierChoicesAt(town.siteId).length +
+      values.fold(
+        0,
+        (sum, letter) =>
+            sum + (letter.notice(region, town: town)?.pending ?? 0),
+      );
+
   // null hides the notice; a zero count keeps it available without a badge.
-  ({int pending, String? summary})? notice(SettlementRegion region) {
+  ({int pending, String? summary})? notice(
+    SettlementRegion region, {
+    RegionalTown? town,
+  }) {
+    final local = town ?? region.active;
     switch (this) {
       case commissions:
-        if (region.activeCivicOrder(region.activeId) case final order?) {
+        if (region.activeCivicOrder(local.siteId) case final order?) {
           final mandate = order.mandate;
           final sea = mandate == CivicMandate.harbour ? ' by sea' : '';
           return (
@@ -35,7 +54,7 @@ enum RegionalLetter {
           );
         }
         final requests = [
-          for (final mandate in region.civicOffers(region.activeId))
+          for (final mandate in region.civicOffers(local.siteId))
             '${mandate.quantity} ${mandate.good.label.toLowerCase()}${mandate == CivicMandate.harbour ? ' by sea' : ''}',
         ];
         if (requests.isEmpty) return null;
@@ -44,15 +63,34 @@ enum RegionalLetter {
             : '${requests.take(requests.length - 1).join(', ')} or ${requests.last}';
         return (pending: 1, summary: 'Export $alternatives.');
       case posts:
-        final count = region.tradePostSites.take(_postOfferLimit).length;
+        final count = region
+            .tradePostSitesFrom(local)
+            .take(_postOfferLimit)
+            .length;
         return count == 0 ? null : (pending: count, summary: null);
       case petitions:
         if (!region.freeBuild && !_petitionPlans.any(region.hasTechnology)) {
           return null;
         }
         return (
-          pending: region.guildSuccessionDue(region.active) ? 1 : 0,
+          pending: region.guildSuccessionDue(local) ? 1 : 0,
           summary: null,
+        );
+      case workforce:
+        final office = local.colony.workforce;
+        if (office.agreement case final agreement?) {
+          final name = region.towns[agreement.destination]?.name;
+          return (
+            pending: 0,
+            summary: '${office.present} of 2 workers on duty in $name.',
+          );
+        }
+        final offer = region.workforceOffer(local);
+        if (offer == null) return null;
+        return (
+          pending: 1,
+          summary:
+              '${offer.town.name} asks for a ${offer.assignment.label.toLowerCase()}.',
         );
     }
   }
@@ -101,6 +139,13 @@ class _CivicMandatesDialogState extends State<CivicMandatesDialog> {
       if (widget.letter == RegionalLetter.posts)
         for (final post in posts) post.id: region.tradePostIssue(post.id),
     };
+    final office = town.colony.workforce;
+    final workforce = widget.letter == RegionalLetter.workforce;
+    final assignment = workforce ? office.agreement : null;
+    final request = workforce ? region.workforceOffer(town) : null;
+    final receiver = request?.town ?? region.towns[assignment?.destination];
+    final duty = request?.assignment ?? assignment?.assignment;
+    final canSend = request != null && office.volunteers().take(2).length == 2;
     final dialogue = switch (widget.letter) {
       RegionalLetter.commissions => [
         for (final mandate in mandates)
@@ -117,6 +162,14 @@ class _CivicMandatesDialogState extends State<CivicMandatesDialog> {
           ),
       ],
       RegionalLetter.petitions => _petitionDialogue(town),
+      RegionalLetter.workforce => [
+        if (receiver != null)
+          _spoken(region.patronAt(receiver.siteId), switch (duty) {
+            WorkforceAssignment.roadCrew => 'Our works are falling behind. Lend me two steady hands and we’ll finish these plans before the weather turns.',
+            WorkforceAssignment.harvestCrew => 'There’s more to bring in than my reapers can carry. Two hands from your town would keep the fields and kitchens going.',
+            null => '',
+          }),
+      ],
     };
     final offers = switch (widget.letter) {
       RegionalLetter.commissions => [
@@ -165,6 +218,31 @@ class _CivicMandatesDialogState extends State<CivicMandatesDialog> {
           ),
       ],
       RegionalLetter.petitions => _initiatives(town),
+      RegionalLetter.workforce => [
+        if (receiver != null && duty != null)
+          DecisionOffer(
+            identifier: 'workforce-${duty.name}',
+            title: '${duty.label} for ${receiver.name}',
+            terms: [
+              (
+                'Send',
+                'Two residents leave by road for up to 60 simulation seconds.',
+              ),
+              ('Cost', 'Their shifts at home stop until they return.'),
+              ('Gain', duty.benefit),
+              if (assignment != null)
+                (
+                  'Progress',
+                  '${office.present} of 2 working in ${receiver.name}.',
+                )
+              else if (!canSend)
+                (
+                  'Required',
+                  'Two available adults on roads connected to the town entrance.',
+                ),
+            ],
+          ),
+      ],
     };
 
     return DecisionOffersDialog(
@@ -176,6 +254,7 @@ class _CivicMandatesDialogState extends State<CivicMandatesDialog> {
                 'Buyers count your exports when they unload the shipment.',
               RegionalLetter.posts => '',
               RegionalLetter.petitions => town.name,
+              RegionalLetter.workforce => town.name,
             },
       offers: offers,
       dialogue: dialogue,
@@ -184,7 +263,6 @@ class _CivicMandatesDialogState extends State<CivicMandatesDialog> {
           label: commissions && active != null
               ? 'Keep commission'
               : 'Back to town',
-          sprite: 'interior-door',
           onPressed: () => Navigator.pop(context),
         ),
         if (commissions && active != null)
@@ -223,6 +301,32 @@ class _CivicMandatesDialogState extends State<CivicMandatesDialog> {
                     },
               child: Text('Charter ${region.siteName(post)}'),
             ),
+        if (request != null) ...[
+          FilledButton(
+            onPressed: () {
+              office.decline();
+              widget.onChanged();
+              Navigator.pop(context);
+            },
+            child: const Text('Decline request'),
+          ),
+          FilledButton(
+            onPressed: !canSend
+                ? null
+                : () {
+                    if (!region.acceptWorkforce(
+                      town,
+                      request.town.siteId,
+                      request.assignment,
+                    )) {
+                      return;
+                    }
+                    widget.onChanged();
+                    Navigator.pop(context);
+                  },
+            child: const Text('Send crew'),
+          ),
+        ],
       ],
     );
   }

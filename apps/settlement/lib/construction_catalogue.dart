@@ -127,6 +127,7 @@ abstract final class ConstructionCatalogue {
       Tool.gardenPath,
       Tool.causeway,
       Tool.lanternRoad,
+      Tool.roadLantern,
     ],
     'Landscape': [Tool.clear, Tool.plant, Tool.bridge],
     'Manage': [Tool.remove],

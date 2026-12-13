@@ -201,12 +201,12 @@ void main() {
     expect(view.position, manual);
   });
 
-  test('pan, zoom out and resize keep the viewport within unlocked tiles', () {
+  test('pan and resize keep unlocked land centered when fully zoomed out', () {
     final region = const WorldDraft(
       '202',
       EnvironmentPreset.plains,
     ).createRegion();
-    final game = SettlementGame(region.capital.colony, (_) {});
+    final game = SettlementGame(region.capital.colony, (_) {})..region = region;
     game.onGameResize(Vector2(940, 720));
     game.home();
     game.canvasReady = true;
@@ -215,31 +215,34 @@ void main() {
       final size = game.canvasSize;
       final view = game.camera.viewfinder;
       final extent = size / (2 * view.zoom);
-      expect(
-        view.position.x - extent.x,
-        greaterThanOrEqualTo(world.left * 12 - 1e-8),
-      );
-      expect(
-        view.position.y - extent.y,
-        greaterThanOrEqualTo(world.top * 12 - 1e-8),
-      );
-      expect(
-        view.position.x + extent.x,
-        lessThanOrEqualTo(world.right * 12 + 1e-8),
-      );
-      expect(
-        view.position.y + extent.y,
-        lessThanOrEqualTo(world.bottom * 12 + 1e-8),
-      );
+      final bounds = landscapeBounds(world);
+      void checkAxis(double position, double half, double start, double end) {
+        if (half * 2 >= end - start) {
+          expect(position, closeTo((start + end) / 2, 1e-8));
+        } else {
+          expect(position - half, greaterThanOrEqualTo(start - 1e-8));
+          expect(position + half, lessThanOrEqualTo(end + 1e-8));
+        }
+      }
+
+      checkAxis(view.position.x, extent.x, bounds.left, bounds.right);
+      checkAxis(view.position.y, extent.y, bounds.top, bounds.bottom);
     }
 
     game.pan(const Offset(100000, 100000));
     check();
     game.zoom(-4, const Offset(2, 2));
+    expect(game.camera.viewfinder.zoom, 1);
     check();
     game.pan(const Offset(-100000, -100000));
     check();
     game.onGameResize(Vector2(1400, 950));
+    check();
+    expect(game.hasLandAt(const Offset(2, 2)), isFalse);
+    game.rememberLocalCamera();
+    expect(SettlementRegion.decode(region.encode()).active.camera![2], 1);
+    game.zoom(20);
+    expect(game.camera.viewfinder.zoom, 6);
     check();
   });
 

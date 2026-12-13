@@ -69,7 +69,6 @@ class _RegionUnlockDialogState extends State<RegionUnlockDialog> {
       actions: [
         DecisionUtility(
           label: 'Consider later',
-          sprite: 'round3-scroll',
           onPressed: () => Navigator.pop(context),
         ),
         for (final (index, site) in choices.indexed)

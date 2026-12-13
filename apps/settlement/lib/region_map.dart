@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flame/components.dart' show Sprite, Vector2;
+import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
@@ -9,7 +10,12 @@ import 'region.dart';
 import 'model.dart';
 import 'biome_art.dart';
 import 'district_art.dart';
+import 'civic_mandates_dialog.dart' show RegionalLetter;
+import 'town_noticeboard.dart' show PendingNoticeBadge;
 import 'world_banner.dart';
+
+Rect _noticeBadgeRect(Offset point) =>
+    Rect.fromCenter(center: point.translate(0, -27), width: 44, height: 20);
 
 Rect _atlasInterior(Size size) => Rect.fromLTWH(
   size.width * .15,
@@ -364,11 +370,21 @@ class RegionalMap extends StatelessWidget {
     builder: (context, c) {
       final size = Size(c.maxWidth, c.maxHeight);
       final locations = _MapLocations(region);
+      final pending = {
+        for (final town in region.towns.values)
+          town.siteId: RegionalLetter.pendingInbox(region, town),
+      };
       return Stack(
         children: [
           Positioned.fill(
             child: CustomPaint(
-              painter: _RegionalPainter(region, art, selected, locations),
+              painter: _RegionalPainter(
+                region,
+                art,
+                selected,
+                locations,
+                pending,
+              ),
             ),
           ),
           for (final site in region.geography.sites.where(
@@ -386,6 +402,9 @@ class RegionalMap extends StatelessWidget {
                 button: true,
                 selected: site.id == selected,
                 label: _placeName(region, site),
+                hint: (pending[site.id] ?? 0) > 0
+                    ? '${pending[site.id]} pending'
+                    : null,
                 child: Tooltip(
                   excludeFromSemantics: true,
                   message: _placeName(region, site),
@@ -396,6 +415,16 @@ class RegionalMap extends StatelessWidget {
                 ),
               ),
             ),
+          for (final entry in pending.entries)
+            if (entry.value > 0)
+              Positioned.fromRect(
+                rect: _noticeBadgeRect(locations.at(entry.key, size)),
+                child: IgnorePointer(
+                  child: ExcludeSemantics(
+                    child: Center(child: PendingNoticeBadge(entry.value)),
+                  ),
+                ),
+              ),
           const Positioned(
             left: 12,
             top: 12,
@@ -415,7 +444,14 @@ class _RegionalPainter extends CustomPainter {
   final Map<String, Sprite> art;
   final String selected;
   final _MapLocations locations;
-  _RegionalPainter(this.region, this.art, this.selected, this.locations);
+  final Map<String, int> pending;
+  _RegionalPainter(
+    this.region,
+    this.art,
+    this.selected,
+    this.locations,
+    this.pending,
+  );
   Offset at(RegionalSite site, Size size) => locations.at(site.id, size);
 
   @override
@@ -653,6 +689,8 @@ class _RegionalPainter extends CustomPainter {
     final occupied = [
       for (final site in sites)
         Rect.fromCenter(center: at(site, size), width: 34, height: 34),
+      for (final site in sites)
+        if ((pending[site.id] ?? 0) > 0) _noticeBadgeRect(at(site, size)),
     ];
     final area = Rect.fromLTRB(6, 28, size.width - 6, size.height - 6);
     final plaques = <(Rect, Offset, TextPainter, bool)>[];
@@ -803,5 +841,6 @@ class _RegionalPainter extends CustomPainter {
   bool shouldRepaint(covariant _RegionalPainter old) =>
       !identical(old.region, region) ||
       !identical(old.art, art) ||
+      !mapEquals(old.pending, pending) ||
       old.selected != selected;
 }

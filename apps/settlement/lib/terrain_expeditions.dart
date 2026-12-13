@@ -4,13 +4,19 @@ extension TerrainExpeditions on SettlementRegion {
   bool get terrainExpeditions => connectedCharters || researchOnlyConstruction;
 
   void discoverFromConstruction(BrushStroke stroke) {
-    if (!terrainExpeditions || identical(stroke.before, active.colony.world)) {
-      return;
-    }
-    final world = active.colony.world;
+    discoverFromWork(active, stroke.before, stroke.changed);
+  }
+
+  void discoverFromWork(
+    RegionalTown town,
+    Landscape beforeWorld,
+    Iterable<Cell> cells,
+  ) {
+    final world = town.colony.world;
+    if (!terrainExpeditions || identical(beforeWorld, world)) return;
     final candidates = <(Cell, ExpeditionTerrain, bool)>[];
-    for (final cell in stroke.changed) {
-      final before = stroke.before.at(cell), after = world.at(cell);
+    for (final cell in cells) {
+      final before = beforeWorld.at(cell), after = world.at(cell);
       if (before.clearable &&
           after.terrain == Terrain.ground &&
           !after.clearable) {
@@ -20,7 +26,7 @@ extension TerrainExpeditions on SettlementRegion {
           candidates.add((cell, ExpeditionTerrain.marsh, false));
         }
       } else if (after.road == RoadKind.mountainCut && !before.path) {
-        if (_surveyedExit(stroke.before, world, cell) case final bank?) {
+        if (_surveyedExit(beforeWorld, world, cell) case final bank?) {
           candidates.add((bank, ExpeditionTerrain.mountain, true));
         }
       } else if (after.bridge != null &&
@@ -50,7 +56,7 @@ extension TerrainExpeditions on SettlementRegion {
       }
     }
     for (final (cell, terrain, guaranteed) in candidates) {
-      recordExpedition(active, cell, terrain, guaranteed: guaranteed);
+      recordExpedition(town, cell, terrain, guaranteed: guaranteed);
     }
   }
 

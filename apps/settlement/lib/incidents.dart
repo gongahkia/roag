@@ -286,6 +286,8 @@ extension Preparedness on Colony {
 
   bool ready(Resident r) =>
       kind(r.workId)?.protective == true &&
+      !identical(construction.worker, r) &&
+      workforce.agreement?.includes(r) != true &&
       usable(r.workId) &&
       r.dutyBuilding == r.workId &&
       (clock - r.dutyAt <= 60 ||
@@ -753,8 +755,7 @@ extension Preparedness on Colony {
         e.state == 'retreating') {
       return;
     }
-    final role = e.kind.isFire ? 'fire' : 'guard',
-        type = e.kind.isFire ? Place.firehouse : Place.watchpost;
+    final role = e.kind.isFire ? 'fire' : 'guard';
     final assigned = people.values
         .where((r) => r.safetyIncident == e.id && r.safetyRole == role)
         .length;
@@ -762,7 +763,9 @@ extension Preparedness on Colony {
     final candidates = people.values
         .where(
           (r) =>
-              kind(r.workId) == type &&
+              (e.kind.isFire
+                  ? kind(r.workId) == Place.firehouse
+                  : kind(r.workId)?.watchStation == true) &&
               r.safetyRole == null &&
               r.arrived &&
               ready(r),
@@ -883,7 +886,10 @@ extension Preparedness on Colony {
     }
     _dispatch();
     for (final r in people.values.where(
-      (r) => r.arrived && r.safetyRole == null,
+      (r) =>
+          r.arrived &&
+          r.safetyRole == null &&
+          r.activity != Activity.awayOnDuty,
     )) {
       if (threatened(r.cell) || !homeUsable(r)) {
         r.exposureUntil = clock + 75;

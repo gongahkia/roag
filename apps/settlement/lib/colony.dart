@@ -21,6 +21,7 @@ import 'condition.dart';
 import 'society.dart';
 import 'habitat_art.dart';
 import 'outdoor_animals.dart';
+import 'road_travel.dart';
 export 'society.dart';
 part 'visitors.dart';
 part 'incidents.dart';
@@ -33,6 +34,8 @@ part 'habitats.dart';
 part 'civic_life.dart';
 part 'ferries.dart';
 part 'frontier_gates.dart';
+part 'construction_work.dart';
+part 'workforce_dispatch.dart';
 
 class Gathering {
   final String id, green;
@@ -65,6 +68,12 @@ class PlanningRequest {
 }
 
 class Colony extends Residents {
+  late final construction = ConstructionBoard(this);
+  late final workforce = WorkforceDispatch(this);
+  double Function()? regionalConstructionHelp;
+  void Function(ConstructionIntent, Landscape, List<Cell>)?
+  onConstructionFinished;
+  final roadTravel = RoadTravel();
   Society society = Society();
   final HouseholdLife households = HouseholdLife();
   final Map<String, GateState> gates = {};
@@ -151,6 +160,7 @@ class Colony extends Residents {
   Resident? actor(String? id) =>
       people[id] ??
       visits[id]?.actor ??
+      (id == 'charter-builder' ? construction.charterWorker : null) ??
       (incident?.animal?.homeId == id ? incident?.animal : null);
   Iterable<Resident> get actors sync* {
     yield* people.values;
@@ -162,6 +172,9 @@ class Colony extends Residents {
 
   Iterable<(Resident, double)> get allVisible sync* {
     yield* visible;
+    if (construction.charterWorker case final builder?) {
+      if (builder.visible) yield (builder, 1);
+    }
     if (incident?.animal != null) yield (incident!.animal!, 1);
     for (final v in visits.values) {
       yield (v.actor, 1);
@@ -360,7 +373,14 @@ class Colony extends Residents {
   @override
   void decide(Resident r) => _enqueue(r, false);
   @override
-  void plan(Resident r) => _enqueue(r, true);
+  void plan(Resident r) {
+    if (r.homeId == 'charter-builder') {
+      construction.replan(r);
+    } else {
+      _enqueue(r, true);
+    }
+  }
+
   bool adaptivePlanning = true;
   bool get reducedPlanning =>
       adaptivePlanning && people.length >= Rules.adaptivePlanningPopulation;
@@ -386,7 +406,7 @@ class Colony extends Residents {
         _enqueue(r, request.plan);
         continue;
       }
-      if (r.moving) continue;
+      if (r.moving || r.activity == Activity.awayOnDuty) continue;
       if (r.ferryRide != null) {
         r.replanAfterEdge = true;
         continue;
@@ -398,6 +418,10 @@ class Colony extends Residents {
         _planSafety(r);
       } else if (visits.containsKey(r.homeId)) {
         _planVisitor(visits[r.homeId]!);
+      } else if (identical(construction.worker, r)) {
+        construction.replan(r);
+      } else if (workforce.agreement?.includes(r) == true) {
+        workforce.replan(r);
       } else if (request.plan) {
         _planNow(r);
       } else {
@@ -450,6 +474,12 @@ class Colony extends Residents {
 
   @override
   double moveSegment(Resident r, Cell target, double dt, double speed) {
+    if (r.activity != Activity.settling &&
+        r.segmentSpeed == 0 &&
+        timeOfDay >= Rules.nightStart) {
+      final visit = visits[r.homeId];
+      if (visit != null && _holdAtNight(visit, target)) return -1;
+    }
     if (world.ferryCost(r.cell, target) != null) {
       r.segmentSpeed = 0;
       r.segmentGarden = false;
@@ -463,7 +493,11 @@ class Colony extends Residents {
       (incident?.animal?.homeId == r.homeId
           ? 2.5
           : super.walkingSpeed(r, target)) *
-      (r.trait == Trait.brisk ? Rules.briskSpeed : 1) /
+      (r.trait == Trait.brisk ? Rules.briskSpeed : 1) *
+      (r.homeId.startsWith('visit-') && visits[r.homeId]?.restedJourney == true
+          ? Rules.restedTravelSpeed
+          : 1) *
+      (!raining && roadTravel.worn(target) ? Rules.wornRoadSpeed : 1) /
       edgeTravelCost(
         world,
         r.cell,
@@ -478,6 +512,9 @@ class Colony extends Residents {
       world.at(target).road == RoadKind.gardenPath;
   @override
   void traversed(Resident r, Cell target, bool garden) {
+    if (incident?.animal?.homeId != r.homeId) {
+      roadTravel.traverse(world, target);
+    }
     if (garden && r.gardenDay != day) r.gardenDay = day;
   }
 
@@ -621,6 +658,9 @@ class Colony extends Residents {
 
   @override
   void reconcile(Landscape next, {bool restored = false, bool reset = false}) {
+    if (reset || !identical(next, world)) {
+      roadTravel.reconcile(next, reset: reset);
+    }
     if (!identical(next, world)) {
       // restoring construction must not close a gate through a committed traveller.
       for (final e in gates.entries) {
@@ -1336,6 +1376,16 @@ class Colony extends Residents {
       return;
     }
     _countsDirty = true;
+    if (r.activity == Activity.constructionTravel &&
+        identical(construction.worker, r)) {
+      r.activity = Activity.constructing;
+      return;
+    }
+    if (r.activity == Activity.regionalDutyTravel &&
+        workforce.agreement?.includes(r) == true) {
+      r.activity = Activity.awayOnDuty;
+      return;
+    }
     if (r.activity == Activity.workTravel) {
       if (connected(r) &&
           placeAccess(r.workId) == r.cell &&
@@ -1595,13 +1645,15 @@ class Colony extends Residents {
         final bonus = workMultiplier(r.workId);
         final family =
             householdOutput(r.homeId, workplace: job) * districtOutput(r);
+        final regionalFactor =
+            (productionBonus?.call(kind(r.workId)!) ?? 1) +
+            (worksiteBonus?.call(r.workId) ?? 0);
         final buildingCondition = status(r.workId)?.output ?? 1.0;
         final societyMultiplier = societyOutput;
         final factor =
             bonus *
             buildingCondition *
-            ((productionBonus?.call(kind(r.workId)!) ?? 1) +
-                (worksiteBonus?.call(r.workId) ?? 0)) *
+            regionalFactor *
             societyMultiplier *
             family;
         final budget = industryBudget?.call(r.workId!, job) ?? double.infinity;
@@ -1627,8 +1679,7 @@ class Colony extends Residents {
               job.income *
               bonus *
               buildingCondition *
-              ((productionBonus?.call(kind(r.workId)!) ?? 1) +
-                  (worksiteBonus?.call(r.workId) ?? 0)) *
+              regionalFactor *
               societyMultiplier *
               family,
         );
@@ -1640,8 +1691,7 @@ class Colony extends Residents {
             productive *
                 bonus *
                 buildingCondition *
-                ((productionBonus?.call(kind(r.workId)!) ?? 1) +
-                    (worksiteBonus?.call(r.workId) ?? 0)) *
+                regionalFactor *
                 societyMultiplier *
                 family,
           );
@@ -1656,6 +1706,9 @@ class Colony extends Residents {
         r.workProgress += productive;
         if (r.workProgress >= duration - 1e-9) {
           r.workProgress = 0;
+          if (kind(r.workId)?.clergyVenue == true) {
+            _visitMourners(world.places[r.workId]!);
+          }
           if (onTownNews != null && r.lastWork < clock - timeOfDay) {
             onTownNews!(
               clock,
@@ -1794,6 +1847,8 @@ class Colony extends Residents {
     _tickEvent();
     _problems();
     society.update(this);
+    construction.tick(dt);
+    workforce.tick();
     pruneFerryPassengers();
   }
 
@@ -2074,6 +2129,9 @@ class Colony extends Residents {
       'preparedness': preparednessJson(),
       'climate': climate.toJson(clock),
       'visitors': visitorsJson(),
+      if (roadTravel.hasWear) 'roadWear': roadTravel.toJson(),
+      if (construction.hasSaveData) 'construction': construction.toJson(),
+      if (workforce.hasSaveData) 'workforce': workforce.toJson(),
       if (requests.records.isNotEmpty) 'requests': requests.toJson(),
       if (civicSpent > 0) 'civicSpent': civicSpent,
       if (civicDecisions.isNotEmpty) 'civicDecisions': civicDecisions,
@@ -2177,6 +2235,7 @@ class Colony extends Residents {
     colony.session.unlimited = flag(d, 'unlimited');
     colony.migrated = flag(d, 'migrated');
     colony.clock = number(d, 'clock', 0);
+    colony.roadTravel.restore(world, d['roadWear']);
     if (d['mitigationFraction'] != null) {
       colony.mitigationFraction = number(
         d,
@@ -2686,6 +2745,8 @@ class Colony extends Residents {
         onRecovery: onRecovery,
       );
     }
+    colony.construction.restore(d['construction']);
+    colony.workforce.restore(d['workforce']);
     colony.navigation.rain = colony.raining;
     colony.navigation.weatherCost = colony.weather.travel;
     colony.navigation.marshCost = colony.marshTravel;

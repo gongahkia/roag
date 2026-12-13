@@ -273,4 +273,23 @@ extension TownHouseholds on Colony {
       '${member.name} died $reason. The household is in mourning.',
     );
   }
+
+  void _visitMourners(Cell chapel) {
+    for (final entry in households.homes.entries) {
+      final house = entry.value, home = world.cottages[entry.key];
+      if (house.mourningUntil > day + 1 &&
+          home != null &&
+          _nearDistrict(home, chapel, 7) &&
+          world.access(home) != null) {
+        house.mourningUntil = day + 1;
+        final person = people[entry.key];
+        if (person != null) {
+          onTownNews?.call(
+            clock,
+            'The priest comforted ${person.name}’s household.',
+          );
+        }
+      }
+    }
+  }
 }

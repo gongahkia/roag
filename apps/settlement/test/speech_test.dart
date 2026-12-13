@@ -51,7 +51,7 @@ void main() {
       advance(d, Rules.bubbleSeconds + .1, candidates);
     }
     expect(spoken.length, 85);
-    expect(lines, hasLength(4));
+    expect(lines, hasLength(8));
   });
   test(
     'two different truthful causes fit and blocked UI areas are avoided',

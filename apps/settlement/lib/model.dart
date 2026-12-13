@@ -113,9 +113,11 @@ enum Tool {
   councilHouse,
   surveyCamp,
   mountainCut,
-  retainedPass;
+  retainedPass,
+  roadLantern;
 
   String get label => switch (this) {
+    roadLantern => 'Road Lantern',
     mineTrack => 'Mine Track',
     surveyCamp => 'Survey Camp',
     mountainCut => 'Mountain Cut',
@@ -355,9 +357,11 @@ enum Tool {
     fieldClinic => Place.fieldClinic,
     councilHouse => Place.councilHouse,
     surveyCamp => Place.surveyCamp,
+    roadLantern => Place.roadLantern,
     _ => null,
   };
   String get purpose => switch (this) {
+    roadLantern => 'Lights bridges, forks and gates within two tiles so long-distance travellers can pass after dark.',
     surveyCamp => 'One surveyor works near a ridge. A staffed camp lets crews cut and retain mountain roads within eight tiles.',
     mountainCut => 'Cut a straight road through a ridge up to three rock tiles wide. Start at a connected bank and finish on the opposite side.',
     retainedPass => 'Line a mountain cut with retaining stone and a snow fence. The protected road stays open during rockfalls and avalanches.',
@@ -397,7 +401,7 @@ enum Tool {
       '2 automatic responder jobs · real road travel to fires · 18 coins.',
     watchpost => '1 guard job · reachable wildlife response within 10 road-cost units · 14 coins.',
     refuge => '8 temporary shelter places · real evacuation, no permanent housing · 10 coins.',
-    inn => '1 innkeeper + 4 covered social places · visitors can rest here · 16 coins.',
+    inn => '1 innkeeper + 4 covered places · 16 coins. Overnight guests travel 10% faster for the rest of that leg.',
     repair => 'Repair damaged, safe buildings · 1–5 coins each · drag for one transaction.',
     lumberCamp => '1 forestry job · needs woodland within 3 cells · produces regional Materials through actual work.',
     commons => '12 covered social places · shared access supports community cooperation · 18 coins.',
@@ -583,9 +587,11 @@ enum Place {
   wideFrontierGate,
   fieldClinic,
   councilHouse,
-  surveyCamp;
+  surveyCamp,
+  roadLantern;
 
   String get label => switch (this) {
+    roadLantern => 'Road Lantern',
     boundaryPanel => 'Boundary Panel',
     stockade => 'Stockade',
     barFence => 'Bar Fence',
@@ -711,8 +717,14 @@ enum Place {
     washPlace ||
     fieldClinic ||
     surveyCamp => 1,
-    market || watchpost || inn || cargoWharf => 1,
-    firehouse || forge => 2,
+    market ||
+    watchpost ||
+    inn ||
+    cargoWharf ||
+    chapel ||
+    waysideChapel ||
+    starShrine => 1,
+    firehouse || forge || citadel => 2,
     _ => 0,
   };
   int get visitorCapacity => switch (this) {
@@ -747,7 +759,7 @@ enum Place {
     steppedShrine => 2,
     pagoda => 4,
     civicPalace => 6,
-    citadel => 8,
+    citadel => 6,
     ancientColumn => 2,
     ceremonialGate => 4,
     waysideChapel => 2,
@@ -774,7 +786,13 @@ enum Place {
     mineralWorks => 300,
     workshop || carpenter => 400,
     weaver || potteryStall || leatherStall || toolStall => 350,
-    market || firehouse || watchpost => 100,
+    market ||
+    firehouse ||
+    watchpost ||
+    citadel ||
+    chapel ||
+    waysideChapel ||
+    starShrine => 100,
     inn || pasture || cargoWharf => 150,
     fishingWharf => 225,
     chickenCoop => 125,
@@ -825,7 +843,41 @@ enum Place {
   bool get servesPortions =>
       mealService || healthService || this == wardrobe || this == washPlace;
   bool get healthService => this == apothecary || this == fieldClinic;
-  bool get protective => this == firehouse || this == watchpost;
+  bool get watchStation => this == watchpost || this == citadel;
+  bool get protective => this == firehouse || watchStation;
+  bool get clergyVenue =>
+      this == chapel || this == waysideChapel || this == starShrine;
+  String? get occupation => switch (this) {
+    garden || mushroomFarm => 'farmer',
+    pasture || chickenCoop || duckPond => 'animal keeper',
+    apiary => 'beekeeper',
+    communityKitchen || foodStall => 'cook',
+    bakehouse => 'baker',
+    windmill => 'miller',
+    washPlace => 'cleaner',
+    watchpost => 'town constable',
+    citadel => 'garrison guard',
+    firehouse => 'firefighter',
+    chapel || waysideChapel || starShrine => 'priest',
+    loadingYard || cargoWharf || mineDepot => 'cargo handler',
+    ferryLanding => 'ferryman',
+    market => 'merchant',
+    inn => 'innkeeper',
+    fieldClinic => 'medic',
+    apothecary => 'apothecary',
+    workshop => 'artisan',
+    carpenter => 'carpenter',
+    forge => 'smith',
+    tailor || wardrobe => 'tailor',
+    weaver => 'weaver',
+    archive => 'archivist',
+    surveyCamp => 'surveyor',
+    rangerLodge => 'ranger',
+    lumberCamp => 'woodcutter',
+    mineralWorks => 'miner',
+    fishingWharf => 'fisher',
+    _ => null,
+  };
   bool get coveredLeisure =>
       servesPortions ||
       this == councilHouse ||
@@ -1141,21 +1193,26 @@ class Landscape {
     _ferryLinks = Map.unmodifiable(next);
     connectivityRevision++;
     _activePaths = null;
+    _arrivalPaths = null;
     _access.clear();
     _arrivalOrigins.clear();
     return true;
   }
 
-  Set<Cell>? _activePaths;
+  Set<Cell>? _activePaths, _arrivalPaths;
   final Map<int, Cell?> _access = {};
   final Map<Cell, Cell> _arrivalOrigins = {};
   Set<Cell> get activePaths => _activePaths ??= _connected();
+  Set<Cell> get arrivalPaths => villageRoots.isEmpty
+      ? activePaths
+      : _arrivalPaths ??= pathComponent(arrival);
   // temporary hazards never enter concrete terrain saves or construction history.
   Set<Cell> closures = const {};
   void closeRoads(Set<Cell> cells) {
     connectivityRevision++;
     closures = Set.unmodifiable(cells);
     _activePaths = null;
+    _arrivalPaths = null;
     _access.clear();
     _arrivalOrigins.clear();
   }
@@ -1915,6 +1972,7 @@ Placement evaluateMove(Landscape world, Cell from, Cell to) {
     'Move ${buildingTool(original)!.label} · Free · click to place · Escape cancels',
     after.access(to),
     from,
+    0,
   );
 }
 
@@ -2455,6 +2513,23 @@ class ConstructionEdit {
   ]);
 }
 
+class ConstructionIntent {
+  const ConstructionIntent(
+    this.tool,
+    this.cell,
+    this.price, {
+    this.from,
+    this.prepare = false,
+    this.move = false,
+  });
+
+  final Tool tool;
+  final Cell cell;
+  final int price;
+  final Cell? from;
+  final bool prepare, move;
+}
+
 class LandscapeSession {
   Landscape world;
   final Map<String, BuildingCondition> conditions = {};
@@ -2782,10 +2857,15 @@ class LandscapeSession {
     revision++;
   }
 
-  void beginStroke(Tool tool, Cell start, {bool copying = false}) {
+  void beginStroke(
+    Tool tool,
+    Cell start, {
+    bool copying = false,
+    Landscape? planned,
+  }) {
     cancelStroke();
     stroke = BrushStroke(
-      world,
+      planned ?? world,
       tool,
       budget: money,
       free: unlimited,
@@ -2802,14 +2882,14 @@ class LandscapeSession {
     }
   }
 
-  bool finishStroke() {
+  bool finishStroke({bool prepaid = false}) {
     final edit = stroke;
     stroke = null;
     if (edit == null ||
         !(available?.call(edit.tool) ?? true) ||
         edit.changed.isEmpty ||
         !identical(edit.before, world) ||
-        edit.price > money) {
+        (!prepaid && edit.price > money)) {
       return false;
     }
     if (edit.tool == Tool.repair) {
@@ -2829,7 +2909,7 @@ class LandscapeSession {
         record.repairedAt = clock?.call() ?? 0;
       }
       _undo.add(
-        ConstructionEdit(world, world, edit.price, [
+        ConstructionEdit(world, world, prepaid ? 0 : edit.price, [
           for (final r in edit.repairChanges)
             RepairChange(
               r.id,
@@ -2842,11 +2922,67 @@ class LandscapeSession {
       );
       if (_undo.length > historyLimit) _undo.removeAt(0);
       _redo.clear();
-      money -= edit.price;
+      if (!prepaid) money -= edit.price;
       revision++;
       return true;
     }
-    return _commit(edit.staged, edit.price);
+    return _commit(edit.staged, prepaid ? 0 : edit.price);
+  }
+
+  Placement evaluateIntent(ConstructionIntent intent, Landscape base) {
+    if (intent.move) return evaluateMove(base, intent.from!, intent.cell);
+    if (intent.tool == Tool.bridge) {
+      if (!(available?.call(intent.tool) ?? true)) {
+        return Placement(
+          base,
+          null,
+          intent.cell,
+          'Bridge plans are unavailable.',
+        );
+      }
+      return evaluateBridge(base, intent.from!, intent.cell);
+    }
+    Placement check(Landscape scene, Tool tool) => evaluate(
+      scene,
+      tool,
+      intent.cell,
+      conditions: conditions,
+      unsafe: unsafeBuilding,
+      available: available,
+      mountainCrew: mountainCrew,
+    );
+    if (!intent.prepare) return check(base, intent.tool);
+    final clearing = check(base, Tool.clear);
+    if (!clearing.valid) return clearing;
+    final plan = check(clearing.after!, intent.tool);
+    return Placement(
+      base,
+      plan.after,
+      intent.cell,
+      plan.message,
+      plan.access,
+      null,
+      clearing.cost + plan.cost,
+    );
+  }
+
+  bool completeIntent(ConstructionIntent intent, Placement plan) {
+    if (stroke != null || !identical(plan.before, world) || !plan.valid) {
+      return false;
+    }
+    if (intent.tool == Tool.repair && !intent.move) {
+      stroke = BrushStroke(
+        world,
+        Tool.repair,
+        free: true,
+        conditions: conditions,
+        unsafe: unsafeBuilding,
+        available: available,
+      )..paintTo(intent.cell);
+      return finishStroke(prepaid: true);
+    }
+    if (intent.move) return relocate(plan);
+    return _commit(plan.after!, 0);
   }
 
   void cancelStroke() => stroke = null;
@@ -2892,6 +3028,7 @@ class BrushStroke {
   final Tool tool;
   final Cell? source;
   final Set<Cell> changed = {};
+  final List<ConstructionIntent> intents = [];
   Cell? last, bridgeStart;
   Placement? firstInvalid;
   final int budget;
@@ -2922,6 +3059,7 @@ class BrushStroke {
       bridgeStart ??= target;
       final plan = evaluateBridge(before, bridgeStart!, target);
       changed.clear();
+      intents.clear();
       staged = before;
       price = 0;
       firstInvalid = null;
@@ -2938,6 +3076,7 @@ class BrushStroke {
       }
       staged = plan.after!;
       price = free ? 0 : plan.cost;
+      intents.add(ConstructionIntent(tool, target, price, from: bridgeStart));
       changed.addAll(
         before.cells.where((c) => !identical(before.at(c), staged.at(c))),
       );
@@ -2969,6 +3108,7 @@ class BrushStroke {
         continue;
       }
       Placement? clearing;
+      var choice = tool;
       var plan = attempt(staged, tool);
       if (!plan.valid && source != null && contains) {
         if (lot.clearable && !staged.occupied(c)) {
@@ -2980,7 +3120,8 @@ class BrushStroke {
             plan = prepared;
           }
         } else if (tool.isRoad && !lot.path && lot.terrain == Terrain.rock) {
-          plan = attempt(staged, Tool.mountainCut);
+          choice = Tool.mountainCut;
+          plan = attempt(staged, choice);
         }
       }
       final cost = free ? 0 : plan.cost + (clearing?.cost ?? 0);
@@ -2995,6 +3136,9 @@ class BrushStroke {
       }
       if (plan.valid) {
         price += cost;
+        intents.add(
+          ConstructionIntent(choice, c, cost, prepare: clearing != null),
+        );
         if (tool == Tool.repair) {
           final id = staged.at(c).buildingId!, record = conditions![id]!;
           repairChanges.add(
@@ -3043,6 +3187,7 @@ class BrushStroke {
         );
         staged = plan.after!;
         price += cost;
+        intents.add(ConstructionIntent(tool, end, cost, from: start));
       }
     }
     last = target;

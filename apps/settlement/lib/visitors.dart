@@ -44,6 +44,9 @@ class Visit {
   double progress = 0, restProgress = 0;
   String? inn;
   bool restAttempted = false, rested = false;
+  bool longJourney = false, waitingForDawn = false;
+  bool restedJourney = false;
+  String? overnightInn;
   String? freight;
   bool get seaFreight => freight != null && venue.startsWith('cargoWharf-');
   double get serviceSeconds => role == VisitorRole.merchant
@@ -69,7 +72,13 @@ class Visit {
   }
   bool get hosting =>
       role.hosts && !leaving && actor.activity == Activity.socialising;
-  String get state => freight != null
+  String get state => overnightInn != null
+      ? actor.moving
+            ? 'Walking to the Inn for the night'
+            : 'Staying at the Inn until dawn'
+      : waitingForDawn
+      ? 'Waiting for dawn by the road'
+      : freight != null
       ? leaving
             ? 'Regional caravan · leaving by road'
             : actor.activity == Activity.socialising
@@ -291,6 +300,7 @@ extension LivingVisitors on Colony {
   }
 
   void _planVisitor(Visit v) {
+    if (v.overnightInn != null || v.waitingForDawn) return;
     if (v.freight != null) {
       _planFreight(v);
       return;
@@ -351,6 +361,12 @@ extension LivingVisitors on Colony {
 
   void _visitorReached(Visit v) {
     final r = v.actor;
+    if (v.overnightInn != null) {
+      r.activity = Activity.waiting;
+      return;
+    }
+    v.longJourney = false;
+    v.restedJourney = false;
     if (v.freight != null &&
         v.leaving &&
         r.cell == v.entry &&
@@ -397,6 +413,13 @@ extension LivingVisitors on Colony {
   void _reconcileVisitors() {
     for (final v in visits.values.toList()) {
       final r = v.actor;
+      if (v.overnightInn != null &&
+          (r.moving ||
+              !_openForOvernight(v.overnightInn!) ||
+              placeAccess(v.overnightInn) != r.cell)) {
+        v.overnightInn = null;
+      }
+      v.waitingForDawn = false;
       if (r.ferryRide != null) {
         if (kind(v.venue) == null) v.leaving = true;
         if (r.route.length > 1) r.route.removeRange(1, r.route.length);
@@ -431,15 +454,108 @@ extension LivingVisitors on Colony {
     }
   }
 
+  bool _darkCrossing(Cell from, Cell to) {
+    final approach = world.at(from), next = world.at(to);
+    final west = Cell(to.x - 1, to.y);
+    final gate = world.contains(west) ? world.at(west).place : null;
+    // a traveller already on the bridge can finish crossing after nightfall.
+    final needsLight = next.bridge != null
+        ? approach.bridge == null
+        : gate == Place.frontierGate ||
+              gate == Place.wideFrontierGate ||
+              world.pathNeighbours(to, ferries: false).length > 2;
+    return needsLight &&
+        next.road != RoadKind.lantern &&
+        !roadTravel.lit(world, to);
+  }
+
+  bool _openForOvernight(String id) =>
+      kind(id) == Place.inn && jobs(id) > 0 && placeAccess(id) != null;
+
+  bool _holdAtNight(Visit v, Cell target) {
+    final r = v.actor;
+    if (!v.longJourney ||
+        v.overnightInn != null ||
+        !world.physicalRoadStep(r.cell, target) ||
+        !_darkCrossing(r.cell, target)) {
+      return false;
+    }
+    List<Cell>? shortest;
+    for (final entry in places(Place.inn)) {
+      final id = entry.key, building = entry.value;
+      if ((building.x - r.cell.x).abs() + (building.y - r.cell.y).abs() > 9 ||
+          !_openForOvernight(id) ||
+          occupancy(id) +
+                  visits.values
+                      .where((guest) => guest.overnightInn == id)
+                      .length >=
+              capacity(id)) {
+        continue;
+      }
+      final path = route(r.cell, placeAccess(id)!);
+      if (path == null ||
+          path.length > 9 ||
+          path.length >= (shortest?.length ?? 10)) {
+        continue;
+      }
+      var safe = true;
+      for (var i = 1; i < path.length; i++) {
+        if (!world.physicalRoadStep(path[i - 1], path[i]) ||
+            _darkCrossing(path[i - 1], path[i])) {
+          safe = false;
+          break;
+        }
+      }
+      if (safe) {
+        shortest = path;
+        v.overnightInn = id;
+      }
+    }
+    if (shortest == null) {
+      v.waitingForDawn = true;
+    } else {
+      r.route
+        ..clear()
+        ..addAll(shortest.skip(1));
+      r.replanAfterEdge = false;
+      r.activity = r.route.isEmpty ? Activity.waiting : Activity.socialTravel;
+    }
+    return true;
+  }
+
   void _updateVisitors(double dt) {
     for (final v in visits.values.toList()) {
       final r = v.actor;
       if (r.ferryRide != null) continue;
+      final night = timeOfDay >= Rules.nightStart;
+      if (v.waitingForDawn) {
+        if (night &&
+            r.route.isNotEmpty &&
+            world.physicalRoadStep(r.cell, r.route.first) &&
+            _darkCrossing(r.cell, r.route.first)) {
+          continue;
+        }
+        v.waitingForDawn = false;
+      }
+      if (v.overnightInn != null && !r.moving) {
+        final lodging = _openForOvernight(v.overnightInn!);
+        if (night && lodging) continue;
+        v.restedJourney = lodging;
+        v.overnightInn = null;
+        plan(r);
+        continue;
+      }
       final wasActive = r.activity == Activity.socialising;
       if (r.moving) {
+        if (r.route.length >= Rules.nightJourneyLength) v.longJourney = true;
         advanceTravel(r, dt);
       }
-      if (!visits.containsKey(v.id) || r.moving) continue;
+      if (!visits.containsKey(v.id) ||
+          r.moving ||
+          v.waitingForDawn ||
+          v.overnightInn != null) {
+        continue;
+      }
       if (v.freight != null) {
         if (r.activity == Activity.socialising) {
           if (v.leaving ||
@@ -639,6 +755,10 @@ extension LivingVisitors on Colony {
           'progress': v.progress,
           if (v.freight != null) 'freight': v.freight,
           if (v.freight != null) 'exporting': v.exporting,
+          if (v.longJourney) 'longJourney': true,
+          if (v.waitingForDawn) 'waitingForDawn': true,
+          if (v.restedJourney) 'restedJourney': true,
+          if (v.overnightInn != null) 'overnightInn': v.overnightInn,
           'inn': v.inn,
           'restAttempted': v.restAttempted,
           'rested': v.rested,
@@ -813,6 +933,15 @@ extension LivingVisitors on Colony {
         bad();
       }
       v.inn = row['inn'] == null ? null : id(row['inn']);
+      v.longJourney =
+          row.containsKey('longJourney') && flag(row, 'longJourney');
+      v.waitingForDawn =
+          row.containsKey('waitingForDawn') && flag(row, 'waitingForDawn');
+      v.restedJourney =
+          row.containsKey('restedJourney') && flag(row, 'restedJourney');
+      v.overnightInn = row['overnightInn'] == null
+          ? null
+          : id(row['overnightInn']);
       v.restAttempted = row.containsKey('restAttempted')
           ? flag(row, 'restAttempted')
           : false;
@@ -911,6 +1040,13 @@ extension LivingVisitors on Colony {
         onRecovery?.call();
       }
       if ((r.x - r.cell.x - .5).abs() + (r.y - r.cell.y - .5).abs() > 1.02 ||
+          v.waitingForDawn &&
+              (!v.longJourney || r.route.isEmpty || v.overnightInn != null) ||
+          v.overnightInn != null &&
+              (!v.longJourney ||
+                  kind(v.overnightInn) != Place.inn ||
+                  r.activity != Activity.socialTravel &&
+                      r.activity != Activity.waiting) ||
           r.activity == Activity.settling && r.settleTarget == null ||
           r.activity == Activity.socialising &&
               (r.moving ||
