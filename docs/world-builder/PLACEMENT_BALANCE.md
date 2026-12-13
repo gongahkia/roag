@@ -217,8 +217,8 @@ I used the [existing long simulation](../../apps/settlement/tool/goal12_simulati
 with authored fixtures in a disposable directory, the developer 20× setting,
 0.05 s updates and the scripted policies. Each run covered 14,400 simulated
 seconds. I checked accounting every 150 s and the full region every 900 s.
-These tests measure continuity. The separate browser timings use the
-player speeds. Population here counts home residents, excluding family
+These tests measure continuity. The [browser timings](PLACEMENT_PERFORMANCE.md)
+use the player speeds. Population here counts home residents, excluding family
 members and visitors.
 
 | Scenario | Towns | Residents | Completed deliveries | Discoveries |
@@ -241,6 +241,38 @@ need. Completing the Trade Network once used four Materials and two Wares.
 Material demand returned. A shipment was underway after 120.05 s and two
 deliveries had refilled the capital after 333.95 s. Cash balanced and both an
 in-transit and a replenished checkpoint loaded.
+
+### Does the larger region keep working?
+
+I ran the [connected workload](../../apps/settlement/tool/connected_load_fixtures.dart)
+for four game years at the player’s 4× speed setting on four builds. I
+started at `98e7b195` and repeated the run after optimising freight and
+workplace lookups (`862ced75`), updating road demolition and worker recovery
+(`0fa75f87`) and speeding up village growth and saves (`6230268a`).
+Each run used 72,000 updates of 0.05 s.
+The 17 towns grew from 1,333 home residents to 1,504 during the first season.
+I added no new construction. Each run passed 96 daily cash and escrow checks.
+I reloaded the region at the start and after each of 16 seasons, checking
+worker identities, queues, clocks and both save formats. All 17 compact
+checkpoints were byte-identical between versions.
+
+There were 37 completed deliveries by the first seasonal checkpoint and no
+more over the next fifteen. In a separate copy at season two I waited for
+the capital and at least four other Markets to open. Across 121 routes, both
+directions and all three goods, no sender had a buyer. Buying the Trade
+Network once created demand for four Materials. Cargo was moving 5.90
+simulated seconds later. Two deliveries restored the stock by 69.05 s.
+I saved and reloaded before the shifts, during trading hours, after spending,
+in transit and after delivery. All five checkpoints matched across versions.
+
+The [records](evidence/placement-pass.json) include the clocks, balances,
+resident counts and save sizes. The largest checkpoint was season four.
+Packing it for browser storage reduced 3,951,856 UTF-16 code units to
+3,166,628. In a disposable Chromium profile all 17 packed records could be
+written to the same slot one at a time and read back. I played the largest
+and final checkpoints through another autosave and reload. Each kept the
+active town, all 17 towns and its progress. Browser quotas vary. This test
+did not attempt to keep a second full-size backup on the same origin.
 
 ### What remains uncertain
 

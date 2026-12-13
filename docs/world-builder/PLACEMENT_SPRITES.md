@@ -21,8 +21,10 @@ A foreground match is a shared silhouette, which may still have a different tint
 | Keyboard and controller prompts | 0 | 0 | 0 | 786 | 786 |
 | **Total** | **956** | **7** | **60** | **6,092** | **7,115** |
 
-Keep the other packs separate for palette experiments, interface symbols and
-input hints. Within the 4,594 native candidates there are 4,589 unique pixel
+The [inventory tool](../../apps/settlement/tool/sprite_surplus.py) reports
+4,599 spare native crops. Five repeat pixels the game already uses, leaving
+4,594 for review. Keep the other packs separate for palette experiments,
+interface symbols and input hints. The native candidates have 4,589 unique pixel
 hashes and 4,567 foreground masks. The source sheet contains repeated art even
 after removing matches against the game. All 865 selected IDs from rounds 1–11
 are already bound. This snapshot supersedes older counts for this working tree.
@@ -139,7 +141,8 @@ python3 -B tool/runtime_atlas_test.py
 flutter test --no-pub test/placement_art_test.dart
 ```
 
-The surplus viewer was present in the working tree for this review. Compare
+The [surplus viewer](../../apps/settlement/tool/sprite_surplus.py) builds
+a local, searchable catalogue from the current source sheet. Compare
 [manifest](../../apps/settlement/assets/manifest.json) IDs and source rectangles,
 then check [atlas definitions](../../apps/settlement/tool/assets.py), generated
 keys, [world loading](../../apps/settlement/lib/settlement_game.dart) and
@@ -165,10 +168,11 @@ I checked all nine packed prop keys outside the world loading list separately.
   `sprite:grid`. Searching for “surveyor” in a disposable Town showed the
   Surveyor’s square and loaded `grid.png` in release Chromium.
 - [Asset generation](../../apps/settlement/tool/assets.py) includes the Godot
-  `hammer` icon. Searching that Town for “hammer” found nothing. Adding
-  `sprite:hammer` to a separate test copy made the Almanac display Hammer
-  and load `hammer.png`. [Unverified] I could not find an ordinary play action
-  that records this key. It remains bound. The distinct `craft-hammer` and
+  `hammer` icon. The [Build shelf](../../apps/settlement/lib/build_shelf.dart)
+  uses `hammer.png` on the Build button and in the catalogue. Searching the
+  Town’s Almanac for “hammer” found nothing. Adding `sprite:hammer` to a
+  separate test copy made the entry appear. [Unverified] I could not find
+  an ordinary play action that records this key. The distinct `craft-hammer` and
   `work-hammer` are a workshop fitting and an actor pose.
 
 Original art by vurmux, pixel-boy and Hyohnoo. See the repository credits for

@@ -1,18 +1,17 @@
 # Settlement through placement
 
-13 December 2026 · [Product direction](PROJECT_VISION.md) · [Sprite tranches](PLACEMENT_SPRITES.md) · [Balance and saves](PLACEMENT_BALANCE.md) · [Screen review](PLACEMENT_UI.md)
+13 December 2026 · [Product direction](PROJECT_VISION.md) · [Sprite tranches](PLACEMENT_SPRITES.md) · [Balance and saves](PLACEMENT_BALANCE.md) · [Screen review](PLACEMENT_UI.md) · [Release performance](PLACEMENT_PERFORMANCE.md)
 
 **Put the next useful action at the tile where the need is visible.** Building a
 Market, reconnecting its lane or adding a home should each solve a different
 problem. Residents decide who goes to work. The player should be able to see
 whether the decision worked by watching that street.
 
-**Try the [Build shelf](PLACEMENT_UI.md) at a riverbank.** One bank can invite a
-Bridge, a Ferry Landing or a strip of habitat. Put the relevant tools within
-one click, show what the far bank can reach and let the first crossing be
-the reward. That creates a reason to try a different layout with the same
-economy and art. These are proposals. The changes below start with the first
-Market and carry through to the Regional Centre.
+**Start on the [Build shelf](PLACEMENT_UI.md).** Cottage, Path, Farm, Market
+and Remove stay beside the map. Build opens a searchable catalogue.
+Choose Select to mark separate sites, check the total and confirm once.
+The same resident crews build the street. Letters, accounts and town records
+are available without keeping a permanent panel over the world.
 
 ## Which decisions belong on the map?
 
@@ -114,12 +113,12 @@ over the gathering caption. Speech leaves room for it. The
 [layout tests](../../apps/settlement/test/placement_art_test.dart) cover
 the side and top edges, a competing utterance, minimum zoom and panning away.
 
-On a narrow screen the population, active plan, date and Town inbox now have
-room to wrap as groups. The smallest views use shorter labels and retain the
-longer accessible names. In release Chromium, I checked an active plan at
-320, 360, 390, 412, 568, 640, 820 and 1,280 px widths. In a fully learned
-Creative town I selected Bridge on the last page after checking all 107 tools
-at 820 × 540, 640 × 375 and 390 × 844.
+The first review tested the old sidebar at 320 through 1,280 px. In a fully
+learned Creative town I found Bridge after paging through all 107 tools.
+The [current shelf](../../apps/settlement/lib/build_shelf.dart) uses the
+entire desktop width. A search for Bridge goes directly to the plan.
+The smallest supported window is 768 × 480 CSS pixels. Smaller windows show
+a desktop message and suspend the game.
 
 ### An inbox that leaves the map alone
 
@@ -160,7 +159,7 @@ In release Chromium, I chose the second Hall at 1,280 × 868 and the first at
 820 × 540. Both became Regional Centres. The right ID, project and single
 payment persisted across reloads. **Region → Projects** also exposes Trade
 Network and Resilient Region. The control appears from Town, with multiple
-settlements or in Creative. I checked this view at 390 × 844 as well. In a
+settlements or in Creative. I also checked the earlier layout at 390 × 844. In a
 separate run the Trade Network left two Materials and three Wares. After
 reloading, the monument was disabled and spent nothing.
 [Selection, cost and recovery tests](../../apps/settlement/test/goal11_progression_test.dart)
@@ -205,10 +204,10 @@ completed meals and treatments increased from 84 to 87. The count of distinct
 customers across them rose from 22 to 24. A larger trial could vary the walking
 distance and number of homes independently.
 
-The treasury tooltip used to omit visiting merchants. It now shows those
-takings separately from Market visits. It also reports spending on civic support
-and encores when present. This is a short breakdown of local activity. It does
-not try to reconcile all regional purchases and trade.
+Click the coin balance for the Treasury. It separates visiting merchants'
+payments from Market visits and shows reservations for unfinished orders.
+It also reports spending on civic support and encores when present. This
+breakdown covers local activity and excludes regional purchases and freight.
 
 I also set a disposable town's treasury to zero. With no workers, the grant
 covered a five-coin Cottage in 37.5 s in both builds. Cancelling the plan restored
@@ -222,13 +221,36 @@ five coins. The second returned zero. After another reload the builder finished
 three homes. Excluding the continuous grant, both towns had 185 coins left
 from the original 200.
 
+### Removing a road in one gesture
+
+Dragging from the entrance out used to remove the first road tile and cut
+the crew off from the next one. Selecting four tiles could give just one
+valid mark. The [batch planner](../../apps/settlement/lib/build_planning.dart)
+checks demolition sites against the road before the cut, puts the buildings
+first and works back along the road toward the entrance. Both drawing methods
+use the same order. The normal construction checks still run at each site.
+
+In the [release playthrough](../../apps/settlement/tool/build_shelf_browser.cjs),
+four connected Cottages shared a lane. Selecting road tiles 4 to 7 showed
+four removals and warned that two homes would lose access. Confirmation
+queued tiles 7, 6, 5 and 4. Undo removed those orders. In a separate stroke,
+three Cottages were marked for demolition. I reloaded the game with the orders
+still in the queue. The crew finished the job and left the fourth occupied.
+
+In a busy village all three remaining residents could end up waiting on the
+far side. Their Cottages still had access, so the charter builder stayed home.
+A resident waiting on an isolated road now counts as disconnected. The
+[recovery test](../../apps/settlement/test/build_planning_test.dart) reloads
+the isolated street, orders the missing road, reloads during the repair and
+checks that the residents reconnect and earn income.
+
 ## Where placement still breaks down
 
 The last column describes possible follow-up work.
 
 | Priority | What a player encounters | Recommended interaction |
 | --- | --- | --- |
-| 1 · Finding a tool | The first five shortcuts reflect past use. All 107 tools fit, but the expanded wheel takes 11 pages on an 820 × 540 screen or 21 below a 410 px short side. In the fully learned, no-history order, Food Stall is on page 6, Ferry Landing on 9 and Bridge on 11 at 540 px. | Keep familiar favourites. Reserve a contextual choice for the bank, broken approach, empty plot or damaged building. Reuse the 20 catalogue groups under More. On a bank, show the opposite end and what a bridge would block. |
+| 1 · Finding a tool | The first five shortcuts reflect past use. The old wheel took 11 pages to show 107 tools at 820 × 540. Build now offers search and groups, but the wheel still takes paging. | Keep familiar favourites. Reserve a contextual choice for the bank, broken approach, empty plot or damaged building. Reuse the 20 catalogue groups under More. On a bank, show the opposite end and what a bridge would block. |
 | 2 · Creative | Current research rules expose nine founding tools on Plains, eleven in Caverns. Studies cost zero but the tech tree still gates construction. This conflicts with the unrestricted Creative direction. | Expose the full build and furnishing catalogue in Creative. Keep optional research for browsing and effects. Do not rewrite learned nodes, grants or Survival rules in old saves. |
 | 3 · Interruptions | Discoveries, patron terms and some frontier reports can open automatically after a gesture. A Village can lead into multiple decisions while the player is finishing a neighbourhood. | Celebrate on the map, retain the exact saved offer and place one persistent letter at its source. Give a neutral “Later” action. Pause any associated deadline while a choice blocks progress. Keep one-off commitments explicit. |
 | 4 · Crossings | Two legal Ferry Landings do nothing until explicitly paired. A road at both banks can look adequate even when a berth is blocked or neither bank has a keeper. | Show the course on the second placement. Auto-pair a unique valid match. Preserve manual routing for competing destinations and explicit disconnects. Show the staffed bank and cause of a hold. |
@@ -242,7 +264,7 @@ The last column describes possible follow-up work.
 | [Plans and access](../../apps/settlement/lib/construction_work.dart) | Click an empty tile for the wheel. An armed brush supports a click or drag. Hold and drag an existing building to copy it. The first sites can use the charter builder. Orders reserve money and a worker travels to an accessible site. | A right-click cancels a plan and refunds its reservation. On the finished building the same click queues removal. Preview “Cancel plan · refund” or “Remove” at the pointer. Check for two quick clicks landing either side of completion. |
 | [Streets](../../apps/settlement/lib/road_travel.dart) and [water](../../apps/settlement/lib/ferries.dart) | Twelve trips wear in a dirt tile and give it a 10% speed improvement. Lanterns influence night journeys. A ferry carries up to two passengers over unbridged water. | Preview the broken segment and the actual detour. Keep the boat physically in transit during disruptions. A link on the map alone cannot establish service. |
 | [Families](../../apps/settlement/lib/households.dart) and [growth](../../apps/settlement/lib/region.dart) | Four settled households, three coins from work and a connected Market on shift make a Village. To become a Town, a Village needs eight settled households, 120 cumulative productive seconds, an accessible Park, Hall, Well Court or Fountain Square, and one delivery or 20 coins earned from work. Families grow, mature, help and mourn. | Count working households in the guide and keep family totals in the HUD. The difference belongs in the Cottage or workplace preview. Keep family care automatic. |
-| [Headcounts](../../apps/settlement/lib/opening_guide.dart) | The guide and promotion checks require people to arrive at usable connected homes. The on-screen population includes family members too. The population tooltip explains the difference and points to connected housing. | Use the terms “homes connected”, “workers” and “people” consistently. Show why a particular household cannot reach a post when it matters. |
+| [Headcounts](../../apps/settlement/lib/opening_guide.dart) | The guide and promotion checks require people to arrive at usable connected homes. The population tooltip separates home residents and family members and explains that each home can send one worker. | Use the terms “homes connected”, “workers” and “people” consistently. Show why a particular household cannot reach a post when it matters. |
 | [Research](../../apps/settlement/lib/regional_technology.dart) and [discoveries](../../apps/settlement/lib/regional_discoveries.dart) | With sufficient funds the current rules expose 57 tools by Hamlet, 106 by Village and 107 by Town. A study letter reduces the relevant price to four fifths rounded down. Other discoveries can change who arrives or where to settle. | Of 65 learnable nodes, 29 include tools. All studies together cost 4,179 coins in an undiscounted Survival probe, including optional studies. Town can be reached without buying them all. Surface a needed study and its real prerequisite from the placement preview. Keep the tech tree for planning. |
 | [Workshops and kitchens](../../apps/settlement/lib/industry.dart) | Real shifts consume inputs and prepare goods or portions. A meal takes a real visit. A Community Kitchen with Grain Reserves can seal a Harvest Crock in autumn for two winter diners. | Show one empty shelf, a filled one or a waiting customer. Spend a portion only on service. Keep winter stores out of optional festivities. |
 | [Fields](../../apps/settlement/lib/colony.dart), [waterworks](../../apps/settlement/lib/waterworks.dart) and [mines](../../apps/settlement/lib/mine_logistics.dart) | A working Apiary helps Farms within two tiles in fair spring and summer weather. Maintained water, straight troughs and cultivated beds matter. Mine Track must actually reach a Depot. | Highlight the farms served, last connected trough or unloaded cart. Preview which of the possible bonuses applies. |
@@ -256,14 +278,15 @@ The last column describes possible follow-up work.
 
 ## Checks on disposable worlds
 
-The full development tree at the start already included uncommitted construction,
-workforce, road travel and other changes. I retained them in both builds and
-kept their changes out of the commits. A tracked-files-only archive of the
-starting revision already fails analysis. The new code also uses these systems.
-In isolated copies the analyzer reported 51 errors for the initial archive and
-73 for the final one. The added diagnostics all reference local construction or
-workforce types, members or activities. The complete working tree passed
-analysis, 810 tests and the browser release build.
+The starting checkout already contained pending changes to construction,
+workforce, road travel and town records. Both builds used those files.
+Isolated archives without them produced 51 analyzer errors at the start
+and 125 after the shelf changes. Commit `4da00b14` includes those runtime
+dependencies and their tests. A fresh clone matched all 1,777 tracked
+Settlement files in the working tree. It passed analysis, 828 Flutter tests,
+the browser storage checks and the web release build. All 1,407 release
+files matched the local package apart from Flutter’s generated service
+worker version. The compiled game itself matched byte for byte.
 
 - [Continuity](../../apps/settlement/test/settlement_continuity_test.dart)
   covers an absent builder, a cancelled approach, the refund and interrupted
@@ -288,8 +311,8 @@ analysis, 810 tests and the browser release build.
   test cut the approach while the keeper was walking and verified zero earnings
   until access returned.
 - [Browser opening](../../apps/settlement/tool/survival_staffing_browser.cjs)
-  reached Village with a live plan on desktop and a reloaded plan at compact
-  size. Both retained the same assignments and discovery after another reload.
+  reached Village with a live plan at 1,280 × 868 and a reloaded plan at
+  820 × 540. Both retained the same assignments and discovery after another reload.
   In two additional release cases the old checklist recommended waiting. Using
   the new Path action to repair the fifth home's lane let the five original
   workers reach Village. The discovery persisted through another reload.

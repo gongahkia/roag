@@ -1,115 +1,94 @@
-# Give the street the screen
+# Building from the street
 
-13 December 2026 · [Gameplay audit](PLACEMENT_AUDIT.md) · [Art plan](PLACEMENT_SPRITES.md)
+13 December 2026 · [Gameplay audit](PLACEMENT_AUDIT.md) · [Sprite tranches](PLACEMENT_SPRITES.md) · [Release measurements](PLACEMENT_PERFORMANCE.md)
 
-**Choose the Build shelf.** Let the player start a street with one tap on a
-visible Cottage. Fold the shelf down to the plan, the cost and the way out
-while they draw. When they let go, leave the same tool in hand. A keeper arriving
-at a Market should be the thing that catches the eye.
+**The street now fills the window.** On a 1,280 px desktop the old sidebar
+used 358 px. With the [Build shelf](../../apps/settlement/lib/build_shelf.dart)
+at the bottom, the map gets that space back. At founding zoom this is about
+seven more tiles across. The controls cover small parts of the edges.
+Opening a room uses the window and hides the street controls.
 
-The Tool rail can use exactly the same brush. Its strongest case is a short,
-wide window and a player who switches tools after every couple of tiles. It
-still occupies a strip beside the street and its icons need labels for new
-players. The shelf can show a name, picture and price together, makes room for a
-thumb, and leaves the long side of a phone free for streets. At a low window
-height, fold it to one line immediately after a choice. Keep the tile wheel as a
-shortcut. The Quiet map is attractive once players know the catalogue. It hides
-the first move.
+Start with **Cottage**. Click along the road or drag out a row. A light
+translucent copy of each building shows its footprint. The shelf folds into
+a strip showing the brush, the quantity, the total and the next action.
+A crew still has to travel to the sites and finish the work.
 
-These are **design proposals**. The game still has the sidebar. The sample
-controls, prices, pauses and selections in the mockups do not write a world.
-The [gameplay audit](PLACEMENT_AUDIT.md) describes the changes in the release.
+## Desktop controls
 
-## What makes the current screen hard to read
+| Goal | How to do it |
+| --- | --- |
+| Start building | Choose Cottage, Path, Farm, Market or Remove. Build opens grouped plans with search, including Clear and Bridge when available. A grey choice is unavailable. |
+| Lay a row | Drag and release. The brush stays in hand for another row. Press Escape during a drag to discard it. Select Done to put the brush away. |
+| Skip some plots | Choose Select, click separate tiles and drag to add stretches. Click a marked tile again to drop it. Confirm the total with Plan or Enter. Cancel or Escape drops the draft. |
+| Copy an existing building | With no tool armed, hold the building for a quarter of a second. Drag when the ring fills. The original stays in place. |
+| Reopen a tile’s wheel | Click without an armed brush or press B. The wheel keeps its quick choices and More. Tile details includes Inspect and a shortcut to copy eligible plans. |
+| Clear land | Choose Clear in Build, or hold right-click and drag after the ring fills. A quick right-drag pans. |
+| Demolish | Choose Remove or press R. Drag a row or use Select for scattered sites. Red slashes mark existing art. The tray counts homes that would lose access. Crews remove buildings before roads and work toward the entrance. Removing a completed building is a new job. |
+| Change one order | Click a planned tile to see its status and refund. Keep leaves the order in place. Right-click cancels immediately. |
+| Undo a batch | Undo or Ctrl/Cmd + Z recalls only unfinished orders from the last group in this town. The group is local to this visit. After reloading, select an individual plan to cancel it. |
+| See the accounts or people | Click the coins for Treasury or the population for Townsfolk. Alt-click on the map for inspection. I toggles inspection mode. |
+| Read news or manage a world | The day opens the chronicle. Letters opens the noticeboard. The town name opens Region, Tech tree, Almanac, World files and Controls. W opens Region directly. |
+| Control time | Pause holds the simulation. Click the speed to cycle through 1×, 2× and 4×. Resume uses the selected speed. T switches between 2× and 4×. Pause belongs to this session. |
 
-I visited the same tasks at 1,280 × 868, 820 × 540 and 390 × 844 in Chromium,
-using disposable saves. Evidence includes 267 captures across the three sizes,
-including scroll, focus and intermediate states. The captures show the game at
-the time of the UI review. Subsequent gameplay and speech changes can affect
-the scene. The recommendations are design judgements, without a human usability
-study.
+[Street controls](../../apps/settlement/lib/street_controls.dart) use the
+existing [world renderer](../../apps/settlement/lib/settlement_game.dart)
+and [building layers](../../apps/settlement/lib/build_art.dart) for hover,
+drag and selected tiles. A [selection](../../apps/settlement/lib/build_planning.dart)
+stays separate from active work. The town can build earlier orders while the
+player looks for another site. The game rechecks the treasury, occupation,
+price and sites before taking money. When a plan changes, the player can
+review the remaining selection. Undo identifies orders by identity so a
+replacement at the same address keeps its own reservation.
 
-| Viewport | Sidebar width | Width left for the map | Tiles across at 48 px |
+A [desktop check](../../apps/settlement/web/desktop.js) asks for a computer or a
+larger browser window below **768 × 480 CSS pixels** in either dimension.
+The game waits to load on a small screen. Shrinking an active session suspends
+play. Enlarging it returns to the same world. The check uses available space,
+so browser zoom matters too.
+
+## How to verify it
+
+After the release build, use `make settlement-serve SETTLEMENT_PORT=8765`
+from the project root. Point `SETTLEMENT_URL` at the local address it prints.
+Browser saves belong to the profile, protocol, host and port. Return to the
+same address or export a copy from World files before switching. Each
+browser check below uses its own disposable context.
+
+- [Shelf playthrough](../../apps/settlement/tool/build_shelf_browser.cjs)
+  follows the treasury and order list through marking, cancellation, dragging,
+  individual refunds, Undo, copying, inspection, demolition and reload.
+  Both 1,280 × 868 and 768 × 480 passed against the unpacked release.
+  Set `SHELF_OUT` to capture the game at each step.
+- [Desktop check](../../apps/settlement/tool/desktop_gate_browser.cjs)
+  exercises the boundary, verifies no startup writes below it and checks the
+  clock while a running town is covered.
+- [Placement cases](../../apps/settlement/test/build_planning_test.dart)
+  cover a worker finishing during selection, a changed budget, a road removed
+  under a proposed development and a different order at the same address.
+- [Pixel checks](../../apps/settlement/test/placement_art_test.dart) compare
+  the actual translucent Cottage with the sprite rendered over the ground.
+  Clearing the preview restores the original grass. With a new empty town,
+  the 48 × 48 px hover areas for Cottage, Farm, Market and Path matched the
+  earlier release pixel for pixel at widths of 820, 1,024 and 1,280 px.
+- [Progression](../../apps/settlement/tool/survival_staffing_browser.cjs) follows
+  four houses, two Farms and a Market through an automatic staffing change,
+  the Village discovery and a reload.
+
+## Earlier screen review
+
+The tables below record the earlier sidebar review and possible follow-ups.
+They describe what was visible **before the shelf**. The controls above
+describe the current game. The review covered 267 Chromium captures at three
+sizes, including scroll and focus states, using disposable save copies.
+The phone captures are historical. These observations have not been tested
+with a human playtest group.
+
+| Earlier viewport | Sidebar width | Width left for the map | Tiles across at 48 px |
 | --- | ---: | ---: | ---: |
 | 1,280 × 868 | 358.4 px · 28% | 921.6 px | 19.2 |
 | 820 × 540 | 300 px · 37% | 520 px | 10.8 |
 | 390 × 844 | 175.5 px · 45% | 214.5 px | 4.5 |
 
-The [layout](../../apps/settlement/lib/main.dart) uses 28% of the window, a
-300 to 380 px range and a 45% cap. On a phone, hiding that strip gives back
-nearly four tiles. Even in an empty world the controls, chronology, search and
-checklist all take space. The player has to discover the building tools inside
-the map. On a busy street the same strip also contains inspection and news.
-
-### Three changes to test first
-
-1. **Give rooms the full window.** In portrait the Cottage title wrapped one
-   letter per line while the dimmed sidebar kept 45% of the screen. The room
-   was pushed out of sight. The Reading Room and ferry deck have the same
-   problem. First give the room its own canvas, with a short header, one
-   contextual action and a visible return to the same tile.
-2. **Put the commitment beside its terms.** At 390 px the charter shows
-   all three gold Accept buttons. The first offer occupies y = 314–561. Only
-   63 px of the second fits. The third starts at y = 856, beyond the window.
-   Compare short summaries first. Pin the selected name, cost, effect and a
-   single matching action. Keep Later available where the rules allow it.
-3. **Leave space for the road and the warning.** The fire message runs
-   under the right edge of the map in portrait. Names, speech and idle log
-   entries should yield to a serious warning. Let one tap take the player to
-   the trouble and offer a practical tool at that tile.
-
-## Build shelf and brush
-
-Keep First Hearth, treasury, population and time in two small corners.
-Put a single Letters count beside time. Use the town name for Region, research,
-records and files. Show only one useful prompt, such as “Join the lane to the
-Market”. New notices go into history without moving the camera. Selecting a
-resident or building replaces that prompt with one compact inspection panel.
-The shelf returns when inspection closes.
-
-| Gesture | Current release | Proposed interaction |
-| --- | --- | --- |
-| Tap a plot or press B | Local wheel with quick choices and More | Keep it. Offer a relevant road or shore tool alongside favourites. |
-| Pick a brush and drag | Plan a continuous stroke | Keep the stroke. Fold the picker, show the running count and total, and leave the tool armed. |
-| Hold a building and drag | Copy the tool after 250 ms | Keep the timing. Show the picked building and any clearing cost before release. |
-| Remove | R or 3 selects Remove. Paint a row. | Keep the gesture. Mark removals on the existing art. Count disconnected homes before release. Keep Clear separate. |
-| Change one plan | Right-click a plan to cancel it | Keep it. Also tap the plan to see its refundable amount and cancel on touch. |
-| Mark scattered tiles | The live stroke follows the path between points. | Select toggles individual tiles. Drag adds a row. Show the combined amount and confirm once. |
-| Back out | Escape cancels an active stroke. | Cancel drops a selection. Undo releases remaining reservations in the last stroke once. Done puts the brush down. |
-
-The selected tool belongs on the shelf. **The preview on the ground is the
-actual translucent sprite.** Use the existing [world renderer](../../apps/settlement/lib/settlement_game.dart)
-and [shared art](../../apps/settlement/lib/build_art.dart). The game draws
-building layers at 75% opacity and the gold inset at 13%. Overlapping layers
-can look denser. Although the preview asks for 80% on paths, only the end
-caps and isolated dirt tiles honour it. Connected dirt roads use the default
-full opacity for their painted pixels, with gaps between them. Keep the
-existing variation, approach and joins. Let the ground show around the sprite.
-A blocked tile keeps its existing contents, a short reason and a distinct
-mark. The same rule applies to hovering, copying a row and reviewing a batch.
-
-The mockups use actual rendered sprite layers over two saved views of the same
-street. Their simplified checks illustrate the interaction. Both designs
-showed the same Cottage while aiming, dragging and reviewing the plan.
-At 1,280 px a five-tile path included both straight variants between its joins
-and end cap. At 320 and 390 px I verified placing by touch and undoing the plan.
-
-The [hover test](../../apps/settlement/test/placement_art_test.dart) compares
-the rendered Cottage with its planned sprite layered over the existing ground.
-Clearing the preview restored the original grass. I also compared the 48 × 48 pixels
-under the pointer in both release builds for a Cottage, Farm, Market and Path
-at 390, 820 and 1,280 px. All twelve pairs matched on empty plots. An earlier
-comparison on an occupied street also picked up residents and their speech.
-
-A live shelf would use the existing plan validator for each affected tile and
-check again at release. Costs, refunds, staffing, terrain and timing belong to the
-simulation. Keep worker travel and construction visible. A built Cottage is no
-longer a reservation. Removing it goes through the normal demolition rules.
-
-## Screen review
-
-Each row gives an observed point of friction and a proposed response. The aim is
-one place to look for the next move. Secondary detail remains reachable.
 
 ### Start and build
 
@@ -183,43 +162,23 @@ one place to look for the next move. Secondary detail remains reachable.
   reason visible. Use a symbol and words as well as colour. Avoid mixing
   standard rounded browser-style dialogs with the pixel noticeboard.
 - Keep the readable type size. Move a count to a second line before it can split
-  the title. On touch, give small icons a generous hit area and a text equivalent
-  to each tooltip. At low height, scroll the body while keeping the current
+  the title. Give icons a generous hit area and an accessible name
+  that stays stable when a tooltip appears. At low height, scroll the body while keeping the current
   selection and exit in view. Preserve the list position when returning.
 - Use one Back action per layer. Escape releases search, dismisses the top
   panel or drops the current stroke. Keep Space for panning. The game exposes
-  1×, 2× and 4×, and T switches between 2× and 4×. A visible pause in the
-  mockup is a proposal. A pause should preserve the last chosen speed.
+  1×, 2× and 4×, and T switches between 2× and 4×. Pausing keeps the
+  last chosen speed.
 - Keep the start of a sentence on screen long enough to read it. When two
   things happen at once, let a building animate while a nearby person speaks.
   Do not make speech a required step in a work order.
 
-## Scope and next test
+## What still needs a playtest
 
-The source also contains handlers for help, history, town renaming, simulation
-detail, community welcome and society, plus a conversation system. A handler
-alone does not establish a visible route. I could not verify an ordinary entry
-point to each of those screens in this review. In particular, a resident click
-leads to inspection. The resident quote in the mockup is illustrative. Avoid
-adding a permanent control for every dormant handler. If help returns, reconcile
-the shortcut text with the [current keyboard handler](../../apps/settlement/lib/main.dart).
+Give a new player a street with a broken approach. Ask them to find Bridge,
+reconnect the Market, watch its keeper arrive and open the Cottage. Then ask
+them to read a letter, explain its terms and return to the same block.
 
-Start with the shelf, the three full-width rooms and one complete letter.
-Test with a mouse, a small touch screen and a short landscape window. Keep the
-current game available for comparison. Use the same saved street in each.
-
-1. Place four Cottages, skip an occupied tile, remove two plans and check the
-   amount refunded. Then try the same task with two non-adjacent tiles.
-2. Find a Bridge, inspect a closed Market, repair the path, watch the keeper
-   arrive and return to the previous tool without losing the camera.
-3. Find a resident, enter the Cottage, move a chair and return to the street.
-   Open a letter and explain each cost before accepting. Press Escape after
-   searching for River, then W.
-4. Measure time to the first correctly placed home, unwanted removals, extra
-   menu openings, missed terms and how often the player loses their place.
-   Ask which change they saw in the street. Use this to decide how much
-   guidance to keep.
-
-The first choice is reversible. Both layouts can share the same gestures,
-prices, selection and validation. If the shelf gets in the way on a wide but
-short screen, reuse its tools in a rail there. Keep the same world preview.
+Record missed terms, unexpected demolitions, extra menu openings and whether
+the player recognises the consequence on the street. Browser tests can check
+that a button works. They cannot tell us whether someone knew to look for it.
