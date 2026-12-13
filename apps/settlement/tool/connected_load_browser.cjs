@@ -194,8 +194,10 @@ async function probe(browser, url, scenario) {
   }
   // The same probe also runs against the original sidebar release.
   async function townAction(name) {
-    const target=button(name);
-    if (!(await target.isVisible())) await click(button('Town menu'));
+    const target=button(name), menu=button('Town menu');
+    // Both layouts hide their controls while a dialog is closing.
+    await target.or(menu).first().waitFor();
+    if (!(await target.isVisible())) await click(menu);
     await click(target);
   }
   async function setSpeed(speed) {
