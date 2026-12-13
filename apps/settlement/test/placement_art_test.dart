@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flame/components.dart' show Vector2;
+import 'package:flame/game.dart' show GameWidgetState;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roag_settlement/build_art.dart';
 import 'package:roag_settlement/colony.dart';
@@ -37,9 +38,10 @@ void main() {
     final game = SettlementGame(c, (_) {})
       ..onGameResize(Vector2(820, 540))
       ..reducedMotion = true;
-    await game.load();
-    game.mount();
-    addTearDown(game.onRemove);
+    // use the widget's loader without starting a frame loop between samples.
+    final host = GameWidgetState<SettlementGame>()..currentGame = game;
+    await host.loaderFuture;
+    addTearDown(() => host.disposeCurrentGame(callGameOnDispose: true));
     await game.ready();
     final centre = game.tileCenter(cell);
 
