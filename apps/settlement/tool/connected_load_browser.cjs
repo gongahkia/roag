@@ -192,14 +192,37 @@ async function probe(browser, url, scenario) {
     const box=await target.boundingBox();
     await page.mouse.click(box.x+box.width/2,box.y+box.height/2);
   }
+  // The same probe also runs against the original sidebar release.
+  async function townAction(name) {
+    const target=button(name);
+    if (!(await target.isVisible())) await click(button('Town menu'));
+    await click(target);
+  }
+  async function setSpeed(speed) {
+    const target=button(new RegExp('^'+speed+'×'));
+    if (!(await button('Town menu').isVisible())) {
+      await click(target);
+      return;
+    }
+    for (let n=0;n<2 && !(await target.isVisible());n++) {
+      for (const rate of [1,2,4]) {
+        const current=button(rate+'×');
+        if (!(await current.isVisible())) continue;
+        await click(current);
+        await current.waitFor({state:'hidden'});
+        break;
+      }
+    }
+    await target.waitFor();
+  }
   async function ready() {
     await page.locator('#loading').waitFor({state:'detached',timeout:80000});
     const activate=page.locator('flt-semantics-placeholder');
     if(await activate.count()) await activate.evaluate(element=>element.click());
-    const almanac=button('Almanac'), founding=button('Accept the land');
-    await almanac.or(founding).first().waitFor();
+    const controls=button('Town menu').or(button('Almanac')).first(), founding=button('Accept the land');
+    await controls.or(founding).first().waitFor();
     if (await founding.isVisible()) await click(founding);
-    await almanac.waitFor();
+    await controls.waitFor();
   }
   async function phase(name,run) {
     const pressure=hostPressure();
@@ -249,8 +272,10 @@ async function probe(browser, url, scenario) {
     await page.mouse.click(size.x+size.width/2+((x+.5)*12-cameraX)*4,
       size.y+size.height/2+(y-info.arrival[1])*48);
     const tool = page.locator('[flt-semantics-identifier="radial-green"]');
+    const more = page.locator('[flt-semantics-identifier="radial-more"]');
+    await tool.or(more).first().waitFor();
     if (!(await tool.isVisible())) {
-      await click(page.locator('[flt-semantics-identifier="radial-more"]'));
+      await click(more);
       await sleep(160);
     }
     while (!(await tool.isVisible()) && await button('Next tools').isEnabled()) {
@@ -260,7 +285,7 @@ async function probe(browser, url, scenario) {
     await click(tool);
   }
   async function headHome() {
-    await click(button(/^Region/));
+    await townAction(/^Region/);
     await click(page.locator('[flt-semantics-identifier="regional-'+info.active+'"]'));
     await hud(info.names[info.active]).waitFor();
   }
@@ -290,11 +315,11 @@ async function probe(browser, url, scenario) {
     result.coldStartMs=now()-start;
     result.initialTransferBytes=transferBytes;
     if (fresh) {
-      await click(button(/^4×/));
+      await setSpeed(4);
     } else {
       let imported;
       result.checks.importDisplayed=await phase('import',async()=>{
-        await click(button(/^Region/));
+        await townAction(/^Region/);
         await click(button('World files'));
         const uploading=page.waitForEvent('filechooser');
         await click(button('Import'));
@@ -317,15 +342,15 @@ async function probe(browser, url, scenario) {
       fs.writeFileSync(path.join(outputPath,scenario+'.cpuprofile'),JSON.stringify(profile));
     }
     if (process.env.CONNECTED_SAMPLE_2X==='1' || sampleAll) {
-      await click(button(/^2×/));
+      await setSpeed(2);
       await sleep(700);
       await phase('steady2x', async()=>sleep(10000));
       if (sampleAll) {
-        await click(button(/^1×/));
+        await setSpeed(1);
         await sleep(700);
         await phase('steady1x', async()=>sleep(10000));
       }
-      await click(button(/^4×/));
+      await setSpeed(4);
     }
     if (sampleAll) {
       await page.mouse.move(460,434);
@@ -357,7 +382,7 @@ async function probe(browser, url, scenario) {
     await phase('construction',place);
     await page.keyboard.press('Escape');
     await phase('townsfolk',async()=>{
-      await click(button('Townsfolk'));
+      await townAction('Townsfolk');
       const field=page.getByRole('textbox',{name:'Search townsfolk'});
       await field.waitFor();
       const box=await field.boundingBox();
@@ -368,7 +393,7 @@ async function probe(browser, url, scenario) {
       await click(button('Close'));
     });
     await phase('almanac',async()=>{
-      await click(button('Almanac'));
+      await townAction('Almanac');
       try {
         const field=page.getByRole('textbox',{name:'Search almanac'});
         await field.waitFor();
@@ -387,18 +412,18 @@ async function probe(browser, url, scenario) {
       }
     });
     await phase('research-tree',async()=>{
-      await click(button('Tech tree'));
+      await townAction('Tech tree');
       await click(button('Fit tech tree'));
       await click(button('Center on Founding'));
       await click(button('Back to town'));
     });
     await phase('regional-map-and-travel',async()=>{
-      await click(button(/^Region/));
+      await townAction(/^Region/);
       await click(page.locator('[flt-semantics-identifier="regional-'+info.far+'"]'));
       await hud(info.names[info.far]).waitFor({timeout:30000});
     });
     await phase('export',async()=>{
-      await click(button(/^Region/));
+      await townAction(/^Region/);
       await click(button('World files'));
       const download=page.waitForEvent('download');
       await click(button('Export'));
