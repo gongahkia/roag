@@ -2666,7 +2666,13 @@ class Colony extends Residents {
         colony.special!.active(colony.clock)) {
       colony.climate.legacyShower(colony.special!.starts, colony.special!.ends);
     }
-    if (data['schema'] >= 4) colony.restoreVisitors(d['visitors']);
+    if (data['schema'] >= 4) {
+      colony.restoreVisitors(
+        d['visitors'],
+        interruptedAtStop: interruptedAtStop,
+        onRecovery: onRecovery,
+      );
+    }
     colony.navigation.rain = colony.raining;
     colony.navigation.weatherCost = colony.weather.travel;
     colony.navigation.marshCost = colony.marshTravel;

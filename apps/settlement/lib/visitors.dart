@@ -46,6 +46,11 @@ class Visit {
   bool restAttempted = false, rested = false;
   String? freight;
   bool get seaFreight => freight != null && venue.startsWith('cargoWharf-');
+  double get serviceSeconds => role == VisitorRole.merchant
+      ? 6
+      : encore
+      ? 24
+      : 18;
   bool exporting = false;
   final Map<String, double> attendees = {};
   final Set<String> awarded = {};
@@ -479,6 +484,7 @@ extension LivingVisitors on Colony {
           v.restProgress = math.min(6, v.restProgress + dt);
           if (v.restProgress >= 6 - 1e-9) {
             v.rested = true;
+            r.activity = Activity.waiting;
             session.condition(v.inn!).uses++;
             visitorCooldown[v.role] = math.max(
               clock + 30,
@@ -489,6 +495,12 @@ extension LivingVisitors on Colony {
           continue;
         }
 
+        // A departure can wait several ticks for route planning. Service
+        // ends when the visit is recorded, even if the guest is still here.
+        if (v.completed) {
+          plan(r);
+          continue;
+        }
         if (!_visitorVenue(v) ||
             placeAccess(v.venue) != r.cell ||
             v.role == VisitorRole.merchant && !staffed(v.venue)) {
@@ -499,35 +511,29 @@ extension LivingVisitors on Colony {
         }
         if (!wasActive) continue;
         v.progress += dt;
-        if (v.progress + 1e-9 >=
-            (v.role == VisitorRole.merchant
-                ? 6
-                : v.encore
-                ? 24
-                : 18)) {
-          if (!v.completed) {
-            v.completed = true;
-            final reward = v.role == VisitorRole.merchant
-                ? _earn(2000, visitor: true)
-                : 0;
-            visitHistory.add(
-              VisitMemory(
-                v.id,
-                v.role,
-                v.venue,
-                clock,
-                reward,
-                v.awarded.length,
-                name: v.actor.name == v.role.personName ? null : v.actor.name,
-              ),
-            );
-            if (visitHistory.length > 24) visitHistory.removeAt(0);
-            guestCompletions.update(
-              v.role.name,
-              (n) => n + 1,
-              ifAbsent: () => 1,
+        if (v.progress + 1e-9 >= v.serviceSeconds) {
+          v.completed = true;
+          final reward = v.role == VisitorRole.merchant
+              ? _earn(2000, visitor: true)
+              : 0;
+          visitHistory.add(
+            VisitMemory(
+              v.id,
+              v.role,
+              v.venue,
+              clock,
+              reward,
+              v.awarded.length,
+              name: v.actor.name == v.role.personName ? null : v.actor.name,
+            ),
+          );
+          if (visitHistory.length > 24) {
+            // A stranded guest still needs their receipt on reload.
+            visitHistory.removeAt(
+              visitHistory.indexWhere((h) => !visits.containsKey(h.visit)),
             );
           }
+          guestCompletions.update(v.role.name, (n) => n + 1, ifAbsent: () => 1);
           v.leaving = true;
           r.say(Reason.visitorLeaving);
           plan(r);
@@ -644,7 +650,11 @@ extension LivingVisitors on Colony {
     ],
   };
 
-  void restoreVisitors(dynamic d) {
+  void restoreVisitors(
+    dynamic d, {
+    required Set<String> interruptedAtStop,
+    void Function()? onRecovery,
+  }) {
     Never bad() => throw const FormatException('Invalid visitor checkpoint.');
     double numAt(Map m, String k, double lo, double hi) {
       final n = m[k];
@@ -769,12 +779,37 @@ extension LivingVisitors on Colony {
         ..leaving = flag(row, 'leaving')
         ..completed = flag(row, 'completed')
         ..encore = flag(row, 'encore')
-        ..progress = numAt(row, 'progress', 0, 24.05);
-      if (v.freight == null && v.completed != historyIds.contains(vid) ||
-          v.completed && !v.leaving ||
-          !v.leaving && kind(v.venue) == null ||
-          v.encore && !type.supportsEncore ||
+        ..progress = numAt(
+          row,
+          'progress',
+          0,
+          24 + Rules.planningCohortTicks * .05 + 1e-9,
+        );
+      if (v.progress > 24.05 ||
           type == VisitorRole.merchant && v.progress > 6.05) {
+        // Older visitors kept counting service until their departure plan
+        // ran. Require a matching completion at the right time and venue.
+        final extra = v.progress - v.serviceSeconds;
+        if (!v.completed ||
+            !v.leaving ||
+            v.freight != null ||
+            extra > Rules.planningCohortTicks * .05 + 1e-9 ||
+            !visitHistory.any(
+              (h) =>
+                  h.visit == vid &&
+                  h.venue == v.venue &&
+                  h.role == type &&
+                  h.at + 1e-6 >= v.starts + v.serviceSeconds &&
+                  h.at + extra <= clock + 1e-6,
+            )) {
+          bad();
+        }
+        v.progress = v.serviceSeconds;
+        onRecovery?.call();
+      }
+      if (v.completed && !v.leaving ||
+          !v.leaving && kind(v.venue) == null ||
+          v.encore && !type.supportsEncore) {
         bad();
       }
       v.inn = row['inn'] == null ? null : id(row['inn']);
@@ -843,6 +878,37 @@ extension LivingVisitors on Colony {
         }
         r.route.add(c);
         prev = c;
+      }
+      if (v.freight == null && v.completed != historyIds.contains(vid)) {
+        // A road cut could outlast the old rolling history. Require a full
+        // later ledger and a counted visit. Never invent a receipt or pay again.
+        if (!v.completed ||
+            !v.restAttempted ||
+            v.progress + 1e-9 < v.serviceSeconds ||
+            clock - v.starts < Rules.day ||
+            r.activity == Activity.socialising ||
+            visitHistory.length != 24 ||
+            visitHistory.any((h) => h.at < v.starts + v.serviceSeconds) ||
+            (guestCompletions[type.name] ?? 0) <=
+                visitHistory.where((h) => h.role == type).length) {
+          bad();
+        }
+      }
+      // The last tick of an Inn stay used to point the occupancy check
+      // back at the main venue before the guest had left the Inn.
+      if (v.rested &&
+          v.inn != null &&
+          v.freight == null &&
+          v.completed &&
+          v.leaving &&
+          r.activity == Activity.socialising &&
+          !r.moving &&
+          r.destination == v.inn &&
+          kind(v.inn) == Place.inn &&
+          placeAccess(v.inn) == r.cell) {
+        interruptedAtStop.add(vid);
+        r.activity = Activity.waiting;
+        onRecovery?.call();
       }
       if ((r.x - r.cell.x - .5).abs() + (r.y - r.cell.y - .5).abs() > 1.02 ||
           r.activity == Activity.settling && r.settleTarget == null ||
