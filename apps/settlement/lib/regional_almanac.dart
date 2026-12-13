@@ -4,6 +4,8 @@ extension RegionalAlmanac on SettlementRegion {
   void collectAlmanac() {
     if (!almanac.enabled) return;
     final book = almanac;
+    // Most cells share just a few terrains. Record each on its first tile.
+    late final seenTerrain = List<bool>.filled(Terrain.values.length, false);
     book.see('sprite:coin');
     book.see('sprite:grid');
     for (final site in geography.sites) {
@@ -91,9 +93,11 @@ extension RegionalAlmanac on SettlementRegion {
       if (town._signet case final signet?) book.see('signet:${signet.name}');
       if (!identical(_almanacWorlds[town.siteId], w)) {
         _almanacWorlds[town.siteId] = w;
-        for (final cell in w.cells) {
-          final tile = w.at(cell);
-          book.see('terrain:${tile.terrain.name}');
+        for (final tile in w.lots) {
+          if (!seenTerrain[tile.terrain.index]) {
+            seenTerrain[tile.terrain.index] = true;
+            book.see('terrain:${tile.terrain.name}');
+          }
           if (tile.path) book.see('road:${tile.road.name}');
           if (tile.bridge != null) book.see('bridge:${tile.bridge!.name}');
           if (tile.scenery != Scenery.none) {
