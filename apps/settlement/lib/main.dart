@@ -19,6 +19,9 @@ import 'climate.dart' show Season, WeatherKind;
 import 'world_banner.dart';
 import 'settlement_game.dart';
 import 'build_art.dart';
+import 'build_shelf.dart';
+import 'build_thumbnail.dart';
+import 'build_planning.dart';
 import 'resident_request.dart';
 import 'town_life_dialog.dart';
 import 'world_creation.dart';
@@ -41,6 +44,8 @@ import 'interior_view.dart';
 import 'vessel_presentation.dart';
 import 'region_unlock_dialog.dart';
 import 'hud_scene_cache.dart';
+
+part 'street_controls.dart';
 
 void main() => runApp(const SettlementApp());
 
@@ -196,7 +201,15 @@ class _LandscapePageState extends State<LandscapePage> {
   bool space = false, menuOpen = false;
   DiscoveryOffer? presentedDiscovery;
   bool discoveryPresentationQueued = false;
-  bool brushArmed = false;
+  bool brushArmed = false, recordsVisible = false;
+  ConstructionOrder? reviewOrder;
+  PlannedGroup? lastPlan;
+
+  void changeTools(VoidCallback change) {
+    setState(change);
+    focus.requestFocus();
+  }
+
   Cell? radialTile;
   Offset? radialPoint;
   List<Tool> radialTools = const [];
@@ -332,6 +345,11 @@ class _LandscapePageState extends State<LandscapePage> {
           closeInterior();
         }
         if (mounted) {
+          if (reviewOrder != null &&
+              !colony.construction.orders.contains(reviewOrder)) {
+            reviewOrder = null;
+          }
+          if (lastPlan != null && lastPlan!.remaining.isEmpty) lastPlan = null;
           syncFollowInterior();
           setState(updateSeasonBanner);
           syncAudio();
@@ -544,6 +562,8 @@ class _LandscapePageState extends State<LandscapePage> {
       tool = next;
       game.tool = next;
       brushArmed = true;
+      game.following = null;
+      recordsVisible = false;
       game.inspectMode = false;
       game.clearInspection();
     });
@@ -580,6 +600,7 @@ class _LandscapePageState extends State<LandscapePage> {
   );
 
   void openRadial(Cell cell, {Offset? point}) {
+    reviewOrder = null;
     game.clearPreview();
     game.highlightedTile = cell;
     final choices = ConstructionCatalogue.ranked(region, buildUsage);
@@ -682,6 +703,7 @@ class _LandscapePageState extends State<LandscapePage> {
   void pointerDown(PointerDownEvent e) {
     if (menuOpen ||
         interior != null ||
+        recordsVisible ||
         mapPress != null ||
         !game.canvasReady ||
         !inside(e.localPosition)) {
@@ -709,6 +731,7 @@ class _LandscapePageState extends State<LandscapePage> {
     final cell = game.pick(e.localPosition);
     if (!cameraPress && !session.world.contains(cell)) return;
     if (radialTile != null) closeRadial();
+    if (reviewOrder != null) setState(() => reviewOrder = null);
     focus.requestFocus();
     final press = _MapPress(
       e.pointer,
@@ -717,7 +740,9 @@ class _LandscapePageState extends State<LandscapePage> {
       e.localPosition,
       e.timeStamp,
     );
-    if (kind == _MapPressKind.secondary && game.hasLandAt(e.localPosition)) {
+    if (kind == _MapPressKind.secondary &&
+        game.selection == null &&
+        game.hasLandAt(e.localPosition)) {
       press.heldTool = Tool.clear;
     } else if (kind == _MapPressKind.build &&
         session.world.contains(cell) &&
@@ -737,6 +762,19 @@ class _LandscapePageState extends State<LandscapePage> {
 
   void updateMapPress(_MapPress press, Offset position, Duration now) {
     if (press.last == position) return;
+    if (game.selection != null && press.kind == _MapPressKind.build) {
+      if (!press.dragged && (position - press.origin).distance <= _dragSlop) {
+        return;
+      }
+      final start = press.dragged ? game.pick(press.last) : press.tile;
+      final target = game.pick(position);
+      if (!press.dragged || start != target) {
+        press.dragged = press.painting = true;
+        updateSelection(start, target);
+      }
+      press.last = position;
+      return;
+    }
     if (!press.dragged) {
       if ((position - press.origin).distance <= _dragSlop) {
         if (press.heldTool != null) holdCursor.value = position;
@@ -785,6 +823,12 @@ class _LandscapePageState extends State<LandscapePage> {
     if (press == null || press.pointer != e.pointer) return;
     updateMapPress(press, e.localPosition, e.timeStamp);
     if (press.dragged) {
+      if (game.selection != null && press.painting) {
+        mapPress = null;
+        game.clearPreview();
+        setState(() {});
+        return;
+      }
       finishGesture();
       return;
     }
@@ -793,13 +837,22 @@ class _LandscapePageState extends State<LandscapePage> {
     if (!inside(e.localPosition)) return;
     var tile = press.tile;
     if (press.kind == _MapPressKind.secondary) {
+      if (game.selection != null) {
+        toggleSelection();
+        return;
+      }
       game.enterTownAtScreen(press.origin);
       tile = game.pick(press.origin);
     }
     if (!session.world.contains(tile)) return;
     switch (press.kind) {
       case _MapPressKind.build:
-        if (brushArmed && tool != Tool.bridge) {
+        if (game.selection != null) {
+          updateSelection(tile, tile, tap: true);
+        } else if (colony.construction.orderAt(tile) case final order?) {
+          game.clearPreview();
+          setState(() => reviewOrder = order);
+        } else if (brushArmed && tool != Tool.bridge) {
           placeOnce(tool, tile);
         } else {
           openRadial(press.tile, point: e.localPosition);
@@ -824,6 +877,7 @@ class _LandscapePageState extends State<LandscapePage> {
   }
 
   void finishGesture() {
+    final first = colony.construction.orders.length;
     final stroke = session.stroke;
     mapPress = null;
     holdCursor.value = null;
@@ -900,10 +954,13 @@ class _LandscapePageState extends State<LandscapePage> {
       tell(invalid.message);
       browser.sound('invalid');
     }
+    if (stroke != null) rememberOrders(first);
     if (mounted) setState(() {});
   }
 
-  void cancelGesture({bool cancelMove = true}) {
+  void cancelGesture({bool cancelMove = true, bool clearSelection = true}) {
+    if (clearSelection) game.selection = null;
+    reviewOrder = null;
     radialTile = null;
     radialPoint = null;
     game.highlightedTile = null;
@@ -916,7 +973,7 @@ class _LandscapePageState extends State<LandscapePage> {
   }
 
   void cameraAction(void Function() action) {
-    cancelGesture(cancelMove: false);
+    cancelGesture(cancelMove: false, clearSelection: false);
     action();
     focus.requestFocus();
   }
@@ -929,7 +986,24 @@ class _LandscapePageState extends State<LandscapePage> {
       }
       return KeyEventResult.ignored;
     }
-    if (menuOpen || chronicleSearch.hasFocus) return KeyEventResult.ignored;
+    if (menuOpen) return KeyEventResult.ignored;
+    if (chronicleSearch.hasFocus) {
+      if (e is KeyDownEvent && e.logicalKey == LogicalKeyboardKey.escape) {
+        focus.requestFocus();
+        return KeyEventResult.handled;
+      }
+      return KeyEventResult.ignored;
+    }
+    if (e is KeyDownEvent && e.logicalKey == LogicalKeyboardKey.escape) {
+      if (recordsVisible) {
+        showRecords(false);
+        return KeyEventResult.handled;
+      }
+      if (reviewOrder != null || game.selection != null || mapPress != null) {
+        changeTools(cancelGesture);
+        return KeyEventResult.handled;
+      }
+    }
     if (e.logicalKey == LogicalKeyboardKey.space) {
       space = e is! KeyUpEvent;
       return KeyEventResult.handled;
@@ -939,7 +1013,37 @@ class _LandscapePageState extends State<LandscapePage> {
     final modifier =
         HardwareKeyboard.instance.isControlPressed ||
         HardwareKeyboard.instance.isMetaPressed;
-    if (modifier) return KeyEventResult.ignored;
+    if (modifier) {
+      if (k == LogicalKeyboardKey.keyZ &&
+          lastPlan != null &&
+          game.selection == null &&
+          mapPress == null &&
+          !recordsVisible) {
+        undoPlans();
+        return KeyEventResult.handled;
+      }
+      return KeyEventResult.ignored;
+    }
+    if (game.selection?.stroke.changed.isNotEmpty == true) {
+      if (k == LogicalKeyboardKey.enter ||
+          k == LogicalKeyboardKey.numpadEnter) {
+        if (mapPress == null) confirmSelection();
+        return KeyEventResult.handled;
+      }
+      if (!{
+        LogicalKeyboardKey.arrowLeft,
+        LogicalKeyboardKey.arrowRight,
+        LogicalKeyboardKey.arrowUp,
+        LogicalKeyboardKey.arrowDown,
+        LogicalKeyboardKey.minus,
+        LogicalKeyboardKey.equal,
+        LogicalKeyboardKey.numpadAdd,
+        LogicalKeyboardKey.numpadSubtract,
+        LogicalKeyboardKey.keyT,
+      }.contains(k)) {
+        return KeyEventResult.ignored;
+      }
+    }
     if (k == LogicalKeyboardKey.digit1 || k == LogicalKeyboardKey.keyC) {
       select(Tool.cottage);
     } else if (k == LogicalKeyboardKey.digit2 || k == LogicalKeyboardKey.keyP) {
@@ -1006,11 +1110,16 @@ class _LandscapePageState extends State<LandscapePage> {
   }
 
   bool hardwareKey(KeyEvent event) =>
+      browserActive &&
       !preparingTerrain &&
       !foundingPending &&
       key(focus, event) == KeyEventResult.handled;
 
   bool get canPresentDiscovery =>
+      !recordsVisible &&
+      !game.playerPaused &&
+      game.selection == null &&
+      reviewOrder == null &&
       interior == null &&
       !menuOpen &&
       game.following == null &&
@@ -1103,6 +1212,7 @@ class _LandscapePageState extends State<LandscapePage> {
     FrontierFind? frontierFind,
     String? hallId,
   }) async {
+    recordsVisible = false;
     setMenuOpen(true);
     try {
       if (action == 'almanac') {
@@ -1575,6 +1685,7 @@ class _LandscapePageState extends State<LandscapePage> {
             content: SingleChildScrollView(
               child: Text(
                 '1 Cottage (5 coins) · 2 Path · 3 Remove · 4/G Farm (8) · 5/V Park (6)\n'
+                'Pick a plan on the shelf, then click a tile or drag a row. Select lets you mark separate sites before confirming. Tap a plan to cancel it. Undo recalls unfinished work from your last stroke. Done puts the tool away.\n\n'
                 'Left-click for the build menu. Hold left-click on a placed tile until the circle fills, then drag to copy it. Woodland clears as you build. Hold right-click until the circle fills, then drag to clear woodland or wet ground. A quick right-drag pans. Right-click a tile to clear or remove it. Release to commit, or press Escape to cancel.\n\n'
                 'Farms have ${Rules.gardenCapacity} work positions: people must reach them and work to earn ${Rules.coins(Rules.workIncomePerSecond)} coins/second each. The settlement grant adds 20 coins per 150-second day. Paths and demolition are free.\n\n'
                 'Parks have ${Rules.greenCapacity} visitor spaces for actual social visits and relaxation. Work and leisure improve mood after real activity; newcomers get 75 seconds of grace. Connected, successful neighbourhoods can gather in the evening.\n\n'
@@ -1824,6 +1935,9 @@ class _LandscapePageState extends State<LandscapePage> {
 
   void replaceRegion(SettlementRegion next) {
     cancelGesture();
+    game.playerPaused = false;
+    lastPlan = null;
+    recordsVisible = false;
     visitCheckpoint?.cancel();
     final revision = colony.navigation.revision;
     for (final town in next.towns.values) {
@@ -1884,6 +1998,8 @@ class _LandscapePageState extends State<LandscapePage> {
   void visitTown(String id, {Offset? cameraCentre}) {
     if (id == region.activeId || !region.towns.containsKey(id)) return;
     final panning = game.cameraGesture;
+    lastPlan = null;
+    reviewOrder = null;
     if (cameraCentre == null) cancelGesture();
     final camera = game.camera.viewfinder;
     game.rememberLocalCamera();
@@ -1930,6 +2046,7 @@ class _LandscapePageState extends State<LandscapePage> {
   }
 
   void toggleInspection() {
+    recordsVisible = false;
     cancelGesture();
     setState(() {
       brushArmed = false;
@@ -2017,7 +2134,7 @@ class _LandscapePageState extends State<LandscapePage> {
     ];
     return ConstrainedBox(
       constraints: BoxConstraints(
-        maxHeight: (game.canvasSize.y - 28).clamp(80, 900),
+        maxHeight: (game.canvasSize.y * .47).clamp(140, 480),
       ),
       child: Container(
         color: const Color(0xf5202a25),
@@ -2135,6 +2252,12 @@ class _LandscapePageState extends State<LandscapePage> {
                       onPressed: () => locateConcern(person.homeId),
                       child: const Text('Locate request'),
                     ),
+                  if ((lot == null ? null : copyTileTool(lot))
+                      case final Tool source when region.toolAvailable(source))
+                    TextButton(
+                      onPressed: () => select(source),
+                      child: Text('Copy ${source.label}'),
+                    ),
                   if (game.movableSelection)
                     TextButton(
                       onPressed: () => beginMove(game.inspectedCell!),
@@ -2163,6 +2286,28 @@ class _LandscapePageState extends State<LandscapePage> {
     );
   }
 
+  TownChroniclePanel townChronicle(Widget header) => TownChroniclePanel(
+    town: region.active,
+    region: region,
+    controller: hudScroll,
+    searchFocus: chronicleSearch,
+    onNoticeboardChanged: noticeboardChanged,
+    landOffer: region.hasLandOffer ? () => menu('land-offer') : null,
+    letters: {
+      for (final letter in RegionalLetter.values)
+        if (letter.notice(region) case final notice?)
+          letter.label: (
+            open: () => menu(letter.action),
+            pending: notice.pending,
+            sprite: letter.sprite,
+            summary: notice.summary,
+          ),
+    },
+    frontierChoices: region.openFrontierChoices.toList(growable: false),
+    readFrontier: (find) => menu('frontier', frontierFind: find),
+    header: header,
+  );
+
   Widget settlementHud(String? hint, int lost) {
     final happiness = colony.happinessMean;
     final mood = happiness >= 70
@@ -2174,7 +2319,6 @@ class _LandscapePageState extends State<LandscapePage> {
   }
 
   Widget _settlementHud(String? hint, int lost, int happiness, String mood) {
-    final frontierChoices = region.openFrontierChoices.toList(growable: false);
     final board = colony.construction;
     final project = board.active ?? board.orders.firstOrNull;
     final population = colony.householdPopulation;
@@ -2412,26 +2556,8 @@ class _LandscapePageState extends State<LandscapePage> {
           ),
           const Divider(height: 1, color: Color(0xff475441)),
           Expanded(
-            child: TownChroniclePanel(
-              town: region.active,
-              region: region,
-              controller: hudScroll,
-              searchFocus: chronicleSearch,
-              onNoticeboardChanged: noticeboardChanged,
-              landOffer: region.hasLandOffer ? () => menu('land-offer') : null,
-              letters: {
-                for (final letter in RegionalLetter.values)
-                  if (letter.notice(region) case final notice?)
-                    letter.label: (
-                      open: () => menu(letter.action),
-                      pending: notice.pending,
-                      sprite: letter.sprite,
-                      summary: notice.summary,
-                    ),
-              },
-              frontierChoices: frontierChoices,
-              readFrontier: (find) => menu('frontier', frontierFind: find),
-              header: Column(
+            child: townChronicle(
+              Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   if (game.following case final id?)
@@ -2501,14 +2627,9 @@ class _LandscapePageState extends State<LandscapePage> {
   @override
   Widget build(BuildContext context) {
     game.reducedMotion = MediaQuery.disableAnimationsOf(context);
-    final scene = session.view;
-    final lost = _hudScene.disconnectedHomes(scene);
-    final stroke = session.stroke;
-    final hint = stroke != null
-        ? 'Release: ${stroke.changed.length} pieces · ${stroke.free ? 'Free' : '${Rules.coins(stroke.price)} / ${Rules.coins(stroke.budget)} coins'} · Escape cancels'
-        : game.movingFrom != null
-        ? preview?.message ?? 'Choose a connected plot · Escape cancels'
-        : null;
+    final lost = recordsVisible
+        ? _hudScene.disconnectedHomes(session.world)
+        : 0;
     return Scaffold(
       body: withSeasonBanner(
         Focus(
@@ -2521,9 +2642,9 @@ class _LandscapePageState extends State<LandscapePage> {
             }
           },
           child: LayoutBuilder(
-            builder: (context, constraints) => Row(
+            builder: (context, constraints) => Stack(
               children: [
-                Expanded(
+                Positioned.fill(
                   child: Semantics(
                     container: true,
                     explicitChildNodes: true,
@@ -2670,24 +2791,6 @@ class _LandscapePageState extends State<LandscapePage> {
                                                     color: Color(0xffd4c795),
                                                     fontSize: 11,
                                                   ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      if (notice.isNotEmpty)
-                                        Positioned(
-                                          bottom: 16,
-                                          left: 12,
-                                          right: 12,
-                                          child: IgnorePointer(
-                                            child: Text(
-                                              notice,
-                                              style: const TextStyle(
-                                                color: Color(0xfff3d9a0),
-                                                fontSize: 12,
-                                                backgroundColor: Color(
-                                                  0xee202a25,
                                                 ),
                                               ),
                                             ),
@@ -2842,29 +2945,15 @@ class _LandscapePageState extends State<LandscapePage> {
                     ),
                   ),
                 ),
-                Semantics(
-                  container: true,
-                  explicitChildNodes: true,
-                  label: 'Settlement controls',
-                  child: SizedBox(
-                    width: (constraints.maxWidth * .28)
-                        .clamp(300.0, 380.0)
-                        .clamp(0.0, constraints.maxWidth * .45),
-                    child: ExcludeFocus(
-                      excluding: interior != null,
-                      child: ExcludeSemantics(
-                        excluding: interior != null,
-                        child: IgnorePointer(
-                          ignoring: interior != null,
-                          child: Opacity(
-                            opacity: interior == null ? 1 : .4,
-                            child: settlementHud(hint, lost),
-                          ),
-                        ),
-                      ),
+                if (interior == null && radialTile == null && game.canvasReady)
+                  Positioned.fill(
+                    child: Semantics(
+                      container: true,
+                      explicitChildNodes: true,
+                      label: 'Settlement controls',
+                      child: streetControls(lost),
                     ),
                   ),
-                ),
               ],
             ),
           ),
