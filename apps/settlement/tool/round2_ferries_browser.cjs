@@ -26,7 +26,7 @@ const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37612/roag/settlement/';
   async function ready(preserve=false) {
    await page.locator('#loading').waitFor({state:'detached',timeout:45000});
    const placeholder=page.locator('flt-semantics-placeholder');if(await placeholder.count())await placeholder.press('Enter');
-   if(preserve)await btn(/^Choose /).first().waitFor();else {await choose();await btn(/^Region ·/).waitFor();}await page.getByText('Opening the landscape…',{exact:true}).waitFor({state:'detached',timeout:45000});await page.getByRole('group',{name:'Settlement world',exact:true}).waitFor();await page.waitForTimeout(400);
+   if(preserve)await btn(/^Choose /).first().waitFor();else {await choose();await btn(/^Region(?: ·|$)/).waitFor();}await page.getByText('Opening the landscape…',{exact:true}).waitFor({state:'detached',timeout:45000});await page.getByRole('group',{name:'Settlement world',exact:true}).waitFor();await page.waitForTimeout(400);
   }
   await page.route('**/round2-fixture',r=>r.fulfill({contentType:'text/html',body:'<script src="/roag/settlement/platform.js"></script>'}));
   async function load(save,preserve=false) {await page.goto(url+'round2-fixture');await page.evaluate(s=>window.settlementPlatform.save(s),save);await page.goto(url);await ready(preserve);}

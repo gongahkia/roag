@@ -32,9 +32,9 @@ const sha = createHash('sha256').update(fs.readFileSync(path.join(process.env.SE
    await page.locator('#loading').waitFor({state: 'detached', timeout: 180000});
    const p = page.locator('flt-semantics-placeholder'); if (await p.count()) await p.press('Enter');
    const choices=btn(/^Choose /);
-   await btn(/^Region ·/).or(choices.first()).first().waitFor({timeout:180000});
+   await btn(/^Region(?: ·|$)/).or(choices.first()).first().waitFor({timeout:180000});
    if(await choices.count()) await choices.first().click();
-   await btn(/^Region ·/).waitFor({timeout:180000});
+   await btn(/^Region(?: ·|$)/).waitFor({timeout:180000});
   }
   async function point(x, y) {
    const w = await page.getByRole('group', {name: 'Settlement world', exact: true}).boundingBox();

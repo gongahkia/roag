@@ -21,7 +21,7 @@ const url = process.env.SETTLEMENT_URL || 'http://127.0.0.1:37612/roag/settlemen
    const placeholder=page.locator('flt-semantics-placeholder');
    if(await placeholder.count()) await placeholder.press('Enter');
    if(choice) await btn(/^Choose /).first().waitFor();
-   else await btn(/^Region ·/).waitFor();
+   else await btn(/^Region(?: ·|$)/).waitFor();
   }
   await page.route('**/frontier-fixture',route=>route.fulfill({contentType:'text/html',body:'<script src="/roag/settlement/platform.js"></script>'}));
   async function load(save,choose=false) {
@@ -111,7 +111,7 @@ const url = process.env.SETTLEMENT_URL || 'http://127.0.0.1:37612/roag/settlemen
    await screenshot('local-gate');
    await btn('Keep building').click();
    await page.keyboard.press('9');await page.mouse.click(...await point(1,15));
-   await btn(/^Region ·/).click();await btn('Uncharted site-01').click();
+   await btn(/^Region(?: ·|$)/).click();await btn('Uncharted site-01').click();
    const scout=btn(mode==='Survival'?/^Discover location · 10\.0 coins/:'Discover location · Free');
    assert(await scout.isEnabled());
    const money=(await state()).towns[0].colony.colony.money;

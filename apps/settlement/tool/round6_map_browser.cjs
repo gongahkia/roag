@@ -17,7 +17,7 @@ const url = process.env.SETTLEMENT_URL;
     await page.locator('#loading').waitFor({ state: 'detached', timeout: 180000 });
     const semantics = page.locator('flt-semantics-placeholder');
     if (await semantics.count()) await semantics.press('Enter');
-    const region = page.getByRole('button', { name: /^Region ·/ });
+    const region = page.getByRole('button', { name: /^Region(?: ·|$)/ });
     await region.waitFor({ timeout: 180000 });
     await region.click();
     fs.writeFileSync(path.join(out, 'regional-map-aria.txt'), await page.locator('body').ariaSnapshot());

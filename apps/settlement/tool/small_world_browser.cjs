@@ -43,7 +43,7 @@ async function run(browser, name) {
     await page.locator('#loading').waitFor({ state: 'detached', timeout: 180000 });
     const semantics = page.locator('flt-semantics-placeholder');
     if (await semantics.count()) await semantics.press('Enter');
-    await button(/^Region ·/).waitFor({timeout:180000});
+    await button(/^Region(?: ·|$)/).waitFor({timeout:180000});
     await world.waitFor();
     await twoFrames();
     await page.getByText('Preparing world', { exact: true })
@@ -198,7 +198,7 @@ async function run(browser, name) {
     await page.keyboard.press('Escape');
 
     if (metadata.towns.length === 2) {
-      await button(/^Region ·/).click();
+      await button(/^Region(?: ·|$)/).click();
       await page.locator('[flt-semantics-identifier="regional-site-01"]').click();
       await button('Visit settlement').click();
       await page.waitForFunction(() => JSON.parse(window.settlementPlatform.load()).active === 'site-01');

@@ -20,7 +20,7 @@ const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37612/roag/settlement/';
   async function ready() {
    await page.locator('#loading').waitFor({state:'detached',timeout:60000});
    const placeholder=page.locator('flt-semantics-placeholder');if(await placeholder.count())await placeholder.press('Enter');
-   await btn(/^Region ·/).waitFor({timeout:180000});
+   await btn(/^Region(?: ·|$)/).waitFor({timeout:180000});
    for(let i=0;i<4;i++){const choices=btn(/^Choose /);if(!await choices.count())break;await choices.first().click();await page.waitForTimeout(100);}
   }
   async function open() {

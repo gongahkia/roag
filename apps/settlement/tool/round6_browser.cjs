@@ -12,7 +12,7 @@ const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37617/roag/settlement/';
  const town=s=>s.towns.find(t=>t.site===s.active),colony=s=>town(s).colony.colony;
  const world=()=>page.getByRole('group',{name:'Settlement world',exact:true}).boundingBox();
  async function point(x,y){const w=await world();return[w.x+w.width/2+(x+.5-Math.max(9,(w.width/2-24)/48))*48,w.y+w.height/2+(y-15)*48];}
- async function ready(){await page.locator('#loading').waitFor({state:'detached',timeout:180000});const p=page.locator('flt-semantics-placeholder');if(await p.count())await p.press('Enter');await btn(/^Region ·/).waitFor({timeout:180000});}
+ async function ready(){await page.locator('#loading').waitFor({state:'detached',timeout:180000});const p=page.locator('flt-semantics-placeholder');if(await p.count())await p.press('Enter');await btn(/^Region(?: ·|$)/).waitFor({timeout:180000});}
  async function waitState(test){const until=Date.now()+180000;while(Date.now()<until){const s=await state();if(test(s))return s;const choices=btn(/^Choose /);if(await choices.count())await choices.first().click();await page.waitForTimeout(150);}throw Error('State wait timed out');}
  async function shot(name){await page.screenshot({path:path.join(out,mode+'-'+kind+'-'+name+'.png')});}
  const rooms=kind==='mine'?[['Mineral Works',0,11],['Mine Depot',1,14]]:[['Tailor',5,16],['Wardrobe',8,16]];

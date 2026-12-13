@@ -34,7 +34,7 @@ function connected(save,target) {
    await page.locator('#loading').waitFor({state:'detached',timeout:45000});
    const placeholder=page.locator('flt-semantics-placeholder');if(await placeholder.count())await placeholder.press('Enter');
    if(pending) {await btn(/^Choose /).first().click();await btn(/^Choose /).first().waitFor({state:'detached'});}
-   await btn(/^Region ·/).waitFor();
+   await btn(/^Region(?: ·|$)/).waitFor();
   }
   await page.route('**/village-fixture',route=>route.fulfill({contentType:'text/html',body:'<script src="/roag/settlement/platform.js"></script>'}));
   async function load(save) {await page.goto(url+'village-fixture');await page.evaluate(s=>window.settlementPlatform.save(s),save);await page.goto(url);await ready(!!JSON.parse(save).discoveries.pending);}

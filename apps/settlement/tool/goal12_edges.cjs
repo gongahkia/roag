@@ -13,7 +13,7 @@ let browser,context,page;
  const state=()=>page.evaluate(()=>JSON.parse(window.settlementPlatform.load()));
  const town=(r,id=r.active)=>r.towns.find(t=>t.site===id),col=(r,id)=>town(r,id).colony.colony,world=(r,id)=>town(r,id).colony;
  const pass=message=>{checks.push(message);console.log('PASS',message)};
- async function ready(){await page.locator('#loading').waitFor({state:'detached'});const a=page.locator('flt-semantics-placeholder');if(await a.count())await a.press('Enter');await btn(/^Region ·/).waitFor()}
+ async function ready(){await page.locator('#loading').waitFor({state:'detached'});const a=page.locator('flt-semantics-placeholder');if(await a.count())await a.press('Enter');await btn(/^Region(?: ·|$)/).waitFor()}
  async function pause(){await btn('Ⅱ').click();await page.waitForTimeout(100)}
  async function menu(name){await btn('Landscape menu').click();await page.getByRole('menuitem',{name,exact:true}).click()}
  async function speed(n){if(n===16&&!await btn('16×').count()){await menu('Watch a year · 16×')}else await btn(n+'×').click()}
@@ -23,7 +23,7 @@ let browser,context,page;
  async function scrollTo(target,dialog=false){for(let i=0;i<45;i++){const b=await target.boundingBox(),s=dialog?await page.getByRole('dialog').or(page.getByRole('alertdialog')).last().boundingBox():await page.getByRole('group',{name:'Settlement controls',exact:true}).boundingBox();const top=dialog?s.y+70:(await btn('Undo').boundingBox()).y+35,bottom=dialog?s.y+s.height-55:s.y+s.height-12;if(b&&b.y>=top&&b.y+b.height<=bottom)return;await page.mouse.move(s.x+s.width-50,bottom-30);await page.mouse.wheel(0,b&&b.y<top?-250:250);await page.waitForTimeout(100)}throw Error('Unable to scroll to '+await target.textContent())}
  async function tool(t){if(typeof t==='number'){await page.keyboard.press(String(t));return;}const escaped=t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),target=btn(new RegExp('^(?:[0-9] )?'+escaped+' ·'));await scrollTo(target);await target.click()}
  async function stroke(t,a,b=a){await tool(t);await page.mouse.move(...await point(...a));await page.mouse.down();await page.mouse.move(...await point(...b),{steps:Math.max(4,(Math.abs(b[0]-a[0])+Math.abs(b[1]-a[1]))*4)});await page.mouse.up();await page.waitForTimeout(100)}
- async function map(){await btn(/^Region ·/).click();await page.getByRole('dialog').waitFor()}
+ async function map(){await btn(/^Region(?: ·|$)/).click();await page.getByRole('dialog').waitFor()}
  async function node(id){await page.locator('[flt-semantics-identifier="regional-'+id+'"]').click()}
  async function visit(id){await map();await node(id);const current=(await state()).active===id;await btn(current?'Return to this settlement':'Visit settlement').click();await btn(/^Return to lane \(H\)/).first().click()}
  async function found(id,name){await map();await node(id);if(!(await state()).discovered.includes(id))await btn('Discover location · 2 coins').click();await btn('Found settlement · 60 coins').click();await page.getByRole('textbox',{name:'Settlement name',exact:true}).fill(name);await btn('Confirm founding').click();await btn('Visit settlement').click();await btn(/^Return to lane \(H\)/).first().click()}

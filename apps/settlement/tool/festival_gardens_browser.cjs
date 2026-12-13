@@ -10,7 +10,7 @@ const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37612/roag/settlement/';
  const town=s=>s.towns.find(t=>t.site===s.active),colony=s=>town(s).colony.colony,lot=(s,x,y)=>town(s).colony.lots[y*town(s).colony.width+x];
  const world=()=>page.getByRole('group',{name:'Settlement world',exact:true}).boundingBox();
  async function point(x,y){const w=await world();return[w.x+w.width/2+(x+.5-Math.max(9,(w.width/2-24)/48))*48,w.y+w.height/2+(y-15)*48];}
- async function ready(){await page.locator('#loading').waitFor({state:'detached',timeout:180000});const p=page.locator('flt-semantics-placeholder');if(await p.count())await p.press('Enter');await btn(/^Region ·/).waitFor({timeout:180000});}
+ async function ready(){await page.locator('#loading').waitFor({state:'detached',timeout:180000});const p=page.locator('flt-semantics-placeholder');if(await p.count())await p.press('Enter');await btn(/^Region(?: ·|$)/).waitFor({timeout:180000});}
  async function load(save){await page.goto(url+'festival-fixture');await page.evaluate(s=>window.settlementPlatform.save(s),save);await page.goto(url);await ready();}
  async function waitState(test){const until=Date.now()+60000;while(Date.now()<until){const s=await state();if(test(s))return s;const choices=btn(/^Choose /);if(await choices.count())await choices.first().click();await page.waitForTimeout(150);}throw Error('State wait timed out');}
  async function select(name){for(let i=0;i<40;i++){const b=await btn(name).boundingBox();if(b&&b.y>300&&b.y+b.height<900){await page.mouse.click(b.x+b.width/2,b.y+b.height/2);return;}const w=await world();await page.mouse.move(w.x+w.width+160,650);await page.mouse.wheel(0,b&&b.y<300?-360:360);await page.waitForTimeout(100);}throw Error('Cannot reach tool');}

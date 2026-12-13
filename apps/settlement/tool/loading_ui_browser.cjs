@@ -33,7 +33,7 @@ assert(['127.0.0.1', 'localhost'].includes(new URL(url).hostname));
     await page.locator('#loading').waitFor({state: 'detached', timeout: 180000});
     const placeholder = page.locator('flt-semantics-placeholder');
     if (await placeholder.count()) await placeholder.press('Enter');
-    await page.getByRole('button', {name: /^Region ·/})
+    await page.getByRole('button', {name: /^Region(?: ·|$)/})
       .or(page.getByText('An offer from the Crown', {exact: true})).first()
       .waitFor({timeout: 180000});
   }

@@ -20,7 +20,7 @@ const url = process.env.SETTLEMENT_URL || 'http://127.0.0.1:37612/roag/settlemen
       await page.locator('#loading').waitFor({state:'detached',timeout:60000});
       const placeholder=page.locator('flt-semantics-placeholder');
       if(await placeholder.count())await placeholder.press('Enter');
-      await page.getByRole('button',{name:/^Region ·/}).waitFor({timeout:60000});
+      await page.getByRole('button',{name:/^Region(?: ·|$)/}).waitFor({timeout:60000});
       const state=()=>page.evaluate(()=>window.settlementPlatform.load());
       const before=await state();
       const rooms=[[2,'Reading Room',['Scroll','Written scroll','Calendar','Flower sign','Small table','Padded chair','Stepped-back chair']],

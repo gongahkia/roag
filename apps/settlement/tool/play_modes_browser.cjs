@@ -27,7 +27,7 @@ async function main() {
       await page.locator('#loading').waitFor({ state: 'detached' });
       const semantics = page.locator('flt-semantics-placeholder');
       if (await semantics.count()) await semantics.press('Enter');
-      await button(/^Region ·/).waitFor();
+      await button(/^Region(?: ·|$)/).waitFor();
     }
     async function menu(name) {
       await button('Landscape menu').click();

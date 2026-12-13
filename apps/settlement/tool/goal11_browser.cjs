@@ -19,10 +19,10 @@ let browser,page,context;
  const townOf=(r,id)=>r.towns.find(t=>t.site===id);
  const lot=(w,x,y)=>w.lots[y*w.width+x];
  const pass=t=>{checks.push(t);console.log('PASS',t)};
- async function ready(){await page.locator('#loading').waitFor({state:'detached'});const a=page.locator('flt-semantics-placeholder');if(await a.count())await a.press('Enter');await btn(/^Region ·/).waitFor()}
+ async function ready(){await page.locator('#loading').waitFor({state:'detached'});const a=page.locator('flt-semantics-placeholder');if(await a.count())await a.press('Enter');await btn(/^Region(?: ·|$)/).waitFor()}
  async function pause(){await btn('Ⅱ').click()}
  async function menu(name){await btn('Landscape menu').click();await page.getByRole('menuitem',{name,exact:true}).click()}
- async function map(){await btn(/^Region ·/).click();await page.getByRole('dialog').waitFor()}
+ async function map(){await btn(/^Region(?: ·|$)/).click();await page.getByRole('dialog').waitFor()}
  async function closeMap(){await btn('Back to settlement').click()}
  async function node(id){
    const identifier=page.locator('[flt-semantics-identifier="regional-'+id+'"]');

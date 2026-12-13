@@ -21,7 +21,7 @@ const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37612/roag/settlement/';
    await page.locator('#loading').waitFor({state:'detached',timeout:60000});
    const p=page.locator('flt-semantics-placeholder');if(await p.count())await p.press('Enter');
    const options=btn(/^Choose /);if(await options.count()){await options.first().click();}
-   await btn(/^Region ·/).waitFor({timeout:180000});await page.waitForTimeout(300);
+   await btn(/^Region(?: ·|$)/).waitFor({timeout:180000});await page.waitForTimeout(300);
   }
   await page.route('**/round3-habitat-fixture',r=>r.fulfill({contentType:'text/html',body:'<script src="/roag/settlement/platform.js"></script>'}));
   async function load(save) {await page.goto(url+'round3-habitat-fixture');await page.evaluate(s=>window.settlementPlatform.save(s),save);await page.goto(url);await ready();}
