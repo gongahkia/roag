@@ -189,7 +189,17 @@ async function probe(browser, url, scenario) {
   const hud = name => button(new RegExp('^Region.*'+name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
   async function click(target) {
     await target.waitFor({state:'visible'});
-    const box=await target.boundingBox();
+    let box=await target.boundingBox();
+    // Flutter can replace the accessibility node between visibility and
+    // layout. Reacquire the bounds before sending a single physical click.
+    if (!box) {
+      const end=now()+20000;
+      do {
+        await sleep(16);
+        box=await target.boundingBox();
+      } while (!box && now()<end);
+      assert.ok(box,'No clickable bounds for '+target);
+    }
     await page.mouse.click(box.x+box.width/2,box.y+box.height/2);
   }
   // The same probe also runs against the original sidebar release.
