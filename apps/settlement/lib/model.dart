@@ -998,6 +998,19 @@ class Lot {
       terrain == Terrain.marsh ||
       scenery == Scenery.oak;
 
+  // Keep ordinary terrain keys allocation-free. Each field gets a distinct
+  // place in the number. Only buildings need an identity in the key.
+  Object _paletteKey(String? identity) {
+    var key = grass * Terrain.values.length + terrain.index;
+    key = key * (BridgeAxis.values.length + 1) + (bridge?.index ?? -1) + 1;
+    key = key * Scenery.values.length + scenery.index;
+    key = key * Trace.values.length + trace.index;
+    key = key * 2 + (path ? 1 : 0);
+    key = key * RoadKind.values.length + road.index;
+    if (cottage == null && place == null && placeId == null) return key;
+    return (key, cottage, identity, place, placeId);
+  }
+
   List<Object?> toJson([String? identity]) => [
     'grass$grass',
     scenery.name,
@@ -1587,23 +1600,13 @@ class Landscape {
     for (var i = 0; i < lots.length; i++) {
       final lot = lots[i];
       final identity = lot.cottage == null ? null : cottageKey(cellAtIndex(i));
-      final key = (
-        lot.terrain,
-        lot.bridge,
-        lot.grass,
-        lot.scenery,
-        lot.trace,
-        lot.path,
-        lot.road,
-        lot.cottage,
-        identity,
-        lot.place,
-        lot.placeId,
-      );
-      final index = entries.putIfAbsent(key, () {
+      final key = lot._paletteKey(identity);
+      var index = entries[key];
+      if (index == null) {
+        index = palette.length;
+        entries[key] = index;
         palette.add(lot.toJson(identity));
-        return palette.length - 1;
-      });
+      }
       indices[i * 2] = index >> 8;
       indices[i * 2 + 1] = index & 255;
     }

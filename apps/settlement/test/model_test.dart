@@ -12,6 +12,44 @@ void main() {
     expect(session.commit(plan), isTrue);
   }
 
+  test('compact terrain keeps tile identities and first occurrence order', () {
+    final tiles = [
+      for (final terrain in Terrain.values)
+        for (final bridge in [null, ...BridgeAxis.values])
+          for (final scenery in Scenery.values)
+            for (final trace in Trace.values)
+              for (final grass in [0, 1])
+                for (final road in [null, ...RoadKind.values])
+                  Lot(
+                    terrain: terrain,
+                    bridge: bridge,
+                    scenery: scenery,
+                    trace: trace,
+                    grass: grass,
+                    path: road != null,
+                    road: road ?? RoadKind.dirt,
+                  ),
+      const Lot(cottage: 0, cottageId: 'home-1'),
+      const Lot(cottage: 0, cottageId: 'home-2'),
+      const Lot(cottage: 3),
+      const Lot(place: Place.market, placeId: 'market-1'),
+      const Lot(place: Place.market, placeId: 'market-2'),
+    ];
+    final world = Landscape(202, tiles.length, 2, [
+      ...tiles,
+      ...tiles.reversed,
+    ]);
+    final table = world.terrainPalette()[r'$tiles'] as List;
+    final palette = table.first as List;
+    final indices = base64Decode(table.last as String);
+    final rows = world.lotsJson().map(jsonEncode).toList();
+    expect(palette.map(jsonEncode), orderedEquals(rows.toSet()));
+    expect([
+      for (var i = 0; i < indices.length; i += 2)
+        jsonEncode(palette[indices[i] * 256 + indices[i + 1]]),
+    ], orderedEquals(rows));
+  });
+
   test(
     'seeded ground, variants and guaranteed clear lane are reproducible',
     () {
