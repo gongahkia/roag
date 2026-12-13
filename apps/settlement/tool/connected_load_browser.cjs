@@ -218,6 +218,7 @@ async function probe(browser, url, scenario) {
       gapsOver100:data.frames.filter(ms=>ms>100).length,
       inputToTwoFrames:summarize(data.inputs.map(input=>input.frameMs)),
       inputQueue:summarize(data.inputs.map(input=>input.queueMs)),
+      handlerToTwoFrames:summarize(data.inputs.map(input=>input.frameMs-input.queueMs)),
       longFrames:summarize(data.longFrames.map(entry=>entry[1])),
       syncSave:summarize(saves.filter(s=>s.name==='save' && s.end).map(s=>s.end-s.start)),
       asyncSave:summarize(saves.filter(s=>s.name==='saveAsync' && s.end).map(s=>s.end-s.start)),
@@ -266,8 +267,8 @@ async function probe(browser, url, scenario) {
   async function quickPan(from, to) {
     const y=394;
     await page.mouse.move(from,y);
-    const start=Date.now()/1000;
-    // Keep the simulated physical hold short even when the renderer stalls.
+    // end the 90 ms gesture at dispatch so the batch has no future timestamps.
+    const end=Date.now()/1000, start=end-.09;
     await Promise.all([
       session.send('Input.dispatchMouseEvent',{
         type:'mousePressed',x:from,y,button:'right',buttons:2,clickCount:1,timestamp:start,
@@ -277,7 +278,7 @@ async function probe(browser, url, scenario) {
         timestamp:start+.01*(i+1),
       })),
       session.send('Input.dispatchMouseEvent',{
-        type:'mouseReleased',x:to,y,button:'right',buttons:0,clickCount:1,timestamp:start+.09,
+        type:'mouseReleased',x:to,y,button:'right',buttons:0,clickCount:1,timestamp:end,
       }),
     ]);
   }
