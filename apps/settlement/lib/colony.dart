@@ -720,7 +720,15 @@ class Colony extends Residents {
     }
     _syncJobs();
     for (final r in actors) {
-      if (r.destination != null &&
+      // Reconciliation can already have cleared a demolished venue. Finish
+      // the current step or crossing, but never save a visit without a venue.
+      final lostVisit =
+          r.destination == null &&
+          (r.activity == Activity.socialTravel ||
+              r.activity == Activity.gatheringTravel) &&
+          people.containsKey(r.homeId);
+      if (lostVisit ||
+          r.destination != null &&
               !world.places.containsKey(r.destination) &&
               !world.cottages.containsKey(r.destination) ||
           r.activity == Activity.workTravel &&
@@ -2215,6 +2223,7 @@ class Colony extends Residents {
     colony.people.clear();
     colony.inactive.clear();
     final ids = <String>{};
+    final interruptedAtStop = <String>{};
     for (final row in rows) {
       if (row is! Map) throw const FormatException('Invalid resident.');
       final id = identity(row['id']);
@@ -2411,6 +2420,33 @@ class Colony extends Residents {
         throw const FormatException(
           'Work activity has no matching assignment.',
         );
+      }
+      // Earlier schema 6 edits could leave a visit without a destination
+      // until the last legal step finished or its queued replan ran.
+      if (data['schema'] == 6 &&
+          r.activity == Activity.socialTravel &&
+          row.containsKey('destination') &&
+          r.destination == null &&
+          r.active &&
+          r.arrived &&
+          r.safetyRole == null &&
+          r.settleTarget == null &&
+          r.socialProgress == 0) {
+        if (r.replanAfterEdge && r.route.length == 1) {
+          r.activity = Activity.returning;
+        } else if (r.route.isEmpty &&
+            r.ferryRide == null &&
+            r.segmentSpeed == 0 &&
+            r.x == r.cell.x + .5 &&
+            r.y == r.cell.y + .5 &&
+            world.roadCell(r.cell) &&
+            (r.replanAfterEdge ||
+                colony.ferries.any(
+                  (f) => f.roadA == r.cell || f.roadB == r.cell,
+                ))) {
+          interruptedAtStop.add(id);
+          r.activity = Activity.returning;
+        }
       }
       if ([
             Activity.socialTravel,
@@ -2648,13 +2684,18 @@ class Colony extends Residents {
       if (colony.actor(id) == null || !colony._queued.add(id!)) {
         throw const FormatException('Invalid queued person.');
       }
+      final plan = flag(request, 'plan');
+      if (plan) interruptedAtStop.remove(id);
       colony.planning.add(
         PlanningRequest(
           id,
           integer(request, 'revision', 0, colony.navigation.revision),
-          flag(request, 'plan'),
+          plan,
         ),
       );
+    }
+    if (interruptedAtStop.isNotEmpty) {
+      throw const FormatException('Interrupted visit has no route home.');
     }
     for (final resident in colony.people.values) {
       if ((resident.activity == Activity.constructing ||
