@@ -19,6 +19,15 @@ async function play(browser, viewport, reloadPlan) {
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
     await page.waitForTimeout(350);
   }
+  async function speed(rate) {
+    for (let i = 0; i < 2 && !(await button(rate + '×').isVisible()); i++) {
+      await click(button(/^[124]×$/));
+    }
+    await button(rate + '×').waitFor();
+  }
+  const queued = tool => page.waitForFunction(tool =>
+    JSON.parse(settlementPlatform.load()).towns[0].colony.colony.construction?.orders
+      .some(order => order[0] === tool), tool, {timeout: 5000});
   // at founding zoom the road starts at the left edge, halfway down the map.
   async function stroke(x, row, end = x) {
     const y = viewport.height / 2 + row * 48;
@@ -37,25 +46,27 @@ async function play(browser, viewport, reloadPlan) {
     await click('View settlement checklist');
     await click('Choose Cottage');
     await stroke(120, -1, 264);
-    await page.getByRole('group', {name: /Next · Cottage planned/}).waitFor();
+    await queued('cottage');
     await page.keyboard.press('4');
     await stroke(120, 1, 168);
-    await click('4×');
+    await speed(4);
     await page.waitForFunction(() => {
       const residents = JSON.parse(settlementPlatform.load()).towns[0].colony.colony.residents;
       return residents.length === 4 && residents.every(r => r.workId?.startsWith('garden-'));
     }, null, {timeout: 60000, polling: 500});
+    await click('Town chronicle');
     const hud = await page.locator('body').ariaSnapshot();
     assert.match(hud, /Home residents · 4/);
     assert.match(hud, /Visiting merchants ·/);
-    if (reloadPlan) await click('1×');
+    await click('Close records');
+    if (reloadPlan) await speed(1);
     await page.keyboard.press('7');
     await stroke(264, 1);
     if (reloadPlan) {
-      await page.getByRole('group', {name: /Next · Market planned/}).waitFor();
+      await queued('market');
       await page.reload();
       await ready();
-      await click('4×');
+      await speed(4);
     }
     // Placing the Market is the last order. The next interaction is the
     // Village discovery, even if the player reloads while building.
@@ -90,7 +101,7 @@ async function play(browser, viewport, reloadPlan) {
       assert(!(await button('World files').isVisible()));
       assert.equal(await clock(), held);
       await click('Close noticeboard');
-      assert.doesNotMatch(await page.locator('body').ariaSnapshot(), /Farm brush/);
+      assert.doesNotMatch(await page.locator('body').ariaSnapshot(), /Farm · 8/);
       await page.waitForFunction(old => JSON.parse(settlementPlatform.load()).clock > old,
         held, {timeout: 15000});
       await page.keyboard.press('w');
@@ -99,6 +110,9 @@ async function play(browser, viewport, reloadPlan) {
     }
     assert.deepEqual(errors, []);
     console.log(viewport.width, reloadPlan ? 'Reloaded plan' : 'Live plan', 'reached Village with both Farms staffed');
+  } catch (error) {
+    console.error(viewport.width, errors, (await page.locator('body').ariaSnapshot()).slice(0, 1000));
+    throw error;
   } finally {
     await page.close();
   }
@@ -106,6 +120,7 @@ async function play(browser, viewport, reloadPlan) {
 
 (async () => {
   if (!process.env.SETTLEMENT_URL) throw Error('Set SETTLEMENT_URL to the local release URL.');
+  assert(['127.0.0.1', 'localhost', '[::1]'].includes(new URL(process.env.SETTLEMENT_URL).hostname));
   const browser = await chromium.launch({executablePath: process.env.CHROMIUM || '/usr/bin/chromium'});
   try {
     await play(browser, {width: 1280, height: 868}, false);
