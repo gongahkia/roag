@@ -79,16 +79,30 @@ The shelf returns when inspection closes.
 
 The selected tool belongs on the shelf. **The preview on the ground is the
 actual translucent sprite.** Use the existing [world renderer](../../apps/settlement/lib/settlement_game.dart)
-and [shared art](../../apps/settlement/lib/build_art.dart). Keep building and
-Cottage opacity at 75%, paths at 80%, and the subtle gold inset at 13%. Preserve
-orientation, varied roofs, approach and road joins. Show the grass through the
-art. A blocked tile keeps its existing contents, a short reason and a distinct
+and [shared art](../../apps/settlement/lib/build_art.dart). The game draws
+building layers at 75% opacity and the gold inset at 13%. Overlapping layers
+can look denser. Although the preview asks for 80% on paths, only the end
+caps and isolated dirt tiles honour it. Connected dirt roads use the default
+full opacity for their painted pixels, with gaps between them. Keep the
+existing variation, approach and joins. Let the ground show around the sprite.
+A blocked tile keeps its existing contents, a short reason and a distinct
 mark. The same rule applies to hovering, copying a row and reviewing a batch.
 
 The mockups use actual rendered sprite layers over two saved views of the same
-street. Their simplified checks illustrate the interaction. A live implementation
-would use the existing plan validator for each affected tile, including a second
-check at release. Costs, refunds, staffing, terrain and timing belong to the
+street. Their simplified checks illustrate the interaction. Both designs
+showed the same Cottage while aiming, dragging and reviewing the plan.
+At 1,280 px a five-tile path included both straight variants between its joins
+and end cap. At 320 and 390 px I verified placing by touch and undoing the plan.
+
+The [hover test](../../apps/settlement/test/placement_art_test.dart) compares
+the rendered Cottage with its planned sprite layered over the existing ground.
+Clearing the preview restored the original grass. I also compared the 48 × 48 pixels
+under the pointer in both release builds for a Cottage, Farm, Market and Path
+at 390, 820 and 1,280 px. All twelve pairs matched on empty plots. An earlier
+comparison on an occupied street also picked up residents and their speech.
+
+A live shelf would use the existing plan validator for each affected tile and
+check again at release. Costs, refunds, staffing, terrain and timing belong to the
 simulation. Keep worker travel and construction visible. A built Cottage is no
 longer a reservation. Removing it goes through the normal demolition rules.
 

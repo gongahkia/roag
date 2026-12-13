@@ -31,6 +31,60 @@ void main() {
     );
   });
 
+  test('hover shows the planned Cottage and the ground through it', () async {
+    final c = village();
+    const cell = Cell(11, 14);
+    final game = SettlementGame(c, (_) {})
+      ..onGameResize(Vector2(820, 540))
+      ..reducedMotion = true;
+    await game.load();
+    game.mount();
+    addTearDown(game.onRemove);
+    await game.ready();
+    final centre = game.tileCenter(cell);
+
+    // compare the inner ten world pixels, leaving out the selection border.
+    Future<List<int>> sample({Landscape? expected}) async {
+      final recorder = PictureRecorder();
+      final canvas = Canvas(recorder)
+        ..translate(20 - centre.dx, 20 - centre.dy);
+      game.camera.renderTree(canvas);
+      if (expected != null) {
+        canvas
+          ..translate(centre.dx, centre.dy)
+          ..scale(4)
+          ..translate(-cell.x * 12.0 - 6, -cell.y * 12.0 - 6);
+        BuildArt(game.art).cottage(
+          canvas,
+          expected,
+          cell,
+          expected.at(cell).cottage!,
+          opacity: .75,
+        );
+        canvas.drawRect(
+          Rect.fromLTWH(cell.x * 12.0, cell.y * 12.0, 12, 12),
+          Paint()..color = const Color(0xffd9c58d).withValues(alpha: .13),
+        );
+      }
+      final picture = recorder.endRecording();
+      final image = await picture.toImage(40, 40);
+      final bytes = await image.toByteData();
+      image.dispose();
+      picture.dispose();
+      return bytes!.buffer.asUint8List();
+    }
+
+    final grass = await sample();
+    game.hover(centre);
+    final planned = game.preview!.after!;
+    final preview = await sample();
+    game.clearPreview();
+    expect(preview, isNot(grass));
+    expect(preview, await sample(expected: planned));
+    expect(await sample(), grass);
+    expect(c.world.at(cell).cottage, isNull);
+  });
+
   test(
     'only an open Market gets an awning, never a construction ghost',
     () async {
