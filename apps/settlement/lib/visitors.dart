@@ -221,19 +221,23 @@ extension LivingVisitors on Colony {
   bool _visitorVenue(Visit v) => v.seaFreight
       ? kind(v.venue) == Place.cargoWharf
       : v.role.visits(kind(v.venue));
+
+  bool get canReceiveVisitor =>
+      (arrivalAvailable?.call() ?? true) &&
+      visits.length < 4 &&
+      visits.values.where((v) => v.freight == null).length < 2 &&
+      phase != 'Night';
+
+  bool hasVisitor(VisitorRole role) =>
+      visits.values.any((v) => v.freight == null && v.role == role);
+
   void _visitorBoundary() {
     if (clock + 1e-9 < nextVisitorAt) return;
     nextVisitorAt = clock + 15;
-    if (!(arrivalAvailable?.call() ?? true)) return;
-    if (visits.length >= 4 ||
-        visits.values.where((v) => v.freight == null).length >= 2 ||
-        phase == 'Night') {
-      return;
-    }
+    if (!canReceiveVisitor) return;
     final options = <(VisitorRole, String)>[];
     for (final role in VisitorRole.values) {
-      if ((visitorCooldown[role] ?? 0) > clock ||
-          visits.values.any((v) => v.freight == null && v.role == role)) {
+      if ((visitorCooldown[role] ?? 0) > clock || hasVisitor(role)) {
         continue;
       }
       for (final p in venues) {

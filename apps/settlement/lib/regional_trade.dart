@@ -869,29 +869,35 @@ extension RegionalCommerce on SettlementRegion {
           }
         }
         if (town.colony.people.length < 2 || market(town) == null) continue;
-        if (town.supplied[TradeGood.provisions]! > 0) {
+        if (town.supplied[TradeGood.provisions]! > 0 &&
+            town.provisionBenefitUntil <= clock + 1e-9) {
           town.supplied[TradeGood.provisions] =
               town.supplied[TradeGood.provisions]! - 1;
           town.provisionBenefitUntil = clock + 60;
         }
-        if (town.supplied[TradeGood.wares]! > 0) {
-          town.supplied[TradeGood.wares] = town.supplied[TradeGood.wares]! - 1;
-          town.colony.nextVisitorAt = math.min(
-            town.colony.nextVisitorAt,
-            clock + 5,
-          );
-          town.colony.visitorCooldown[VisitorRole.merchant] = math.min(
-            town.colony.visitorCooldown[VisitorRole.merchant] ?? clock,
-            clock + 15,
-          );
-          remember(
-            'merchant-opportunity',
-            town.siteId,
-            'Delivered Crafted Wares attracted a merchant opportunity; service still requires real arrival.',
-          );
-        }
+        if (town.supplied[TradeGood.wares]! > 0) _offerWares(town);
       }
     }
+  }
+
+  void _offerWares(RegionalTown town) {
+    final c = town.colony;
+    if (!c.canReceiveVisitor) return;
+    final eligible = c.visitorCooldown[VisitorRole.merchant] ?? clock;
+    // Spend a crate only to shorten a cooldown or advance an eligible visit.
+    final earlierVisit =
+        eligible <= clock + 5 &&
+        c.nextVisitorAt > clock + 5 &&
+        !c.hasVisitor(VisitorRole.merchant);
+    if (!earlierVisit && eligible <= clock + 15) return;
+    town.supplied[TradeGood.wares] = town.supplied[TradeGood.wares]! - 1;
+    c.nextVisitorAt = math.min(c.nextVisitorAt, clock + 5);
+    c.visitorCooldown[VisitorRole.merchant] = math.min(eligible, clock + 15);
+    remember(
+      'merchant-opportunity',
+      town.siteId,
+      'Delivered Crafted Wares drew a merchant’s interest. Payment follows a visit to a staffed Market.',
+    );
   }
 
   Map<String, Object> tradeJson() => {
