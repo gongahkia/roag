@@ -2,9 +2,9 @@ name: Settlement browser checks
 on:
   push:
     branches: [main, release/settlement-goal-07, release/settlement-goal-08, release/settlement-goal-09, release/settlement-goal-10, release/settlement-goal-11, release/settlement-goal-12]
-    paths: ['apps/settlement/**', '.github/workflows/settlement.yml', 'assets/urizen/**', 'assets/godot-node-icons/white/**', 'assets/fonts/**', 'tools/asset_catalog.py']
+    paths: ['apps/settlement/**', '.github/workflows/settlement.yml', '.github/workflows/pages.yml', 'assets/urizen/**', 'assets/godot-node-icons/white/**', 'assets/fonts/**', 'tools/asset_catalog.py']
   pull_request:
-    paths: ['apps/settlement/**', '.github/workflows/settlement.yml', 'assets/urizen/**', 'assets/godot-node-icons/white/**', 'assets/fonts/**', 'tools/asset_catalog.py']
+    paths: ['apps/settlement/**', '.github/workflows/settlement.yml', '.github/workflows/pages.yml', 'assets/urizen/**', 'assets/godot-node-icons/white/**', 'assets/fonts/**', 'tools/asset_catalog.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,9 +31,11 @@ jobs:
       - run: flutter analyze
       - run: flutter test
       - run: node tool/storage_codec_test.cjs
+      - run: node tool/async_save_test.cjs
       - name: Build self-contained browser release
         run: bash tool/release.sh '/${{ github.event.repository.name }}/settlement/'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: roag-settlement-web
           path: apps/settlement/build/site/
+          if-no-files-found: error

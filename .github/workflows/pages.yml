@@ -1,0 +1,56 @@
+name: Publish Settlement to GitHub Pages
+on: workflow_dispatch
+permissions: {}
+concurrency: settlement-pages
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Find the checked release for this commit
+        id: checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for workflow in build settlement; do
+            run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow "$workflow.yml" \
+              --branch main --commit "$GITHUB_SHA" --limit 1 --json databaseId,event,conclusion \
+              --jq '.[0] | select((.event == "push" or .event == "workflow_dispatch") and .conclusion == "success") | .databaseId')
+            if [[ -z "$run_id" ]]; then
+              echo "::error::A successful $workflow.yml run is required for $GITHUB_SHA on main."
+              exit 1
+            fi
+            echo "$workflow=$run_id" >> "$GITHUB_OUTPUT"
+          done
+      - uses: actions/download-artifact@v8
+        with:
+          name: roag-settlement-web
+          run-id: ${{ steps.checks.outputs.settlement }}
+          github-token: ${{ github.token }}
+          path: site
+      - name: Check the entry points and the game
+        run: |
+          test -s site/index.html
+          test -s site/settlement/main.dart.js
+          test -s site/settlement/desktop.js
+          grep -Fq "<base href=\"/${GITHUB_REPOSITORY#*/}/settlement/\">" site/settlement/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}settlement/
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
