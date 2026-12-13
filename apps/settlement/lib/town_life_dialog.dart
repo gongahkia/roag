@@ -316,6 +316,56 @@ class TownChroniclePanel extends StatefulWidget {
   final List<FrontierFind> frontierChoices;
   final ValueChanged<FrontierFind>? readFrontier;
 
+  List<TownNotice> get notices => <TownNotice>[
+    if (landOffer case final open?)
+      TownNotice(
+        title: region.landOfferReminder,
+        sprite: 'round3-scroll',
+        pending: 1,
+        open: open,
+      ),
+    for (final letter in letters.entries)
+      TownNotice(
+        title: letter.key,
+        sprite: letter.value.sprite,
+        detail: letter.value.summary,
+        pending: letter.value.pending,
+        open: letter.value.open,
+      ),
+    if (readFrontier case final read?)
+      for (final find in frontierChoices)
+        TownNotice(
+          title: find.label,
+          category: 'Survey · ${find.cell.x + 1}, ${find.cell.y + 1}',
+          detail: find.surveySummary,
+          sprite: find.sprite,
+          pending: 1,
+          open: () => read(find),
+        ),
+  ];
+
+  Future<void> openNoticeboard(
+    BuildContext context,
+    List<TownNotice> entries,
+  ) async {
+    final changed = onNoticeboardChanged;
+    final TownNotice? selected;
+    changed?.call(true);
+    try {
+      selected = await showDialog<TownNotice>(
+        context: context,
+        builder: (_) => TownNoticeboard(town.name, [
+          ...entries.where((notice) => notice.pending > 0),
+          ...entries.where((notice) => notice.pending == 0),
+        ]),
+      );
+    } finally {
+      // release the board before the selected letter opens its own decision.
+      changed?.call(false);
+    }
+    if (context.mounted) selected?.open();
+  }
+
   @override
   State<TownChroniclePanel> createState() => _TownChroniclePanelState();
 }
@@ -380,52 +430,10 @@ class _TownChroniclePanelState extends State<TownChroniclePanel> {
           }).toList();
   }
 
-  Future<void> openNoticeboard(List<TownNotice> notices) async {
-    final changed = widget.onNoticeboardChanged;
-    final TownNotice? selected;
-    changed?.call(true);
-    try {
-      selected = await showDialog<TownNotice>(
-        context: context,
-        builder: (_) => TownNoticeboard(widget.town.name, notices),
-      );
-    } finally {
-      // release the board before the selected letter opens its own decision.
-      changed?.call(false);
-    }
-    if (mounted) selected?.open();
-  }
-
   @override
   Widget build(BuildContext context) {
     final colony = widget.town.colony;
-    final inbox = <TownNotice>[
-      if (widget.landOffer case final open?)
-        TownNotice(
-          title: widget.region.landOfferReminder,
-          sprite: 'round3-scroll',
-          pending: 1,
-          open: open,
-        ),
-      for (final letter in widget.letters.entries)
-        TownNotice(
-          title: letter.key,
-          sprite: letter.value.sprite,
-          detail: letter.value.summary,
-          pending: letter.value.pending,
-          open: letter.value.open,
-        ),
-      if (widget.readFrontier case final read?)
-        for (final find in widget.frontierChoices)
-          TownNotice(
-            title: find.label,
-            category: 'Survey · ${find.cell.x + 1}, ${find.cell.y + 1}',
-            detail: find.surveySummary,
-            sprite: find.sprite,
-            pending: 1,
-            open: () => read(find),
-          ),
-    ];
+    final inbox = widget.notices;
     final pending = inbox.fold(0, (count, entry) => count + entry.pending);
     final date = Text(
       'Day ${colony.day} · ${colony.phase}',
@@ -443,10 +451,7 @@ class _TownChroniclePanelState extends State<TownChroniclePanel> {
               padding: const EdgeInsets.symmetric(horizontal: 3),
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
-            onPressed: () => openNoticeboard([
-              ...inbox.where((notice) => notice.pending > 0),
-              ...inbox.where((notice) => notice.pending == 0),
-            ]),
+            onPressed: () => widget.openNoticeboard(context, inbox),
             child: _InboxLabel(pending),
           );
     return Column(
