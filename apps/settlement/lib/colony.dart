@@ -2723,7 +2723,9 @@ class Colony extends Residents {
               resident.activity == Activity.constructionTravel) &&
           resident.safetyRole == null &&
           !identical(resident, colony.construction.worker)) {
-        throw const FormatException('Construction worker has no assigned site.');
+        throw const FormatException(
+          'Construction worker has no assigned site.',
+        );
       }
     }
     colony._countsDirty = true;
