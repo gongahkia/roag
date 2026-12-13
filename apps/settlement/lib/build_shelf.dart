@@ -694,3 +694,124 @@ class TownMenu extends StatelessWidget {
     );
   }
 }
+
+class StreetHelp extends StatelessWidget {
+  const StreetHelp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    Widget section(String title) => Padding(
+      padding: const EdgeInsets.only(top: 8, bottom: 7),
+      child: Text(
+        title,
+        style: const TextStyle(color: shelfGold, fontSize: 15),
+      ),
+    );
+    Widget line(String key, String help) => Padding(
+      padding: const EdgeInsets.only(bottom: 10, right: 12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 155,
+            child: Text(key, style: const TextStyle(color: Color(0xffc9dcae))),
+          ),
+          Expanded(child: Text(help)),
+        ],
+      ),
+    );
+
+    return ShelfDialog(
+      title: 'Controls',
+      sprite: 'hammer',
+      width: 648,
+      body: SingleChildScrollView(
+        child: DefaultTextStyle.merge(
+          style: const TextStyle(fontSize: 12, height: 1.45),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              section('Plan a street'),
+              line(
+                'Click or drag',
+                'Pick a tool on the shelf. Click one tile or drag a row. Done puts the tool away.',
+              ),
+              line(
+                'Select · Enter',
+                'Mark separate sites or add a row. Click a mark to drop it. Confirm the total with Enter or the gold button.',
+              ),
+              line('Escape', 'Discard a draft or stop a drag before release.'),
+              line(
+                'Ctrl / Cmd + Z',
+                'Refund unfinished orders in your last group. Click a single plan to review its refund.',
+              ),
+              line(
+                'Hold and drag',
+                'With no tool selected, hold a building until the ring fills. Drag to copy it.',
+              ),
+              line(
+                'Right-click',
+                'Cancel a plan, remove a building or road, or prepare land. Hold and drag to clear woodland and marsh beside a connected road.',
+              ),
+              line(
+                'Build · B',
+                'Build searches all available plans. B or a click with no tool selected opens the tile wheel.',
+              ),
+              section('Look around'),
+              line(
+                'Pan · zoom',
+                'Drag with the right or middle button, or hold Space and drag. Use the wheel or + and − to zoom. H returns to the lane.',
+              ),
+              line(
+                'Alt-click · I',
+                'Inspect a person or place. I toggles inspection mode. Select an inspected building and press M to move it for free.',
+              ),
+              line(
+                'W · T',
+                'W opens the region map. T switches between 2× and 4×. Click the speed for 1×, 2× or 4×. Pause keeps your chosen speed.',
+              ),
+              line(
+                'Town menu',
+                'Click the town name for research, records and World files. Saves belong to this browser and address. Export a copy before replacing a world or changing browsers.',
+              ),
+              section('Tool shortcuts'),
+              line('1 C · 2 P · 3 R', 'Cottage, Path and Remove'),
+              line('4 G · 5 V', 'Farm and Park'),
+              line('6 · 7 · 8', 'Workshop, Market and Community Hall'),
+              line('9 · 0', 'Stone Road and Garden Path'),
+              section('Life beside the road'),
+              line(
+                'Work',
+                'Each connected Cottage can send one worker. A Farm has ${Rules.gardenCapacity} places. Base pay is ${Rules.coins(Rules.workIncomePerSecond)} coins per second of work.',
+              ),
+              line(
+                'Treasury',
+                'Survival starts with a daily grant of ${shortCoins(Rules.grantPerDay)} coins. Paths and demolition are free.',
+              ),
+              line(
+                'Neighbours',
+                'A Park has ${Rules.greenCapacity} visitor spaces. Visits improve mood and can lead to evening gatherings.',
+              ),
+              line(
+                'Crossings',
+                'Drag a straight Bridge between two banks. It opens when both ends connect.',
+              ),
+              line(
+                'Setbacks',
+                'Keep shelter and emergency services within reach. Use Repair on damaged buildings once the danger passes.',
+              ),
+            ],
+          ),
+        ),
+      ),
+      footer: Align(
+        alignment: Alignment.centerRight,
+        child: ShelfButton(
+          'Back to the landscape',
+          () => Navigator.pop(context),
+          primary: true,
+        ),
+      ),
+    );
+  }
+}

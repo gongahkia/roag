@@ -151,7 +151,15 @@ async function play(browser, viewport) {
     await page.keyboard.type('bridge');
     await button('Bridge').waitFor();
     await screen('catalogue');
-    await key('Escape');
+    await page.getByRole('textbox', {name: 'Search available plans'}).fill('clear');
+    await click('Clear');
+    assert.match(await page.locator('body').ariaSnapshot(), /Clear woodland or marsh beside a connected road/);
+    await click('Done');
+    await click('Town menu');
+    await click('Controls');
+    await page.getByRole('heading', {name: 'Controls'}).waitFor();
+    await screen('controls');
+    await click('Back to the landscape');
     await click('Town chronicle');
     await page.getByRole('textbox', {name: 'Search chronicle'}).fill('Cottage');
     await key('Escape');

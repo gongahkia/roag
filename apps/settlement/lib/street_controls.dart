@@ -225,7 +225,7 @@ extension _StreetControls on _LandscapePageState {
             : brush == Tool.remove
             ? 'Tap or drag across buildings and roads.'
             : brush == Tool.clear
-            ? 'Clear trees, boulders or wet ground.'
+            ? 'Clear woodland or marsh beside a connected road.'
             : 'Drag a row or tap a tile.');
     final canUndo = lastPlan?.remaining.isNotEmpty == true;
     return ShelfTray(

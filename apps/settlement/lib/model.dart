@@ -388,7 +388,8 @@ enum Tool {
     stoneRoad => '18% quicker travel · stays quick in rain · 2 coins/cell.',
     gardenPath =>
       'Normal pace · +3 mood after traversal, once per day · 1 coin/cell.',
-    clear => 'Clear trees or prepare marsh · 1 coin/cell · no road needed.',
+    clear =>
+      'Clear woodland or marsh beside a connected road · 1 coin per tile.',
     plant =>
       'Plant a tree on empty ground · 1 coin/cell · no automatic benefit.',
     bridge => 'Drag bank to bank, straight across 1–6 water cells · 3 coins/water cell.',

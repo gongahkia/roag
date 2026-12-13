@@ -1679,34 +1679,10 @@ class _LandscapePageState extends State<LandscapePage> {
           ),
         );
       } else if (action == 'help') {
+        game.discoveryVisible = true;
         await showDialog<void>(
           context: context,
-          builder: (context) => AlertDialog(
-            title: const Text('A small place, shaped by you'),
-            content: SingleChildScrollView(
-              child: Text(
-                '1 Cottage (5 coins) · 2 Path · 3 Remove · 4/G Farm (8) · 5/V Park (6)\n'
-                'Pick a plan on the shelf, then click a tile or drag a row. Select lets you mark separate sites before confirming. Tap a plan to cancel it. Undo recalls unfinished work from your last stroke. Done puts the tool away.\n\n'
-                'Left-click for the build menu. Hold left-click on a placed tile until the circle fills, then drag to copy it. Woodland clears as you build. Hold right-click until the circle fills, then drag to clear woodland or wet ground. A quick right-drag pans. Right-click a tile to clear or remove it. Release to commit, or press Escape to cancel.\n\n'
-                'Farms have ${Rules.gardenCapacity} work positions: people must reach them and work to earn ${Rules.coins(Rules.workIncomePerSecond)} coins/second each. The settlement grant adds 20 coins per 150-second day. Paths and demolition are free.\n\n'
-                'Parks have ${Rules.greenCapacity} visitor spaces for actual social visits and relaxation. Work and leisure improve mood after real activity; newcomers get 75 seconds of grace. Connected, successful neighbourhoods can gather in the evening.\n\n'
-                'Landscape: Clear trees/wet ground (1), Plant a tree (1), Bridge a straight bank-to-bank span (3/water cell). Water blocks travel until the whole bridge connects. Clear marsh for buildings; roads can use it slowly. Stone mitigates wet ground and rain.\n\n'
-                'New landscape lets you choose Survival or Creative, an environment and a seed. Export before replacing your town. World information shows the mode, terrain rules and a copyable seed.\n\n'
-                'Preparedness (B): Firehouse 18 coins / 2 automatic staff; Watchpost 14 / 1 guard; Refuge 10 / 8 temporary shelter spaces. Inn 16 / 1 worker, 4 social spaces. Repair damaged safe buildings for 1–5 coins.\n\n'
-                'Survival gives new towns three days before destructive incidents. Creative runs non-destructive events. Prepare roads, staff and shelter. Inhabitants respond on their own.\n\n'
-                'W: regional map, discovery, founding, trade and projects. B opens the radial build menu. 6 Workshop · 7 Market · 8 Hall · 9 Stone Road · 0 Garden Path.\n\n'
-                'I toggles inspection. Townsfolk lists the people who live here. Chronicle records their news. Use Tile details in the radial menu to inspect a building. Move (M) relocates an inspected building for free. Escape cancels. Click again to cycle overlapping people. Alt-click: quick inspection. T switches between 2× and 4×. People follow their routines automatically.\n\n'
-                'Middle-drag or Space-drag pans. Scroll or +/− zooms. H returns to the lane.\n\n'
-                'Automatic checkpoints belong to this browser and origin. Export is portable. Old saves are backed up before migration. No ROAG dungeon storage is used.',
-              ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Back to the landscape'),
-              ),
-            ],
-          ),
+          builder: (_) => const StreetHelp(),
         );
       }
     } catch (e) {
