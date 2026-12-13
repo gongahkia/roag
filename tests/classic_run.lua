@@ -55,6 +55,20 @@ local encountered,adapted={},{}
 local function source(path)
  local f=assert(io.open(path,'rb'));local text=f:read('*a');f:close();return text
 end
+-- Mixed gameplay cases still check the original sprite indices. Read only
+-- those sheets from the preserved revision without installing retired art.
+package.preload['src.sprite_audit']=function()
+ local manifest=source('docs/colony-web/preservation-manifest.json')
+ local revision=assert(manifest:match('"baseline_commit"%s*:%s*"(%x+)"'))
+ assert(#revision==40,'invalid artwork baseline')
+ local function open_sheet(path,mode)
+  assert(mode=='rb' and path:match('^assets/kenney/[%w%-]+/[%w%-]+%.png$'))
+  return io.popen('git show '..revision..':'..path,'r')
+ end
+ local audit=assert(loadfile('src/sprite_audit.lua'))
+ setfenv(audit,setmetatable({io={open=open_sheet}},{__index=_G}))
+ return audit()
+end
 local function replace(text,old,new,expected)
  local count=0;local start=1;local parts={}
  while true do
