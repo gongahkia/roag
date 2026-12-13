@@ -14,9 +14,10 @@ extension RegionalProgression on SettlementRegion {
     for (final town in towns.values) {
       final before = town.stage;
       town.recognise();
-      if (town.colony.people.length >= 12 &&
-          reliablePartners(town.siteId) >= 2 &&
+      if (town.stage == DevelopmentStage.town &&
           landmarkStanding(town) &&
+          reliablePartners(town.siteId) >= 2 &&
+          town._hasSettledHomes(12) &&
           town.protected) {
         town.stage = DevelopmentStage.centre;
       }

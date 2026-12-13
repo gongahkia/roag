@@ -82,11 +82,13 @@ class OpeningGuide {
     final queued = queuedHomes.isEmpty
         ? ''
         : ' · ${queuedHomes.length} planned';
+    final arriving = homes >= goal && !progress.first;
     needs.addAll([
       (
         label:
-            '${village ? 'Eight' : 'Four'} connected homes · $homes/$goal$queued',
-        met: homes >= goal,
+            '${village ? 'Eight' : 'Four'} connected homes · $homes/$goal$queued'
+            '${arriving ? ' · waiting for arrivals' : ''}',
+        met: progress.first,
       ),
       if (village) ...[
         (label: '120 seconds of work across all residents', met: progress[1]),
@@ -162,6 +164,12 @@ class OpeningGuide {
         Tool.cottage,
         village ? 'Grow to eight households' : 'Welcome four households',
         'Plan $remaining more ${remaining == 1 ? 'home' : 'homes'} beside the connected path. Click once or drag to lay out a row.',
+      );
+    }
+    if (arriving && progress.skip(1).every((met) => met)) {
+      return guide(
+        'Households are arriving',
+        'The homes are ready. Let the new neighbours walk in from the arrival lane.',
       );
     }
     if (village) {

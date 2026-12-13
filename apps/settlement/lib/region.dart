@@ -103,15 +103,27 @@ class RegionalTown {
     this.colony, {
     this.stage = DevelopmentStage.hamlet,
   });
-  List<bool> get villageRequirements => [
-    colony.people.length >= 4,
+  bool _hasSettledHomes(int minimum) {
+    if (colony.people.length < minimum) return false;
+    var count = 0;
+    for (final r in colony.people.values) {
+      if (!r.arrived || !colony.connected(r) || !colony.homeUsable(r)) continue;
+      if (++count == minimum) return true;
+    }
+    return false;
+  }
+
+  List<bool> get villageRequirements => _villageChecks(_hasSettledHomes(4));
+  List<bool> _villageChecks(bool homes) => [
+    homes,
     colony.workEarned >= 3000,
     colony
         .places(Place.market)
         .any((p) => colony.staffed(p.key) && colony.placeAccess(p.key) != null),
   ];
-  List<bool> get townRequirements => [
-    colony.people.length >= 8,
+  List<bool> get townRequirements => _townChecks(_hasSettledHomes(8));
+  List<bool> _townChecks(bool homes) => [
+    homes,
     colony.people.values.fold<double>(0, (n, r) => n + r.workedSeconds) >= 120,
     [Place.green, Place.hall, Place.wellCourt, Place.fountainSquare].any(
       (place) =>
@@ -120,13 +132,22 @@ class RegionalTown {
     deliveries > 0 || colony.workEarned >= 20000,
   ];
   bool get protected => colony.people.values.any(colony.ready);
+  // standalone colonies predate saved ranks. retain the original conversion
+  // rules once, including Town recognition when the Market is between shifts.
+  void _inheritStage() {
+    if (_townChecks(colony.people.length >= 8).every((v) => v)) {
+      stage = DevelopmentStage.town;
+    } else if (_villageChecks(colony.people.length >= 4).every((v) => v)) {
+      stage = DevelopmentStage.village;
+    }
+  }
+
   void recognise() {
-    if (stage.index < DevelopmentStage.village.index &&
+    if (stage == DevelopmentStage.hamlet &&
         villageRequirements.every((v) => v)) {
       stage = DevelopmentStage.village;
     }
-    if (stage.index < DevelopmentStage.town.index &&
-        townRequirements.every((v) => v)) {
+    if (stage == DevelopmentStage.village && townRequirements.every((v) => v)) {
       stage = DevelopmentStage.town;
     }
   }
@@ -362,7 +383,7 @@ class SettlementRegion {
       colony.world.generation?.preset ?? EnvironmentPreset.plains,
       ecological: colony.world.generation?.ecological == true,
     );
-    final town = RegionalTown('site-00', _name(name), colony)..recognise();
+    final town = RegionalTown('site-00', _name(name), colony).._inheritStage();
     final region =
         SettlementRegion._(g, {'site-00': town}, {'site-00'}, 'site-00')
           ..variedNames = variedNames
