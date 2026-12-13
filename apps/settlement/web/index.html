@@ -13,10 +13,15 @@
 </head>
 <body>
   <div id="loading">Opening the landscape…</div>
-  <script src="loading.js"></script>
+  <dialog id="desktop" aria-labelledby="desktop-title" aria-describedby="desktop-help">
+    <img src="assets/assets/images/cottage0.png" width="60" height="60" alt="">
+    <p>ROAG Settlement</p>
+    <h1 id="desktop-title">Play on a desktop</h1>
+    <p id="desktop-help">Open this page on a computer, or make your browser window at least 768 × 480 pixels.</p>
+  </dialog>
   <script src="save_codec.js"></script>
   <script src="audio.js"></script>
   <script src="platform.js"></script>
-  <script src="flutter_bootstrap.js" async></script>
+  <script src="desktop.js"></script>
 </body>
 </html>

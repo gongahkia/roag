@@ -74,12 +74,18 @@
     },
     watchActivity(callback) {
       stopWatching?.();
-      const update=()=>callback(!document.hidden && document.hasFocus());
+      const desktop=window.settlementDesktop;
+      const update=()=>callback(!document.hidden && document.hasFocus() && (desktop?.matches ?? true));
+      desktop?.addEventListener('change',update);
       const leaving=()=>callback(false);
       window.addEventListener('blur',update);window.addEventListener('focus',update);
       document.addEventListener('visibilitychange',update);
       window.addEventListener('pagehide',leaving);
-      stopWatching=()=>{window.removeEventListener('blur',update);window.removeEventListener('focus',update);document.removeEventListener('visibilitychange',update);window.removeEventListener('pagehide',leaving);};
+      stopWatching=()=>{
+        desktop?.removeEventListener('change',update);
+        window.removeEventListener('blur',update);window.removeEventListener('focus',update);
+        document.removeEventListener('visibilitychange',update);window.removeEventListener('pagehide',leaving);
+      };
       update();
     },
     unwatchActivity() { stopWatching?.();stopWatching=null; },
