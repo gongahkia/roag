@@ -424,27 +424,23 @@ return function(test,equal)
         equal(Game.snapshot(state),Game.snapshot(restored))
     end)
     test('real filesystem adapter survives fresh service and state object',function()
-        local temporary=os.tmpname()
-        os.remove(temporary)
-        local root=os.getenv('TMPDIR')
-        local dir=root and root..'/'..temporary:match('[^/]+$') or temporary
-        assert(os.execute('mkdir -p '..dir)==0)
+        local prefix=os.tmpname()
         local store={}
         function store:read(name)
-            local f=io.open(dir..'/'..name,'rb')
+            local f=io.open(prefix..'-'..name,'rb')
             if not f then return nil end
             local bytes=f:read('*a');f:close();return bytes
         end
         function store:write(name,bytes)
-            local f=assert(io.open(dir..'/'..name,'wb'))
-            f:write(bytes);f:close();return true
+            local f=assert(io.open(prefix..'-'..name,'wb'))
+            assert(f:write(bytes));assert(f:close());return true
         end
         local state=Game.new_stage(9)
         assert(P.new(store):save(state))
         state=nil
         local restored=assert(P.new(store):load())
         assert(restored.run_seed==9 and restored.clock==0)
-        os.remove(dir..'/'..P.slots[1]);os.remove(dir..'/'..P.slots[2])
-        os.execute('rmdir '..dir)
+        for _,name in ipairs(P.slots) do os.remove(prefix..'-'..name) end
+        os.remove(prefix)
     end)
 end
