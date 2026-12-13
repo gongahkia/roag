@@ -879,6 +879,7 @@ class _LandscapePageState extends State<LandscapePage> {
   void finishGesture() {
     final first = colony.construction.orders.length;
     final stroke = session.stroke;
+    orderRemovals(stroke);
     mapPress = null;
     holdCursor.value = null;
     game.cameraGesture = false;

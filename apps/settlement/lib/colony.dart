@@ -549,7 +549,17 @@ class Colony extends Residents {
       world.placesByKind[kind] ?? const [];
   bool connected(Resident r) {
     final home = world.cottages[r.homeId];
-    return home != null && world.access(home) != null;
+    if (home == null || world.access(home) == null) return false;
+    // A cut can leave a whole shift on an isolated stretch of road even
+    // though their homes still face the entrance. Allow the charter crew
+    // to reconnect them. Residents off the road use the walked detour.
+    if (r.activity == Activity.waiting &&
+        world.contains(r.cell) &&
+        world.at(r.cell).path &&
+        !world.activePaths.contains(r.cell)) {
+      return false;
+    }
+    return true;
   }
 
   Cell? placeAccess(String? id) {

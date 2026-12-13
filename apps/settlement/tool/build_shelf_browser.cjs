@@ -42,18 +42,19 @@ async function play(browser, viewport) {
     await page.mouse.click(x(column), y);
     await wait(160);
   }
-  async function drag(start, end, preview, {hold = false, cancel = false} = {}) {
-    await page.mouse.move(x(start), y);
+  async function drag(start, end, preview, {hold = false, cancel = false, lane = false} = {}) {
+    const line = lane ? y + 48 : y;
+    await page.mouse.move(x(start), line);
     await page.mouse.down();
     if (hold) await wait(350);
-    await page.mouse.move(x(end), y, {steps: 7});
+    await page.mouse.move(x(end), line, {steps: 7});
     await wait(150);
     await screen(preview);
     if (cancel) await key('Escape');
     await page.mouse.up();
     await wait(230);
   }
-  async function verify(cost, columns, tool = 'cottage', homes = 0) {
+  async function verify(cost, columns, tool = 'cottage', homes = 0, row = 14) {
     const state = await page.evaluate(() => {
       const c = JSON.parse(settlementPlatform.load()).towns[0].colony.colony;
       return {
@@ -64,7 +65,7 @@ async function play(browser, viewport) {
     });
     assert.equal(state.balance, 200000 - cost * 1000);
     assert.equal(state.homes, homes);
-    assert.deepEqual(state.orders, columns.map(c => [tool, c, 14, tool === 'remove' ? 0 : 5000]));
+    assert.deepEqual(state.orders, columns.map(c => [tool, c, row, tool === 'remove' ? 0 : 5000]));
   }
   async function waitForHomes(homes) {
     await page.waitForFunction(homes => {
@@ -135,6 +136,14 @@ async function play(browser, viewport) {
     await screen('remove-selected');
     await key('Enter');
     await verify(20, [2, 5], 'remove', 4);
+    await click('Undo');
+    await verify(20, [], 'remove', 4);
+    await click('Select');
+    await drag(4, 7, 'lane', {lane: true});
+    await button('Remove 4').waitFor();
+    assert.match(await page.locator('body').ariaSnapshot(), /2 homes lose road access/);
+    await click('Remove 4');
+    await verify(20, [7, 6, 5, 4], 'remove', 4, 15);
     await click('Undo');
     await verify(20, [], 'remove', 4);
     await click('Done');

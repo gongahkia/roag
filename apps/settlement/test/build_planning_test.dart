@@ -111,6 +111,64 @@ void main() {
     },
   );
 
+  test('demolish from the far end even when marking from the entrance', () {
+    final town = start();
+    const inner = Cell(4, 15), end = Cell(7, 15);
+    final pick = BuildSelection(town, Tool.remove)..addRow(inner, end);
+    expect(pick.stroke.changed.length, 4);
+    expect(pick.prepare(), isTrue);
+    orderRemovals(town.session.stroke);
+    expect(town.construction.queueStroke(), isTrue);
+    expect(town.construction.orders.map((job) => job.intent.cell.x), [
+      7,
+      6,
+      5,
+      4,
+    ]);
+    final copy = Colony.decode(town.encode());
+    advance(copy, 45);
+    expect(copy.construction.orders, isEmpty);
+    for (final cell in cardinalStroke(inner, end)) {
+      expect(copy.world.at(cell).path, isFalse);
+    }
+    expect(copy.world.at(const Cell(3, 15)).path, isTrue);
+  });
+
+  test('a dragged side street comes down after the buildings that need it', () {
+    final town = village(), board = town.construction;
+    board.begin(Tool.remove, const Cell(3, 15));
+    town.session.stroke!
+      ..paintTo(const Cell(5, 15))
+      ..paintTo(d);
+    orderRemovals(town.session.stroke);
+    expect(town.construction.queueStroke(), isTrue);
+    expect(board.orders.map((order) => order.intent.cell), [
+      d,
+      const Cell(5, 15),
+      const Cell(4, 15),
+      const Cell(3, 15),
+    ]);
+    advance(town, 50);
+    expect(board.orders, isEmpty);
+    expect(town.world.at(d).cottage, isNull);
+    expect(town.world.at(c).cottage, isNotNull);
+    expect(town.world.access(c), isNull);
+    final copy = Colony.decode(town.encode());
+    expect(copy.people.values.every((p) => p.cell.x > 5), isTrue);
+    expect(copy.people.values.where(copy.connected), isEmpty);
+    copy.construction.begin(Tool.path, const Cell(3, 15));
+    copy.session.stroke!.paintTo(const Cell(5, 15));
+    expect(copy.construction.queueStroke(), isTrue);
+    advance(copy, .75);
+    expect(copy.construction.charterWorker, isNotNull);
+    final rebuilding = Colony.decode(copy.encode());
+    advance(rebuilding, 32);
+    expect(rebuilding.construction.orders, isEmpty);
+    expect(rebuilding.people.values.every(rebuilding.connected), isTrue);
+    expect(rebuilding.world.access(c), isNotNull);
+    expect(rebuilding.workEarned, greaterThan(copy.workEarned));
+  });
+
   test('separate removals leave other homes, point out road damage and block duplicates', () {
     final town = village();
     final demolition = BuildSelection(town, Tool.remove)

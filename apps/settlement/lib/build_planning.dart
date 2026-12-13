@@ -33,7 +33,10 @@ class BuildSelection {
         ? 'Work is already planned here.'
         : board.orders.length + stroke.intents.length >= ConstructionBoard.limit
         ? 'The construction queue is full.'
-        : board.siteIssue(stroke.staged, ConstructionIntent(tool, cell, 0));
+        : board.siteIssue(
+            tool == Tool.remove ? stroke.before : stroke.staged,
+            ConstructionIntent(tool, cell, 0),
+          );
     if (issue != null) {
       stroke.firstInvalid ??= Placement(stroke.staged, null, cell, issue);
       return;
@@ -85,6 +88,26 @@ class BuildSelection {
     town.session.stroke = stroke;
     return true;
   }
+}
+
+// Leave the approaches intact until the crew has reached each site.
+// The connected road traversal visits the entrance before its branches.
+void orderRemovals(BrushStroke? stroke) {
+  if (stroke == null ||
+      stroke.tool != Tool.remove ||
+      stroke.intents.length < 2) {
+    return;
+  }
+  final paths = stroke.before.activePaths;
+  final roads = {
+    for (final order in stroke.intents)
+      if (paths.contains(order.cell)) order.cell: order,
+  };
+  if (roads.isEmpty) return;
+  final outward = [for (final cell in paths) ?roads[cell]];
+  stroke.intents
+    ..removeWhere((order) => roads.containsKey(order.cell))
+    ..addAll(outward.reversed);
 }
 
 // Remember the actual orders, not coordinates. A later plan at the same site
