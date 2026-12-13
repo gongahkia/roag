@@ -401,22 +401,35 @@ extension RegionalCommerce on SettlementRegion {
     return 'Ready · automatically exchanges surplus for needed supply';
   }
 
+  int _incoming(RegionalTown town, TradeGood good) => shipments.values
+      .where(
+        (s) =>
+            !s.terminal &&
+            !s.returning &&
+            s.destination == town.siteId &&
+            s.good == good,
+      )
+      .fold<int>(0, (n, s) => n + s.quantity);
+
+  int _supplyRoom(RegionalTown town, TradeGood good) {
+    final fair = initiatives(town.siteId);
+    final reserved = fair?.merchant?.good == good ? fair!.fairImports : 0;
+    return math.max(
+      0,
+      RegionalTown.supplyLimit -
+          town.supplied[good]! -
+          reserved -
+          _incoming(town, good),
+    );
+  }
+
   int demand(RegionalTown town, TradeGood good) {
     final target = good == TradeGood.materials
         ? (town.landmark == null ? 8 : 2)
         : 6;
-    final incoming = shipments.values
-        .where(
-          (s) =>
-              !s.terminal &&
-              !s.returning &&
-              s.destination == town.siteId &&
-              s.good == good,
-        )
-        .fold<int>(0, (n, s) => n + s.quantity);
     return math.max(
       0,
-      target - town.stock[good]! - town.supplied[good]! - incoming,
+      target - town.stock[good]! - town.supplied[good]! - _incoming(town, good),
     );
   }
 
@@ -533,6 +546,13 @@ extension RegionalCommerce on SettlementRegion {
       final source = towns[s.origin]!,
           destination = towns[s.destination]!,
           route = tradeRoutes[s.route]!;
+      if (destination.supplied[s.good]! + s.quantity >
+          RegionalTown.supplyLimit) {
+        // Older checkpoints could fill the store after dispatch. Leave
+        // unserved so the normal trip home returns the cargo and escrow.
+        visit.completed = false;
+        return;
+      }
       destination.supplied[s.good] = destination.supplied[s.good]! + s.quantity;
       source.colony.session.money += s.price;
       source.exportsEarned += s.price;

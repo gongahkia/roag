@@ -368,6 +368,10 @@ class _CivicMandatesDialogState extends State<CivicMandatesDialog> {
               Text(
                 '${s!.merchant!.label} · ${s.fairSales} sold · ${s.fairStock} left',
               )
+            else if (s != null && s.fairStock > 0)
+              Text(
+                'Waiting for room to return ${s.fairStock} ${s.merchant!.good.label}.',
+              )
             else if (!hasMarket)
               const Text('A connected Market needs a vendor on duty.'),
           ],

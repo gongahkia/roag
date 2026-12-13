@@ -205,10 +205,13 @@ extension RegionalInitiatives on SettlementRegion {
     return s != null && s.fairSeason == fairSeason(town) && s.fairStock > 0;
   }
 
-  bool canBookFair(RegionalTown town) =>
-      _initiativeTech(Technology.festivalCharter) &&
-      market(town) != null &&
-      (initiatives(town.siteId)?.fairSeason ?? -1) < fairSeason(town);
+  bool canBookFair(RegionalTown town) {
+    final fair = initiatives(town.siteId);
+    return _initiativeTech(Technology.festivalCharter) &&
+        market(town) != null &&
+        (fair == null ||
+            fair.fairSeason < fairSeason(town) && fair.fairStock == 0);
+  }
 
   int fairAvailable(RegionalTown town, FairMerchant merchant) =>
       town.stock[merchant.good]! + town.supplied[merchant.good]!;
@@ -216,7 +219,6 @@ extension RegionalInitiatives on SettlementRegion {
   bool bookFair(RegionalTown town, FairMerchant merchant) {
     if (!canBookFair(town) || fairAvailable(town, merchant) < 3) return false;
     final s = _initiative(town);
-    _returnFairStock(town, s);
     final good = merchant.good;
     final local = math.min(3, town.stock[good]!);
     final imports = 3 - local;
@@ -236,20 +238,58 @@ extension RegionalInitiatives on SettlementRegion {
     return true;
   }
 
-  void _returnFairStock(RegionalTown town, TownInitiatives s) {
-    if (s.fairStock == 0) return;
-    final good = s.merchant!.good;
-    town.stock[good] = town.stock[good]! + s.fairStock - s.fairImports;
-    town.supplied[good] = town.supplied[good]! + s.fairImports;
-    s.fairImports = 0;
-    s.fairStock = 0;
+  // A cache could take the room reserved for fair imports in older saves.
+  // Only move the documented unsold surplus back into the closed fair.
+  bool _recoverFairReturn(RegionalTown town, TradeGood good) {
+    final s = initiatives(town.siteId);
+    final excess = town.supplied[good]! - RegionalTown.supplyLimit;
+    if (s == null ||
+        s.merchant?.good != good ||
+        s.fairStock != 0 ||
+        s.fairSeason >= fairSeason(town) ||
+        s.fairSales + excess > 3) {
+      return false;
+    }
+    final calendar = town.colony.climate.calendar;
+    int seasonAt(double time) =>
+        calendar.relativeDay(time) ~/ calendar.daysPerSeason;
+    if (!history.any(
+          (entry) =>
+              entry['site'] == town.siteId &&
+              entry['kind'] == 'trade-fair' &&
+              seasonAt((entry['at'] as num).toDouble()) == s.fairSeason + 1,
+        ) ||
+        !frontier.any(
+          (f) =>
+              f.site == town.siteId &&
+              f.supplyReward == good &&
+              (f.keptSupplies || f.kind == FrontierKind.ruins) &&
+              f.claimed &&
+              seasonAt(f.claimedAt!) == s.fairSeason,
+        )) {
+      return false;
+    }
+    town.supplied[good] = RegionalTown.supplyLimit;
+    s.fairStock = s.fairImports = excess;
+    return true;
   }
 
   void _closeExpiredFairs() {
     for (final row in _initiatives.entries) {
       final town = towns[row.key]!, s = row.value;
       if (s.fairStock == 0 || s.fairSeason >= fairSeason(town)) continue;
-      _returnFairStock(town, s);
+      final good = s.merchant!.good;
+      town.stock[good] = town.stock[good]! + s.fairStock - s.fairImports;
+      // An old fair can have more crates than free space. Keep the remainder
+      // off sale and return it as the Market or town projects draw supplies.
+      final returned = math.min(
+        s.fairImports,
+        RegionalTown.supplyLimit - town.supplied[good]!,
+      );
+      town.supplied[good] = town.supplied[good]! + returned;
+      s.fairImports -= returned;
+      s.fairStock = s.fairImports;
+      if (s.fairStock > 0) continue;
       remember(
         'trade-fair',
         town.siteId,

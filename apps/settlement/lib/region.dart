@@ -70,6 +70,7 @@ enum DevelopmentStage {
 }
 
 class RegionalTown {
+  static const supplyLimit = 32;
   final String siteId;
   String name;
   final Colony colony;
@@ -1483,6 +1484,7 @@ class SettlementRegion {
       bad();
     }
     final towns = <String, RegionalTown>{};
+    final overfilled = <(RegionalTown, TradeGood)>[];
     for (final value in raw['towns']) {
       if (value is! Map ||
           value['site'] is! String ||
@@ -1545,8 +1547,11 @@ class SettlementRegion {
         );
         if (town.stock[g]! > 64 ||
             town.stock[g]! > town.produced[g]! ||
-            town.supplied[g]! > 32) {
+            town.supplied[g]! > RegionalTown.supplyLimit + 3) {
           bad();
+        }
+        if (town.supplied[g]! > RegionalTown.supplyLimit) {
+          overfilled.add((town, g));
         }
       }
       if (value.containsKey('industry')) {
@@ -1852,6 +1857,9 @@ class SettlementRegion {
           row.value,
         );
       }
+    }
+    for (final (town, good) in overfilled) {
+      if (!region._recoverFairReturn(town, good)) bad();
     }
     if (raw.containsKey('civicOrders')) {
       region._restoreCivicOrders(raw['civicOrders']);

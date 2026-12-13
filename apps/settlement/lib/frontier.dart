@@ -333,9 +333,7 @@ extension FrontierExploration on SettlementRegion {
   };
   int frontierSupplyAmount(FrontierFind find) {
     final good = find.supplyReward;
-    return good == null
-        ? 0
-        : math.min(6, 32 - towns[find.site]!.supplied[good]!);
+    return good == null ? 0 : math.min(6, _supplyRoom(towns[find.site]!, good));
   }
 
   bool exploreFrontier(
@@ -361,10 +359,9 @@ extension FrontierExploration on SettlementRegion {
     } else {
       active.colony.session.money += frontierReward(find);
       if (find.kind == FrontierKind.ruins) {
-        active.supplied[TradeGood.materials] = math.min(
-          32,
-          active.supplied[TradeGood.materials]! + 2,
-        );
+        const good = TradeGood.materials;
+        active.supplied[good] =
+            active.supplied[good]! + math.min(2, _supplyRoom(active, good));
       }
     }
     find.claimedAt = clock;
