@@ -4,10 +4,6 @@ Godot node icons
 Author: pixel-boy
 Source and CC0 declaration: https://pixel-boy.itch.io/icon-godot-node
 
-Keyboard / Controller Keys (new and legacy)
-Author: Hyohnoo
-Source and CC0 declaration: https://hyohnoo.itch.io/keyboard-controller-keys
-
 Urizen 1Bit Tileset v2.0 and free 2-bit showcase
 Author: vurmux
 Source and CC0 declaration: https://vurmux.itch.io/urizen-onebit-tileset
