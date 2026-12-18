@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
 
 const [input, out] = process.argv.slice(2);
-const url = new URL(process.env.SETTLEMENT_URL || 'http://127.0.0.1:37617/roag/settlement/');
+const url = new URL(process.env.SETTLEMENT_URL || 'http://127.0.0.1:37617/roag/');
 assert(['127.0.0.1', 'localhost'].includes(url.hostname));
 fs.mkdirSync(out, {recursive: true});
 

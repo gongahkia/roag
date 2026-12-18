@@ -1,6 +1,6 @@
 // Isolated old-save copies and explicit quota faults; never a player profile.
 const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const out=path.resolve(process.argv[2]||'/var/tmp/roag-goal10/storage'),url=process.env.SETTLEMENT_URL||'http://127.0.0.1:42863/roag/settlement/',key='roag.settlement.landscape.v1';
+const out=path.resolve(process.argv[2]||'/var/tmp/roag-goal10/storage'),url=process.env.SETTLEMENT_URL||'http://127.0.0.1:42863/roag/',key='roag.settlement.landscape.v1';
 fs.mkdirSync(out,{recursive:true});let browser;
 (async()=>{
  browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});const checks=[],errors=[];

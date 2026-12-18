@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 const out=process.env.ROUND5_SPECIALIST_OUT||'/var/tmp/roag-round5/specialists',fixtures=JSON.parse(fs.readFileSync(path.join(out,'fixtures.json')));
 const build=process.env.SETTLEMENT_BUILD_DIR||path.join(__dirname,'../build/round5-specialists');
 const releaseSha256=crypto.createHash('sha256').update(fs.readFileSync(path.join(build,'main.dart.js'))).digest('hex');
-const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37616/roag/settlement/';
+const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37616/roag/';
 (async()=>{for(const mode of(process.argv.slice(2).length?process.argv.slice(2):['Survival','Creative'])){
  const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});const page=await browser.newPage({viewport:{width:1320,height:940}});page.setDefaultTimeout(20000);
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()]);});
@@ -19,7 +19,7 @@ const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37616/roag/settlement/';
  async function close(){await page.keyboard.press('Escape');}
  async function shot(name){await page.screenshot({path:path.join(out,mode+'-'+name+'.png')});}
  try{
-  console.log('Check',mode);await page.route('**/specialist-fixture',r=>r.fulfill({contentType:'text/html',body:'<script src="/roag/settlement/platform.js"></script>'}));
+  console.log('Check',mode);await page.route('**/specialist-fixture',r=>r.fulfill({contentType:'text/html',body:'<script src="/roag/platform.js"></script>'}));
   await load(fixtures[mode].build);const start=await state();await page.getByText('6 people',{exact:true}).waitFor({timeout:5000});assert.equal(colony(start).residents.length,6);assert.equal(colony(start).speed,0);console.log('Fixture ready',mode, colony(start).money);
   for(const [label,x] of [['Apothecary',2],['Alchemy Workshop',5],['Jeweller',8]]){await select(new RegExp('^'+label+' ·'));await page.mouse.click(...await point(x,16));await waitState(s=>lot(s,x,16)[6]!==null);console.log('Built',label);}
   let built=await state();const id=lot(built,8,16)[7];assert.equal(colony(built).money,colony(start).money-(mode==='Survival'?60000:0));await page.keyboard.press('Control+z');await waitState(s=>lot(s,8,16)[6]===null);await page.keyboard.press('Control+y');await waitState(s=>lot(s,8,16)[7]===id);built=await state();

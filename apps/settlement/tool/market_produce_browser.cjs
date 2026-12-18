@@ -4,7 +4,7 @@ const path = require('node:path');
 const {chromium} = require('playwright');
 const out = process.env.ROUND3_OUT || '/var/tmp/roag-round3-produce';
 const fixtures = JSON.parse(fs.readFileSync(path.join(out, 'fixtures.json')));
-const url = process.env.SETTLEMENT_URL || 'http://127.0.0.1:37612/roag/settlement/';
+const url = process.env.SETTLEMENT_URL || 'http://127.0.0.1:37612/roag/';
 (async () => {
   for (const mode of (process.argv.slice(2).length?process.argv.slice(2):['Survival', 'Creative'])) {
     const browser = await chromium.launch({executablePath:'/usr/bin/chromium', headless:true, args:['--no-sandbox']});
@@ -13,7 +13,7 @@ const url = process.env.SETTLEMENT_URL || 'http://127.0.0.1:37612/roag/settlemen
       const errors=[];
       page.on('pageerror', e=>errors.push(e.message));
       page.on('response', r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
-      await page.route('**/round3-fixture', r=>r.fulfill({contentType:'text/html',body:'<script src="/roag/settlement/platform.js"></script>'}));
+      await page.route('**/round3-fixture', r=>r.fulfill({contentType:'text/html',body:'<script src="/roag/platform.js"></script>'}));
       await page.goto(url+'round3-fixture');
       await page.evaluate(s=>window.settlementPlatform.save(s),fixtures[mode]);
       await page.goto(url);

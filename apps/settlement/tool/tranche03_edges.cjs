@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');const path=require('node:path');
 const out=path.resolve(process.argv[2]||'/tmp/settlement-colony-edges');fs.mkdirSync(out,{recursive:true});
-const key='roag.settlement.landscape.v1',url=process.env.SETTLEMENT_URL||'http://127.0.0.1:8767/settlement/';
+const key='roag.settlement.landscape.v1',url=process.env.SETTLEMENT_URL||'http://127.0.0.1:8767/roag/';
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BIN||'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
  const checks=[],errors=[];let page;

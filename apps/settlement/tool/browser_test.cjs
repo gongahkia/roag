@@ -30,7 +30,7 @@ fs.mkdirSync(output, {recursive:true});
   const errors = [], failedRequests = [], steps = [], latencies = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('response', r => {if(r.status() >= 400) failedRequests.push([r.status(),r.url()]);});
-  const url = process.env.SETTLEMENT_URL || 'http://127.0.0.1:8765/settlement/';
+  const url = process.env.SETTLEMENT_URL || 'http://127.0.0.1:8765/roag/';
   await page.goto(url);
   await page.locator('flt-semantics-placeholder').press('Enter');
   await page.getByRole('button',{name:/^2 Path/}).waitFor();

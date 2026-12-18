@@ -17,7 +17,7 @@ let browser,page;
  const button=name=>page.getByRole('button',{name,exact:typeof name==='string'});
  const speed=n=>button(n===0?'Ⅱ':`${n}×`).click();
  async function ready(){await page.locator('#loading').waitFor({state:'detached'});await page.locator('flt-semantics-placeholder').press('Enter');await button(/^1 Cottage/).waitFor();}
- await page.goto(process.env.SETTLEMENT_URL||'http://127.0.0.1:8767/settlement/');await ready();await speed(0);
+ await page.goto(process.env.SETTLEMENT_URL||'http://127.0.0.1:8767/roag/');await ready();await speed(0);
  let zoom=4,ox=0,oy=0,width=1024,top,bottom,center;
  async function layout(){const a=await button(/^1 Cottage/).boundingBox(),m=await button('Landscape menu').boundingBox();width=await page.evaluate(()=>innerWidth);top=m.y+m.height+12;bottom=a.y-14;center=Math.max(9,(width/2-24)/48);}
  await layout();

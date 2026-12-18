@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 const out=process.env.ROUND5_FRONTIER_OUT||'/var/tmp/roag-round5/frontier',fixtures=JSON.parse(fs.readFileSync(path.join(out,'fixtures.json')));
 const build=process.env.SETTLEMENT_BUILD_DIR||path.join(__dirname,'../build/round5-content');
 const releaseSha256=crypto.createHash('sha256').update(fs.readFileSync(path.join(build,'main.dart.js'))).digest('hex');
-const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37617/roag/settlement/';
+const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37617/roag/';
 (async()=>{for(const mode of(process.argv.slice(2).length?process.argv.slice(2):['Survival','Creative'])){
  const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});const page=await browser.newPage({viewport:{width:1320,height:940}});page.setDefaultTimeout(20000);
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()]);});
@@ -19,7 +19,7 @@ const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37617/roag/settlement/';
  async function close(){await page.keyboard.press('Escape');}
  async function shot(name){await page.screenshot({path:path.join(out,mode+'-'+name+'.png')});}
  try{
-  console.log('Check',mode);await page.route('**/frontier-fixture',r=>r.fulfill({contentType:'text/html',body:'<script src="/roag/settlement/platform.js"></script>'}));
+  console.log('Check',mode);await page.route('**/frontier-fixture',r=>r.fulfill({contentType:'text/html',body:'<script src="/roag/platform.js"></script>'}));
   await load(fixtures[mode].build);await page.getByText('6 people',{exact:true}).waitFor({timeout:5000});const start=await state();
   for(const [label,x] of [['Foraging Camp',2],['Ranger Lodge',5]]){await select(new RegExp('^'+label+' ·'));await page.mouse.click(...await point(x,16));await waitState(s=>lot(s,x,16)[6]!==null);}
   let built=await state();const id=lot(built,5,16)[7];assert.equal(colony(built).money,colony(start).money-(mode==='Survival'?30000:0));await page.keyboard.press('Control+z');await waitState(s=>lot(s,5,16)[6]===null);await page.keyboard.press('Control+y');await waitState(s=>lot(s,5,16)[7]===id);built=await state();assert.equal(colony(built).workEarned,0);

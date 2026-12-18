@@ -5,8 +5,8 @@ const crypto=require('node:crypto');
 const {chromium}=require('playwright');
 const out=process.env.CRAFT_STALLS_OUT||'/var/tmp/roag-round3-craft-stalls';
 const fixtures=JSON.parse(fs.readFileSync(path.join(out,'fixtures.json')));
-const releaseSha256=crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,'../build/site/settlement/main.dart.js'))).digest('hex');
-const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37612/roag/settlement/';
+const releaseSha256=crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,'../build/site/main.dart.js'))).digest('hex');
+const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37612/roag/';
 (async()=>{
  for(const mode of (process.argv.slice(2).length?process.argv.slice(2):['Survival','Creative'])) {
   assert(fixtures[mode]);const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
@@ -26,7 +26,7 @@ const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37612/roag/settlement/';
   async function close(title){await page.keyboard.press('Escape');await page.getByText(title+' interior',{exact:true}).waitFor({state:'detached'});}
   try{
    console.log('Check',mode);
-   await page.route('**/craft-stalls-fixture',r=>r.fulfill({contentType:'text/html',body:'<script src="/roag/settlement/platform.js"></script>'}));
+   await page.route('**/craft-stalls-fixture',r=>r.fulfill({contentType:'text/html',body:'<script src="/roag/platform.js"></script>'}));
    await page.goto(url+'craft-stalls-fixture');await page.evaluate(s=>window.settlementPlatform.save(s),fixtures[mode]);await page.goto(url);await ready();
    const before=await state(),money=colony(before).money;
    for(const [label,x] of [['Leather Stall',2],['Leather Stall',11],['Leather Stall',14],['Leather Stall',17],['Pottery Stall',5],['Tool Stall',8]]){await select(new RegExp('^'+label+' ·'));await page.mouse.click(...await point(x,16));await waitState(s=>lot(s,x,16)[6]!==null);}

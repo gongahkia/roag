@@ -3,10 +3,10 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {chromium}=require('playwright');
 const crypto=require('node:crypto');
-const releaseSha256=crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,'../build/site/settlement/main.dart.js'))).digest('hex');
+const releaseSha256=crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,'../build/site/main.dart.js'))).digest('hex');
 const out=process.env.WORK_POSES_OUT||'/var/tmp/roag-round3-work-poses';
 const fixtures=JSON.parse(fs.readFileSync(path.join(out,'fixtures.json')));
-const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37612/roag/settlement/';
+const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37612/roag/';
 (async()=>{
  for(const mode of (process.argv.slice(2).length?process.argv.slice(2):['Survival','Creative'])) {
   const f=fixtures[mode];assert(f,'Unknown player mode');
@@ -32,7 +32,7 @@ const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37612/roag/settlement/';
   async function shot(name){await page.screenshot({path:path.join(out,mode+'-'+name+'.png')});}
   try {
    console.log('Check',mode);
-   await page.route('**/work-poses-fixture',r=>r.fulfill({contentType:'text/html',body:'<script src="/roag/settlement/platform.js"></script>'}));
+   await page.route('**/work-poses-fixture',r=>r.fulfill({contentType:'text/html',body:'<script src="/roag/platform.js"></script>'}));
    await page.goto(url+'work-poses-fixture');await page.evaluate(s=>window.settlementPlatform.save(s),f.save);await page.goto(url);await ready();
    const before=await raw(),worker=person(JSON.parse(before));
    assert.equal(worker.bodyId,f.body);assert.equal(worker.palette,f.palette);assert.equal(worker.name,f.name);assert.equal(worker.activity,'working');

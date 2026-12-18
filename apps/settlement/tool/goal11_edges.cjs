@@ -1,6 +1,6 @@
 // Fixture-assisted real browser input for disruption, recovery and storage faults.
 const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const out=path.resolve(process.argv[2]||'/var/tmp/roag-goal11/edges'),fixtures=process.env.SETTLEMENT_FIXTURE_DIR||'/var/tmp/roag-goal11/fixtures',url=process.env.SETTLEMENT_URL||'http://127.0.0.1:34257/roag/settlement/',key='roag.settlement.landscape.v1';
+const out=path.resolve(process.argv[2]||'/var/tmp/roag-goal11/edges'),fixtures=process.env.SETTLEMENT_FIXTURE_DIR||'/var/tmp/roag-goal11/fixtures',url=process.env.SETTLEMENT_URL||'http://127.0.0.1:34257/roag/',key='roag.settlement.landscape.v1';
 fs.mkdirSync(out,{recursive:true});let browser,context,page;const checks=[],errors=[];
 (async()=>{
  browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});

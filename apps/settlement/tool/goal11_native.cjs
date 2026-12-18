@@ -35,7 +35,7 @@ fs.mkdirSync(output,{recursive:true});
     await send('Page.enable');await send('Runtime.enable');
     const fixture=fs.readFileSync(process.env.SETTLEMENT_NORMAL_EXPORT||'/var/tmp/roag-goal11/fixtures/three-biome-trade.json','utf8');
     await send('Page.addScriptToEvaluateOnNewDocument',{source:'if(!localStorage.getItem("roag.settlement.landscape.v1"))localStorage.setItem("roag.settlement.landscape.v1",'+JSON.stringify(fixture)+')'});
-    await send('Page.navigate',{url:process.env.SETTLEMENT_URL||'http://127.0.0.1:8768/settlement/'});
+    await send('Page.navigate',{url:process.env.SETTLEMENT_URL||'http://127.0.0.1:8768/roag/'});
     await wait("document.readyState==='complete' && !!window.settlementPlatform && !document.getElementById('loading')");
     const run=args=>execFileSync(process.env.XDOTOOL_BIN||'xdotool',args,{encoding:'utf8'});
     const window=run(['search','--onlyvisible','--name','ROAG']).trim().split('\n')[0];

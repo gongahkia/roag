@@ -1,6 +1,6 @@
 // Real paid mistakes and Undo in a disposable context, plus an old-save UI check.
 const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright');
-const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37622/roag/settlement/',out=process.argv[2],legacy=process.argv[3];
+const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37622/roag/',out=process.argv[2],legacy=process.argv[3];
 fs.mkdirSync(out,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});

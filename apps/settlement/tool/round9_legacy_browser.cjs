@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  const page=await browser.newPage({viewport:{width:1280,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  const btn=name=>page.getByRole('button',{name,exact:true}),raw=()=>page.evaluate(()=>settlementPlatform.load()),state=async()=>JSON.parse(await raw());
  const ready=async()=>{await page.waitForFunction(()=>!document.querySelector('#loading'),{},{timeout:120000});await page.evaluate(()=>document.querySelector('flt-semantics-placeholder')?.click());await btn('Landscape menu').waitFor();};
- await page.goto((process.env.SETTLEMENT_URL||'http://127.0.0.1:37642/roag/settlement/')+'qa/legacy.html');await ready();
+ await page.goto((process.env.SETTLEMENT_URL||'http://127.0.0.1:37642/roag/')+'qa/legacy.html');await ready();
  const before=await state();assert(!Object.hasOwn(before,'journeyVersion'));
  const identities=r=>r.towns[0].colony.colony.residents.map(p=>[p.id,p.name,p.people,p.bodyId,p.palette]);
  await btn('Landscape menu').click();await page.getByRole('menuitem',{name:'Welcome regional communities',exact:true}).click();

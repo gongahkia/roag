@@ -7,7 +7,7 @@ try{
  const btn=n=>p.getByRole('button',{name:n,exact:typeof n==='string'}),key='roag.settlement.landscape.v1',read=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
  async function ready(){await p.locator('#loading').waitFor({state:'detached',timeout:60000});const x=p.locator('flt-semantics-placeholder');if(await x.count())await x.press('Enter');await btn(/^1 Cottage/).waitFor();}
  async function menu(n){await btn('Landscape menu').click();await p.getByRole('menuitem',{name:n,exact:true}).click();}
- await p.goto('https://gongahkia.github.io/roag/settlement/');await ready();await btn('Start building').click();await btn('Ⅱ').click();
+ await p.goto('https://gongahkia.github.io/roag/');await ready();await btn('Start building').click();await btn('Ⅱ').click();
  let s=await read();assert.equal(s.generation.version,2);assert.equal(s.generation.preset,'plains');
  await p.keyboard.press('1');await p.mouse.move(144,262);await p.mouse.down();await p.mouse.move(288,262,{steps:12});await p.mouse.up();
  await btn('1×').click();await p.waitForTimeout(1800);await btn('Ⅱ').click();s=await read();assert.equal(s.colony.residents.filter(r=>r.active).length,4);await p.screenshot({path:path.join(out,'public-browser.png')});

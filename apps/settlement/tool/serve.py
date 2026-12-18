@@ -7,14 +7,14 @@ import errno
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--port', type=int, default=8765)
-parser.add_argument('--base-path', default='/settlement/')
+parser.add_argument('--base-path', default='/roag/')
 parser.add_argument('--build-dir', type=Path)
 args = parser.parse_args()
 if not args.base_path.startswith('/') or not args.base_path.endswith('/'):
     raise SystemExit('--base-path must start and end with /')
 build = (args.build_dir or (Path(__file__).resolve().parents[1] / 'build/web')).resolve()
 if not (build/'index.html').exists():
-    raise SystemExit('Build first: flutter build web --release --base-href /settlement/ --no-web-resources-cdn')
+    raise SystemExit('Build first: flutter build web --release --base-href /roag/ --no-web-resources-cdn')
 
 
 class Handler(SimpleHTTPRequestHandler):

@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const out=path.resolve(process.argv[2]||'/var/tmp/roag-goal09-storage');fs.mkdirSync(out,{recursive:true});
-const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:8768/roag/settlement/',key='roag.settlement.landscape.v1';
+const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:8768/roag/',key='roag.settlement.landscape.v1';
 (async()=>{const b=await chromium.launch({headless:true,executablePath:'/usr/bin/chromium',args:['--no-sandbox']}),checks=[],errors=[];
  const legacy=fs.readFileSync('test/fixtures/goal08-town.json','utf8');
  const c=await b.newContext({viewport:{width:1024,height:640}});await c.addInitScript(({key,legacy})=>{localStorage.setItem(key,legacy);const set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k.endsWith('.before-incidents-v5'))throw new DOMException('Test backup quota','QuotaExceededError');return set.call(this,k,v);};},{key,legacy});

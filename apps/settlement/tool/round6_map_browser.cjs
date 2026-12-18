@@ -10,7 +10,7 @@ const url = process.env.SETTLEMENT_URL;
   try {
     const page = await browser.newPage({ viewport: { width: 1320, height: 940 } }), errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    await page.route('**/round6-map-fixture', r => r.fulfill({contentType:'text/html',body:'<script src="/roag/settlement/platform.js"></script>'}));
+    await page.route('**/round6-map-fixture', r => r.fulfill({contentType:'text/html',body:'<script src="/roag/platform.js"></script>'}));
     await page.goto(url + 'round6-map-fixture');
     await page.evaluate(s => window.settlementPlatform.save(s), JSON.stringify(fixture));
     await page.goto(url);

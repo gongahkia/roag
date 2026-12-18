@@ -8,7 +8,7 @@ fs.mkdirSync(out,{recursive:true});
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BIN||'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
   const context=await browser.newContext({viewport:{width:1024,height:640},deviceScaleFactor:1.5});
   const page=await context.newPage();
-  await page.goto(process.env.SETTLEMENT_URL||'http://127.0.0.1:8765/settlement/');
+  await page.goto(process.env.SETTLEMENT_URL||'http://127.0.0.1:8765/roag/');
   await page.locator('flt-semantics-placeholder').press('Enter');
   await page.getByRole('button',{name:'2 Path',exact:true}).waitFor();
   await page.waitForLoadState('networkidle');await page.locator('#loading').waitFor({state:'detached'});

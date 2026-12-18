@@ -4,7 +4,7 @@ const {chromium}=require('playwright');
 const out=process.env.ROUND6_OUT||'/var/tmp/roag-round6/browser',fixtures=JSON.parse(fs.readFileSync(path.join(out,'fixtures.json')));
 const build=process.env.SETTLEMENT_BUILD_DIR||path.join(__dirname,'../build/round6-content');
 const releaseSha256=crypto.createHash('sha256').update(fs.readFileSync(path.join(build,'main.dart.js'))).digest('hex');
-const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37617/roag/settlement/';
+const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37617/roag/';
 (async()=>{for(const mode of(process.argv.slice(2).length?process.argv.slice(2):['Survival','Creative'])){for(const kind of ['mine','textile']){
  const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});const page=await browser.newPage({viewport:{width:1320,height:940}});page.setDefaultTimeout(20000);
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()]);});
@@ -18,7 +18,7 @@ const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37617/roag/settlement/';
  const rooms=kind==='mine'?[['Mineral Works',0,11],['Mine Depot',1,14]]:[['Tailor',5,16],['Wardrobe',8,16]];
  async function roomsCheck(stage){for(const [label,x,y] of rooms){await page.mouse.click(...await point(x,y));await page.getByText(label+' interior',{exact:true}).waitFor();await shot(label.replaceAll(' ','-')+'-'+stage);await page.keyboard.press('Escape');}}
  try{
-  console.log('Check',mode,kind);await page.route('**/round6-fixture',r=>r.fulfill({contentType:'text/html',body:'<script src="/roag/settlement/platform.js"></script>'}));
+  console.log('Check',mode,kind);await page.route('**/round6-fixture',r=>r.fulfill({contentType:'text/html',body:'<script src="/roag/platform.js"></script>'}));
   await page.goto(url+'round6-fixture');await page.evaluate(s=>window.settlementPlatform.save(s),fixtures[mode][kind]);await page.goto(url);await ready();await roomsCheck('empty');
   await btn('4×').click();await waitState(s=>kind==='mine'?Object.values(town(s).mine?.loads||{}).some(b=>b.delivered>0):Object.entries(town(s).industry?.batches||{}).some(([id,b])=>id.startsWith('wardrobe-')&&b.served>0));await btn('Ⅱ').click();
   const active=await raw(),a=JSON.parse(active);assert(colony(a).workEarned>0);

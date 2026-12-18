@@ -1,5 +1,5 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright');
-const out=process.env.ROUND10_OUT||'/var/tmp/roag-round10-content',base=process.env.SETTLEMENT_URL||'http://127.0.0.1:37645/roag/settlement/';
+const out=process.env.ROUND10_OUT||'/var/tmp/roag-round10-content',base=process.env.SETTLEMENT_URL||'http://127.0.0.1:37645/roag/';
 (async()=>{const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});const results=[];try{
 for(const preset of ['wetlands','highlands']){
  const ctx=await browser.newContext({viewport:{width:1280,height:800}}),page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));

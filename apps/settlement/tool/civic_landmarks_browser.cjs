@@ -2,8 +2,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {chromium}=require('playwright');
 const out=process.env.LANDMARKS_OUT||'/var/tmp/roag-round3-landmarks';
 const fixtures=JSON.parse(fs.readFileSync(path.join(out,'fixtures.json')));
-const releaseSha256=crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,'../build/site/settlement/main.dart.js'))).digest('hex');
-const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37612/roag/settlement/';
+const releaseSha256=crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,'../build/site/main.dart.js'))).digest('hex');
+const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37612/roag/';
 const sites=[['Pyramidal Hall',2,['Hall column','Town records']],['Domed Pavilion',5,['Pavilion planting','Teapot']],['Terraced Shrine',8,['Gathering bell','Shrine light']],['Fortified Gate',11,['Town sign','Courtyard light']],['Stone Retreat',14,['Cellar hatch','Quiet reading shelves']]];
 (async()=>{
  for(const mode of (process.argv.slice(2).length?process.argv.slice(2):['Survival','Creative'])){
@@ -18,7 +18,7 @@ const sites=[['Pyramidal Hall',2,['Hall column','Town records']],['Domed Pavilio
   async function waitState(test){const until=Date.now()+60000;while(Date.now()<until){const s=await state();if(test(s))return s;const choices=btn(/^Choose /);if(await choices.count())await choices.first().click();await page.waitForTimeout(150);}throw Error('State wait timed out');}
   async function shot(name){await page.screenshot({path:path.join(out,mode+'-'+name+'.png')});}
   try{
-   console.log('Check',mode);await page.route('**/civic-landmark-fixture',r=>r.fulfill({contentType:'text/html',body:'<script src="/roag/settlement/platform.js"></script>'}));
+   console.log('Check',mode);await page.route('**/civic-landmark-fixture',r=>r.fulfill({contentType:'text/html',body:'<script src="/roag/platform.js"></script>'}));
    await page.goto(url+'civic-landmark-fixture');await page.evaluate(s=>window.settlementPlatform.save(s),fixtures[mode]);await page.goto(url);await ready();
    const start=await state(),money=colony(start).money;
    for(const [label,x] of sites){await select(new RegExp('^'+label+' ·'));await page.mouse.click(...await point(x,16));await waitState(s=>lot(s,x,16)[6]!==null);}

@@ -2,7 +2,7 @@
 // fixture; the new-region journey uses only ordinary UI, paid building and time.
 const {chromium}=require('playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
-const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:8765/roag/settlement/';
+const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:8765/roag/';
 const out=path.resolve(process.argv[2]||'/var/tmp/roag-goal11/browser');fs.mkdirSync(out,{recursive:true});
 let browser,page,context;
 (async()=>{

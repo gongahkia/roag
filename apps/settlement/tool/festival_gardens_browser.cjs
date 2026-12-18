@@ -1,8 +1,8 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const {chromium}=require('playwright');
 const out=process.env.FESTIVALS_OUT||'/var/tmp/roag-round4/festivals',fixtures=JSON.parse(fs.readFileSync(path.join(out,'fixtures.json')));
-const releaseSha256=crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,'../build/site/settlement/main.dart.js'))).digest('hex');
-const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37612/roag/settlement/';
+const releaseSha256=crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,'../build/site/main.dart.js'))).digest('hex');
+const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37612/roag/';
 (async()=>{for(const mode of(process.argv.slice(2).length?process.argv.slice(2):['Survival','Creative'])){
  const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});const page=await browser.newPage({viewport:{width:1320,height:940}});page.setDefaultTimeout(20000);
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()]);});
@@ -18,7 +18,7 @@ const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37612/roag/settlement/';
  async function close(){await page.keyboard.press('Escape');await page.getByText('Festival Garden interior',{exact:true}).waitFor({state:'detached'});}
  async function shot(name){await page.screenshot({path:path.join(out,mode+'-'+name+'.png')});}
  try{
-  console.log('Check',mode);await page.route('**/festival-fixture',r=>r.fulfill({contentType:'text/html',body:'<script src="/roag/settlement/platform.js"></script>'}));
+  console.log('Check',mode);await page.route('**/festival-fixture',r=>r.fulfill({contentType:'text/html',body:'<script src="/roag/platform.js"></script>'}));
   await load(fixtures[mode].build);const start=await state();await select(/^Festival Garden ·/);await page.mouse.click(...await point(8,16));await waitState(s=>lot(s,8,16)[6]==='festivalGarden');let built=await state();const id=lot(built,8,16)[7];assert.equal(colony(built).money,colony(start).money-(mode==='Survival'?9000:0));
   await page.keyboard.press('Control+z');await waitState(s=>lot(s,8,16)[6]===null);await page.keyboard.press('Control+y');await waitState(s=>lot(s,8,16)[7]===id);built=await state();await open();let text=await page.locator('body').ariaSnapshot();assert(!text.includes('Festival light'));for(let i=1;i<=12;i++)assert(text.includes('Heraldic banner '+i));await shot('quiet-garden');await close();assert.deepEqual(await state(),built);await page.reload();await ready();assert.deepEqual(await state(),built);console.log('PASS',mode,'construction, prices, history, quiet seasonal court and exact reload');
   await load(fixtures[mode].active);const active=await raw(),a=JSON.parse(active);assert.equal(colony(a).event.state,'active');assert(colony(a).event.awarded.length>=3);await open();await page.getByText('Festival in progress · neighbours have arrived.',{exact:true}).waitFor();text=await page.locator('body').ariaSnapshot();assert(text.includes('Festival light A')&&text.includes('Festival light B'));for(const name of fixtures[mode].names)assert(text.includes(name));await shot('attended-festival');await close();assert.equal(await raw(),active);await page.reload();await ready();assert.equal(await raw(),active);

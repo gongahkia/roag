@@ -1,6 +1,6 @@
 // Actual hosted (or staged release-base) browser; old save lives only in this disposable context.
 const{chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const out=path.resolve(process.argv[2]||'/tmp/roag-goal08-public'),url=process.env.SETTLEMENT_URL||'https://gabrielongzm.com/roag/settlement/',key='roag.settlement.landscape.v1';fs.mkdirSync(out,{recursive:true});
+const out=path.resolve(process.argv[2]||'/tmp/roag-goal08-public'),url=process.env.SETTLEMENT_URL||'https://gabrielongzm.com/roag/',key='roag.settlement.landscape.v1';fs.mkdirSync(out,{recursive:true});
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});const c=await b.newContext({viewport:{width:1024,height:640},recordVideo:{dir:out,size:{width:1024,height:640}}}),legacy=fs.readFileSync(path.resolve('../../docs/world-builder/evidence/tranche-05/large-85.json'),'utf8');await c.addInitScript(({key,legacy})=>{if(!localStorage.getItem(key))localStorage.setItem(key,legacy)},{key,legacy});const p=await c.newPage(),errors=[],bad=[],checks=[];
 try{
  p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)bad.push([r.status(),r.url()])});

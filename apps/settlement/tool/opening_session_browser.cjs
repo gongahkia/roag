@@ -1,6 +1,6 @@
 // Real input in disposable contexts; no Sudo and no player's browser storage.
 const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright');
-const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37621/roag/settlement/',out=process.argv[2];
+const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37621/roag/',out=process.argv[2];
 fs.mkdirSync(out,{recursive:true});
 const key='roag.settlement.landscape.v1';
 (async()=>{

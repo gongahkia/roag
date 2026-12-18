@@ -4,7 +4,7 @@ const path = require('node:path');
 const {chromium} = require('playwright');
 const out = process.env.FRONTIER_OUT || '/tmp/roag-frontier-visual';
 const fixtures = JSON.parse(fs.readFileSync(path.join(out,'fixtures.json')));
-const url = process.env.SETTLEMENT_URL || 'http://127.0.0.1:37612/roag/settlement/';
+const url = process.env.SETTLEMENT_URL || 'http://127.0.0.1:37612/roag/';
 
 (async () => {
  for (const mode of (process.argv.slice(2).length ? process.argv.slice(2) : ['choice','Survival','Creative'])) {
@@ -23,7 +23,7 @@ const url = process.env.SETTLEMENT_URL || 'http://127.0.0.1:37612/roag/settlemen
    if(choice) await btn(/^Choose /).first().waitFor();
    else await btn(/^Region(?: ·|$)/).waitFor();
   }
-  await page.route('**/frontier-fixture',route=>route.fulfill({contentType:'text/html',body:'<script src="/roag/settlement/platform.js"></script>'}));
+  await page.route('**/frontier-fixture',route=>route.fulfill({contentType:'text/html',body:'<script src="/roag/platform.js"></script>'}));
   async function load(save,choose=false) {
    await page.goto(url+'frontier-fixture');
    await page.evaluate(s=>window.settlementPlatform.save(s),save);

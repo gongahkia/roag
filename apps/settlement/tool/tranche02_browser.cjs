@@ -21,7 +21,7 @@ function same(actual,expected){if(actual!==expected){const a=JSON.parse(actual),
   page.on('pageerror',e=>errors.push(e.message));
   page.on('response',r=>{if(r.status()>=400)failed.push([r.status(),r.url()]);});
   const start=performance.now();
-  await page.goto(process.env.SETTLEMENT_URL||'http://127.0.0.1:8767/settlement/');
+  await page.goto(process.env.SETTLEMENT_URL||'http://127.0.0.1:8767/roag/');
   await page.locator('flt-semantics-placeholder').press('Enter');
   await page.getByRole('button',{name:'2 Path',exact:true}).waitFor();
   await page.waitForLoadState('networkidle');await page.locator('#loading').waitFor({state:'detached'});

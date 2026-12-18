@@ -16,7 +16,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for workflow in build settlement; do
+          for workflow in settlement; do
             run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow "$workflow.yml" \
               --branch main --commit "$GITHUB_SHA" --limit 1 --json databaseId,event,conclusion \
               --jq '.[0] | select((.event == "push" or .event == "workflow_dispatch") and .conclusion == "success") | .databaseId')
@@ -35,9 +35,9 @@ jobs:
       - name: Check the entry points and the game
         run: |
           test -s site/index.html
-          test -s site/settlement/main.dart.js
-          test -s site/settlement/desktop.js
-          grep -Fq "<base href=\"/${GITHUB_REPOSITORY#*/}/settlement/\">" site/settlement/index.html
+          test -s site/main.dart.js
+          test -s site/desktop.js
+          grep -Fq "<base href=\"/${GITHUB_REPOSITORY#*/}/\">" site/index.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
@@ -50,7 +50,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}settlement/
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5

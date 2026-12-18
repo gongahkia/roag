@@ -1,7 +1,7 @@
 // Fresh-context production smoke; no injected state or developer commands.
 const {chromium}=require('playwright');
 const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert/strict');
-const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37541/roag/settlement/';
+const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37541/roag/';
 const output=process.argv[2]||'/tmp/roag-goal12/release-gate.json';
 let browser;
 (async()=>{

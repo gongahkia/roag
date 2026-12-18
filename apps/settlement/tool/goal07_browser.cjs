@@ -1,7 +1,7 @@
 // Real release-browser input; checkpoint observations are read only.
 const{chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const out=path.resolve(process.argv[2]||'/tmp/roag-goal07-browser');fs.mkdirSync(out,{recursive:true});
-const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:8768/settlement/',key='roag.settlement.landscape.v1';
+const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:8768/roag/',key='roag.settlement.landscape.v1';
 let browser,page;const checks=[],errors=[],timeline=[];let started;
 (async()=>{
  browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});

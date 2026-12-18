@@ -126,7 +126,7 @@ function instrument(storageKey) {
 async function serve() {
   const log = fs.openSync(path.join(outputPath, 'server.log'), 'w');
   const child = spawn('python3', ['-u','-B',path.join(__dirname,'serve.py'),
-    '--port','0','--base-path','/roag/settlement/','--build-dir',path.resolve(release)],
+    '--port','0','--base-path','/roag/','--build-dir',path.resolve(release)],
     {stdio:['ignore','pipe',log]});
   fs.closeSync(log);
   try {

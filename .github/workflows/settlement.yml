@@ -33,7 +33,7 @@ jobs:
       - run: node tool/storage_codec_test.cjs
       - run: node tool/async_save_test.cjs
       - name: Build self-contained browser release
-        run: bash tool/release.sh '/${{ github.event.repository.name }}/settlement/'
+        run: bash tool/release.sh '/${{ github.event.repository.name }}/'
       - uses: actions/upload-artifact@v7
         with:
           name: roag-settlement-web

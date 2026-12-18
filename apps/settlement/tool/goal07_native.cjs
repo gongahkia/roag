@@ -33,7 +33,7 @@ fs.mkdirSync(output,{recursive:true});
     const read=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.text);return r.result.value;};
     const wait=async expression=>{for(let i=0;i<1800;i++){if(await read(expression))return;await new Promise(r=>setTimeout(r,50));}throw Error(`Timed out: ${expression}`);};
     await send('Page.enable');await send('Runtime.enable');
-    await send('Page.navigate',{url:process.env.SETTLEMENT_URL||'http://127.0.0.1:8768/settlement/'});
+    await send('Page.navigate',{url:process.env.SETTLEMENT_URL||'http://127.0.0.1:8768/roag/'});
     await wait("document.readyState==='complete' && !!window.settlementPlatform && !document.getElementById('loading')");
     const run=args=>execFileSync(process.env.XDOTOOL_BIN||'xdotool',args,{encoding:'utf8'});
     const window=run(['search','--onlyvisible','--name','ROAG']).trim().split('\n')[0];

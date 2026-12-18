@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const { chromium } = require('playwright');
 
-const url = process.env.SETTLEMENT_URL || 'http://127.0.0.1:37541/roag/settlement/';
+const url = process.env.SETTLEMENT_URL || 'http://127.0.0.1:37541/roag/';
 const town = state => state.towns.find(entry => entry.site === state.active).colony;
 
 async function main() {

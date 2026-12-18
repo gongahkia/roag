@@ -1,7 +1,7 @@
 // Actual release UI input in disposable Chromium contexts. Checkpoint imports
 // are explicitly labelled fixtures; reads observe saved state, never drive it.
 const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
-const out=path.resolve(process.argv[2]||'/var/tmp/roag-goal10/browser'),url=process.env.SETTLEMENT_URL||'http://127.0.0.1:46619/roag/settlement/',dir=process.env.SETTLEMENT_FIXTURE_DIR||'/var/tmp/roag-goal10/fixtures',key='roag.settlement.landscape.v1';
+const out=path.resolve(process.argv[2]||'/var/tmp/roag-goal10/browser'),url=process.env.SETTLEMENT_URL||'http://127.0.0.1:46619/roag/',dir=process.env.SETTLEMENT_FIXTURE_DIR||'/var/tmp/roag-goal10/fixtures',key='roag.settlement.landscape.v1';
 fs.mkdirSync(out,{recursive:true});let browser,lastPage;
 (async()=>{
  browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});

@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const out=path.resolve(process.argv[2]||'/tmp/roag-tranche05-settings');
-const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:8768/settlement/';
+const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:8768/roag/';
 const key='roag.settlement.landscape.v1';fs.mkdirSync(out,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});

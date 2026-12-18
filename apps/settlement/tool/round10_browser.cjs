@@ -1,6 +1,6 @@
 // actual release UI in disposable authored worlds; no private browser storage.
 const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright');
-const base=process.env.SETTLEMENT_URL||'http://127.0.0.1:37644/roag/settlement/',out=process.env.ROUND10_OUT||'/var/tmp/roag-round10-content';
+const base=process.env.SETTLEMENT_URL||'http://127.0.0.1:37644/roag/',out=process.env.ROUND10_OUT||'/var/tmp/roag-round10-content';
 const fixtures=JSON.parse(fs.readFileSync(`${out}/fixtures.json`));
 (async()=>{const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});const results=[];
 try{for(const mode of ['Survival','Creative']){

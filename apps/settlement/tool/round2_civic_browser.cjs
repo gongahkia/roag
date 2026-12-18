@@ -4,7 +4,7 @@ const path=require('node:path');
 const {chromium}=require('playwright');
 const out=process.env.CIVIC_OUT||'/tmp/roag-round2-civic';
 const fixtures=JSON.parse(fs.readFileSync(path.join(out,'fixtures.json')));
-const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37612/roag/settlement/';
+const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37612/roag/';
 
 (async()=>{
  for(const mode of (process.argv.slice(2).length?process.argv.slice(2):['Survival','Creative'])) {
@@ -27,7 +27,7 @@ const url=process.env.SETTLEMENT_URL||'http://127.0.0.1:37612/roag/settlement/';
    const placeholder=page.locator('flt-semantics-placeholder');if(await placeholder.count())await placeholder.press('Enter');
    if(preserve)await btn(/^Choose /).first().waitFor();else {await choose();await btn(/^Region(?: ·|$)/).waitFor();}await page.waitForTimeout(400);
   }
-  await page.route('**/round2-fixture',r=>r.fulfill({contentType:'text/html',body:'<script src="/roag/settlement/platform.js"></script>'}));
+  await page.route('**/round2-fixture',r=>r.fulfill({contentType:'text/html',body:'<script src="/roag/platform.js"></script>'}));
   async function load(save,preserve=false) {await page.goto(url+'round2-fixture');await page.evaluate(s=>window.settlementPlatform.save(s),save);await page.goto(url);await ready(preserve);}
   async function hudTop() {const w=await world();await page.mouse.move(w.x+w.width+160,500);await page.mouse.wheel(0,-20000);await page.waitForTimeout(200);}
   async function select(name) {

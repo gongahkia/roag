@@ -1,5 +1,5 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright');
-const base=process.env.SETTLEMENT_URL||'http://127.0.0.1:37644/roag/settlement/',out=process.env.ROUND9_OUT||'/var/tmp/roag-round9';
+const base=process.env.SETTLEMENT_URL||'http://127.0.0.1:37644/roag/',out=process.env.ROUND9_OUT||'/var/tmp/roag-round9';
 (async()=>{const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});const results=[];
 try{for(const viewport of [{width:800,height:640},{width:390,height:844}]){
  const context=await browser.newContext({viewport}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
