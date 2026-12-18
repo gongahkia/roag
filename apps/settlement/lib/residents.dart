@@ -6,6 +6,7 @@ import 'rules.dart';
 import 'peoples.dart';
 import 'appearance.dart';
 import 'resident_identity.dart';
+import 'goods.dart';
 
 enum Activity {
   pending,
@@ -35,6 +36,8 @@ enum Activity {
   constructing,
   regionalDutyTravel,
   awayOnDuty,
+  fetching,
+  hauling,
 }
 
 extension ActivityDescription on Activity {
@@ -43,6 +46,8 @@ extension ActivityDescription on Activity {
     Activity.constructing => 'Working on construction',
     Activity.regionalDutyTravel => 'Leaving for a regional work assignment',
     Activity.awayOnDuty => 'On a regional work assignment',
+    Activity.fetching => 'Fetching food',
+    Activity.hauling => 'Carrying food',
     Activity.responseTravel => 'Responding along the roads',
     Activity.responding => 'At the incident, helping',
     Activity.shelterTravel => 'Walking to safety',
@@ -81,6 +86,10 @@ class Resident {
   int heritageStrength = 0;
   // Layer 1 vitals (0-100), simulated only when Colony.lifeRules >= 2.
   double energy = 100, stress = 10, health = 100;
+  // Layer 2a food (Colony.lifeRules >= 3); haulTo is a food store key.
+  double fullness = 100, lastFetch = -10000;
+  final carry = <FoodUnit>[];
+  String? haulTo;
   final String homeId;
   bool active = true;
   int palette = 0;

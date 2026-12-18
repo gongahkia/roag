@@ -49,6 +49,11 @@ extension ResidentVitals on Colony {
         stressRate += 3; // unmet work or leisure
       }
       if (happiness(r) < 40) stressRate += 3;
+      if (foodEnabled) {
+        if (r.fullness < 35) stressRate += 1.5; // hungry
+        if (familyHungry(r)) stressRate += 2;
+        stressRate += FoodRules.taxStress[taxLevel.clamp(0, 3)];
+      }
       if ([
         r.mealBenefitUntil,
         r.careBenefitUntil,
@@ -67,9 +72,15 @@ extension ResidentVitals on Colony {
         healthRate -= 1;
       }
       if (r.stress > 85) healthRate -= 2;
+      // starvation alone stops at Unwell until Layer 3 adds death and medicine.
+      if (foodEnabled && r.fullness < 15 && r.health > 30) healthRate -= 3;
       if (r.exposureUntil > clock && !r.sheltered) healthRate -= 4;
       if (r.careBenefitUntil > clock) healthRate += 5;
-      if (r.energy >= 40 && r.stress <= 60) healthRate += 1.5;
+      if (r.energy >= 40 &&
+          r.stress <= 60 &&
+          (!foodEnabled || r.fullness >= 35)) {
+        healthRate += 1.5;
+      }
       r.energy = (r.energy + energy * step).clamp(0.0, 100.0);
       r.stress = (r.stress + stressRate * step).clamp(0.0, 100.0);
       r.health = (r.health + healthRate * step).clamp(0.0, 100.0);
@@ -90,7 +101,8 @@ extension ResidentVitals on Colony {
             : r.stress > 70
             ? .85
             : 1) *
-        (r.health < 50 ? .8 : 1);
+        (r.health < 50 ? .8 : 1) *
+        foodOutputFactor(r);
   }
 
   double vitalSpeed(Resident r) => !_vitalPenalties
@@ -114,6 +126,13 @@ extension ResidentVitals on Colony {
           else if (r.stress > 70)
             'Stressed': -6,
           if (r.health < 25) 'Ill': -10 else if (r.health < 50) 'Unwell': -5,
+          if (foodEnabled && r.fullness < 15)
+            'Starving': -10
+          else if (foodEnabled && r.fullness < 35)
+            'Hungry': -4,
+          if (foodEnabled && familyHungry(r)) 'Family hungry': -4,
+          if (foodEnabled && taxLevel > 0)
+            'Household tax': FoodRules.taxMood[taxLevel.clamp(0, 3)],
         };
 
   // e.g. "Tired · Calm · Healthy"
@@ -139,6 +158,7 @@ extension ResidentVitals on Colony {
         : r.health < 80
         ? 'Fair'
         : 'Healthy',
+    if (foodEnabled) hungerState(r),
   ].join(' · ');
 
   // urgent needs pre-empt the ordinary priority list.

@@ -1,3 +1,5 @@
+import 'goods.dart';
+
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui';
@@ -871,7 +873,7 @@ class SettlementGame extends FlameGame {
           .forResident(r.homeId)
           .map((q) => q.status)
           .join('\n');
-      return '${r.name} · ${r.peopleKind.label}\n${r.peopleKind.effect}\n${Appearance.description(r.bodyId, r.palette)}\n${r.trait.label}: ${r.trait.effect}\n${activityLabel(r.activity)}\n${colony.vitalsEnabled ? 'Condition: ${colony.vitalSummary(r)}\n' : ''}Home: Cottage ${home == null ? 'removed' : 'at ${home.x + 1}, ${home.y + 1}'}. Work: ${work == null ? 'seeking work' : '${colony.kind(r.workId)!.label} at ${work.x + 1}, ${work.y + 1}'}.\nHome: ${colony.status(r.homeId)?.label ?? 'Operational'} · Work: ${r.workId == null
+      return '${r.name} · ${r.peopleKind.label}\n${r.peopleKind.effect}\n${Appearance.description(r.bodyId, r.palette)}\n${r.trait.label}: ${r.trait.effect}\n${activityLabel(r.activity)}\n${colony.vitalsEnabled ? 'Condition: ${colony.vitalSummary(r)}\n' : ''}${r.carry.isEmpty ? '' : 'Carrying: ${foodList(r.carry)}\n'}Home: Cottage ${home == null ? 'removed' : 'at ${home.x + 1}, ${home.y + 1}'}. Work: ${work == null ? 'seeking work' : '${colony.kind(r.workId)!.label} at ${work.x + 1}, ${work.y + 1}'}.\nHome: ${colony.status(r.homeId)?.label ?? 'Operational'} · Work: ${r.workId == null
           ? 'none'
           : colony.usable(r.workId)
           ? colony.status(r.workId)?.label ?? 'Operational'
@@ -946,10 +948,18 @@ class SettlementGame extends FlameGame {
         Place.inn => 'With a worker assigned, overnight guests leave at dawn and travel 10% faster for the rest of that leg.\n',
         _ => '',
       };
-      return '${place.label} · $condition\n${colony.industryDescription?.call(id) ?? ''}${colony.habitatDetails(id)}${colony.civicDetails(id)}${colony.ferryDetails(id)}${preparednessInfo(id)}$work$farm$visits$trade$regional$animals${place.coveredLeisure ? 'Covered; preferred in rain.\n' : ''}${place.workCapacity > 0 ? 'Seeking reachable work · ${colony.people.values.where((r) => r.workIssue != Reason.none).length}\n' : ''}${access == null ? 'Restore a path to the arrival lane.' : 'Residents follow their routines automatically.'}';
+      final stores =
+          colony.foodEnabled &&
+              (FoodRules.output(place) != null || place == Place.granary)
+          ? 'Food stores · ${colony.storeSummary(id)} (${colony.stored(id)}/${colony.foodCapacity(id)})${FoodRules.processor(place) ? ' · ingredients ${colony.storeSummary('in:$id')}' : ''}${place == Place.garden && colony.season == Season.winter ? ' · nothing grows in winter' : ''}\n'
+          : '';
+      return '${place.label} · $condition\n$stores${colony.industryDescription?.call(id) ?? ''}${colony.habitatDetails(id)}${colony.civicDetails(id)}${colony.ferryDetails(id)}${preparednessInfo(id)}$work$farm$visits$trade$regional$animals${place.coveredLeisure ? 'Covered; preferred in rain.\n' : ''}${place.workCapacity > 0 ? 'Seeking reachable work · ${colony.people.values.where((r) => r.workIssue != Reason.none).length}\n' : ''}${access == null ? 'Restore a path to the arrival lane.' : 'Residents follow their routines automatically.'}';
     }
     if (lot.cottage != null) {
-      return '${buildingTool(lot)!.label} · one resident\n${conditionInfo(lot.cottageId!)}\n${access == null ? 'Disconnected. Restore a path to the arrival lane.' : 'Connected. Inspect its resident for work and leisure needs.'}';
+      final pantry = colony.foodEnabled
+          ? 'Pantry · ${colony.storeSummary(colony.pantryKey(lot.cottageId!))}\n'
+          : '';
+      return '${buildingTool(lot)!.label} · one resident\n${conditionInfo(lot.cottageId!)}\n$pantry${access == null ? 'Disconnected. Restore a path to the arrival lane.' : 'Connected. Inspect its resident for work and leisure needs.'}';
     }
     if (lot.bridge != null) {
       return 'Bridge · ${session.world.activePaths.contains(c) ? 'connected' : 'disconnected'}\n${session.world.roadCell(c) ? 'Complete bank-to-bank crossing. Ordinary path pace; rain slows travel.' : 'Broken crossing. Restore every missing water cell and both land approaches before residents can cross.'}';

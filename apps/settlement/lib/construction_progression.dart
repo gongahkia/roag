@@ -24,6 +24,7 @@ abstract final class ConstructionProgression {
     Tool.watchpost,
     Tool.firehouse,
     Tool.refuge,
+    Tool.granary,
   };
   static const townStudies = {
     Discovery.civicPalace,
@@ -72,6 +73,7 @@ abstract final class ConstructionProgression {
       Tool.apiary,
       Tool.pasture,
       Tool.chickenCoop,
+      Tool.granary,
       Tool.cultivatedBed,
       Tool.trough,
       Tool.cistern,

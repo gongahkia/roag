@@ -917,6 +917,7 @@ class BuildArt {
     Place.pasture: ('yard-fence', Color(0xffbd9d70)),
     Place.chickenCoop: ('yard-gate', Color(0xffdfae78)),
     Place.loadingYard: ('yard-gravel', Color(0xff9a9690)),
+    Place.granary: ('workshop', Color(0xffd8c088)),
     Place.fountainSquare: ('fountain-square', Color(0xffa8d7d5)),
     Place.gatePlaza: ('gate-arch', Color(0xffdad1ab)),
     Place.readingRoom: ('hall', Color(0xffe2c496)),

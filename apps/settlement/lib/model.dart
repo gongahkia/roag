@@ -39,6 +39,7 @@ enum Tool {
   apiary,
   forge,
   loadingYard,
+  granary,
   chimneyCottage,
   clayCottage,
   rowHouse,
@@ -161,6 +162,7 @@ enum Tool {
     apiary => 'Apiary',
     forge => 'Forge',
     loadingYard => 'Loading Yard',
+    granary => 'Granary',
     chimneyCottage => 'Chimney Cottage',
     clayCottage => 'Clay Cottage',
     rowHouse => 'Row House',
@@ -303,6 +305,7 @@ enum Tool {
     apiary => Place.apiary,
     forge => Place.forge,
     loadingYard => Place.loadingYard,
+    granary => Place.granary,
     fountainSquare => Place.fountainSquare,
     gatePlaza => Place.gatePlaza,
     readingRoom => Place.readingRoom,
@@ -417,6 +420,7 @@ enum Tool {
     apiary => '1 beekeeper · a staffed hive boosts Farms within 2 tiles in warm seasons.',
     forge => '2 smiths · productive work generates regional Crafted Wares.',
     loadingYard => '1 handler · staffed loading yard handles freight 50% faster at Markets within 2 tiles.',
+    granary => '1 porter · stores 60 food and slows spoilage · the porter fetches full workplace shelves.',
     chimneyCottage =>
       'A chimney-roof home for one resident by a connected road.',
     clayCottage => 'A clay-roof home for one resident by a connected road.',
@@ -531,6 +535,7 @@ enum Place {
   apiary,
   forge,
   loadingYard,
+  granary,
   fountainSquare,
   gatePlaza,
   readingRoom,
@@ -631,6 +636,7 @@ enum Place {
     apiary => 'Apiary',
     forge => 'Forge',
     loadingYard => 'Loading Yard',
+    granary => 'Granary',
     fountainSquare => 'Fountain Square',
     gatePlaza => 'Gate Plaza',
     readingRoom => 'Reading Room',
@@ -701,6 +707,7 @@ enum Place {
     chickenCoop ||
     apiary ||
     loadingYard ||
+    granary ||
     weaver ||
     carpenter ||
     potteryStall ||
@@ -806,7 +813,7 @@ enum Place {
     inn || pasture || cargoWharf => 150,
     fishingWharf => 225,
     chickenCoop => 125,
-    apiary || loadingYard => 100,
+    apiary || loadingYard || granary => 100,
     forge => 325,
     lumberCamp => 200,
     ferryLanding => 100,
@@ -870,6 +877,7 @@ enum Place {
     firehouse => 'firefighter',
     chapel || waysideChapel || starShrine => 'priest',
     loadingYard || cargoWharf || mineDepot => 'cargo handler',
+    granary => 'porter',
     ferryLanding => 'ferryman',
     market => 'merchant',
     inn => 'innkeeper',
@@ -2378,6 +2386,7 @@ Placement evaluate(
         Tool.chickenCoop,
         Tool.apiary,
         Tool.loadingYard,
+        Tool.granary,
         Tool.fishingWharf,
       ].contains(tool)) {
     return no('${tool.label} needs outdoor ground.');

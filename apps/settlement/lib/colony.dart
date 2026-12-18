@@ -22,6 +22,7 @@ import 'society.dart';
 import 'habitat_art.dart';
 import 'outdoor_animals.dart';
 import 'road_travel.dart';
+import 'goods.dart';
 export 'society.dart';
 part 'visitors.dart';
 part 'incidents.dart';
@@ -37,6 +38,7 @@ part 'frontier_gates.dart';
 part 'construction_work.dart';
 part 'workforce_dispatch.dart';
 part 'vitals.dart';
+part 'food.dart';
 
 class Gathering {
   final String id, green;
@@ -579,8 +581,12 @@ class Colony extends Residents {
   int get day => (clock / Rules.day).floor() + 1;
   double get timeOfDay => clock % Rules.day;
   // 0: original abstract day. 1: 24-hour clock, night shifts, stranding guard.
-  // 2: Layer 1 vitals (energy, stress, health).
+  // 2: Layer 1 vitals (energy, stress, health). 3: Layer 2a food economy.
   int lifeRules = 0;
+  // food stores keyed by place id, 'in:<id>' processor inputs, 'home:<id>' pantries.
+  final food = <String, List<FoodUnit>>{};
+  final foodProgress = <String, double>{}, familyHunger = <String, double>{};
+  int taxLevel = 1, taxEarned = 0, foodSpoiled = 0;
   DayCycle get cycle => lifeRules >= 1 ? DayCycle.hours24 : DayCycle.legacy;
   String get phase => cycle.phaseAt(timeOfDay);
   String get timeLabel => cycle.labelAt(timeOfDay);
@@ -1286,6 +1292,7 @@ class Colony extends Residents {
       goHome(r);
       return;
     }
+    if (_foodPreempt(r)) return; // food first so the ill can still eat
     if (_vitalPreempt(r)) return;
     final gathering = event;
     if (gathering != null &&
@@ -1432,6 +1439,14 @@ class Colony extends Residents {
       return;
     }
     _countsDirty = true;
+    if (r.activity == Activity.fetching) {
+      _fetched(r);
+      return;
+    }
+    if (r.activity == Activity.hauling) {
+      _delivered(r);
+      return;
+    }
     if (r.activity == Activity.constructionTravel &&
         identical(construction.worker, r)) {
       r.activity = Activity.constructing;
@@ -1472,6 +1487,7 @@ class Colony extends Residents {
     }
     final alreadyArrived = r.arrived;
     super.reached(r);
+    if (r.activity == Activity.home) _arrivedHome(r);
     if (!alreadyArrived && r.arrived) {
       onTownNews?.call(clock, '${r.name} reached their new home.');
     }
@@ -1613,6 +1629,7 @@ class Colony extends Residents {
     bool grant = false,
     bool trade = false,
     bool visitor = false,
+    bool tax = false,
   }) {
     final fraction = amount + (grant ? grantFraction : incomeFraction);
     final whole = (fraction + 1e-9).floor();
@@ -1621,7 +1638,9 @@ class Colony extends Residents {
       grantEarned += whole;
     } else {
       incomeFraction = math.max(0, fraction - whole);
-      if (visitor) {
+      if (tax) {
+        taxEarned += whole;
+      } else if (visitor) {
         visitorEarned += whole;
       } else if (trade) {
         tradeEarned += whole;
@@ -1661,6 +1680,7 @@ class Colony extends Residents {
   void _step(double dt) {
     clock += dt;
     if (vitalsEnabled && (clock / .05).round() % 20 == 0) _vitalsTick();
+    if (foodEnabled && (clock / .05).round() % 20 == 0) _foodTick();
     _worldBoundary(dt);
     _householdBoundary();
     _specialBoundary();
@@ -1699,6 +1719,7 @@ class Colony extends Residents {
           continue;
         }
         if (r.activityAtTickStart != Activity.working) continue;
+        if (foodEnabled && _foodWork(r, job)) continue;
         final duration = job.workDuration;
         final bonus = workMultiplier(r.workId);
         final family =
@@ -1716,7 +1737,9 @@ class Colony extends Residents {
             regionalFactor *
             societyMultiplier *
             family;
-        final budget = industryBudget?.call(r.workId!, job) ?? double.infinity;
+        final budget = foodEnabled && _foodBlocked(r.workId!, job)
+            ? 0.0
+            : industryBudget?.call(r.workId!, job) ?? double.infinity;
         final productive = math.min(
           math.min(dt, duration - r.workProgress),
           family == 0
@@ -1730,13 +1753,13 @@ class Colony extends Residents {
           r.workProgress += dt;
           if (r.workProgress >= duration - 1e-9) {
             r.workProgress = 0;
-            goHome(r);
+            if (!_shiftHaul(r, job)) goHome(r);
           }
           continue;
         }
         r.earned += _earn(
           productive *
-              job.income *
+              (foodEnabled && FoodRules.output(job) != null ? 0 : job.income) *
               bonus *
               buildingCondition *
               regionalFactor *
@@ -1744,6 +1767,9 @@ class Colony extends Residents {
               family,
         );
         session.condition(r.workId!).productive += productive;
+        if (foodEnabled && productive > 0) {
+          _produceFood(r.workId!, job, productive * factor);
+        }
         if (productive > 0) {
           onProductiveWork?.call(
             r.workId!,
@@ -1778,6 +1804,7 @@ class Colony extends Residents {
           r.lastWork = clock;
           r.say(helped ? Reason.requestThanks : Reason.workDone, at: job);
           tended[r.workId!] = clock;
+          if (_shiftHaul(r, job)) continue;
           if (event != null &&
               event!.state != 'ended' &&
               event!.invited.contains(r.homeId)) {
@@ -2105,7 +2132,11 @@ class Colony extends Residents {
     'visitorBenefitUntil': r.visitorBenefitUntil,
     if (r.mealBenefitUntil >= 0) 'mealBenefitUntil': r.mealBenefitUntil,
     if (r.careBenefitUntil >= 0) 'careBenefitUntil': r.careBenefitUntil,
-    if (vitalsEnabled) 'vitals': [r.energy, r.stress, r.health],
+    if (vitalsEnabled)
+      'vitals': [r.energy, r.stress, r.health, if (foodEnabled) r.fullness],
+    if (r.carry.isNotEmpty) 'carry': [for (final u in r.carry) u.toJson()],
+    if (r.haulTo != null) 'haulTo': r.haulTo,
+    if (r.lastFetch > -10000) 'lastFetch': r.lastFetch,
     if (r.natureBenefitUntil >= 0) 'natureBenefitUntil': r.natureBenefitUntil,
     if (r.heritageBenefitUntil >= 0)
       'heritage': {
@@ -2179,6 +2210,7 @@ class Colony extends Residents {
       if (society.initialised) 'society': society.toJson(),
       if (households.enabled) 'households': households.toJson(),
       if (lifeRules > 0) 'lifeRules': lifeRules,
+      if (foodEnabled) ...foodJson(),
       if (gates.isNotEmpty)
         'gates': {
           'version': 1,
@@ -2310,6 +2342,7 @@ class Colony extends Residents {
     if (d['lifeRules'] != null) {
       colony.lifeRules = integer(d, 'lifeRules', 1, Rules.lifeRulesVersion);
     }
+    if (colony.foodEnabled) colony.restoreFood(d);
     colony.restoreFerries(d['ferries']);
     colony.restoreHabitats(d['habitats']);
     if (d['society'] != null) {
@@ -2413,13 +2446,29 @@ class Colony extends Residents {
       if (row.containsKey('vitals')) {
         final v = row['vitals'];
         if (v is! List ||
-            v.length != 3 ||
+            v.length != (colony.foodEnabled ? 4 : 3) ||
             v.any((n) => n is! num || n < 0 || n > 100)) {
           throw const FormatException('Invalid vitals.');
         }
         r.energy = (v[0] as num).toDouble();
         r.stress = (v[1] as num).toDouble();
         r.health = (v[2] as num).toDouble();
+        if (colony.foodEnabled) r.fullness = (v[3] as num).toDouble();
+      }
+      if (row.containsKey('carry')) {
+        final carry = row['carry'];
+        if (carry is! List || carry.length > FoodRules.granary) {
+          throw const FormatException('Invalid carried food.');
+        }
+        r.carry.addAll(carry.map(FoodUnit.decode));
+      }
+      if (row.containsKey('haulTo')) {
+        final to = row['haulTo'];
+        if (to is! String) throw const FormatException('Invalid haul.');
+        r.haulTo = to;
+      }
+      if (row.containsKey('lastFetch')) {
+        r.lastFetch = number(row, 'lastFetch', -10000, colony.clock);
       }
       if (row.containsKey('careBenefitUntil')) {
         r.careBenefitUntil = number(

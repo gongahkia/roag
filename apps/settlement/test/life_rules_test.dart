@@ -6,6 +6,7 @@ import 'package:roag_settlement/rules.dart';
 import 'package:roag_settlement/world_creation.dart';
 
 import 'package:roag_settlement/colony.dart';
+import 'package:roag_settlement/goods.dart';
 
 import 'colony_test.dart' show advance, paint, village;
 
@@ -129,6 +130,83 @@ void main() {
       expect(c.vitalSpeed(r), 1);
       expect(c.contributions(r).containsKey('Exhausted'), isFalse);
       expect(c.vitalSummary(r), startsWith('Exhausted'));
+    });
+  });
+
+  group('Layer 2a food', () {
+    test('older life rules keep coin-paying farms and no food', () {
+      final c = village()..lifeRules = 2;
+      advance(c, Rules.day / 2);
+      expect(c.food, isEmpty);
+      expect(c.workEarned, greaterThan(0));
+    });
+
+    test('farms fill pantries instead of paying coins; saves are exact', () {
+      final c = village()..lifeRules = 3;
+      paint(c, Tool.granary, const Cell(11, 14));
+      advance(c, Rules.day);
+      final farm = c.places(Place.garden).single.key;
+      final granary = c.places(Place.granary).single.key;
+      final total =
+          c.food.values.fold(0, (n, v) => n + v.length) +
+          c.people.values.fold(0, (n, r) => n + r.carry.length);
+      expect(total, greaterThan(0));
+      expect(c.stored(granary), greaterThan(0), reason: 'the porter hauls');
+      expect(c.foodProgress.containsKey(farm), isTrue);
+      expect(c.workEarned, greaterThan(0), reason: 'the porter is paid');
+      final people = c.people.values.where((r) => r.arrived).toList();
+      expect(people.every((r) => r.fullness > 35), isTrue);
+      expect(people.first.earned, 0, reason: 'farm work pays no coins');
+      final restored = Colony.decode(c.encode());
+      expect(restored.encode(), c.encode());
+      for (final r in people) {
+        expect(restored.people[r.homeId]!.fullness, r.fullness);
+      }
+      expect(c.vitalSummary(people.first), matches(r'· (Fed|Peckish)$'));
+    });
+
+    test('food spoils, granaries slow it and honey keeps', () {
+      final c = village()..lifeRules = 3;
+      paint(c, Tool.granary, const Cell(11, 14));
+      advance(c, 1);
+      final granary = c.places(Place.granary).single.key;
+      c.food.clear();
+      c.food['home:nowhere'] = [FoodUnit(Food.fish)];
+      final pantry = c.pantryKey(c.people.keys.first);
+      c.food[pantry] = [FoodUnit(Food.fish, 1), FoodUnit(Food.honey)];
+      final kept = FoodUnit(Food.fish, 1);
+      c.food[granary] = [kept];
+      c.food['in:$granary'] = [FoodUnit(Food.milk, 1)]; // untouched store
+      for (final r in c.people.values) {
+        r
+          ..fullness = 100
+          ..lastFetch = c.clock; // no pantry runs during the check
+      }
+      advance(c, Rules.day / 24 * 1.5); // 90 game minutes
+      expect(c.food.containsKey('home:nowhere'), isFalse);
+      expect(c.food[pantry]!.map((u) => u.kind), [Food.honey]);
+      expect(c.food[granary], contains(kept));
+      expect(kept.fresh, closeTo(.5, .02), reason: 'a third of the pace');
+      expect(c.foodSpoiled, greaterThanOrEqualTo(1));
+      expect(c.food.containsKey('in:$granary'), isFalse);
+    });
+
+    test('hunger and taxes cost mood in Survival but not in Creative', () {
+      final c = village()..lifeRules = 3;
+      advance(c, 20);
+      final r = c.people.values.firstWhere((r) => r.arrived)..fullness = 10;
+      expect(c.vitalOutput(r), lessThan(1));
+      expect(c.contributions(r)['Starving'], -10);
+      expect(c.contributions(r)['Household tax'], -1);
+      c.taxLevel = 3;
+      expect(c.contributions(r)['Household tax'], -8);
+      final taxed = c.taxEarned;
+      advance(c, 10);
+      expect(c.taxEarned, greaterThan(taxed));
+      c.session.unlimited = true;
+      expect(c.vitalOutput(r), 1);
+      expect(c.contributions(r).containsKey('Starving'), isFalse);
+      expect(c.vitalSummary(r), endsWith('Starving'));
     });
   });
 }

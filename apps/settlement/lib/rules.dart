@@ -70,7 +70,7 @@ abstract final class Rules {
   static const specialDuration = 25.0, specialCooldown = 15.0;
   static const day = 150.0;
   static const lifeRulesVersion =
-      2; // new worlds: 1 = Layer 0, 2 = Layer 1 vitals
+      3; // new worlds: 1 = Layer 0, 2 = Layer 1 vitals, 3 = Layer 2a food
   static const morningEnd = 15.0, eveningStart = 90.0, nightStart = 125.0;
   static const startingMoney = 200000;
   static const costs = {
@@ -160,6 +160,7 @@ abstract final class Rules {
     'duckPond': 8000,
     'wetlandSanctuary': 14000,
     'loadingYard': 9000,
+    'granary': 10000,
     'fountainSquare': 9000,
     'gatePlaza': 8000,
     'readingRoom': 10000,

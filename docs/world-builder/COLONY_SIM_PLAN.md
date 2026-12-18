@@ -40,7 +40,9 @@ this document records the owner's December 2026 decisions that extend it.
 |---|---|---|
 | 0 | Foundations: 24-hour clock, night shifts, road stranding guard, free-flow Creative | **Done** |
 | 1 | Needs: per-resident energy, stress and health, driven by an activity table (hunger moves to Layer 2) | **Done** |
-| 2 | Real food and goods: produced, stored and eaten; adds the hunger vital | Next · design discussion |
+| 2a | Real food: produced, carried, stored, spoiled and eaten; hunger vital; household tax | **Done** |
+| 2b | Building materials: Timber and Stone delivered to construction in Survival | Next |
+| 2c | Essentials: Firewood, Cloth and Herbs, tied to winter and Layer 3 | Planned |
 | 3 | Health and medicine: illness, injury, treatment, death at zero health | Planned |
 | 4 | Death and funerals: graveyard, processions, grief through relationships | Planned |
 | 5 | Belief and culture: faith need, religions, festivals, edicts, Town and Propaganda Offices, broadcasts | Planned |
@@ -153,12 +155,100 @@ priority list and bridges to Layer 6's scoring.
 So pressure comes from bad layouts, unemployment, disruption and incidents, not
 from ordinary days. No death yet; zero health is handled in Layers 3 and 4.
 
-## Layer 2 · Real food and goods (to discuss before coding)
+## Layer 2 · Real food and goods
 
-Open questions to settle first:
-- Which goods exist at first: food only, or food plus materials (wood, stone, cloth)?
-- Where is food stored: in households, a granary or warehouse, or both?
-- How does food move: carried by residents, or pooled town-wide once produced?
-- What does hunger do: the same states and penalties as the other vitals, and
-  eventually starvation feeding Layer 3's health?
-- How should coins and goods relate: sale price, wages, or a separate economy?
+**Owner decisions (18 December 2026)**
+- Goods are food, building materials and essentials that feed the town's story.
+  Delivered in three steps: 2a food, 2b materials, 2c essentials.
+- Storage lives both in each household (not customisable; only the outside of a
+  building matters) and in storage buildings.
+- Residents carry goods, as in Oxygen Not Included; pathfinding stays cheap.
+- Hunger uses the same kind of states and penalties as the other vitals, and
+  starvation damages health (Layer 3 turns that into real danger).
+- Food is a separate economy from coins. A household tax adds income at a mood
+  and stress cost, so taxing is a trade-off.
+- Food spoils.
+- Regional trade stays abstract (`TradeGood`) for now; it can deepen later.
+- Building interiors were removed (commit `35e734f2`).
+
+## Layer 2a · Food (done)
+
+Enabled when `Colony.lifeRules >= 3` (new worlds start there). Code: `lib/goods.dart`
+(food kinds and `FoodRules`), `lib/food.dart` (the `FoodEconomy` extension).
+Tests: `test/life_rules_test.dart`.
+
+**Food kinds.** Shelf life is in game hours; Honey keeps indefinitely.
+
+| Producer | Food | Shelf life | Fills |
+|---|---|---|---|
+| Farm (Garden) | Produce | 72 | 35 |
+| Fishing Wharf | Fish | 24 | 35 |
+| Chicken Coop | Eggs | 96 | 35 |
+| Pasture | Milk | 36 | 35 |
+| Mushroom Farm | Mushrooms | 72 | 35 |
+| Apiary | Honey | keeps | 35 |
+| Bakehouse (cooks raw food) | Bread | 48 | 50, −5 stress |
+| Community Kitchen (cooks raw food) | Meals | 24 | 50, −5 stress |
+
+**Stores.** Every unit is in exactly one store or in one resident's hands.
+- Workplace shelf: 4 units. A full shelf stops production.
+- Cook input (`in:<id>`): 4 raw units.
+- Household pantry (`home:<id>`): 6 units. Abstract family members eat from it too.
+- Granary (new building, 1 porter, Husbandry research, village trades): 60 units.
+  Food there spoils at a third of the normal pace.
+
+**Production.** 1 unit per 4 s of productive work, scaled by the usual work
+multipliers. Food work pays no coins. Farms and Apiaries produce nothing in winter.
+
+**Carrying** (up to 2 units, new activities `fetching` and `hauling`).
+- At shift end a food worker carries the shelf home, or to the nearest Granary
+  with space once the pantry is nearly full. With nowhere to go, food stays on the shelf.
+- A resident whose pantry holds fewer than 2 units fetches food, at most once
+  every 2 game hours: Granaries first, so stored food rotates, then producer shelves.
+  This sits ahead of the Layer 1 rest pre-emption, so ill people still eat.
+- Porters leave the Granary to collect shelves holding 2 or more units, then return.
+- Cooks fetch raw food when their input is empty and their shelf has room.
+- Anything that cannot be delivered goes home with the carrier.
+
+**Hunger** (`fullness`, a fourth vitals entry). It falls 3 per game hour. At home,
+residents eat when below 60 (cooked food first, otherwise the oldest); a starving
+carrier eats on the way. Family members eat 1 unit per 16 game hours each.
+
+| State | Fullness | Work output | Mood | Other |
+|---|---|---|---|---|
+| Fed | 60+ | — | — | — |
+| Peckish | 35–60 | — | — | — |
+| Hungry | 15–35 | ×0.85 | −4 | +1.5 stress, no health recovery |
+| Starving | below 15 | ×0.6 | −10 | −3 health down to 30 |
+
+Unfed family members (2 or more owed meals) add +2 stress and "Family hungry" −4.
+Starvation stops at health 30 until Layer 3 adds medicine and death; otherwise a
+hungry town that falls ill can never work its way back.
+
+**Household tax** (HUD button cycles None, Low, Normal, High; new worlds start at Low).
+
+| Level | Coins per household per day | Mood | Stress per game hour |
+|---|---|---|---|
+| None | 0 | — | — |
+| Low | 0.3 | −1 | — |
+| Normal | 0.7 | −4 | +0.75 |
+| High | 1.4 | −8 | +1.5 |
+
+Tax income is counted separately (`taxEarned`) and does not count as productive work.
+
+**Presentation.** The condition line adds Fed, Peckish, Hungry or Starving.
+Inspection shows food stores at workplaces and Granaries, the pantry on Cottages,
+and what a resident is carrying.
+
+**Creative.** Food moves and hunger is shown, but there are no penalties.
+
+**Measured baseline.** 24-day run of the 4-person test village (one Farm, one Granary):
+- Summer and autumn: everyone stays Fed; the Granary fills to 60 by day 6.
+- Winter (days 12–17): the Granary carries the town, then runs out near the end;
+  residents reach Starving.
+- Spring: the town recovers within about 2 days.
+- About 44 units spoiled, mostly while the full Granary waited for winter.
+
+**Known balance issue (Layer 1).** An unemployed resident's stress climbs to 100
+in about a week, and then health falls to 0. Revisit with Layer 3 medicine and
+Layer 6 decisions.

@@ -1,3 +1,5 @@
+import 'goods.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -2270,6 +2272,7 @@ class _LandscapePageState extends State<LandscapePage> {
                           'Market visits · ${Rules.coins(colony.tradeEarned)} coins\n'
                           'Visiting merchants · ${Rules.coins(colony.visitorEarned)} coins\n'
                           'Grants · ${Rules.coins(colony.grantEarned)} coins\n'
+                          "${colony.foodEnabled ? 'Household tax · ${Rules.coins(colony.taxEarned)} coins\n' : ''}"
                           'Frontier finds · ${Rules.coins(region.frontierCoins(region.activeId))} coins\n'
                           "${colony.civicSpent == 0 ? '' : 'Civic support · −${Rules.coins(colony.civicSpent)} coins\n'}"
                           "${colony.visitorSpent == 0 ? '' : 'Encores · −${Rules.coins(colony.visitorSpent)} coins\n'}"
@@ -2316,6 +2319,22 @@ class _LandscapePageState extends State<LandscapePage> {
                         ],
                       ),
                     ),
+                    if (colony.foodEnabled)
+                      Tooltip(
+                        message:
+                            'Household tax · ${Rules.coins(colony.taxPerDay)} coins/day\n'
+                            'Higher taxes fill the treasury but sour moods and raise stress.\n'
+                            'Click to change.',
+                        child: TextButton(
+                          onPressed: () => setState(
+                            () => colony.taxLevel = (colony.taxLevel + 1) % 4,
+                          ),
+                          child: Text(
+                            'Tax · ${FoodRules.taxLabels[colony.taxLevel]}',
+                            style: const TextStyle(fontSize: 10),
+                          ),
+                        ),
+                      ),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [

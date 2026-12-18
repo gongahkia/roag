@@ -51,7 +51,7 @@ enum Technology {
     2,
     18,
     [founding],
-    [Tool.pasture, Tool.chickenCoop, Tool.apiary, Tool.trough],
+    [Tool.pasture, Tool.chickenCoop, Tool.apiary, Tool.trough, Tool.granary],
     output: [Place.garden, Place.pasture, Place.chickenCoop, Place.apiary],
   ),
   waterworks(

@@ -109,6 +109,7 @@ abstract final class WorkAppearance {
     Place.inn: 3,
     Place.washPlace: 3,
     Place.loadingYard: 6,
+    Place.granary: 6,
     Place.cargoWharf: 6,
     Place.watchpost: 10,
     Place.citadel: 10,
