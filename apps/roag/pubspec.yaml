@@ -9,6 +9,7 @@ dependencies:
   flutter:
     sdk: flutter
   flame: 1.38.2
+  web: 1.1.2
 dev_dependencies:
   flutter_test:
     sdk: flutter

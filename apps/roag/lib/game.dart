@@ -6,6 +6,7 @@ import 'package:flame/game.dart';
 import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:flutter/services.dart' show rootBundle;
 
+import 'ambience.dart';
 import 'detail_art.dart';
 import 'daylight.dart';
 import 'details.dart';
@@ -14,6 +15,7 @@ import 'residents.dart';
 import 'scene.dart';
 import 'seasons.dart';
 import 'snow.dart';
+import 'sound.dart';
 import 'sprites.dart';
 import 'terrain.dart';
 import 'terrain_image.dart';
@@ -27,7 +29,16 @@ class RoagGame extends Game {
     this.secondsPerDay = 150,
     double startDay = .15,
     this.fixedWeather,
-  }) : day = startDay;
+    this.ambient = true,
+    Sound? sound,
+  }) : day = startDay,
+       sound = sound ?? Sound();
+
+  // audio: ambience beds follow the view; effects follow edits.
+  final Sound sound;
+  final bool ambient; // dev aid: ?audio=music|off leaves ambience out
+  double _mixAt = 0, _pathSoundAt = -9, _waveAt = 2, _sfxAt = 0;
+  int _sfxCount = 0;
 
   final Weather? fixedWeather; // dev aid: ?weather=NAME
 
@@ -167,7 +178,60 @@ class RoagGame extends Game {
   // each cell changes at most once per stroke.
   void _apply(int x, int y) {
     if (!_touched.add(terrain.index(x, y))) return;
-    _raising! ? town.raise(x, y) : town.lower(x, y);
+    final changed = _raising! ? town.raise(x, y) : town.lower(x, y);
+    if (changed) _effect(_raising! ? town.heightAt(x, y) : -1);
+  }
+
+  // a few effects a second at most, so a fast stroke doesn't clatter.
+  // [height] is the new storey count when building, -1 when removing.
+  void _effect(int height) {
+    if (clock - _sfxAt > .25) {
+      _sfxAt = clock;
+      _sfxCount = 0;
+    }
+    if (++_sfxCount > 2) return;
+    final r = .94 + .12 * math.Random().nextDouble();
+    height < 0
+        ? sound.play('remove', gain: .5, rate: r)
+        : sound.play('build', gain: .55, rate: r * (1 + .06 * (height - 1)));
+  }
+
+  void toggleMute() {
+    sound.muted = !sound.muted;
+    status.value = sound.muted ? 'Sound off' : 'Sound on';
+  }
+
+  // re-mixes the ambience a few times a second, and spaces out the waves.
+  void _mix() {
+    if (!ambient || clock < _mixAt) return;
+    _mixAt = clock + .25;
+    final half = screen / (2 * zoom * cellPixels);
+    final cx = camera.x / cellPixels, cy = camera.y / cellPixels;
+    final mix = ambientMix(
+      terrain,
+      left: (cx - half.x).floor(),
+      top: (cy - half.y).floor(),
+      right: (cx + half.x).ceil(),
+      bottom: (cy + half.y).ceil(),
+      day: day,
+      weather: fixedWeather ?? Weather(seed, day),
+      zoom: zoom,
+    );
+    for (final e in mix.entries) {
+      if (e.key != 'shore') sound.loop(e.key, e.value);
+    }
+    final shore = mix['shore'] ?? 0;
+    if (clock >= _waveAt) {
+      final rnd = math.Random();
+      if (shore > .02) {
+        sound.play(
+          'shore',
+          gain: .15 + .45 * shore,
+          rate: .85 + .2 * rnd.nextDouble(),
+        );
+      }
+      _waveAt = clock + 2.5 + 2.5 * rnd.nextDouble();
+    }
   }
 
   void _clamp() {
@@ -242,13 +306,19 @@ class RoagGame extends Game {
         _ghosts[cell] = (d, day, wear(cell));
       }
       _pathSince.removeWhere((c, _) => !next.paths.containsKey(c));
+      var newPaths = 0;
       for (final c in next.paths.keys) {
+        if (!_pathSince.containsKey(c)) newPaths++;
         _pathSince.putIfAbsent(c, () => day);
         _ghosts.remove(c);
       }
       _ghosts.removeWhere((c, _) => town.storeys.containsKey(c));
       details = next;
       _detailsRevision = town.revision;
+      if (newPaths > 0 && clock - _pathSoundAt > 1.5) {
+        _pathSoundAt = clock;
+        sound.play('path', gain: .18);
+      }
     }
 
     final growth = Growth(details, day);
@@ -323,6 +393,7 @@ class RoagGame extends Game {
     if (!timePaused) day += dt * speeds[speedIndex] / secondsPerDay;
     town.now = day;
     _refresh();
+    _mix();
     residents.update(
       timePaused ? 0 : dt * speeds[speedIndex],
       dt / fadeTime,

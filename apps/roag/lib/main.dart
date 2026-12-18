@@ -21,16 +21,17 @@ void main() {
   // 0 dawn, .8 night; days 0-5 spring, 5-10 summer, 10-15 autumn, 15-20
   // winter); ?weather=clear|cloudy|rain|snow|fog fixes the sky.
   final start = double.tryParse(Uri.base.queryParameters['time'] ?? '');
-  runApp(
-    RoagApp(
-      game: RoagGame(
-        seed: seed,
-        secondsPerDay: dayLength ?? 150,
-        startDay: start ?? .15,
-        fixedWeather: Weather.named(Uri.base.queryParameters['weather']),
-      ),
-    ),
+  // dev aid: ?audio=ambient|music|off picks what plays (music arrives in 6b).
+  final audio = Uri.base.queryParameters['audio'];
+  final game = RoagGame(
+    seed: seed,
+    secondsPerDay: dayLength ?? 150,
+    startDay: start ?? .15,
+    fixedWeather: Weather.named(Uri.base.queryParameters['weather']),
+    ambient: audio != 'music' && audio != 'off',
   );
+  if (audio == 'off') game.sound.muted = true;
+  runApp(RoagApp(game: game));
 }
 
 class RoagApp extends StatefulWidget {
@@ -85,6 +86,14 @@ class _RoagAppState extends State<RoagApp> {
   }
 
   KeyEventResult _key(FocusNode node, KeyEvent event) {
+    game.sound.start(); // browsers allow audio only after a gesture
+    if (event.logicalKey == LogicalKeyboardKey.keyM) {
+      if (event is KeyDownEvent) {
+        game.toggleMute();
+        _showStatus();
+      }
+      return KeyEventResult.handled;
+    }
     final time = _timeKeys[event.logicalKey];
     if (time != null) {
       if (event is KeyDownEvent) {
@@ -131,6 +140,7 @@ class _RoagAppState extends State<RoagApp> {
       child: Listener(
         // left builds, right removes (hold to paint); middle-drag pans.
         onPointerDown: (e) {
+          game.sound.start();
           game.hover = _v(e.localPosition);
           if (e.buttons & kMiddleMouseButton != 0) {
             _panFrom = e.localPosition;

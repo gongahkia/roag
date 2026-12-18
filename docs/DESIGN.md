@@ -135,7 +135,8 @@ Update it as work lands.
 | 4 | Residents | **Done** |
 | 5a | Day and night, lighting, moving shadows, residents at night | **Done** |
 | 5b | Seasons and weather | **Done** |
-| 6 | Generated music and ambient sound | Next |
+| 6a | Audio engine, ambient sound and effects | **Done** |
+| 6b | Generated lo-fi music | Next |
 | 7 | Polish, saves, screenshots and touch input | Planned |
 
 ## Milestone 0 · Setup (done)
@@ -410,3 +411,29 @@ and day (5b).
 - **Dev aids.** `?time=DAY` starts on any day (0–5 spring, 5–10 summer, 10–15
   autumn, 15–20 winter; the fraction is the time of day). `?weather=NAME` fixes
   the sky (clear, cloudy, rain, snow, fog).
+
+## Milestone 6a · Audio engine, ambience and effects (done)
+
+- **Engine** (`lib/sound.dart`). Web Audio through the official `web` package,
+  behind a conditional import, so tests on the VM get a silent stub. It starts
+  on the first click or key press, because browsers block audio before that.
+  The clips in `web/audio/` (CC0, Ogg; see `CREDITS.txt`) are fetched and
+  decoded then. Very first clicks can be silent while the clips load.
+- **Ambience** (`lib/ambience.dart`, pure and tested). About 400 cells in view
+  are sampled four times a second, and each loop eases to its new level
+  (about 1.5 s):
+  - waves (spaced one-shots every 2.5–5 s) by how much coast is in view;
+  - river (and lakes, softer) by water in view;
+  - birds by day near trees and meadows, quieter in rain and winter;
+  - night insects, except in winter;
+  - rain with the rain;
+  - wind always faintly, more with cloud, fog, snow and winter.
+  Zooming in brings near sounds forward a little. Each loop starts at a random
+  offset.
+- **Effects.** A soft knock when building (pitch rises with the storey), a
+  softer one when removing, a faint scrape when a new path appears (at most
+  every 1.5 s). At most two effects per quarter second during strokes.
+- **Controls.** M mutes and unmutes everything (with a toast). Dev aid:
+  `?audio=ambient|music|off` (music arrives in 6b; `off` starts muted).
+- [Unverified] Safari decoding Ogg; how the mix sounds (not heard by the
+  builder of this step).
