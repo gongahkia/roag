@@ -1,7 +1,7 @@
-name: Publish Settlement to GitHub Pages
+name: Publish ROAG to GitHub Pages
 on: workflow_dispatch
 permissions: {}
-concurrency: settlement-pages
+concurrency: roag-pages
 
 jobs:
   prepare:
@@ -16,7 +16,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for workflow in settlement; do
+          for workflow in game; do
             run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow "$workflow.yml" \
               --branch main --commit "$GITHUB_SHA" --limit 1 --json databaseId,event,conclusion \
               --jq '.[0] | select((.event == "push" or .event == "workflow_dispatch") and .conclusion == "success") | .databaseId')
@@ -28,15 +28,14 @@ jobs:
           done
       - uses: actions/download-artifact@v8
         with:
-          name: roag-settlement-web
-          run-id: ${{ steps.checks.outputs.settlement }}
+          name: roag-web
+          run-id: ${{ steps.checks.outputs.game }}
           github-token: ${{ github.token }}
           path: site
       - name: Check the entry points and the game
         run: |
           test -s site/index.html
           test -s site/main.dart.js
-          test -s site/desktop.js
           grep -Fq "<base href=\"/${GITHUB_REPOSITORY#*/}/\">" site/index.html
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -1,0 +1,27 @@
+name: roag
+description: A calm town that grows where you build.
+publish_to: none
+version: 0.1.0+1
+environment:
+  sdk: '>=3.14.0 <4.0.0'
+  flutter: '>=3.50.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flame: 1.38.2
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 6.0.0
+flutter:
+  assets:
+    - assets/sprites/
+    - assets/fonts/LICENSE-BigBlue-Terminal.txt
+    - assets/fonts/LICENSE-MEKSans.txt
+  fonts:
+    - family: BigBlue
+      fonts:
+        - asset: assets/fonts/BigBlue_TerminalPlus.ttf
+    - family: MEKSans
+      fonts:
+        - asset: assets/fonts/MEKSans-Regular.ttf

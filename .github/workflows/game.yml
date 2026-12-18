@@ -1,0 +1,39 @@
+name: ROAG browser checks
+on:
+  push:
+    branches: [main]
+    paths: ['apps/roag/**', '.github/workflows/game.yml', '.github/workflows/pages.yml', 'assets/urizen/**', 'tools/asset_catalog.py']
+  pull_request:
+    paths: ['apps/roag/**', '.github/workflows/game.yml', '.github/workflows/pages.yml', 'assets/urizen/**', 'tools/asset_catalog.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: roag-browser-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/roag
+    steps:
+      - uses: actions/checkout@v6
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.0'
+          channel: stable
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: python3 -B tool/sprites.py --check
+      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: flutter analyze
+      - run: flutter test
+      - name: Build self-contained browser release
+        run: bash tool/release.sh '/${{ github.event.repository.name }}/'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: roag-web
+          path: apps/roag/build/site/
+          if-no-files-found: error

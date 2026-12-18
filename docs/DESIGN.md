@@ -1,0 +1,157 @@
+# ROAG · Calm town builder design
+
+Living design document. It replaces the Settlement colony simulation, which stays
+in git history (last commits `8e6adff4` Layer 2a and `b66b6ea1` WIP 2b).
+Update it as work lands.
+
+## Owner decisions · 18 December 2026
+
+- **The game.** A calm, goal-free town builder in the genre of Townscaper. It is
+  original work: it does not copy Townscaper's look, names or content.
+- **Platform.** Browser first, built with Flutter and Flame, deployed to GitHub
+  Pages at `/roag/`.
+- **What stays from Settlement.** The Urizen sprite sheets, the asset catalogue and
+  name map, the fonts, the asset tools, and the serve, release and Pages tooling.
+  Everything else in Settlement is removed.
+- **Controls.**
+  - Left click places one block.
+  - Right click removes one block.
+  - Click and hold places blocks, or removes them, along the drag.
+  - The game decides what grows from the surroundings.
+- **Emergence.** The player only adds or removes blocks. Paths, gardens, trees,
+  lamps, jetties, boats and other details appear on their own from what is nearby.
+- **View.** A tilted top-down view. Each block shows its roof and its front wall.
+  Clicking a building adds a storey; right-clicking removes the top storey.
+- **Missing art.** Roofs, coastline edges, shadows and light are drawn in code
+  using the pack's palette.
+- **World.** Start on a meadow, with ocean where the terrain has it. Every seed
+  generates realistic terrain.
+- **Residents.** People drawn with Urizen's 12-pixel figures move in and wander.
+  They have no schedules, needs or money, and cannot be inspected.
+- **Time.** Day and night, seasons and weather are visual only. Visuals are the
+  priority. A full day lasts about 2–3 real minutes (default 2.5). Settings let the
+  player pause time or slow it down or speed it up.
+- **Name.** The game stays ROAG.
+- **Music.** Generated lo-fi loops first. If they do not work out, use tracks
+  from OpenGameArt.
+
+## Sprite source
+
+- `assets/urizen/urizen_onebit_tileset__v2d0.png`: CC0, 12×12 tiles on a 13-pixel
+  pitch (1-pixel margin and spacing), 206 × 50 slots.
+- No official per-tile names exist for the v2.0 sheet.
+  - The itch page and devlogs list only themes.
+  - The GitHub metadata dates from 2021 and describes older separate sheets.
+- `assets/reference/urizen-names.json` matches 1,017 tiles to those older author
+  labels by exact pixels. We extend it with our own mapping.
+- **Useful for the game:**
+  - Wall pieces with doors and windows in brick, plank and stone.
+  - About 20 single-tile house icons, plus trees, plants, flowers, fences,
+    benches, lamps, boats, wells, water blobs and ground textures.
+  - People and animals.
+- **Missing:** roofs, edge and corner sets, height variants, and coastlines.
+  Code draws these.
+
+## Pillars
+
+1. **Calm.** No goals, failure, costs, timers or pop-ups.
+2. **Every click delights.** Something visible changes immediately, then keeps
+   growing over time.
+3. **The world explains itself.** No inspection panels and almost no UI.
+4. **Deterministic.** The same seed and the same edits always produce the same town.
+
+## World
+
+- A tile grid with seeded generation:
+  - Fractal noise with domain warping for elevation and moisture.
+  - A continent mask to place ocean.
+  - Rivers carved downhill to the sea or into lakes.
+  - Rock outcrops on high ground.
+- Mostly meadow, plus forest patches, wetlands, beaches, shallows and deep water.
+- **Placement:**
+  - Buildable on meadow, forest (trees are cleared), beach and shallows (as stilts
+    or a pier).
+  - Not buildable on deep water or rock.
+- Each world is identified by its seed. You can enter a seed or roll a new one.
+
+## Growth rules (first pass)
+
+| Situation | What appears |
+|---|---|
+| A single block | A small cottage. Plank walls, a door and a window, chosen by seed. |
+| Neighbouring blocks of the same height | They merge into one building with a continuous roof. |
+| Taller stacks | Brick, then stone, more windows, and a chimney. Very tall stacks get a bell or clock tower. |
+| An empty cell enclosed on 3 or more sides | A courtyard garden: flowers, a tree or a well. |
+| Space between doors | Paths form and connect into a network. |
+| Path corners and long paths | Lamps and benches. |
+| A building next to water | A jetty, then a moored boat. |
+| Two houses close together | A washing line between them. |
+| Over time, near homes | Trees, flowers and vegetable plots spread. |
+| Removing blocks | Details that no longer fit fade out. |
+
+## Residents
+
+- Each storey adds about one person, who arrives along a path.
+- They wander, visit other doors, sit on benches, fish from jetties, and gather in
+  squares.
+- At night they go inside and the windows light up.
+
+## Time, weather and visuals
+
+- **Day and night.** Dawn, day, dusk and night lighting. Windows and lamps glow
+  after dark.
+- **Seasons.**
+  - Spring: blossom.
+  - Summer: green.
+  - Autumn: coloured leaves.
+  - Winter: snow on roofs and ground, and frozen shallows.
+- **Weather.** Clear, cloudy, rain, fog, snow, and fireflies on summer nights.
+- **Polish.** Cloud shadows, water shimmer and gentle animation everywhere.
+
+## Audio
+
+- Generated lo-fi in the browser (Web Audio): chord progressions, soft drums,
+  vinyl crackle.
+- Ambient sounds: waves near the coast, birds by day, crickets at night, and a
+  soft sound when a block is placed.
+- Separate volume controls for music and sound, plus mute.
+
+## Interface
+
+- Nearly invisible: a small corner menu with new world (seed), screenshot (PNG),
+  volume controls, and time speed (pause, ×½, ×1, ×2, ×4).
+- Camera: drag or arrow keys to pan, mouse wheel to zoom. Touch comes later.
+- The world saves automatically in the browser.
+
+## Milestones
+
+| # | Milestone | Status |
+|---|---|---|
+| 0 | Remove Settlement; set up the new app; extract the sprites it needs; deploy | **Done** |
+| 1 | Terrain generation, camera and tile rendering | Next |
+| 2 | Placing and removing blocks; buildings that shape themselves; storeys and roofs | Planned |
+| 3 | Emergent details (paths, gardens, lamps, jetties and so on) | Planned |
+| 4 | Residents | Planned |
+| 5 | Day and night, seasons, weather and lighting | Planned |
+| 6 | Generated music and ambient sound | Planned |
+| 7 | Polish, saves, screenshots and touch input | Planned |
+
+## Milestone 0 · Setup (done)
+
+- **App.** `apps/roag` is a Flutter 3.50 / Flame 1.38 web app. For now it shows a
+  placeholder meadow with mouse-drag panning and wheel zoom.
+- **Sprites.**
+  - `tool/sprites.json` names tiles by their row and column on the Urizen sheet.
+  - `tool/sprites.py` packs them into `assets/sprites/atlas.{png,json}`. `--check`
+    verifies the committed atlas; `make sprites` rebuilds it.
+  - It starts with 197 tiles taken from Settlement's names: ground, trees, plants,
+    props, animals, house icons, wall pieces, and white townsfolk figures that the
+    code can tint.
+- **Kept.**
+  - Fonts: BigBlue TerminalPlus and MEKSans.
+  - CC0 ambient and building sounds in `web/audio` (unused until milestone 6).
+  - `tool/serve.py`.
+  - A redirect from the old `/roag/settlement/` address.
+- **Commands.** `make play`, `make test`, `make sprites`.
+- **CI.** The `game.yml` workflow checks and builds the app. `pages.yml` deploys
+  that build to Pages when triggered manually.

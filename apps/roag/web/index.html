@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2f4a3a">
+  <meta name="description" content="A calm town that grows where you build.">
+  <title>ROAG</title>
+  <link rel="icon" href="data:,">
+  <style>
+    html,body{margin:0;height:100%;background:#2f4a3a;overflow:hidden}
+    #loading{position:fixed;inset:0;display:grid;place-items:center;color:#d8e6c8;font:16px/1.4 monospace;letter-spacing:.1em}
+  </style>
+</head>
+<body>
+  <div id="loading">ROAG</div>
+  <script>
+    window.addEventListener('flutter-first-frame', () => document.getElementById('loading')?.remove());
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

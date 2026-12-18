@@ -1,0 +1,22 @@
+ROAG audio
+The following OpenGameArt sources are offered under CC0 1.0.
+Samples were trimmed where needed and converted to mono Ogg Vorbis.
+
+build — rubberduck, 100 CC0 metal and wood SFX
+https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+path — themightyglider, Shovel Sound
+https://opengameart.org/content/shovel-sound
+remove — pauliuw, Stone, rock or wood moved sound
+https://opengameart.org/content/stone-rock-or-wood-moved-sound
+birds — isaiah658, Ambient Bird Sounds
+https://opengameart.org/content/ambient-bird-sounds
+shore — transitking, Water Waves
+https://opengameart.org/content/water-waves
+rain — Ylmir, Rain (loopable)
+https://opengameart.org/content/rain-loopable
+wind — Spring Spring, Birds and Wind
+https://opengameart.org/content/birds-and-wind-ambient-birds-wind-and-synth
+night — syncopika, cricket sounds
+https://opengameart.org/content/cricket-sounds
+river — TyberiusGames, Waterflow Sound
+https://opengameart.org/content/waterflow-sound
