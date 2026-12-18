@@ -413,7 +413,7 @@ class SettlementRegion {
   // 24-hour clock, night shifts and the road stranding guard for new worlds.
   void enableLifeRules() {
     for (final town in towns.values) {
-      town.colony.lifeRules = 1;
+      town.colony.lifeRules = Rules.lifeRulesVersion;
     }
   }
 

@@ -107,6 +107,16 @@ enum Reason {
     'Workplaces exist, but none can be reached. Reconnect their paths to the arrival lane.',
     true,
   ),
+  restTired(
+    'I need to rest.',
+    'Energy is very low. This resident goes home to rest before working again; regular nights at home prevent exhaustion.',
+    true,
+  ),
+  restIll(
+    'I am not well enough to work.',
+    'Health is very low. This resident rests at home; care visits, rest and calm help recovery.',
+    true,
+  ),
   offWork(
     'Off to work.',
     'Following a valid route to an assigned workplace. Travel takes time.',

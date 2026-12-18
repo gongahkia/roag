@@ -69,6 +69,8 @@ abstract final class Rules {
   static const tradeCredit = 250, marketDayBonus = 250;
   static const specialDuration = 25.0, specialCooldown = 15.0;
   static const day = 150.0;
+  static const lifeRulesVersion =
+      2; // new worlds: 1 = Layer 0, 2 = Layer 1 vitals
   static const morningEnd = 15.0, eveningStart = 90.0, nightStart = 125.0;
   static const startingMoney = 200000;
   static const costs = {

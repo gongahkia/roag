@@ -36,6 +36,7 @@ part 'ferries.dart';
 part 'frontier_gates.dart';
 part 'construction_work.dart';
 part 'workforce_dispatch.dart';
+part 'vitals.dart';
 
 class Gathering {
   final String id, green;
@@ -497,7 +498,8 @@ class Colony extends Residents {
       (r.homeId.startsWith('visit-') && visits[r.homeId]?.restedJourney == true
           ? Rules.restedTravelSpeed
           : 1) *
-      (!raining && roadTravel.worn(target) ? Rules.wornRoadSpeed : 1) /
+      (!raining && roadTravel.worn(target) ? Rules.wornRoadSpeed : 1) *
+      vitalSpeed(r) /
       edgeTravelCost(
         world,
         r.cell,
@@ -577,6 +579,7 @@ class Colony extends Residents {
   int get day => (clock / Rules.day).floor() + 1;
   double get timeOfDay => clock % Rules.day;
   // 0: original abstract day. 1: 24-hour clock, night shifts, stranding guard.
+  // 2: Layer 1 vitals (energy, stress, health).
   int lifeRules = 0;
   DayCycle get cycle => lifeRules >= 1 ? DayCycle.hours24 : DayCycle.legacy;
   String get phase => cycle.phaseAt(timeOfDay);
@@ -1283,6 +1286,7 @@ class Colony extends Residents {
       goHome(r);
       return;
     }
+    if (_vitalPreempt(r)) return;
     final gathering = event;
     if (gathering != null &&
         gathering.state != 'ended' &&
@@ -1516,6 +1520,7 @@ class Colony extends Residents {
       if (requests.mood(r.homeId, clock) > 0)
         'Kept promise': Rules.requestBenefit,
       if (r.civicBenefitUntil > clock) 'Market hospitality': Rules.civicBenefit,
+      ...vitalMood(r),
     };
   }
 
@@ -1655,6 +1660,7 @@ class Colony extends Residents {
 
   void _step(double dt) {
     clock += dt;
+    if (vitalsEnabled && (clock / .05).round() % 20 == 0) _vitalsTick();
     _worldBoundary(dt);
     _householdBoundary();
     _specialBoundary();
@@ -1696,7 +1702,9 @@ class Colony extends Residents {
         final duration = job.workDuration;
         final bonus = workMultiplier(r.workId);
         final family =
-            householdOutput(r.homeId, workplace: job) * districtOutput(r);
+            householdOutput(r.homeId, workplace: job) *
+            districtOutput(r) *
+            vitalOutput(r);
         final regionalFactor =
             (productionBonus?.call(kind(r.workId)!) ?? 1) +
             (worksiteBonus?.call(r.workId) ?? 0);
@@ -2097,6 +2105,7 @@ class Colony extends Residents {
     'visitorBenefitUntil': r.visitorBenefitUntil,
     if (r.mealBenefitUntil >= 0) 'mealBenefitUntil': r.mealBenefitUntil,
     if (r.careBenefitUntil >= 0) 'careBenefitUntil': r.careBenefitUntil,
+    if (vitalsEnabled) 'vitals': [r.energy, r.stress, r.health],
     if (r.natureBenefitUntil >= 0) 'natureBenefitUntil': r.natureBenefitUntil,
     if (r.heritageBenefitUntil >= 0)
       'heritage': {
@@ -2299,7 +2308,7 @@ class Colony extends Residents {
     }
     colony.households.restore(d['households'], world, colony.clock);
     if (d['lifeRules'] != null) {
-      colony.lifeRules = integer(d, 'lifeRules', 1, 1);
+      colony.lifeRules = integer(d, 'lifeRules', 1, Rules.lifeRulesVersion);
     }
     colony.restoreFerries(d['ferries']);
     colony.restoreHabitats(d['habitats']);
@@ -2400,6 +2409,17 @@ class Colony extends Residents {
           0,
           colony.clock + 75,
         );
+      }
+      if (row.containsKey('vitals')) {
+        final v = row['vitals'];
+        if (v is! List ||
+            v.length != 3 ||
+            v.any((n) => n is! num || n < 0 || n > 100)) {
+          throw const FormatException('Invalid vitals.');
+        }
+        r.energy = (v[0] as num).toDouble();
+        r.stress = (v[1] as num).toDouble();
+        r.health = (v[2] as num).toDouble();
       }
       if (row.containsKey('careBenefitUntil')) {
         r.careBenefitUntil = number(

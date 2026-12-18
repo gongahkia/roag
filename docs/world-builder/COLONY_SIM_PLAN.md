@@ -39,8 +39,8 @@ this document records the owner's December 2026 decisions that extend it.
 | # | Layer | Status |
 |---|---|---|
 | 0 | Foundations: 24-hour clock, night shifts, road stranding guard, free-flow Creative | **Done** |
-| 1 | Needs: per-resident hunger, energy, health and stress, driven by an activity table | Next · design discussion |
-| 2 | Real food and goods: produced, stored and eaten | Planned |
+| 1 | Needs: per-resident energy, stress and health, driven by an activity table (hunger moves to Layer 2) | **Done** |
+| 2 | Real food and goods: produced, stored and eaten; adds the hunger vital | Next · design discussion |
 | 3 | Health and medicine: illness, injury, treatment, death at zero health | Planned |
 | 4 | Death and funerals: graveyard, processions, grief through relationships | Planned |
 | 5 | Belief and culture: faith need, religions, festivals, edicts, Town and Propaganda Offices, broadcasts | Planned |
@@ -80,27 +80,85 @@ the capital's value), except the Creative change, which applies to every Creativ
 - **Balance note.** Under the 24-hour cycle the day work window shrinks from 87 s
   to about 72 s and the night grows from 25 s to 50 s. Survival is deliberately harsher.
 
-## Layer 1 · Needs (to discuss before coding)
+## Layer 1 · Needs (done)
 
-Draft for discussion; nothing here is implemented.
+Enabled when `Colony.lifeRules >= 2` (`Rules.lifeRulesVersion`; new worlds start
+there). Code: `lib/vitals.dart`. Tests: `test/life_rules_test.dart`.
 
-- **Vitals per resident (0–100):** hunger, energy, health and stress.
-  Possible later additions: faith (Layer 5) and social.
-- **Activity table.** Each `Activity` changes each vital per game hour, for example:
-  working lowers energy and hunger and raises stress; resting restores energy;
-  socialising and gatherings lower stress.
-- **Effects.**
-  - Low energy slows walking and work.
-  - High stress reduces output and can start unrest.
-  - Low health leads to illness (Layer 3).
-  - Hunger needs real food (Layer 2). Until then, an interim rule could tie
-    hunger to food work and services.
-- **Decisions.** Urgent needs pre-empt the priority list, for example eating
-  when hungry or sleeping when exhausted. This bridges to Layer 6's scoring.
-- **Presentation.** Inspection shows vitals and their recent causes; speech
-  bubbles report needs truthfully.
+**Owner decisions (18 December 2026)**
+- Hunger waits for Layer 2's real food system.
+- Players see descriptive states; the backend keeps numbers.
+- Cadence is chosen to make Survival demanding but fair.
 
-**Open questions**
-- Should hunger wait for Layer 2's real food, or start with an interim rule?
-- Should vitals show as numbers, or as descriptive states such as "Tired" and "Hungry"?
-- How fast should needs fall within one 150 s day?
+**Vitals.** Each resident has energy, stress and health on a 0–100 scale,
+starting at 100, 10 and 100. They update once per simulated second and are saved
+per resident (`vitals: [energy, stress, health]`).
+
+**Activity table.** Changes per game hour (6.25 s):
+
+| Activity | Energy | Stress |
+|---|---|---|
+| Working | −7 | +2.5 |
+| Constructing | −8 | +3 |
+| Walking anywhere | −3.5 | 0 |
+| Visiting another household | −3 | −5 |
+| Socialising | −1.5 | −7 |
+| At a gathering | −1.5 | −9 |
+| Resting | +11 | −2 |
+| At home | −0.5 | −1.5 |
+| Responding to an incident | −7 | +8 |
+| Fleeing | −5 | +10 |
+| Sheltering | 0 | +4 |
+| Waiting for a path | −1 | +3 |
+
+**Stress modifiers per game hour**
+- +4 when the home is cut off from the roads.
+- +3 when the resident has no work or no leisure available.
+- +3 when happiness is below 40.
+- −2 while any recent service benefit is active (meal, care, nature, civic, guests, gathering).
+
+**Health per game hour**
+- −3 when exhausted (energy below 10), or −1 when tired (below 25).
+- −2 when stress is above 85.
+- −4 when exposed to an incident without shelter.
+- +5 during a care visit benefit.
+- +1.5 recovery while energy is at least 40 and stress at most 60.
+
+**States shown to players.** Inspecting a resident shows `Condition: Energy · Stress · Health`:
+- Energy: Rested, Steady, Tired below 25, Exhausted below 10.
+- Stress: Calm, Tense above 40, Stressed above 70, Overwhelmed above 90.
+- Health: Healthy, Fair below 80, Unwell below 50, Ill below 25.
+
+**Survival effects.** Creative shows the states but applies none of these.
+
+| State | Work output | Walking speed | Mood |
+|---|---|---|---|
+| Tired | ×0.85 | ×0.85 | −4 |
+| Exhausted | ×0.6 | ×0.7 | −10 |
+| Stressed | ×0.85 | — | −6 |
+| Overwhelmed | ×0.7 | — | −12 |
+| Unwell | ×0.8 | ×0.85 | −5 |
+| Ill | Cannot work | ×0.85 | −10 |
+
+**Decisions.** Exhausted or ill residents go home and rest, re-checking every game
+hour, and say why ("I need to rest", "I am not well enough to work"). Overwhelmed
+residents look for company before work. This sits ahead of the ordinary
+priority list and bridges to Layer 6's scoring.
+
+**Measured baseline.** In a six-day run of a 4-person village with one Garden:
+- Energy never fell below about 31; nights at home restore it.
+- Health stayed at 100.
+- Stress rose to about 62 by day 5, driven by unemployment (2 job places for 4 people).
+
+So pressure comes from bad layouts, unemployment, disruption and incidents, not
+from ordinary days. No death yet; zero health is handled in Layers 3 and 4.
+
+## Layer 2 · Real food and goods (to discuss before coding)
+
+Open questions to settle first:
+- Which goods exist at first: food only, or food plus materials (wood, stone, cloth)?
+- Where is food stored: in households, a granary or warehouse, or both?
+- How does food move: carried by residents, or pooled town-wide once produced?
+- What does hunger do: the same states and penalties as the other vitals, and
+  eventually starvation feeding Layer 3's health?
+- How should coins and goods relate: sale price, wages, or a separate economy?

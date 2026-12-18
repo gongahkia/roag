@@ -79,6 +79,8 @@ class Resident {
       heritageBenefitUntil = -1;
   double mealBenefitUntil = -1, careBenefitUntil = -1;
   int heritageStrength = 0;
+  // Layer 1 vitals (0-100), simulated only when Colony.lifeRules >= 2.
+  double energy = 100, stress = 10, health = 100;
   final String homeId;
   bool active = true;
   int palette = 0;

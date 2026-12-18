@@ -5,6 +5,8 @@ import 'package:roag_settlement/residents.dart';
 import 'package:roag_settlement/rules.dart';
 import 'package:roag_settlement/world_creation.dart';
 
+import 'package:roag_settlement/colony.dart';
+
 import 'colony_test.dart' show advance, paint, village;
 
 void main() {
@@ -29,10 +31,10 @@ void main() {
     ).createRegion(lifeRules: life);
     expect(create(false).capital.colony.lifeRules, 0);
     final region = create(true);
-    expect(region.capital.colony.lifeRules, 1);
+    expect(region.capital.colony.lifeRules, Rules.lifeRulesVersion);
     expect(region.capital.colony.timeLabel, '06:00 · Morning');
     final restored = SettlementRegion.decode(region.encode());
-    expect(restored.capital.colony.lifeRules, 1);
+    expect(restored.capital.colony.lifeRules, Rules.lifeRulesVersion);
   });
 
   test('night-shift workplaces are staffed only at night, others by day', () {
@@ -81,5 +83,52 @@ void main() {
     // an unused dead end can still be removed.
     paint(c, Tool.path, const Cell(12, 16), const Cell(12, 18));
     expect(c.session.preview(Tool.remove, const Cell(12, 18)).valid, isTrue);
+  });
+
+  group('Layer 1 vitals', () {
+    test('legacy worlds never simulate vitals', () {
+      final c = village()..lifeRules = 1;
+      advance(c, Rules.day);
+      expect(c.people.values.every((r) => r.energy == 100), isTrue);
+    });
+
+    test('activities change vitals, which survive a save exactly', () {
+      final c = village()..lifeRules = 2;
+      advance(c, Rules.day / 2); // 18:00, before the night's rest
+      final people = c.people.values.where((r) => r.arrived).toList();
+      expect(people.any((r) => r.energy < 100), isTrue);
+      final restored = Colony.decode(c.encode());
+      for (final r in people) {
+        final s = restored.people[r.homeId]!;
+        expect([s.energy, s.stress, s.health], [r.energy, r.stress, r.health]);
+      }
+      expect(c.vitalSummary(people.first), matches(r'^\w+ · \w+ · \w+$'));
+    });
+
+    test('in Survival an exhausted resident rests and earns nothing', () {
+      final c = village()..lifeRules = 2;
+      advance(c, 20);
+      final r = c.people.values.firstWhere((r) => r.arrived);
+      r.energy = 5;
+      expect(c.vitalOutput(r), lessThan(1));
+      expect(c.contributions(r)['Exhausted'], -10);
+      final earned = r.earned;
+      advance(c, 12);
+      expect(r.activity, isNot(Activity.working));
+      expect(r.earned, earned);
+      advance(c, 40);
+      expect(r.energy, greaterThan(5));
+    });
+
+    test('Creative shows states but never penalises', () {
+      final c = village()..lifeRules = 2;
+      c.session.unlimited = true;
+      advance(c, 20);
+      final r = c.people.values.firstWhere((r) => r.arrived)..energy = 5;
+      expect(c.vitalOutput(r), 1);
+      expect(c.vitalSpeed(r), 1);
+      expect(c.contributions(r).containsKey('Exhausted'), isFalse);
+      expect(c.vitalSummary(r), startsWith('Exhausted'));
+    });
   });
 }

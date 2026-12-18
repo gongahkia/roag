@@ -224,6 +224,16 @@ List<String> ambientLines(Reason reason) => switch (reason) {
     'There’s a stretch missing between town and the jobs.',
     'I wish the work sites joined up to our lanes.',
   ],
+  Reason.restTired => const [
+    'I need to rest.',
+    'Too tired to keep going.',
+    'Home for some sleep.',
+  ],
+  Reason.restIll => const [
+    'I am not well enough to work.',
+    'I should lie down.',
+    'Feeling poorly today.',
+  ],
   Reason.offWork => const [
     'A little tune helps the walk along.',
     'My boots know the way.',
