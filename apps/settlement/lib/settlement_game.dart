@@ -353,7 +353,7 @@ class SettlementGame extends FlameGame {
       }
     }
     final free = session.stroke?.free ?? session.unlimited;
-    final cost = free || movingFrom != null ? 0 : preview!.cost;
+    final cost = free || movingFrom != null ? 0 : session.charge(preview!.cost);
     if (preview!.valid && cost > budget) {
       preview = Placement(
         session.view,

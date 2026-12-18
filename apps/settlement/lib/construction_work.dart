@@ -90,7 +90,7 @@ class ConstructionBoard {
     if (issue != null) return issue;
     final plan = session.evaluateIntent(order.intent, world);
     if (!plan.valid) return plan.message;
-    if (!session.unlimited && plan.cost > order.intent.price) {
+    if (!session.unlimited && session.charge(plan.cost) > order.intent.price) {
       return 'The cost changed. Cancel this plan and place it again.';
     }
     return 'Waiting for an available worker.';
@@ -370,7 +370,8 @@ class ConstructionBoard {
       }
       final plan = session.evaluateIntent(job.intent, world);
       if (!plan.valid ||
-          (!session.unlimited && plan.cost > job.intent.price) ||
+          (!session.unlimited &&
+              session.charge(plan.cost) > job.intent.price) ||
           siteIssue(world, job.intent) != null ||
           (job.intent.move &&
               !job.collected &&
@@ -463,7 +464,7 @@ class ConstructionBoard {
     final plan = session.evaluateIntent(job.intent, world);
     if (!_expected(job) ||
         !plan.valid ||
-        (!session.unlimited && plan.cost > job.intent.price) ||
+        (!session.unlimited && session.charge(plan.cost) > job.intent.price) ||
         siteIssue(world, job.intent) != null ||
         !session.completeIntent(job.intent, plan)) {
       _release();

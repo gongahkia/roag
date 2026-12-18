@@ -1,4 +1,5 @@
 import 'model.dart';
+import 'rules.dart';
 
 // Layer 2a goods. Food is carried between stores by residents, never pooled.
 enum Food { produce, fish, eggs, milk, mushrooms, honey, bread, meal }
@@ -84,4 +85,58 @@ String foodList(Iterable<FoodUnit> units) {
     for (final f in Food.values)
       if (counts[f] != null) '${counts[f]} ${f.label}',
   ].join(', ');
+}
+
+// Layer 2b building materials; they never spoil.
+enum BuildMaterial { timber, stone }
+
+extension MaterialInfo on BuildMaterial {
+  String get label => this == BuildMaterial.timber ? 'Timber' : 'Stone';
+}
+
+abstract final class MaterialRules {
+  static const shelf = 4, storehouse = 60, carry = 2;
+  static const unitSeconds = 4.0;
+  static const starter = {BuildMaterial.timber: 20, BuildMaterial.stone: 8};
+  // market imports for towns without woods or rock.
+  static const importPrice = {
+    BuildMaterial.timber: 1500,
+    BuildMaterial.stone: 2500,
+  };
+  static const importEvery = 6.25; // one unit per market per game hour
+
+  static BuildMaterial? output(Place? place) => switch (place) {
+    Place.lumberCamp => BuildMaterial.timber,
+    Place.quarry || Place.mineralWorks => BuildMaterial.stone,
+    _ => null,
+  };
+
+  // (timber, stone) for one construction intent; bridges pass their water tiles.
+  static (int, int) cost(Tool tool, {int tiles = 1}) {
+    switch (tool) {
+      case Tool.repair:
+        return (1, 0);
+      case Tool.bridge:
+        return (0, 2 * tiles);
+      case Tool.stoneRoad:
+        return (0, 1);
+      case Tool.mountainCut || Tool.retainedPass:
+        return (0, 3);
+      case Tool.clear || Tool.remove || Tool.plant:
+        return (0, 0);
+      default:
+        if (tool.isRoad) return (0, 0);
+        final coins = Rules.cost(tool.name);
+        if (coins == 0) return (0, 0);
+        if (coins <= 10000) return (2, 0);
+        if (coins <= 16000) return (4, 1);
+        if (coins <= 20000) return (4, 4);
+        return (2, 8);
+    }
+  }
+
+  static String label((int, int) cost) => [
+    if (cost.$1 > 0) '${cost.$1} Timber',
+    if (cost.$2 > 0) '${cost.$2} Stone',
+  ].join(' + ');
 }

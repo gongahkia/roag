@@ -111,6 +111,8 @@ abstract final class ConstructionCatalogue {
       Tool.toolStall,
       Tool.loadingYard,
       Tool.granary,
+      Tool.storehouse,
+      Tool.quarry,
     ],
     'Waterfront': [Tool.fishingWharf, Tool.cargoWharf, Tool.ferryLanding],
     'Textiles and household life': [Tool.tailor, Tool.wardrobe],

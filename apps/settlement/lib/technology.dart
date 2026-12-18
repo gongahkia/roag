@@ -26,6 +26,7 @@ enum Technology {
       Tool.courtyardHouse,
       Tool.wellCourt,
       Tool.kennel,
+      Tool.quarry,
     ],
   ),
   commons(
@@ -51,7 +52,14 @@ enum Technology {
     2,
     18,
     [founding],
-    [Tool.pasture, Tool.chickenCoop, Tool.apiary, Tool.trough, Tool.granary],
+    [
+      Tool.pasture,
+      Tool.chickenCoop,
+      Tool.apiary,
+      Tool.trough,
+      Tool.granary,
+      Tool.storehouse,
+    ],
     output: [Place.garden, Place.pasture, Place.chickenCoop, Place.apiary],
   ),
   waterworks(

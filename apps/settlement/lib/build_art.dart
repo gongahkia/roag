@@ -918,6 +918,8 @@ class BuildArt {
     Place.chickenCoop: ('yard-gate', Color(0xffdfae78)),
     Place.loadingYard: ('yard-gravel', Color(0xff9a9690)),
     Place.granary: ('workshop', Color(0xffd8c088)),
+    Place.quarry: ('workshop', Color(0xffa8a49c)),
+    Place.storehouse: ('workshop', Color(0xffb08a60)),
     Place.fountainSquare: ('fountain-square', Color(0xffa8d7d5)),
     Place.gatePlaza: ('gate-arch', Color(0xffdad1ab)),
     Place.readingRoom: ('hall', Color(0xffe2c496)),

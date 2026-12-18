@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart' hide Text, Tooltip;
 import 'coin_text.dart' show Text, Tooltip;
 
 import 'build_thumbnail.dart';
+import 'goods.dart';
 import 'model.dart';
 import 'rules.dart';
 
@@ -99,6 +100,7 @@ class RadialBuildMenu extends StatelessWidget {
   final Map<String, Sprite> art;
   final int? page, highlighted;
   final bool free;
+  final double costScale;
   final double tileSize;
   final ValueChanged<int?> onHover;
   final ValueChanged<int> onSelect, onPage;
@@ -111,6 +113,7 @@ class RadialBuildMenu extends StatelessWidget {
     required this.page,
     required this.highlighted,
     required this.free,
+    this.costScale = 1,
     required this.tileSize,
     required this.onHover,
     required this.onSelect,
@@ -219,7 +222,8 @@ class RadialBuildMenu extends StatelessWidget {
         ? 'Free'
         : tool == Tool.repair
         ? '1–5 coins'
-        : '${Rules.coins(Rules.cost(tool.name))} coins';
+        : '${Rules.coins((Rules.cost(tool.name) * costScale).round())} coins'
+              '${costScale < 1 && MaterialRules.label(MaterialRules.cost(tool)).isNotEmpty ? ' + ${MaterialRules.label(MaterialRules.cost(tool))}' : ''}';
     final active = index == highlighted;
     return MouseRegion(
       onEnter: (_) => onHover(index),

@@ -232,7 +232,7 @@ extension _StreetControls on _LandscapePageState {
       leading: BuildThumbnail(brush, game.art, size: 24),
       title: count > 0
           ? '${brush.label} × $count · $charge'
-          : '${brush.label} · ${toolCost(brush, session.unlimited)}',
+          : '${brush.label} · ${toolCost(brush, session.unlimited, scale: session.costScale)}',
       detail: detail,
       warning: warning != null,
       actions: [

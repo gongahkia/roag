@@ -40,6 +40,8 @@ enum Tool {
   forge,
   loadingYard,
   granary,
+  quarry,
+  storehouse,
   chimneyCottage,
   clayCottage,
   rowHouse,
@@ -163,6 +165,8 @@ enum Tool {
     forge => 'Forge',
     loadingYard => 'Loading Yard',
     granary => 'Granary',
+    quarry => 'Quarry',
+    storehouse => 'Storehouse',
     chimneyCottage => 'Chimney Cottage',
     clayCottage => 'Clay Cottage',
     rowHouse => 'Row House',
@@ -306,6 +310,8 @@ enum Tool {
     forge => Place.forge,
     loadingYard => Place.loadingYard,
     granary => Place.granary,
+    quarry => Place.quarry,
+    storehouse => Place.storehouse,
     fountainSquare => Place.fountainSquare,
     gatePlaza => Place.gatePlaza,
     readingRoom => Place.readingRoom,
@@ -421,6 +427,8 @@ enum Tool {
     forge => '2 smiths · productive work generates regional Crafted Wares.',
     loadingYard => '1 handler · staffed loading yard handles freight 50% faster at Markets within 2 tiles.',
     granary => '1 porter · stores 60 food and slows spoilage · the porter fetches full workplace shelves.',
+    quarry => '1 quarrier beside surface rock · cuts Stone for construction.',
+    storehouse => '1 porter · stores 60 Timber and Stone · the porter collects shelves and salvage and supplies building sites.',
     chimneyCottage =>
       'A chimney-roof home for one resident by a connected road.',
     clayCottage => 'A clay-roof home for one resident by a connected road.',
@@ -536,6 +544,8 @@ enum Place {
   forge,
   loadingYard,
   granary,
+  quarry,
+  storehouse,
   fountainSquare,
   gatePlaza,
   readingRoom,
@@ -637,6 +647,8 @@ enum Place {
     forge => 'Forge',
     loadingYard => 'Loading Yard',
     granary => 'Granary',
+    quarry => 'Quarry',
+    storehouse => 'Storehouse',
     fountainSquare => 'Fountain Square',
     gatePlaza => 'Gate Plaza',
     readingRoom => 'Reading Room',
@@ -708,6 +720,8 @@ enum Place {
     apiary ||
     loadingYard ||
     granary ||
+    quarry ||
+    storehouse ||
     weaver ||
     carpenter ||
     potteryStall ||
@@ -813,7 +827,8 @@ enum Place {
     inn || pasture || cargoWharf => 150,
     fishingWharf => 225,
     chickenCoop => 125,
-    apiary || loadingYard || granary => 100,
+    apiary || loadingYard || granary || storehouse => 100,
+    quarry => 150,
     forge => 325,
     lumberCamp => 200,
     ferryLanding => 100,
@@ -877,7 +892,8 @@ enum Place {
     firehouse => 'firefighter',
     chapel || waysideChapel || starShrine => 'priest',
     loadingYard || cargoWharf || mineDepot => 'cargo handler',
-    granary => 'porter',
+    granary || storehouse => 'porter',
+    quarry => 'quarrier',
     ferryLanding => 'ferryman',
     market => 'merchant',
     inn => 'innkeeper',
@@ -2241,6 +2257,12 @@ Placement evaluate(
       Rules.cost(tool.name),
     );
   }
+  if (tool == Tool.quarry &&
+      !c.neighbours.any(
+        (n) => world.contains(n) && world.at(n).terrain == Terrain.rock,
+      )) {
+    return no('Build the Quarry next to surface rock and a connected road.');
+  }
   if (tool == Tool.surveyCamp &&
       !c.neighbours.any(
         (n) => world.contains(n) && world.at(n).terrain == Terrain.rock,
@@ -2387,6 +2409,8 @@ Placement evaluate(
         Tool.apiary,
         Tool.loadingYard,
         Tool.granary,
+        Tool.quarry,
+        Tool.storehouse,
         Tool.fishingWharf,
       ].contains(tool)) {
     return no('${tool.label} needs outdoor ground.');
@@ -2568,6 +2592,9 @@ class LandscapeSession {
   // a reason when the edit would strand people; refuses player road removal.
   String? Function(Landscape before, Landscape after)? stranding;
   double Function()? clock;
+  // Layer 2b: coins cover half the price; delivered materials cover the rest.
+  double costScale = 1;
+  int charge(int full) => (full * costScale).round();
   BrushStroke? stroke;
   BuildingCondition condition(String id) =>
       conditions.putIfAbsent(id, () => BuildingCondition());
@@ -2622,7 +2649,7 @@ class LandscapeSession {
       beginStroke(Tool.repair, plan.cell);
       return finishStroke();
     }
-    final price = unlimited ? 0 : plan.cost;
+    final price = unlimited ? 0 : charge(plan.cost);
     if (price > money) return false;
     return _commit(plan.after!, price);
   }
@@ -2945,6 +2972,7 @@ class LandscapeSession {
       tool,
       budget: money,
       free: unlimited,
+      costScale: costScale,
       conditions: conditions,
       unsafe: unsafeBuilding,
       available: available,
@@ -3110,6 +3138,8 @@ class BrushStroke {
   Placement? firstInvalid;
   final int budget;
   final bool free;
+  final double costScale;
+  int _charge(int full) => (full * costScale).round();
   final Map<String, BuildingCondition>? conditions;
   final bool Function(String)? unsafe;
   final bool Function(Tool)? available;
@@ -3122,6 +3152,7 @@ class BrushStroke {
     this.tool, {
     this.budget = Rules.startingMoney,
     this.free = false,
+    this.costScale = 1,
     this.conditions,
     this.unsafe,
     this.available,
@@ -3142,19 +3173,19 @@ class BrushStroke {
       staged = before;
       price = 0;
       firstInvalid = null;
-      if (!plan.valid || (!free && plan.cost > budget)) {
+      if (!plan.valid || (!free && _charge(plan.cost) > budget)) {
         firstInvalid = plan.valid
             ? Placement(
                 before,
                 null,
                 target,
-                'This crossing needs ${Rules.coins(plan.cost)} coins.',
+                'This crossing needs ${Rules.coins(_charge(plan.cost))} coins.',
               )
             : plan;
         return;
       }
       staged = plan.after!;
-      price = free ? 0 : plan.cost;
+      price = free ? 0 : _charge(plan.cost);
       intents.add(ConstructionIntent(tool, target, price, from: bridgeStart));
       changed.addAll(
         before.cells.where((c) => !identical(before.at(c), staged.at(c))),
@@ -3211,7 +3242,7 @@ class BrushStroke {
           continue;
         }
       }
-      final cost = free ? 0 : plan.cost + (clearing?.cost ?? 0);
+      final cost = free ? 0 : _charge(plan.cost + (clearing?.cost ?? 0));
       if (plan.valid && price + cost > budget) {
         firstInvalid ??= Placement(
           staged,
@@ -3258,7 +3289,7 @@ class BrushStroke {
       final end = _bridgeBank(cell, horizontal, 1);
       if (start == null || end == null) continue;
       final plan = evaluateBridge(staged, start, end);
-      final cost = free ? 0 : plan.cost;
+      final cost = free ? 0 : _charge(plan.cost);
       if (!plan.valid) {
         firstInvalid ??= plan;
       } else if (price + cost > budget) {

@@ -161,6 +161,8 @@ abstract final class Rules {
     'wetlandSanctuary': 14000,
     'loadingYard': 9000,
     'granary': 10000,
+    'quarry': 10000,
+    'storehouse': 10000,
     'fountainSquare': 9000,
     'gatePlaza': 8000,
     'readingRoom': 10000,

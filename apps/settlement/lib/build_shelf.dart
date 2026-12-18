@@ -1,3 +1,5 @@
+import 'goods.dart';
+
 import 'package:flame/components.dart' show Sprite;
 import 'package:material_ui/material_ui.dart' hide Text;
 
@@ -16,13 +18,18 @@ const _rim = Color(0xff647659);
 String shortCoins(int milli) =>
     Rules.coins(milli).replaceFirst(RegExp(r'\.0$'), '');
 
-String toolCost(Tool tool, bool free) {
+String toolCost(Tool tool, bool free, {double scale = 1}) {
   if (free) return 'Free';
-  if (tool == Tool.repair) return '1–5 coins';
-  final cost = Rules.cost(tool.name);
-  if (cost == 0) return 'Free';
-  if (tool == Tool.bridge) return '${shortCoins(cost)} per water tile';
-  return '${shortCoins(cost)} ${cost == 1000 ? 'coin' : 'coins'}';
+  // under Layer 2b, coins cover half and materials the rest.
+  final stuff = scale < 1 ? MaterialRules.label(MaterialRules.cost(tool)) : '';
+  final extra = stuff.isEmpty ? '' : ' + $stuff';
+  if (tool == Tool.repair) return '1–5 coins$extra';
+  final cost = (Rules.cost(tool.name) * scale).round();
+  if (cost == 0) return stuff.isEmpty ? 'Free' : stuff;
+  if (tool == Tool.bridge) {
+    return '${shortCoins(cost)} + ${scale < 1 ? '2 Stone ' : ''}per water tile';
+  }
+  return '${shortCoins(cost)} ${cost == 1000 ? 'coin' : 'coins'}$extra';
 }
 
 class ShelfPanel extends StatelessWidget {
@@ -170,7 +177,7 @@ class BuildShelf extends StatelessWidget {
               ? 'Learn $name in the tech tree'
               : tool == Tool.remove
               ? 'Remove buildings and roads (R)'
-              : '$name · ${toolCost(tool, region.freeBuild)}',
+              : '$name · ${toolCost(tool, region.freeBuild, scale: region.active.colony.session.costScale)}',
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -415,7 +422,16 @@ class _BuildCatalogueDialogState extends State<BuildCatalogueDialog> {
                                     const SizedBox(width: 10),
                                     Expanded(child: Text(tool.label)),
                                     Text(
-                                      toolCost(tool, widget.region.freeBuild),
+                                      toolCost(
+                                        tool,
+                                        widget.region.freeBuild,
+                                        scale: widget
+                                            .region
+                                            .active
+                                            .colony
+                                            .session
+                                            .costScale,
+                                      ),
                                       style: const TextStyle(
                                         color: Color(0xffd4e1bd),
                                         fontSize: 12,

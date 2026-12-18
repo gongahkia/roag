@@ -112,10 +112,10 @@ class OpeningGuide {
       ],
     ]);
     OpeningGuide build(Tool tool, String title, String message) {
-      if (c.session.money < Rules.cost(tool.name)) {
+      if (c.session.money < c.session.charge(Rules.cost(tool.name))) {
         return guide(
           'Recover your building budget',
-          'A ${tool.label} costs ${Rules.coins(Rules.cost(tool.name))} coins. Let the grant and paid work refill the treasury.',
+          'A ${tool.label} costs ${Rules.coins(c.session.charge(Rules.cost(tool.name)))} coins. Let the grant and paid work refill the treasury.',
           const GuideChoice.action('resume'),
         );
       }

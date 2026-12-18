@@ -2702,6 +2702,7 @@ class _LandscapePageState extends State<LandscapePage> {
                                   page: radialPage,
                                   highlighted: radialHighlight,
                                   free: session.unlimited,
+                                  costScale: session.costScale,
                                   tileSize:
                                       SettlementGame.tile *
                                       game.camera.viewfinder.zoom,

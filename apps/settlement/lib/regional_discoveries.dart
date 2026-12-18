@@ -4,6 +4,11 @@ extension SeasonalDiscoveries on SettlementRegion {
   bool toolAvailable(Tool tool) {
     // Creative builds everything from the start; no tech tree is required.
     if (freeBuild) return true;
+    // Layer 2b: materials are needed from the first build.
+    if (capital.colony.lifeRules >= 4 &&
+        const [Tool.lumberCamp, Tool.storehouse, Tool.quarry].contains(tool)) {
+      return true;
+    }
     if (researchOnlyConstruction) {
       final node = constructionResearch(tool);
       return node != null && hasTechnology(node);
