@@ -9,7 +9,12 @@ class Town {
   static const maxStoreys = 6;
   static const stiltLift = 5.0; // buildings in shallows stand on posts
   final storeys = <int, int>{}; // cell index -> 1..maxStoreys, insertion order
+  final builtAt = <int, double>{}; // cell index -> game day it was first built
+  double now = 0; // current game day, set by the game each frame
   int revision = 0;
+
+  /// game days since a cell was built (0 for open cells).
+  double age(int i) => builtAt.containsKey(i) ? now - builtAt[i]! : 0;
 
   int heightAt(int x, int y) =>
       terrain.inside(x, y) ? storeys[terrain.index(x, y)] ?? 0 : 0;
@@ -36,6 +41,7 @@ class Town {
     final i = terrain.index(x, y), h = storeys[i] ?? 0;
     if (h >= maxStoreys) return false;
     storeys[i] = h + 1;
+    if (h == 0) builtAt[i] = now;
     revision++;
     return true;
   }
@@ -47,6 +53,7 @@ class Town {
     if (h == 0) return false;
     if (h == 1) {
       storeys.remove(i);
+      builtAt.remove(i);
     } else {
       storeys[i] = h - 1;
     }

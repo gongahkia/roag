@@ -123,19 +123,22 @@ class TownLayout {
 
 /// records paths, shadows, props, buildings and details, back to front, into
 /// one picture. Details in [hidden] are left out (they are being animated).
+/// [items] defaults to the layout's details; [alpha] fades some paths.
 Picture recordScene(
   Town town,
   SpriteAtlas atlas,
-  Details details, [
+  Details details, {
+  Iterable<Detail>? items,
   Set<int> hidden = const {},
-]) {
+  Map<int, double> alpha = const {},
+}) {
   final t = town.terrain, layout = details.layout;
   final recorder = PictureRecorder();
   final canvas = Canvas(recorder);
   final fill = Paint();
   final sprite = Paint()..filterQuality = FilterQuality.none;
-  final shown = details.items.where((d) => !hidden.contains(d.key));
-  drawGround(canvas, atlas, shown.where((d) => groundLayer(d.kind)));
+  final shown = (items ?? details.items).where((d) => !hidden.contains(d.key));
+  drawGround(canvas, atlas, shown.where((d) => groundLayer(d.kind)), alpha);
   final rowItems = List.generate(t.height, (_) => <Detail>[]);
   for (final d in shown) {
     if (!groundLayer(d.kind)) rowItems[d.y].add(d);

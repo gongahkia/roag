@@ -22,13 +22,19 @@ final _sprite = Paint()..filterQuality = FilterQuality.none;
 final _fill = Paint();
 
 /// ground-layer details in passes, so path edges never cover path centres.
-void drawGround(Canvas canvas, SpriteAtlas atlas, Iterable<Detail> items) {
+/// [alpha] fades paths that are still wearing in or being grassed over.
+void drawGround(
+  Canvas canvas,
+  SpriteAtlas atlas,
+  Iterable<Detail> items, [
+  Map<int, double> alpha = const {},
+]) {
   final paths = items.where((d) => d.kind == Kind.path).toList();
   for (final d in paths) {
-    _pathPass(canvas, atlas, d, edge: true);
+    _pathPass(canvas, atlas, d, edge: true, alpha: alpha[d.key] ?? 1);
   }
   for (final d in paths) {
-    _pathPass(canvas, atlas, d, edge: false);
+    _pathPass(canvas, atlas, d, edge: false, alpha: alpha[d.key] ?? 1);
   }
   for (final d in items) {
     if (d.kind != Kind.path) drawDetail(canvas, atlas, null, d);
@@ -74,6 +80,7 @@ void _pathPass(
   SpriteAtlas atlas,
   Detail d, {
   required bool edge,
+  double alpha = 1,
 }) {
   final cobble = d.variant == 1, h = hash(d.x, d.y, 31);
   final (name, part) = _roadPiece(d.mask, h);
@@ -81,9 +88,9 @@ void _pathPass(
   final from = part.shift(src.topLeft);
   var to = part.shift(Offset(d.x * _c, d.y * _c));
   if (edge) to = to.shift(const Offset(0, 1)); // a darker lip below
-  final tint = edge
-      ? (cobble ? _cobbleEdge : _dirtEdge)
-      : (cobble ? _cobble : _dirt);
+  final tint =
+      (edge ? (cobble ? _cobbleEdge : _dirtEdge) : (cobble ? _cobble : _dirt))
+          .withValues(alpha: alpha);
   final paint = Paint()
     ..filterQuality = FilterQuality.none
     ..colorFilter = ColorFilter.mode(tint, BlendMode.srcIn);
@@ -198,6 +205,21 @@ void drawDetail(Canvas canvas, SpriteAtlas atlas, Town? town, Detail d) {
       canvas.drawRect(Rect.fromLTWH(cx, roofTop - 2, 1, 6), _fill);
       _fill.color = const Color(0xff3a2420);
       canvas.drawRect(Rect.fromLTWH(cx - 1, roofTop - 3, 5, 1), _fill);
+    case Kind.ivy:
+      // leaves climbing the ground floor from the bottom, column by column.
+      final base = top + _c, h = hash(d.x, d.y, 34);
+      for (var col = 0; col < 12; col++) {
+        final r = hash(h, col);
+        if (r % 3 == 0) continue;
+        final tall = (r >> 3) % (d.variant == 1 ? 4 : 9) + 1;
+        for (var k = 0; k < tall; k++) {
+          if ((r >> (k + 6)) & 3 == 0) continue; // gaps between leaves
+          _fill.color = (r >> (k + 9)).isEven
+              ? const Color(0xff3f6a32)
+              : const Color(0xff5a8a42);
+          canvas.drawRect(Rect.fromLTWH(left + col, base - 1 - k, 1, 1), _fill);
+        }
+      }
     default:
       final s = d.sprite;
       if (s == null) return;

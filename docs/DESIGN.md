@@ -131,8 +131,8 @@ Update it as work lands.
 | 1 | Terrain generation, camera and tile rendering | **Done** |
 | 2 | Placing and removing blocks; buildings that shape themselves; storeys and roofs | **Done** |
 | 3a | Emergent details that appear at once (paths, gardens, lamps, jetties and so on) | **Done** |
-| 3b | Slow growth over time (spreading greenery, paths wearing in); a game clock | Next |
-| 4 | Residents | Planned |
+| 3b | Slow growth over time (spreading greenery, paths wearing in); a game clock | **Done** |
+| 4 | Residents | Next |
 | 5 | Day and night, seasons, weather and lighting | Planned |
 | 6 | Generated music and ambient sound | Planned |
 | 7 | Polish, saves, screenshots and touch input | Planned |
@@ -286,3 +286,33 @@ which is which.
 - **Paths** now use road tiles (see above) and route in 4 directions.
 - **Still code-drawn:** water colours, foam, coasts, rivers, hill shading, roofs,
   shadows, jetties, benches, washing lines and chimneys.
+
+## Milestone 3b · Growth over time (done)
+
+Owner decisions (18 December 2026): time controls on keys now (the settings
+menu comes in milestone 7); trees take about 12–20 real minutes at ×1 to mature;
+unused paths are grassed over slowly; faint code-drawn ivy is fine; no wild
+growth away from the town until seasons.
+
+- **Clock.** One game day is 150 s at ×1. Space pauses; `-` and `+` step
+  through ×½, ×1, ×2 and ×4. A small label in the lower left shows the new speed
+  for a moment. The day has no visual effect yet (that is milestone 5).
+- **Age only.** `Town.builtAt` records the day each cell was first built (extra
+  storeys keep it; removing the last storey clears it). `Growth(details, day)`
+  in `lib/growth.dart` decides everything from the seed, the blocks, their ages
+  and the day; it also reports the next day anything changes, so the scene is
+  only re-recorded then. Nothing is simulated step by step.
+- **What grows** (Urizen sprites unless noted):
+  - ½–1 day: flowers either side of each doorstep, and extra garden flowers.
+  - 1–3 days: vegetable plots beside some small houses.
+  - Trees seed themselves 2–4 cells from homes (14%, 10% and 6% of cells by
+    distance; meadow, forest and wetland only; never beside a path): a shoot at
+    1–2 days, a shrub at 3–4, then an oak or a round tree at 5–8.
+  - Ivy (code-drawn) creeps up the ground floor of a third of houses after 5–8
+    days, and higher 5 days later.
+- **Paths wear in.** New path cells start at 35% opacity and become solid over a
+  day, in eight steps. Busy paths stay dirt for 3 days before turning to cobbles.
+  A path left unused by an edit is grassed over across half a day, unless built
+  on (then it goes at once).
+- **Dev aid.** `?daylen=SECONDS` shortens the day, to watch growth quickly.
+- **Not yet.** Nothing is saved, so a reload starts a fresh town (milestone 7).

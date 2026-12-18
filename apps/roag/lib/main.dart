@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flame/game.dart';
@@ -13,7 +14,13 @@ void main() {
   if (kIsWeb) BrowserContextMenu.disableContextMenu(); // right click removes
   final param = int.tryParse(Uri.base.queryParameters['seed'] ?? '');
   final seed = param ?? math.Random().nextInt(1 << 30);
-  runApp(RoagApp(game: RoagGame(seed: seed)));
+  // dev aid: ?daylen=SECONDS shortens the day to watch growth quickly.
+  final dayLength = double.tryParse(Uri.base.queryParameters['daylen'] ?? '');
+  runApp(
+    RoagApp(
+      game: RoagGame(seed: seed, secondsPerDay: dayLength ?? 150),
+    ),
+  );
 }
 
 class RoagApp extends StatefulWidget {
@@ -43,7 +50,39 @@ class _RoagAppState extends State<RoagApp> {
     LogicalKeyboardKey.keyS: (0.0, 1.0),
   };
 
+  // Space pauses time; - and + step through the speeds.
+  static final _timeKeys = {
+    LogicalKeyboardKey.space: 0,
+    LogicalKeyboardKey.minus: -1,
+    LogicalKeyboardKey.numpadSubtract: -1,
+    LogicalKeyboardKey.equal: 1,
+    LogicalKeyboardKey.add: 1,
+    LogicalKeyboardKey.numpadAdd: 1,
+  };
+  String _toast = '';
+  bool _toastOn = false;
+  Timer? _toastTimer;
+
+  void _showStatus() {
+    _toastTimer?.cancel();
+    setState(() {
+      _toast = game.status.value;
+      _toastOn = true;
+    });
+    _toastTimer = Timer(const Duration(milliseconds: 1400), () {
+      if (mounted) setState(() => _toastOn = false);
+    });
+  }
+
   KeyEventResult _key(FocusNode node, KeyEvent event) {
+    final time = _timeKeys[event.logicalKey];
+    if (time != null) {
+      if (event is KeyDownEvent) {
+        time == 0 ? game.togglePause() : game.changeSpeed(time);
+        _showStatus();
+      }
+      return KeyEventResult.handled;
+    }
     if (!_directions.containsKey(event.logicalKey)) {
       return KeyEventResult.ignored;
     }
@@ -67,6 +106,7 @@ class _RoagAppState extends State<RoagApp> {
 
   @override
   void dispose() {
+    _toastTimer?.cancel();
     _focus.dispose();
     super.dispose();
   }
@@ -115,18 +155,44 @@ class _RoagAppState extends State<RoagApp> {
             _pinch = e.scale;
           }
         },
-        child: GameWidget(
-          game: game,
-          loadingBuilder: (_) => const Center(
-            child: Text(
-              'Growing a landscape…',
-              style: TextStyle(
-                fontFamily: 'BigBlue',
-                fontSize: 16,
-                color: Color(0xffd8e6c8),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            GameWidget(
+              game: game,
+              loadingBuilder: (_) => const Center(
+                child: Text(
+                  'Growing a landscape…',
+                  style: TextStyle(
+                    fontFamily: 'BigBlue',
+                    fontSize: 16,
+                    color: Color(0xffd8e6c8),
+                  ),
+                ),
               ),
             ),
-          ),
+            Positioned(
+              left: 16,
+              bottom: 14,
+              child: IgnorePointer(
+                child: AnimatedOpacity(
+                  opacity: _toastOn ? 1 : 0,
+                  duration: const Duration(milliseconds: 300),
+                  child: Text(
+                    _toast,
+                    style: const TextStyle(
+                      fontFamily: 'BigBlue',
+                      fontSize: 16,
+                      color: Color(0xfff4eedc),
+                      shadows: [
+                        Shadow(color: Color(0xaa000000), offset: Offset(1, 1)),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     ),

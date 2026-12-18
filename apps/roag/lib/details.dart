@@ -19,6 +19,8 @@ enum Kind {
   line,
   chimney,
   belfry,
+  growth, // things that grow over time (lib/growth.dart)
+  ivy,
 }
 
 bool groundLayer(Kind k) => k.index <= Kind.boat.index;

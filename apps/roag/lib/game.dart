@@ -3,10 +3,12 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flame/game.dart';
+import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:flutter/services.dart' show rootBundle;
 
 import 'detail_art.dart';
 import 'details.dart';
+import 'growth.dart';
 import 'scene.dart';
 import 'sprites.dart';
 import 'terrain.dart';
@@ -15,7 +17,7 @@ import 'town.dart';
 
 /// The calm builder's world view. Input arrives from the widget layer.
 class RoagGame extends Game {
-  RoagGame({required this.seed});
+  RoagGame({required this.seed, this.secondsPerDay = 150});
 
   final int seed;
   late final SpriteAtlas atlas;
@@ -30,6 +32,23 @@ class RoagGame extends Game {
   static const fadeTime = .4;
   final _born = <int, double>{}; // detail key -> when it appeared
   final _dying = <int, (Detail, double)>{}; // detail -> when it went
+
+  // game time: one day is 2.5 minutes at x1. Growth follows the day.
+  final double secondsPerDay;
+  static const speeds = [.5, 1.0, 2.0, 4.0];
+  double day = 0;
+  int speedIndex = 1;
+  bool timePaused = false;
+  final status = ValueNotifier<String>(''); // briefly shown on speed changes
+
+  // what is on screen now: layout details plus everything grown by [day].
+  var _shown = <int, Detail>{};
+  var _items = <Detail>[];
+  var _alpha = <int, double>{}; // detail key -> opacity, for paths
+  double _nextChange = double.infinity;
+  final _pathSince = <int, double>{}; // cell -> day it became a path
+  final _ghosts = <int, (Detail, double, double)>{}; // unused path cells:
+  // detail, the day it went unused, its opacity then
 
   // a click-and-hold stroke: raising or lowering, on one roof level.
   bool? _raising;
@@ -136,20 +155,116 @@ class RoagGame extends Game {
     camera.y = h < half.y * 2 ? h / 2 : camera.y.clamp(half.y, h - half.y);
   }
 
-  // re-derives details once per frame after edits, noting what came and went.
-  void _refreshDetails() {
-    if (_detailsRevision == town.revision) return;
-    final next = Details(town);
-    for (final k in next.byKey.keys) {
-      if (!details.byKey.containsKey(k)) _born[k] = clock;
+  void togglePause() {
+    timePaused = !timePaused;
+    status.value = timePaused ? 'Paused' : _speedLabel;
+  }
+
+  void changeSpeed(int by) {
+    speedIndex = (speedIndex + by).clamp(0, speeds.length - 1);
+    timePaused = false;
+    status.value = _speedLabel;
+  }
+
+  String get _speedLabel => switch (speeds[speedIndex]) {
+    .5 => '×½',
+    final v => '×${v.toInt()}',
+  };
+
+  static const _wearDays = 1.0, _cobbleDays = 3.0, _grassDays = .5;
+
+  // re-derives what is shown after edits, or when the day reaches the next
+  // change, then notes what came and went so it can pop in or fade out.
+  void _refresh() {
+    final edited = _detailsRevision != town.revision;
+    if (!edited && day < _nextChange) return;
+    var nextChange = double.infinity;
+    double wear(int cell) {
+      final age = day - _pathSince[cell]!;
+      if (age >= _wearDays) return 1;
+      final step = (age / _wearDays * 8).floor();
+      nextChange = math.min(nextChange, _pathSince[cell]! + (step + 1) / 8);
+      return .35 + .65 * step / 8;
+    }
+
+    if (edited) {
+      final next = Details(town);
+      final w = terrain.width;
+      for (final d in details.items) {
+        final cell = d.y * w + d.x;
+        if (d.kind != Kind.path || next.paths.containsKey(cell)) continue;
+        // a path nobody needs: grass takes it back slowly, unless built over.
+        if (town.storeys.containsKey(cell) || !_pathSince.containsKey(cell)) {
+          continue;
+        }
+        _ghosts[cell] = (d, day, wear(cell));
+      }
+      _pathSince.removeWhere((c, _) => !next.paths.containsKey(c));
+      for (final c in next.paths.keys) {
+        _pathSince.putIfAbsent(c, () => day);
+        _ghosts.remove(c);
+      }
+      _ghosts.removeWhere((c, _) => town.storeys.containsKey(c));
+      details = next;
+      _detailsRevision = town.revision;
+    }
+
+    final growth = Growth(details, day);
+    nextChange = math.min(nextChange, growth.next);
+    final items = <Detail>[], alpha = <int, double>{}, ghostKeys = <int>{};
+    for (final d in details.items) {
+      if (d.kind != Kind.path) {
+        items.add(d);
+        continue;
+      }
+      final cell = d.y * terrain.width + d.x, since = _pathSince[cell]!;
+      var shown = d;
+      if (d.variant == 1 && day - since < _cobbleDays) {
+        // busy paths stay dirt until they have been walked for a while.
+        shown = Detail(Kind.path, d.x, d.y, mask: d.mask);
+        nextChange = math.min(nextChange, since + _cobbleDays);
+      }
+      final a = wear(cell);
+      if (a < 1) alpha[shown.key] = a;
+      items.add(shown);
+    }
+    _ghosts.removeWhere((_, g) => day - g.$2 >= _grassDays);
+    for (final (d, went, from) in _ghosts.values) {
+      final step = ((day - went) / _grassDays * 8).floor();
+      nextChange = math.min(nextChange, went + (step + 1) / 8 * _grassDays);
+      final ghost = Detail(
+        Kind.path,
+        d.x,
+        d.y,
+        variant: 200 + d.variant,
+        mask: d.mask,
+      );
+      alpha[ghost.key] = from * (1 - step / 8);
+      ghostKeys.add(ghost.key);
+      items.add(ghost);
+    }
+    items.addAll(growth.items);
+
+    final shown = {for (final d in items) d.key: d};
+    final ghostCells = _ghosts.keys.toSet();
+    for (final k in shown.keys) {
+      if (!_shown.containsKey(k) && !ghostKeys.contains(k)) _born[k] = clock;
       _dying.remove(k);
     }
-    for (final e in details.byKey.entries) {
-      if (!next.byKey.containsKey(e.key)) _dying[e.key] = (e.value, clock);
+    for (final e in _shown.entries) {
+      final d = e.value;
+      if (shown.containsKey(e.key) || d.variant >= 200) continue;
+      if (d.kind == Kind.path &&
+          ghostCells.contains(d.y * terrain.width + d.x)) {
+        continue;
+      }
+      _dying[e.key] = (d, clock);
     }
-    _born.removeWhere((k, _) => !next.byKey.containsKey(k));
-    details = next;
-    _detailsRevision = town.revision;
+    _born.removeWhere((k, _) => !shown.containsKey(k));
+    _shown = shown;
+    _items = items;
+    _alpha = alpha;
+    _nextChange = nextChange;
     _sceneDirty = true;
   }
 
@@ -157,7 +272,9 @@ class RoagGame extends Game {
   void update(double dt) {
     if (!_ready) return;
     clock += dt;
-    _refreshDetails();
+    if (!timePaused) day += dt * speeds[speedIndex] / secondsPerDay;
+    town.now = day;
+    _refresh();
     final before = _born.length;
     _born.removeWhere((_, t) => clock - t >= fadeTime);
     if (_born.length != before) _sceneDirty = true;
@@ -192,7 +309,14 @@ class RoagGame extends Game {
     canvas.drawImage(ground, ui.Offset.zero, paint);
     if (_sceneDirty) {
       _scene?.dispose();
-      _scene = recordScene(town, atlas, details, _born.keys.toSet());
+      _scene = recordScene(
+        town,
+        atlas,
+        details,
+        items: _items,
+        hidden: _born.keys.toSet(),
+        alpha: _alpha,
+      );
       _sceneDirty = false;
     }
     canvas.drawPicture(_scene!);
@@ -219,12 +343,12 @@ class RoagGame extends Game {
     }
 
     for (final e in _born.entries) {
-      final d = details.byKey[e.key];
+      final d = _shown[e.key];
       if (d == null) continue;
       final p = ((clock - e.value) / fadeTime).clamp(0.0, 1.0);
       // ease out with a little overshoot.
       final q = p - 1, back = 1 + 2.2 * q * q * q + 1.2 * q * q;
-      draw(d, p * 2, .4 + .6 * back);
+      draw(d, p * 2 * (_alpha[e.key] ?? 1), .4 + .6 * back);
     }
     for (final (d, t) in _dying.values) {
       draw(d, 1 - (clock - t) / fadeTime, 1);
@@ -236,7 +360,9 @@ class RoagGame extends Game {
     final s = hover;
     if (s == null) return;
     final w = toWorld(s), hit = town.pick(w.x, w.y);
-    if (hit == null) return;
+    if (hit == null || (hit.level == 0 && !town.buildable(hit.x, hit.y))) {
+      return;
+    }
     const c = cellPixels * 1.0;
     final top =
         (hit.y - hit.level) * c - (hit.level > 0 ? town.lift(hit.x, hit.y) : 0);
