@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roag_settlement/colony.dart';
 
-import '../tool/scaling_fixture.dart';
+import 'support/scaling_fixture.dart';
 
 void ticks(Colony c, int n) {
   c.speed = 1;

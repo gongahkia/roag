@@ -12,7 +12,7 @@ import 'package:roag_settlement/rules.dart';
 import 'package:roag_settlement/special_event.dart';
 import 'package:roag_settlement/settlement_game.dart';
 
-import '../tool/scaling_fixture.dart' show scalingTown;
+import 'support/scaling_fixture.dart' show scalingTown;
 import 'colony_test.dart' show paint, advance, ordinaryClimate;
 
 Colony town() {
@@ -349,7 +349,7 @@ void main() {
   );
   test('names, traits, appearances and daily credits remain stable through legacy load and reconciliation', () {
     final old = File(
-      '../../docs/world-builder/evidence/tranche-04/residents-85-active.json',
+      'test/fixtures/evidence/tranche-04/residents-85-active.json',
     ).readAsStringSync();
     final c = Colony.decode(old),
         looks = {

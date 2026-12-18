@@ -409,7 +409,7 @@ void main() {
     expect(line, anyOf(contains('completed'), contains('finished')));
     expect(r.lastWork >= 0 || r.lastSocial >= 0, isTrue);
     final gathering = Colony.decode(
-      File('../../docs/world-builder/evidence/tranche-03/colony-gathering.json')
+      File('test/fixtures/evidence/tranche-03/colony-gathering.json')
           .readAsStringSync(),
     );
     final attendee = gathering.people.values.firstWhere(
@@ -574,9 +574,8 @@ void main() {
     expect(copy.civicSpent, Rules.civicCost);
   });
   test('old checkpoints have no fabricated conversations, requests, civic decisions or benefits', () {
-    final text = File(
-      '../../docs/world-builder/evidence/tranche-05/large-85.json',
-    ).readAsStringSync();
+    final text = File('test/fixtures/evidence/tranche-05/large-85.json')
+        .readAsStringSync();
     final c = Colony.decode(text), old = jsonDecode(text);
     expect(c.requests.records, isEmpty);
     expect(c.civicSpent, 0);

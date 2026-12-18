@@ -8,7 +8,7 @@ import 'colony_test.dart' show paint;
 import 'goal11_trade_test.dart' show cash, minted, runUntil, commerceFixture;
 import 'goal12_discovery_test.dart' show choose, runRegion;
 import 'goal12_society_biome_test.dart' show biomeTown;
-import '../tool/scaling_fixture.dart' show scalingTown;
+import 'support/scaling_fixture.dart' show scalingTown;
 
 void finish(SettlementRegion r, [double limit = 200]) {
   r.setSpeed(1);

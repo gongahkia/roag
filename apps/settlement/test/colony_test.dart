@@ -349,9 +349,8 @@ void main() {
     expect(c.encode(), other.encode());
   });
   test('74-cottage old-format save migrates once, keeps layout, neutral mood and original palettes', () {
-    final original = File(
-      '../../docs/world-builder/evidence/tranche-03/legacy-74.json',
-    ).readAsStringSync();
+    final original = File('test/fixtures/evidence/tranche-03/legacy-74.json')
+        .readAsStringSync();
     final old = jsonDecode(original), c = Colony.decode(original);
     expect(c.people.length, 74);
     expect(c.session.money, Rules.startingMoney);

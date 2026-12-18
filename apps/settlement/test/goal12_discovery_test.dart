@@ -207,7 +207,7 @@ void main() {
   );
   test('legacy regions preserve catalogue, identities, trade and opt in without a backlog', () {
     final old = File(
-      '../../docs/world-builder/evidence/goal-11/normal-developed-region.json',
+      'test/fixtures/evidence/goal-11/normal-developed-region.json',
     ).readAsStringSync();
     final r = SettlementRegion.decode(old);
     expect(r.progression, ProgressionMode.legacy);

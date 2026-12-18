@@ -78,9 +78,8 @@ void main() {
   });
 
   test('Farm/Park labels preserve old identifiers, costs and capacities', () {
-    final old = File(
-      '../../docs/world-builder/evidence/tranche-03/colony-start.json',
-    ).readAsStringSync();
+    final old = File('test/fixtures/evidence/tranche-03/colony-start.json')
+        .readAsStringSync();
     final c = Colony.decode(old), original = jsonDecode(old);
     expect(c.world.toJson()['lots'], original['lots']);
     expect(c.places(Place.garden).length, 1);

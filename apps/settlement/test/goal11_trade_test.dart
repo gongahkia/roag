@@ -5,7 +5,7 @@ import 'package:roag_settlement/colony.dart';
 import 'package:roag_settlement/model.dart';
 import 'package:roag_settlement/region.dart';
 
-import '../tool/goal08_fixture.dart' show add, paint;
+import 'support/goal08_fixture.dart' show add, paint;
 
 SettlementRegion commerceFixture({bool connect = true}) {
   final c = Colony.decode(

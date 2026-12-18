@@ -3,7 +3,7 @@ import 'package:roag_settlement/colony.dart';
 import 'package:roag_settlement/model.dart';
 import 'package:roag_settlement/region.dart';
 
-import '../tool/goal08_fixture.dart' show add;
+import 'support/goal08_fixture.dart' show add;
 import 'goal11_trade_test.dart' show commerceFixture, runUntil;
 import 'settlement_continuity_test.dart' show plan;
 

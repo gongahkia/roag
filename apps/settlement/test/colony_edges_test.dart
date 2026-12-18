@@ -200,7 +200,7 @@ void main() {
   });
   test('schema-one checkpoints also initialise the colony without changing the original lots', () {
     final original = File(
-      '../../docs/world-builder/evidence/tranche-01/fuller-landscape.json',
+      'test/fixtures/evidence/tranche-01/fuller-landscape.json',
     ).readAsStringSync();
     final data = jsonDecode(original), c = Colony.decode(original);
     expect(c.people.length, 22);

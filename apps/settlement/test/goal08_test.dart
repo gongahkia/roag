@@ -16,7 +16,7 @@ import 'package:roag_settlement/settlement_game.dart';
 
 import 'colony_test.dart' show advance, paint, ordinaryClimate;
 import 'tranche05_test.dart' as old;
-import '../tool/scaling_fixture.dart' show scalingTown;
+import 'support/scaling_fixture.dart' show scalingTown;
 import 'goal07_test.dart' show crossingTown, riverSpan;
 import 'tranche06_test.dart' show move;
 
@@ -412,7 +412,7 @@ void main() {
   });
   test('legacy human checkpoint preserves every old field, event and money; migration never replays time', () {
     final old = jsonDecode(
-      File('../../docs/world-builder/evidence/tranche-05/large-85.json')
+      File('test/fixtures/evidence/tranche-05/large-85.json')
           .readAsStringSync(),
     );
     final c = Colony.decode(jsonEncode(old)), saved = jsonDecode(c.encode());

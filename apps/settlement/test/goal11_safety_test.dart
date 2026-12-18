@@ -5,7 +5,7 @@ import 'package:roag_settlement/model.dart';
 import 'package:roag_settlement/region.dart';
 
 import 'goal11_trade_test.dart' show commerceFixture, runUntil;
-import '../tool/goal11_fixture.dart' show tradingRegion;
+import 'support/goal11_fixture.dart' show tradingRegion;
 
 void main() {
   test('Centre needs two reliable partners, real protection and a standing landmark; recognition latches', () {

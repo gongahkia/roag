@@ -7,7 +7,7 @@ import 'package:roag_settlement/region.dart';
 import 'package:roag_settlement/residents.dart';
 import 'package:roag_settlement/rules.dart';
 
-import '../tool/scaling_fixture.dart' show scalingTown;
+import 'support/scaling_fixture.dart' show scalingTown;
 import 'colony_test.dart' show advance, ordinaryClimate, paint;
 import 'goal08_test.dart' show town, until;
 

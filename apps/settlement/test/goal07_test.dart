@@ -421,18 +421,16 @@ void main() {
   });
   test('legacy checkpoint retains all concrete lots, clock, event RNG and durable people exactly', () {
     final v1 = jsonDecode(
-      File('../../docs/world-builder/evidence/goal-07/legacy-v1-river.json')
+      File('test/fixtures/evidence/goal-07/legacy-v1-river.json')
           .readAsStringSync(),
     );
     final preserved = Colony.decode(jsonEncode(v1));
     expect(preserved.world.generation!.version, 1);
     expect(preserved.world.toJson()['lots'], v1['lots']);
-    final input = File(
-      '../../docs/world-builder/evidence/tranche-06/need-town.json',
-    );
+    final input = File('test/fixtures/evidence/tranche-06/need-town.json');
     final source = input.existsSync()
         ? input
-        : File('../../docs/world-builder/evidence/tranche-05/large-85.json');
+        : File('test/fixtures/evidence/tranche-05/large-85.json');
     final text = source.readAsStringSync(),
         d = jsonDecode(text),
         c = Colony.decode(text);

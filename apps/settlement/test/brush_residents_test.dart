@@ -162,9 +162,8 @@ void main() {
     expect(writes.last, latest.text);
   });
   test('real schema-one scene migrates without changing terrain, traces or variants', () {
-    final text = File(
-      '../../docs/world-builder/evidence/tranche-01/fuller-landscape.json',
-    ).readAsStringSync();
+    final text = File('test/fixtures/evidence/tranche-01/fuller-landscape.json')
+        .readAsStringSync();
     final old = jsonDecode(text);
     expect(old['schema'], 1);
     final migrated = Landscape.decode(text);

@@ -10,8 +10,8 @@ import 'package:roag_settlement/residents.dart';
 import 'package:roag_settlement/world_generation.dart';
 import 'package:roag_settlement/settlement_game.dart';
 
-import '../tool/goal10_fixture.dart' show floodTown;
-import '../tool/goal09_fixture.dart' show baseTown;
+import 'support/goal10_fixture.dart' show floodTown;
+import 'support/goal09_fixture.dart' show baseTown;
 import 'colony_test.dart' show advance, paint;
 import 'goal09_incident_test.dart' show until;
 
