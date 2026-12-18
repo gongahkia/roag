@@ -26,6 +26,25 @@ void main() {
     expect(Terrain(43).ground, isNot(a.ground));
   });
 
+  test('Urizen ground textures are stamped over the painted land', () {
+    final masks = parseMasks(
+      File('assets/sprites/atlas.json').readAsStringSync(),
+    );
+    for (final name in [
+      'tex-grass-a',
+      'tex-sand',
+      'tex-stones',
+      'tex-wave-a',
+    ]) {
+      expect(masks[name], hasLength(144));
+      expect(masks[name]!.contains(1), isTrue);
+    }
+    final t = Terrain(42, width: 24, height: 18);
+    final plain = paintTerrain(t), textured = paintTerrain(t, masks);
+    expect(textured, paintTerrain(t, masks));
+    expect(textured, isNot(plain));
+  });
+
   test(
     'worlds are mostly green land, with water and coasts that make sense',
     () {

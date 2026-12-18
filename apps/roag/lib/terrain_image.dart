@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
@@ -33,8 +34,33 @@ int _shade(int c, double k) {
   return 0xff000000 | ch(16) << 16 | ch(8) << 8 | ch(0);
 }
 
-/// RGBA pixels for the whole map, one 12x12 block per cell.
-Uint8List paintTerrain(Terrain t) {
+/// 12x12 one-bit masks of Urizen ground textures, from atlas.json.
+Map<String, Uint8List> parseMasks(String atlasJson) {
+  final masks = (jsonDecode(atlasJson) as Map)['masks'] as Map;
+  return {
+    for (final e in masks.entries)
+      e.key as String: Uint8List.fromList([
+        for (final row in e.value as List)
+          for (final c in (row as String).codeUnits) c == 49 ? 1 : 0,
+      ]),
+  };
+}
+
+// Urizen textures per ground (two variants each) and how much they darken.
+const _textures = <Ground, (String, String, double)>{
+  Ground.meadow: ('tex-grass-a', 'tex-grass-b', .9),
+  Ground.forest: ('tex-leaves', 'tex-grass-b', .84),
+  Ground.wetland: ('swamp-ground', 'tex-grass-a', .86),
+  Ground.beach: ('tex-sand', 'tex-gravel', .92),
+  Ground.rock: ('tex-stones', 'tex-grit', .84),
+};
+
+final _texturePair = {for (final (k, g) in _textures.keys.indexed) g: k};
+final _wave = _textures.length, _wetSandTex = _textures.length + 1;
+
+/// RGBA pixels for the whole map, one 12x12 block per cell. With [masks], the
+/// Urizen ground textures are stamped over the painted colours.
+Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
   final w = t.width * cellPixels, h = t.height * cellPixels;
   final out = Uint8List(w * h * 4);
   final jitter = ValueNoise(hash(t.seed, 21)),
@@ -89,6 +115,25 @@ Uint8List paintTerrain(Terrain t) {
     return top + (bottom - top) * v;
   }
 
+  // per-cell texture hash, and masks resolved once: pair k -> [2k], [2k+1].
+  final cellHash = Uint32List(t.width * t.height);
+  for (var i = 0; i < cellHash.length; i++) {
+    cellHash[i] = hash(t.seed, i % t.width, i ~/ t.width, 41);
+  }
+  final cellDense = Float64List(t.width * t.height);
+  for (var i = 0; i < cellDense.length; i++) {
+    final x = i % t.width, y = i ~/ t.width;
+    cellDense[i] =
+        patch.at(x * 12 / 23 + 40, y * 12 / 23) + (cellHash[i] >> 12) % 8 / 20;
+  }
+  final resolved = <Uint8List?>[
+    for (final (a, b, _) in _textures.values) ...[masks[a], masks[b]],
+    masks['tex-wave-a'],
+    masks['tex-wave-b'],
+    masks['tex-sand'],
+    masks['tex-sand'],
+  ];
+
   for (var py = 0; py < h; py++) {
     for (var px = 0; px < w; px++) {
       // sample cell fields at a noise-warped spot so the 12px grid never shows.
@@ -109,6 +154,16 @@ Uint8List paintTerrain(Terrain t) {
           .floor()
           .clamp(0, t.height - 1);
       final g = t.at(wx, wy);
+      // texture pixel of the warped cell's tile: variant and mirror by hash.
+      final th = cellHash[t.index(wx, wy)];
+      // shift the tile within the cell so marks never line up in rows.
+      final tx = (px + (th >> 4) % 12) % 12, ty = (py + (th >> 8) % 12) % 12;
+      final lx = (th & 2) != 0 ? 11 - tx : tx;
+      int texel(int pair) {
+        final m = resolved[pair * 2 + (th & 1)];
+        return m == null ? 0 : m[ty * 12 + lx];
+      }
+
       final dither = _bayer[(py & 3) * 4 + (px & 3)] / 16;
       int color;
       if (d > 0) {
@@ -123,6 +178,12 @@ Uint8List paintTerrain(Terrain t) {
               ? _lerp(0xff74bcbc, 0xff3f7c98, k * 2)
               : _lerp(0xff3f7c98, 0xff28507a, (k - .5) * 2);
         }
+        // the sheet's ripple marks, faintly, on some open water cells.
+        if (d > .14 && !(river > 0) && g.water && th % 5 == 0) {
+          if (texel(_wave) == 1) {
+            color = _shade(color, 1.1);
+          }
+        }
         // faint dithered sparkle on water.
         if (patch.at(px / 7, py / 3) > .78 && dither < .25) {
           color = _shade(color, 1.08);
@@ -130,6 +191,7 @@ Uint8List paintTerrain(Terrain t) {
       } else {
         if (g == Ground.beach && d > -.1) {
           color = _wetSand;
+          if (texel(_wetSandTex) == 1) color = _shade(color, .92);
         } else {
           // three tones from slow patches, dithered at their edges.
           final p =
@@ -142,6 +204,13 @@ Uint8List paintTerrain(Terrain t) {
                 ? 1.0
                 : .93,
           );
+          final tex = _textures[g];
+          final pair = tex == null ? -1 : _texturePair[g]!;
+          // patchy: some cells bare, so the pattern never tiles evenly.
+          final dense = cellDense[t.index(wx, wy)];
+          if (tex != null && dense > .42 && texel(pair) == 1) {
+            color = _shade(color, tex.$3);
+          }
         }
         color = _shade(color, sample(light, cx, cy));
       }

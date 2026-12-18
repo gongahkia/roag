@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flame/game.dart';
+import 'package:flutter/services.dart' show rootBundle;
 
 import 'detail_art.dart';
 import 'details.dart';
@@ -50,7 +51,10 @@ class RoagGame extends Game {
     atlas = await SpriteAtlas.load();
     terrain = Terrain(seed);
     final size = terrainPixels(terrain);
-    ground = await _image(paintTerrain(terrain), size.x, size.y);
+    final masks = parseMasks(
+      await rootBundle.loadString('assets/sprites/atlas.json'),
+    );
+    ground = await _image(paintTerrain(terrain, masks), size.x, size.y);
     town = Town(terrain);
     details = Details(town);
     camera = Vector2(size.x / 2, size.y / 2);

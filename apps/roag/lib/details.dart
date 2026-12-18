@@ -389,7 +389,7 @@ class Details {
     for (final s in steps) {
       paths[s] = 1 << 6; // a doorstep links north to its door
     }
-    // one Dijkstra run: cells that join the network drop to distance 0 and
+    // one Dijkstra run (4 directions): cells that join the network drop to distance 0 and
     // spread again, so each doorstep is reached from the nearest network.
     final todo = Uint8List(n), tree = Uint8List(n);
     for (final s in steps.skip(1)) {
@@ -422,23 +422,15 @@ class Details {
         continue;
       }
       final x = i % w, y = i ~/ w;
-      for (var d = 0; d < 8; d++) {
+      for (var d = 0; d < 8; d += 2) {
+        // orthogonal steps only: the road tiles join on cell edges.
         final (dx, dy) = dirs[d];
         final nx = x + dx, ny = y + dy;
         if (!t.inside(nx, ny)) continue;
         final j = t.index(nx, ny);
         if (cost[j].isInfinite) continue;
-        if (d.isOdd) {
-          // diagonals: no corner cutting, and bridges stay straight.
-          if (cost[t.index(nx, y)].isInfinite ||
-              cost[t.index(x, ny)].isInfinite ||
-              t.ground[i] == Ground.river ||
-              t.ground[j] == Ground.river) {
-            continue;
-          }
-        }
         final slope = (t.elevation[j] - t.elevation[i]).abs() * 20;
-        final nd = dist[i] + (cost[j] + slope) * (d.isOdd ? 1.414 : 1);
+        final nd = dist[i] + cost[j] + slope;
         if (nd < dist[j]) {
           dist[j] = nd;
           prev[j] = i;

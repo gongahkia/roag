@@ -10,7 +10,10 @@ void main(List<String> args) {
   final watch = Stopwatch()..start();
   final t = Terrain(seed);
   final gen = watch.elapsedMilliseconds;
-  final rgba = paintTerrain(t);
+  final masks = parseMasks(
+    File('assets/sprites/atlas.json').readAsStringSync(),
+  );
+  final rgba = paintTerrain(t, masks);
   File('$out.rgba').writeAsBytesSync(rgba);
   File('$out.json').writeAsStringSync(
     jsonEncode({

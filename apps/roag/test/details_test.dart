@@ -64,8 +64,9 @@ void main() {
       }
     }
     expect(seen.containsAll(steps), isTrue);
-    for (final i in d.paths.keys) {
-      expect(town.storeys.containsKey(i), isFalse);
+    for (final e in d.paths.entries) {
+      expect(town.storeys.containsKey(e.key), isFalse);
+      expect(e.value & 0xaa, 0, reason: 'road tiles join on edges only');
     }
   });
 

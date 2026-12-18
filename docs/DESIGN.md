@@ -241,11 +241,13 @@ in code; lamps stay unlit until milestone 5.
   terrain and the blocks, so the same seed and edits give the same town. Each
   detail has a stable key while it exists.
 - **Paths.** Each door's doorstep joins one network. A single incremental
-  Dijkstra run (8 directions, no corner cutting) reaches each doorstep from the
-  nearest part of the network. Costs: meadow 1, beach 1.4, forest 1.8, wetland
-  2.5, gardens 6, river 8 (a straight bridge), plus slope. Water, rock and
-  buildings are impassable. Paths are drawn as rounded ribbons with an edge and
-  pebbles, and become cobbles near tall buildings or in dense blocks.
+  Dijkstra run (4 directions) reaches each doorstep from the nearest part of the
+  network. Costs: meadow 1, beach 1.4, forest 1.8, wetland 2.5, gardens 6, river
+  8 (a bridge), plus slope. Water, rock and buildings are impassable. Paths use
+  the Urizen road set (row 11: straights, corners, T-junctions, crossroads;
+  half a straight for dead ends), recoloured to dirt with a darker lip. Busy
+  paths, near tall buildings or in dense blocks, fill the road shape with the
+  sheet's cobblestone pattern.
 - **Along paths.** Lamps (Urizen streetlamps) at corners, junctions and about
   every sixth cell, kept apart. Signposts at some junctions. Code-drawn benches
   beside gardens or water.
@@ -258,10 +260,29 @@ in code; lamps stay unlit until milestone 5.
   Fenced yards with vegetables, chickens, goats or dogs beside small houses.
   Barrels and crates by doors near water, flower pots elsewhere.
 - **Props.** Wild trees and flowers make way on path, garden and yard cells.
-- **New sprites.** `streetlamp-a/b`, `bridge-ew/ns`, `signpost`, `flower-pot` and
-  `garden-table`, found by searching the old Urizen labels.
+- **New sprites.** `streetlamp-a/b`, `bridge-ew/ns`, `signpost`, `flower-pot`,
+  `garden-table`, `road-*` (13), `cobble-a/b` and the `tex-*` ground textures,
+  found by searching the old Urizen labels.
 - **Animation.** New details pop in with a slight overshoot and removed ones fade
   out over 0.4 s. They are drawn over the scene while animating, then recorded
   into it.
 - **Cost.** About 30 ms on the VM to derive details for an extreme town (1,287
   blocks, 490 doors). Small towns cost far less.
+
+### 3a revision · Urizen ground and roads (done)
+
+Owner decision (18 December 2026): a hybrid art rule. Use the Urizen sheet
+wherever it works; draw in code only where it does not fit (water depth, coasts,
+rivers, roofs, shadows, and later clouds, mist, rain and lighting). Say clearly
+which is which.
+
+- **Ground textures.** `tool/sprites.py` writes 1-bit masks of the sheet's ground
+  tiles into `atlas.json` (`masks`). The painter stamps them over the painted
+  colours, darkening by 8–16%: grass on meadow, leaves and grass on forest, the
+  swamp tile on wetland, sand and gravel on beaches, stones and grit on rock.
+  Each cell picks a variant, mirrors it and shifts it by hash, and some patches
+  stay bare, so the pattern never reads as a grid. Faint ripple marks (r5c18–19)
+  sit on some open-water cells.
+- **Paths** now use road tiles (see above) and route in 4 directions.
+- **Still code-drawn:** water colours, foam, coasts, rivers, hill shading, roofs,
+  shadows, jetties, benches, washing lines and chimneys.

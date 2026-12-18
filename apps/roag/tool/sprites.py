@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Pack the tiles named in tool/sprites.json into assets/sprites/atlas.{png,json}.
 
+Tiles listed under "masks" are also written to atlas.json as 1-bit masks.
+
 Source pixels are copied unchanged; RGB <= 8 on every channel becomes transparent.
 `--check` fails if the committed atlas differs from a fresh build.
 """
@@ -44,12 +46,19 @@ def build():
         if empty:
             raise SystemExit(f'{name}: tile r{row} c{col} is empty')
         frames[name] = [ox, oy]
+    # 1-bit masks of ground textures, for the terrain painter (row strings).
+    masks = {}
+    for name in spec.get('masks', []):
+        ox, oy = frames[name]
+        masks[name] = [''.join('1' if rgba[((oy + y) * width + ox + x) * 4 + 3] else '0'
+                               for x in range(TILE)) for y in range(TILE)]
     png = encode_rgba_png(width, height, bytes(rgba))
     meta = {
         'source': spec['source'],
         'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
         'tile': TILE,
         'frames': frames,
+        'masks': masks,
     }
     return png, (json.dumps(meta, indent=1, sort_keys=True) + '\n').encode()
 

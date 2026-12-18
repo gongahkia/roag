@@ -816,6 +816,119 @@
   "garden-table": [
    36,
    6
+  ],
+  "road-ns-a": [
+   11,
+   0
+  ],
+  "road-ns-b": [
+   11,
+   1
+  ],
+  "road-ew-a": [
+   11,
+   2
+  ],
+  "road-ew-b": [
+   11,
+   3
+  ],
+  "road-sw": [
+   11,
+   4
+  ],
+  "road-nw": [
+   11,
+   5
+  ],
+  "road-se": [
+   11,
+   6
+  ],
+  "road-ne": [
+   11,
+   7
+  ],
+  "road-nsw": [
+   11,
+   8
+  ],
+  "road-swe": [
+   11,
+   9
+  ],
+  "road-nse": [
+   11,
+   10
+  ],
+  "road-nwe": [
+   11,
+   11
+  ],
+  "road-nswe": [
+   11,
+   12
+  ],
+  "cobble-a": [
+   5,
+   10
+  ],
+  "cobble-b": [
+   5,
+   11
+  ],
+  "tex-dirt": [
+   5,
+   1
+  ],
+  "tex-sand": [
+   5,
+   2
+  ],
+  "tex-leaves": [
+   5,
+   9
+  ],
+  "tex-stones": [
+   5,
+   14
+  ],
+  "tex-grass-a": [
+   5,
+   15
+  ],
+  "tex-grass-b": [
+   5,
+   16
+  ],
+  "tex-grit": [
+   5,
+   17
+  ],
+  "tex-wave-a": [
+   5,
+   18
+  ],
+  "tex-wave-b": [
+   5,
+   19
+  ],
+  "tex-gravel": [
+   13,
+   5
   ]
- }
+ },
+ "masks": [
+  "tex-dirt",
+  "tex-grass-a",
+  "tex-grass-b",
+  "tex-gravel",
+  "tex-grit",
+  "tex-leaves",
+  "tex-sand",
+  "tex-stones",
+  "tex-wave-a",
+  "tex-wave-b",
+  "swamp-ground"
+ ]
 }

@@ -25,49 +25,86 @@ final _fill = Paint();
 void drawGround(Canvas canvas, SpriteAtlas atlas, Iterable<Detail> items) {
   final paths = items.where((d) => d.kind == Kind.path).toList();
   for (final d in paths) {
-    _pathPass(canvas, d, edge: true);
+    _pathPass(canvas, atlas, d, edge: true);
   }
   for (final d in paths) {
-    _pathPass(canvas, d, edge: false);
+    _pathPass(canvas, atlas, d, edge: false);
   }
   for (final d in items) {
     if (d.kind != Kind.path) drawDetail(canvas, atlas, null, d);
   }
 }
 
-void _pathPass(Canvas canvas, Detail d, {required bool edge}) {
-  final cobble = d.variant == 1;
+// Urizen road tile for a set of links (E=1, S=4, W=16, N=64).
+const _roads = {
+  4 | 64: 'road-ns-a',
+  1 | 16: 'road-ew-a',
+  4 | 16: 'road-sw',
+  16 | 64: 'road-nw',
+  1 | 4: 'road-se',
+  1 | 64: 'road-ne',
+  4 | 16 | 64: 'road-nsw',
+  1 | 4 | 16: 'road-swe',
+  1 | 4 | 64: 'road-nse',
+  1 | 16 | 64: 'road-nwe',
+  1 | 4 | 16 | 64: 'road-nswe',
+};
+
+// the tile and the part of it to draw; dead ends use half a straight.
+(String, Rect) _roadPiece(int mask, int h) {
+  final m = mask & (1 | 4 | 16 | 64);
+  final full = Rect.fromLTWH(0, 0, _c, _c);
+  var name = _roads[m];
+  if (name != null) {
+    if (name == 'road-ns-a' && h.isOdd) name = 'road-ns-b';
+    if (name == 'road-ew-a' && h.isOdd) name = 'road-ew-b';
+    return (name, full);
+  }
+  return switch (m) {
+    64 => ('road-ns-a', const Rect.fromLTWH(0, 0, _c, 9)),
+    4 => ('road-ns-a', const Rect.fromLTWH(0, 3, _c, 9)),
+    1 => ('road-ew-a', const Rect.fromLTWH(3, 0, 9, _c)),
+    16 => ('road-ew-a', const Rect.fromLTWH(0, 0, 9, _c)),
+    _ => ('road-nswe', const Rect.fromLTWH(3, 3, 6, 6)),
+  };
+}
+
+void _pathPass(
+  Canvas canvas,
+  SpriteAtlas atlas,
+  Detail d, {
+  required bool edge,
+}) {
+  final cobble = d.variant == 1, h = hash(d.x, d.y, 31);
+  final (name, part) = _roadPiece(d.mask, h);
+  final src = atlas[name];
+  final from = part.shift(src.topLeft);
+  var to = part.shift(Offset(d.x * _c, d.y * _c));
+  if (edge) to = to.shift(const Offset(0, 1)); // a darker lip below
+  final tint = edge
+      ? (cobble ? _cobbleEdge : _dirtEdge)
+      : (cobble ? _cobble : _dirt);
   final paint = Paint()
-    ..color = edge
-        ? (cobble ? _cobbleEdge : _dirtEdge)
-        : (cobble ? _cobble : _dirt)
-    ..strokeWidth = edge ? 7.5 : 5.5
-    ..strokeCap = StrokeCap.round;
-  final h = hash(d.x, d.y, 31);
-  final centre = Offset(
-    d.x * _c + 6 + (h % 3 - 1) * .7,
-    d.y * _c + 6 + ((h >> 2) % 3 - 1) * .7,
+    ..filterQuality = FilterQuality.none
+    ..colorFilter = ColorFilter.mode(tint, BlendMode.srcIn);
+  if (edge || !cobble) {
+    canvas.drawImageRect(atlas.image, from, to, paint);
+    return;
+  }
+  // cobbles: the sheet's cobblestone pattern, only inside the road shape.
+  canvas.saveLayer(to, Paint());
+  canvas.drawImageRect(atlas.image, from, to, paint);
+  final stones = atlas[h.isEven ? 'cobble-a' : 'cobble-b'];
+  canvas.drawImageRect(
+    atlas.image,
+    part.shift(stones.topLeft),
+    to,
+    Paint()
+      ..filterQuality = FilterQuality.none
+      ..blendMode = BlendMode.srcATop
+      ..colorFilter = const ColorFilter.mode(_cobbleEdge, BlendMode.srcIn),
   );
-  canvas.drawCircle(centre, paint.strokeWidth / 2, paint);
-  for (var k = 0; k < 8; k++) {
-    if (d.mask & 1 << k == 0) continue;
-    final (dx, dy) = dirs[k];
-    canvas.drawLine(
-      centre,
-      Offset(d.x * _c + 6 + dx * 6, d.y * _c + 6 + dy * 6),
-      paint,
-    );
-  }
-  if (edge) return;
-  // a few stones or pebbles so the surface is not flat.
-  _fill.color = cobble ? _cobbleEdge : const Color(0xffcbb488);
-  for (var k = 0; k < (cobble ? 4 : 2); k++) {
-    final r = hash(h, k);
-    canvas.drawRect(
-      Rect.fromLTWH(centre.dx - 2 + r % 4, centre.dy - 2 + (r >> 3) % 4, 1, 1),
-      _fill,
-    );
-  }
+  canvas.restore();
 }
 
 /// one detail on its own. [town] is needed for roof details only.
@@ -75,8 +112,8 @@ void drawDetail(Canvas canvas, SpriteAtlas atlas, Town? town, Detail d) {
   final left = d.x * _c, top = d.y * _c;
   switch (d.kind) {
     case Kind.path:
-      _pathPass(canvas, d, edge: true);
-      _pathPass(canvas, d, edge: false);
+      _pathPass(canvas, atlas, d, edge: true);
+      _pathPass(canvas, atlas, d, edge: false);
     case Kind.bridge:
       final ew = d.mask & (1 | 16) != 0;
       _fill.color = const Color(0x40000000);
