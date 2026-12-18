@@ -4,9 +4,11 @@ import 'dart:ui' as ui;
 
 import 'package:flame/game.dart';
 
+import 'scene.dart';
 import 'sprites.dart';
 import 'terrain.dart';
 import 'terrain_image.dart';
+import 'town.dart';
 
 /// The calm builder's world view. Input arrives from the widget layer.
 class RoagGame extends Game {
@@ -16,8 +18,16 @@ class RoagGame extends Game {
   late final SpriteAtlas atlas;
   late final Terrain terrain;
   late final ui.Image ground;
-  late final Float32List _propTransforms;
-  late final Float32List _propRects;
+  late final Town town;
+  ui.Picture? _scene; // shadows, props and buildings; rebuilt on edits
+  int _sceneRevision = -1;
+
+  // a click-and-hold stroke: raising or lowering, on one roof level.
+  bool? _raising;
+  int _plane = 0;
+  final _touched = <int>{};
+  Vector2? _last;
+  Vector2? hover; // pointer position on screen, for the target outline
 
   Vector2 camera = Vector2.zero(); // world pixel at the screen centre
   double zoom = 3, _targetZoom = 3;
@@ -33,7 +43,7 @@ class RoagGame extends Game {
     terrain = Terrain(seed);
     final size = terrainPixels(terrain);
     ground = await _image(paintTerrain(terrain), size.x, size.y);
-    _buildProps();
+    town = Town(terrain);
     camera = Vector2(size.x / 2, size.y / 2);
     _ready = true;
     _clamp();
@@ -49,30 +59,6 @@ class RoagGame extends Game {
     );
     final codec = await descriptor.instantiateCodec();
     return (await codec.getNextFrame()).image;
-  }
-
-  // static decorations drawn in one batched call, back to front.
-  void _buildProps() {
-    final props = [...terrain.props]
-      ..sort((a, b) {
-        final ay = a.y * cellPixels + a.dy, by = b.y * cellPixels + b.dy;
-        return ay != by ? ay.compareTo(by) : a.x.compareTo(b.x);
-      });
-    _propTransforms = Float32List(props.length * 4);
-    _propRects = Float32List(props.length * 4);
-    for (var k = 0; k < props.length; k++) {
-      final p = props[k], src = atlas[p.sprite];
-      _propTransforms
-        ..[k * 4] = 1
-        ..[k * 4 + 1] = 0
-        ..[k * 4 + 2] = p.x * cellPixels + p.dx
-        ..[k * 4 + 3] = p.y * cellPixels + p.dy;
-      _propRects
-        ..[k * 4] = src.left
-        ..[k * 4 + 1] = src.top
-        ..[k * 4 + 2] = src.right
-        ..[k * 4 + 3] = src.bottom;
-    }
   }
 
   @override
@@ -94,6 +80,40 @@ class RoagGame extends Game {
 
   Vector2 toWorld(Vector2 screenPoint) =>
       camera + (screenPoint - screen / 2) / zoom;
+
+  void strokeStart(Vector2 screenPoint, {required bool raise}) {
+    if (!_ready) return;
+    final w = toWorld(screenPoint), hit = town.pick(w.x, w.y);
+    _raising = raise;
+    _touched.clear();
+    _last = w;
+    _plane = hit?.level ?? 0;
+    if (hit != null) _apply(hit.x, hit.y);
+  }
+
+  void strokeTo(Vector2 screenPoint) {
+    final from = _last;
+    if (_raising == null || from == null) return;
+    final to = toWorld(screenPoint), d = to - from;
+    final steps = (d.length / 3).ceil().clamp(1, 400);
+    for (var s = 1; s <= steps; s++) {
+      final p = from + d * (s / steps);
+      final cell = town.cellOnPlane(p.x, p.y, _plane);
+      if (cell != null) _apply(cell.x, cell.y);
+    }
+    _last = to;
+  }
+
+  void strokeEnd() {
+    _raising = null;
+    _last = null;
+  }
+
+  // each cell changes at most once per stroke.
+  void _apply(int x, int y) {
+    if (!_touched.add(terrain.index(x, y))) return;
+    _raising! ? town.raise(x, y) : town.lower(x, y);
+  }
 
   void _clamp() {
     if (!_ready) return;
@@ -134,15 +154,31 @@ class RoagGame extends Game {
     canvas.translate(-camera.x, -camera.y);
     final paint = ui.Paint()..filterQuality = ui.FilterQuality.none;
     canvas.drawImage(ground, ui.Offset.zero, paint);
-    canvas.drawRawAtlas(
-      atlas.image,
-      _propTransforms,
-      _propRects,
-      null,
-      null,
-      null,
-      paint,
-    );
+    if (_sceneRevision != town.revision) {
+      _scene?.dispose();
+      _scene = recordScene(town, atlas);
+      _sceneRevision = town.revision;
+    }
+    canvas.drawPicture(_scene!);
+    _drawTarget(canvas);
     canvas.restore();
+  }
+
+  // a faint outline on the roof or ground cell under the pointer.
+  void _drawTarget(ui.Canvas canvas) {
+    final s = hover;
+    if (s == null) return;
+    final w = toWorld(s), hit = town.pick(w.x, w.y);
+    if (hit == null) return;
+    const c = cellPixels * 1.0;
+    final top =
+        (hit.y - hit.level) * c - (hit.level > 0 ? town.lift(hit.x, hit.y) : 0);
+    canvas.drawRect(
+      ui.Rect.fromLTWH(hit.x * c + .5, top + .5, c - 1, c - 1),
+      ui.Paint()
+        ..style = ui.PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..color = const ui.Color(0x99fff6dc),
+    );
   }
 }

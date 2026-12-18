@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flame/game.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -8,6 +9,8 @@ import 'package:flutter/widgets.dart';
 import 'game.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  if (kIsWeb) BrowserContextMenu.disableContextMenu(); // right click removes
   final param = int.tryParse(Uri.base.queryParameters['seed'] ?? '');
   final seed = param ?? math.Random().nextInt(1 << 30);
   runApp(RoagApp(game: RoagGame(seed: seed)));
@@ -57,6 +60,11 @@ class _RoagAppState extends State<RoagApp> {
 
   Vector2 _v(Offset o) => Vector2(o.dx, o.dy);
 
+  void _endPointer() {
+    _panFrom = null;
+    game.strokeEnd();
+  }
+
   @override
   void dispose() {
     _focus.dispose();
@@ -71,18 +79,27 @@ class _RoagAppState extends State<RoagApp> {
       autofocus: true,
       onKeyEvent: _key,
       child: Listener(
-        // middle-drag pans; left and right clicks are reserved for building.
+        // left builds, right removes (hold to paint); middle-drag pans.
         onPointerDown: (e) {
-          if (e.buttons & kMiddleMouseButton != 0) _panFrom = e.localPosition;
+          game.hover = _v(e.localPosition);
+          if (e.buttons & kMiddleMouseButton != 0) {
+            _panFrom = e.localPosition;
+          } else if (e.buttons & kSecondaryMouseButton != 0) {
+            game.strokeStart(_v(e.localPosition), raise: false);
+          } else if (e.buttons & kPrimaryButton != 0) {
+            game.strokeStart(_v(e.localPosition), raise: true);
+          }
         },
         onPointerMove: (e) {
+          game.hover = _v(e.localPosition);
           final from = _panFrom;
-          if (from == null) return;
+          if (from == null) return game.strokeTo(_v(e.localPosition));
           game.panBy(_v(e.localPosition - from));
           _panFrom = e.localPosition;
         },
-        onPointerUp: (_) => _panFrom = null,
-        onPointerCancel: (_) => _panFrom = null,
+        onPointerHover: (e) => game.hover = _v(e.localPosition),
+        onPointerUp: (_) => _endPointer(),
+        onPointerCancel: (_) => _endPointer(),
         onPointerSignal: (e) {
           if (e is PointerScrollEvent) {
             final k = math.pow(1.0015, -e.scrollDelta.dy).toDouble();

@@ -129,8 +129,8 @@ Update it as work lands.
 |---|---|---|
 | 0 | Remove Settlement; set up the new app; extract the sprites it needs; deploy | **Done** |
 | 1 | Terrain generation, camera and tile rendering | **Done** |
-| 2 | Placing and removing blocks; buildings that shape themselves; storeys and roofs | Next |
-| 3 | Emergent details (paths, gardens, lamps, jetties and so on) | Planned |
+| 2 | Placing and removing blocks; buildings that shape themselves; storeys and roofs | **Done** |
+| 3 | Emergent details (paths, gardens, lamps, jetties and so on) | Next |
 | 4 | Residents | Planned |
 | 5 | Day and night, seasons, weather and lighting | Planned |
 | 6 | Generated music and ambient sound | Planned |
@@ -194,3 +194,37 @@ Update it as work lands.
 - **Known cost.** Painting takes about 1.5 s in JavaScript (about 0.5 s on the
   VM), behind a loading message. Worth optimising, or moving off the main
   thread, later.
+
+## Milestone 2 · Blocks, storeys and roofs (done)
+
+- **Model** (`lib/town.dart`). The only player state: storeys per cell (1–6).
+  Buildable on meadow, forest, wetland, beach and shallows (on stilts, lifted
+  5 px). Not on deep water, lakes, rivers or rock.
+- **Controls.** Left click adds a block, or a storey when the pointer is on a
+  building. Right click removes the top storey. Holding either paints: each cell
+  changes at most once per stroke, and the stroke stays on the roof level where
+  it started, so dragging across roofs raises them all by one. Pointer movement is
+  interpolated in 3 px steps so fast drags skip no cells. The browser context
+  menu is disabled. A faint outline marks the roof or ground cell under the
+  pointer.
+- **View.** Straight-on oblique: each storey is one 12 px wall tile stacked above
+  its cell, and the roof sits on top. Everything is drawn row by row, back to
+  front, so trees and buildings overlap correctly.
+- **Shaping** (`lib/scene.dart`).
+  - Walls by height: planks (1–2 storeys), brick (3–4), stone (5–6), using
+    Urizen wall, window and door tiles. Their transparent pixels are filled with
+    a mortar or glass colour.
+  - Ground floors that face open land to the south get doors (at least one per
+    connected structure). Windows are scattered on other floors.
+  - Equal-height runs split into houses: roofs at most two cells deep, and seams
+    along a row where a hash says one house ends. Each house picks its own roof
+    colour and wall variant.
+  - Code-drawn gabled roofs: an east–west ridge highlight, a darker back slope,
+    tile courses with staggered joints, a dark eave and gable edges.
+  - Soft shadows fall east, with a contact shadow below each front wall. Props
+    on built cells are hidden.
+- **Cost.** The scene is recorded into one picture whenever the town changes.
+  About 20 ms on the VM for 1,163 built cells (slower in JavaScript). Per-row
+  caching is an option in milestone 7 if big towns hitch.
+- **Dev aid.** `tool/screenshot.mjs` replays mouse input from
+  `MOUSE='[["down", x, y, "left"], ["move", x, y], ["up", x, y]]'`.

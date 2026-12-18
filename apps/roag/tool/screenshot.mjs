@@ -1,6 +1,7 @@
 // Dev aid: node tool/screenshot.mjs URL OUT.png [waitMs] [width] [height] [script]
 // Drives headless Chromium over the DevTools protocol, waits in real time, saves a PNG.
 // An optional script (JS source) runs in the page after the wait, before the shot.
+// MOUSE='[["down"|"up"|"move", x, y, "left"|"right"], ...]' replays mouse input.
 // WHEEL=dy sends one mouse-wheel event at the centre (zoom), then waits a moment.
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdtempSync } from 'node:fs';
@@ -52,6 +53,19 @@ try {
     });
     await sleep(1500);
   }
+  let pressed = 'none';
+  for (const [kind, x, y, button = 'left'] of JSON.parse(process.env.MOUSE || '[]')) {
+    const type = { down: 'mousePressed', up: 'mouseReleased', move: 'mouseMoved' }[kind];
+    if (kind === 'down') pressed = button;
+    const mask = { none: 0, left: 1, right: 2 }[kind === 'up' ? 'none' : pressed];
+    await send('Input.dispatchMouseEvent', {
+      type, x, y, button: kind === 'move' ? pressed : button, buttons: mask,
+      clickCount: kind === 'move' ? 0 : 1,
+    });
+    if (kind === 'up') pressed = 'none';
+    await sleep(30);
+  }
+  if (process.env.MOUSE) await sleep(1500);
   const shot = await send('Page.captureScreenshot', { format: 'png' });
   writeFileSync(out, Buffer.from(shot.result.data, 'base64'));
   ws.close();

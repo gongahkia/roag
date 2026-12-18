@@ -1,0 +1,78 @@
+import 'terrain.dart';
+import 'terrain_image.dart' show cellPixels;
+
+/// The player's edits: storeys stacked on cells. Everything else is derived.
+class Town {
+  Town(this.terrain);
+
+  final Terrain terrain;
+  static const maxStoreys = 6;
+  static const stiltLift = 5.0; // buildings in shallows stand on posts
+  final storeys = <int, int>{}; // cell index -> 1..maxStoreys, insertion order
+  int revision = 0;
+
+  int heightAt(int x, int y) =>
+      terrain.inside(x, y) ? storeys[terrain.index(x, y)] ?? 0 : 0;
+
+  /// building is allowed on dry land and in coastal shallows (on stilts).
+  bool buildable(int x, int y) {
+    if (!terrain.inside(x, y)) return false;
+    return switch (terrain.at(x, y)) {
+      Ground.meadow ||
+      Ground.forest ||
+      Ground.beach ||
+      Ground.wetland ||
+      Ground.shallows => true,
+      _ => false,
+    };
+  }
+
+  double lift(int x, int y) =>
+      terrain.at(x, y) == Ground.shallows ? stiltLift : 0;
+
+  /// adds one storey (or a first block). Returns whether anything changed.
+  bool raise(int x, int y) {
+    if (!buildable(x, y)) return false;
+    final i = terrain.index(x, y), h = storeys[i] ?? 0;
+    if (h >= maxStoreys) return false;
+    storeys[i] = h + 1;
+    revision++;
+    return true;
+  }
+
+  /// removes the top storey. Returns whether anything changed.
+  bool lower(int x, int y) {
+    if (!terrain.inside(x, y)) return false;
+    final i = terrain.index(x, y), h = storeys[i] ?? 0;
+    if (h == 0) return false;
+    if (h == 1) {
+      storeys.remove(i);
+    } else {
+      storeys[i] = h - 1;
+    }
+    revision++;
+    return true;
+  }
+
+  /// the frontmost thing drawn at a world point: a building (its roof level)
+  /// or the ground (level 0). Null outside the map.
+  ({int x, int y, int level})? pick(double wx, double wy) {
+    final x = (wx / cellPixels).floor(), gy = (wy / cellPixels).floor();
+    if (x < 0 || x >= terrain.width) return null;
+    for (var y = gy + maxStoreys + 1; y >= gy; y--) {
+      final h = heightAt(x, y);
+      if (h == 0) continue;
+      final l = lift(x, y);
+      final top = (y - h) * cellPixels - l, bottom = (y + 1) * cellPixels - l;
+      if (wy >= top && wy < bottom) return (x: x, y: y, level: h);
+    }
+    return terrain.inside(x, gy) ? (x: x, y: gy, level: 0) : null;
+  }
+
+  /// the cell whose roof (or ground, for level 0) lies under a world point.
+  ({int x, int y})? cellOnPlane(double wx, double wy, int level) {
+    final x = (wx / cellPixels).floor();
+    final y = ((wy + level * cellPixels) / cellPixels).floor();
+    return terrain.inside(x, y) ? (x: x, y: y) : null;
+  }
+}
