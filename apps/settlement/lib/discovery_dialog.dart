@@ -38,7 +38,7 @@ class DiscoveryDialog extends StatelessWidget {
             children: [
               Text(
                 region.freeBuild
-                    ? 'Creative includes every discoverable environment. Learn building plans for free in the tech tree.'
+                    ? 'Creative includes every discoverable environment and every building.'
                     : region.progression != ProgressionMode.discovery
                     ? (region.researchOnlyConstruction
                           ? 'Building plans are available through the tech tree.'

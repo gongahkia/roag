@@ -139,9 +139,7 @@ extension RegionalTechnology on SettlementRegion {
 
   bool furnishingAvailable(String id) {
     final research = Technology.byFurnishing[id];
-    return (!researchOnlyConstruction && freeBuild) ||
-        research == null ||
-        hasTechnology(research);
+    return freeBuild || research == null || hasTechnology(research);
   }
 
   bool _grantTechnology(Technology node) {

@@ -476,7 +476,7 @@ class Colony extends Residents {
   double moveSegment(Resident r, Cell target, double dt, double speed) {
     if (r.activity != Activity.settling &&
         r.segmentSpeed == 0 &&
-        timeOfDay >= Rules.nightStart) {
+        timeOfDay >= cycle.nightStart) {
       final visit = visits[r.homeId];
       if (visit != null && _holdAtNight(visit, target)) return -1;
     }
@@ -547,6 +547,8 @@ class Colony extends Residents {
             incident!.state == 'grazing' &&
             incident!.target == id;
     session.clock = () => clock;
+    session.stranding = (before, after) =>
+        lifeRules >= 1 ? strandingIssue(before, after) : null;
     visitorRng = 1 + (world.seed + 67211) % 2147483646;
     climate = Climate(
       world.seed,
@@ -574,14 +576,13 @@ class Colony extends Residents {
   }
   int get day => (clock / Rules.day).floor() + 1;
   double get timeOfDay => clock % Rules.day;
-  String get phase => timeOfDay < Rules.morningEnd
-      ? 'Morning'
-      : timeOfDay < Rules.eveningStart
-      ? 'Day'
-      : timeOfDay < Rules.nightStart
-      ? 'Evening'
-      : 'Night';
-  bool get workPeriod => timeOfDay >= 3 && timeOfDay < Rules.eveningStart;
+  // 0: original abstract day. 1: 24-hour clock, night shifts, stranding guard.
+  int lifeRules = 0;
+  DayCycle get cycle => lifeRules >= 1 ? DayCycle.hours24 : DayCycle.legacy;
+  String get phase => cycle.phaseAt(timeOfDay);
+  String get timeLabel => cycle.labelAt(timeOfDay);
+  bool get workPeriod => cycle.dayWork(timeOfDay);
+  bool get nightWorkPeriod => lifeRules >= 1 && cycle.nightWork(timeOfDay);
   Iterable<MapEntry<String, Cell>> places(Place kind) =>
       world.placesByKind[kind] ?? const [];
   bool connected(Resident r) {
@@ -885,7 +886,46 @@ class Colony extends Residents {
     }
   }
 
-  bool _assign(Resident r) {
+  // refuses road removal that would cut off a home or a person on the road.
+  String? strandingIssue(Landscape before, Landscape after) {
+    final lost = before.activePaths.difference(after.activePaths);
+    if (lost.isEmpty) return null;
+    final cut = <String>[];
+    for (final r in people.values) {
+      final home = r.active ? before.cottages[r.homeId] : null;
+      if (home != null &&
+          before.access(home) != null &&
+          after.access(home) == null) {
+        cut.add(r.name);
+      }
+    }
+    if (cut.isNotEmpty) {
+      return 'Blocked · ${cut.length == 1 ? '${cut.first}’s home' : '${cut.length} homes'} would be cut off from the roads.';
+    }
+    for (final r in [...people.values, ...visits.values.map((v) => v.actor)]) {
+      if (!r.active || !r.visible) continue;
+      if (lost.contains(r.cell) ||
+          r.route.isNotEmpty && lost.contains(r.route.first)) {
+        return 'Blocked · ${r.name} is on this road. Try again once they pass.';
+      }
+    }
+    return null;
+  }
+
+  bool nightWorker(Resident r) =>
+      lifeRules >= 1 && kind(r.workId)?.nightShift == true;
+  // shift-mismatched places are not offered once lifeRules split day and night work.
+  bool _shiftMatches(String id, bool night) =>
+      lifeRules < 1 || (kind(id)?.nightShift ?? false) == night;
+
+  bool _startNightShift(Resident r) {
+    if (r.workId != null && !nightWorker(r)) return false;
+    return (clock - r.lastWork > Rules.workRetryAfter ||
+            clock - r.lastSocial < climate.socialRepeat(clock)) &&
+        _assign(r, night: true);
+  }
+
+  bool _assign(Resident r, {bool night = false}) {
     if (r.workId != null && !workSourceAvailable(r.workId)) {
       r.workId = null;
       _countsDirty = true;
@@ -902,7 +942,7 @@ class Colony extends Residents {
     var reachable = false;
     final candidates = <(String, double)>[];
     for (final p in workplaces) {
-      if (!workSourceAvailable(p.key)) continue;
+      if (!workSourceAvailable(p.key) || !_shiftMatches(p.key, night)) continue;
       final access = placeAccess(p.key);
       if (access == null) continue;
       final distance = travelDistance(r.cell, access);
@@ -1253,7 +1293,12 @@ class Colony extends Residents {
         if (go(r, target, Activity.gatheringTravel)) return;
       }
     }
-    if (phase == 'Night') {
+    if (nightWorkPeriod && _startNightShift(r)) {
+      r.destination = r.workId;
+      if (go(r, placeAccess(r.workId)!, Activity.workTravel)) return;
+    }
+    // night workers sleep through the Day phase instead of the night.
+    if (phase == (nightWorker(r) ? 'Day' : 'Night')) {
       final home = world.access(world.cottages[r.homeId]!);
       if (r.cell == home) {
         r.activity = Activity.resting;
@@ -1269,7 +1314,7 @@ class Colony extends Residents {
         _seekSocial(r)) {
       return;
     }
-    if (workPeriod && _startShift(r)) {
+    if (workPeriod && !nightWorker(r) && _startShift(r)) {
       r.destination = r.workId;
       if (go(r, placeAccess(r.workId)!, Activity.workTravel)) {
         if (r.activity == Activity.workTravel) r.say(Reason.offWork);
@@ -2124,6 +2169,7 @@ class Colony extends Residents {
     'colony': {
       if (society.initialised) 'society': society.toJson(),
       if (households.enabled) 'households': households.toJson(),
+      if (lifeRules > 0) 'lifeRules': lifeRules,
       if (gates.isNotEmpty)
         'gates': {
           'version': 1,
@@ -2252,6 +2298,9 @@ class Colony extends Residents {
       );
     }
     colony.households.restore(d['households'], world, colony.clock);
+    if (d['lifeRules'] != null) {
+      colony.lifeRules = integer(d, 'lifeRules', 1, 1);
+    }
     colony.restoreFerries(d['ferries']);
     colony.restoreHabitats(d['habitats']);
     if (d['society'] != null) {

@@ -15,7 +15,7 @@ enum PlayMode {
   ),
   creative(
     'Creative',
-    'Build and research for free. Events are non-destructive.',
+    'Build anything for free from the start. Events are non-destructive.',
   );
 
   final String label, description;
@@ -44,6 +44,7 @@ class WorldDraft {
     bool paidTechnology = false,
     bool ecologicalTerrain = false,
     bool livingTowns = false,
+    bool lifeRules = false,
   }) {
     final r = SettlementRegion.fromColony(
       Colony(
@@ -76,6 +77,7 @@ class WorldDraft {
     if (livingTowns) {
       r.enableHouseholdLife(fresh: true);
     }
+    if (lifeRules) r.enableLifeRules();
     if (frontiers || preset.newFrontier) r.enableFrontiers();
     if (guidedConstruction || knowledgeProgression || paidTechnology) {
       if (paidTechnology) {

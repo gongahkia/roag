@@ -205,7 +205,7 @@ void main() {
     },
   );
 
-  test('legacy tools are retained and Creative research costs nothing', () {
+  test('legacy tools are retained and Creative needs no research', () {
     final legacy = start(paid: false);
     final initial = Tool.values.where(legacy.toolAvailable).toSet();
     expect(legacy.technologyPrice(Technology.homesteads), 0);
@@ -227,23 +227,13 @@ void main() {
 
     final creative = start(mode: PlayMode.creative);
     final money = creative.active.colony.session.money;
-    expect(
-      ConstructionCatalogue.ranked(creative, {}).toSet(),
-      ConstructionProgression.foundation,
-    );
+    // Creative offers every tool from the start without the tech tree.
+    expect(Tool.values.every(creative.toolAvailable), isTrue);
+    expect(creative.hasTechnology(Technology.roads), isFalse);
     final session = creative.active.colony.session;
     final road = session.world.arrival.neighbours.firstWhere(
       (cell) => session.world.contains(cell) && session.world.at(cell).path,
     );
-    // Both the free preview and a forged pre-lock placement use the same check.
-    expect(session.preview(Tool.stoneRoad, road).valid, isFalse);
-    expect(
-      session.commit(evaluate(session.world, Tool.stoneRoad, road)),
-      isFalse,
-    );
-    session.beginStroke(Tool.stoneRoad, road);
-    expect(session.finishStroke(), isFalse);
-    expect(creative.researchTechnology(Technology.roads), isTrue);
     expect(session.commit(session.preview(Tool.stoneRoad, road)), isTrue);
     expect(session.money, money);
   });

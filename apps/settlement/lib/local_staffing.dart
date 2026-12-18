@@ -94,7 +94,7 @@ extension LocalStaffing on Colony {
     var best = double.infinity;
     for (final site in workplaces) {
       final id = site.key;
-      if (jobs(id) != 0) continue;
+      if (jobs(id) != 0 || !_shiftMatches(id, false)) continue;
       final priority = needsMarket && kind(id) == Place.market;
       if (market && !priority) continue;
       final access = placeAccess(id);

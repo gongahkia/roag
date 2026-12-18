@@ -5,6 +5,9 @@ executable repository state determine completion; the owner's handoff determines
 product intent. [PROJECT_VISION.md](PROJECT_VISION.md) holds that intent and
 [ENGINEERING_GUIDE.md](ENGINEERING_GUIDE.md) maps the current code and workflow.
 
+**Current direction (18 December 2026):** layered colony-simulation depth is tracked
+in [COLONY_SIM_PLAN.md](COLONY_SIM_PLAN.md).
+
 **Current hosting decision:** public Pages was removed at the owner's request on
 22 November 2026; its URL returned 404 in the recorded removal verification and the combined Settlement build/deploy
 workflow is disabled. Continue locally. Do not republish without a new explicit

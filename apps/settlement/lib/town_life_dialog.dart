@@ -436,7 +436,9 @@ class _TownChroniclePanelState extends State<TownChroniclePanel> {
         ifAbsent: () => 0,
       );
       final key = ValueKey((entry, occurrence));
-      next[key] = previous[key] ?? _ChronicleLine(key, entry, currentCalendar);
+      next[key] =
+          previous[key] ??
+          _ChronicleLine(key, entry, currentCalendar, colony.cycle);
     }
     entries = next;
     filter();
@@ -476,7 +478,7 @@ class _TownChroniclePanelState extends State<TownChroniclePanel> {
     final inbox = widget.notices;
     final pending = inbox.fold(0, (count, entry) => count + entry.pending);
     final date = Text(
-      'Day ${colony.day} · ${colony.phase}',
+      'Day ${colony.day} · ${colony.timeLabel}',
       style: const TextStyle(
         fontSize: 11,
         fontWeight: FontWeight.bold,
@@ -622,13 +624,14 @@ class _InboxLabel extends StatelessWidget {
 }
 
 class _ChronicleLine {
-  _ChronicleLine(this.key, this.entry, this.calendar);
+  _ChronicleLine(this.key, this.entry, this.calendar, this.cycle);
 
   final Key key;
   final ChronicleNews entry;
   final Calendar calendar;
+  final DayCycle cycle;
   late final date =
-      '${newsDate(entry.at)} · ${calendar.season(entry.at).label}';
+      '${newsDate(entry.at, cycle)} · ${calendar.season(entry.at).label}';
   late final searchText = '$date ${entry.tone.label} ${entry.text}'
       .toLowerCase();
   late final widget = _ChronicleRow(key: key, entry: entry, date: date);
@@ -853,17 +856,8 @@ String residentNotes(Colony colony, Resident person) {
   ].join(' ');
 }
 
-String newsDate(double clock) {
-  final time = clock % Rules.day;
-  final phase = time < Rules.morningEnd
-      ? 'Morning'
-      : time < Rules.eveningStart
-      ? 'Day'
-      : time < Rules.nightStart
-      ? 'Evening'
-      : 'Night';
-  return 'Day ${(clock / Rules.day).floor() + 1} · $phase';
-}
+String newsDate(double clock, [DayCycle cycle = DayCycle.legacy]) =>
+    'Day ${(clock / Rules.day).floor() + 1} · ${cycle.labelAt(clock % Rules.day)}';
 
 String storyText(Colony colony, StoryFact fact) {
   if (fact.kind == 'warning') {

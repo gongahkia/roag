@@ -545,7 +545,8 @@ class TownButtons extends StatelessWidget {
                   ShelfButton(
                     'Town chronicle',
                     onChronicle,
-                    hint: '$date · ${colony.weather.label} · ${colony.phase}',
+                    hint:
+                        '$date · ${colony.weather.label} · ${colony.timeLabel}',
                     child: Text(date, style: const TextStyle(fontSize: 12)),
                   ),
                 ],
@@ -627,7 +628,7 @@ class TownMenu extends StatelessWidget {
     final tools = [
       ('region', 'Region', 'gate-sign'),
       ('people', 'Townsfolk', 'resident'),
-      ('knowledge', 'Tech tree', 'reading-bookcase'),
+      if (!region.freeBuild) ('knowledge', 'Tech tree', 'reading-bookcase'),
       ('almanac', 'Almanac', 'signet-archive'),
       ('inbox', 'Letters', 'round3-written-scroll'),
       ('chronicle', 'Chronicle', 'round3-calendar'),

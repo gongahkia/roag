@@ -1,3 +1,55 @@
+// phase boundaries within one Rules.day; legacy keeps the original abstract day.
+class DayCycle {
+  final double morningEnd, eveningStart, nightStart, workStart, workEnd;
+  final double nightWorkStart,
+      nightWorkEnd; // night-shift window within one day
+  final bool hours; // true: show a 24-hour clock where 0s is 06:00
+  const DayCycle._(
+    this.morningEnd,
+    this.eveningStart,
+    this.nightStart,
+    this.workStart,
+    this.workEnd,
+    this.nightWorkStart,
+    this.nightWorkEnd,
+    this.hours,
+  );
+  static const legacy = DayCycle._(15, 90, 125, 3, 90, 125, 150, false);
+  // 6.25s per hour from 06:00: morning 06-09, day 09-18, evening 18-22, night 22-06.
+  // day shifts 06:30-18:00, night shifts 20:00-05:30.
+  static const hours24 = DayCycle._(
+    18.75,
+    75,
+    100,
+    3.125,
+    75,
+    87.5,
+    146.875,
+    true,
+  );
+  static const secondsPerHour = Rules.day / 24, dawnHour = 6;
+  String phaseAt(double time) => time < morningEnd
+      ? 'Morning'
+      : time < eveningStart
+      ? 'Day'
+      : time < nightStart
+      ? 'Evening'
+      : 'Night';
+  bool dayWork(double time) => time >= workStart && time < workEnd;
+  bool nightWork(double time) => time >= nightWorkStart && time < nightWorkEnd;
+  // minutes since midnight for the 24-hour clock.
+  int minuteOfDay(double time) =>
+      ((dawnHour * 60 + time / secondsPerHour * 60).floor()) % (24 * 60);
+  String clockAt(double time) {
+    final m = minuteOfDay(time);
+    return '${(m ~/ 60).toString().padLeft(2, '0')}:${(m % 60).toString().padLeft(2, '0')}';
+  }
+
+  // "07:30 · Morning" with hours, otherwise the phase alone.
+  String labelAt(double time) =>
+      hours ? '${clockAt(time)} · ${phaseAt(time)}' : phaseAt(time);
+}
+
 // all tunable colony rules use simulation seconds and thousandths of a coin.
 abstract final class Rules {
   static const minCameraZoom = 1.0, maxCameraZoom = 6.0;

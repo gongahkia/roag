@@ -926,6 +926,9 @@ enum Place {
     duckPond => true,
     _ => false,
   };
+  // staffed 20:00-05:30 under Colony.lifeRules >= 1; protective places stay on day duty.
+  bool get nightShift =>
+      this == bakehouse || this == inn || this == mushroomFarm;
   double get workDuration => this == ferryLanding
       ? 60
       : protective
@@ -2543,19 +2546,27 @@ class LandscapeSession {
   bool Function(String)? unsafeBuilding;
   bool Function(Tool)? available;
   bool Function(Cell)? mountainCrew;
+  // a reason when the edit would strand people; refuses player road removal.
+  String? Function(Landscape before, Landscape after)? stranding;
   double Function()? clock;
   BrushStroke? stroke;
   BuildingCondition condition(String id) =>
       conditions.putIfAbsent(id, () => BuildingCondition());
-  Placement preview(Tool tool, Cell c) => evaluate(
-    world,
-    tool,
-    c,
-    conditions: conditions,
-    unsafe: unsafeBuilding,
-    available: available,
-    mountainCrew: mountainCrew,
-  );
+  Placement preview(Tool tool, Cell c) {
+    final plan = evaluate(
+      world,
+      tool,
+      c,
+      conditions: conditions,
+      unsafe: unsafeBuilding,
+      available: available,
+      mountainCrew: mountainCrew,
+    );
+    if (tool != Tool.remove || !plan.valid) return plan;
+    final issue = stranding?.call(world, plan.after!);
+    return issue == null ? plan : Placement(world, null, c, issue);
+  }
+
   int revision = 0;
   int money;
   bool unlimited;
@@ -2653,6 +2664,13 @@ class LandscapeSession {
       historyError = 'Wait for the ferry to clear this crossing.';
       return false;
     }
+    if (_undo.last.repairs.isEmpty) {
+      final issue = stranding?.call(world, _undo.last.before);
+      if (issue != null) {
+        historyError = issue;
+        return false;
+      }
+    }
     final edit = _undo.removeLast();
     if (edit.repairs.isNotEmpty) {
       if (edit.repairs.any(
@@ -2705,6 +2723,13 @@ class LandscapeSession {
       _redo.removeLast();
       historyError = 'This repair changed after Undo. Make a new Repair stroke at its current cost.';
       return false;
+    }
+    if (edit.repairs.isEmpty) {
+      final issue = stranding?.call(world, edit.after);
+      if (issue != null) {
+        historyError = issue;
+        return false;
+      }
     }
     _redo.removeLast();
     if (edit.repairs.isNotEmpty) {
@@ -2905,6 +2930,7 @@ class LandscapeSession {
       unsafe: unsafeBuilding,
       available: available,
       mountainCrew: mountainCrew,
+      stranding: stranding,
       source: copying ? start : null,
     );
     if (copying) {
@@ -3069,6 +3095,7 @@ class BrushStroke {
   final bool Function(String)? unsafe;
   final bool Function(Tool)? available;
   final bool Function(Cell)? mountainCrew;
+  final String? Function(Landscape before, Landscape after)? stranding;
   final List<RepairChange> repairChanges = [];
   int price = 0;
   BrushStroke(
@@ -3080,6 +3107,7 @@ class BrushStroke {
     this.unsafe,
     this.available,
     this.mountainCrew,
+    this.stranding,
     this.source,
   }) : staged = before;
   void paintTo(Cell target) {
@@ -3154,6 +3182,14 @@ class BrushStroke {
         } else if (tool.isRoad && !lot.path && lot.terrain == Terrain.rock) {
           choice = Tool.mountainCut;
           plan = attempt(staged, choice);
+        }
+      }
+      if (plan.valid && choice == Tool.remove) {
+        // judged against the stroke's starting world, so drags accumulate.
+        final issue = stranding?.call(before, plan.after!);
+        if (issue != null) {
+          firstInvalid ??= Placement(staged, null, c, issue);
+          continue;
         }
       }
       final cost = free ? 0 : plan.cost + (clearing?.cost ?? 0);

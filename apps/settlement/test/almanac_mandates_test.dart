@@ -42,59 +42,59 @@ void main() {
     }
   });
 
-  testWidgets(
-    'almanac search follows researched items and recorded sightings',
-    (tester) async {
-      final r = const WorldDraft(
-        '202',
-        EnvironmentPreset.plains,
-        PlayMode.creative,
-      ).createRegion(paidTechnology: true);
-      r.almanac.enabled = true;
-      r.collectAlmanac();
-      await tester.pumpWidget(MaterialApp(home: AlmanacDialog(r, {})));
-      await tester.pump();
-      await tester.enterText(find.byType(TextField), 'Loom Weight');
-      await tester.pump();
-      expect(find.text('No matching entries.'), findsOneWidget);
-      learn(r, Technology.loomWeight);
-      await tester.pump(const Duration(seconds: 2));
-      expect(
-        find.descendant(
-          of: find.byType(ListTile),
-          matching: find.text('Loom Weight'),
-        ),
-        findsOneWidget,
-      );
-      await tester.enterText(find.byType(TextField), 'hippo');
-      await tester.pump();
-      expect(find.text('No matching entries.'), findsOneWidget);
-      r.almanac.see('fauna:hippo');
-      await tester.pump(const Duration(seconds: 2));
-      expect(
-        find.descendant(
-          of: find.byType(ListTile),
-          matching: find.text('Hippo'),
-        ),
-        findsOneWidget,
-      );
-      await tester.enterText(find.byType(TextField), '');
-      await tester.pump();
-      int rows() => tester
-          .widget<ListView>(find.byType(ListView))
-          .childrenDelegate
-          .estimatedChildCount!;
-      final discoveredRows = rows();
-      tester
-          .widget<FilterChip>(
-            find.widgetWithText(FilterChip, 'Show undiscovered'),
-          )
-          .onSelected!(true);
-      await tester.pump();
-      expect(rows() - discoveredRows, inInclusiveRange(1, 7));
-      await tester.pumpWidget(const SizedBox.shrink());
-    },
-  );
+  testWidgets('almanac search follows researched items and recorded sightings', (
+    tester,
+  ) async {
+    final r = const WorldDraft(
+      '202',
+      EnvironmentPreset.plains,
+      PlayMode.creative,
+    ).createRegion(paidTechnology: true);
+    r.almanac.enabled = true;
+    r.collectAlmanac();
+    await tester.pumpWidget(MaterialApp(home: AlmanacDialog(r, {})));
+    await tester.pump();
+    await tester.enterText(find.byType(TextField), 'Loom Weight');
+    await tester.pump();
+    expect(find.text('No matching entries.'), findsOneWidget);
+    learn(r, Technology.loomWeight);
+    await tester.pump(const Duration(seconds: 2));
+    expect(
+      find.descendant(
+        of: find.byType(ListTile),
+        matching: find.text('Loom Weight'),
+      ),
+      findsOneWidget,
+    );
+    await tester.enterText(find.byType(TextField), 'hippo');
+    await tester.pump();
+    // Creative already lists the Hippo Sanctuary; the animal needs a sighting.
+    expect(
+      find.descendant(of: find.byType(ListTile), matching: find.text('Hippo')),
+      findsNothing,
+    );
+    r.almanac.see('fauna:hippo');
+    await tester.pump(const Duration(seconds: 2));
+    expect(
+      find.descendant(of: find.byType(ListTile), matching: find.text('Hippo')),
+      findsOneWidget,
+    );
+    await tester.enterText(find.byType(TextField), '');
+    await tester.pump();
+    int rows() => tester
+        .widget<ListView>(find.byType(ListView))
+        .childrenDelegate
+        .estimatedChildCount!;
+    final discoveredRows = rows();
+    tester
+        .widget<FilterChip>(
+          find.widgetWithText(FilterChip, 'Show undiscovered'),
+        )
+        .onSelected!(true);
+    await tester.pump();
+    expect(rows() - discoveredRows, inInclusiveRange(1, 7));
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
 
   test('every individual sprite has two reader-facing Almanac fields', () {
     final frames =

@@ -137,7 +137,7 @@ class _LandscapePageState extends State<LandscapePage> {
         'shore',
       _ when biome == EnvironmentPreset.river => 'river',
       _ when colony.season == Season.winter => 'wind',
-      _ when colony.timeOfDay >= Rules.nightStart => 'night',
+      _ when colony.timeOfDay >= colony.cycle.nightStart => 'night',
       _ => 'birds',
     };
     if (bed != ambience) {
@@ -243,6 +243,7 @@ class _LandscapePageState extends State<LandscapePage> {
           paidTechnology: true,
           ecologicalTerrain: true,
           livingTowns: true,
+          lifeRules: true,
         );
     try {
       final saved = browser.loadLocal();
@@ -1590,6 +1591,7 @@ class _LandscapePageState extends State<LandscapePage> {
               paidTechnology: true,
               ecologicalTerrain: true,
               livingTowns: true,
+              lifeRules: true,
             ),
           );
           if (prepared == null || !mounted) return;
@@ -2322,14 +2324,15 @@ class _LandscapePageState extends State<LandscapePage> {
                 Wrap(
                   spacing: 4,
                   children: [
-                    TextButton.icon(
-                      onPressed: () => menu('knowledge'),
-                      icon: const Icon(Icons.account_tree_outlined, size: 14),
-                      label: const Text(
-                        'Tech tree',
-                        style: TextStyle(fontSize: 10),
+                    if (!region.freeBuild)
+                      TextButton.icon(
+                        onPressed: () => menu('knowledge'),
+                        icon: const Icon(Icons.account_tree_outlined, size: 14),
+                        label: const Text(
+                          'Tech tree',
+                          style: TextStyle(fontSize: 10),
+                        ),
                       ),
-                    ),
                     TextButton.icon(
                       onPressed: () => menu('almanac'),
                       icon: const SizedBox.square(

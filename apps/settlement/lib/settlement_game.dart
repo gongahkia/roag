@@ -1370,7 +1370,7 @@ class SettlementGame extends FlameGame {
     }
     final hour = colony.timeOfDay;
     final shade = math
-        .min((hour - Rules.nightStart + 10) / 10, (Rules.day - hour) / 8)
+        .min((hour - colony.cycle.nightStart + 10) / 10, (Rules.day - hour) / 8)
         .clamp(0.0, 1.0);
     if (shade > 0) {
       canvas.drawRect(
@@ -2625,7 +2625,7 @@ class _LandscapeLayer extends Component {
     }
     if (lot.cottage != null) {
       final resident = game.colony.people[id];
-      if (game.colony.timeOfDay >= Rules.nightStart &&
+      if (game.colony.timeOfDay >= game.colony.cycle.nightStart &&
           resident?.activity == Activity.resting) {
         canvas.drawRect(Rect.fromLTWH(x + 7, y + 7, 2, 2), _litWindow);
       } else if (!game.overviewDetail &&

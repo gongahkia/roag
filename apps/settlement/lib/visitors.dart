@@ -527,7 +527,7 @@ extension LivingVisitors on Colony {
     for (final v in visits.values.toList()) {
       final r = v.actor;
       if (r.ferryRide != null) continue;
-      final night = timeOfDay >= Rules.nightStart;
+      final night = timeOfDay >= cycle.nightStart;
       if (v.waitingForDawn) {
         if (night &&
             r.route.isNotEmpty &&

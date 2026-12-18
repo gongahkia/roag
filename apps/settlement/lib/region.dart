@@ -410,6 +410,13 @@ class SettlementRegion {
     }
     return region;
   }
+  // 24-hour clock, night shifts and the road stranding guard for new worlds.
+  void enableLifeRules() {
+    for (final town in towns.values) {
+      town.colony.lifeRules = 1;
+    }
+  }
+
   void enableHouseholdLife({bool fresh = false}) {
     final used = <String>{};
     final reserved = {
@@ -1340,6 +1347,7 @@ class SettlementRegion {
     final c = _regionalColony(site);
     c.adaptivePlanning = capital.colony.adaptivePlanning;
     c.households.enabled = capital.colony.households.enabled;
+    c.lifeRules = capital.colony.lifeRules;
     if (c.households.enabled) {
       final used = {
         for (final town in towns.values) ...town.colony.livingNames,

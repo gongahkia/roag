@@ -2,6 +2,8 @@ part of 'region.dart';
 
 extension SeasonalDiscoveries on SettlementRegion {
   bool toolAvailable(Tool tool) {
+    // Creative builds everything from the start; no tech tree is required.
+    if (freeBuild) return true;
     if (researchOnlyConstruction) {
       final node = constructionResearch(tool);
       return node != null && hasTechnology(node);
