@@ -5,6 +5,7 @@ import 'daylight.dart';
 import 'detail_art.dart';
 import 'details.dart';
 import 'rng.dart';
+import 'seasons.dart';
 import 'sprites.dart';
 import 'terrain.dart';
 import 'terrain_image.dart' show cellPixels;
@@ -158,6 +159,8 @@ SceneLayers recordScene(
   Iterable<Detail>? items,
   Set<int> hidden = const {},
   Map<int, double> alpha = const {},
+  PlantLook? look,
+  double snow = 0,
 }) {
   final t = town.terrain, layout = details.layout;
   var recorder = PictureRecorder();
@@ -178,6 +181,30 @@ SceneLayers recordScene(
       rows[p.y].add(p);
     }
   }
+  // spring brings extra flowers to open meadow.
+  final spring = look?.season.spring ?? 0;
+  if (spring > 0) {
+    for (var i = 0; i < t.ground.length; i++) {
+      if (t.ground[i] != Ground.meadow || details.clears(i)) continue;
+      final x = i % t.width, y = i ~/ t.width;
+      if (town.heightAt(x, y) > 0) continue;
+      final h = hash01(t.seed, i, 98);
+      if (h >= .07 * spring) continue;
+      rows[y].add(
+        Prop(
+          x,
+          y,
+          const [
+            'habitat-leafy-flower',
+            'habitat-violet-flower',
+            'habitat-flowering-sprig',
+          ][hash(t.seed, i, 101) % 3],
+          (hash(t.seed, i, 99) % 7 - 3).toDouble(),
+          (hash(t.seed, i, 100) % 5 - 2).toDouble(),
+        ),
+      );
+    }
+  }
   final base = recorder.endRecording();
   final pictures = List<Picture?>.filled(t.height, null);
   final windows = <Window>[], lamps = <(Offset, int)>[];
@@ -191,18 +218,18 @@ SceneLayers recordScene(
     if (row.isEmpty && !built && rowItems[y].isEmpty) continue;
     recorder = PictureRecorder();
     canvas = Canvas(recorder);
-    if (row.isNotEmpty) _drawProps(canvas, atlas, row, sprite);
+    if (row.isNotEmpty) _drawProps(canvas, atlas, row, sprite, look, t.width);
     for (var x = 0; x < t.width; x++) {
       final h = town.heightAt(x, y);
       if (h == 0) continue;
-      _drawBuilding(canvas, atlas, town, layout, x, y, h, fill, windows);
+      _drawBuilding(canvas, atlas, town, layout, x, y, h, fill, windows, snow);
       final lift = town.lift(x, y);
       occluders[y].add(
         Rect.fromLTWH(x * _c, (y - h) * _c - lift, _c, (h + 1) * _c + lift),
       );
     }
     for (final d in rowItems[y]) {
-      drawDetail(canvas, atlas, town, d);
+      drawDetail(canvas, atlas, town, d, look);
       if (d.kind == Kind.lamp) {
         // the lamp hangs to the right on 'streetlamp-a', left on '-b'.
         final hx = d.sprite == 'streetlamp-a' ? 8.5 : 3.5;
@@ -297,22 +324,43 @@ Picture recordLights(SceneLayers scene, SpriteAtlas atlas, int seed, double f) {
   return recorder.endRecording();
 }
 
-void _drawProps(Canvas canvas, SpriteAtlas atlas, List<Prop> row, Paint p) {
-  final xf = Float32List(row.length * 4), rects = Float32List(row.length * 4);
-  for (var k = 0; k < row.length; k++) {
-    final prop = row[k], src = atlas[prop.sprite];
-    xf
-      ..[k * 4] = 1
-      ..[k * 4 + 1] = 0
-      ..[k * 4 + 2] = prop.x * cellPixels + prop.dx
-      ..[k * 4 + 3] = prop.y * cellPixels + prop.dy;
-    rects
-      ..[k * 4] = src.left
-      ..[k * 4 + 1] = src.top
-      ..[k * 4 + 2] = src.right
-      ..[k * 4 + 3] = src.bottom;
+// one batched draw per paint, so seasonal colours cost little.
+void _drawProps(
+  Canvas canvas,
+  SpriteAtlas atlas,
+  List<Prop> row,
+  Paint plain,
+  PlantLook? look,
+  int width,
+) {
+  final groups = <Paint, List<(Prop, String)>>{};
+  for (final p in row) {
+    final seen = look == null
+        ? (p.sprite, plain)
+        : look(p.sprite, (p.y * width + p.x) * 4 + (p.dx * 7).round() % 4);
+    if (seen == null) continue;
+    (groups[seen.$2] ??= []).add((p, seen.$1));
   }
-  canvas.drawRawAtlas(atlas.image, xf, rects, null, null, null, p);
+  for (final e in groups.entries) {
+    final list = e.value;
+    final xf = Float32List(list.length * 4);
+    final rects = Float32List(list.length * 4);
+    for (var k = 0; k < list.length; k++) {
+      final (prop, name) = list[k];
+      final src = atlas[name];
+      xf
+        ..[k * 4] = 1
+        ..[k * 4 + 1] = 0
+        ..[k * 4 + 2] = prop.x * cellPixels + prop.dx
+        ..[k * 4 + 3] = prop.y * cellPixels + prop.dy;
+      rects
+        ..[k * 4] = src.left
+        ..[k * 4 + 1] = src.top
+        ..[k * 4 + 2] = src.right
+        ..[k * 4 + 3] = src.bottom;
+    }
+    canvas.drawRawAtlas(atlas.image, xf, rects, null, null, null, e.key);
+  }
 }
 
 void _drawBuilding(
@@ -325,6 +373,7 @@ void _drawBuilding(
   int h,
   Paint fill,
   List<Window> windows,
+  double snow,
 ) {
   final t = town.terrain, i = t.index(x, y), seed = t.seed;
   final lift = town.lift(x, y);
@@ -417,6 +466,23 @@ void _drawBuilding(
     fill.color = _shade(roof, p < ridge ? .62 : .84);
     for (var jx = (d ~/ 3).isEven ? 1.0 : 3.0; jx < _c; jx += 4) {
       canvas.drawRect(Rect.fromLTWH(left + jx, top + r, 1, 1), fill);
+    }
+  }
+  // snow settles on the roof, more on the back slope, never on the eave.
+  if (snow > 0) {
+    for (var r = 0; r < _c; r++) {
+      final p = (y - segStart) * _c.toInt() + r;
+      if (p == depth - 1) continue;
+      final cover = snow * (p <= ridge ? 1.3 : .9);
+      if (hash01(seed, i, 200 + r) >= cover) continue;
+      fill.color = p < ridge
+          ? const Color(0xffd6e0ea)
+          : const Color(0xffeef3f6);
+      final gap = hash(seed, i, 220 + r) % 3.0; // ragged ends
+      canvas.drawRect(
+        Rect.fromLTWH(left + gap * .5, top + r, _c - gap, 1),
+        fill,
+      );
     }
   }
   // gable ends at the edges of each house.

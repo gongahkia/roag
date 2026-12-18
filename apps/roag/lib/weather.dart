@@ -1,0 +1,227 @@
+import 'dart:math' as math;
+import 'dart:ui';
+
+import 'rng.dart';
+import 'seasons.dart';
+import 'terrain.dart';
+
+/// the sky for a half-day slot, picked by seed and season, blending in from
+/// the previous slot over its first part. All drawn in code.
+class Weather {
+  factory Weather(int seed, double day) {
+    final slot = (day * 2).floor();
+    final now = _pick(seed, slot);
+    final into = day * 2 - slot, blend = (into / .16).clamp(0.0, 1.0);
+    if (blend >= 1 || slot <= 0) return now;
+    final before = _pick(seed, slot - 1);
+    double mix(double a, double b) => a + (b - a) * blend;
+    return Weather._(
+      mix(before.cloud, now.cloud),
+      mix(before.rain, now.rain),
+      mix(before.snow, now.snow),
+      mix(before.fog, now.fog),
+      blend < .5 ? before.name : now.name,
+    );
+  }
+
+  Weather._(this.cloud, this.rain, this.snow, this.fog, this.name);
+
+  /// a fixed sky by name (clear, cloudy, rain, snow, fog), for dev previews.
+  static Weather? named(String? name) => switch (name) {
+    'clear' => Weather._(.15, 0, 0, 0, 'clear'),
+    'cloudy' => Weather._(.7, 0, 0, 0, 'cloudy'),
+    'rain' => Weather._(.85, 1, 0, 0, 'rain'),
+    'snow' => Weather._(.7, 0, 1, 0, 'snow'),
+    'fog' => Weather._(.4, 0, 0, 1, 'fog'),
+    _ => null,
+  };
+
+  final double cloud, rain, snow, fog; // 0..1 each
+  final String name;
+
+  static Weather _pick(int seed, int slot) {
+    if (slot <= 0) return Weather._(.15, 0, 0, 0, 'clear'); // a fair start
+    final r = hash01(seed, slot, 97);
+    final winter = Seasons(slot / 2).index == 3;
+    if (r < .5) return Weather._(.15, 0, 0, 0, 'clear');
+    if (r < .75) return Weather._(.7, 0, 0, 0, 'cloudy');
+    if (r < .9) {
+      return winter
+          ? Weather._(.7, 0, 1, 0, 'snow')
+          : Weather._(.85, 1, 0, 0, 'rain');
+    }
+    return Weather._(.4, 0, 0, 1, 'fog');
+  }
+
+  /// how much the sky dims the world.
+  double get dim => 1 - .16 * cloud - .06 * rain - .04 * snow;
+}
+
+/// draws weather in world space over [view]. [t] is game time in seconds.
+class WeatherArt {
+  WeatherArt(this.terrain);
+  final Terrain terrain;
+  final _paint = Paint();
+
+  int _h(int a, int b, int c) => hash(terrain.seed, a, b, c);
+
+  // world-anchored tiles, so particles do not slide as the camera moves.
+  Iterable<(int, int, double, double)> _tiles(Rect view, double size) sync* {
+    final x0 = (view.left / size).floor(), x1 = (view.right / size).ceil();
+    final y0 = (view.top / size).floor() - 1, y1 = (view.bottom / size).ceil();
+    for (var ty = y0; ty <= y1; ty++) {
+      for (var tx = x0; tx <= x1; tx++) {
+        yield (tx, ty, tx * size, ty * size);
+      }
+    }
+  }
+
+  /// soft cloud shadows drifting east across the land.
+  void clouds(Canvas canvas, Rect view, double t, double cover) {
+    if (cover <= 0) return;
+    const size = 220.0;
+    final drift = t * 5;
+    final shifted = view.translate(-drift, 0);
+    for (final (tx, ty, x, y) in _tiles(shifted, size)) {
+      final h = _h(tx, ty, 1);
+      if (h % 100 > 20 + cover * 70) continue;
+      final r = 50 + h % 70 + cover * 30;
+      final c = Offset(x + (h >> 7) % 200 + drift, y + (h >> 15) % 200);
+      _paint.shader = Gradient.radial(c, r, [
+        Color.fromRGBO(10, 20, 40, .16 * cover + .04),
+        const Color.fromRGBO(10, 20, 40, 0),
+      ]);
+      canvas.drawCircle(c, r, _paint);
+    }
+    _paint.shader = null;
+  }
+
+  /// rain streaks, and rings where drops land on water.
+  void rain(Canvas canvas, Rect view, double t, double amount) {
+    if (amount <= 0) return;
+    const size = 48.0;
+    final count = (amount * 9).round();
+    _paint.color = const Color.fromRGBO(200, 220, 240, .55);
+    for (final (tx, ty, x, y) in _tiles(view, size)) {
+      for (var k = 0; k < count; k++) {
+        final h = _h(tx, ty, 10 + k);
+        final fall = (t * 90 + (h >> 8) % 1000) % size;
+        final px = x + h % 48 - fall * .3, py = y + fall;
+        canvas.drawRect(Rect.fromLTWH(px, py, 1, 4), _paint);
+      }
+      // ripples on water.
+      for (var k = 0; k < 2; k++) {
+        final phase = t * 1.3 + _h(tx, ty, 30 + k) % 100 / 100;
+        final bucket = phase.floor(), p = phase - bucket;
+        final h = _h(tx * 31 + bucket, ty, 40 + k);
+        final px = x + h % 48, py = y + (h >> 8) % 48;
+        final cx = (px / 12).floor(), cy = (py / 12).floor();
+        if (!terrain.inside(cx, cy) || !terrain.at(cx, cy).water) continue;
+        _paint
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = .6
+          ..color = Color.fromRGBO(220, 235, 245, .7 * (1 - p) * amount);
+        canvas.drawOval(
+          Rect.fromCenter(
+            center: Offset(px, py),
+            width: 2 + p * 6,
+            height: 1 + p * 3,
+          ),
+          _paint,
+        );
+        _paint
+          ..style = PaintingStyle.fill
+          ..color = const Color.fromRGBO(200, 220, 240, .55);
+      }
+    }
+  }
+
+  /// falling snowflakes that sway as they drop.
+  void snowfall(Canvas canvas, Rect view, double t, double amount) {
+    if (amount <= 0) return;
+    const size = 48.0;
+    final count = (amount * 7).round();
+    _paint.color = const Color(0xeef6f9fc);
+    for (final (tx, ty, x, y) in _tiles(view, size)) {
+      for (var k = 0; k < count; k++) {
+        final h = _h(tx, ty, 50 + k);
+        final fall = (t * 14 + (h >> 8) % 1000) % size;
+        final sway = math.sin(t * 1.5 + h % 7) * 2.5;
+        final s = h % 5 == 0 ? 2.0 : 1.0;
+        canvas.drawRect(
+          Rect.fromLTWH(x + h % 48 + sway, y + fall, s, s),
+          _paint,
+        );
+      }
+    }
+  }
+
+  /// leaves drifting down in autumn.
+  void leaves(Canvas canvas, Rect view, double t, double amount) {
+    if (amount <= 0) return;
+    const size = 64.0;
+    for (final (tx, ty, x, y) in _tiles(view, size)) {
+      final h = _h(tx, ty, 60);
+      if (h % 100 > amount * 60) continue;
+      final fall = (t * 8 + (h >> 8) % 1000) % size;
+      final sway = math.sin(t * 1.1 + h % 9) * 4;
+      _paint.color = h.isEven
+          ? const Color(0xffd8742c)
+          : const Color(0xffc23c28);
+      canvas.drawRect(Rect.fromLTWH(x + h % 64 + sway, y + fall, 2, 1), _paint);
+    }
+  }
+
+  /// slow banks of fog and a pale wash.
+  void fog(Canvas canvas, Rect view, double t, double amount) {
+    if (amount <= 0) return;
+    const size = 160.0;
+    final drift = t * 3;
+    for (final (tx, ty, x, y) in _tiles(view.translate(-drift, 0), size)) {
+      final h = _h(tx, ty, 70);
+      final c = Offset(x + h % 160 + drift, y + (h >> 8) % 160);
+      final r = 70 + (h >> 16) % 60.0;
+      _paint.shader = Gradient.radial(c, r, [
+        Color.fromRGBO(225, 232, 236, .5 * amount),
+        const Color.fromRGBO(225, 232, 236, 0),
+      ]);
+      canvas.drawCircle(c, r, _paint);
+    }
+    _paint
+      ..shader = null
+      ..color = Color.fromRGBO(220, 228, 232, .2 * amount);
+    canvas.drawRect(view, _paint);
+  }
+
+  /// fireflies blinking over grass on summer nights.
+  void fireflies(Canvas canvas, Rect view, double t, double amount) {
+    if (amount <= 0) return;
+    const size = 40.0;
+    for (final (tx, ty, x, y) in _tiles(view, size)) {
+      final h = _h(tx, ty, 80);
+      final px = x + h % 40 + math.sin(t * .7 + h % 11) * 3;
+      final py = y + (h >> 8) % 40 + math.cos(t * .5 + h % 13) * 2;
+      final cx = (px / 12).floor(), cy = (py / 12).floor();
+      if (!terrain.inside(cx, cy)) continue;
+      final g = terrain.at(cx, cy);
+      if (g != Ground.meadow && g != Ground.forest && g != Ground.wetland) {
+        continue;
+      }
+      final blink = math.sin(t * 2.2 + h % 17);
+      if (blink < .55) continue;
+      final a = (blink - .55) / .45 * amount;
+      _paint.shader = Gradient.radial(Offset(px, py), 4, [
+        Color.fromRGBO(220, 255, 120, .35 * a),
+        const Color.fromRGBO(220, 255, 120, 0),
+      ]);
+      canvas.drawCircle(Offset(px, py), 4, _paint);
+      _paint
+        ..shader = null
+        ..color = Color.fromRGBO(230, 255, 140, a);
+      canvas.drawRect(
+        Rect.fromLTWH(px.floorToDouble(), py.floorToDouble(), 1, 1),
+        _paint,
+      );
+    }
+  }
+}

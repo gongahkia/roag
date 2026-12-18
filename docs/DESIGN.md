@@ -134,8 +134,8 @@ Update it as work lands.
 | 3b | Slow growth over time (spreading greenery, paths wearing in); a game clock | **Done** |
 | 4 | Residents | **Done** |
 | 5a | Day and night, lighting, moving shadows, residents at night | **Done** |
-| 5b | Seasons and weather | Next |
-| 6 | Generated music and ambient sound | Planned |
+| 5b | Seasons and weather | **Done** |
+| 6 | Generated music and ambient sound | Next |
 | 7 | Polish, saves, screenshots and touch input | Planned |
 
 ## Milestone 0 · Setup (done)
@@ -379,3 +379,34 @@ and day (5b).
 - **Residents at night.** Each goes home at a hashed time around dusk and stays
   in until a hashed time after dawn; one in ten are night walkers.
 - **Dev aid.** `?time=F` starts at that fraction of the day (0 dawn, 0.8 night).
+
+## Milestone 5b · Seasons and weather (done)
+
+- **Year** (`lib/seasons.dart`). Four seasons of 5 days (a year is about 50
+  minutes at ×1), starting in full spring. Each later season blends in over its
+  first half day. The speed label now reads e.g. "×2 · Spring, day 3".
+- **Ground.** The painted ground is recoloured as it is drawn (a colour matrix
+  blended by season weight), not repainted: fresher in spring, warmer in autumn,
+  muted and cool in winter.
+- **Plants** (sprites, recoloured). Each plant turns at its own hashed moment:
+  - Spring: pink blossom on some trees; extra flowers across the meadows.
+  - Autumn: leaves orange, gold or red; some grasses gold.
+  - Winter: deciduous trees become the sheet's bare `oak-winter`; grasses,
+    spruces and vegetables frost; flowers and water lilies disappear.
+- **Snow and ice** (`lib/snow.dart`, code-drawn). A layer at 4 sub-pixels per
+  cell (3 px each), using the terrain painter's warp so ice edges follow the
+  shore. Snow is patchy on land and builds over winter's first day, in eighths;
+  lakes and shallows freeze; the sea and rivers stay open. It melts over
+  spring's first half day. Paths stay clear. Roofs collect ragged rows of snow,
+  more on the back slope. About 20–30 ms on the VM per level.
+- **Weather** (`lib/weather.dart`, code-drawn). One sky per half day, by seed:
+  clear 50%, cloudy 25%, rain 15% (snow in winter), fog 10%; the first is always
+  clear, and each blends in from the last. Effects are anchored to the world
+  so they do not slide with the camera, and move in real time:
+  - drifting cloud shadows (more and darker when cloudy) and a slight dim;
+  - rain streaks and rings on water; falling snowflakes;
+  - banks of fog and a pale wash;
+  - falling leaves in autumn; fireflies on summer nights.
+- **Dev aids.** `?time=DAY` starts on any day (0–5 spring, 5–10 summer, 10–15
+  autumn, 15–20 winter; the fraction is the time of day). `?weather=NAME` fixes
+  the sky (clear, cloudy, rain, snow, fog).

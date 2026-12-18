@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'details.dart';
 import 'rng.dart';
+import 'seasons.dart';
 import 'sprites.dart';
 import 'town.dart';
 
@@ -114,8 +115,15 @@ void _pathPass(
   canvas.restore();
 }
 
-/// one detail on its own. [town] is needed for roof details only.
-void drawDetail(Canvas canvas, SpriteAtlas atlas, Town? town, Detail d) {
+/// one detail on its own. [town] is needed for roof details only; [look]
+/// gives plants their seasonal colours.
+void drawDetail(
+  Canvas canvas,
+  SpriteAtlas atlas,
+  Town? town,
+  Detail d, [
+  PlantLook? look,
+]) {
   final left = d.x * _c, top = d.y * _c;
   switch (d.kind) {
     case Kind.path:
@@ -223,11 +231,13 @@ void drawDetail(Canvas canvas, SpriteAtlas atlas, Town? town, Detail d) {
     default:
       final s = d.sprite;
       if (s == null) return;
+      final seen = look == null ? (s, _sprite) : look(s, d.key);
+      if (seen == null) return;
       canvas.drawImageRect(
         atlas.image,
-        atlas[s],
+        atlas[seen.$1],
         Rect.fromLTWH(left + d.dx, top + d.dy, _c, _c),
-        _sprite,
+        seen.$2,
       );
   }
 }

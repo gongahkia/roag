@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import 'game.dart';
+import 'weather.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,7 +17,9 @@ void main() {
   final seed = param ?? math.Random().nextInt(1 << 30);
   // dev aid: ?daylen=SECONDS shortens the day to watch growth quickly.
   final dayLength = double.tryParse(Uri.base.queryParameters['daylen'] ?? '');
-  // dev aid: ?time=F starts at that fraction of the day (0 dawn, .8 night).
+  // dev aids: ?time=DAY starts on that day (its fraction is the time of day:
+  // 0 dawn, .8 night; days 0-5 spring, 5-10 summer, 10-15 autumn, 15-20
+  // winter); ?weather=clear|cloudy|rain|snow|fog fixes the sky.
   final start = double.tryParse(Uri.base.queryParameters['time'] ?? '');
   runApp(
     RoagApp(
@@ -24,6 +27,7 @@ void main() {
         seed: seed,
         secondsPerDay: dayLength ?? 150,
         startDay: start ?? .15,
+        fixedWeather: Weather.named(Uri.base.queryParameters['weather']),
       ),
     ),
   );

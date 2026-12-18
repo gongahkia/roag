@@ -12,10 +12,13 @@ import 'details.dart';
 import 'growth.dart';
 import 'residents.dart';
 import 'scene.dart';
+import 'seasons.dart';
+import 'snow.dart';
 import 'sprites.dart';
 import 'terrain.dart';
 import 'terrain_image.dart';
 import 'town.dart';
+import 'weather.dart';
 
 /// The calm builder's world view. Input arrives from the widget layer.
 class RoagGame extends Game {
@@ -23,7 +26,10 @@ class RoagGame extends Game {
     required this.seed,
     this.secondsPerDay = 150,
     double startDay = .15,
+    this.fixedWeather,
   }) : day = startDay;
+
+  final Weather? fixedWeather; // dev aid: ?weather=NAME
 
   final int seed;
   late final SpriteAtlas atlas;
@@ -35,6 +41,11 @@ class RoagGame extends Game {
   late Residents residents;
   ui.Picture? _shadows, _lights; // re-recorded as the sun and lights change
   int _sunStep = -1;
+  int _lookKey = -1; // seasonal look the scene was recorded with
+  ui.Image? _snow; // snow and ice layer, re-painted as the level changes
+  double _snowLevel = 0, _snowWanted = 0;
+  bool _snowBusy = false;
+  late final WeatherArt _weatherArt;
   double _lightsAt = -1; // day the lights were last recorded
   bool _sceneDirty = true;
   int _detailsRevision = 0;
@@ -87,6 +98,7 @@ class RoagGame extends Game {
     town = Town(terrain);
     details = Details(town);
     residents = Residents(town, secondsPerDay: secondsPerDay);
+    _weatherArt = WeatherArt(terrain);
     camera = Vector2(size.x / 2, size.y / 2);
     _ready = true;
     _clamp();
@@ -177,10 +189,29 @@ class RoagGame extends Game {
     status.value = _speedLabel;
   }
 
-  String get _speedLabel => switch (speeds[speedIndex]) {
-    .5 => '×½',
-    final v => '×${v.toInt()}',
-  };
+  String get _speedLabel {
+    final speed = switch (speeds[speedIndex]) {
+      .5 => '×½',
+      final v => '×${v.toInt()}',
+    };
+    return '$speed · ${Seasons(day).label}';
+  }
+
+  // snow and ice are painted off the main path, one level at a time.
+  Future<void> _paintSnow(double level) async {
+    _snowBusy = true;
+    final image = level <= 0
+        ? null
+        : await _image(
+            paintSnow(terrain, level),
+            terrain.width * snowRes,
+            terrain.height * snowRes,
+          );
+    _snow?.dispose();
+    _snow = image;
+    _snowLevel = level;
+    _snowBusy = false;
+  }
 
   static const _wearDays = 1.0, _cobbleDays = 3.0, _grassDays = .5;
 
@@ -327,8 +358,32 @@ class RoagGame extends Game {
     canvas.translate(screen.x / 2, screen.y / 2);
     canvas.scale(zoom);
     canvas.translate(-camera.x, -camera.y);
-    final paint = ui.Paint()..filterQuality = ui.FilterQuality.none;
+    final season = Seasons(day);
+    final paint = ui.Paint()
+      ..filterQuality = ui.FilterQuality.none
+      ..colorFilter = season.groundFilter;
     canvas.drawImage(ground, ui.Offset.zero, paint);
+    final world = ui.Rect.fromLTWH(
+      0,
+      0,
+      terrain.width * cellPixels * 1.0,
+      terrain.height * cellPixels * 1.0,
+    );
+    _snowWanted = season.snow;
+    if (_snowWanted != _snowLevel && !_snowBusy) _paintSnow(_snowWanted);
+    final snow = _snow;
+    if (snow != null) {
+      canvas.drawImageRect(
+        snow,
+        ui.Rect.fromLTWH(0, 0, snow.width * 1.0, snow.height * 1.0),
+        world,
+        ui.Paint()..filterQuality = ui.FilterQuality.none,
+      );
+    }
+    if (season.lookKey != _lookKey) {
+      _lookKey = season.lookKey;
+      _sceneDirty = true;
+    }
     if (_sceneDirty) {
       _scene?.dispose();
       _scene = recordScene(
@@ -338,6 +393,8 @@ class RoagGame extends Game {
         items: _items,
         hidden: _born.keys.toSet(),
         alpha: _alpha,
+        look: PlantLook(season, seed),
+        snow: season.snow,
       );
       _sceneDirty = false;
       _sunStep = -1;
@@ -361,13 +418,29 @@ class RoagGame extends Game {
     canvas.drawPicture(_shadows!);
     _drawLayers(canvas, _scene!);
     _drawFading(canvas);
-    final world = ui.Rect.fromLTWH(
-      0,
-      0,
-      terrain.width * cellPixels * 1.0,
-      terrain.height * cellPixels * 1.0,
+    // weather, in world space over what is on screen. Particles move in real
+    // time, so rain neither races at x4 nor hangs in the air when paused.
+    final weather = fixedWeather ?? Weather(seed, day);
+    final view = ui.Rect.fromCenter(
+      center: ui.Offset(camera.x, camera.y),
+      width: screen.x / zoom + 24,
+      height: screen.y / zoom + 24,
     );
-    final tint = light.tint;
+    final t = clock;
+    _weatherArt
+      ..clouds(canvas, view, t, weather.cloud)
+      ..rain(canvas, view, t, weather.rain)
+      ..snowfall(canvas, view, t, weather.snow)
+      ..leaves(canvas, view, t, weather.rain > 0 ? 0 : season.autumn)
+      ..fog(canvas, view, t, weather.fog);
+    final dim = weather.dim;
+    final day0 = light.tint;
+    final tint = ui.Color.from(
+      alpha: 1,
+      red: day0.r * dim,
+      green: day0.g * dim,
+      blue: day0.b * dim,
+    );
     if (tint != const ui.Color(0xffffffff)) {
       canvas.drawRect(
         world,
@@ -385,6 +458,11 @@ class RoagGame extends Game {
       );
       canvas.drawPicture(_lights!);
       canvas.restore();
+    }
+    // fireflies glow on clear summer nights.
+    final summer = season.weights[1];
+    if (night > 0 && summer > 0 && weather.rain == 0) {
+      _weatherArt.fireflies(canvas, view, t, night * summer);
     }
     _drawTarget(canvas);
     canvas.restore();

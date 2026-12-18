@@ -1,0 +1,164 @@
+import 'dart:ui';
+
+import 'rng.dart';
+
+/// the year: four seasons of [length] days, starting in spring on day 0.
+/// Each season blends in over its first half day.
+class Seasons {
+  Seasons(double day) {
+    final d = day < 0 ? 0.0 : day;
+    index = (d / length).floor() % 4;
+    into = d - (d / length).floor() * length;
+    // the very first spring starts in full; later seasons blend in.
+    final blend = d < length ? 1.0 : (into / .5).clamp(0.0, 1.0);
+    weights[index] = blend;
+    weights[(index + 3) % 4] += 1 - blend;
+    dayOfSeason = into.floor() + 1;
+  }
+
+  static const length = 5.0;
+  static const names = ['Spring', 'Summer', 'Autumn', 'Winter'];
+
+  late final int index, dayOfSeason;
+  late final double into; // days into this season
+  final weights = [0.0, 0.0, 0.0, 0.0]; // spring, summer, autumn, winter
+
+  double get spring => weights[0];
+  double get autumn => weights[2];
+  double get winter => weights[3];
+
+  String get label => '${names[index]}, day $dayOfSeason';
+
+  /// snow on the ground and roofs: builds over winter's first day, and melts
+  /// over spring's first half day. Quantised to eighths.
+  double get snow {
+    final s = index == 3 ? (into / 1).clamp(0.0, 1.0) : winter;
+    return (s * 8).floorToDouble() / 8;
+  }
+
+  /// a key that changes whenever the look of plants or snow changes, so the
+  /// scene is re-recorded only then.
+  int get lookKey =>
+      (spring * 8).floor() +
+      (autumn * 8).floor() * 9 +
+      (winter * 8).floor() * 81 +
+      (snow * 8).floor() * 729;
+
+  /// the ground colour for this season, as a matrix blended by weight.
+  ColorFilter get groundFilter {
+    const identity = [
+      1.0, 0, 0, 0, 0, //
+      0, 1, 0, 0, 0,
+      0, 0, 1, 0, 0,
+      0, 0, 0, 1, 0,
+    ];
+    const spring = [
+      1.0, 0, 0, 0, 0, //
+      0, 1.07, 0, 0, 4,
+      0, 0, .98, 0, 0,
+      0, 0, 0, 1, 0,
+    ];
+    const autumn = [
+      1.0, .14, 0, 0, 0, //
+      0, .92, 0, 0, 0,
+      0, 0, .82, 0, 0,
+      0, 0, 0, 1, 0,
+    ];
+    const winter = [
+      .6, .3, .1, 0, 8, //
+      .22, .66, .1, 0, 8,
+      .2, .3, .52, 0, 18,
+      0, 0, 0, 1, 0,
+    ];
+    final m = List<double>.filled(20, 0);
+    for (final (w, src) in [
+      (weights[0], spring),
+      (weights[1], identity),
+      (weights[2], autumn),
+      (weights[3], winter),
+    ]) {
+      for (var k = 0; k < 20; k++) {
+        m[k] += w * src[k];
+      }
+    }
+    return ColorFilter.matrix(m);
+  }
+}
+
+const _deciduous = {'oak', 'habitat-tree', 'habitat-bent-tree', 'shore-willow'};
+const _flowers = {
+  'habitat-red-flower',
+  'habitat-violet-flower',
+  'habitat-leafy-flower',
+  'habitat-flowering-sprig',
+  'season-flowers',
+  'mushroom',
+  'shore-waterlily', // under the ice
+};
+const _greens = {
+  'habitat-grass-a',
+  'habitat-grass-b',
+  'habitat-grass-c',
+  'habitat-wild-grass',
+  'habitat-rounded-shrub',
+  'habitat-leafy-shoot',
+  'shore-cane',
+  'court-shrub',
+  'vegetables',
+};
+
+Paint _matrix(List<double> m) => Paint()
+  ..filterQuality = FilterQuality.none
+  ..colorFilter = ColorFilter.matrix(m);
+
+final _plain = Paint()..filterQuality = FilterQuality.none;
+// leaves turning: green into orange, gold or red.
+final _orange = _matrix(const [
+  0, 1.3, 0, 0, 0, 0, .62, 0, 0, 0, 0, .1, 0, 0, 0, 0, 0, 0, 1, 0, //
+]);
+final _gold = _matrix(const [
+  0, 1.4, 0, 0, 10, 0, 1.0, 0, 0, 0, 0, .1, 0, 0, 0, 0, 0, 0, 1, 0, //
+]);
+final _red = _matrix(const [
+  0, 1.25, 0, 0, 0, 0, .32, 0, 0, 0, 0, .18, 0, 0, 0, 0, 0, 0, 1, 0, //
+]);
+// spring blossom: green into pink.
+final _blossom = _matrix(const [
+  0, 1.35, 0, 0, 30, 0, .75, 0, 0, 20, 0, 1.0, 0, 0, 30, 0, 0, 0, 1, 0, //
+]);
+// winter grasses and evergreens: dull and pale.
+final _frost = _matrix(const [
+  .4, .45, .2, 0, 30, .35, .5, .2, 0, 30, .3, .45, .35, 0, 40, 0, 0, 0, 1, 0, //
+]);
+
+/// how plants look on a given day: which sprite, drawn with which paint, or
+/// null to hide (flowers in deep winter). Each plant turns at its own moment.
+class PlantLook {
+  PlantLook(this.season, this.seed);
+  final Seasons season;
+  final int seed;
+
+  (String, Paint)? call(String sprite, int key) {
+    final h = hash01(seed, key, 95);
+    if (_deciduous.contains(sprite)) {
+      if (season.winter > h) return ('oak-winter', _plain);
+      if (season.autumn > h) {
+        final k = hash(seed, key, 96) % 3;
+        return (sprite, k == 0 ? _orange : (k == 1 ? _gold : _red));
+      }
+      if (season.spring > h && h < .45) return (sprite, _blossom);
+      return (sprite, _plain);
+    }
+    if (_flowers.contains(sprite)) {
+      if (season.winter > .3 + h * .6) return null;
+      return (sprite, _plain);
+    }
+    if (_greens.contains(sprite) || sprite == 'spruce') {
+      if (season.winter > h) return (sprite, _frost);
+      if (season.autumn > h && sprite != 'spruce' && h < .5) {
+        return (sprite, _gold);
+      }
+    }
+    return (sprite, _plain);
+  }
+}
