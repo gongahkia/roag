@@ -9,6 +9,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'detail_art.dart';
 import 'details.dart';
 import 'growth.dart';
+import 'residents.dart';
 import 'scene.dart';
 import 'sprites.dart';
 import 'terrain.dart';
@@ -25,7 +26,8 @@ class RoagGame extends Game {
   late final ui.Image ground;
   late final Town town;
   late Details details;
-  ui.Picture? _scene; // everything settled; re-recorded when that changes
+  SceneLayers? _scene; // everything settled; re-recorded when that changes
+  late Residents residents;
   bool _sceneDirty = true;
   int _detailsRevision = 0;
   double clock = 0; // seconds since load
@@ -76,6 +78,7 @@ class RoagGame extends Game {
     ground = await _image(paintTerrain(terrain, masks), size.x, size.y);
     town = Town(terrain);
     details = Details(town);
+    residents = Residents(town);
     camera = Vector2(size.x / 2, size.y / 2);
     _ready = true;
     _clamp();
@@ -213,6 +216,9 @@ class RoagGame extends Game {
     nextChange = math.min(nextChange, growth.next);
     final items = <Detail>[], alpha = <int, double>{}, ghostKeys = <int>{};
     for (final d in details.items) {
+      if (d.kind == Kind.yard && d.variant == 1 && d.sprite != 'vegetables') {
+        continue; // yard animals move: residents.dart draws them
+      }
       if (d.kind != Kind.path) {
         items.add(d);
         continue;
@@ -264,7 +270,10 @@ class RoagGame extends Game {
     _shown = shown;
     _items = items;
     _alpha = alpha;
-    _nextChange = nextChange;
+    _nextChange = math.min(
+      nextChange,
+      residents.sync(details, growth.items, day),
+    );
     _sceneDirty = true;
   }
 
@@ -275,6 +284,7 @@ class RoagGame extends Game {
     if (!timePaused) day += dt * speeds[speedIndex] / secondsPerDay;
     town.now = day;
     _refresh();
+    residents.update(timePaused ? 0 : dt * speeds[speedIndex], dt / fadeTime);
     final before = _born.length;
     _born.removeWhere((_, t) => clock - t >= fadeTime);
     if (_born.length != before) _sceneDirty = true;
@@ -319,10 +329,135 @@ class RoagGame extends Game {
       );
       _sceneDirty = false;
     }
-    canvas.drawPicture(_scene!);
+    _drawLayers(canvas, _scene!);
     _drawFading(canvas);
     _drawTarget(canvas);
     canvas.restore();
+  }
+
+  // the scene row by row, with people and animals between the rows so they
+  // pass behind buildings and trees further south.
+  void _drawLayers(ui.Canvas canvas, SceneLayers scene) {
+    canvas.drawPicture(scene.base);
+    final rows = <int, List<Object>>{};
+    int row(double y) => ((y - 1) / cellPixels).floor();
+    for (final p in residents.people) {
+      if (p.alpha > 0) (rows[row(p.y)] ??= []).add(p);
+    }
+    for (final a in residents.animals) {
+      if (a.alpha > 0) (rows[row(a.y)] ??= []).add(a);
+    }
+    for (var y = 0; y < scene.rows.length; y++) {
+      final picture = scene.rows[y];
+      if (picture != null) canvas.drawPicture(picture);
+      final movers = rows[y];
+      if (movers == null) continue;
+      movers.sort(
+        (a, b) => (a is Person ? a.y : (a as Animal).y).compareTo(
+          b is Person ? b.y : (b as Animal).y,
+        ),
+      );
+      for (final m in movers) {
+        m is Person ? _drawPerson(canvas, m) : _drawAnimal(canvas, m as Animal);
+      }
+    }
+  }
+
+  final _shadow = ui.Paint()..color = const ui.Color(0x40000000);
+  final _outline = ui.Paint()..filterQuality = ui.FilterQuality.none;
+
+  void _drawSprite(
+    ui.Canvas canvas,
+    String name,
+    double x,
+    double y,
+    int facing,
+    ui.Paint paint, [
+    double outline = 0,
+  ]) {
+    final dst = ui.Rect.fromLTWH(x - 6, y - 12, 12, 12), src = atlas[name];
+    if (facing < 0) {
+      canvas.save();
+      canvas.translate(x * 2, 0);
+      canvas.scale(-1, 1);
+    }
+    if (outline > 0) {
+      // a 1px dark outline so small figures read against any ground.
+      _outline.colorFilter = ui.ColorFilter.mode(
+        ui.Color.fromRGBO(27, 23, 22, .75 * outline),
+        ui.BlendMode.srcIn,
+      );
+      for (final o in const [
+        (1.0, 0.0),
+        (-1.0, 0.0),
+        (0.0, 1.0),
+        (0.0, -1.0),
+      ]) {
+        canvas.drawImageRect(
+          atlas.image,
+          src,
+          dst.shift(ui.Offset(o.$1, o.$2)),
+          _outline,
+        );
+      }
+    }
+    canvas.drawImageRect(atlas.image, src, dst, paint);
+    if (facing < 0) canvas.restore();
+  }
+
+  void _drawPerson(ui.Canvas canvas, Person p) {
+    final x = p.x.roundToDouble(), y = p.y.roundToDouble();
+    final bob = p.doing == Doing.walk && (p.stride / 3).floor().isOdd ? -1 : 0;
+    final sit = p.doing == Doing.sit ? 1 : 0;
+    _shadow.color = ui.Color.fromRGBO(0, 0, 0, .25 * p.alpha);
+    canvas.drawOval(ui.Rect.fromLTWH(x - 3.5, y - 1.5, 7, 2.5), _shadow);
+    final paint = ui.Paint()
+      ..filterQuality = ui.FilterQuality.none
+      ..colorFilter = ui.ColorFilter.mode(
+        p.tint.withValues(alpha: p.alpha),
+        ui.BlendMode.modulate,
+      );
+    final sprite =
+        p.doing ==
+            Doing
+                .tend // a pitchfork for the garden
+        ? p.sprite.replaceRange(p.sprite.length - 3, null, '110')
+        : p.sprite;
+    _drawSprite(canvas, sprite, x, y + bob + sit, p.facing, paint, p.alpha);
+    final held = p.holding;
+    if (held != null) {
+      _drawSprite(
+        canvas,
+        held,
+        x + p.facing * 6,
+        y - 2,
+        p.facing,
+        ui.Paint()
+          ..filterQuality = ui.FilterQuality.none
+          ..color = ui.Color.fromRGBO(0, 0, 0, p.alpha),
+      );
+    }
+  }
+
+  void _drawAnimal(ui.Canvas canvas, Animal a) {
+    final x = a.x.roundToDouble();
+    var y = a.y.roundToDouble();
+    if (a.kind == Critter.duck) y += math.sin(clock * 2 + x) > .6 ? -1 : 0;
+    if (a.kind != Critter.duck) {
+      _shadow.color = ui.Color.fromRGBO(0, 0, 0, .2 * a.alpha);
+      canvas.drawOval(ui.Rect.fromLTWH(x - 3, y - 1.5, 6, 2), _shadow);
+    }
+    _drawSprite(
+      canvas,
+      a.sprite,
+      x,
+      y,
+      a.facing,
+      ui.Paint()
+        ..filterQuality = ui.FilterQuality.none
+        ..color = ui.Color.fromRGBO(0, 0, 0, a.alpha),
+      a.alpha,
+    );
   }
 
   // details that just appeared pop up; ones that just went fade away.

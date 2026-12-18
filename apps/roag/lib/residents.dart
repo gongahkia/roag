@@ -1,0 +1,671 @@
+import 'dart:math' as math;
+import 'dart:typed_data';
+import 'dart:ui';
+
+import 'details.dart';
+import 'rng.dart';
+import 'terrain.dart';
+import 'town.dart';
+
+const _c = 12.0;
+
+enum Doing { walk, linger, sit, fish, tend, chat, inside }
+
+/// someone who lives in the town. Positions are world pixels at the feet.
+class Person {
+  Person(this.home, this.slot, this.sprite, this.tint, this.item);
+  int home; // the built cell they belong to
+  final int slot; // which of that home's residents
+  final String sprite;
+  final Color tint;
+  final bool item; // carries their own item rather than empty-handed
+  double x = 0, y = 0, ox = 0, oy = 0; // ox, oy: own spot within a cell
+  List<int> route = const [];
+  int step = 0;
+  Doing doing = Doing.linger;
+  double wait = 0, alpha = 0, stride = 0, chatCooldown = 0;
+  int facing = 1; // 1 right, -1 left
+  bool leaving = false, gone = false;
+  String? holding; // an extra sprite in hand (a fishing rod)
+}
+
+enum Critter { pet, duck, yard }
+
+/// an animal: pets roam paths, ducks paddle, yard animals shuffle.
+class Animal {
+  Animal(this.kind, this.sprite, this.cell, this.x, this.y);
+  final Critter kind;
+  final String sprite;
+  int cell; // home cell (yard), or the cell it is in
+  double x, y, tx = 0, ty = 0, wait = 0;
+  int facing = 1;
+  double alpha = 0;
+  bool gone = false;
+}
+
+const _tints = [
+  Color(0xffd06a5a), // brick red
+  Color(0xff5a82c0), // blue
+  Color(0xff6aa85a), // green
+  Color(0xffe0aa4a), // ochre
+  Color(0xff9a6ab0), // plum
+  Color(0xffeee6d4), // linen
+  Color(0xffb07a52), // tan
+  Color(0xff4a9a9a), // teal
+];
+
+/// the people and animals of the town. Not part of the deterministic town:
+/// they use the seed, but their wanderings are not replayed exactly.
+class Residents {
+  Residents(this.town) : rng = Rng(hash(town.terrain.seed, 71));
+
+  final Town town;
+  final Rng rng;
+  final people = <Person>[];
+  final animals = <Animal>[];
+  static const maxPeople = 200, walkSpeed = 9.0; // pixels per game second
+
+  Float32List _cost = Float32List(0);
+  var _doors = <int>[]; // doorsteps
+  var _homeDoor = <int, int>{}; // built cell -> its structure's doorstep
+  var _benches = <int, double>{}; // cell -> seat x within the cell
+  var _jettyEnds = <int, int>{}; // cell -> direction of the water
+  var _tending = <int>[]; // gardens and yards
+  var _junctions = <int>[];
+  var _greens = <int>[]; // grown trees and flowers
+  var _paths = <int>[];
+  Details? _details;
+
+  Terrain get t => town.terrain;
+  double _cx(int i) => (i % t.width) * _c + 6;
+  double _cy(int i) => (i ~/ t.width) * _c + 9;
+
+  /// re-reads the town after edits or growth; adds and retires residents.
+  /// Returns the next day on which someone new is due to move in.
+  double sync(Details details, List<Detail> grown, double day) {
+    _details = details;
+    final n = t.ground.length, w = t.width;
+    _cost = Float32List(n);
+    for (var i = 0; i < n; i++) {
+      final g = t.ground[i];
+      _cost[i] = switch (g) {
+        Ground.meadow || Ground.forest || Ground.wetland || Ground.beach => 5,
+        Ground.rock => 8,
+        _ => double.infinity,
+      };
+    }
+    for (final i in details.gardens) {
+      _cost[i] = 2;
+    }
+    for (final i in details.yards) {
+      _cost[i] = 2;
+    }
+    for (final i in details.jetties.keys) {
+      _cost[i] = 1;
+    }
+    for (final i in details.paths.keys) {
+      _cost[i] = 1;
+    }
+    for (final i in town.storeys.keys) {
+      _cost[i] = double.infinity;
+    }
+
+    _paths = details.paths.keys.toList()..sort();
+    _doors = [for (final d in details.layout.doors.toList()..sort()) d + w];
+    final byStructure = <int, int>{};
+    for (final d in details.layout.doors.toList()..sort()) {
+      byStructure.putIfAbsent(details.layout.anchor[d]!, () => d + w);
+    }
+    _homeDoor = {
+      for (final i in town.storeys.keys)
+        i: ?byStructure[details.layout.anchor[i]],
+    };
+    _benches = {
+      for (final d in details.items)
+        if (d.kind == Kind.bench) d.y * w + d.x: d.variant == 0 ? 3.5 : 8.5,
+    };
+    _jettyEnds = {};
+    for (final e in details.jetties.entries) {
+      final (dx, dy) = dirs[e.value];
+      final nx = e.key % w + dx, ny = e.key ~/ w + dy;
+      if (!t.inside(nx, ny) || !details.jetties.containsKey(t.index(nx, ny))) {
+        _jettyEnds[e.key] = e.value;
+      }
+    }
+    _tending = [...details.gardens, ...details.yards]..sort();
+    _junctions = [
+      for (final e in details.paths.entries)
+        if (_links(e.value) >= 3) e.key,
+    ]..sort();
+    _greens = [
+      for (final d in grown)
+        if (d.kind == Kind.growth && d.variant >= 8) d.y * w + d.x,
+    ];
+
+    final next = _syncPeople(day);
+    _syncAnimals(details);
+    return next;
+  }
+
+  int _links(int m) {
+    var c = 0;
+    for (; m != 0; m &= m - 1) {
+      c++;
+    }
+    return c;
+  }
+
+  double _syncPeople(double day) {
+    // who should live here: one per footprint, one more per two extra storeys.
+    final want = <(int, int)>[];
+    var next = double.infinity;
+    for (final i in (town.storeys.keys.toList()..sort())) {
+      if (!_homeDoor.containsKey(i)) continue;
+      final h = town.storeys[i]!, count = 1 + (h - 1) ~/ 2;
+      for (var k = 0; k < count; k++) {
+        final due = .5 + k * .2;
+        if (town.age(i) >= due) {
+          want.add((i, k));
+        } else {
+          next = math.min(next, day - town.age(i) + due);
+        }
+      }
+    }
+    if (want.length > maxPeople) want.length = maxPeople;
+    final wanted = want.toSet();
+    final present = <(int, int)>{};
+    for (final p in people) {
+      if (p.leaving) continue;
+      if (!wanted.contains((p.home, p.slot))) {
+        _leave(p);
+      } else {
+        present.add((p.home, p.slot));
+      }
+    }
+    for (final (home, slot) in want) {
+      if (present.contains((home, slot))) continue;
+      final h = hash(t.seed, home, slot);
+      final body = h.isEven ? 0 : 1;
+      final col = (h >> 3) % 5 < 3 ? 104 : 105 + (h >> 6) % 29;
+      final p = Person(
+        home,
+        slot,
+        'folk-r0$body-c${col.toString().padLeft(3, '0')}',
+        _tints[(h >> 11) % _tints.length],
+        col != 104,
+      );
+      final door = _homeDoor[home]!;
+      p
+        ..ox = rng.nextDouble() * 4 - 2
+        ..oy = rng.nextDouble() * 3 - 1.5
+        ..x = _cx(door)
+        ..y = _cy(door) - 3
+        ..wait = rng.nextDouble() * 2;
+      people.add(p);
+    }
+    // anyone standing somewhere newly built steps to the nearest open cell.
+    for (final p in people) {
+      final i = _cellAt(p.x, p.y);
+      if (i >= 0 && _cost[i].isInfinite) {
+        final to = _nearestOpen(i);
+        if (to >= 0) {
+          p
+            ..x = _cx(to) + p.ox
+            ..y = _cy(to) + p.oy;
+        }
+        p.route = const [];
+        p.doing = Doing.linger;
+        p.wait = .5;
+      }
+    }
+    return next;
+  }
+
+  void _leave(Person p) {
+    p.leaving = true;
+    if (p.doing == Doing.inside) {
+      p.gone = true; // already indoors
+      return;
+    }
+    final from = _cellAt(p.x, p.y);
+    int? best;
+    var bestD = 1 << 30;
+    for (final d in _doors) {
+      final dd =
+          (d % t.width - from % t.width).abs() +
+          (d ~/ t.width - from ~/ t.width).abs();
+      if (dd < bestD) {
+        bestD = dd;
+        best = d;
+      }
+    }
+    final route = best == null ? null : _route(from, best);
+    if (route == null) {
+      p.doing = Doing.inside; // just fade where they stand
+      p.gone = true;
+    } else {
+      _walk(p, route);
+    }
+  }
+
+  void _syncAnimals(Details details) {
+    final w = t.width;
+    // yard animals follow their yards.
+    final yardAnimals = {
+      for (final d in details.items)
+        if (d.kind == Kind.yard && d.variant == 1 && d.sprite != 'vegetables')
+          d.y * w + d.x: d.sprite!,
+    };
+    for (final a in animals) {
+      if (a.kind == Critter.yard && yardAnimals[a.cell] != a.sprite) {
+        a.gone = true;
+      }
+    }
+    final have = {
+      for (final a in animals)
+        if (a.kind == Critter.yard && !a.gone) a.cell,
+    };
+    for (final e in yardAnimals.entries) {
+      if (have.contains(e.key)) continue;
+      final x = _cx(e.key), y = _cy(e.key);
+      animals.add(
+        Animal(Critter.yard, e.value, e.key, x, y)
+          ..tx = x
+          ..ty = y,
+      );
+    }
+
+    // a cat or dog for every eight structures, on the paths.
+    final structures = details.layout.anchor.values.toSet().length;
+    final pets = _paths.isEmpty ? 0 : math.min(6, structures ~/ 8);
+    _resize(Critter.pet, pets, (k) {
+      final cell = _paths[rng.nextInt(_paths.length)];
+      return Animal(
+        Critter.pet,
+        k.isEven ? 'cat' : 'yard-dog',
+        cell,
+        _cx(cell),
+        _cy(cell),
+      );
+    });
+
+    // ducks on fresh or shallow water near the town.
+    final water = <int>[];
+    if (town.storeys.isNotEmpty) {
+      final near = <int>{};
+      for (final b in town.storeys.keys) {
+        final bx = b % w, by = b ~/ w;
+        for (var dy = -8; dy <= 8; dy += 2) {
+          for (var dx = -8; dx <= 8; dx += 2) {
+            if (!t.inside(bx + dx, by + dy)) continue;
+            final g = t.at(bx + dx, by + dy);
+            if (g == Ground.lake || g == Ground.shallows) {
+              near.add(t.index(bx + dx, by + dy));
+            }
+          }
+        }
+      }
+      water.addAll(near.toList()..sort());
+    }
+    _resize(Critter.duck, math.min(6, water.length ~/ 6), (_) {
+      final cell = water[rng.nextInt(water.length)];
+      return Animal(Critter.duck, 'habitat-duck', cell, _cx(cell), _cy(cell));
+    });
+  }
+
+  void _resize(Critter kind, int count, Animal Function(int k) make) {
+    final mine = animals.where((a) => a.kind == kind && !a.gone).toList();
+    for (var k = count; k < mine.length; k++) {
+      mine[k].gone = true;
+    }
+    for (var k = mine.length; k < count; k++) {
+      final a = make(k);
+      animals.add(
+        a
+          ..tx = a.x
+          ..ty = a.y,
+      );
+    }
+  }
+
+  int _cellAt(double x, double y) {
+    final cx = (x / _c).floor(), cy = ((y - 1) / _c).floor();
+    return t.inside(cx, cy) ? t.index(cx, cy) : -1;
+  }
+
+  int _nearestOpen(int from) {
+    final w = t.width, fx = from % w, fy = from ~/ w;
+    for (var r = 1; r <= 4; r++) {
+      for (var dy = -r; dy <= r; dy++) {
+        for (var dx = -r; dx <= r; dx++) {
+          if (!t.inside(fx + dx, fy + dy)) continue;
+          final j = t.index(fx + dx, fy + dy);
+          if (_cost[j].isFinite) return j;
+        }
+      }
+    }
+    return -1;
+  }
+
+  /// cheapest 4-way route by A*, preferring paths; null if there is none.
+  List<int>? _route(int from, int to) {
+    if (from < 0 || to < 0 || _cost[to].isInfinite) return null;
+    final w = t.width, tx = to % w, ty = to ~/ w;
+    final dist = <int, double>{from: 0}, prev = <int, int>{};
+    final open = _Queue();
+    open.push(from, 0);
+    var expanded = 0;
+    while (open.isNotEmpty && expanded++ < 8000) {
+      final (i, _) = open.pop();
+      if (i == to) {
+        final out = <int>[i];
+        for (var k = i; prev.containsKey(k);) {
+          k = prev[k]!;
+          out.add(k);
+        }
+        return out.reversed.toList();
+      }
+      final x = i % w, y = i ~/ w, di = dist[i]!;
+      for (var d = 0; d < 8; d += 2) {
+        final (dx, dy) = dirs[d];
+        if (!t.inside(x + dx, y + dy)) continue;
+        final j = t.index(x + dx, y + dy), c = _cost[j];
+        if (c.isInfinite) continue;
+        final nd = di + c;
+        if (nd < (dist[j] ?? double.infinity)) {
+          dist[j] = nd;
+          prev[j] = i;
+          final hx = (x + dx - tx).abs() + (y + dy - ty).abs();
+          open.push(j, nd + hx);
+        }
+      }
+    }
+    return null;
+  }
+
+  void _walk(Person p, List<int> route) {
+    p
+      ..route = route
+      ..step = route.length > 1 ? 1 : 0
+      ..doing = Doing.walk
+      ..holding = null;
+  }
+
+  // somewhere to go next, by chance; no schedules.
+  void _choose(Person p) {
+    final from = _cellAt(p.x, p.y);
+    int? to;
+    Doing then = Doing.linger;
+    for (var tries = 0; tries < 4 && to == null; tries++) {
+      final r = rng.nextDouble();
+      List<int> pool;
+      if (r < .22) {
+        pool = _doors; // visit someone
+      } else if (r < .36) {
+        pool = _benches.keys.toList();
+        then = Doing.sit;
+      } else if (r < .48) {
+        pool = _jettyEnds.keys.toList();
+        then = Doing.fish;
+      } else if (r < .6) {
+        pool = _tending;
+        then = Doing.tend;
+      } else if (r < .72) {
+        pool = _junctions;
+      } else if (r < .8) {
+        pool = _greens;
+      } else if (r < .9) {
+        pool = [_homeDoor[p.home] ?? -1];
+        then = Doing.inside;
+      } else {
+        pool = _paths;
+      }
+      pool = pool.where((c) => c >= 0).toList();
+      if (pool.isEmpty) {
+        then = Doing.linger;
+        continue;
+      }
+      to = pool[rng.nextInt(pool.length)];
+    }
+    final route = to == null ? null : _route(from, to);
+    if (route == null) {
+      p
+        ..doing = Doing.linger
+        ..wait = 2 + rng.nextDouble() * 4;
+      return;
+    }
+    _walk(p, route);
+    p.wait = switch (then) {
+      Doing.sit => 8 + rng.nextDouble() * 12,
+      Doing.fish => 12 + rng.nextDouble() * 18,
+      Doing.tend => 6 + rng.nextDouble() * 8,
+      Doing.inside => 6 + rng.nextDouble() * 20,
+      _ => 3 + rng.nextDouble() * 6,
+    };
+    _plans[p] = then;
+  }
+
+  final _plans = Expando<Doing>();
+
+  // arriving: start whatever they came for.
+  void _arrive(Person p) {
+    final cell = _cellAt(p.x, p.y);
+    if (p.leaving) {
+      p.doing = Doing.inside;
+      p.gone = true;
+      return;
+    }
+    var plan = _plans[p] ?? Doing.linger;
+    if (plan == Doing.sit && _benches[cell] != null) {
+      p.x = (cell % t.width) * _c + _benches[cell]!;
+      p.y = _cy(cell) - 1;
+    } else if (plan == Doing.fish && _jettyEnds[cell] != null) {
+      final (dx, _) = dirs[_jettyEnds[cell]!];
+      p.facing = dx == 0 ? p.facing : dx;
+      p.holding = 'fishing-rod';
+    } else if (plan == Doing.sit || plan == Doing.fish) {
+      plan = Doing.linger;
+    }
+    p.doing = plan;
+  }
+
+  /// moves everyone on by [dt] game seconds.
+  void update(double dt, double fade) {
+    if (_details == null) return;
+    for (final p in people) {
+      p.chatCooldown = math.max(0, p.chatCooldown - dt);
+      final hidden = p.doing == Doing.inside || p.gone;
+      p.alpha = (p.alpha + (hidden ? -fade : fade)).clamp(0, 1);
+      if (p.doing == Doing.walk) {
+        _step(p, dt);
+        continue;
+      }
+      if (p.gone) continue;
+      p.wait -= dt;
+      if (p.wait > 0) continue;
+      p.holding = null;
+      if (p.doing == Doing.chat && p.route.isNotEmpty) {
+        p.doing = Doing.walk;
+        continue;
+      }
+      _choose(p);
+    }
+    people.removeWhere((p) => p.gone && p.alpha <= 0);
+    _chats();
+    for (final a in animals) {
+      a.alpha = (a.alpha + (a.gone ? -fade : fade)).clamp(0, 1);
+      _animal(a, dt);
+    }
+    animals.removeWhere((a) => a.gone && a.alpha <= 0);
+  }
+
+  void _step(Person p, double dt) {
+    if (p.step >= p.route.length) {
+      p.route = const [];
+      _arrive(p);
+      return;
+    }
+    final cell = p.route[p.step];
+    if (_cost[cell].isInfinite) {
+      // built over on the way: think again.
+      p
+        ..route = const []
+        ..doing = Doing.linger
+        ..wait = .3;
+      return;
+    }
+    final last = p.step == p.route.length - 1;
+    final tx = _cx(cell) + (last ? p.ox : p.ox * .5);
+    final ty = _cy(cell) + (last ? p.oy : p.oy * .5);
+    final dx = tx - p.x, dy = ty - p.y, len = math.sqrt(dx * dx + dy * dy);
+    final move = walkSpeed * dt;
+    if (dx.abs() > .3) p.facing = dx > 0 ? 1 : -1;
+    p.stride += move;
+    if (len <= move) {
+      p
+        ..x = tx
+        ..y = ty
+        ..step = p.step + 1;
+    } else {
+      p
+        ..x += dx / len * move
+        ..y += dy / len * move;
+    }
+  }
+
+  // two walkers who meet sometimes stop to talk.
+  void _chats() {
+    final walking = people.where((p) => p.doing == Doing.walk && !p.leaving);
+    final byCell = <int, Person>{};
+    for (final p in walking) {
+      final c = _cellAt(p.x, p.y);
+      final other = byCell[c];
+      if (other == null) {
+        byCell[c] = p;
+        continue;
+      }
+      if (p.chatCooldown > 0 || other.chatCooldown > 0) continue;
+      p.chatCooldown = other.chatCooldown = 25;
+      if (rng.nextDouble() > .35) continue;
+      for (final (a, b) in [(p, other), (other, p)]) {
+        a
+          ..doing = Doing.chat
+          ..wait = 2 + rng.nextDouble() * 3
+          ..facing = b.x >= a.x ? 1 : -1;
+      }
+    }
+  }
+
+  void _animal(Animal a, double dt) {
+    final speed = switch (a.kind) {
+      Critter.pet => 11.0,
+      Critter.duck => 3.0,
+      Critter.yard => 2.0,
+    };
+    final dx = a.tx - a.x, dy = a.ty - a.y, len = math.sqrt(dx * dx + dy * dy);
+    if (len > .2) {
+      final move = math.min(len, speed * dt);
+      a
+        ..x += dx / len * move
+        ..y += dy / len * move;
+      if (dx.abs() > .2) a.facing = dx > 0 ? 1 : -1;
+      return;
+    }
+    a.wait -= dt;
+    if (a.wait > 0 || a.gone) return;
+    final w = t.width;
+    switch (a.kind) {
+      case Critter.yard:
+        a
+          ..tx = _cx(a.cell) + rng.nextDouble() * 6 - 3
+          ..ty = _cy(a.cell) + rng.nextDouble() * 3 - 2
+          ..wait = 2 + rng.nextDouble() * 5;
+      case Critter.pet:
+        // wander a few links along the paths, then sit a while.
+        final paths = _details?.paths ?? const {};
+        var cell = _cellAt(a.x, a.y);
+        for (var k = 0; k < 1 + rng.nextInt(4); k++) {
+          final mask = paths[cell];
+          if (mask == null) break;
+          final options = [
+            for (var d = 0; d < 8; d += 2)
+              if (mask & 1 << d != 0) d,
+          ];
+          if (options.isEmpty) break;
+          final (ox, oy) = dirs[options[rng.nextInt(options.length)]];
+          cell = t.index(cell % w + ox, cell ~/ w + oy);
+        }
+        if (!paths.containsKey(cell) && _paths.isNotEmpty) {
+          cell = _paths[rng.nextInt(_paths.length)];
+          a
+            ..x = _cx(cell)
+            ..y = _cy(cell);
+        }
+        a
+          ..cell = cell
+          ..tx = _cx(cell) + rng.nextDouble() * 4 - 2
+          ..ty = _cy(cell) + rng.nextDouble() * 2 - 1
+          ..wait = rng.nextDouble() < .4 ? 4 + rng.nextDouble() * 8 : .3;
+      case Critter.duck:
+        final x = a.cell % w + rng.nextInt(3) - 1;
+        final y = a.cell ~/ w + rng.nextInt(3) - 1;
+        if (t.inside(x, y) &&
+            (t.at(x, y) == Ground.lake || t.at(x, y) == Ground.shallows) &&
+            town.heightAt(x, y) == 0 &&
+            !(_details?.jetties.containsKey(t.index(x, y)) ?? false)) {
+          a.cell = t.index(x, y);
+        }
+        a
+          ..tx = _cx(a.cell) + rng.nextDouble() * 6 - 3
+          ..ty = _cy(a.cell) + rng.nextDouble() * 4 - 2
+          ..wait = 1 + rng.nextDouble() * 5;
+    }
+  }
+}
+
+// min-heap of (cell, priority).
+class _Queue {
+  final _cells = <int>[];
+  final _keys = <double>[];
+  bool get isNotEmpty => _cells.isNotEmpty;
+
+  void _swap(int a, int b) {
+    final c = _cells[a], k = _keys[a];
+    _cells[a] = _cells[b];
+    _keys[a] = _keys[b];
+    _cells[b] = c;
+    _keys[b] = k;
+  }
+
+  void push(int cell, double key) {
+    _cells.add(cell);
+    _keys.add(key);
+    var c = _cells.length - 1;
+    while (c > 0) {
+      final p = (c - 1) >> 1;
+      if (_keys[c] >= _keys[p]) break;
+      _swap(c, p);
+      c = p;
+    }
+  }
+
+  (int, double) pop() {
+    final top = (_cells.first, _keys.first);
+    final lc = _cells.removeLast(), lk = _keys.removeLast();
+    if (_cells.isNotEmpty) {
+      _cells[0] = lc;
+      _keys[0] = lk;
+      var p = 0;
+      while (true) {
+        final l = p * 2 + 1, r = l + 1;
+        var m = p;
+        if (l < _cells.length && _keys[l] < _keys[m]) m = l;
+        if (r < _cells.length && _keys[r] < _keys[m]) m = r;
+        if (m == p) break;
+        _swap(m, p);
+        p = m;
+      }
+    }
+    return top;
+  }
+}

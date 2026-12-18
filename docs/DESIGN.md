@@ -132,8 +132,8 @@ Update it as work lands.
 | 2 | Placing and removing blocks; buildings that shape themselves; storeys and roofs | **Done** |
 | 3a | Emergent details that appear at once (paths, gardens, lamps, jetties and so on) | **Done** |
 | 3b | Slow growth over time (spreading greenery, paths wearing in); a game clock | **Done** |
-| 4 | Residents | Next |
-| 5 | Day and night, seasons, weather and lighting | Planned |
+| 4 | Residents | **Done** |
+| 5 | Day and night, seasons, weather and lighting | Next |
 | 6 | Generated music and ambient sound | Planned |
 | 7 | Polish, saves, screenshots and touch input | Planned |
 
@@ -316,3 +316,39 @@ growth away from the town until seasons.
   on (then it goes at once).
 - **Dev aid.** `?daylen=SECONDS` shortens the day, to watch growth quickly.
 - **Not yet.** Nothing is saved, so a reload starts a fresh town (milestone 7).
+
+## Milestone 4 · Residents (done)
+
+Owner decisions (18 December 2026): residents step out of their own doors; one
+per footprint plus one per two extra storeys, at most 200; humans only; the list
+of places below; their routes are not part of the deterministic town; cats, dogs,
+ducks and moving yard animals are in.
+
+- **Who** (`lib/residents.dart`). Each built cell of a structure with a door
+  houses `1 + (storeys - 1) ~/ 2` people, arriving from half a day after it is
+  built (0.2 days apart). Sprites are the sheet's white humans (rows 0–1), tinted
+  in eight clothing colours; 60% are empty-handed, the rest carry the item in
+  their column. A dark 1 px outline and a soft shadow (code-drawn) keep them
+  readable.
+- **Moving.** A* over the grid in 4 directions: paths and jetties cost 1,
+  gardens and yards 2, open land 5, rock 8; buildings and water are blocked.
+  Walkers bob 1 px per step and face where they go; speed follows the time
+  controls, and pause stops them.
+- **What they do,** chosen at random with no schedule: visit a door, sit on a
+  bench, fish from a jetty end (with the sheet's rod), tend a garden or yard
+  (with a pitchfork), stand at a junction, step off to a grown tree, go home and
+  indoors for a while, or stroll to any path. Two walkers who meet sometimes stop
+  and face each other for a few seconds.
+- **Edits.** Someone standing where you build steps to the nearest open cell; a
+  route that gets built over is re-planned. When a home goes, its residents walk
+  to the nearest door and go in (or fade where they stand if none is left).
+- **Animals.** A cat or dog per eight structures (up to six) roams the paths and
+  sits about. Up to six ducks paddle on lakes and shallows near the town. Yard
+  animals shuffle around their yards instead of standing still.
+- **Drawing.** The scene is now a base picture plus one picture per cell row;
+  people and animals are drawn between the rows, so they pass behind buildings
+  further south.
+- **Cost.** For a 680-house town (200 people, 112 animals): about 19 ms to
+  re-sync after an edit and 0.16 ms per frame to move everyone, on the VM.
+  Drawing is about 1,500 small sprite draws per frame; browser frame rate not
+  yet measured.

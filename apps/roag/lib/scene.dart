@@ -123,8 +123,23 @@ class TownLayout {
 
 /// records paths, shadows, props, buildings and details, back to front, into
 /// one picture. Details in [hidden] are left out (they are being animated).
+/// the settled scene: ground-level things, then one picture per cell row, so
+/// moving things can be drawn between rows and pass behind buildings.
+class SceneLayers {
+  SceneLayers(this.base, this.rows);
+  final Picture base;
+  final List<Picture?> rows; // null for empty rows
+
+  void dispose() {
+    base.dispose();
+    for (final r in rows) {
+      r?.dispose();
+    }
+  }
+}
+
 /// [items] defaults to the layout's details; [alpha] fades some paths.
-Picture recordScene(
+SceneLayers recordScene(
   Town town,
   SpriteAtlas atlas,
   Details details, {
@@ -133,8 +148,8 @@ Picture recordScene(
   Map<int, double> alpha = const {},
 }) {
   final t = town.terrain, layout = details.layout;
-  final recorder = PictureRecorder();
-  final canvas = Canvas(recorder);
+  var recorder = PictureRecorder();
+  var canvas = Canvas(recorder);
   final fill = Paint();
   final sprite = Paint()..filterQuality = FilterQuality.none;
   final shown = (items ?? details.items).where((d) => !hidden.contains(d.key));
@@ -165,8 +180,17 @@ Picture recordScene(
       rows[p.y].add(p);
     }
   }
+  final base = recorder.endRecording();
+  final pictures = List<Picture?>.filled(t.height, null);
   for (var y = 0; y < t.height; y++) {
     final row = rows[y]..sort((a, b) => a.dy.compareTo(b.dy));
+    var built = false;
+    for (var x = 0; x < t.width && !built; x++) {
+      built = town.heightAt(x, y) > 0;
+    }
+    if (row.isEmpty && !built && rowItems[y].isEmpty) continue;
+    recorder = PictureRecorder();
+    canvas = Canvas(recorder);
     if (row.isNotEmpty) _drawProps(canvas, atlas, row, sprite);
     for (var x = 0; x < t.width; x++) {
       final h = town.heightAt(x, y);
@@ -175,8 +199,9 @@ Picture recordScene(
     for (final d in rowItems[y]) {
       drawDetail(canvas, atlas, town, d);
     }
+    pictures[y] = recorder.endRecording();
   }
-  return recorder.endRecording();
+  return SceneLayers(base, pictures);
 }
 
 void _drawProps(Canvas canvas, SpriteAtlas atlas, List<Prop> row, Paint p) {
