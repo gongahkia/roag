@@ -4,7 +4,7 @@ I started out making a roguelike & got a little carried away building a town.
 
 = = = = = = = =
 
-[**Play ROAG Settlement**](https://gongahkia.github.io/roag/settlement/) for free in a desktop browser.
+[**Play ROAG Settlement**](https://gongahkia.github.io/roag/) for free in a desktop browser.
 
 Put a Cottage by the road & watch your first neighbour move in.
 Try a Market on the corner. When the awning goes up, somebody’s at work.
@@ -17,13 +17,6 @@ I also checked [whether a second Farm pays for itself](docs/world-builder/PLACEM
 
 To play locally, install Flutter 3.50.0, Python 3.10+ & Make.
 Run `make settlement SETTLEMENT_PORT=8765` & open the address it prints.
-
-= = = = = = = =
-
-[**Roag Classic**](docs/classic-restoration/PLAYING.md) is the original turn-based roguelike.
-Pick one of fifteen classes & see how far you get.
-
-Install [LÖVE 11.5](https://love2d.org/) & Python 3.10+, then run `make game`.
 
 = = = = = = = =
 
