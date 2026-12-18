@@ -128,8 +128,8 @@ Update it as work lands.
 | # | Milestone | Status |
 |---|---|---|
 | 0 | Remove Settlement; set up the new app; extract the sprites it needs; deploy | **Done** |
-| 1 | Terrain generation, camera and tile rendering | Next |
-| 2 | Placing and removing blocks; buildings that shape themselves; storeys and roofs | Planned |
+| 1 | Terrain generation, camera and tile rendering | **Done** |
+| 2 | Placing and removing blocks; buildings that shape themselves; storeys and roofs | Next |
 | 3 | Emergent details (paths, gardens, lamps, jetties and so on) | Planned |
 | 4 | Residents | Planned |
 | 5 | Day and night, seasons, weather and lighting | Planned |
@@ -155,3 +155,42 @@ Update it as work lands.
 - **Commands.** `make play`, `make test`, `make sprites`.
 - **CI.** The `game.yml` workflow checks and builds the app. `pages.yml` deploys
   that build to Pages when triggered manually.
+
+## Milestone 1 · Terrain, camera and rendering (done)
+
+- **Map.** 128 × 96 cells, each 12 pixels. `Terrain(seed)` in `lib/terrain.dart`.
+  Hashing uses 32-bit integer maths only (`lib/rng.dart`), so the VM and the web
+  build generate identical worlds. This was checked by comparing digests from
+  both.
+- **Elevation.** Domain-warped fractal value noise plus a broad layer. On 75% of
+  seeds the land slopes into an ocean on one random side, with a roughened
+  coastline; the other 25% are inland.
+- **Sea level.** Set so the ocean covers 16–30% of coastal maps. Land is then
+  flattened (t^1.5) so gentle meadows dominate.
+- **Water.** A priority flood from the ocean and the map edges fills basins.
+  - Basins 6 cells or larger become lakes.
+  - 2–5 well-spaced high springs run down the steepest of 8 neighbours to the
+    sea, a lake or the map edge. Flow widens a river where streams join.
+- **Ground types.** Deep water, shallows, lake, river, beach (within 1–2 cells of
+  the sea), rock (the top 10% of land elevation, patchy), wetland (near fresh
+  water and moist), forest (moist), and meadow.
+- **Rendering** (`lib/terrain_image.dart`). The map is painted once into a
+  1536 × 1152 image.
+  - Cell fields are sampled at noise-warped positions so the grid never shows.
+  - Ground colours blend between cells, with hillshading lit from the north-west.
+  - Shorelines have foam and wet sand. Water deepens from turquoise to navy.
+  - Rivers are smoothed, meandering lines whose width follows their flow.
+- **Props.** Trees, flowers, grasses, reeds, willows, boulders, palms and water
+  lilies are chosen per cell by seed and drawn in one batched, back-to-front call.
+- **Camera.** Middle-drag, WASD or arrow keys, or a two-finger trackpad drag to
+  pan. Wheel or pinch to zoom (×1–×8), easing in towards the cursor. The view is
+  clamped to the map. Left and right click stay free for building.
+- **Seed.** Random on each load for now; `?seed=N` in the URL picks one. Saves
+  come in milestone 7.
+- **Dev aids.**
+  - `tool/preview_terrain.dart` writes raw terrain for offline previews.
+  - `tool/screenshot.mjs` captures the running build in headless Chromium.
+    `WHEEL=dy` sends one zoom step first.
+- **Known cost.** Painting takes about 1.5 s in JavaScript (about 0.5 s on the
+  VM), behind a loading message. Worth optimising, or moving off the main
+  thread, later.

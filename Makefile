@@ -25,7 +25,7 @@ build: sdk-check
 test: sdk-check
 	cd $(APP) && "$(FLUTTER_BIN)" pub get --enforce-lockfile
 	cd $(APP) && $(PYTHON) -B tool/sprites.py --check
-	cd $(APP) && dart format --output=none --set-exit-if-changed lib test
+	cd $(APP) && dart format --output=none --set-exit-if-changed lib test tool
 	cd $(APP) && "$(FLUTTER_BIN)" analyze
 	cd $(APP) && "$(FLUTTER_BIN)" test
 sprites:

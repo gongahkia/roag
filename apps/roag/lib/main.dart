@@ -1,13 +1,117 @@
+import 'dart:math' as math;
+
 import 'package:flame/game.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import 'game.dart';
 
 void main() {
-  runApp(
-    Directionality(
-      textDirection: TextDirection.ltr,
-      child: GameWidget(game: RoagGame()),
+  final param = int.tryParse(Uri.base.queryParameters['seed'] ?? '');
+  final seed = param ?? math.Random().nextInt(1 << 30);
+  runApp(RoagApp(game: RoagGame(seed: seed)));
+}
+
+class RoagApp extends StatefulWidget {
+  const RoagApp({super.key, required this.game});
+  final RoagGame game;
+
+  @override
+  State<RoagApp> createState() => _RoagAppState();
+}
+
+class _RoagAppState extends State<RoagApp> {
+  final _focus = FocusNode();
+  final _held = <LogicalKeyboardKey>{};
+  Offset? _panFrom;
+  double _pinch = 1; // trackpad scale reported so far in this gesture
+
+  RoagGame get game => widget.game;
+
+  static final _directions = {
+    LogicalKeyboardKey.arrowLeft: (-1.0, 0.0),
+    LogicalKeyboardKey.keyA: (-1.0, 0.0),
+    LogicalKeyboardKey.arrowRight: (1.0, 0.0),
+    LogicalKeyboardKey.keyD: (1.0, 0.0),
+    LogicalKeyboardKey.arrowUp: (0.0, -1.0),
+    LogicalKeyboardKey.keyW: (0.0, -1.0),
+    LogicalKeyboardKey.arrowDown: (0.0, 1.0),
+    LogicalKeyboardKey.keyS: (0.0, 1.0),
+  };
+
+  KeyEventResult _key(FocusNode node, KeyEvent event) {
+    if (!_directions.containsKey(event.logicalKey)) {
+      return KeyEventResult.ignored;
+    }
+    if (event is KeyDownEvent) _held.add(event.logicalKey);
+    if (event is KeyUpEvent) _held.remove(event.logicalKey);
+    var x = 0.0, y = 0.0;
+    for (final k in _held) {
+      x += _directions[k]!.$1;
+      y += _directions[k]!.$2;
+    }
+    game.keyPan.setValues(x.clamp(-1, 1), y.clamp(-1, 1));
+    return KeyEventResult.handled;
+  }
+
+  Vector2 _v(Offset o) => Vector2(o.dx, o.dy);
+
+  @override
+  void dispose() {
+    _focus.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Directionality(
+    textDirection: TextDirection.ltr,
+    child: Focus(
+      focusNode: _focus,
+      autofocus: true,
+      onKeyEvent: _key,
+      child: Listener(
+        // middle-drag pans; left and right clicks are reserved for building.
+        onPointerDown: (e) {
+          if (e.buttons & kMiddleMouseButton != 0) _panFrom = e.localPosition;
+        },
+        onPointerMove: (e) {
+          final from = _panFrom;
+          if (from == null) return;
+          game.panBy(_v(e.localPosition - from));
+          _panFrom = e.localPosition;
+        },
+        onPointerUp: (_) => _panFrom = null,
+        onPointerCancel: (_) => _panFrom = null,
+        onPointerSignal: (e) {
+          if (e is PointerScrollEvent) {
+            final k = math.pow(1.0015, -e.scrollDelta.dy).toDouble();
+            game.zoomAt(_v(e.localPosition), k);
+          }
+        },
+        // trackpads: two-finger drag pans, pinch zooms.
+        onPointerPanZoomStart: (_) => _pinch = 1,
+        onPointerPanZoomUpdate: (e) {
+          game.panBy(_v(e.panDelta));
+          if (e.scale != _pinch) {
+            game.zoomAt(_v(e.localPosition), e.scale / _pinch);
+            _pinch = e.scale;
+          }
+        },
+        child: GameWidget(
+          game: game,
+          loadingBuilder: (_) => const Center(
+            child: Text(
+              'Growing a landscape…',
+              style: TextStyle(
+                fontFamily: 'BigBlue',
+                fontSize: 16,
+                color: Color(0xffd8e6c8),
+              ),
+            ),
+          ),
+        ),
+      ),
     ),
   );
 }

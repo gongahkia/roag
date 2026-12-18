@@ -27,7 +27,7 @@ jobs:
           cache: true
       - run: flutter pub get --enforce-lockfile
       - run: python3 -B tool/sprites.py --check
-      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: dart format --output=none --set-exit-if-changed lib test tool
       - run: flutter analyze
       - run: flutter test
       - name: Build self-contained browser release

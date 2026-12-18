@@ -1,0 +1,452 @@
+import 'dart:math' as math;
+import 'dart:typed_data';
+
+import 'noise.dart';
+import 'rng.dart';
+
+enum Ground {
+  deep,
+  shallows,
+  lake,
+  river,
+  beach,
+  meadow,
+  forest,
+  wetland,
+  rock,
+}
+
+extension GroundInfo on Ground {
+  bool get water =>
+      this == Ground.deep ||
+      this == Ground.shallows ||
+      this == Ground.lake ||
+      this == Ground.river;
+}
+
+/// A decorative sprite standing in a cell, offset in pixels from its centre.
+class Prop {
+  const Prop(this.x, this.y, this.sprite, this.dx, this.dy);
+  final int x, y;
+  final String sprite;
+  final double dx, dy;
+}
+
+/// Seeded landscape: elevation, water and ground types for a bounded map.
+class Terrain {
+  Terrain(this.seed, {this.width = 128, this.height = 96}) {
+    _generate();
+  }
+
+  final int seed, width, height;
+  late final Float64List elevation; // 0..1 land height
+  late final Float64List depth; // >0 water depth at the cell centre, <0 on land
+  late final List<Ground> ground;
+  late final Int32List flow; // river cells: number of upstream sources
+  final props = <Prop>[];
+  // each river as cell indices from its spring to the sea, a lake or the edge.
+  final rivers = <List<int>>[];
+  late final bool coastal;
+  late final double seaLevel;
+
+  int index(int x, int y) => y * width + x;
+  bool inside(int x, int y) => x >= 0 && y >= 0 && x < width && y < height;
+  Ground at(int x, int y) => ground[index(x, y)];
+  int count(Ground g) => ground.where((c) => c == g).length;
+
+  void _generate() {
+    final n = width * height;
+    final rng = Rng(seed);
+    final base = ValueNoise(hash(seed, 1)), warp = ValueNoise(hash(seed, 2));
+    final broad = ValueNoise(hash(seed, 3)), wet = ValueNoise(hash(seed, 4));
+    final rough = ValueNoise(hash(seed, 5));
+    final aspect = width / height;
+
+    // most worlds have a coast along one side; some are entirely inland.
+    coastal = rng.nextDouble() < .75;
+    var dx = rng.nextDouble() * 2 - 1, dy = rng.nextDouble() * 2 - 1;
+    final len = math.sqrt(dx * dx + dy * dy) + 1e-9;
+    dx /= len;
+    dy /= len;
+    final coastAt = .12 + rng.nextDouble() * .18; // how far in the sea reaches
+
+    elevation = Float64List(n);
+    final moisture = Float64List(n);
+    for (var y = 0; y < height; y++) {
+      for (var x = 0; x < width; x++) {
+        final u = x / width, v = y / height;
+        final wx = warp.fbm(u * 3, v * 3, octaves: 3) - .5;
+        final wy = warp.fbm(u * 3 + 31, v * 3 + 7, octaves: 3) - .5;
+        final px = (u + wx * .35) * 4 * aspect, py = (v + wy * .35) * 4;
+        var e =
+            base.fbm(px, py) * .6 +
+            broad.fbm(u * 1.5, v * 1.5, octaves: 2) * .4;
+        if (coastal) {
+          // signed distance towards the sea side, roughened by noise.
+          final t = (u - .5) * dx + (v - .5) * dy;
+          final edge =
+              .5 - coastAt + (rough.fbm(u * 6, v * 6, octaves: 3) - .5) * .12;
+          final s = ((t - edge + .25) / .35).clamp(0.0, 1.0);
+          e -= s * s * (3 - 2 * s) * .55;
+        }
+        elevation[index(x, y)] = e;
+        moisture[index(x, y)] = wet.fbm(u * 5 * aspect, v * 5, octaves: 4);
+      }
+    }
+    _normalise(elevation);
+
+    // sea level from a target share of ocean.
+    final sorted = Float64List.fromList(elevation)..sort();
+    seaLevel = coastal
+        ? sorted[(n * (.16 + rng.nextDouble() * .14)).floor()]
+        : -1.0;
+    // flatten the land so gentle meadows dominate.
+    for (var i = 0; i < n; i++) {
+      final e = elevation[i];
+      if (e > seaLevel) {
+        final t = (e - seaLevel) / (1 - seaLevel);
+        elevation[i] =
+            seaLevel +
+            (1 - seaLevel) * t * math.sqrt(t); // t^1.5, exact on every platform
+      }
+    }
+
+    // ocean: below sea level and connected to the map edge.
+    final ocean = Uint8List(n);
+    final queue = <int>[];
+    void seedOcean(int x, int y) {
+      final i = index(x, y);
+      if (ocean[i] == 0 && elevation[i] < seaLevel) {
+        ocean[i] = 1;
+        queue.add(i);
+      }
+    }
+
+    for (var x = 0; x < width; x++) {
+      seedOcean(x, 0);
+      seedOcean(x, height - 1);
+    }
+    for (var y = 0; y < height; y++) {
+      seedOcean(0, y);
+      seedOcean(width - 1, y);
+    }
+    for (var q = 0; q < queue.length; q++) {
+      final i = queue[q], x = i % width, y = i ~/ width;
+      for (final (nx, ny) in [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]) {
+        if (inside(nx, ny)) seedOcean(nx, ny);
+      }
+    }
+
+    // priority flood from the ocean and map edges: fills basins (lakes) and
+    // records where each cell drains, which traces rivers.
+    final filled = Float64List.fromList(elevation);
+    final drain = Int32List(n)..fillRange(0, n, -1);
+    final done = Uint8List(n);
+    final heap = _Heap(filled);
+    for (var i = 0; i < n; i++) {
+      final x = i % width, y = i ~/ width;
+      if (ocean[i] == 1 ||
+          x == 0 ||
+          y == 0 ||
+          x == width - 1 ||
+          y == height - 1) {
+        done[i] = 1;
+        heap.push(i);
+      }
+    }
+    while (heap.isNotEmpty) {
+      final i = heap.pop(), x = i % width, y = i ~/ width;
+      for (final (nx, ny) in [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]) {
+        if (!inside(nx, ny)) continue;
+        final j = index(nx, ny);
+        if (done[j] == 1) continue;
+        done[j] = 1;
+        drain[j] = i;
+        filled[j] = math.max(filled[j], filled[i] + 1e-5);
+        heap.push(j);
+      }
+    }
+
+    // steepest descent over the filled surface (8 neighbours) so rivers bend
+    // naturally; the flood parent is the fallback on flats.
+    for (var i = 0; i < n; i++) {
+      if (drain[i] < 0) continue;
+      final x = i % width, y = i ~/ width;
+      var best = drain[i], low = filled[best];
+      for (var oy = -1; oy <= 1; oy++) {
+        for (var ox = -1; ox <= 1; ox++) {
+          if (ox == 0 && oy == 0 || !inside(x + ox, y + oy)) continue;
+          final j = index(x + ox, y + oy);
+          // diagonal steps cover more ground, so compare per unit of distance.
+          final drop =
+              (filled[i] - filled[j]) / (ox != 0 && oy != 0 ? 1.414 : 1);
+          final bestDrop =
+              (filled[i] - low) /
+              ((best % width - x).abs() + (best ~/ width - y).abs() == 2
+                  ? 1.414
+                  : 1);
+          if (filled[j] < filled[i] && drop > bestDrop) {
+            best = j;
+            low = filled[j];
+          }
+        }
+      }
+      drain[i] = best;
+    }
+
+    // lakes: basins at least a little deep and of a reasonable size.
+    final lake = Uint8List(n);
+    for (var i = 0; i < n; i++) {
+      if (ocean[i] == 0 && filled[i] - elevation[i] > .012) lake[i] = 1;
+    }
+    _dropSmall(lake, 6);
+
+    // rivers: from well-spaced high springs, follow drains to an outlet.
+    flow = Int32List(n);
+    final springs = <int>[];
+    final land = [
+      for (var i = 0; i < n; i++)
+        if (ocean[i] == 0 && lake[i] == 0) i,
+    ]..sort((a, b) => elevation[b].compareTo(elevation[a]));
+    final wanted = 2 + rng.nextInt(4);
+    for (final i in land.take(land.length ~/ 3)) {
+      if (springs.length == wanted) break;
+      if (hash01(seed, i, 99) > .35) continue;
+      final x = i % width, y = i ~/ width;
+      if (x < 4 || y < 4 || x >= width - 4 || y >= height - 4) continue;
+      final spaced = springs.every((s) {
+        final sx = s % width - x, sy = s ~/ width - y;
+        return sx * sx + sy * sy > 24 * 24;
+      });
+      if (spaced) springs.add(i);
+    }
+    for (final s in springs) {
+      var i = s, steps = 0;
+      final path = <int>[];
+      while (i >= 0 && steps++ < n) {
+        path.add(i);
+        if (ocean[i] == 1) break;
+        if (lake[i] == 0) flow[i]++;
+        i = drain[i];
+      }
+      rivers.add(path);
+    }
+
+    // water depth at cell centres, used for smooth shorelines when rendering.
+    depth = Float64List(n);
+    for (var i = 0; i < n; i++) {
+      depth[i] = ocean[i] == 1
+          ? (seaLevel - elevation[i]) * 6 + .15
+          : lake[i] == 1
+          ? (filled[i] - elevation[i]) * 6 + .15
+          : flow[i] > 0
+          ? -.08 // the channel itself is drawn from the river paths
+          : -.35 - (elevation[i] - seaLevel).clamp(0.0, 1.0) * 2;
+    }
+
+    // distance to the ocean, for beaches and shallows.
+    final toSea = _distance((i) => ocean[i] == 1);
+    final toLand = _distance((i) => ocean[i] == 0);
+    final toFresh = _distance((i) => lake[i] == 1 || flow[i] > 0);
+
+    final landRank = [for (final i in land) elevation[i]]..sort();
+    final high = landRank.isEmpty
+        ? 1.0
+        : landRank[(landRank.length * .9).floor()];
+    ground = List.filled(n, Ground.meadow);
+    for (var i = 0; i < n; i++) {
+      final x = i % width, y = i ~/ width;
+      final jitter = hash01(seed, x, y, 7);
+      Ground g;
+      if (ocean[i] == 1) {
+        g = toLand[i] <= 2 + (jitter < .4 ? 1 : 0)
+            ? Ground.shallows
+            : Ground.deep;
+      } else if (lake[i] == 1) {
+        g = Ground.lake;
+      } else if (flow[i] > 0) {
+        g = Ground.river;
+      } else if (toSea[i] <= 1 || toSea[i] == 2 && jitter < .45) {
+        g = Ground.beach;
+      } else if (elevation[i] >= high &&
+          rough.fbm(x * .3, y * .3, octaves: 2) > .48) {
+        g = Ground.rock;
+      } else if (toFresh[i] <= 2 && moisture[i] > .5) {
+        g = Ground.wetland;
+      } else if (moisture[i] > .56 + (jitter - .5) * .04) {
+        g = Ground.forest;
+      } else {
+        g = Ground.meadow;
+      }
+      ground[i] = g;
+    }
+    _scatter();
+  }
+
+  void _normalise(Float64List v) {
+    var lo = double.infinity, hi = -double.infinity;
+    for (final e in v) {
+      lo = math.min(lo, e);
+      hi = math.max(hi, e);
+    }
+    for (var i = 0; i < v.length; i++) {
+      v[i] = (v[i] - lo) / (hi - lo + 1e-12);
+    }
+  }
+
+  // remove connected regions smaller than [minimum] cells.
+  void _dropSmall(Uint8List mask, int minimum) {
+    final seen = Uint8List(mask.length);
+    for (var s = 0; s < mask.length; s++) {
+      if (mask[s] == 0 || seen[s] == 1) continue;
+      final region = [s];
+      seen[s] = 1;
+      for (var q = 0; q < region.length; q++) {
+        final i = region[q], x = i % width, y = i ~/ width;
+        for (final (nx, ny) in [
+          (x + 1, y),
+          (x - 1, y),
+          (x, y + 1),
+          (x, y - 1),
+        ]) {
+          if (!inside(nx, ny)) continue;
+          final j = index(nx, ny);
+          if (mask[j] == 1 && seen[j] == 0) {
+            seen[j] = 1;
+            region.add(j);
+          }
+        }
+      }
+      if (region.length < minimum) {
+        for (final i in region) {
+          mask[i] = 0;
+        }
+      }
+    }
+  }
+
+  // 4-neighbour steps from the nearest cell matching [source]; large if none.
+  Int32List _distance(bool Function(int) source) {
+    final n = width * height, d = Int32List(n)..fillRange(0, n, 1 << 20);
+    final queue = <int>[];
+    for (var i = 0; i < n; i++) {
+      if (source(i)) {
+        d[i] = 0;
+        queue.add(i);
+      }
+    }
+    for (var q = 0; q < queue.length; q++) {
+      final i = queue[q], x = i % width, y = i ~/ width;
+      for (final (nx, ny) in [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]) {
+        if (!inside(nx, ny)) continue;
+        final j = index(nx, ny);
+        if (d[j] > d[i] + 1) {
+          d[j] = d[i] + 1;
+          queue.add(j);
+        }
+      }
+    }
+    return d;
+  }
+
+  static const _meadowFlora = [
+    'habitat-grass-a',
+    'habitat-grass-b',
+    'habitat-grass-c',
+    'habitat-wild-grass',
+    'habitat-red-flower',
+    'habitat-violet-flower',
+    'habitat-leafy-flower',
+    'habitat-flowering-sprig',
+  ];
+
+  void _scatter() {
+    for (var y = 0; y < height; y++) {
+      for (var x = 0; x < width; x++) {
+        final r = hash01(seed, x, y, 11), pick = hash(seed, x, y, 12);
+        final ox = (hash01(seed, x, y, 13) - .5) * 9;
+        final oy = (hash01(seed, x, y, 14) - .5) * 8;
+        final e = elevation[index(x, y)];
+        String? sprite;
+        switch (at(x, y)) {
+          case Ground.forest:
+            if (r < .6) {
+              sprite = e > .55
+                  ? 'spruce'
+                  : const ['oak', 'habitat-tree', 'oak', 'spruce'][pick % 4];
+            } else if (r < .66) {
+              sprite = pick % 5 == 0 ? 'mushroom' : 'habitat-rounded-shrub';
+            }
+          case Ground.meadow:
+            if (r < .035) {
+              sprite = const [
+                'oak',
+                'habitat-tree',
+                'habitat-bent-tree',
+              ][pick % 3];
+            } else if (r < .16) {
+              sprite = _meadowFlora[pick % _meadowFlora.length];
+            }
+          case Ground.wetland:
+            if (r < .3) {
+              sprite = const ['shore-cane', 'habitat-wild-grass'][pick % 2];
+            } else if (r < .36) {
+              sprite = 'shore-willow';
+            }
+          case Ground.rock:
+            if (r < .5) sprite = 'boulder';
+          case Ground.beach:
+            if (r < .012) sprite = 'habitat-palm-a';
+          case Ground.lake:
+            if (r < .08) sprite = 'shore-waterlily';
+          default:
+        }
+        if (sprite != null) props.add(Prop(x, y, sprite, ox, oy));
+      }
+    }
+  }
+}
+
+/// binary min-heap of cell indices ordered by a shared value array.
+class _Heap {
+  _Heap(this.key);
+  final Float64List key;
+  final _items = <int>[];
+  bool get isNotEmpty => _items.isNotEmpty;
+
+  bool _less(int a, int b) =>
+      key[a] < key[b] || key[a] == key[b] && a < b; // stable tie-break
+
+  void push(int v) {
+    _items.add(v);
+    var i = _items.length - 1;
+    while (i > 0) {
+      final p = (i - 1) >> 1;
+      if (!_less(_items[i], _items[p])) break;
+      final t = _items[i];
+      _items[i] = _items[p];
+      _items[p] = t;
+      i = p;
+    }
+  }
+
+  int pop() {
+    final top = _items.first, last = _items.removeLast();
+    if (_items.isNotEmpty) {
+      _items[0] = last;
+      var i = 0;
+      while (true) {
+        final l = 2 * i + 1, r = l + 1;
+        var m = i;
+        if (l < _items.length && _less(_items[l], _items[m])) m = l;
+        if (r < _items.length && _less(_items[r], _items[m])) m = r;
+        if (m == i) break;
+        final t = _items[i];
+        _items[i] = _items[m];
+        _items[m] = t;
+        i = m;
+      }
+    }
+    return top;
+  }
+}
