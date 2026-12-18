@@ -2,11 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:roag_settlement/build_art.dart';
 import 'package:roag_settlement/colony.dart';
 import 'package:roag_settlement/interior.dart';
-import 'package:roag_settlement/interior_view.dart';
 import 'package:roag_settlement/model.dart';
 import 'package:roag_settlement/region.dart';
 import 'package:roag_settlement/residents.dart';
@@ -272,66 +270,4 @@ void main() {
       isNotNull,
     );
   });
-  testWidgets(
-    'live building interiors use native actor cells, return controls and do not mutate paused saves',
-    (tester) async {
-      final r = WorldDraft(
-            '202',
-            EnvironmentPreset.plains,
-            PlayMode.creative,
-          ).createRegion(),
-          c = ordinaryClimate(r.capital.colony);
-      paint(c, Tool.weaver, const Cell(2, 16));
-      paint(c, Tool.cottage, const Cell(2, 14));
-      final target = InteriorTarget.at(c, const Cell(2, 16))!;
-      r.setSpeed(1);
-      for (var i = 0; i < 800 && target.attendees(c).isEmpty; i++) {
-        r.update(.05);
-      }
-      r.setSpeed(0);
-      expect(target.attendees(c), hasLength(1));
-      final before = r.encode();
-      var exits = 0;
-      for (final size in [const Size(700, 700), const Size(300, 540)]) {
-        await tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: Center(
-                child: SizedBox(
-                  width: size.width,
-                  height: size.height,
-                  child: InteriorView(
-                    target: target,
-                    colony: c,
-                    art: const {},
-                    onExit: () => exits++,
-                    onSpeed: (_) {},
-                  ),
-                ),
-              ),
-            ),
-          ),
-        );
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-        final painter =
-            tester
-                    .widgetList<CustomPaint>(find.byType(CustomPaint))
-                    .where((w) => w.painter is InteriorPainter)
-                    .single
-                    .painter!
-                as InteriorPainter;
-        expect(painter.zoom, painter.zoom.floorToDouble());
-        expect(painter.zoom, greaterThanOrEqualTo(2));
-        final actor = find.byWidgetPredicate(
-          (w) => w is Image && w.semanticLabel == null,
-        );
-        expect(tester.getSize(actor), Size.square(12 * painter.zoom));
-        expect(r.encode(), before);
-        await tester.tap(find.byTooltip('Back to town'));
-        await tester.pump();
-      }
-      expect(exits, 2);
-    },
-  );
 }

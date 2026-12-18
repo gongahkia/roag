@@ -1,8 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:roag_settlement/colony.dart';
 import 'package:roag_settlement/interior.dart';
-import 'package:roag_settlement/interior_view.dart';
 import 'package:roag_settlement/model.dart';
 import 'package:roag_settlement/region.dart';
 import 'package:roag_settlement/residents.dart';
@@ -96,87 +94,4 @@ void main() {
     expect(target.location(c), const Cell(5, 14));
     expect(target.exists(c), isTrue);
   });
-  testWidgets(
-    'interior return controls fire once and narrow deck layouts scroll',
-    (tester) async {
-      final r = WorldDraft(
-        '5',
-        EnvironmentPreset.saltCoast,
-        PlayMode.creative,
-      ).createRegion();
-      final c = r.capital.colony, port = buildCoast(r.capital.colony);
-      var exits = 0, speed = -1;
-      for (final kind in [InteriorKind.house, InteriorKind.shipDeck]) {
-        final target = InteriorTarget(
-          kind,
-          kind == InteriorKind.house
-              ? c.world.cottages.keys.first
-              : c.world.at(port.cargo).placeId!,
-        );
-        if (kind == InteriorKind.house) {
-          target.occupant(c)!
-            ..arrived = true
-            ..cell = c.world.access(target.location(c)!)!
-            ..activity = Activity.resting
-            ..route.clear();
-        }
-        await tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: Center(
-                child: SizedBox(
-                  width: 300,
-                  height: 540,
-                  child: InteriorView(
-                    target: target,
-                    colony: c,
-                    art: const {},
-                    onExit: () => exits++,
-                    onSpeed: (value) => speed = value,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        );
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-        final painter =
-            tester
-                    .widgetList<CustomPaint>(find.byType(CustomPaint))
-                    .where((widget) => widget.painter is InteriorPainter)
-                    .single
-                    .painter!
-                as InteriorPainter;
-        expect(painter.zoom.floorToDouble(), painter.zoom);
-        expect(painter.zoom, greaterThanOrEqualTo(2));
-        for (final image in tester.widgetList<Image>(find.byType(Image))) {
-          expect(image.fit, BoxFit.contain);
-        }
-        if (kind == InteriorKind.house) {
-          final actor = find.byWidgetPredicate(
-            (widget) => widget is Image && widget.semanticLabel == null,
-          );
-          expect(tester.getSize(actor), Size.square(12 * painter.zoom));
-        }
-        final before = exits;
-        await tester.tap(find.byTooltip('Back to town'));
-        await tester.pump();
-        expect(exits, before + 1);
-        await tester.tap(
-          find.byWidgetPredicate(
-            (widget) =>
-                widget is Image &&
-                widget.semanticLabel == 'Click again to return',
-          ),
-        );
-        await tester.pump();
-        expect(exits, before + 2);
-        final nextSpeed = c.speed == 4 ? 2 : 4;
-        await tester.tap(find.widgetWithText(TextButton, '$nextSpeed×'));
-        await tester.pump();
-        expect(speed, nextSpeed);
-      }
-    },
-  );
 }

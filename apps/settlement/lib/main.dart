@@ -38,10 +38,7 @@ import 'opening_guide.dart';
 import 'opening_guide_widgets.dart';
 import 'knowledge_dialog.dart';
 import 'technology.dart';
-import 'interior.dart';
 import 'frontier_dialog.dart';
-import 'interior_view.dart';
-import 'vessel_presentation.dart';
 import 'region_unlock_dialog.dart';
 import 'hud_scene_cache.dart';
 
@@ -222,9 +219,6 @@ class _LandscapePageState extends State<LandscapePage> {
   _MapPress? mapPress;
   final holdCursor = ValueNotifier<Offset?>(null);
   bool reportedInvalid = false;
-  InteriorTarget? interior;
-  Colony? interiorColony;
-  bool followingInterior = false;
   bool preparingTerrain = false,
       terrainLoadStarted = false,
       browserActive = true;
@@ -341,17 +335,12 @@ class _LandscapePageState extends State<LandscapePage> {
         }
       },
       onState: () {
-        if (interior != null &&
-            (!identical(interiorColony, colony) || !interior!.exists(colony))) {
-          closeInterior();
-        }
         if (mounted) {
           if (reviewOrder != null &&
               !colony.construction.orders.contains(reviewOrder)) {
             reviewOrder = null;
           }
           if (lastPlan != null && lastPlan!.remaining.isEmpty) lastPlan = null;
-          syncFollowInterior();
           setState(updateSeasonBanner);
           syncAudio();
           if (foundingPending) return;
@@ -481,68 +470,6 @@ class _LandscapePageState extends State<LandscapePage> {
         );
       }
       return false;
-    }
-  }
-
-  void openInterior(InteriorTarget target, {bool tracking = false}) {
-    if (!target.exists(colony)) return;
-    if (target.kind == InteriorKind.shipDeck &&
-        !vesselPoses(
-          colony,
-          region,
-        ).any((v) => v.sailing && v.dockId == target.id)) {
-      tell('The ship is away from the local shore.');
-      return;
-    }
-    region.almanac.see('interior:${target.kind.name}');
-    if (!tracking) {
-      game.following = null;
-      switch (target.kind) {
-        case InteriorKind.house:
-          browser.sound('door');
-        case InteriorKind.shipDeck || InteriorKind.ferryDeck:
-          browser.sound('deck');
-        case InteriorKind.building:
-          break;
-      }
-    }
-    cancelGesture();
-    game.clearPreview();
-    setState(() {
-      interior = target;
-      followingInterior = tracking;
-      interiorColony = colony;
-      game.interiorVisible = true;
-    });
-    focus.requestFocus();
-  }
-
-  void closeInterior({bool stopFollowing = true}) {
-    if (!mounted || interior == null) return;
-    if (stopFollowing) game.following = null;
-    setState(() {
-      interior = null;
-      followingInterior = false;
-      interiorColony = null;
-      game.interiorVisible = false;
-    });
-    focus.requestFocus();
-  }
-
-  void syncFollowInterior() {
-    final id = game.following;
-    if (id == null) {
-      if (followingInterior) closeInterior(stopFollowing: false);
-      return;
-    }
-    final person = colony.actor(id);
-    final target = person == null
-        ? null
-        : InteriorTarget.forResident(colony, person);
-    if (target == null) {
-      if (interior != null) closeInterior(stopFollowing: false);
-    } else if (target.id != interior?.id || target.kind != interior?.kind) {
-      openInterior(target, tracking: true);
     }
   }
 
@@ -693,8 +620,6 @@ class _LandscapePageState extends State<LandscapePage> {
       if (preferBuilding && buildingTool(session.world.at(cell)) != null) {
         game.inspectBuilding(cell);
         game.inspectMode = false;
-      } else if (game.interiorAt(position) case final target?) {
-        openInterior(target);
       } else {
         game.inspect(position);
       }
@@ -704,7 +629,6 @@ class _LandscapePageState extends State<LandscapePage> {
 
   void pointerDown(PointerDownEvent e) {
     if (menuOpen ||
-        interior != null ||
         recordsVisible ||
         mapPress != null ||
         !game.canvasReady ||
@@ -948,13 +872,6 @@ class _LandscapePageState extends State<LandscapePage> {
   }
 
   KeyEventResult key(FocusNode node, KeyEvent e) {
-    if (interior != null) {
-      if (e is KeyDownEvent && e.logicalKey == LogicalKeyboardKey.escape) {
-        closeInterior();
-        return KeyEventResult.handled;
-      }
-      return KeyEventResult.ignored;
-    }
     if (menuOpen) return KeyEventResult.ignored;
     if (chronicleSearch.hasFocus) {
       if (e is KeyDownEvent && e.logicalKey == LogicalKeyboardKey.escape) {
@@ -1089,7 +1006,6 @@ class _LandscapePageState extends State<LandscapePage> {
       !game.playerPaused &&
       game.selection == null &&
       reviewOrder == null &&
-      interior == null &&
       !menuOpen &&
       game.following == null &&
       !chronicleSearch.hasFocus &&
@@ -1288,7 +1204,7 @@ class _LandscapePageState extends State<LandscapePage> {
               : 'Full detail: residents make routine decisions at the original frequency.',
         );
       } else if (action == 'ferries') {
-        final id = await showDialog<String>(
+        await showDialog<String>(
           context: context,
           builder: (_) => FerryDialog(
             colony,
@@ -1298,9 +1214,6 @@ class _LandscapePageState extends State<LandscapePage> {
             },
           ),
         );
-        if (id != null) {
-          openInterior(InteriorTarget(InteriorKind.ferryDeck, id));
-        }
       } else if (action == 'discoveries') {
         final offer = region.pendingDiscovery;
         presentedDiscovery = offer;
@@ -1525,7 +1438,6 @@ class _LandscapePageState extends State<LandscapePage> {
           browser.sound('follow');
           game.following = id;
           game.centerOnFollower();
-          syncFollowInterior();
         }
       } else if (action == 'stories') {
         await showHistory();
@@ -2133,24 +2045,6 @@ class _LandscapePageState extends State<LandscapePage> {
                 spacing: 6,
                 children: [
                   if (person == null &&
-                      game.inspectedCell != null &&
-                      InteriorTarget.forBuilding(colony, game.inspectedCell!) !=
-                          null)
-                    TextButton(
-                      onPressed: () => openInterior(
-                        InteriorTarget.forBuilding(
-                          colony,
-                          game.inspectedCell!,
-                        )!,
-                      ),
-                      child: Text(
-                        colony.world.at(game.inspectedCell!).place ==
-                                Place.cargoWharf
-                            ? 'Open ship deck'
-                            : 'Open interior',
-                      ),
-                    ),
-                  if (person == null &&
                       lot != null &&
                       [
                         Place.frontierGate,
@@ -2611,141 +2505,130 @@ class _LandscapePageState extends State<LandscapePage> {
                         child: Stack(
                           children: [
                             Positioned.fill(
-                              child: ExcludeFocus(
-                                excluding: interior != null,
-                                child: ExcludeSemantics(
-                                  excluding: interior != null,
-                                  child: Stack(
-                                    children: [
-                                      Positioned.fill(
-                                        child: MouseRegion(
-                                          onExit: (_) {
-                                            if (mapPress == null &&
-                                                radialTile == null) {
-                                              game.highlightedTile = null;
-                                              game.clearPreview();
-                                            }
-                                          },
-                                          onHover: (e) {
-                                            if (!menuOpen &&
-                                                radialTile == null &&
-                                                game.canvasReady) {
-                                              final cell = game.pick(
-                                                e.localPosition,
-                                              );
-                                              game.highlightedTile =
-                                                  session.world.contains(cell)
-                                                  ? cell
-                                                  : null;
-                                              if (brushArmed ||
-                                                  game.movingFrom != null) {
-                                                game.hover(e.localPosition);
-                                              }
-                                            }
-                                          },
-                                          child: Listener(
-                                            onPointerDown: pointerDown,
-                                            onPointerSignal: (e) {
-                                              if (e is PointerScrollEvent &&
-                                                  !menuOpen) {
-                                                GestureBinding
-                                                    .instance
-                                                    .pointerSignalResolver
-                                                    .register(e, (event) {
-                                                      cameraAction(
-                                                        () => game.zoom(
-                                                          e.scrollDelta.dy < 0
-                                                              ? 1
-                                                              : -1,
-                                                          e.localPosition,
-                                                        ),
-                                                      );
-                                                    });
-                                              }
-                                            },
-                                            child: GameWidget(
-                                              game: game,
-                                              autofocus: false,
-                                              loadingBuilder: (_) =>
-                                                  const Center(
-                                                    child: Text(
-                                                      'Opening the landscape…',
+                              child: Stack(
+                                children: [
+                                  Positioned.fill(
+                                    child: MouseRegion(
+                                      onExit: (_) {
+                                        if (mapPress == null &&
+                                            radialTile == null) {
+                                          game.highlightedTile = null;
+                                          game.clearPreview();
+                                        }
+                                      },
+                                      onHover: (e) {
+                                        if (!menuOpen &&
+                                            radialTile == null &&
+                                            game.canvasReady) {
+                                          final cell = game.pick(
+                                            e.localPosition,
+                                          );
+                                          game.highlightedTile =
+                                              session.world.contains(cell)
+                                              ? cell
+                                              : null;
+                                          if (brushArmed ||
+                                              game.movingFrom != null) {
+                                            game.hover(e.localPosition);
+                                          }
+                                        }
+                                      },
+                                      child: Listener(
+                                        onPointerDown: pointerDown,
+                                        onPointerSignal: (e) {
+                                          if (e is PointerScrollEvent &&
+                                              !menuOpen) {
+                                            GestureBinding
+                                                .instance
+                                                .pointerSignalResolver
+                                                .register(e, (event) {
+                                                  cameraAction(
+                                                    () => game.zoom(
+                                                      e.scrollDelta.dy < 0
+                                                          ? 1
+                                                          : -1,
+                                                      e.localPosition,
                                                     ),
-                                                  ),
-                                              errorBuilder: (_, error) {
-                                                browser.hideLoading();
-                                                return Center(
-                                                  child: Text(
-                                                    'Could not open the landscape. Reload to try again.\n$error',
-                                                  ),
-                                                );
-                                              },
+                                                  );
+                                                });
+                                          }
+                                        },
+                                        child: GameWidget(
+                                          game: game,
+                                          autofocus: false,
+                                          loadingBuilder: (_) => const Center(
+                                            child: Text(
+                                              'Opening the landscape…',
+                                            ),
+                                          ),
+                                          errorBuilder: (_, error) {
+                                            browser.hideLoading();
+                                            return Center(
+                                              child: Text(
+                                                'Could not open the landscape. Reload to try again.\n$error',
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  if (colony.incident != null)
+                                    Positioned(
+                                      left: 20,
+                                      top: 112,
+                                      child: SizedBox(
+                                        width: 320,
+                                        child: Card(
+                                          color: const Color(0xee202a25),
+                                          child: TextButton(
+                                            onPressed: () {
+                                              final c = colony.buildingCell(
+                                                colony.incident!.target,
+                                              );
+                                              if (c != null) {
+                                                game.locate(c);
+                                                game.inspectBuilding(c);
+                                              }
+                                              menu('incidents');
+                                            },
+                                            child: Text(
+                                              '${colony.incident!.title} · ${colony.incident!.phaseLabel} · locate / details',
+                                              style: const TextStyle(
+                                                color: Color(0xffe3b586),
+                                                fontSize: 11,
+                                              ),
                                             ),
                                           ),
                                         ),
                                       ),
-                                      if (colony.incident != null)
-                                        Positioned(
-                                          left: 20,
-                                          top: 112,
-                                          child: SizedBox(
-                                            width: 320,
-                                            child: Card(
-                                              color: const Color(0xee202a25),
-                                              child: TextButton(
-                                                onPressed: () {
-                                                  final c = colony.buildingCell(
-                                                    colony.incident!.target,
-                                                  );
-                                                  if (c != null) {
-                                                    game.locate(c);
-                                                    game.inspectBuilding(c);
-                                                  }
-                                                  menu('incidents');
-                                                },
-                                                child: Text(
-                                                  '${colony.incident!.title} · ${colony.incident!.phaseLabel} · locate / details',
-                                                  style: const TextStyle(
-                                                    color: Color(0xffe3b586),
-                                                    fontSize: 11,
-                                                  ),
-                                                ),
+                                    ),
+                                  if (colony.incident == null &&
+                                      colony.incidentHistory.isNotEmpty &&
+                                      colony.clock -
+                                              colony.incidentHistory.last.ends <
+                                          12)
+                                    Positioned(
+                                      left: 20,
+                                      top: 112,
+                                      child: SizedBox(
+                                        width: 320,
+                                        child: Card(
+                                          color: const Color(0xee202a25),
+                                          child: TextButton(
+                                            onPressed: () => menu('incidents'),
+                                            child: Text(
+                                              '${colony.incidentHistory.last.kind}: ${colony.incidentHistory.last.outcome} · ${colony.incidentHistory.last.damage} damage · inspect recovery',
+                                              style: const TextStyle(
+                                                color: Color(0xffd4c795),
+                                                fontSize: 11,
                                               ),
                                             ),
                                           ),
                                         ),
-                                      if (colony.incident == null &&
-                                          colony.incidentHistory.isNotEmpty &&
-                                          colony.clock -
-                                                  colony
-                                                      .incidentHistory
-                                                      .last
-                                                      .ends <
-                                              12)
-                                        Positioned(
-                                          left: 20,
-                                          top: 112,
-                                          child: SizedBox(
-                                            width: 320,
-                                            child: Card(
-                                              color: const Color(0xee202a25),
-                                              child: TextButton(
-                                                onPressed: () =>
-                                                    menu('incidents'),
-                                                child: Text(
-                                                  '${colony.incidentHistory.last.kind}: ${colony.incidentHistory.last.outcome} · ${colony.incidentHistory.last.damage} damage · inspect recovery',
-                                                  style: const TextStyle(
-                                                    color: Color(0xffd4c795),
-                                                    fontSize: 11,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                    ],
-                                  ),
-                                ),
+                                      ),
+                                    ),
+                                ],
                               ),
                             ),
                             Positioned.fill(
@@ -2834,43 +2717,7 @@ class _LandscapePageState extends State<LandscapePage> {
                                   }),
                                 ),
                               ),
-                            if (interior != null)
-                              Positioned.fill(
-                                child: InteriorView(
-                                  book: region.almanac,
-                                  target: interior!,
-                                  colony: colony,
-                                  art: game.art,
-                                  onExit: closeInterior,
-                                  onChanged: () {
-                                    setState(() {});
-                                    save();
-                                  },
-                                  onLocateResident: () {
-                                    final target = interior!;
-                                    final resident = target.occupant(colony);
-                                    final home = target.location(colony);
-                                    if (resident == null || home == null) {
-                                      return;
-                                    }
-                                    closeInterior();
-                                    game.inspectBuilding(home);
-                                    game.inspectCottageOccupant();
-                                    final ferry = colony.ferryById(
-                                      resident.ferryRide,
-                                    );
-                                    game.locate(
-                                      ferry == null
-                                          ? resident.cell
-                                          : Cell(
-                                              (ferry.position.dx / 12).floor(),
-                                              (ferry.position.dy / 12).floor(),
-                                            ),
-                                    );
-                                  },
-                                  onSpeed: setSpeed,
-                                ),
-                              ),
+
                             if (charterCelebration != null)
                               Positioned.fill(
                                 child: IgnorePointer(
@@ -2892,7 +2739,7 @@ class _LandscapePageState extends State<LandscapePage> {
                     ),
                   ),
                 ),
-                if (interior == null && radialTile == null && game.canvasReady)
+                if (radialTile == null && game.canvasReady)
                   Positioned.fill(
                     child: Semantics(
                       container: true,

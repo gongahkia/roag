@@ -131,7 +131,6 @@ class SettlementGame extends FlameGame {
   bool discoveryVisible = false;
   bool playerPaused = false;
   BuildSelection? selection;
-  bool interiorVisible = false;
   Cell? movingFrom;
   ResidentPresentation presentation = ResidentPresentation();
   String? inspectedResident, following;
@@ -273,20 +272,6 @@ class SettlementGame extends FlameGame {
 
   static double foundingCameraX(double width) =>
       math.max(5 * tile, (width / 2 - 24) / 4);
-
-  InteriorTarget? interiorAt(Offset point) {
-    final p = camera.globalToLocal(Vector2(point.dx, point.dy));
-    final ship = vesselPoses(colony, region)
-        .where((v) => v.sailing && v.bounds.contains(Offset(p.x, p.y)))
-        .firstOrNull;
-    if (ship != null) {
-      return InteriorTarget(
-        ship.ferry ? InteriorKind.ferryDeck : InteriorKind.shipDeck,
-        ship.dockId,
-      );
-    }
-    return InteriorTarget.at(colony, pick(point));
-  }
 
   Cell pick(Offset point) {
     final p = camera.globalToLocal(Vector2(point.dx, point.dy));
@@ -1216,11 +1201,6 @@ class SettlementGame extends FlameGame {
         Rect.fromLTWH(0, 0, size.x, size.y),
         _backdropPaint,
       );
-      return;
-    }
-    // the opaque room covers this canvas; the engine still advances every town.
-    if (interiorVisible) {
-      if (terrainView.pixelBytes > 0) terrainView.clear();
       return;
     }
     final capture =

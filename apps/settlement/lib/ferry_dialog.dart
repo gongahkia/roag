@@ -148,10 +148,6 @@ class _FerryDialogState extends State<FerryDialog> {
                         f.paused ? 'Resume departures' : 'Pause departures',
                       ),
                     ),
-                    TextButton(
-                      onPressed: () => Navigator.pop(context, f.id),
-                      child: const Text('View ferry deck'),
-                    ),
                     if (f.underway && !f.returning)
                       TextButton(
                         onPressed: () => change(() => c.returnFerry(f.id)),

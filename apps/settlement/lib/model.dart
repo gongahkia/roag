@@ -375,10 +375,10 @@ enum Tool {
     trough => 'Straight water line only; connect to a staffed waterside Cistern. No bends or junctions.',
     cistern => '1 worker · adjacent water · one Material prepares maintenance after eight productive seconds.',
     washPlace => '1 attendant · supplied water and one Ware prepare a wash · real visits share the care benefit.',
-    tailor => '1 tailor · consumes Materials to make Wares through actual work · native garment samples · click to enter.',
-    wardrobe => '1 attendant · Wares support fittings after work and arrived visits · comfort shares the care benefit · click to enter.',
+    tailor => '1 tailor · consumes Materials to make Wares through actual work · native garment samples.',
+    wardrobe => '1 attendant · Wares support fittings after work and arrived visits · comfort shares the care benefit.',
     mineTrack => 'Connected cavern tracks · actual mine carts carry recorded Materials loads · 2 coins/cell.',
-    mineDepot => '1 loader · connected Mine Tracks collect Mineral Works loads after actual work · click to enter.',
+    mineDepot => '1 loader · connected Mine Tracks collect Mineral Works loads after actual work.',
     cottage => 'A cottage beside a connected path.',
     path => 'Extend the lane, one cell at a time.',
     remove => 'Leave a little history behind.',
@@ -431,7 +431,8 @@ enum Tool {
     fishingWharf => '2 fishing jobs · build beside navigable water and a connected road to produce Provisions.',
     cargoWharf => '1 harbour job · build beside water with an unbridged route to the open sea.',
     ruinCourt => '4 outdoor seats · a gathering place around a ruined column.',
-    weaver => '1 weaver job · 0.35 coin/s and Crafted Wares through actual work · click to enter.',
+    weaver =>
+      '1 weaver job · 0.35 coin/s and Crafted Wares through actual work.',
     carpenter => '1 carpenter job · Crafted Wares or supplied room commissions through actual work · enter homes and community rooms to furnish.',
     shadeGrove => 'Native tree plot · two nature-visit spaces · groves shelter rabbits and hawks.',
     palmGrove =>
@@ -440,24 +441,33 @@ enum Tool {
     reedGarden => 'Native shoots · two nature-visit spaces · wet ground attracts snails; sanctuary keepers protect nearby crops.',
     flowerBed => 'Native flowers and grasses · two nature-visit spaces · warm-season butterfly visits; enriches nearby working poultry yards.',
     plantNursery => 'Native young plantings · two nature-visit spaces · mice and warm-season hornets; enriches nearby working ponds and dry gardens.',
-    pyramidalHall => '4 covered civic visitor spaces · completed visits support fellowship · click to enter.',
-    domedPavilion => '4 covered civic visitor spaces · completed visits support fellowship · click to enter.',
-    terracedShrine => '2 covered civic visitor spaces · completed visits support fellowship · click to enter.',
-    fortifiedGate => '4 outdoor civic visitor spaces · completed visits support fellowship · click to enter.',
-    stoneRetreat => '4 covered civic visitor spaces · completed visits support fellowship · click to enter.',
-    bakehouse => '1 cook · uses Provisions through actual work · meals require staff and arrived diners · click to enter.',
-    communityKitchen => '1 cook · uses Provisions through actual work · meals require staff and arrived diners · click to enter.',
-    apothecary => '1 apothecary · Provisions become care servings through work · arrived visits grant brief comfort · click to enter.',
-    alchemist => '1 alchemist · consumes Materials to craft Wares through actual work · click to enter.',
-    foragingCamp => '1 forager · nearby woodland supports actual Provisions work · click to enter.',
-    rangerLodge => '1 ranger · three nearby woodland cells support Materials work and bounded wildlife visits · click to enter.',
-    jeweller => '1 jeweller · consumes Materials to craft Wares through actual work · click to enter.',
-    foodStall => '1 cook · uses Provisions through actual work · meals require staff and arrived diners · click to enter.',
-    festivalGarden => '8 outdoor visitor spaces · seasonal planting and evening gatherings · click to enter.',
-    windmill => '1 miller · actual work earns 0.25 coin/s and Provisions · two exterior styles · click to enter.',
-    potteryStall => '1 artisan · actual work earns 0.35 coin/s and regional Crafted Wares · 2 covered visitor spaces · click to enter · 18 coins.',
-    leatherStall => '1 artisan · actual work earns 0.35 coin/s and regional Crafted Wares · 2 covered visitor spaces · click to enter · 18 coins.',
-    toolStall => '1 artisan · actual work earns 0.35 coin/s and regional Crafted Wares · 2 covered visitor spaces · click to enter · 18 coins.',
+    pyramidalHall =>
+      '4 covered civic visitor spaces · completed visits support fellowship.',
+    domedPavilion =>
+      '4 covered civic visitor spaces · completed visits support fellowship.',
+    terracedShrine =>
+      '2 covered civic visitor spaces · completed visits support fellowship.',
+    fortifiedGate =>
+      '4 outdoor civic visitor spaces · completed visits support fellowship.',
+    stoneRetreat =>
+      '4 covered civic visitor spaces · completed visits support fellowship.',
+    bakehouse => '1 cook · uses Provisions through actual work · meals require staff and arrived diners.',
+    communityKitchen => '1 cook · uses Provisions through actual work · meals require staff and arrived diners.',
+    apothecary => '1 apothecary · Provisions become care servings through work · arrived visits grant brief comfort.',
+    alchemist =>
+      '1 alchemist · consumes Materials to craft Wares through actual work.',
+    foragingCamp =>
+      '1 forager · nearby woodland supports actual Provisions work.',
+    rangerLodge => '1 ranger · three nearby woodland cells support Materials work and bounded wildlife visits.',
+    jeweller =>
+      '1 jeweller · consumes Materials to craft Wares through actual work.',
+    foodStall => '1 cook · uses Provisions through actual work · meals require staff and arrived diners.',
+    festivalGarden =>
+      '8 outdoor visitor spaces · seasonal planting and evening gatherings.',
+    windmill => '1 miller · actual work earns 0.25 coin/s and Provisions · two exterior styles.',
+    potteryStall => '1 artisan · actual work earns 0.35 coin/s and regional Crafted Wares · 2 covered visitor spaces · 18 coins.',
+    leatherStall => '1 artisan · actual work earns 0.35 coin/s and regional Crafted Wares · 2 covered visitor spaces · 18 coins.',
+    toolStall => '1 artisan · actual work earns 0.35 coin/s and regional Crafted Wares · 2 covered visitor spaces · 18 coins.',
     coniferGrove => 'Native conifers and bent trees · two nature-visit spaces · woodland visitors; a nearby staffed sanctuary can host elephants beside its water.',
     dryGarden => 'Native cactus bed · two nature-visit spaces · beetle compost supports nearby Farms.',
     duckPond => 'One keeper job and three nature-visit spaces · needs adjacent water · actual work produces Provisions.',
@@ -470,7 +480,7 @@ enum Tool {
     steppedShrine =>
       '2 civic visitor spaces · completed visits support fellowship.',
     pagoda => '4 civic visitor spaces · completed visits support fellowship.',
-    civicPalace => '1 steward + 6 visitor spaces · a working steward supports civic visits within 4 tiles · click to enter.',
+    civicPalace => '1 steward + 6 visitor spaces · a working steward supports civic visits within 4 tiles.',
     citadel => '8 civic visitor spaces · completed visits support fellowship.',
     ancientColumn =>
       '2 civic visitor spaces · completed visits support fellowship.',
