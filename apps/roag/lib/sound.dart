@@ -1,3 +1,4 @@
+import 'music.dart';
 import 'sound_stub.dart' if (dart.library.js_interop) 'sound_web.dart' as impl;
 
 /// sound output: looping ambience beds plus one-shot effects. On the web it
@@ -15,4 +16,13 @@ abstract class Sound {
 
   /// plays a clip once; [rate] also shifts its pitch.
   void play(String name, {double gain = 1, double rate = 1});
+
+  /// the audio clock in seconds, or -1 before audio has started.
+  double get time;
+
+  /// synthesises a music note at audio time [at], lasting [seconds].
+  void note(Note n, double at, double seconds);
+
+  /// the music bus: tone 0 (muffled) to 1 (open), and vinyl crackle level.
+  void tone(double brightness, double crackle);
 }

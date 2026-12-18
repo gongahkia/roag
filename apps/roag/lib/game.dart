@@ -11,6 +11,7 @@ import 'detail_art.dart';
 import 'daylight.dart';
 import 'details.dart';
 import 'growth.dart';
+import 'music.dart';
 import 'residents.dart';
 import 'scene.dart';
 import 'seasons.dart';
@@ -30,13 +31,17 @@ class RoagGame extends Game {
     double startDay = .15,
     this.fixedWeather,
     this.ambient = true,
+    this.music = true,
     Sound? sound,
   }) : day = startDay,
-       sound = sound ?? Sound();
+       sound = sound ?? Sound(),
+       _player = MusicPlayer(seed);
 
   // audio: ambience beds follow the view; effects follow edits.
   final Sound sound;
   final bool ambient; // dev aid: ?audio=music|off leaves ambience out
+  final bool music; // dev aid: ?audio=ambient|off leaves music out
+  final MusicPlayer _player;
   double _mixAt = 0, _pathSoundAt = -9, _waveAt = 2, _sfxAt = 0;
   int _sfxCount = 0;
 
@@ -201,10 +206,28 @@ class RoagGame extends Game {
     status.value = sound.muted ? 'Sound off' : 'Sound on';
   }
 
+  // schedules the music a little ahead of the audio clock.
+  void _playMusic() {
+    final now = sound.time;
+    if (!music || now < 0) return;
+    Mood mood() => Mood.at(day, fixedWeather ?? Weather(seed, day));
+    for (final (n, at, seconds) in _player.due(now, mood)) {
+      sound.note(n, at, seconds);
+    }
+  }
+
   // re-mixes the ambience a few times a second, and spaces out the waves.
   void _mix() {
-    if (!ambient || clock < _mixAt) return;
+    if (clock < _mixAt) return;
     _mixAt = clock + .25;
+    final sky = fixedWeather ?? Weather(seed, day);
+    final now = sound.time;
+    final playing = music && now >= 0 && _player.playingAt(now);
+    if (music) {
+      final mood = Mood.at(day, sky);
+      sound.tone(mood.brightness, playing ? 1 : 0);
+    }
+    if (!ambient) return;
     final half = screen / (2 * zoom * cellPixels);
     final cx = camera.x / cellPixels, cy = camera.y / cellPixels;
     final mix = ambientMix(
@@ -214,11 +237,12 @@ class RoagGame extends Game {
       right: (cx + half.x).ceil(),
       bottom: (cy + half.y).ceil(),
       day: day,
-      weather: fixedWeather ?? Weather(seed, day),
+      weather: sky,
       zoom: zoom,
     );
+    final duck = playing ? .7 : 1.0; // ambience steps back under the music
     for (final e in mix.entries) {
-      if (e.key != 'shore') sound.loop(e.key, e.value);
+      if (e.key != 'shore') sound.loop(e.key, e.value * duck);
     }
     final shore = mix['shore'] ?? 0;
     if (clock >= _waveAt) {
@@ -394,6 +418,7 @@ class RoagGame extends Game {
     town.now = day;
     _refresh();
     _mix();
+    _playMusic();
     residents.update(
       timePaused ? 0 : dt * speeds[speedIndex],
       dt / fadeTime,

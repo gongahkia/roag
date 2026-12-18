@@ -21,7 +21,7 @@ void main() {
   // 0 dawn, .8 night; days 0-5 spring, 5-10 summer, 10-15 autumn, 15-20
   // winter); ?weather=clear|cloudy|rain|snow|fog fixes the sky.
   final start = double.tryParse(Uri.base.queryParameters['time'] ?? '');
-  // dev aid: ?audio=ambient|music|off picks what plays (music arrives in 6b).
+  // dev aid: ?audio=ambient|music|off picks what plays.
   final audio = Uri.base.queryParameters['audio'];
   final game = RoagGame(
     seed: seed,
@@ -29,6 +29,7 @@ void main() {
     startDay: start ?? .15,
     fixedWeather: Weather.named(Uri.base.queryParameters['weather']),
     ambient: audio != 'music' && audio != 'off',
+    music: audio != 'ambient' && audio != 'off',
   );
   if (audio == 'off') game.sound.muted = true;
   runApp(RoagApp(game: game));

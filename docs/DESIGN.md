@@ -136,8 +136,8 @@ Update it as work lands.
 | 5a | Day and night, lighting, moving shadows, residents at night | **Done** |
 | 5b | Seasons and weather | **Done** |
 | 6a | Audio engine, ambient sound and effects | **Done** |
-| 6b | Generated lo-fi music | Next |
-| 7 | Polish, saves, screenshots and touch input | Planned |
+| 6b | Generated lo-fi music | **Done** (awaiting the owner's listen) |
+| 7 | Polish, saves, screenshots and touch input | Next |
 
 ## Milestone 0 · Setup (done)
 
@@ -434,6 +434,39 @@ and day (5b).
   softer one when removing, a faint scrape when a new path appears (at most
   every 1.5 s). At most two effects per quarter second during strokes.
 - **Controls.** M mutes and unmutes everything (with a toast). Dev aid:
-  `?audio=ambient|music|off` (music arrives in 6b; `off` starts muted).
+  `?audio=ambient|music|off` (`off` starts muted).
 - [Unverified] Safari decoding Ogg; how the mix sounds (not heard by the
   builder of this step).
+
+## Milestone 6b · Generated lo-fi music (done)
+
+- **Composer** (`lib/music.dart`, pure and tested). Each piece is seeded by
+  the world seed and its number:
+  - a key, 68–79 bpm (slower at night), swing, and a 4-bar progression of
+    jazzy 7th and 9th chords (major or minor pools);
+  - rootless electric piano voicings, each led smoothly from the last;
+  - a rhythm for the chords, a 2-bar pentatonic tune, and whether a pad plays.
+  The form is intro, then A, A, B, A, break, A, B, B and so on to 3–5 minutes,
+  then an outro and a held last chord. Bars are written just in time, so the
+  current mood shapes each one.
+- **Mood** (`Mood.at`). Time of day and the sky set:
+  - energy: full drums with hats by day; kick and snare only when low (night,
+    fog, rain);
+  - brightness: the low-pass on the music opens by day and closes at night
+    and in rain;
+  - the chance of a minor key: higher at night, in autumn, winter and rain.
+  Seasons add colour: wintry chords hang (maj7#11, sus), summer's stretch
+  (13ths); spring and winter favour a bell for the tune.
+- **Player.** The first piece starts 4 s after sound starts. Each piece is
+  followed by 1–3 minutes of ambience only. Notes are scheduled 0.6 s ahead of
+  the audio clock; if the tab was hidden it picks up afresh. Ambience drops to
+  70% while music plays.
+- **Synth** (`lib/sound_web.dart`, all code-made):
+  - electric piano: soft FM (a sine pushed by a fading sine); bell: FM at
+    3.5×;
+  - bass: sine plus a little triangle; pad: two detuned saws, low-passed;
+  - drums: pitch-dropping sine kick, noise snare and hats;
+  - shared tape wobble (6 cents), a small generated room, a soft compressor;
+  - vinyl crackle (hiss, clicks, the odd pop) while music plays.
+- Checked in headless Chromium: plays without errors, output peak about 0.3.
+  [Unverified] how it sounds; the fallback is CC0 tracks from OpenGameArt.

@@ -1,8 +1,10 @@
 import 'dart:js_interop';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:web/web.dart' as web;
 
+import 'music.dart';
 import 'sound.dart';
 
 Sound create() => _WebSound();
@@ -50,6 +52,7 @@ class _WebSound implements Sound {
     final master = ctx.createGain()..connect(ctx.destination);
     master.gain.value = _muted ? 0 : 1;
     _master = master;
+    _music(ctx, master);
     for (final name in _clips) {
       _load(ctx, name);
     }
@@ -102,5 +105,220 @@ class _WebSound implements Sound {
       ..connect(g);
     source.playbackRate.value = rate;
     source.start();
+  }
+
+  // music bus: notes -> low-pass -> (dry + small room) -> soft compressor.
+  // Vinyl crackle runs beside it, unfiltered.
+  web.GainNode? _musicIn, _crackle, _wobble;
+  web.BiquadFilterNode? _filter;
+  web.AudioBuffer? _noise;
+
+  web.AudioBuffer _buffer(web.AudioContext ctx, List<Float32List> data) {
+    final b = ctx.createBuffer(data.length, data[0].length, ctx.sampleRate);
+    for (var c = 0; c < data.length; c++) {
+      b.copyToChannel(data[c].toJS, c);
+    }
+    return b;
+  }
+
+  void _music(web.AudioContext ctx, web.GainNode master) {
+    final rate = ctx.sampleRate.toInt(), r = math.Random(7);
+    final out = ctx.createGain()..connect(master);
+    out.gain.value = .5;
+    final squash = ctx.createDynamicsCompressor()..connect(out);
+    squash.threshold.value = -20;
+    squash.ratio.value = 3;
+    final filter = ctx.createBiquadFilter()..type = 'lowpass';
+    filter.frequency.value = 2200;
+    filter.Q.value = .4;
+    final dry = ctx.createGain()..connect(squash);
+    dry.gain.value = .85;
+    filter.connect(dry);
+    // a short room: decaying noise as the impulse.
+    final len = (rate * 1.6).round();
+    final room = [
+      for (var c = 0; c < 2; c++)
+        Float32List.fromList([
+          for (var i = 0; i < len; i++)
+            (r.nextDouble() * 2 - 1) * math.pow(1 - i / len, 3),
+        ]),
+    ];
+    final wet = ctx.createGain()..connect(squash);
+    wet.gain.value = .28;
+    final verb = ctx.createConvolver()
+      ..buffer = _buffer(ctx, room)
+      ..connect(wet);
+    filter.connect(verb);
+    final input = ctx.createGain()..connect(filter);
+    _musicIn = input;
+    _filter = filter;
+    // white noise for drums.
+    _noise = _buffer(ctx, [
+      Float32List.fromList([
+        for (var i = 0; i < rate; i++) r.nextDouble() * 2 - 1,
+      ]),
+    ]);
+    // crackle: faint hiss with sparse clicks and the odd pop.
+    final crackle = Float32List(rate * 4);
+    for (var i = 0; i < crackle.length; i++) {
+      crackle[i] = (r.nextDouble() * 2 - 1) * .015;
+    }
+    for (var k = 0; k < 60; k++) {
+      final at = r.nextInt(crackle.length - 40), big = r.nextDouble() < .1;
+      final amp = (big ? .7 : .25) * (.5 + r.nextDouble());
+      final sign = r.nextBool() ? 1 : -1;
+      for (var j = 0; j < (big ? 30 : 6); j++) {
+        crackle[at + j] += sign * amp * math.exp(-j / (big ? 6 : 1.5));
+      }
+    }
+    final crackleGain = ctx.createGain()..connect(master);
+    crackleGain.gain.value = 0;
+    final high = ctx.createBiquadFilter()
+      ..type = 'highpass'
+      ..connect(crackleGain);
+    high.frequency.value = 700;
+    ctx.createBufferSource()
+      ..buffer = _buffer(ctx, [crackle])
+      ..loop = true
+      ..connect(high)
+      ..start();
+    _crackle = crackleGain;
+    // tape wobble: a slow shared pitch drift on the keys and pads.
+    final wobble = ctx.createGain();
+    wobble.gain.value = 6; // cents
+    ctx.createOscillator()
+      ..frequency.value = .33
+      ..connect(wobble)
+      ..start();
+    _wobble = wobble;
+  }
+
+  @override
+  double get time {
+    final ctx = _ctx;
+    return ctx == null || ctx.state != 'running' ? -1 : ctx.currentTime;
+  }
+
+  @override
+  void tone(double brightness, double crackle) {
+    final ctx = _ctx, filter = _filter, cr = _crackle;
+    if (ctx == null || filter == null || cr == null) return;
+    final now = ctx.currentTime;
+    filter.frequency.setTargetAtTime(900 + 3400 * brightness, now, 2);
+    cr.gain.setTargetAtTime(crackle * .25, now, 1.5);
+  }
+
+  static double _hz(int midi) => 440 * math.pow(2, (midi - 69) / 12).toDouble();
+
+  web.OscillatorNode _osc(String type, double hz, web.AudioNode to) {
+    final o = _ctx!.createOscillator()
+      ..type = type
+      ..connect(to);
+    o.frequency.value = hz;
+    return o;
+  }
+
+  web.GainNode _gain(JSObject to) => _ctx!.createGain()..connect(to);
+
+  @override
+  void note(Note n, double at, double seconds) {
+    final ctx = _ctx, input = _musicIn;
+    if (ctx == null || input == null || _muted) return;
+    final dur = seconds, v = n.vel;
+    switch (n.inst) {
+      case 'ep' || 'bell':
+        // soft FM: a sine pushed by another sine whose push dies away.
+        final hz = _hz(n.midi), bell = n.inst == 'bell';
+        final amp = _gain(input);
+        amp.gain
+          ..setValueAtTime(0, at)
+          ..linearRampToValueAtTime(v * (bell ? .1 : .085), at + .006)
+          ..setTargetAtTime(v * (bell ? .015 : .03), at + .01, bell ? .5 : .9)
+          ..setTargetAtTime(0, at + dur, .15);
+        final carrier = _osc('sine', hz, amp);
+        _wobble!.connect(carrier.detune);
+        final depth = _gain(carrier.frequency);
+        depth.gain
+          ..setValueAtTime(hz * (bell ? 2.2 : 1.1) * (.6 + v), at)
+          ..setTargetAtTime(hz * .15, at, bell ? .25 : .4);
+        final mod = _osc('sine', hz * (bell ? 3.5 : 1), depth);
+        final end = at + dur + 1;
+        for (final o in [carrier, mod]) {
+          o
+            ..start(at)
+            ..stop(end);
+        }
+      case 'pad':
+        final amp = _gain(input);
+        amp.gain
+          ..setValueAtTime(0, at)
+          ..linearRampToValueAtTime(v * .022, at + 1.2)
+          ..setTargetAtTime(0, at + dur, .8);
+        final low = ctx.createBiquadFilter()
+          ..type = 'lowpass'
+          ..connect(amp);
+        low.frequency.value = 800;
+        for (final cents in [-7, 7]) {
+          final o = _osc('sawtooth', _hz(n.midi), low);
+          o.detune.value = cents;
+          _wobble!.connect(o.detune);
+          o
+            ..start(at)
+            ..stop(at + dur + 4);
+        }
+      case 'bass':
+        final amp = _gain(input);
+        amp.gain
+          ..setValueAtTime(0, at)
+          ..linearRampToValueAtTime(v * .3, at + .012)
+          ..setTargetAtTime(v * .16, at + .02, .35)
+          ..setTargetAtTime(0, at + dur * .9, .07);
+        final hz = _hz(n.midi);
+        final body = _osc('sine', hz, amp);
+        final edge = _gain(amp)..gain.value = .25;
+        final tri = _osc('triangle', hz, edge);
+        for (final o in [body, tri]) {
+          o
+            ..start(at)
+            ..stop(at + dur + .6);
+        }
+      case 'kick':
+        final amp = _gain(input);
+        amp.gain
+          ..setValueAtTime(v * .55, at)
+          ..exponentialRampToValueAtTime(.001, at + .4);
+        final o = _osc('sine', 110, amp);
+        o.frequency
+          ..setValueAtTime(110, at)
+          ..exponentialRampToValueAtTime(42, at + .12);
+        o
+          ..start(at)
+          ..stop(at + .45);
+      case 'snare' || 'hat':
+        final snare = n.inst == 'snare';
+        final amp = _gain(input);
+        amp.gain
+          ..setValueAtTime(v * (snare ? .2 : .05), at)
+          ..setTargetAtTime(0, at, snare ? .05 : .016);
+        final band = ctx.createBiquadFilter()
+          ..type = snare ? 'bandpass' : 'highpass'
+          ..connect(amp);
+        band.frequency.value = snare ? 1800 : 7000;
+        band.Q.value = .8;
+        ctx.createBufferSource()
+          ..buffer = _noise
+          ..connect(band)
+          ..start(at, _random.nextDouble() * .5)
+          ..stop(at + .3);
+        if (snare) {
+          final body = _gain(input);
+          body.gain
+            ..setValueAtTime(v * .08, at)
+            ..setTargetAtTime(0, at, .035);
+          _osc('triangle', 185, body)
+            ..start(at)
+            ..stop(at + .2);
+        }
+    }
   }
 }
