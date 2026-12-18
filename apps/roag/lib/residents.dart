@@ -57,7 +57,11 @@ const _tints = [
 /// the people and animals of the town. Not part of the deterministic town:
 /// they use the seed, but their wanderings are not replayed exactly.
 class Residents {
-  Residents(this.town) : rng = Rng(hash(town.terrain.seed, 71));
+  Residents(this.town, {this.secondsPerDay = 150})
+    : rng = Rng(hash(town.terrain.seed, 71));
+
+  final double secondsPerDay;
+  double _f = .15; // fraction of the day, for bedtimes
 
   final Town town;
   final Rng rng;
@@ -391,9 +395,20 @@ class Residents {
       ..holding = null;
   }
 
-  // somewhere to go next, by chance; no schedules.
+  // somewhere to go next, by chance; no schedules. At night, home to bed.
   void _choose(Person p) {
     final from = _cellAt(p.x, p.y);
+    final sleep = _asleep(p);
+    if (sleep > 0) {
+      final home = _homeDoor[p.home];
+      final route = home == null ? null : _route(from, home);
+      if (route != null) {
+        _walk(p, route);
+        _plans[p] = Doing.inside;
+        p.wait = sleep;
+        return;
+      }
+    }
     int? to;
     Doing then = Doing.linger;
     for (var tries = 0; tries < 4 && to == null; tries++) {
@@ -469,9 +484,20 @@ class Residents {
     p.doing = plan;
   }
 
-  /// moves everyone on by [dt] game seconds.
-  void update(double dt, double fade) {
+  // most people are home from some time at dusk until some time after dawn;
+  // one in ten are night walkers. Returns game seconds until they wake.
+  double _asleep(Person p) {
+    final h = hash(t.seed, p.home, p.slot, 91);
+    if (h % 10 == 0) return 0;
+    final bed = .66 + (h >> 4) % 100 / 1000, wake = .03 + (h >> 12) % 80 / 1000;
+    if (_f < bed && _f >= wake) return 0;
+    return ((wake - _f) % 1) * secondsPerDay;
+  }
+
+  /// moves everyone on by [dt] game seconds, at game day [day].
+  void update(double dt, double fade, [double? day]) {
     if (_details == null) return;
+    if (day != null) _f = day - day.floorToDouble();
     for (final p in people) {
       p.chatCooldown = math.max(0, p.chatCooldown - dt);
       final hidden = p.doing == Doing.inside || p.gone;

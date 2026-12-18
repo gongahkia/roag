@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:flutter/services.dart' show rootBundle;
 
 import 'detail_art.dart';
+import 'daylight.dart';
 import 'details.dart';
 import 'growth.dart';
 import 'residents.dart';
@@ -18,7 +19,11 @@ import 'town.dart';
 
 /// The calm builder's world view. Input arrives from the widget layer.
 class RoagGame extends Game {
-  RoagGame({required this.seed, this.secondsPerDay = 150});
+  RoagGame({
+    required this.seed,
+    this.secondsPerDay = 150,
+    double startDay = .15,
+  }) : day = startDay;
 
   final int seed;
   late final SpriteAtlas atlas;
@@ -28,6 +33,9 @@ class RoagGame extends Game {
   late Details details;
   SceneLayers? _scene; // everything settled; re-recorded when that changes
   late Residents residents;
+  ui.Picture? _shadows, _lights; // re-recorded as the sun and lights change
+  int _sunStep = -1;
+  double _lightsAt = -1; // day the lights were last recorded
   bool _sceneDirty = true;
   int _detailsRevision = 0;
   double clock = 0; // seconds since load
@@ -38,7 +46,7 @@ class RoagGame extends Game {
   // game time: one day is 2.5 minutes at x1. Growth follows the day.
   final double secondsPerDay;
   static const speeds = [.5, 1.0, 2.0, 4.0];
-  double day = 0;
+  double day; // game days; the fraction is the time of day
   int speedIndex = 1;
   bool timePaused = false;
   final status = ValueNotifier<String>(''); // briefly shown on speed changes
@@ -78,7 +86,7 @@ class RoagGame extends Game {
     ground = await _image(paintTerrain(terrain, masks), size.x, size.y);
     town = Town(terrain);
     details = Details(town);
-    residents = Residents(town);
+    residents = Residents(town, secondsPerDay: secondsPerDay);
     camera = Vector2(size.x / 2, size.y / 2);
     _ready = true;
     _clamp();
@@ -284,7 +292,11 @@ class RoagGame extends Game {
     if (!timePaused) day += dt * speeds[speedIndex] / secondsPerDay;
     town.now = day;
     _refresh();
-    residents.update(timePaused ? 0 : dt * speeds[speedIndex], dt / fadeTime);
+    residents.update(
+      timePaused ? 0 : dt * speeds[speedIndex],
+      dt / fadeTime,
+      day,
+    );
     final before = _born.length;
     _born.removeWhere((_, t) => clock - t >= fadeTime);
     if (_born.length != before) _sceneDirty = true;
@@ -328,9 +340,52 @@ class RoagGame extends Game {
         alpha: _alpha,
       );
       _sceneDirty = false;
+      _sunStep = -1;
+      _lightsAt = -1;
     }
+    final light = Daylight(day);
+    final sunStep = (day * 24).floor();
+    if (sunStep != _sunStep) {
+      _shadows?.dispose();
+      _shadows = recordShadows(town, light.sun);
+      _sunStep = sunStep;
+    }
+    // lit windows change a little at a time; re-record every 1/96 of a day.
+    final night = light.night;
+    if (night > 0 && (day - _lightsAt).abs() >= 1 / 96) {
+      _lights?.dispose();
+      _lights = recordLights(_scene!, atlas, seed, light.f);
+      _lightsAt = day;
+    }
+    canvas.drawPicture(_scene!.base);
+    canvas.drawPicture(_shadows!);
     _drawLayers(canvas, _scene!);
     _drawFading(canvas);
+    final world = ui.Rect.fromLTWH(
+      0,
+      0,
+      terrain.width * cellPixels * 1.0,
+      terrain.height * cellPixels * 1.0,
+    );
+    final tint = light.tint;
+    if (tint != const ui.Color(0xffffffff)) {
+      canvas.drawRect(
+        world,
+        ui.Paint()
+          ..color = tint
+          ..blendMode = ui.BlendMode.multiply,
+      );
+    }
+    if (night > 0 && _lights != null) {
+      canvas.saveLayer(
+        world,
+        ui.Paint()
+          ..blendMode = ui.BlendMode.plus
+          ..color = ui.Color.fromRGBO(0, 0, 0, night),
+      );
+      canvas.drawPicture(_lights!);
+      canvas.restore();
+    }
     _drawTarget(canvas);
     canvas.restore();
   }
@@ -338,7 +393,6 @@ class RoagGame extends Game {
   // the scene row by row, with people and animals between the rows so they
   // pass behind buildings and trees further south.
   void _drawLayers(ui.Canvas canvas, SceneLayers scene) {
-    canvas.drawPicture(scene.base);
     final rows = <int, List<Object>>{};
     int row(double y) => ((y - 1) / cellPixels).floor();
     for (final p in residents.people) {

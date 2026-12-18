@@ -16,9 +16,15 @@ void main() {
   final seed = param ?? math.Random().nextInt(1 << 30);
   // dev aid: ?daylen=SECONDS shortens the day to watch growth quickly.
   final dayLength = double.tryParse(Uri.base.queryParameters['daylen'] ?? '');
+  // dev aid: ?time=F starts at that fraction of the day (0 dawn, .8 night).
+  final start = double.tryParse(Uri.base.queryParameters['time'] ?? '');
   runApp(
     RoagApp(
-      game: RoagGame(seed: seed, secondsPerDay: dayLength ?? 150),
+      game: RoagGame(
+        seed: seed,
+        secondsPerDay: dayLength ?? 150,
+        startDay: start ?? .15,
+      ),
     ),
   );
 }

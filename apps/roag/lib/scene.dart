@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 import 'dart:ui';
 
+import 'daylight.dart';
 import 'detail_art.dart';
 import 'details.dart';
 import 'rng.dart';
@@ -126,9 +127,12 @@ class TownLayout {
 /// the settled scene: ground-level things, then one picture per cell row, so
 /// moving things can be drawn between rows and pass behind buildings.
 class SceneLayers {
-  SceneLayers(this.base, this.rows);
+  SceneLayers(this.base, this.rows, this.windows, this.lamps, this.occluders);
   final Picture base;
   final List<Picture?> rows; // null for empty rows
+  final List<Window> windows;
+  final List<(Offset, int)> lamps; // lamp head, row
+  final List<List<Rect>> occluders; // per row: what hides lights behind it
 
   void dispose() {
     base.dispose();
@@ -136,6 +140,14 @@ class SceneLayers {
       r?.dispose();
     }
   }
+}
+
+/// a window that can light up at night.
+class Window {
+  Window(this.tile, this.sprite, this.row, this.key);
+  final Rect tile;
+  final String sprite;
+  final int row, key;
 }
 
 /// [items] defaults to the layout's details; [alpha] fades some paths.
@@ -159,20 +171,6 @@ SceneLayers recordScene(
     if (!groundLayer(d.kind)) rowItems[d.y].add(d);
   }
 
-  // soft shadows cast east and a contact shadow below each front wall.
-  canvas.saveLayer(null, Paint()..color = const Color(0x47000000));
-  fill.color = const Color(0xff0e1a22);
-  for (final e in town.storeys.entries) {
-    final x = e.key % t.width, y = e.key ~/ t.width, h = e.value;
-    final reach = (2 + h * 3.0).clamp(0, 18).toDouble();
-    canvas.drawRect(
-      Rect.fromLTWH((x + 1) * _c, y * _c + 3 - town.lift(x, y), reach, _c - 3),
-      fill,
-    );
-    canvas.drawRect(Rect.fromLTWH(x * _c, (y + 1) * _c, _c, 2), fill);
-  }
-  canvas.restore();
-
   // props grouped by row so buildings can overlap them properly.
   final rows = List.generate(t.height, (_) => <Prop>[]);
   for (final p in t.props) {
@@ -182,6 +180,8 @@ SceneLayers recordScene(
   }
   final base = recorder.endRecording();
   final pictures = List<Picture?>.filled(t.height, null);
+  final windows = <Window>[], lamps = <(Offset, int)>[];
+  final occluders = List.generate(t.height, (_) => <Rect>[]);
   for (var y = 0; y < t.height; y++) {
     final row = rows[y]..sort((a, b) => a.dy.compareTo(b.dy));
     var built = false;
@@ -194,14 +194,107 @@ SceneLayers recordScene(
     if (row.isNotEmpty) _drawProps(canvas, atlas, row, sprite);
     for (var x = 0; x < t.width; x++) {
       final h = town.heightAt(x, y);
-      if (h > 0) _drawBuilding(canvas, atlas, town, layout, x, y, h, fill);
+      if (h == 0) continue;
+      _drawBuilding(canvas, atlas, town, layout, x, y, h, fill, windows);
+      final lift = town.lift(x, y);
+      occluders[y].add(
+        Rect.fromLTWH(x * _c, (y - h) * _c - lift, _c, (h + 1) * _c + lift),
+      );
     }
     for (final d in rowItems[y]) {
       drawDetail(canvas, atlas, town, d);
+      if (d.kind == Kind.lamp) {
+        // the lamp hangs to the right on 'streetlamp-a', left on '-b'.
+        final hx = d.sprite == 'streetlamp-a' ? 8.5 : 3.5;
+        lamps.add((Offset(d.x * _c + d.dx + hx, d.y * _c + d.dy + 3.5), y));
+      }
     }
     pictures[y] = recorder.endRecording();
   }
-  return SceneLayers(base, pictures);
+  return SceneLayers(base, pictures, windows, lamps, occluders);
+}
+
+/// building shadows for the sun's direction, length and strength (see
+/// [Daylight.sun]), plus a contact shadow below each front wall.
+Picture recordShadows(Town town, (double, double, double) sun) {
+  final t = town.terrain;
+  final (dir, length, strength) = sun;
+  final recorder = PictureRecorder();
+  final canvas = Canvas(recorder);
+  if (strength <= 0) return recorder.endRecording();
+  final fill = Paint()..color = const Color(0xff0e1a22);
+  canvas.saveLayer(
+    null,
+    Paint()..color = Color.fromRGBO(0, 0, 0, .28 * strength),
+  );
+  for (final e in town.storeys.entries) {
+    final x = e.key % t.width, y = e.key ~/ t.width, h = e.value;
+    final reach = ((2 + h * 3.0) * length * dir.abs()).clamp(0, 26).toDouble();
+    final top = y * _c + 3 - town.lift(x, y);
+    canvas.drawRect(
+      dir >= 0
+          ? Rect.fromLTWH((x + 1) * _c, top, reach, _c - 3)
+          : Rect.fromLTWH(x * _c - reach, top, reach, _c - 3),
+      fill,
+    );
+    canvas.drawRect(Rect.fromLTWH(x * _c, (y + 1) * _c, _c, 2), fill);
+  }
+  canvas.restore();
+  return recorder.endRecording();
+}
+
+/// warm light from lit windows and lamps at day fraction [f], drawn row by row
+/// so buildings further south hide the lights behind them. Draw it inside its
+/// own layer (it erases), added (BlendMode.plus) over the darkened world.
+Picture recordLights(SceneLayers scene, SpriteAtlas atlas, int seed, double f) {
+  final recorder = PictureRecorder();
+  final canvas = Canvas(recorder);
+  final byRow = <int, List<Window>>{};
+  for (final w in scene.windows) {
+    if (Daylight.windowLit(seed, w.key, f)) (byRow[w.row] ??= []).add(w);
+  }
+  final lampRows = <int, List<Offset>>{};
+  for (final (p, row) in scene.lamps) {
+    (lampRows[row] ??= []).add(p);
+  }
+  final hide = Paint()..blendMode = BlendMode.clear;
+  final pane = Paint()..color = const Color(0xffffc86a);
+  final frame = Paint()
+    ..blendMode = BlendMode.dstOut
+    ..filterQuality = FilterQuality.none;
+  for (var y = 0; y < scene.occluders.length; y++) {
+    for (final r in scene.occluders[y]) {
+      canvas.drawRect(r, hide);
+    }
+    for (final p in lampRows[y] ?? const <Offset>[]) {
+      canvas.drawCircle(
+        p.translate(0, 8),
+        20,
+        Paint()
+          ..shader = Gradient.radial(p.translate(0, 8), 20, const [
+            Color(0x66ffb050),
+            Color(0x00ffb050),
+          ]),
+      );
+      canvas.drawRect(Rect.fromCenter(center: p, width: 3, height: 2), pane);
+    }
+    for (final w in byRow[y] ?? const <Window>[]) {
+      final c = w.tile.center;
+      canvas.drawCircle(
+        c,
+        11,
+        Paint()
+          ..shader = Gradient.radial(c, 11, const [
+            Color(0x40ffb050),
+            Color(0x00ffb050),
+          ]),
+      );
+      // glass glows inside the frame; the frame itself stays dark.
+      canvas.drawRect(w.tile.deflate(2.5), pane);
+      canvas.drawImageRect(atlas.image, atlas[w.sprite], w.tile, frame);
+    }
+  }
+  return recorder.endRecording();
 }
 
 void _drawProps(Canvas canvas, SpriteAtlas atlas, List<Prop> row, Paint p) {
@@ -231,6 +324,7 @@ void _drawBuilding(
   int y,
   int h,
   Paint fill,
+  List<Window> windows,
 ) {
   final t = town.terrain, i = t.index(x, y), seed = t.seed;
   final lift = town.lift(x, y);
@@ -276,8 +370,10 @@ void _drawBuilding(
     final String piece;
     if (k == 0 && layout.doors.contains(i)) {
       piece = door;
+      windows.add(Window(dst, door, y, i * 8 + 7));
     } else if (hash01(seed, i, k + 10) < (k == 0 ? .35 : .6)) {
       piece = window;
+      windows.add(Window(dst, window, y, i * 8 + k));
     } else {
       piece = wall;
     }

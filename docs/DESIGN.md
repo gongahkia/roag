@@ -133,7 +133,8 @@ Update it as work lands.
 | 3a | Emergent details that appear at once (paths, gardens, lamps, jetties and so on) | **Done** |
 | 3b | Slow growth over time (spreading greenery, paths wearing in); a game clock | **Done** |
 | 4 | Residents | **Done** |
-| 5 | Day and night, seasons, weather and lighting | Next |
+| 5a | Day and night, lighting, moving shadows, residents at night | **Done** |
+| 5b | Seasons and weather | Next |
 | 6 | Generated music and ambient sound | Planned |
 | 7 | Polish, saves, screenshots and touch input | Planned |
 
@@ -352,3 +353,29 @@ ducks and moving yard animals are in.
   re-sync after an edit and 0.16 ms per frame to move everyone, on the VM.
   Drawing is about 1,500 small sprite draws per frame; browser frame rate not
   yet measured.
+
+## Milestone 5a · Day, night and lighting (done)
+
+Owner decisions (18 December 2026): split milestone 5 into 5a (day and night)
+and 5b (seasons and weather); a day of dawn 10%, day 55%, dusk 10%, night 25%;
+a readable blue night; seasons of 5 days starting in spring (5b); weather mostly
+clear (5b); patchy winter snow (5b); the speed label will also show the season
+and day (5b).
+
+- **Daylight** (`lib/daylight.dart`), from the fraction of the day only. The
+  world is multiplied by a tint: white by day, warm peach at dawn and dusk, and
+  `#6c7cb0` at night (about half brightness, bluish). The game now starts
+  mid-morning.
+- **Lights** (code-drawn). Windows and doors glow warm: each switches on at a
+  hashed time in the evening and off at a hashed time in the night (some stay
+  on until dawn), so the town goes dark bit by bit. The frame pixels stay dark,
+  so the window shape shows. Lamps light a soft pool on the ground. Lights are
+  recorded row by row, each row first erasing the lights its buildings hide, so
+  nothing shines through a house in front; the picture is added over the
+  darkened world and re-recorded every 1/96 of a day at night.
+- **Shadows** are their own picture now, re-recorded 24 times a day: they fall
+  west in the morning and east in the evening, longest at dawn and dusk, short
+  at noon, and gone at night.
+- **Residents at night.** Each goes home at a hashed time around dusk and stays
+  in until a hashed time after dawn; one in ten are night walkers.
+- **Dev aid.** `?time=F` starts at that fraction of the day (0 dawn, 0.8 night).
