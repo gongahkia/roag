@@ -130,7 +130,8 @@ Update it as work lands.
 | 0 | Remove Settlement; set up the new app; extract the sprites it needs; deploy | **Done** |
 | 1 | Terrain generation, camera and tile rendering | **Done** |
 | 2 | Placing and removing blocks; buildings that shape themselves; storeys and roofs | **Done** |
-| 3 | Emergent details (paths, gardens, lamps, jetties and so on) | Next |
+| 3a | Emergent details that appear at once (paths, gardens, lamps, jetties and so on) | **Done** |
+| 3b | Slow growth over time (spreading greenery, paths wearing in); a game clock | Next |
 | 4 | Residents | Planned |
 | 5 | Day and night, seasons, weather and lighting | Planned |
 | 6 | Generated music and ambient sound | Planned |
@@ -228,3 +229,39 @@ Update it as work lands.
   caching is an option in milestone 7 if big towns hitch.
 - **Dev aid.** `tool/screenshot.mjs` replays mouse input from
   `MOUSE='[["down", x, y, "left"], ["move", x, y], ["up", x, y]]'`.
+
+## Milestone 3a · Emergent details (done)
+
+Owner decisions (18 December 2026): split milestone 3 into 3a (instant details)
+and 3b (slow growth); one town-wide path network; dirt paths turn to cobbles
+where they are busy; code-drawn bridges are fine; draw whatever the sheet lacks
+in code; lamps stay unlit until milestone 5.
+
+- **Model** (`lib/details.dart`). `Details(town)` derives everything from the
+  terrain and the blocks, so the same seed and edits give the same town. Each
+  detail has a stable key while it exists.
+- **Paths.** Each door's doorstep joins one network. A single incremental
+  Dijkstra run (8 directions, no corner cutting) reaches each doorstep from the
+  nearest part of the network. Costs: meadow 1, beach 1.4, forest 1.8, wetland
+  2.5, gardens 6, river 8 (a straight bridge), plus slope. Water, rock and
+  buildings are impassable. Paths are drawn as rounded ribbons with an edge and
+  pebbles, and become cobbles near tall buildings or in dense blocks.
+- **Along paths.** Lamps (Urizen streetlamps) at corners, junctions and about
+  every sixth cell, kept apart. Signposts at some junctions. Code-drawn benches
+  beside gardens or water.
+- **Courtyards.** An open cell walled in on 3–4 sides becomes a garden (a well,
+  a tree, a pot and a table, or flowers and a shrub). Doorsteps take priority.
+- **Water.** Each structure touching the sea, shallows or a lake gets one jetty
+  of 1–3 planks. Jetties of 2 or more get a moored skiff.
+- **Houses.** Washing lines across one-cell gaps between houses. Chimneys on
+  some roofs. A belfry on any 5–6 storey stack taller than all 8 neighbours.
+  Fenced yards with vegetables, chickens, goats or dogs beside small houses.
+  Barrels and crates by doors near water, flower pots elsewhere.
+- **Props.** Wild trees and flowers make way on path, garden and yard cells.
+- **New sprites.** `streetlamp-a/b`, `bridge-ew/ns`, `signpost`, `flower-pot` and
+  `garden-table`, found by searching the old Urizen labels.
+- **Animation.** New details pop in with a slight overshoot and removed ones fade
+  out over 0.4 s. They are drawn over the scene while animating, then recorded
+  into it.
+- **Cost.** About 30 ms on the VM to derive details for an extreme town (1,287
+  blocks, 490 doors). Small towns cost far less.

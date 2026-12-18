@@ -1,0 +1,519 @@
+import 'dart:typed_data';
+
+import 'rng.dart';
+import 'scene.dart' show TownLayout;
+import 'terrain.dart';
+import 'town.dart';
+
+enum Kind {
+  path, // ground layer
+  bridge,
+  jetty,
+  boat,
+  lamp, // row layer, drawn after the buildings of their row
+  sign,
+  bench,
+  garden,
+  yard,
+  crate,
+  line,
+  chimney,
+  belfry,
+}
+
+bool groundLayer(Kind k) => k.index <= Kind.boat.index;
+
+/// one thing that grew out of the town's layout. [key] stays the same while
+/// the thing is still there, so it can fade in once and out once.
+class Detail {
+  Detail(
+    this.kind,
+    this.x,
+    this.y, {
+    this.variant = 0,
+    this.mask = 0,
+    this.sprite,
+    this.dx = 0,
+    this.dy = 0,
+  });
+  final Kind kind;
+  final int x, y, variant;
+  final int mask; // path links to the 8 neighbours (bit = direction index)
+  final String? sprite;
+  final double dx, dy;
+
+  int get key => ((kind.index * 4096 + y) * 4096 + x) * 256 + variant;
+}
+
+// 8 neighbours: E, SE, S, SW, W, NW, N, NE.
+const dirs = [
+  (1, 0),
+  (1, 1),
+  (0, 1),
+  (-1, 1),
+  (-1, 0),
+  (-1, -1),
+  (0, -1),
+  (1, -1),
+];
+
+bool _water(Ground g) =>
+    g == Ground.shallows || g == Ground.deep || g == Ground.lake;
+
+/// derives every detail from the terrain and the blocks.
+class Details {
+  Details(this.town) {
+    final t = town.terrain, seed = t.seed, w = t.width;
+    layout = TownLayout(town);
+    bool built(int x, int y) => town.heightAt(x, y) > 0;
+    bool open(int x, int y) =>
+        t.inside(x, y) &&
+        !built(x, y) &&
+        town.buildable(x, y) &&
+        t.at(x, y) != Ground.shallows;
+
+    // doorsteps: the open cell in front of each door.
+    final steps = <int>[];
+    for (final d in layout.doors.toList()..sort()) {
+      steps.add(d + w);
+    }
+    final stepSet = steps.toSet();
+
+    // courtyard gardens: open cells walled in on three or four sides.
+    for (var y = 0; y < t.height; y++) {
+      for (var x = 0; x < t.width; x++) {
+        if (!open(x, y) || stepSet.contains(t.index(x, y))) continue;
+        var walls = 0;
+        for (final (dx, dy) in const [(1, 0), (-1, 0), (0, 1), (0, -1)]) {
+          if (built(x + dx, y + dy)) walls++;
+        }
+        if (walls >= 3) gardens.add(t.index(x, y));
+      }
+    }
+
+    _paths(steps);
+    for (final e in paths.entries) {
+      final i = e.key, x = i % w, y = i ~/ w;
+      var busy = 0, tall = false;
+      for (var dy = -2; dy <= 2; dy++) {
+        for (var dx = -2; dx <= 2; dx++) {
+          final h = town.heightAt(x + dx, y + dy);
+          if (h > 0) busy++;
+          if (h >= 3) tall = true;
+        }
+      }
+      final river = t.at(x, y) == Ground.river;
+      items.add(
+        Detail(
+          river ? Kind.bridge : Kind.path,
+          x,
+          y,
+          variant: !river && (tall || busy >= 6) ? 1 : 0, // 1 = cobbles
+          mask: e.value,
+        ),
+      );
+    }
+
+    // lamps, signposts and benches along the network.
+    final lamps = <int>[], benches = <int>[];
+    bool near(List<int> cells, int i, int r) => cells.any(
+      (j) => (j % w - i % w).abs() <= r && (j ~/ w - i ~/ w).abs() <= r,
+    );
+    for (final i in (paths.keys.toList()..sort())) {
+      final x = i % w, y = i ~/ w, mask = paths[i]!;
+      if (t.at(x, y) == Ground.river) continue;
+      final links = _bits(mask);
+      final corner = links == 2 && (mask & (mask >> 4 | mask << 4) & 255) == 0;
+      final h = hash(seed, i, 21);
+      if ((links >= 3 || corner || h % 6 == 0) &&
+          paths.length >= 4 &&
+          !near(lamps, i, 2)) {
+        lamps.add(i);
+        final side = _freeSide(mask);
+        items.add(
+          Detail(
+            Kind.lamp,
+            x,
+            y,
+            sprite: h.isEven ? 'streetlamp-a' : 'streetlamp-b',
+            dx: side * 4.0,
+            dy: -4,
+          ),
+        );
+        continue;
+      }
+      if (links >= 3 && h % 3 == 0) {
+        items.add(Detail(Kind.sign, x, y, sprite: 'signpost', dx: -4, dy: -3));
+        continue;
+      }
+      var scenic = false;
+      for (final (dx, dy) in dirs) {
+        final nx = x + dx, ny = y + dy;
+        if (!t.inside(nx, ny)) continue;
+        final g = t.at(nx, ny);
+        if (gardens.contains(t.index(nx, ny)) ||
+            _water(g) ||
+            g == Ground.river) {
+          scenic = true;
+        }
+      }
+      if (scenic && h % 3 == 1 && !near(benches, i, 3)) {
+        benches.add(i);
+        items.add(Detail(Kind.bench, x, y, variant: _freeSide(mask) + 1));
+      }
+    }
+
+    // garden contents.
+    const flowers = [
+      'season-flowers',
+      'habitat-red-flower',
+      'habitat-violet-flower',
+    ];
+    for (final i in gardens) {
+      final x = i % w, y = i ~/ w, h = hash(seed, i, 22);
+      switch (h % 5) {
+        case 0:
+          items.add(
+            Detail(Kind.garden, x, y, variant: 0, sprite: 'court-well'),
+          );
+        case 1:
+          items.add(
+            Detail(Kind.garden, x, y, variant: 1, sprite: 'oak', dy: -2),
+          );
+        case 2:
+          items
+            ..add(
+              Detail(
+                Kind.garden,
+                x,
+                y,
+                variant: 2,
+                sprite: 'flower-pot',
+                dx: -3,
+              ),
+            )
+            ..add(
+              Detail(
+                Kind.garden,
+                x,
+                y,
+                variant: 3,
+                sprite: 'garden-table',
+                dx: 3,
+                dy: 1,
+              ),
+            );
+        default:
+          for (var k = 0; k < 3; k++) {
+            items.add(
+              Detail(
+                Kind.garden,
+                x,
+                y,
+                variant: 4 + k,
+                sprite: k == 1
+                    ? 'habitat-rounded-shrub'
+                    : flowers[(h >> 4 + k) % 3],
+                dx: (k - 1) * 4.0,
+                dy: k == 1 ? -3 : 2,
+              ),
+            );
+          }
+      }
+    }
+
+    // a jetty per structure that touches water, and a boat at long ones.
+    final best =
+        <int, (int, int, int, int)>{}; // anchor -> hash, cell, dir, len
+    for (final i in town.storeys.keys) {
+      final x = i % w, y = i ~/ w, anchor = layout.anchor[i]!;
+      for (final d in const [2, 0, 4, 6]) {
+        final (dx, dy) = dirs[d];
+        var len = 0;
+        while (len < 3) {
+          final nx = x + dx * (len + 1), ny = y + dy * (len + 1);
+          if (!t.inside(nx, ny) || built(nx, ny) || !_water(t.at(nx, ny))) {
+            break;
+          }
+          len++;
+        }
+        if (len == 0) continue;
+        final h = hash(seed, i, 23 + d);
+        final prev = best[anchor];
+        if (prev == null || h < prev.$1) best[anchor] = (h, i, d, len);
+      }
+    }
+    for (final (h, i, d, avail) in best.values) {
+      final len = 1 + h % avail;
+      final x = i % w, y = i ~/ w;
+      final (dx, dy) = dirs[d];
+      for (var k = 1; k <= len; k++) {
+        final cx = x + dx * k, cy = y + dy * k;
+        jetties[t.index(cx, cy)] = d;
+        items.add(Detail(Kind.jetty, cx, cy, variant: d));
+      }
+      if (len >= 2) {
+        final ex = x + dx * len, ey = y + dy * len;
+        items.add(
+          Detail(
+            Kind.boat,
+            ex,
+            ey,
+            sprite: 'fishing-skiff',
+            dx: dy != 0 ? 8 : 0,
+            dy: dx != 0 ? 7 : 0,
+          ),
+        );
+      }
+    }
+
+    // roofs: chimneys, and a belfry on a stack taller than all around it.
+    for (final e in town.storeys.entries) {
+      final i = e.key, x = i % w, y = i ~/ w, h = e.value;
+      var tallest = h >= 5;
+      for (final (dx, dy) in dirs) {
+        if (town.heightAt(x + dx, y + dy) >= h) tallest = false;
+      }
+      if (tallest) {
+        items.add(Detail(Kind.belfry, x, y, variant: h, sprite: 'civic-bell'));
+      } else if (hash(seed, i, 24) % 5 == 0 && town.heightAt(x, y - 1) < h) {
+        items.add(Detail(Kind.chimney, x, y, variant: h));
+      }
+    }
+
+    // washing lines across a one-cell gap between houses.
+    for (final i in town.storeys.keys) {
+      final x = i % w, y = i ~/ w;
+      if (!built(x + 2, y) || !open(x + 1, y)) continue;
+      if (t.at(x, y) == Ground.shallows || t.at(x + 2, y) == Ground.shallows) {
+        continue;
+      }
+      if (hash(seed, i, 25) % 3 != 0) items.add(Detail(Kind.line, x, y));
+    }
+
+    // yards beside small houses; crates or flower pots by doors.
+    for (var y = 0; y < t.height; y++) {
+      for (var x = 0; x < t.width; x++) {
+        final i = t.index(x, y);
+        if (!open(x, y) || paths.containsKey(i) || gardens.contains(i)) {
+          continue;
+        }
+        final hw = town.heightAt(x - 1, y), he = town.heightAt(x + 1, y);
+        final small = (hw > 0 && hw <= 2) || (he > 0 && he <= 2);
+        final h = hash(seed, i, 26);
+        if (!small || h % 4 != 0) continue;
+        yards.add(i);
+        const animals = ['vegetables', 'yard-chicken', 'yard-goat', 'yard-dog'];
+        items
+          ..add(
+            Detail(Kind.yard, x, y, variant: 0, sprite: 'yard-fence', dy: 3),
+          )
+          ..add(
+            Detail(
+              Kind.yard,
+              x,
+              y,
+              variant: 1,
+              sprite: animals[(h >> 3) % 4],
+              dy: -2,
+            ),
+          );
+      }
+    }
+    for (final s in steps) {
+      final x = s % w, y = s ~/ w, h = hash(seed, s, 27);
+      var wet = false;
+      for (var dy = -3; dy <= 3 && !wet; dy++) {
+        for (var dx = -3; dx <= 3 && !wet; dx++) {
+          wet = t.inside(x + dx, y + dy) && _water(t.at(x + dx, y + dy));
+        }
+      }
+      final side = h.isEven ? -4.0 : 4.0;
+      if (wet && h % 3 != 0) {
+        items.add(
+          Detail(
+            Kind.crate,
+            x,
+            y,
+            sprite: (h >> 2).isEven ? 'ferry-barrel' : 'ferry-crate',
+            dx: side,
+            dy: -3,
+          ),
+        );
+      } else if (!wet && h % 3 == 0) {
+        items.add(
+          Detail(Kind.crate, x, y, sprite: 'flower-pot', dx: side, dy: -3),
+        );
+      }
+    }
+
+    for (final d in items) {
+      byKey[d.key] = d;
+    }
+  }
+
+  final Town town;
+  late final TownLayout layout;
+  final paths = <int, int>{}; // cell -> link mask
+  final gardens = <int>{};
+  final yards = <int>{};
+  final jetties = <int, int>{}; // cell -> direction from the house
+  final items = <Detail>[];
+  final byKey = <int, Detail>{};
+
+  /// cells whose wild props (trees, flowers) make way for the town.
+  bool clears(int i) =>
+      paths.containsKey(i) || gardens.contains(i) || yards.contains(i);
+
+  // links every doorstep into one network: repeatedly grow the cheapest route
+  // from the network so far to the nearest unlinked doorstep.
+  void _paths(List<int> steps) {
+    if (steps.isEmpty) return;
+    final t = town.terrain, w = t.width, n = t.ground.length;
+    final cost = Float64List(n);
+    for (var i = 0; i < n; i++) {
+      final x = i % w, y = i ~/ w;
+      final g = t.ground[i];
+      cost[i] = town.heightAt(x, y) > 0
+          ? double.infinity
+          : switch (g) {
+              Ground.meadow => 1,
+              Ground.beach => 1.4,
+              Ground.forest => 1.8,
+              Ground.wetland => 2.5,
+              Ground.river => 8,
+              _ => double.infinity,
+            };
+      if (gardens.contains(i)) cost[i] = 6;
+    }
+    for (final s in steps) {
+      paths[s] = 1 << 6; // a doorstep links north to its door
+    }
+    // one Dijkstra run: cells that join the network drop to distance 0 and
+    // spread again, so each doorstep is reached from the nearest network.
+    final todo = Uint8List(n), tree = Uint8List(n);
+    for (final s in steps.skip(1)) {
+      todo[s] = 1;
+    }
+    var remaining = steps.length - 1;
+    final dist = Float64List(n)..fillRange(0, n, double.infinity);
+    final prev = Int32List(n)..fillRange(0, n, -1);
+    final heap = _Heap();
+    void join(int i) {
+      tree[i] = 1;
+      dist[i] = 0;
+      heap.push(i, 0);
+    }
+
+    join(steps.first);
+    while (remaining > 0 && heap.isNotEmpty) {
+      final (i, di) = heap.pop();
+      if (di > dist[i]) continue; // stale entry
+      if (todo[i] == 1) {
+        todo[i] = 0;
+        remaining--;
+        for (var k = i; tree[k] == 0;) {
+          final p = prev[k];
+          join(k);
+          if (p < 0) break;
+          _link(k, p);
+          k = p;
+        }
+        continue;
+      }
+      final x = i % w, y = i ~/ w;
+      for (var d = 0; d < 8; d++) {
+        final (dx, dy) = dirs[d];
+        final nx = x + dx, ny = y + dy;
+        if (!t.inside(nx, ny)) continue;
+        final j = t.index(nx, ny);
+        if (cost[j].isInfinite) continue;
+        if (d.isOdd) {
+          // diagonals: no corner cutting, and bridges stay straight.
+          if (cost[t.index(nx, y)].isInfinite ||
+              cost[t.index(x, ny)].isInfinite ||
+              t.ground[i] == Ground.river ||
+              t.ground[j] == Ground.river) {
+            continue;
+          }
+        }
+        final slope = (t.elevation[j] - t.elevation[i]).abs() * 20;
+        final nd = dist[i] + (cost[j] + slope) * (d.isOdd ? 1.414 : 1);
+        if (nd < dist[j]) {
+          dist[j] = nd;
+          prev[j] = i;
+          heap.push(j, nd);
+        }
+      }
+    }
+  }
+
+  void _link(int a, int b) {
+    final w = town.terrain.width;
+    final dx = b % w - a % w, dy = b ~/ w - a ~/ w;
+    final d = dirs.indexOf((dx, dy));
+    paths[a] = (paths[a] ?? 0) | 1 << d;
+    paths[b] = (paths[b] ?? 0) | 1 << (d + 4) % 8;
+  }
+}
+
+int _bits(int m) {
+  var c = 0;
+  for (; m != 0; m &= m - 1) {
+    c++;
+  }
+  return c;
+}
+
+// -1 for the west side of a path cell, 1 for the east, whichever is free.
+int _freeSide(int mask) => mask & 1 != 0 && mask & 16 == 0 ? -1 : 1;
+
+// min-heap of (cell, priority), ties broken by cell index.
+class _Heap {
+  final _cells = <int>[];
+  final _keys = <double>[];
+  bool get isNotEmpty => _cells.isNotEmpty;
+
+  bool _less(int a, int b) =>
+      _keys[a] < _keys[b] || (_keys[a] == _keys[b] && _cells[a] < _cells[b]);
+
+  void _swap(int a, int b) {
+    final c = _cells[a], k = _keys[a];
+    _cells[a] = _cells[b];
+    _keys[a] = _keys[b];
+    _cells[b] = c;
+    _keys[b] = k;
+  }
+
+  void push(int cell, double key) {
+    _cells.add(cell);
+    _keys.add(key);
+    var c = _cells.length - 1;
+    while (c > 0) {
+      final p = (c - 1) >> 1;
+      if (!_less(c, p)) break;
+      _swap(c, p);
+      c = p;
+    }
+  }
+
+  (int, double) pop() {
+    final top = (_cells.first, _keys.first);
+    final lc = _cells.removeLast(), lk = _keys.removeLast();
+    if (_cells.isNotEmpty) {
+      _cells[0] = lc;
+      _keys[0] = lk;
+      var p = 0;
+      while (true) {
+        final l = p * 2 + 1, r = l + 1;
+        var m = p;
+        if (l < _cells.length && _less(l, m)) m = l;
+        if (r < _cells.length && _less(r, m)) m = r;
+        if (m == p) break;
+        _swap(m, p);
+        p = m;
+      }
+    }
+    return top;
+  }
+}

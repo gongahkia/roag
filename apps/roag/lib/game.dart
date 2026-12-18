@@ -4,6 +4,8 @@ import 'dart:ui' as ui;
 
 import 'package:flame/game.dart';
 
+import 'detail_art.dart';
+import 'details.dart';
 import 'scene.dart';
 import 'sprites.dart';
 import 'terrain.dart';
@@ -19,8 +21,14 @@ class RoagGame extends Game {
   late final Terrain terrain;
   late final ui.Image ground;
   late final Town town;
-  ui.Picture? _scene; // shadows, props and buildings; rebuilt on edits
-  int _sceneRevision = -1;
+  late Details details;
+  ui.Picture? _scene; // everything settled; re-recorded when that changes
+  bool _sceneDirty = true;
+  int _detailsRevision = 0;
+  double clock = 0; // seconds since load
+  static const fadeTime = .4;
+  final _born = <int, double>{}; // detail key -> when it appeared
+  final _dying = <int, (Detail, double)>{}; // detail -> when it went
 
   // a click-and-hold stroke: raising or lowering, on one roof level.
   bool? _raising;
@@ -44,6 +52,7 @@ class RoagGame extends Game {
     final size = terrainPixels(terrain);
     ground = await _image(paintTerrain(terrain), size.x, size.y);
     town = Town(terrain);
+    details = Details(town);
     camera = Vector2(size.x / 2, size.y / 2);
     _ready = true;
     _clamp();
@@ -123,9 +132,32 @@ class RoagGame extends Game {
     camera.y = h < half.y * 2 ? h / 2 : camera.y.clamp(half.y, h - half.y);
   }
 
+  // re-derives details once per frame after edits, noting what came and went.
+  void _refreshDetails() {
+    if (_detailsRevision == town.revision) return;
+    final next = Details(town);
+    for (final k in next.byKey.keys) {
+      if (!details.byKey.containsKey(k)) _born[k] = clock;
+      _dying.remove(k);
+    }
+    for (final e in details.byKey.entries) {
+      if (!next.byKey.containsKey(e.key)) _dying[e.key] = (e.value, clock);
+    }
+    _born.removeWhere((k, _) => !next.byKey.containsKey(k));
+    details = next;
+    _detailsRevision = town.revision;
+    _sceneDirty = true;
+  }
+
   @override
   void update(double dt) {
     if (!_ready) return;
+    clock += dt;
+    _refreshDetails();
+    final before = _born.length;
+    _born.removeWhere((_, t) => clock - t >= fadeTime);
+    if (_born.length != before) _sceneDirty = true;
+    _dying.removeWhere((_, e) => clock - e.$2 >= fadeTime);
     if (keyPan.length2 > 0) {
       camera += keyPan * (420 * dt / zoom);
       _clamp();
@@ -154,14 +186,45 @@ class RoagGame extends Game {
     canvas.translate(-camera.x, -camera.y);
     final paint = ui.Paint()..filterQuality = ui.FilterQuality.none;
     canvas.drawImage(ground, ui.Offset.zero, paint);
-    if (_sceneRevision != town.revision) {
+    if (_sceneDirty) {
       _scene?.dispose();
-      _scene = recordScene(town, atlas);
-      _sceneRevision = town.revision;
+      _scene = recordScene(town, atlas, details, _born.keys.toSet());
+      _sceneDirty = false;
     }
     canvas.drawPicture(_scene!);
+    _drawFading(canvas);
     _drawTarget(canvas);
     canvas.restore();
+  }
+
+  // details that just appeared pop up; ones that just went fade away.
+  void _drawFading(ui.Canvas canvas) {
+    void draw(Detail d, double alpha, double scale) {
+      final ax = d.x * cellPixels + 6.0, ay = (d.y + 1) * cellPixels * 1.0;
+      canvas.save();
+      canvas.translate(ax, ay);
+      canvas.scale(scale);
+      canvas.translate(-ax, -ay);
+      canvas.saveLayer(
+        ui.Rect.fromLTWH(ax - 30, ay - 100, 60, 112),
+        ui.Paint()..color = ui.Color.fromRGBO(0, 0, 0, alpha.clamp(0, 1)),
+      );
+      drawDetail(canvas, atlas, town, d);
+      canvas.restore();
+      canvas.restore();
+    }
+
+    for (final e in _born.entries) {
+      final d = details.byKey[e.key];
+      if (d == null) continue;
+      final p = ((clock - e.value) / fadeTime).clamp(0.0, 1.0);
+      // ease out with a little overshoot.
+      final q = p - 1, back = 1 + 2.2 * q * q * q + 1.2 * q * q;
+      draw(d, p * 2, .4 + .6 * back);
+    }
+    for (final (d, t) in _dying.values) {
+      draw(d, 1 - (clock - t) / fadeTime, 1);
+    }
   }
 
   // a faint outline on the roof or ground cell under the pointer.

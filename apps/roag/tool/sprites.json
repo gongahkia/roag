@@ -788,6 +788,34 @@
   "folk-r01-c133": [
    1,
    133
+  ],
+  "streetlamp-a": [
+   3,
+   75
+  ],
+  "streetlamp-b": [
+   3,
+   76
+  ],
+  "bridge-ew": [
+   40,
+   12
+  ],
+  "bridge-ns": [
+   40,
+   13
+  ],
+  "signpost": [
+   20,
+   30
+  ],
+  "flower-pot": [
+   27,
+   29
+  ],
+  "garden-table": [
+   36,
+   6
   ]
  }
 }

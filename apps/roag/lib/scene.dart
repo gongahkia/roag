@@ -1,6 +1,8 @@
 import 'dart:typed_data';
 import 'dart:ui';
 
+import 'detail_art.dart';
+import 'details.dart';
 import 'rng.dart';
 import 'sprites.dart';
 import 'terrain.dart';
@@ -119,13 +121,25 @@ class TownLayout {
   final doors = <int>{};
 }
 
-/// records shadows, props and buildings, back to front, into one picture.
-Picture recordScene(Town town, SpriteAtlas atlas) {
-  final t = town.terrain, layout = TownLayout(town);
+/// records paths, shadows, props, buildings and details, back to front, into
+/// one picture. Details in [hidden] are left out (they are being animated).
+Picture recordScene(
+  Town town,
+  SpriteAtlas atlas,
+  Details details, [
+  Set<int> hidden = const {},
+]) {
+  final t = town.terrain, layout = details.layout;
   final recorder = PictureRecorder();
   final canvas = Canvas(recorder);
   final fill = Paint();
   final sprite = Paint()..filterQuality = FilterQuality.none;
+  final shown = details.items.where((d) => !hidden.contains(d.key));
+  drawGround(canvas, atlas, shown.where((d) => groundLayer(d.kind)));
+  final rowItems = List.generate(t.height, (_) => <Detail>[]);
+  for (final d in shown) {
+    if (!groundLayer(d.kind)) rowItems[d.y].add(d);
+  }
 
   // soft shadows cast east and a contact shadow below each front wall.
   canvas.saveLayer(null, Paint()..color = const Color(0x47000000));
@@ -144,7 +158,9 @@ Picture recordScene(Town town, SpriteAtlas atlas) {
   // props grouped by row so buildings can overlap them properly.
   final rows = List.generate(t.height, (_) => <Prop>[]);
   for (final p in t.props) {
-    if (town.heightAt(p.x, p.y) == 0) rows[p.y].add(p);
+    if (town.heightAt(p.x, p.y) == 0 && !details.clears(t.index(p.x, p.y))) {
+      rows[p.y].add(p);
+    }
   }
   for (var y = 0; y < t.height; y++) {
     final row = rows[y]..sort((a, b) => a.dy.compareTo(b.dy));
@@ -152,6 +168,9 @@ Picture recordScene(Town town, SpriteAtlas atlas) {
     for (var x = 0; x < t.width; x++) {
       final h = town.heightAt(x, y);
       if (h > 0) _drawBuilding(canvas, atlas, town, layout, x, y, h, fill);
+    }
+    for (final d in rowItems[y]) {
+      drawDetail(canvas, atlas, town, d);
     }
   }
   return recorder.endRecording();
