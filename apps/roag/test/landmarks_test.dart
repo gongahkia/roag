@@ -108,6 +108,70 @@ void main() {
     expect(at(31, 10), isNot(Landmark.warehouse));
   });
 
+  const frontages = {
+    Landmark.bakery: [1, 2, 1],
+    Landmark.blacksmith: [1, 3, 1],
+    Landmark.inn: [2, 3, 2],
+    Landmark.library: [3, 2, 3],
+    Landmark.schoolhouse: [2, 1, 2],
+    Landmark.theatre: [2, 3, 3, 2],
+    Landmark.courthouse: [3, 4, 3],
+    Landmark.guildHall: [4, 3, 4],
+  };
+
+  test('shared buildings form and split in every landscape', () async {
+    final atlas = await SpriteAtlas.load();
+    addTearDown(atlas.image.dispose);
+    for (final landscape in Landscape.values) {
+      final land = Terrain(42, width: 44, height: 16, landscape: landscape);
+      land.ground.fillRange(0, land.ground.length, Ground.meadow);
+      land.props.clear();
+      town = Town(land);
+      final expected = <int, Landmark>{};
+      for (final (j, e) in frontages.entries.indexed) {
+        final x = j * 5;
+        row(x, 7, e.value);
+        for (var dx = 0; dx < e.value.length; dx++) {
+          expected[land.index(x + dx, 7)] = e.key;
+        }
+        town.raise(x + e.value.length, 7);
+        expect(Details(town).layout.landmarks.values, isNot(contains(e.key)));
+        town.lower(x + e.value.length, 7);
+      }
+      final details = Details(town);
+      expect(details.layout.landmarks, expected, reason: landscape.name);
+      final scene = recordScene(town, atlas, details);
+      addTearDown(scene.dispose);
+      expect(scene.chimneys[7], hasLength(2));
+      expect(scene.motion[7]!.single.kind, Landmark.schoolhouse);
+      expect(scene.glows[7], hasLength(7));
+      for (final i in expected.keys) {
+        final height = town.storeys[i]!;
+        final keys = scene.windows.map((w) => w.key);
+        expect(keys, contains(i * Town.maxStoreys));
+        if (height > 1) {
+          expect(keys, isNot(contains(i * Town.maxStoreys + height - 1)));
+        }
+      }
+    }
+  });
+
+  test('a single edit changes the building and water sites take priority', () {
+    row(4, 7, [1, 2, 1]);
+    expect(at(5, 7), Landmark.bakery);
+    town.raise(5, 7);
+    expect(at(5, 7), Landmark.blacksmith);
+    town.lower(5, 7);
+    expect(at(5, 7), Landmark.bakery);
+    t.ground[t.index(5, 8)] = Ground.river;
+    expect(at(5, 7), Landmark.watermill);
+    expect(at(4, 7), isNot(Landmark.bakery));
+    row(13, 7, [3, 2, 3, 0, 3]);
+    t.ground[t.index(16, 7)] = Ground.lake;
+    expect(at(15, 7), Landmark.aqueduct);
+    expect(at(13, 7), isNot(Landmark.library));
+  });
+
   test('save round trip derives and renders all landmarks', () async {
     row(51, 47, [2, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 5]);
     row(67, 47, [1, 1, 5, 1, 1]);
@@ -124,6 +188,9 @@ void main() {
     row(73, 55, [1, 0, 1]);
     row(80, 55, [2]);
     t.ground[t.index(81, 55)] = Ground.river;
+    for (final (j, heights) in frontages.values.indexed) {
+      row(40 + 5 * j, 65, heights);
+    }
     final before = Details(town).layout.landmarks;
     expect(before.values.toSet(), Landmark.values.toSet());
     final raw = WorldSave(

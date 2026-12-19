@@ -162,7 +162,7 @@ Update it as work lands.
 | 10b | Tundra and desert | **Done** |
 | 10c | Mushroom forest and crystal highlands | **Done** |
 | 11a.1 | Regional house silhouettes and façades | **Done** |
-| 11a.2 | Eight new building types shared by every landscape | Planned |
+| 11a.2 | Eight new building types shared by every landscape | **Done** |
 | 11a.3 | Five landmarks each for temperate land, tundra and desert | Planned |
 | 11a.4 | Five landmarks each for mushroom forest and crystal highlands | Planned |
 | 11b | Regional streets, gardens and building connections | Planned |
@@ -866,3 +866,31 @@ new art automatically, keeping their seed, terrain and placed blocks.
   the mushroom sprite, both crystal layers and plants. Code draws the roof
   slopes, tile courses, cap undersides, facets, parapets, shade cloth,
   braces, posts, footings, trim, chimneys, shadows, snow and light.
+
+## Milestone 11a.2 · Eight shared buildings
+
+All five landscapes use the same shapes. The roof, materials and windows
+come from the local house style. Read each complete row of dry land stacks
+from west to east. Changing a height or extending a row can change the
+building immediately. A shop can join a row, but a watermill, aqueduct or
+other existing landmark takes priority. These rules stay out of the game UI.
+
+| Building | Storeys | Details |
+|---|---|---|
+| Bakery | 1–2–1 | Loaf, wheat, striped awning and smoking chimney |
+| Blacksmith | 1–3–1 | Anvil, glowing forge, iron beam and smoking chimney |
+| Inn | 2–3–2 | Tankard between two lanterns that light at night |
+| Schoolhouse | 2–1–2 | Clock, school bell and open book |
+| Library | 3–2–3 | Open book between tall shelves |
+| Theatre | 2–3–3–2 | Harp and lute, velvet curtains and a lighted marquee |
+| Courthouse | 3–4–3 | Scroll, stone arches and pale columns |
+| Guild hall | 4–3–4 | Gold banners and a central shield |
+
+The school clock follows the same time as the clock tower. Signs cover
+upper windows, leaving ground-floor doors and windows available. Saved
+towns derive the buildings from the same blocks with no new save fields.
+
+Urizen supplies the emblems, instruments, shelves, banners, wheat, flames,
+bell, lanterns, clock face and stone arches. Code draws the shopfronts,
+awning stripes, beams, book colours, curtains, columns, marquee, clock
+hands, chimneys, smoke, snow and night lighting.

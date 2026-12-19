@@ -15,15 +15,30 @@ enum Landmark {
   castle,
   church,
   watchtower,
-  aqueduct;
+  aqueduct,
+  bakery([1, 2, 1]),
+  blacksmith([1, 3, 1]),
+  inn([2, 3, 2]),
+  library([3, 2, 3]),
+  schoolhouse([2, 1, 2]),
+  theatre([2, 3, 3, 2]),
+  courthouse([3, 4, 3]),
+  guildHall([4, 3, 4]);
+
+  const Landmark([this.frontage = const []]);
+  final List<int> frontage;
+  bool get shared => frontage.isNotEmpty;
+  bool get houseRoof => shared || this == shop;
 
   bool get customRoof => switch (this) {
-    shop || market || farmhouse || watermill || warehouse || boathouse => false,
+    _ when houseRoof => false,
+    market || farmhouse || watermill || warehouse || boathouse => false,
     _ => true,
   };
 
   // Do not light windows behind a clock, lantern or covered frontage.
   bool covered(int k, int height) => switch (this) {
+    _ when shared => height > 1 && k == height - 1,
     boathouse || market || warehouse => k == 0,
     lighthouse || windmill || watermill || farmhouse => k > 0,
     church => height == 4 && k == height - 1,
@@ -32,7 +47,7 @@ enum Landmark {
   };
 
   bool get masonry => switch (this) {
-    castle || church || aqueduct || clock || bell => true,
+    castle || church || aqueduct || clock || bell || courthouse => true,
     _ => false,
   };
 }
@@ -155,4 +170,36 @@ Map<int, Landmark> landmarks(
     }
   }
   return result;
+}
+
+// match complete rows after reserving waterfront sites and towers. A shop
+// may join the frontage, but a competing landmark keeps the whole row out.
+final _shared = Landmark.values.where((kind) => kind.shared).toList();
+
+void addSharedBuildings(Town town, Map<int, Landmark> sites) {
+  final t = town.terrain, w = t.width;
+  bool land(int x, int y) => town.heightAt(x, y) > 0 && !t.at(x, y).water;
+  for (final i in town.storeys.keys) {
+    final x = i % w, y = i ~/ w;
+    if (!land(x, y) || land(x - 1, y)) continue;
+    for (final kind in _shared) {
+      final row = kind.frontage;
+      if (row.first != town.storeys[i] || land(x + row.length, y)) continue;
+      var matches = true;
+      for (final (dx, h) in row.indexed) {
+        final site = sites[i + dx];
+        if (!land(x + dx, y) ||
+            town.storeys[i + dx] != h ||
+            site != null && site != Landmark.shop) {
+          matches = false;
+          break;
+        }
+      }
+      if (!matches) continue;
+      for (var dx = 0; dx < row.length; dx++) {
+        sites[i + dx] = kind;
+      }
+      break;
+    }
+  }
 }

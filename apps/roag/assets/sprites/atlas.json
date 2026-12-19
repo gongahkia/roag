@@ -1008,28 +1008,72 @@
    379,
    99
   ],
-  "yard-arch": [
+  "workshop-anvil": [
    393,
    99
   ],
-  "yard-chicken": [
+  "workshop-banner": [
    407,
    99
   ],
-  "yard-dog": [
+  "workshop-bookcase": [
    421,
    99
   ],
-  "yard-fence": [
+  "workshop-bread": [
    435,
    99
   ],
-  "yard-goat": [
+  "workshop-flame": [
    1,
    113
   ],
-  "yard-horse": [
+  "workshop-harp": [
    15,
+   113
+  ],
+  "workshop-lute": [
+   29,
+   113
+  ],
+  "workshop-mug": [
+   43,
+   113
+  ],
+  "workshop-open-book": [
+   57,
+   113
+  ],
+  "workshop-scroll": [
+   71,
+   113
+  ],
+  "workshop-shield": [
+   85,
+   113
+  ],
+  "yard-arch": [
+   99,
+   113
+  ],
+  "yard-chicken": [
+   113,
+   113
+  ],
+  "yard-dog": [
+   127,
+   113
+  ],
+  "yard-fence": [
+   141,
+   113
+  ],
+  "yard-goat": [
+   155,
+   113
+  ],
+  "yard-horse": [
+   169,
    113
   ]
  },

@@ -27,6 +27,7 @@ void drawLandmark(
   Color colour,
   double snow, {
   bool span = false,
+  bool west = false,
 }) {
   final base = 12.0 * (height + 1);
   final paint = Paint()..filterQuality = FilterQuality.none;
@@ -72,7 +73,116 @@ void drawLandmark(
     box(0, y + 11, 12, 1, _ink);
   }
 
+  void dial() {
+    box(1, 13, 10, 10, _cream);
+    tile('village-clock', 0, 12, 12, _ink);
+    box(3, 15, 6, 6, _cream); // clear the printed hands inside the dial
+  }
+
   switch (kind) {
+    case Landmark.bakery:
+      if (height == 2) {
+        box(0, 12, 12, 12, _wood);
+        tile('workshop-bread', 0, 12, 12, _gold);
+      } else {
+        tile('village-wheat', west ? 0 : 5, base - 7, 7, _gold);
+      }
+      for (var x = 0.0; x < 12; x += 3) {
+        box(x, base - 13, 3, 3, x % 6 == 0 ? _cream : _red);
+      }
+      ledge(0, base - 13, 12);
+    case Landmark.blacksmith:
+      if (height == 3) {
+        box(0, 12, 12, 12, _ink);
+        tile('workshop-flame', 0, 11, 10, const Color(0xffff803c));
+        tile('workshop-anvil', 0, 12, 12, _stone);
+      }
+      box(0, base - 13, 12, 3, _ink);
+      box(1, base - 12, 10, 1, _slate);
+      for (final x in [1.0, 10.0]) {
+        box(x, base - 12, 1, 1, _gold);
+      }
+      ledge(0, base - 13, 12);
+    case Landmark.inn:
+      box(0, 12, 12, 12, _wood);
+      if (height == 3) {
+        tile('workshop-mug', 0, 12, 12, _cream);
+      } else {
+        box(1, 13, 10, 10, _ink);
+        box(4, 16, 4, 5, _gold);
+        tile('reading-lantern', 0, 12, 12, _cream);
+      }
+      box(0, base - 13, 12, 3, const Color(0xff396254));
+      box(0, base - 11, 12, 1, _gold);
+      ledge(0, base - 13, 12);
+    case Landmark.library:
+      box(0, 12, 12, 12, _ink);
+      if (height == 2) {
+        tile('workshop-open-book', 0, 12, 12, _cream);
+      } else {
+        box(2, 17, 3, 6, _red);
+        box(7, 17, 3, 6, const Color(0xff38857f));
+        tile('workshop-bookcase', 0, 12, 12, _timber);
+      }
+      box(0, 23, 12, 1, _gold);
+    case Landmark.schoolhouse:
+      if (height == 2) {
+        box(0, 12, 12, 12, _red);
+        if (west) {
+          dial();
+        } else {
+          box(1, 13, 10, 10, const Color(0xff355348));
+          tile('workshop-open-book', 1, 13, 10, _cream);
+        }
+      } else {
+        box(1, 1, 10, 11, _ink);
+        tile('civic-bell', 0, 1, 12, _gold);
+        box(0, 0, 12, 2, _red);
+        ledge(0, 0, 12);
+      }
+      box(0, base - 12, 12, 2, _red);
+    case Landmark.theatre:
+      box(0, 12, 12, 12, _ink);
+      if (height == 3) {
+        tile(west ? 'workshop-harp' : 'workshop-lute', 1, 13, 10, _gold);
+      } else {
+        // gathered velvet curtains on either side of the stage.
+        for (var y = 0.0; y < 12; y++) {
+          final width = 4 + (y - 7).abs();
+          box(west ? 0 : 12 - width, 12 + y, width, 1, const Color(0xffa22e47));
+        }
+        box(west ? 0 : 7, 19, 5, 1, _gold);
+      }
+      box(0, base - 14, 12, 4, _red);
+      for (var x = 1.0; x < 12; x += 3) {
+        box(x, base - 13, 1, 1, _cream);
+      }
+      ledge(0, base - 14, 12);
+    case Landmark.courthouse:
+      if (height == 4) {
+        box(0, 12, 12, 12, _slate);
+        tile('workshop-scroll', 0, 12, 12, _cream);
+      } else {
+        box(0, 12, 12, 12, _stone);
+        tile('wall-r02-c004', 0, 12, 12, _ink);
+      }
+      box(0, 23, 12, 2, _cream);
+      for (final x in [1.0, 10.0]) {
+        box(x, 25, 1, base - 25, _cream);
+        box(x - 1, 25, 3, 1, _cream);
+        box(x - 1, base - 2, 3, 2, _cream);
+      }
+      ledge(0, 23, 12);
+    case Landmark.guildHall:
+      box(0, 12, 12, 12, _wood);
+      if (height == 3) {
+        box(1, 13, 10, 10, _slate);
+        tile('workshop-shield', 0, 12, 12, _gold);
+      } else {
+        box(1, 12, 10, 12, _ink);
+        tile('workshop-banner', 0, 12, 12, _gold);
+      }
+      box(0, 23, 12, 1, _timber);
     case Landmark.shop || Landmark.market:
       final market = kind == Landmark.market;
       final y = base - 13;
@@ -156,9 +266,7 @@ void drawLandmark(
     case Landmark.clock:
       peak(0, _slate);
       box(0, 12, 12, 12, _ink);
-      box(1, 13, 10, 10, _cream);
-      tile('village-clock', 0, 12, 12, _ink);
-      box(3, 15, 6, 6, _cream); // clear the printed hands inside the dial
+      dial();
       box(0, 24, 12, 1, _gold);
     case Landmark.bell:
       peak(-12, _slate);
@@ -281,7 +389,7 @@ class LandmarkMotion {
           const Rect.fromLTWH(-2, 0, 4, 4),
           _board,
         );
-      case Landmark.clock:
+      case Landmark.clock || Landmark.schoolhouse:
         canvas.translate(6, 18);
         // solar noon is halfway between dawn and dusk (.05 and .70).
         final hours = (day - .375) * 24;

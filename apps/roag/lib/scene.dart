@@ -147,11 +147,9 @@ class TownLayout {
   final anchor = <int, int>{};
   final doors = <int>{};
 
-  // a shop's awning can share a house roof. Other landmarks need their
-  // own roof across the whole group, even if only one cell has fittings.
+  // keep one roof treatment across a group, even if only one cell has fittings.
   bool houseRoof(House house) {
-    bool ordinary(int i) =>
-        landmarks[i] == null || landmarks[i] == Landmark.shop;
+    bool ordinary(int i) => landmarks[i]?.houseRoof ?? true;
     final north = house.origin, south = north + town.terrain.width;
     bool row(int i) => ordinary(i) && (!house.wide || ordinary(i + 1));
     return row(north) && (!house.deep || row(south));
@@ -365,10 +363,27 @@ SceneLayers recordScene(
           scene.beacons.add(
             Beacon(t, glass.center, hash01(t.seed, i, 72) * 2 * pi),
           );
-        } else if (kind == Landmark.shop || kind == Landmark.market) {
-          (scene.glows[y] ??= []).add(
-            Rect.fromLTWH(x * _c + 1, base - 8, 10, 1),
-          );
+        } else {
+          final left = x * _c;
+          final glow = switch (kind) {
+            Landmark.shop ||
+            Landmark.market => Rect.fromLTWH(left + 1, base - 8, 10, 1),
+            Landmark.blacksmith when h == 3 => Rect.fromLTWH(
+              left + 4,
+              base - 33,
+              3,
+              2,
+            ),
+            Landmark.inn when h == 2 => Rect.fromLTWH(
+              left + 4,
+              base - 20,
+              4,
+              5,
+            ),
+            Landmark.theatre => Rect.fromLTWH(left + 1, base - 13, 10, 1),
+            _ => null,
+          };
+          if (glow != null) (scene.glows[y] ??= []).add(glow);
         }
       }
       occluders[y].add(
@@ -703,7 +718,8 @@ LandmarkMotion? _drawBuilding(
   }
   final id = house.origin;
   final wall = m.walls[hash(seed, id, 1) % m.walls.length];
-  final style = special == null ? landscape : null;
+  final shared = special?.shared ?? false;
+  final style = special == null || shared ? landscape : null;
   final window = switch (style) {
     Landscape.tundra => m == plank ? 'wall-r04-c004' : 'wall-r02-c003',
     Landscape.desert => 'wall-r03-c016',
@@ -748,13 +764,14 @@ LandmarkMotion? _drawBuilding(
     final dst = Rect.fromLTWH(left, base - (k + 1) * _c, _c, _c);
     final balcony = k == 1 && layout.hasBalcony(i);
     final String piece;
-    if (special != null && special.covered(k, h)) {
+    final covered = special?.covered(k, h) ?? false;
+    if (covered) {
       piece = wall;
     } else if (k == 0 && layout.doors.contains(i)) {
       piece = door;
       windows.add(Window(dst, door, y, i * Town.maxStoreys));
     } else if (balcony ||
-        k == 0 && (house.wide || house.terraced) ||
+        k == 0 && (shared || house.wide || house.terraced) ||
         hash01(seed, i, k + 10) < (k == 0 ? .35 : .6)) {
       piece = window;
       windows.add(Window(dst, window, y, i * Town.maxStoreys + k));
@@ -768,7 +785,7 @@ LandmarkMotion? _drawBuilding(
         : m.gap;
     canvas.drawRect(dst, fill);
     canvas.drawImageRect(atlas.image, atlas[piece], dst, sprite);
-    if (special == null) {
+    if (style != null && !covered) {
       _front(
         canvas,
         fill,
@@ -831,15 +848,29 @@ LandmarkMotion? _drawBuilding(
     };
   }
   final ordinary = layout.houseRoof(house);
-  if (ordinary &&
-      house.roof != Roof.garden &&
-      landscape != Landscape.temperate) {
+  final profile = shared && house.roof == Roof.garden ? Roof.ridge : house.roof;
+  if (ordinary && profile != Roof.garden && landscape != Landscape.temperate) {
     _regionalRoof(canvas, atlas, fill, dst, house, landscape, roof, snow);
   } else {
-    _tiledRoof(canvas, atlas, fill, dst, house, t, colour, snow, i, ordinary);
+    _tiledRoof(
+      canvas,
+      atlas,
+      fill,
+      dst,
+      house,
+      t,
+      colour,
+      snow,
+      i,
+      ordinary ? profile : null,
+    );
   }
   if (special != null) {
-    drawLandmark(canvas, atlas, special, dst, h, roof, snow);
+    final west = house.wide
+        ? house.column == 0
+        : x == 0 || layout.landmarks[i - 1] != special;
+    drawLandmark(canvas, atlas, special, dst, h, roof, snow, west: west);
+    if (special == Landmark.schoolhouse && west) return motion();
   }
   if (special == Landmark.watermill) {
     final side = layout.wheelSide[i]!;
@@ -858,9 +889,9 @@ void _tiledRoof(
   int colour,
   double snow,
   int i,
-  bool ordinary,
+  Roof? houseProfile,
 ) {
-  final profile = ordinary ? house.roof : Roof.ridge;
+  final profile = houseProfile ?? Roof.ridge;
   final seed = terrain.seed, landscape = terrain.landscape;
   final left = dst.left, top = dst.top, id = house.origin;
   final westSeam = house.column == 0,
@@ -868,7 +899,8 @@ void _tiledRoof(
   final depth = house.deep ? 2 * _c : _c, ridge = (depth * .42).round();
   final strip = (house.deep ? 1 + house.row : 0) * _c;
   final roof = roofColors[colour];
-  final taper = ordinary && profile != Roof.garden && house.row == 0;
+  final taper =
+      houseProfile != null && profile != Roof.garden && house.row == 0;
   if (taper) {
     final slope = Path();
     for (var k = 0; k < 4; k++) {

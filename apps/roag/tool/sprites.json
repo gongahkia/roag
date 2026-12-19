@@ -1,6 +1,50 @@
 {
  "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
  "tiles": {
+  "workshop-bread": [
+   20,
+   2
+  ],
+  "workshop-anvil": [
+   25,
+   28
+  ],
+  "workshop-mug": [
+   21,
+   0
+  ],
+  "workshop-open-book": [
+   14,
+   35
+  ],
+  "workshop-bookcase": [
+   36,
+   2
+  ],
+  "workshop-harp": [
+   31,
+   15
+  ],
+  "workshop-lute": [
+   31,
+   16
+  ],
+  "workshop-scroll": [
+   14,
+   27
+  ],
+  "workshop-shield": [
+   12,
+   27
+  ],
+  "workshop-banner": [
+   23,
+   35
+  ],
+  "workshop-flame": [
+   42,
+   6
+  ],
   "wild-mushrooms": [
    10,
    3

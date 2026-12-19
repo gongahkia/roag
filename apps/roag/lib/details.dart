@@ -365,18 +365,23 @@ class Details {
       }
     }
 
+    addSharedBuildings(town, layout.landmarks);
     _frontages(open);
 
     // reserve landmark roofs for their own fittings.
     for (final e in town.storeys.entries) {
       final i = e.key, x = i % w, y = i ~/ w, h = e.value;
       final landmark = layout.landmarks[i];
+      final chimney = switch (landmark) {
+        Landmark.bakery => h == 2,
+        Landmark.blacksmith => h == 3,
+        null =>
+          layout.houses[i]!.roof != Roof.garden && hash(seed, i, 24) % 5 == 0,
+        _ => false,
+      };
       if (landmark == Landmark.bell) {
         items.add(Detail(Kind.belfry, x, y, variant: h, sprite: 'civic-bell'));
-      } else if (landmark == null &&
-          layout.houses[i]!.roof != Roof.garden &&
-          hash(seed, i, 24) % 5 == 0 &&
-          town.heightAt(x, y - 1) < h) {
+      } else if (chimney && town.heightAt(x, y - 1) < h) {
         items.add(Detail(Kind.chimney, x, y, variant: h));
       }
     }
