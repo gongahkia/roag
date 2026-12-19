@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'architecture.dart';
+import 'landmarks.dart';
 import 'rng.dart';
 import 'scene.dart' show TownLayout;
 import 'terrain.dart';
@@ -23,6 +24,7 @@ enum Kind {
   growth, // things that grow over time (lib/growth.dart)
   ivy,
   arch,
+  aqueduct,
 }
 
 bool groundLayer(Kind k) => k.index <= Kind.boat.index;
@@ -99,6 +101,7 @@ class Details {
     }
 
     _paths(steps);
+    final shopfronts = <int>{};
     for (final e in paths.entries) {
       final i = e.key, x = i % w, y = i ~/ w;
       var busy = 0, tall = false;
@@ -110,12 +113,16 @@ class Details {
         }
       }
       final river = t.at(x, y) == Ground.river;
+      final busyPath = !river && (tall || busy >= 6);
+      if (busyPath && stepSet.contains(i) && _bits(e.value) > 1) {
+        shopfronts.add(i - w);
+      }
       items.add(
         Detail(
           river ? Kind.bridge : Kind.path,
           x,
           y,
-          variant: !river && (tall || busy >= 6) ? 1 : 0, // 1 = cobbles
+          variant: busyPath ? 1 : 0, // 1 = cobbles
           mask: e.value,
         ),
       );
@@ -244,6 +251,7 @@ class Details {
     }
 
     // a jetty per structure that touches water, and a boat at long ones.
+    final spans = aqueducts(town);
     final best =
         <int, (int, int, int, int)>{}; // anchor -> hash, cell, dir, len
     for (final i in town.storeys.keys) {
@@ -253,7 +261,10 @@ class Details {
         var len = 0;
         while (len < 3) {
           final nx = x + dx * (len + 1), ny = y + dy * (len + 1);
-          if (!t.inside(nx, ny) || built(nx, ny) || !_water(t.at(nx, ny))) {
+          if (!t.inside(nx, ny) ||
+              built(nx, ny) ||
+              spans.contains(t.index(nx, ny)) ||
+              !_water(t.at(nx, ny))) {
             break;
           }
           len++;
@@ -262,6 +273,20 @@ class Details {
         final h = hash(seed, i, 23 + d);
         final prev = best[anchor];
         if (prev == null || h < prev.$1) best[anchor] = (h, i, d, len);
+      }
+    }
+    layout.landmarks.addAll(
+      landmarks(
+        town,
+        spans: spans,
+        shopfronts: shopfronts,
+        courts: entrances,
+        docks: {for (final jetty in best.values) jetty.$2},
+      ),
+    );
+    for (final i in spans) {
+      if (!town.storeys.containsKey(i)) {
+        items.add(Detail(Kind.aqueduct, i % w, i ~/ w));
       }
     }
     for (final (h, i, d, avail) in best.values) {
@@ -288,16 +313,14 @@ class Details {
       }
     }
 
-    // roofs: chimneys, and a belfry on a stack taller than all around it.
+    // reserve landmark roofs for their own fittings.
     for (final e in town.storeys.entries) {
       final i = e.key, x = i % w, y = i ~/ w, h = e.value;
-      var tallest = h >= 5;
-      for (final (dx, dy) in dirs) {
-        if (town.heightAt(x + dx, y + dy) >= h) tallest = false;
-      }
-      if (tallest) {
+      final landmark = layout.landmarks[i];
+      if (landmark == Landmark.bell) {
         items.add(Detail(Kind.belfry, x, y, variant: h, sprite: 'civic-bell'));
-      } else if (layout.houses[i]!.roof != Roof.garden &&
+      } else if (landmark == null &&
+          layout.houses[i]!.roof != Roof.garden &&
           hash(seed, i, 24) % 5 == 0 &&
           town.heightAt(x, y - 1) < h) {
         items.add(Detail(Kind.chimney, x, y, variant: h));

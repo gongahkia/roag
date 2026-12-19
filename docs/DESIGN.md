@@ -142,8 +142,8 @@ Update it as work lands.
 | 7b | Crisp 2× PNGs, touch controls and Space-drag panning | **Done** |
 | 7c | Performance, visual polish and sound refinements | **Done** |
 | 8a | Eight storeys, house shapes and neighbourhoods | **Done** |
-| 8b | Special buildings and landmarks | Next, after playtest |
-| 8c | Architectural animation and seasonal details | Planned |
+| 8b | Special buildings and landmarks | **Done** |
+| 8c | Architectural animation and seasonal details | Next, after playtest |
 
 ## Milestone 0 · Setup (done)
 
@@ -582,11 +582,45 @@ towns keep their blocks, ages and paths in the same save format.
   arch (row 3, column 28). Code draws roof profiles, dormers, planted decks,
   rails, shutters and flower boxes. Snow spans the shared roof.
 
-### Agreed follow-up
+## Milestone 8b · Special buildings and landmarks
 
-- **8b.** Add shops, market halls, farmhouses, windmills, lighthouses,
-  boathouses, harbour warehouses, clock towers and expanded bell towers.
-  Aim to include castles, churches, aqueducts and watchtowers where they fit
-  the view and building rules. Keep the buildings purely visual.
-- **8c.** Turning sails, lighthouse beams, swaying flags and signs, glowing
-  shopfronts, clocks following game time, seasonal snow and balcony growth.
+All thirteen forms are visual. The game derives them from the blocks, terrain,
+paths, courtyards and jetties each time the layout changes. Edits can undo a
+landmark. No new controls or save fields are needed.
+
+### Building guide
+
+Numbers below are storeys. Read a row from west to east. For a church or
+castle, leave both ends of the row clear. An isolated stack has no other
+buildings within two cells, including diagonals. A peak is taller than all
+eight immediate neighbours.
+
+| Building | How it appears |
+|---|---|
+| Farmhouse | Isolated 2 on a 3×3 patch of meadow |
+| Windmill | Isolated 3 on a 3×3 patch of meadow |
+| Watchtower | Isolated 4 away from the sea |
+| Bell tower | Peak of 5–8 with fewer than three other built cells within two cells |
+| Clock tower | Peak of 5–8 with at least three other built cells within two cells |
+| Lighthouse | Peak of 4–8 in or touching the sea or shallows, ahead of other towers |
+| Boathouse | 1 or 2 on stilts in shallow water |
+| Harbour warehouse | Two or more adjoining land stacks of the same height (1 or 2), with a jetty on that frontage |
+| Market hall | The same low frontage facing a courtyard to the south, ahead of a warehouse |
+| Shop | A remaining 1 or 2 with a door on a connected busy path, even before cobbles wear in |
+| Church | 2–4–2 on land |
+| Castle | 5–3–5 or 5–3–3–5 on land. Either outer tower can be up to 8 |
+| Aqueduct | Two land stacks of 3 across one to three empty water cells on the same row |
+
+The aqueduct spans open water without occupying it. Jetties stay clear of
+the piers. Raising a block in the shallows under a span breaks it.
+
+### Art
+
+Urizen supplies the clock, bell, cross, lookout, battlements, stall, hanging
+sign, wheat, wheel, boats, cargo, arches and wall pieces. Code draws the
+striped cloth, produce, timber framing, sails, flags, spires, stained glass,
+lighthouse bands and lantern, shutters, channel and piers. Covered windows
+stay dark behind new façades.
+
+**8c** adds turning sails, lighthouse beams, swaying flags and signs, glowing
+shopfronts, clocks following game time, seasonal snow detail and balcony growth.

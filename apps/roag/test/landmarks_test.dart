@@ -1,0 +1,152 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:roag/details.dart';
+import 'package:roag/landmarks.dart';
+import 'package:roag/save.dart';
+import 'package:roag/scene.dart';
+import 'package:roag/sprites.dart';
+import 'package:roag/terrain.dart';
+import 'package:roag/town.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final t = Terrain(1);
+  late Town town;
+  setUp(() {
+    t.ground.fillRange(0, t.ground.length, Ground.meadow);
+    town = Town(t);
+  });
+  void row(int x, int y, List<int> heights) {
+    for (final (dx, h) in heights.indexed) {
+      for (var k = 0; k < h; k++) {
+        expect(town.raise(x + dx, y), isTrue);
+      }
+    }
+  }
+
+  Landmark? at(int x, int y) => Details(town).layout.landmarks[t.index(x, y)];
+
+  test('an isolated meadow stack changes with height and surroundings', () {
+    for (final kind in [
+      null,
+      Landmark.farmhouse,
+      Landmark.windmill,
+      Landmark.watchtower,
+      Landmark.bell,
+    ]) {
+      town.raise(12, 12);
+      expect(at(12, 12), kind);
+    }
+    row(10, 10, [1, 1, 1]);
+    expect(at(12, 12), Landmark.clock);
+    t.ground[t.index(13, 12)] = Ground.shallows;
+    expect(at(12, 12), Landmark.lighthouse);
+    row(11, 12, [5]);
+    expect(at(12, 12), isNull);
+    town.lower(11, 12);
+    expect(at(12, 12), Landmark.lighthouse);
+  });
+
+  test('a church and castle require complete rows and split on edits', () {
+    row(0, 0, [2, 4, 2]);
+    row(20, 20, [5, 3, 3, 7]);
+    final d = Details(town);
+    for (final x in [0, 1, 2]) {
+      expect(d.layout.landmarks[t.index(x, 0)], Landmark.church);
+    }
+    for (final x in [20, 21, 22, 23]) {
+      expect(d.layout.landmarks[t.index(x, 20)], Landmark.castle);
+    }
+    expect(
+      d.items.where((d) => d.kind == Kind.belfry || d.kind == Kind.chimney),
+      isEmpty,
+    );
+    town.lower(21, 20);
+    expect(at(20, 20), isNot(Landmark.castle));
+    town.raise(3, 0);
+    expect(at(1, 0), isNot(Landmark.church));
+  });
+
+  test(
+    'an aqueduct leaves open water and disappears when either bank falls',
+    () {
+      for (var x = 1; x <= 3; x++) {
+        t.ground[t.index(x, 5)] = Ground.shallows;
+      }
+      row(0, 5, [3, 0, 0, 0, 3]);
+      final d = Details(town);
+      expect(d.layout.landmarks.values, everyElement(Landmark.aqueduct));
+      expect(d.items.where((e) => e.kind == Kind.aqueduct), hasLength(3));
+      expect(d.jetties, isEmpty);
+      expect(town.storeys, hasLength(2));
+      town.lower(0, 5);
+      expect(
+        Details(town).layout.landmarks.values,
+        isNot(contains(Landmark.aqueduct)),
+      );
+      town.raise(0, 5);
+      town.raise(2, 5);
+      expect(at(2, 5), Landmark.boathouse);
+      expect(at(4, 5), isNot(Landmark.aqueduct));
+      town.lower(2, 5);
+      expect(at(4, 5), Landmark.aqueduct);
+    },
+  );
+
+  test('frontages follow connected paths, courtyards and jetties', () {
+    row(10, 10, [1]);
+    row(12, 10, [3]);
+    expect(at(10, 10), Landmark.shop);
+    town.lower(12, 10);
+    expect(at(10, 10), isNull);
+    row(20, 10, [2, 2, 2]);
+    row(20, 11, [1, 0, 1]);
+    expect(at(21, 10), Landmark.market);
+    row(30, 10, [2, 2]);
+    t.ground[t.index(30, 11)] = Ground.lake;
+    expect(at(31, 10), Landmark.warehouse);
+    t.ground[t.index(30, 11)] = Ground.meadow;
+    expect(at(31, 10), isNot(Landmark.warehouse));
+  });
+
+  test('save round trip derives and renders all thirteen landmarks', () async {
+    row(51, 47, [2, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 5]);
+    row(67, 47, [1, 1, 5, 1, 1]);
+    row(74, 47, [2, 4, 2]);
+    row(51, 55, [5, 3, 3, 5]);
+    row(57, 55, [3, 0, 3]);
+    t.ground[t.index(58, 55)] = Ground.river;
+    for (final x in [64, 66]) {
+      t.ground[t.index(x, 55)] = Ground.shallows;
+    }
+    row(64, 55, [4, 0, 1, 0, 2, 2]);
+    t.ground[t.index(69, 56)] = Ground.lake;
+    row(73, 54, [2, 2, 2]);
+    row(73, 55, [1, 0, 1]);
+    final before = Details(town).layout.landmarks;
+    expect(before.values.toSet(), Landmark.values.toSet());
+    final raw = WorldSave(
+      1,
+      1,
+      false,
+      {for (final e in town.storeys.entries) e.key: (e.value, 0.0)},
+      {},
+      {},
+    ).encode();
+    final restored = Town(t);
+    WorldSave.decode(raw, restored, 4).restore(restored);
+    final d = Details(restored);
+    expect(d.layout.landmarks, before);
+    final atlas = await SpriteAtlas.load();
+    addTearDown(atlas.image.dispose);
+    final scene = recordScene(restored, atlas, d);
+    addTearDown(scene.dispose);
+    expect(scene.rows[55], isNotNull);
+    // the clock face covers the highest window.
+    expect(
+      scene.windows.where(
+        (w) => w.tile.left == 69 * 12 && w.tile.top == 43 * 12,
+      ),
+      isEmpty,
+    );
+  });
+}

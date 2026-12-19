@@ -1,6 +1,8 @@
 import 'dart:ui';
 
 import 'details.dart';
+import 'landmark_art.dart';
+import 'landmarks.dart';
 import 'rng.dart';
 import 'seasons.dart';
 import 'sprites.dart';
@@ -168,6 +170,17 @@ void drawDetail(
       for (final p in [r.bottomLeft, r.bottomRight - const Offset(1, 0)]) {
         canvas.drawRect(Rect.fromLTWH(p.dx, p.dy, 1, 2), _fill);
       }
+    case Kind.aqueduct:
+      drawLandmark(
+        canvas,
+        atlas,
+        Landmark.aqueduct,
+        Rect.fromLTWH(left, top - 3 * _c, _c, _c),
+        3,
+        _wood,
+        look?.season.snow ?? 0,
+        span: true,
+      );
     case Kind.arch:
       final dst = Rect.fromLTWH(left, top + d.dy, _c, _c);
       final paint = Paint()..filterQuality = FilterQuality.none;
@@ -216,12 +229,10 @@ void drawDetail(
       final lift = town?.lift(d.x, d.y) ?? 0;
       final roofTop = (d.y + 1) * _c - lift - (d.variant + 1) * _c;
       if (d.kind == Kind.belfry) {
-        _fill.color = const Color(0xff3a3030);
-        canvas.drawRect(Rect.fromLTWH(left + 2, roofTop - 6, 8, 8), _fill);
         canvas.drawImageRect(
           atlas.image,
           atlas['civic-bell'],
-          Rect.fromLTWH(left, roofTop - 8, _c, _c),
+          Rect.fromLTWH(left, roofTop, _c, _c),
           _sprite,
         );
         return;

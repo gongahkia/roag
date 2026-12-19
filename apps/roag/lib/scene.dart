@@ -5,6 +5,8 @@ import 'architecture.dart';
 import 'daylight.dart';
 import 'detail_art.dart';
 import 'details.dart';
+import 'landmark_art.dart';
+import 'landmarks.dart';
 import 'rng.dart';
 import 'seasons.dart';
 import 'sprites.dart';
@@ -129,6 +131,7 @@ class TownLayout {
 
   final Town town;
   final houses = <int, House>{};
+  final landmarks = <int, Landmark>{};
   final anchor = <int, int>{};
   final doors = <int>{};
 }
@@ -299,6 +302,14 @@ SceneLayers recordScene(
     }
     for (final d in rowItems[y]) {
       drawDetail(canvas, atlas, town, d, look);
+      if (d.kind == Kind.aqueduct) {
+        final left = d.x * _c, top = (y - 3) * _c;
+        occluders[y].addAll([
+          Rect.fromLTWH(left, top, _c, 15),
+          Rect.fromLTWH(left, top, 2, 4 * _c),
+          Rect.fromLTWH(left + 10, top, 2, 4 * _c),
+        ]);
+      }
       if (d.kind == Kind.chimney) {
         (scene.chimneys[y] ??= []).add(chimneyTop(town, d));
       }
@@ -498,11 +509,14 @@ void _drawBuilding(
   final house = layout.houses[i] ?? House.at(town, x, y, h);
   final westSeam = house.column == 0;
   final eastSeam = !house.wide || house.column == 1;
-  final m = switch (house.area) {
-    Neighbourhood.coast when h <= 3 => plank,
-    Neighbourhood.centre when h <= 2 => brick,
-    _ => materialFor(h),
-  };
+  final special = town.storeys.containsKey(i) ? layout.landmarks[i] : null;
+  final m = special != null && special.masonry
+      ? stone
+      : switch (house.area) {
+          Neighbourhood.coast when h <= 3 => plank,
+          Neighbourhood.centre when h <= 2 => brick,
+          _ => materialFor(h),
+        };
   if (m == plank && house.area == Neighbourhood.coast) {
     sprite.colorFilter = const ColorFilter.mode(
       Color(0x49799b9a),
@@ -518,7 +532,13 @@ void _drawBuilding(
   final wall = m.walls[hash(seed, id, 1) % m.walls.length];
   final window = m.windows[hash(seed, id, 3) % m.windows.length];
   final door = m.doors[hash(seed, id, 2) % m.doors.length];
-  final roof = roofColors[house.colour];
+  final colour = switch (special) {
+    Landmark.farmhouse => 5,
+    Landmark.market => 0,
+    Landmark.warehouse => 1,
+    _ => house.colour,
+  };
+  final roof = roofColors[colour];
 
   if (lift > 0) {
     // posts down into the water, and a deck edge.
@@ -532,9 +552,12 @@ void _drawBuilding(
   final hW = town.heightAt(x - 1, y), hE = town.heightAt(x + 1, y);
   for (var k = 0; k < h; k++) {
     final dst = Rect.fromLTWH(left, base - (k + 1) * _c, _c, _c);
-    final balcony = k == 1 && h == 2 && (house.wide || house.terraced);
+    final balcony =
+        special == null && k == 1 && h == 2 && (house.wide || house.terraced);
     final String piece;
-    if (k == 0 && layout.doors.contains(i)) {
+    if (special != null && special.covered(k, h)) {
+      piece = wall;
+    } else if (k == 0 && layout.doors.contains(i)) {
       piece = door;
       windows.add(Window(dst, door, y, i * Town.maxStoreys));
     } else if (balcony ||
@@ -548,7 +571,7 @@ void _drawBuilding(
     fill.color = piece == wall ? m.gap : m.glass;
     canvas.drawRect(dst, fill);
     canvas.drawImageRect(atlas.image, atlas[piece], dst, sprite);
-    if (piece == window) {
+    if (piece == window && special == null) {
       if (balcony) {
         _rail(canvas, fill, left, dst.bottom);
       } else if (k == 0 || hash(seed, i, k, 50) % 4 == 0) {
@@ -586,7 +609,14 @@ void _drawBuilding(
   final top = base - (h + 1) * _c;
   final strip = (house.deep ? 1 + house.row : 0) * _c;
   final dst = Rect.fromLTWH(left, top, _c, _c);
-  if (house.roof == Roof.garden) {
+  if (special != null && special.customRoof) {
+    drawLandmark(canvas, atlas, special, dst, h, roof, snow);
+    return;
+  }
+  final profile = special == null || special == Landmark.shop
+      ? house.roof
+      : Roof.ridge;
+  if (profile == Roof.garden) {
     fill.color = const Color(0xff997458);
     canvas.drawRect(dst, fill);
     fill.color = const Color(0xff604732);
@@ -596,7 +626,7 @@ void _drawBuilding(
   } else {
     canvas.drawImageRect(
       _roofs,
-      Rect.fromLTWH(house.colour * _c, strip, _c, _c),
+      Rect.fromLTWH(colour * _c, strip, _c, _c),
       dst,
       sprite,
     );
@@ -619,7 +649,7 @@ void _drawBuilding(
       );
     }
   }
-  switch (house.roof) {
+  switch (profile) {
     case Roof.ridge:
       break;
     case Roof.hip:
@@ -660,6 +690,9 @@ void _drawBuilding(
   fill.color = _shade(roof, .5);
   if (westSeam) canvas.drawRect(Rect.fromLTWH(left, top, 1, _c), fill);
   if (eastSeam) canvas.drawRect(Rect.fromLTWH(left + _c - 1, top, 1, _c), fill);
+  if (special != null) {
+    drawLandmark(canvas, atlas, special, dst, h, roof, snow);
+  }
 }
 
 final _flowers = Paint()

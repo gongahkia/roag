@@ -1,6 +1,34 @@
 {
  "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
  "tiles": {
+  "village-awning": [
+   47,
+   2
+  ],
+  "village-clock": [
+   17,
+   53
+  ],
+  "village-cross": [
+   25,
+   32
+  ],
+  "village-wheat": [
+   24,
+   0
+  ],
+  "village-wheel": [
+   40,
+   14
+  ],
+  "village-watch": [
+   5,
+   26
+  ],
+  "village-tower": [
+   2,
+   26
+  ],
   "yard-arch": [
    3,
    28
