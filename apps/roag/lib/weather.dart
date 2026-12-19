@@ -1,10 +1,15 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'details.dart';
 import 'rng.dart';
 import 'seasons.dart';
+import 'snow.dart';
 import 'sprites.dart';
 import 'terrain.dart';
+import 'terrain_image.dart' show cellPixels;
+
+part 'moments.dart';
 
 /// the sky for a half-day slot, picked by seed and season, blending in from
 /// the previous slot over its first part. All drawn in code.
@@ -63,6 +68,7 @@ class WeatherArt {
   WeatherArt(this.terrain);
   final Terrain terrain;
   final _paint = Paint();
+  final _momentPaint = Paint()..filterQuality = FilterQuality.none;
 
   int _h(int a, int b, int c) => hash(terrain.seed, a, b, c);
 

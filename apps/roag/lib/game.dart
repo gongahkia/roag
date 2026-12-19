@@ -81,12 +81,14 @@ class RoagGame extends Game {
   late final Town town;
   late Details details;
   late Harbour _harbour = Harbour(details);
+  late Moments _moments = Moments(details);
   SceneLayers? _scene; // everything settled; re-recorded when that changes
   late Residents residents;
   ui.Picture? _shadows, _lights; // re-recorded as the sun and lights change
   int _sunStep = -1;
   int _lookKey = -1; // seasonal look the scene was recorded with
   ui.Image? _snow; // snow and ice layer, re-painted as the level changes
+  Uint8List? _snowPixels;
   double _snowLevel = 0, _snowWanted = 0;
   bool _snowBusy = false;
   late final WeatherArt _weatherArt;
@@ -348,15 +350,17 @@ class RoagGame extends Game {
   // snow and ice are painted off the main path, one level at a time.
   Future<void> _paintSnow(double level) async {
     _snowBusy = true;
-    final image = level <= 0
+    final pixels = level <= 0 ? null : paintSnow(terrain, level);
+    final image = pixels == null
         ? null
         : await _image(
-            paintSnow(terrain, level),
+            pixels,
             terrain.width * snowRes,
             terrain.height * snowRes,
           );
     _snow?.dispose();
     _snow = image;
+    _snowPixels = pixels;
     _snowLevel = level;
     _snowBusy = false;
   }
@@ -401,6 +405,7 @@ class RoagGame extends Game {
       );
       details = next;
       _harbour = Harbour(next);
+      _moments = Moments(next);
       _detailsRevision = town.revision;
       if (newPaths > 0 && clock - _pathSoundAt > 1.5) {
         _pathSoundAt = clock;
@@ -576,6 +581,7 @@ class RoagGame extends Game {
     );
     final light = Daylight(day);
     final weather = fixedWeather ?? Weather(seed, day);
+    final moment = _moments.at(day, weather);
     _weatherArt.shimmer(
       canvas,
       view,
@@ -592,6 +598,9 @@ class RoagGame extends Game {
         world,
         ui.Paint()..filterQuality = ui.FilterQuality.none,
       );
+      if (moment != null && moment.kind == Moment.frost) {
+        _weatherArt.frost(canvas, atlas, view, moment, _snowPixels!);
+      }
     }
     if (season.lookKey != _lookKey) {
       _lookKey = season.lookKey;
@@ -650,12 +659,13 @@ class RoagGame extends Game {
     // weather, in world space over what is on screen. Particles move in real
     // time, so rain neither races at x4 nor hangs in the air when paused.
     final t = clock;
+    final flock = moment?.kind == Moment.flock ? moment!.strength : 0.0;
     _weatherArt.hawks(
       canvas,
       atlas,
       view,
       t,
-      (1 - night) * (1 - weather.rain) * (1 - weather.snow),
+      (1 - night) * (1 - weather.rain) * (1 - weather.snow) * (1 - flock),
     );
     _weatherArt
       ..clouds(canvas, view, t, weather.cloud)
@@ -694,6 +704,7 @@ class RoagGame extends Game {
     if (night > 0 && summer > 0 && weather.rain == 0) {
       _weatherArt.fireflies(canvas, view, t, night * summer);
     }
+    if (moment != null) _weatherArt.overhead(canvas, atlas, view, moment);
     if (target) _drawTarget(canvas);
     canvas.restore();
   }

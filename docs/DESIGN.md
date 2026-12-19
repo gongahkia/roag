@@ -155,7 +155,7 @@ Update it as work lands.
 | 9a | Streets and public spaces | **Done** |
 | 9b | Waterfront life and navigable boat routes | **Done** |
 | 9c | Street life, visual occupations and wildlife | **Done** |
-| 9d | Occasional atmospheric moments | Planned |
+| 9d | Occasional atmospheric moments | **Done** |
 | After 9 | Named towns and more varied landscapes | To discuss |
 
 ### After Milestone 9 · Town creation and terrain
@@ -747,3 +747,24 @@ table accents and bridge decks beneath the sprites.
 - **Art.** Urizen supplies the people, pitchforks, baskets, crates, rabbits,
   crabs and recoloured butterflies. Code draws the outlines and shadows,
   moves the sprites and folds the butterfly wings.
+
+## Milestone 9d · Occasional atmospheric moments
+
+- **Timing.** Each five-day season has two chances for a daytime moment,
+  one for lanterns, one for shooting stars and one quiet day. The seed sets
+  the order and start times. Rain, fog and snowfall hide the effects.
+  Everything follows the saved day, including pause, with no extra save
+  fields, prompts or rewards.
+- **Daytime.** A spring breeze carries pink petals. In summer, balloons rise
+  from a fountain, market stall or park. Seven birds cross in a V in autumn.
+  Winter sunlight catches patches of snow and ice beneath the town.
+- **Evening.** Five lanterns drift up from a fountain or dock at dusk.
+  On a clear night three shooting stars can pass overhead. The flock and
+  stars pass near the first remaining block, or the map centre on empty land.
+  Without a launch site, balloons and lanterns skip their turn.
+- **Art.** Urizen supplies the balloons, hawks, sparkles and lanterns.
+  Code draws the petals, lantern light, halos and shooting stars.
+- **Preview.** Use seed 36 and clear weather. The day values for petals,
+  balloons, birds, frost, lanterns and stars are 0.381, 7.28, 12.289, 15.38,
+  8.795 and 6.923 respectively. The unsaved `?time=` preview starts empty,
+  so use a town with a fountain for balloons and lanterns.
