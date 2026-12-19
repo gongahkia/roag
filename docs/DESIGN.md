@@ -154,7 +154,7 @@ Update it as work lands.
 | 8c | Architectural animation and seasonal details | **Done** |
 | 9a | Streets and public spaces | **Done** |
 | 9b | Waterfront life and navigable boat routes | **Done** |
-| 9c | Street life, visual occupations and wildlife | Planned |
+| 9c | Street life, visual occupations and wildlife | **Done** |
 | 9d | Occasional atmospheric moments | Planned |
 | After 9 | Named towns and more varied landscapes | To discuss |
 
@@ -726,3 +726,24 @@ table accents and bridge decks beneath the sprites.
 - **Art.** Urizen supplies the skiff, sailboat, wheel, timber planks and
   recoloured bird. Code draws pier posts, wheel backing, cabin, pennants,
   wakes, ripples and broken reflections beside lit waterfront buildings.
+
+## Milestone 9c · Street life, visual occupations and wildlife
+
+- **Street life.** In daylight, residents sometimes walk to a nearby park
+  or promenade, or pause facing a fountain or café table. Each stopping
+  spot takes one visitor at a time. Passers-by can still walk through.
+- **Occupations.** Watch for baskets on the way to shops, market halls
+  and stalls, crates bound for warehouse doors and pitchforks in the
+  fields. Farmers bend over the crops and stop visiting when the snow
+  covers them. These are chance outings. Nobody has an assigned job,
+  inventory or schedule.
+- **Wildlife.** Up to five rabbits hop through meadow and forest near
+  town and up to four crabs scuttle on beaches. They keep clear of paths,
+  buildings and public spaces. Up to six golden butterflies flutter around
+  orchards and flowers in spring and summer daylight.
+- **Time and edits.** Movement follows game speed and pause. Removing a
+  destination cancels the visit. Animals fade out if they lose their
+  habitat. Like other wanderers, they start fresh on reload.
+- **Art.** Urizen supplies the people, pitchforks, baskets, crates, rabbits,
+  crabs and recoloured butterflies. Code draws the outlines and shadows,
+  moves the sprites and folds the butterfly wings.

@@ -3,13 +3,29 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'details.dart';
+import 'landmarks.dart';
 import 'rng.dart';
+import 'seasons.dart';
 import 'terrain.dart';
 import 'town.dart';
 
+part 'street_life.dart';
+
 const _c = 12.0;
 
-enum Doing { walk, linger, sit, fish, tend, chat, inside }
+enum Doing {
+  walk,
+  linger,
+  sit,
+  fish,
+  tend,
+  chat,
+  inside,
+  meet,
+  farm,
+  trade,
+  haul,
+}
 
 /// someone who lives in the town. Positions are world pixels at the feet.
 class Person {
@@ -26,12 +42,18 @@ class Person {
   double wait = 0, alpha = 0, stride = 0, chatCooldown = 0;
   int facing = 1; // 1 right, -1 left
   bool leaving = false, gone = false;
-  String? holding; // an extra sprite in hand (a fishing rod)
+  _Stop? _stop;
+  String? get holding => switch (_stop?.activity) {
+    Doing.trade => 'market-basket',
+    Doing.haul => 'ferry-crate',
+    _ => doing == Doing.fish ? 'fishing-rod' : null,
+  };
+  bool get pitchfork => doing == Doing.tend || _stop?.activity == Doing.farm;
 }
 
-enum Critter { pet, duck, yard }
+enum Critter { pet, duck, yard, rabbit, crab, butterfly }
 
-/// an animal: pets roam paths, ducks paddle, yard animals shuffle.
+/// an animal, anchored to a habitat or free to wander.
 class Animal {
   Animal(this.kind, this.sprite, this.cell, this.x, this.y);
   final Critter kind;
@@ -40,6 +62,7 @@ class Animal {
   double x, y, tx = 0, ty = 0, wait = 0;
   int facing = 1;
   double alpha = 0;
+  double hop = 0;
   bool gone = false;
 }
 
@@ -78,6 +101,8 @@ class Residents {
   var _junctions = <int>[];
   var _greens = <int>[]; // grown trees and flowers
   var _paths = <int>[];
+  var _stops = <_Stop>[];
+  bool _snowy = false, _butterflies = false;
   Details? _details;
 
   Terrain get t => town.terrain;
@@ -148,8 +173,10 @@ class Residents {
         if (d.kind == Kind.growth && d.variant >= 8) d.y * w + d.x,
     ];
 
+    _season(day);
+    _streetLife(details);
     final next = _syncPeople(day);
-    _syncAnimals(details);
+    _syncAnimals(details, grown);
     return next;
   }
 
@@ -219,9 +246,7 @@ class Residents {
             ..x = _cx(to) + p.ox
             ..y = _cy(to) + p.oy;
         }
-        p.route = const [];
-        p.doing = Doing.linger;
-        p.wait = .5;
+        _stopWalking(p);
       }
     }
     return next;
@@ -229,6 +254,7 @@ class Residents {
 
   void _leave(Person p) {
     p.leaving = true;
+    p._stop = null;
     if (p.doing == Doing.inside) {
       p.gone = true; // already indoors
       return;
@@ -254,7 +280,7 @@ class Residents {
     }
   }
 
-  void _syncAnimals(Details details) {
+  void _syncAnimals(Details details, List<Detail> grown) {
     final w = t.width;
     // yard animals follow their yards.
     final yardAnimals = {
@@ -295,24 +321,24 @@ class Residents {
       );
     });
 
-    // ducks on fresh or shallow water near the town.
-    final water = <int>[];
+    // sample habitats around the town once for all the roaming animals.
+    final near = <int>{};
     if (town.storeys.isNotEmpty) {
-      final near = <int>{};
       for (final b in town.storeys.keys) {
         final bx = b % w, by = b ~/ w;
         for (var dy = -8; dy <= 8; dy += 2) {
           for (var dx = -8; dx <= 8; dx += 2) {
             if (!t.inside(bx + dx, by + dy)) continue;
-            final g = t.at(bx + dx, by + dy);
-            if (g == Ground.lake || g == Ground.shallows) {
-              near.add(t.index(bx + dx, by + dy));
-            }
+            near.add(t.index(bx + dx, by + dy));
           }
         }
       }
-      water.addAll(near.toList()..sort());
     }
+    _wildlife(details, grown, near);
+    final water = near.where((i) {
+      final g = t.ground[i];
+      return g == Ground.lake || g == Ground.shallows;
+    }).toList()..sort();
     _resize(Critter.duck, math.min(6, water.length ~/ 6), (_) {
       final cell = water[rng.nextInt(water.length)];
       return Animal(Critter.duck, 'habitat-duck', cell, _cx(cell), _cy(cell));
@@ -393,12 +419,20 @@ class Residents {
     p
       ..route = route
       ..step = route.length > 1 ? 1 : 0
-      ..doing = Doing.walk
-      ..holding = null;
+      ..doing = Doing.walk;
+  }
+
+  void _stopWalking(Person p) {
+    p
+      .._stop = null
+      ..route = const []
+      ..doing = Doing.linger
+      ..wait = .3;
   }
 
   // somewhere to go next, by chance; no schedules. At night, home to bed.
   void _choose(Person p) {
+    p._stop = null;
     final from = _cellAt(p.x, p.y);
     final sleep = _asleep(p);
     if (sleep > 0) {
@@ -411,6 +445,7 @@ class Residents {
         return;
       }
     }
+    if (_f >= .09 && _f < .66 && _visit(p, from)) return;
     int? to;
     Doing then = Doing.linger;
     for (var tries = 0; tries < 4 && to == null; tries++) {
@@ -472,6 +507,13 @@ class Residents {
       p.gone = true;
       return;
     }
+    final stop = p._stop;
+    if (stop != null) {
+      p.doing = stop.activity;
+      if (stop.facing != 0) p.facing = stop.facing;
+      p.wait = 6 + rng.nextDouble() * 7;
+      return;
+    }
     var plan = _plans[p] ?? Doing.linger;
     if (plan == Doing.sit && _benches[cell] != null) {
       p.x = (cell % t.width) * _c + _benches[cell]!;
@@ -479,7 +521,6 @@ class Residents {
     } else if (plan == Doing.fish && _jettyEnds[cell] != null) {
       final (dx, _) = dirs[_jettyEnds[cell]!];
       p.facing = dx == 0 ? p.facing : dx;
-      p.holding = 'fishing-rod';
     } else if (plan == Doing.sit || plan == Doing.fish) {
       plan = Doing.linger;
     }
@@ -499,11 +540,13 @@ class Residents {
   /// moves everyone on by [dt] game seconds, at game day [day].
   void update(double dt, double fade, [double? day]) {
     if (_details == null) return;
-    if (day != null) _f = day - day.floorToDouble();
+    if (day != null) _season(day);
     for (final p in people) {
       p.chatCooldown = math.max(0, p.chatCooldown - dt);
       final hidden = p.doing == Doing.inside || p.gone;
       p.alpha = (p.alpha + (hidden ? -fade : fade)).clamp(0, 1);
+      if (p._stop?.activity == Doing.farm && _snowy) _stopWalking(p);
+      if (dt == 0) continue;
       if (p.doing == Doing.walk) {
         _step(p, dt);
         continue;
@@ -511,7 +554,6 @@ class Residents {
       if (p.gone) continue;
       p.wait -= dt;
       if (p.wait > 0) continue;
-      p.holding = null;
       if (p.doing == Doing.chat && p.route.isNotEmpty) {
         p.doing = Doing.walk;
         continue;
@@ -519,10 +561,11 @@ class Residents {
       _choose(p);
     }
     people.removeWhere((p) => p.gone && p.alpha <= 0);
-    _chats();
+    if (dt > 0) _chats();
     for (final a in animals) {
-      a.alpha = (a.alpha + (a.gone ? -fade : fade)).clamp(0, 1);
-      _animal(a, dt);
+      final hidden = a.gone || (a.kind == Critter.butterfly && !_butterflies);
+      a.alpha = (a.alpha + (hidden ? -fade : fade)).clamp(0, 1);
+      if (dt > 0 && !hidden) _animal(a, dt);
     }
     animals.removeWhere((a) => a.gone && a.alpha <= 0);
   }
@@ -536,10 +579,7 @@ class Residents {
     final cell = p.route[p.step];
     if (_cost[cell].isInfinite) {
       // built over on the way: think again.
-      p
-        ..route = const []
-        ..doing = Doing.linger
-        ..wait = .3;
+      _stopWalking(p);
       return;
     }
     final last = p.step == p.route.length - 1;
@@ -589,6 +629,9 @@ class Residents {
       Critter.pet => 11.0,
       Critter.duck => 3.0,
       Critter.yard => 2.0,
+      Critter.rabbit => 19.0,
+      Critter.crab => 9.0,
+      Critter.butterfly => 4.0,
     };
     final dx = a.tx - a.x, dy = a.ty - a.y, len = math.sqrt(dx * dx + dy * dy);
     if (len > .2) {
@@ -597,12 +640,22 @@ class Residents {
         ..x += dx / len * move
         ..y += dy / len * move;
       if (dx.abs() > .2) a.facing = dx > 0 ? 1 : -1;
+      if (a.kind == Critter.rabbit) {
+        a.hop = math.min(2.0, math.min(a.hop + move * .55, (len - move) * .55));
+      }
       return;
     }
     a.wait -= dt;
     if (a.wait > 0 || a.gone) return;
     final w = t.width;
     switch (a.kind) {
+      case Critter.rabbit || Critter.crab:
+        _wander(a);
+      case Critter.butterfly:
+        a
+          ..tx = _cx(a.cell) + rng.nextDouble() * 9 - 4.5
+          ..ty = _cy(a.cell) + rng.nextDouble() * 5 - 3
+          ..wait = rng.nextDouble() * .7;
       case Critter.yard:
         a
           ..tx = _cx(a.cell) + rng.nextDouble() * 6 - 3

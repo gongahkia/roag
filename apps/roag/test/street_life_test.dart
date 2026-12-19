@@ -1,0 +1,204 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:roag/details.dart';
+import 'package:roag/growth.dart';
+import 'package:roag/landmarks.dart';
+import 'package:roag/residents.dart';
+import 'package:roag/terrain.dart';
+import 'package:roag/town.dart';
+
+void main() {
+  final t = Terrain(36);
+  late Town town;
+  late Residents residents;
+  setUp(() {
+    t.ground.fillRange(0, t.ground.length, Ground.meadow);
+    t.elevation.fillRange(0, t.elevation.length, 0);
+    town = Town(t);
+    residents = Residents(town);
+  });
+
+  Details settle() {
+    town.now = 2.3;
+    final d = Details(town);
+    residents.sync(d, Growth(d, town.now).items, town.now);
+    return d;
+  }
+
+  int cell(double x, double y) => t.index(x ~/ 12, (y - 1) ~/ 12);
+
+  test('walkers carry baskets and crates to accessible frontages', () {
+    for (var x = 10; x < 13; x++) {
+      town.raise(x, 12);
+      t.ground[t.index(x, 11)] = Ground.deep;
+    }
+    town
+      ..raise(16, 12)
+      ..raise(17, 12)
+      ..raise(18, 12)
+      ..raise(16, 13)
+      ..raise(18, 13);
+    final d = settle();
+    expect(
+      d.layout.landmarks.values,
+      containsAll([Landmark.warehouse, Landmark.market]),
+    );
+    final seen = <Doing>{}, carried = <String>{};
+    for (var k = 0; k < 1500; k++) {
+      residents.update(.1, .2);
+      final occupied = <int>{};
+      for (final p in residents.people) {
+        final i = cell(p.x, p.y);
+        if (d.obstacles.contains(i)) fail('stood inside a fitting');
+        if (p.doing == Doing.walk && p.holding != null) carried.add(p.holding!);
+        if (p.doing != Doing.trade && p.doing != Doing.haul) continue;
+        if (!occupied.add(i)) fail('two visits to the same spot');
+        if (!seen.add(p.doing)) continue;
+        if (p.doing == Doing.haul) {
+          expect(p.holding, 'ferry-crate');
+          expect(d.layout.landmarks[i - t.width], Landmark.warehouse);
+        } else {
+          expect(p.holding, 'market-basket');
+          expect(
+            d.layout.landmarks[i - t.width] == Landmark.market ||
+                [
+                  i - 1,
+                  i + 1,
+                  i - t.width,
+                ].any((j) => d.spaces[j] == Kind.stall),
+            isTrue,
+          );
+        }
+      }
+    }
+    expect(seen, containsAll([Doing.trade, Doing.haul]));
+    expect(carried, containsAll(['market-basket', 'ferry-crate']));
+    for (var x = 10; x < 13; x++) {
+      town.lower(x, 12);
+    }
+    settle();
+    expect(residents.people.where((p) => p.holding == 'ferry-crate'), isEmpty);
+  });
+
+  test('people stop on opposite sides of the fountain and face it', () {
+    for (var j = 0; j < 3; j++) {
+      town
+        ..raise(10 + j, 9)
+        ..raise(9, 10 + j)
+        ..raise(13, 10 + j);
+    }
+    final d = settle();
+    final fountain = t.index(11, 11);
+    expect(d.obstacles, contains(fountain));
+    final sides = <int>{};
+    for (var k = 0; k < 1200; k++) {
+      residents.update(.1, .2);
+      for (final p in residents.people.where((p) => p.doing == Doing.meet)) {
+        final dx = fountain - cell(p.x, p.y);
+        if (dx.abs() == 1 && p.facing == dx) sides.add(dx);
+      }
+    }
+    expect(sides, containsAll([-1, 1]));
+  });
+
+  test('field visits stop when the crops are covered or removed', () {
+    town
+      ..raise(14, 12)
+      ..raise(14, 12);
+    final d = settle();
+    final p = residents.people.single;
+    void reachField() {
+      for (var k = 0; k < 1500 && p.doing != Doing.farm; k++) {
+        residents.update(.1, .2, 2.3);
+      }
+      expect(p.doing, Doing.farm);
+      expect(p.pitchfork, isTrue);
+      expect(d.spaces[cell(p.x, p.y)], Kind.field);
+    }
+
+    reachField();
+    residents.update(.1, .2, 16.3);
+    expect(p.pitchfork, isFalse);
+    reachField();
+    town.lower(14, 12);
+    expect(settle().spaces.values, isNot(contains(Kind.field)));
+    expect(p.pitchfork, isFalse);
+    expect(p.route, isEmpty);
+  });
+
+  test(
+    'rabbits hop on land and crabs keep to clear beach even after edits',
+    () {
+      for (var x = 0; x < t.width; x++) {
+        t.ground[t.index(x, 10)] = Ground.beach;
+      }
+      town
+        ..raise(10, 12)
+        ..raise(16, 12)
+        ..raise(17, 12);
+      final d = settle();
+      final wild = residents.animals
+          .where((a) => a.kind == Critter.rabbit || a.kind == Critter.crab)
+          .toList();
+      expect(
+        wild.map((a) => a.kind),
+        containsAll([Critter.rabbit, Critter.crab]),
+      );
+      expect(wild.where((a) => a.kind == Critter.crab).length, greaterThan(1));
+      var hopping = false;
+      final moved = <Critter>{};
+      for (var k = 0; k < 300; k++) {
+        residents.update(.05, .1);
+        final targets = <int>{};
+        for (final a in wild) {
+          if (!targets.add(cell(a.tx, a.ty))) fail('shared destination');
+          final i = cell(a.x, a.y);
+          if (i != a.cell) moved.add(a.kind);
+          if (a.kind == Critter.rabbit && a.hop > 0) hopping = true;
+          if (town.storeys.containsKey(i) || d.clears(i)) fail('in town');
+          if ((a.kind == Critter.crab) != (t.ground[i] == Ground.beach)) {
+            fail('wrong habitat');
+          }
+        }
+      }
+      expect(moved, containsAll([Critter.rabbit, Critter.crab]));
+      expect(hopping, isTrue);
+      final target = wild.first;
+      final i = cell(target.tx, target.ty);
+      town.raise(i % t.width, i ~/ t.width);
+      settle();
+      expect(target.gone, isTrue);
+      residents.update(0, 1);
+      expect(residents.animals, isNot(contains(target)));
+    },
+  );
+
+  test('pause holds outings and hops, butterflies follow light and season', () {
+    town
+      ..raise(14, 12)
+      ..raise(14, 12);
+    settle();
+    for (var i = 0; i < 25; i++) {
+      residents.update(.1, 1, 2.3);
+    }
+    final butterfly = residents.animals.firstWhere(
+      (a) => a.kind == Critter.butterfly,
+    );
+    expect(butterfly.alpha, 1);
+    final p = residents.people.single;
+    List<Record> snapshot() => [
+      (p.x, p.y, p.wait, p.doing, p.holding),
+      for (final a in residents.animals) (a.x, a.y, a.tx, a.ty, a.hop, a.wait),
+    ];
+    final before = snapshot();
+    for (var i = 0; i < 10; i++) {
+      residents.update(0, 1, 2.3);
+    }
+    expect(snapshot(), before);
+    for (final day in [2.9, 12.3, 16.3]) {
+      residents.update(.05, 1, day);
+      expect(butterfly.alpha, 0);
+    }
+    residents.update(.05, 1, 6.3);
+    expect(butterfly.alpha, 1);
+  });
+}

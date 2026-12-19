@@ -780,8 +780,12 @@ class RoagGame extends Game {
     int facing,
     ui.Paint paint, [
     double outline = 0,
+    double size = 12,
+    double? width,
   ]) {
-    final dst = ui.Rect.fromLTWH(x - 6, y - 12, 12, 12), src = atlas[name];
+    final w = width ?? size;
+    final dst = ui.Rect.fromLTWH(x - w / 2, y - size, w, size),
+        src = atlas[name];
     if (facing < 0) {
       canvas.save();
       canvas.translate(x * 2, 0);
@@ -814,7 +818,8 @@ class RoagGame extends Game {
   void _drawPerson(ui.Canvas canvas, Person p) {
     final x = p.x.roundToDouble(), y = p.y.roundToDouble();
     final bob = p.doing == Doing.walk && (p.stride / 3).floor().isOdd ? -1 : 0;
-    final sit = p.doing == Doing.sit ? 1 : 0;
+    final bend =
+        p.doing == Doing.sit || (p.doing == Doing.farm && p.wait % 2 < .55);
     _shadow.color = ui.Color.fromRGBO(0, 0, 0, .25 * p.alpha);
     canvas.drawOval(ui.Rect.fromLTWH(x - 3.5, y - 1.5, 7, 2.5), _shadow);
     final paint = ui.Paint()
@@ -823,24 +828,34 @@ class RoagGame extends Game {
         p.tint.withValues(alpha: p.alpha),
         ui.BlendMode.modulate,
       );
-    final sprite =
-        p.doing ==
-            Doing
-                .tend // a pitchfork for the garden
-        ? p.sprite.replaceRange(p.sprite.length - 3, null, '110')
-        : p.sprite;
-    _drawSprite(canvas, sprite, x, y + bob + sit, p.facing, paint, p.alpha);
     final held = p.holding;
+    final sprite = p.pitchfork
+        ? p.sprite.replaceRange(p.sprite.length - 3, null, '110')
+        : held != null && p.item
+        ? p.sprite.replaceRange(p.sprite.length - 3, null, '104')
+        : p.sprite;
+    _drawSprite(
+      canvas,
+      sprite,
+      x,
+      y + bob + (bend ? 1 : 0),
+      p.facing,
+      paint,
+      p.alpha,
+    );
     if (held != null) {
+      final rod = held == 'fishing-rod';
       _drawSprite(
         canvas,
         held,
-        x + p.facing * 6,
-        y - 2,
+        x + p.facing * (rod ? 6 : 4),
+        y + bob - 2,
         p.facing,
         ui.Paint()
           ..filterQuality = ui.FilterQuality.none
           ..color = ui.Color.fromRGBO(0, 0, 0, p.alpha),
+        rod ? 0 : p.alpha,
+        rod ? 12 : 8,
       );
     }
   }
@@ -848,21 +863,36 @@ class RoagGame extends Game {
   void _drawAnimal(ui.Canvas canvas, Animal a) {
     final x = a.x.roundToDouble();
     var y = a.y.roundToDouble();
+    final butterfly = a.kind == Critter.butterfly;
     if (a.kind == Critter.duck) y += math.sin(clock * 2 + x) > .6 ? -1 : 0;
-    if (a.kind != Critter.duck) {
+    if (a.kind != Critter.duck && !butterfly) {
       _shadow.color = ui.Color.fromRGBO(0, 0, 0, .2 * a.alpha);
       canvas.drawOval(ui.Rect.fromLTWH(x - 3, y - 1.5, 6, 2), _shadow);
     }
+    final phase = day * secondsPerDay + a.cell;
+    if (butterfly) y -= 5 + (math.sin(phase * 3) * 2).round();
     _drawSprite(
       canvas,
       a.sprite,
       x,
-      y,
-      a.facing,
+      y - a.hop.round(),
+      a.kind == Critter.rabbit ? -a.facing : a.facing,
       ui.Paint()
         ..filterQuality = ui.FilterQuality.none
+        ..colorFilter = butterfly
+            ? const ui.ColorFilter.mode(
+                ui.Color(0xffffd27b),
+                ui.BlendMode.srcIn,
+              )
+            : null
         ..color = ui.Color.fromRGBO(0, 0, 0, a.alpha),
       a.alpha,
+      butterfly
+          ? 6
+          : a.kind == Critter.crab
+          ? 8
+          : 12,
+      butterfly && math.sin(phase * 15) < 0 ? 2 : null,
     );
   }
 

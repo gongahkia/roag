@@ -1,0 +1,177 @@
+part of 'residents.dart';
+
+typedef _Stop = ({int cell, Doing activity, int facing});
+
+extension on Residents {
+  void _season(double day) {
+    _f = day - day.floorToDouble();
+    final season = Seasons(day);
+    _snowy = season.snow >= .5;
+    _butterflies = _f >= .09 && _f < .66 && season.index < 2 && !_snowy;
+  }
+
+  void _streetLife(Details details) {
+    final stops = <int, _Stop>{};
+    final planted = {
+      for (final d in details.items)
+        if (d.kind == Kind.planting) t.index(d.x, d.y),
+    };
+    void add(int x, int y, Doing activity, [int facing = 0]) {
+      if (!t.inside(x, y)) return;
+      final i = t.index(x, y);
+      if (_cost[i].isInfinite || t.ground[i].water || planted.contains(i)) {
+        return;
+      }
+      stops[i] = (cell: i, activity: activity, facing: facing);
+    }
+
+    for (final d in details.items) {
+      final x = d.x, y = d.y;
+      switch (d.kind) {
+        case Kind.field:
+          add(x, y, Doing.farm);
+        case Kind.stall || Kind.seating || Kind.fountain:
+          // face the table, stall or fountain from either side of it.
+          final activity = d.kind == Kind.stall ? Doing.trade : Doing.meet;
+          add(x - 1, y, activity, 1);
+          add(x + 1, y, activity, -1);
+          if (d.kind == Kind.stall) add(x, y + 1, activity);
+        case Kind.park:
+          if (d.mask == 0) add(x, y, Doing.meet);
+        case Kind.promenade:
+          add(x, y, Doing.meet, dirs[d.variant].$1);
+        default:
+          break;
+      }
+    }
+    for (final i in details.layout.doors) {
+      final activity = switch (details.layout.landmarks[i]) {
+        Landmark.market || Landmark.shop => Doing.trade,
+        Landmark.warehouse => Doing.haul,
+        _ => null,
+      };
+      if (activity != null) add(i % t.width, i ~/ t.width + 1, activity);
+    }
+    _stops = stops.values.toList();
+    for (final p in people) {
+      final stop = p._stop;
+      if (stop != null && stops[stop.cell] != stop) _stopWalking(p);
+    }
+  }
+
+  // prefer a nearby outing, with room for one visitor per spot.
+  bool _visit(Person p, int from) {
+    if (_stops.isEmpty || rng.nextDouble() >= .42) return false;
+    _Stop? best;
+    var distance = 25;
+    final w = t.width;
+    for (var k = 0; k < 5; k++) {
+      final stop = _stops[rng.nextInt(_stops.length)];
+      if (_snowy && stop.activity == Doing.farm) continue;
+      final i = stop.cell;
+      final d = (i % w - from % w).abs() + (i ~/ w - from ~/ w).abs();
+      if (d >= distance || people.any((q) => q._stop?.cell == i)) continue;
+      best = stop;
+      distance = d;
+    }
+    if (best == null) return false;
+    final route = _route(from, best.cell);
+    if (route == null) return false;
+    _walk(p, route);
+    p._stop = best;
+    return true;
+  }
+
+  bool _habitat(Critter kind, int i) {
+    if (i < 0 || town.storeys.containsKey(i) || _details!.clears(i)) {
+      return false;
+    }
+    final g = t.ground[i];
+    return kind == Critter.crab
+        ? g == Ground.beach
+        : g == Ground.meadow || g == Ground.forest;
+  }
+
+  void _wildlife(Details details, List<Detail> grown, Set<int> near) {
+    final flowers = <int>{
+      for (final d in grown)
+        if (d.kind == Kind.growth && d.variant <= 1) t.index(d.x, d.y),
+      for (final d in details.items)
+        if (d.kind == Kind.orchard ||
+            (d.kind == Kind.planting && d.sprite == 'season-flowers'))
+          t.index(d.x, d.y),
+    };
+    for (final a in animals) {
+      if (a.kind == Critter.butterfly) {
+        if (!flowers.contains(a.cell)) a.gone = true;
+      } else if (a.kind == Critter.rabbit || a.kind == Critter.crab) {
+        if (!near.contains(a.cell) ||
+            !_habitat(a.kind, a.cell) ||
+            !_habitat(a.kind, _cellAt(a.x, a.y)) ||
+            !_habitat(a.kind, _cellAt(a.tx, a.ty))) {
+          a.gone = true;
+        }
+      }
+    }
+
+    void populate(
+      Critter kind,
+      String sprite,
+      List<int> sites,
+      int density,
+      int limit,
+    ) {
+      final count = math.min(limit, (sites.length / density).ceil());
+      final present = animals.where((a) => !a.gone && a.kind == kind);
+      final occupied = <int>{};
+      for (final a in present) {
+        occupied.addAll([a.cell, _cellAt(a.x, a.y), _cellAt(a.tx, a.ty)]);
+      }
+      sites.removeWhere(occupied.contains);
+      _resize(kind, math.min(count, present.length + sites.length), (_) {
+        final i = sites.removeAt(rng.nextInt(sites.length));
+        return Animal(kind, sprite, i, _cx(i), _cy(i));
+      });
+    }
+
+    for (final kind in [Critter.rabbit, Critter.crab]) {
+      final sites = near.where((i) => _habitat(kind, i)).toList();
+      if (kind == Critter.rabbit) {
+        populate(kind, 'wild-rabbit', sites, 70, 5);
+      } else {
+        populate(kind, 'shore-crab', sites, 12, 4);
+      }
+    }
+    populate(Critter.butterfly, 'wild-butterfly', flowers.toList(), 4, 6);
+  }
+
+  // take one cardinal step at a time, staying close to the original patch.
+  void _wander(Animal a) {
+    final w = t.width, i = _cellAt(a.x, a.y);
+    final start = rng.nextInt(4);
+    for (var k = 0; k < 4; k++) {
+      final (dx, dy) = dirs[(start + k) % 4 * 2];
+      final x = i % w + dx, y = i ~/ w + dy;
+      if (!t.inside(x, y) ||
+          (x - a.cell % w).abs() > 3 ||
+          (y - a.cell ~/ w).abs() > 3) {
+        continue;
+      }
+      final j = t.index(x, y);
+      if (!_habitat(a.kind, j)) continue;
+      // leave space for a neighbour already there or on its way.
+      if (animals.any(
+        (b) =>
+            b.kind == a.kind &&
+            !b.gone &&
+            (_cellAt(b.x, b.y) == j || _cellAt(b.tx, b.ty) == j),
+      )) {
+        continue;
+      }
+      a.tx = _cx(j);
+      a.ty = _cy(j);
+      break;
+    }
+    a.wait = 1 + rng.nextDouble() * 4;
+  }
+}
