@@ -72,7 +72,7 @@ Update it as work lands.
   - Buildable on meadow, forest (trees are cleared), beach and shallows (as stilts
     or a pier).
   - Not buildable on deep water or rock.
-- Each world is identified by its seed. You can enter a seed or roll a new one.
+- The town name determines its seed. You can also open a numeric seed.
 
 ## Growth rules (first pass)
 
@@ -126,7 +126,7 @@ Update it as work lands.
   [itch.io font](https://ggbot.itch.io/pixeloid-font) and the release
   includes its SIL Open Font License 1.1 in `assets/fonts/LICENSE-Pixeloid.txt`
   within the Flutter asset bundle.
-- Nearly invisible: a small corner menu with new world (seed), screenshot (PNG),
+- Nearly invisible: a small corner menu with new and recent towns, screenshot (PNG),
   volume controls, and time speed (pause, ×½, ×1, ×2, ×4).
 - Camera: WASD, arrows, middle drag, Space-drag or two fingers to pan.
   Zoom with the mouse wheel or pinch.
@@ -156,20 +156,9 @@ Update it as work lands.
 | 9b | Waterfront life and navigable boat routes | **Done** |
 | 9c | Street life, visual occupations and wildlife | **Done** |
 | 9d | Occasional atmospheric moments | **Done** |
-| After 9 | Named towns and more varied landscapes | To discuss |
-
-### After Milestone 9 · Town creation and terrain
-
-- **Town names.** On first play and whenever the player creates a new town,
-  ask for its name before generating the map. Derive a stable seed from the
-  name so another player can type the same name and discover the same land.
-  Resuming a town skips naming. Keep existing numeric seeds and saves working.
-- **Landscapes.** Explore tundra and more fantastical settings alongside the
-  current temperate worlds. Review the Urizen sheet for ground textures,
-  plants and other features before choosing which settings to build.
-- **For discussion.** Saves are keyed by seed. Decide how to handle a name
-  that leads to an existing save, and whether the name determines the
-  landscape or the player chooses it.
+| 10a | Name a town and generate its landscape | **Done** |
+| 10b | Tundra and desert | Planned |
+| 10c | Mushroom forest and crystal highlands | Planned |
 
 ## Milestone 0 · Setup (done)
 
@@ -770,3 +759,24 @@ table accents and bridge decks beneath the sprites.
   balloons, birds, frost, lanterns and stars are 0.381, 7.28, 12.289, 15.38,
   8.795 and 6.923 respectively. The unsaved `?time=` preview starts empty,
   so use a town with a fountain for balloons and lanterns.
+
+## Milestone 10a · Named towns
+
+- **Creation.** First play and **New town** open a village at dusk. Type up
+  to 24 characters or try **Random name**, then press Enter or **Create Town**.
+  An unfinished name creates no save. Returning players resume the last town.
+- **Landscape.** The name alone determines the seed. Trim and collapse
+  whitespace, then hash the lowercase UTF-16 units with the same 32-bit
+  arithmetic as the terrain. Set the high bit to stay clear of the old random
+  seed range. Keep the player's capitalisation for display.
+- **Saves.** Check the seed directly in browser storage, even outside the
+  eight recent towns. Offer **Reopen Town** or **Choose another name** for
+  an occupied seed, including a collision with another name or numeric
+  world. Existing saves and numeric links keep their original seeds.
+- **Art.** The trees, houses, council house and skiff are tinted Urizen
+  sprites. Code draws the sun, clouds, hills, shoreline, water, reflections
+  and form controls. The screen shares Pixeloid Sans and the loader palette.
+- **Next landscapes.** 10a uses the temperate generator. Add tundra and
+  desert in 10b, then mushroom forest and crystal highlands in 10c. Give
+  each distinct landforms, plants, weather and building materials. Keep
+  the same building controls and preserve the land under saved towns.

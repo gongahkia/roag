@@ -12,9 +12,11 @@ class WorldSave {
     this.paused,
     this.blocks,
     this.paths,
-    this.fading,
-  );
+    this.fading, {
+    this.name,
+  });
 
+  final String? name;
   final double day;
   final int speed;
   final bool paused;
@@ -23,6 +25,7 @@ class WorldSave {
   final Map<int, FadingPath> fading;
 
   String encode() => jsonEncode({
+    if (name != null) 'name': name,
     'day': day,
     'speed': speed,
     'paused': paused,
@@ -92,6 +95,7 @@ class WorldSave {
       blocks,
       paths,
       fading,
+      name: data['name'] as String?,
     );
   }
 

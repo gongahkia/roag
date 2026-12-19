@@ -16,11 +16,17 @@ void main() {
     restored.restore(town);
     expect(town.storeys, {cell: 4});
     expect(town.age(cell), 4.5);
+    expect(restored.name, isNull);
     expect(restored.speed, 3);
     expect(restored.paused, isTrue);
     expect(restored.paths, {42: 3.1});
     expect(restored.fading[43]!.$1.mask, 85);
     expect(restored.encode(), world.encode());
+  });
+  test('a named town preserves the original spelling', () {
+    final world = WorldSave(1, 0, false, {}, {}, {}, name: 'Willow Brook');
+    final restored = WorldSave.decode(world.encode(), Town(terrain), 4);
+    expect(restored.name, 'Willow Brook');
   });
   test('old and new tower heights round trip in the same format', () {
     for (final height in [6, 7, 8]) {

@@ -11,6 +11,7 @@ import 'browser.dart';
 import 'controls.dart';
 import 'game.dart';
 import 'menu.dart';
+import 'new_town.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -42,12 +43,17 @@ class _RoagAppState extends State<RoagApp> {
   late final RoagGame game;
   Timer? _debounce, _periodic;
   late final AppLifecycleListener _life;
-  bool _ready = false, _menu = false;
+  bool _ready = false, _menu = false, _naming = false;
 
   @override
   void initState() {
     super.initState();
-    game = saves.load(
+    _start();
+    _life = AppLifecycleListener(onHide: _save, onInactive: _stop);
+  }
+
+  void _start([String? name]) {
+    final next = saves.load(
       () {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (!mounted) return;
@@ -64,11 +70,19 @@ class _RoagAppState extends State<RoagApp> {
         if (saves.hint) setState(() => saves.hint = false);
         _changed();
       },
+      newName: name,
     );
-    _life = AppLifecycleListener(onHide: _save, onInactive: _stop);
+    _naming = next == null;
+    if (next == null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => revealWorld());
+      return;
+    }
+    game = next;
+    if (name != null) game.sound.start();
   }
 
   void _stop() {
+    if (_naming) return;
     _held.clear();
     game.keyPan.setZero();
     controls.reset();
@@ -142,6 +156,7 @@ class _RoagAppState extends State<RoagApp> {
   }
 
   KeyEventResult _key(FocusNode node, KeyEvent event) {
+    if (!_ready) return KeyEventResult.ignored;
     if (_menu) {
       if (event.logicalKey != LogicalKeyboardKey.escape) {
         return KeyEventResult.ignored;
@@ -228,7 +243,18 @@ class _RoagAppState extends State<RoagApp> {
   }
 
   @override
-  Widget build(BuildContext context) => Directionality(
+  Widget build(BuildContext context) => _naming
+      ? NewTown(
+          savedName: saves.savedName,
+          create: (name) => setState(() => _start(name)),
+          reopen: saves.open,
+          back: saves.recent.isEmpty
+              ? null
+              : () => saves.open(saves.recent.first),
+        )
+      : _play();
+
+  Widget _play() => Directionality(
     textDirection: TextDirection.ltr,
     child: Focus(
       focusNode: _focus,
@@ -266,6 +292,17 @@ class _RoagAppState extends State<RoagApp> {
             },
             child: GameWidget(game: game, autofocus: false),
           ),
+          if (!_ready)
+            ColoredBox(
+              color: pine,
+              child: Center(
+                child: Text(
+                  'Growing ${game.townName ?? 'a landscape'}...',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: cream),
+                ),
+              ),
+            ),
           if (_ready) ...[
             if (!_menu && _touch)
               Positioned(
@@ -300,6 +337,7 @@ class _RoagAppState extends State<RoagApp> {
                     child: TownMenu(
                       game: game,
                       recent: saves.recent,
+                      names: saves.names,
                       changed: _changed,
                       close: _toggle,
                       screenshot: () {

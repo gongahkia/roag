@@ -35,6 +35,7 @@ class TownMenu extends StatefulWidget {
     super.key,
     required this.game,
     required this.recent,
+    this.names = const {},
     required this.open,
     required this.changed,
     required this.close,
@@ -42,6 +43,7 @@ class TownMenu extends StatefulWidget {
   });
   final RoagGame game;
   final List<int> recent;
+  final Map<int, String> names;
   final void Function(int?) open;
   final VoidCallback changed, close, screenshot;
   @override
@@ -100,7 +102,7 @@ class _TownMenuState extends State<TownMenu> {
               children: [
                 Expanded(
                   child: Text(
-                    'World ${game.seed}',
+                    game.townName ?? 'World ${game.seed}',
                     style: const TextStyle(color: leaf),
                   ),
                 ),
@@ -108,7 +110,8 @@ class _TownMenuState extends State<TownMenu> {
               ],
             ),
             if (worlds) ...[
-              button('New random world', () => widget.open(null)),
+              button('New town', () => widget.open(null)),
+              if (game.townName != null) Text('Seed ${game.seed}'),
               Row(
                 children: [
                   Expanded(
@@ -130,10 +133,10 @@ class _TownMenuState extends State<TownMenu> {
                 ],
               ),
               const SizedBox(height: 14),
-              const Text('Recent worlds', style: TextStyle(color: leaf)),
+              const Text('Recent towns', style: TextStyle(color: leaf)),
               for (final id in widget.recent)
                 button(
-                  id == game.seed ? '$id · here' : '$id',
+                  '${widget.names[id] ?? id}${id == game.seed ? ' · here' : ''}',
                   () => id == game.seed ? widget.close() : widget.open(id),
                 ),
               button(
@@ -167,7 +170,7 @@ class _TownMenuState extends State<TownMenu> {
               button('Back', () => setState(() => help = false)),
             ] else ...[
               button(
-                'New world / recent worlds',
+                'New town / recent towns',
                 () => setState(() => worlds = true),
               ),
               button('Save PNG · 2×', widget.screenshot),

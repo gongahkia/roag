@@ -30,7 +30,8 @@ void main() {
               alignment: Alignment.topRight,
               child: TownMenu(
                 game: game,
-                recent: const [1073741823, 1],
+                recent: const [1073741823, 1, 3384811745],
+                names: const {3384811745: 'Willow Brook'},
                 open: (seed) => selected = seed,
                 changed: () => changes++,
                 close: () {},
@@ -49,7 +50,7 @@ void main() {
     }
 
     expect(
-      tester.getSize(find.text('New world / recent worlds')).height,
+      tester.getSize(find.text('New town / recent towns')).height,
       lessThanOrEqualTo(24),
     );
     expect(
@@ -69,7 +70,11 @@ void main() {
     await tap('Controls');
     expect(find.textContaining('WASD'), findsOneWidget);
     await tap('Back');
-    await tap('New world / recent worlds');
+    await tap('New town / recent towns');
+    await tap('Willow Brook');
+    expect(selected, 3384811745);
+    await tap('New town');
+    expect(selected, isNull);
     await tap('1');
     expect(selected, 1);
     await tester.enterText(find.byType(TextField), '123');

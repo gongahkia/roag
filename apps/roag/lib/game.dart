@@ -31,6 +31,7 @@ import 'weather.dart';
 class RoagGame extends Game {
   RoagGame({
     required this.seed,
+    this.townName,
     this.secondsPerDay = 150,
     double startDay = .15,
     this.fixedWeather,
@@ -56,6 +57,7 @@ class RoagGame extends Game {
   final Weather? fixedWeather; // dev aid: ?weather=NAME
 
   final int seed;
+  String? townName;
   final String? saved;
   final void Function()? onReady, onEdit;
   bool saveDamaged = false;
@@ -72,6 +74,7 @@ class RoagGame extends Game {
       },
       _pathSince,
       _ghosts,
+      name: townName,
     ).encode();
   }
 
@@ -148,6 +151,7 @@ class RoagGame extends Game {
       try {
         final world = WorldSave.decode(saved!, town, speeds.length);
         world.restore(town);
+        townName = world.name;
         day = world.day;
         speedIndex = world.speed;
         timePaused = world.paused;
