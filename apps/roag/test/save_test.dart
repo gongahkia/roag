@@ -22,11 +22,27 @@ void main() {
     expect(restored.fading[43]!.$1.mask, 85);
     expect(restored.encode(), world.encode());
   });
+  test('old and new tower heights round trip in the same format', () {
+    for (final height in [6, 7, 8]) {
+      final town = Town(terrain);
+      final raw = WorldSave(
+        3,
+        1,
+        false,
+        {cell: (height, 1.0)},
+        {},
+        {},
+      ).encode();
+      WorldSave.decode(raw, town, 4).restore(town);
+      expect(town.storeys, {cell: height});
+      expect(town.age(cell), 2);
+    }
+  });
   test('invalid saves cannot partially restore a town', () {
     final town = Town(terrain);
     for (final bad in [
       {-1: (1, 0.0)},
-      {cell: (7, 0.0)},
+      {cell: (9, 0.0)},
       {cell: (1, 4.0)},
     ]) {
       final raw = WorldSave(3, 1, false, bad, {}, {}).encode();

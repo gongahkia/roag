@@ -141,7 +141,9 @@ Update it as work lands.
 | 7a | Loading screen, local saves, corner menu and controls help | **Done** |
 | 7b | Crisp 2× PNGs, touch controls and Space-drag panning | **Done** |
 | 7c | Performance, visual polish and sound refinements | **Done** |
-| 8 | More emergent architecture | Discuss before building |
+| 8a | Eight storeys, house shapes and neighbourhoods | **Done** |
+| 8b | Special buildings and landmarks | Next, after playtest |
+| 8c | Architectural animation and seasonal details | Planned |
 
 ## Milestone 0 · Setup (done)
 
@@ -554,8 +556,37 @@ alone. Frame rates sample animation callbacks for five seconds after warmup.
   45.7 fps for 7b and 59.2 fps for 7c. The 7c terrain paint took 366 ms.
   These short samples describe this workload only.
 
-### Next discussion
+## Milestone 8a · Houses and neighbourhoods
 
-Milestone 8 covers architectural variety. Inspect the sprite sheet and agree
-on the new emergent buildings first. Keep adding and removing blocks as the
-only building actions.
+Owner decisions (19 December 2026). Keep adding and removing blocks as the
+only building actions. Use predictable shapes and surroundings, with seeded
+cosmetic variation. Give neighbourhoods their own character. Raise the limit
+to eight storeys. Architecture is derived on load and after edits, so older
+towns keep their blocks, ages and paths in the same save format.
+
+- **Houses.** Line up two equal stacks on the same level for a shared roof.
+  Three or more across form a terrace with alternating gables and dormers.
+  Two-storey pairs across and two-storey terraces get balconies. An isolated
+  2×2 square of equal height shares a single hipped roof. Land and stilts
+  have different base levels and keep separate roofs.
+- **Gardens.** Step down from a taller stack to a single or paired roof on
+  its left, right or front for a planted deck. Leave an open land cell with
+  at least three built neighbours for a courtyard. An arch frames its open
+  southern end or sits on the front wall. Doorsteps keep their paths.
+- **Neighbourhoods.** Look within two cells of the north-west roof tile.
+  Beaches and sea give weathered timber up to three storeys and favour
+  teal and slate. Elsewhere, six or more built cells in that square give
+  brick even at low heights, with more slate and plum. Rural homes favour
+  warm terracotta and ochre. Tall stacks still turn to stone.
+- **Art.** Urizen supplies the walls, windows, doors, plants and a recoloured
+  arch (row 3, column 28). Code draws roof profiles, dormers, planted decks,
+  rails, shutters and flower boxes. Snow spans the shared roof.
+
+### Agreed follow-up
+
+- **8b.** Add shops, market halls, farmhouses, windmills, lighthouses,
+  boathouses, harbour warehouses, clock towers and expanded bell towers.
+  Aim to include castles, churches, aqueducts and watchtowers where they fit
+  the view and building rules. Keep the buildings purely visual.
+- **8c.** Turning sails, lighthouse beams, swaying flags and signs, glowing
+  shopfronts, clocks following game time, seasonal snow and balcony growth.

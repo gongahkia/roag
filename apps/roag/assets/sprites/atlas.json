@@ -900,24 +900,28 @@
    1,
    99
   ],
-  "yard-chicken": [
+  "yard-arch": [
    15,
    99
   ],
-  "yard-dog": [
+  "yard-chicken": [
    29,
    99
   ],
-  "yard-fence": [
+  "yard-dog": [
    43,
    99
   ],
-  "yard-goat": [
+  "yard-fence": [
    57,
    99
   ],
-  "yard-horse": [
+  "yard-goat": [
    71,
+   99
+  ],
+  "yard-horse": [
+   85,
    99
   ]
  },

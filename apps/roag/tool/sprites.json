@@ -1,6 +1,10 @@
 {
  "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
  "tiles": {
+  "yard-arch": [
+   3,
+   28
+  ],
   "wild-hawk": [
    14,
    6

@@ -6,7 +6,7 @@ class Town {
   Town(this.terrain);
 
   final Terrain terrain;
-  static const maxStoreys = 6;
+  static const maxStoreys = 8;
   static const stiltLift = 5.0; // buildings in shallows stand on posts
   final storeys = <int, int>{}; // cell index -> 1..maxStoreys, insertion order
   final builtAt = <int, double>{}; // cell index -> game day it was first built

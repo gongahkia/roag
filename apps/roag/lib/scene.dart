@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 import 'dart:ui';
 
+import 'architecture.dart';
 import 'daylight.dart';
 import 'detail_art.dart';
 import 'details.dart';
@@ -75,6 +76,14 @@ Color _shade(Color c, double k) => Color.from(
 class TownLayout {
   TownLayout(this.town) {
     final t = town.terrain;
+    for (final e in town.storeys.entries) {
+      houses[e.key] = House.at(
+        town,
+        e.key % t.width,
+        e.key ~/ t.width,
+        e.value,
+      );
+    }
     // connected structures (4-neighbour, any height); anchor = first placed.
     for (final start in town.storeys.keys) {
       if (anchor.containsKey(start)) continue;
@@ -119,6 +128,7 @@ class TownLayout {
   }
 
   final Town town;
+  final houses = <int, House>{};
   final anchor = <int, int>{};
   final doors = <int>{};
 }
@@ -484,30 +494,31 @@ void _drawBuilding(
   final lift = town.lift(x, y);
   final left = x * _c, base = (y + 1) * _c - lift; // bottom of the front wall
   final sprite = Paint()..filterQuality = FilterQuality.none;
-  bool same(int nx, int ny) =>
-      town.heightAt(nx, ny) == h && town.lift(nx, ny) == lift;
-
-  // equal-height runs split into houses: roofs at most two cells deep, and
-  // seams along a row wherever the hash says one house ends.
-  var ys = y;
-  while (same(x, ys - 1)) {
-    ys--;
+  // the last block still shrinks away after it has left the layout.
+  final house = layout.houses[i] ?? House.at(town, x, y, h);
+  final westSeam = house.column == 0;
+  final eastSeam = !house.wide || house.column == 1;
+  final m = switch (house.area) {
+    Neighbourhood.coast when h <= 3 => plank,
+    Neighbourhood.centre when h <= 2 => brick,
+    _ => materialFor(h),
+  };
+  if (m == plank && house.area == Neighbourhood.coast) {
+    sprite.colorFilter = const ColorFilter.mode(
+      Color(0x49799b9a),
+      BlendMode.srcATop,
+    );
+  } else if (m == brick) {
+    sprite.colorFilter = const ColorFilter.mode(
+      Color(0x6657463b),
+      BlendMode.srcATop,
+    );
   }
-  final segStart = ys + (y - ys) ~/ 2 * 2;
-  final segEnd = same(x, segStart + 1) ? segStart + 1 : segStart;
-  bool seam(int ax) => hash(seed, t.index(ax, segStart), 5) % 3 == 0;
-  var hx = x;
-  while (same(hx - 1, y) && !seam(hx - 1)) {
-    hx--;
-  }
-  final house = t.index(hx, segStart);
-  final westSeam = !same(x - 1, y) || seam(x - 1);
-  final eastSeam = !same(x + 1, y) || seam(x);
-
-  final m = materialFor(h);
-  final wall = m.walls[hash(seed, house, 1) % m.walls.length];
-  final window = m.windows[hash(seed, house, 3) % m.windows.length];
-  final door = m.doors[hash(seed, house, 2) % m.doors.length];
+  final id = house.origin;
+  final wall = m.walls[hash(seed, id, 1) % m.walls.length];
+  final window = m.windows[hash(seed, id, 3) % m.windows.length];
+  final door = m.doors[hash(seed, id, 2) % m.doors.length];
+  final roof = roofColors[house.colour];
 
   if (lift > 0) {
     // posts down into the water, and a deck edge.
@@ -521,19 +532,42 @@ void _drawBuilding(
   final hW = town.heightAt(x - 1, y), hE = town.heightAt(x + 1, y);
   for (var k = 0; k < h; k++) {
     final dst = Rect.fromLTWH(left, base - (k + 1) * _c, _c, _c);
+    final balcony = k == 1 && h == 2 && (house.wide || house.terraced);
     final String piece;
     if (k == 0 && layout.doors.contains(i)) {
       piece = door;
-      windows.add(Window(dst, door, y, i * 8 + 7));
-    } else if (hash01(seed, i, k + 10) < (k == 0 ? .35 : .6)) {
+      windows.add(Window(dst, door, y, i * Town.maxStoreys));
+    } else if (balcony ||
+        k == 0 && (house.wide || house.terraced) ||
+        hash01(seed, i, k + 10) < (k == 0 ? .35 : .6)) {
       piece = window;
-      windows.add(Window(dst, window, y, i * 8 + k));
+      windows.add(Window(dst, window, y, i * Town.maxStoreys + k));
     } else {
       piece = wall;
     }
     fill.color = piece == wall ? m.gap : m.glass;
     canvas.drawRect(dst, fill);
     canvas.drawImageRect(atlas.image, atlas[piece], dst, sprite);
+    if (piece == window) {
+      if (balcony) {
+        _rail(canvas, fill, left, dst.bottom);
+      } else if (k == 0 || hash(seed, i, k, 50) % 4 == 0) {
+        fill.color = _shade(roof, .72);
+        for (final dx in [1, 9]) {
+          canvas.drawRect(Rect.fromLTWH(left + dx, dst.top + 3, 2, 6), fill);
+        }
+        if (snow < .5 && hash(seed, i, k, 51).isEven) {
+          fill.color = const Color(0xff613929);
+          canvas.drawRect(Rect.fromLTWH(left + 3, dst.top + 10, 6, 2), fill);
+          atlas.draw(
+            canvas,
+            'season-flowers',
+            Rect.fromLTWH(left + 2, dst.top + 6, 8, 5),
+            paint: _flowers,
+          );
+        }
+      }
+    }
     // crisp outlines at open air and between houses.
     fill.color = const Color(0xff1b1716);
     if (hW <= k || westSeam) {
@@ -547,37 +581,129 @@ void _drawBuilding(
   fill.color = const Color(0x55000000);
   canvas.drawRect(Rect.fromLTWH(left, base - h * _c, _c, 2), fill);
 
-  // roof: a gable whose ridge runs east-west across the house.
-  final depth = (segEnd - segStart + 1) * _c, ridge = (depth * .42).round();
-  final roofIndex = hash(seed, house, 4) % roofColors.length,
-      roof = roofColors[roofIndex];
+  sprite.colorFilter = null;
+  final depth = house.deep ? 2 * _c : _c, ridge = (depth * .42).round();
   final top = base - (h + 1) * _c;
-  final strip = (segStart == segEnd ? 0 : 1 + y - segStart) * _c;
-  canvas.drawImageRect(
-    _roofs,
-    Rect.fromLTWH(roofIndex * _c, strip, _c, _c),
-    Rect.fromLTWH(left, top, _c, _c),
-    sprite,
-  );
+  final strip = (house.deep ? 1 + house.row : 0) * _c;
+  final dst = Rect.fromLTWH(left, top, _c, _c);
+  if (house.roof == Roof.garden) {
+    fill.color = const Color(0xff997458);
+    canvas.drawRect(dst, fill);
+    fill.color = const Color(0xff604732);
+    for (var r = 0; r < 12; r += 3) {
+      canvas.drawRect(Rect.fromLTWH(left, top + r, _c, 1), fill);
+    }
+  } else {
+    canvas.drawImageRect(
+      _roofs,
+      Rect.fromLTWH(house.colour * _c, strip, _c, _c),
+      dst,
+      sprite,
+    );
+  }
   // snow settles on the roof, more on the back slope, never on the eave.
   if (snow > 0) {
     for (var r = 0; r < _c; r++) {
-      final p = (y - segStart) * _c.toInt() + r;
+      final p = house.row * cellPixels + r;
       if (p == depth - 1) continue;
       final cover = snow * (p <= ridge ? 1.3 : .9);
-      if (hash01(seed, i, 200 + r) >= cover) continue;
+      if (hash01(seed, id, 200 + p) >= cover) continue;
       fill.color = p < ridge
           ? const Color(0xffd6e0ea)
           : const Color(0xffeef3f6);
-      final gap = hash(seed, i, 220 + r) % 3.0; // ragged ends
+      final gap = hash(seed, i, 220 + r) % 2.0;
+      final start = westSeam ? gap : 0.0, end = eastSeam ? gap : 0.0;
       canvas.drawRect(
-        Rect.fromLTWH(left + gap * .5, top + r, _c - gap, 1),
+        Rect.fromLTWH(left + start, top + r, _c - start - end, 1),
         fill,
       );
     }
+  }
+  switch (house.roof) {
+    case Roof.ridge:
+      break;
+    case Roof.hip:
+      // each corner slopes in to a short central ridge.
+      final east = house.column == 1;
+      for (var r = 0; r < 12; r++) {
+        final p = house.row * cellPixels + r;
+        if (p == 23) continue;
+        final w = (p <= ridge ? p : (23 - p) * ridge / (23 - ridge))
+            .roundToDouble();
+        if (w == 0) continue;
+        fill.color = east ? const Color(0x580e1a22) : const Color(0x38fff0bd);
+        canvas.drawRect(
+          Rect.fromLTWH(east ? dst.right - w : left, top + r, w, 1),
+          fill,
+        );
+        fill.color = snow > .5 ? const Color(0xffc2cfda) : _shade(roof, 1.25);
+        canvas.drawRect(
+          Rect.fromLTWH(east ? dst.right - w : left + w - 1, top + r, 1, 1),
+          fill,
+        );
+      }
+    case Roof.gable || Roof.dormer:
+      _gable(canvas, fill, dst, roof, house.roof == Roof.dormer, snow);
+    case Roof.garden:
+      final plant = snow > .5 ? 'oak-winter' : 'habitat-rounded-shrub';
+      atlas.draw(canvas, plant, Rect.fromLTWH(left, top, 8, 9));
+      if (snow < .5) {
+        atlas.draw(
+          canvas,
+          'flower-pot',
+          Rect.fromLTWH(left + 6, top + 2, 6, 7),
+        );
+      }
+      _rail(canvas, fill, left, dst.bottom);
   }
   // gable ends at the edges of each house.
   fill.color = _shade(roof, .5);
   if (westSeam) canvas.drawRect(Rect.fromLTWH(left, top, 1, _c), fill);
   if (eastSeam) canvas.drawRect(Rect.fromLTWH(left + _c - 1, top, 1, _c), fill);
+}
+
+final _flowers = Paint()
+  ..filterQuality = FilterQuality.none
+  ..colorFilter = const ColorFilter.mode(Color(0xffffb280), BlendMode.srcIn);
+
+void _rail(Canvas c, Paint p, double x, double bottom) {
+  p.color = const Color(0x880e1a22);
+  c.drawRect(Rect.fromLTWH(x, bottom - 4, 12, 5), p);
+  p.color = const Color(0xff322722);
+  c.drawRect(Rect.fromLTWH(x, bottom - 1, 12, 1), p);
+  p.color = const Color(0xffb58a58);
+  for (var dx = 1; dx <= 10; dx += 3) {
+    c.drawRect(Rect.fromLTWH(x + dx, bottom - 4, 1, 3), p);
+  }
+  p.color = const Color(0xffecc893);
+  c.drawRect(Rect.fromLTWH(x, bottom - 4, 12, 1), p);
+  p.color = const Color(0x770e1a22);
+  c.drawRect(Rect.fromLTWH(x, bottom - 3, 12, 1), p);
+}
+
+void _gable(
+  Canvas c,
+  Paint p,
+  Rect tile,
+  Color roof,
+  bool dormer,
+  double snow,
+) {
+  final x = tile.center.dx, y = tile.bottom - (dormer ? 2 : 1);
+  final width = dormer ? 3 : 5;
+  final edge = snow > .5 ? const Color(0xffeef3f6) : _shade(roof, 1.28);
+  final shadow = _shade(roof, .45);
+  for (var dx = width - 1; dx >= 0; dx--) {
+    final h = (width - dx) * (dormer ? 1.0 : 1.5) + 2;
+    final top = (y - h).floorToDouble();
+    p.color = const Color(0xffc59b6c);
+    c.drawRect(Rect.fromLTRB(x - dx - 1, top, x + dx + 1, y), p);
+    p.color = shadow;
+    c.drawRect(Rect.fromLTWH(x - dx - 1, top, 2.0 * dx + 2, 2), p);
+    p.color = edge;
+    c.drawRect(Rect.fromLTWH(x - dx - 1, top, 2.0 * dx + 2, 1), p);
+  }
+  p.color = const Color(0xff302a28);
+  c.drawRect(Rect.fromLTWH(x - width, y - 1, width * 2.0, 1), p);
+  c.drawRect(Rect.fromLTWH(x - 1, y - 4, 2, 3), p);
 }

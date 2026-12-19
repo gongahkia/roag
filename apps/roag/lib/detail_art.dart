@@ -168,6 +168,21 @@ void drawDetail(
       for (final p in [r.bottomLeft, r.bottomRight - const Offset(1, 0)]) {
         canvas.drawRect(Rect.fromLTWH(p.dx, p.dy, 1, 2), _fill);
       }
+    case Kind.arch:
+      final dst = Rect.fromLTWH(left, top + d.dy, _c, _c);
+      final paint = Paint()..filterQuality = FilterQuality.none;
+      paint.colorFilter = const ColorFilter.mode(_post, BlendMode.srcIn);
+      atlas.draw(
+        canvas,
+        d.sprite!,
+        dst.shift(const Offset(0, 1)),
+        paint: paint,
+      );
+      paint.colorFilter = const ColorFilter.mode(
+        Color(0xffdcaa69),
+        BlendMode.srcIn,
+      );
+      atlas.draw(canvas, d.sprite!, dst, paint: paint);
     case Kind.bench:
       final bx = left + (d.variant == 0 ? 1 : 6), by = top + 4;
       _fill.color = _post;

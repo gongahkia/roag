@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'architecture.dart';
 import 'rng.dart';
 import 'scene.dart' show TownLayout;
 import 'terrain.dart';
@@ -21,6 +22,7 @@ enum Kind {
   belfry,
   growth, // things that grow over time (lib/growth.dart)
   ivy,
+  arch,
 }
 
 bool groundLayer(Kind k) => k.index <= Kind.boat.index;
@@ -81,15 +83,18 @@ class Details {
     }
     final stepSet = steps.toSet();
 
+    final entrances = <int>{};
     // courtyard gardens: open cells walled in on three or four sides.
     for (var y = 0; y < t.height; y++) {
       for (var x = 0; x < t.width; x++) {
-        if (!open(x, y) || stepSet.contains(t.index(x, y))) continue;
+        if (!open(x, y)) continue;
         var walls = 0;
         for (final (dx, dy) in const [(1, 0), (-1, 0), (0, 1), (0, -1)]) {
           if (built(x + dx, y + dy)) walls++;
         }
-        if (walls >= 3) gardens.add(t.index(x, y));
+        if (walls < 3) continue;
+        if (!stepSet.contains(t.index(x, y))) gardens.add(t.index(x, y));
+        if (built(x, y + 1) || open(x, y + 1)) entrances.add(t.index(x, y));
       }
     }
 
@@ -224,6 +229,20 @@ class Details {
       }
     }
 
+    // frame the open end, or the front wall of a closed court.
+    for (final i in entrances) {
+      final x = i % w, y = i ~/ w, front = built(x, y + 1);
+      items.add(
+        Detail(
+          Kind.arch,
+          x,
+          front ? y + 1 : y,
+          sprite: 'yard-arch',
+          dy: front ? -town.lift(x, y + 1) : 5,
+        ),
+      );
+    }
+
     // a jetty per structure that touches water, and a boat at long ones.
     final best =
         <int, (int, int, int, int)>{}; // anchor -> hash, cell, dir, len
@@ -278,7 +297,9 @@ class Details {
       }
       if (tallest) {
         items.add(Detail(Kind.belfry, x, y, variant: h, sprite: 'civic-bell'));
-      } else if (hash(seed, i, 24) % 5 == 0 && town.heightAt(x, y - 1) < h) {
+      } else if (layout.houses[i]!.roof != Roof.garden &&
+          hash(seed, i, 24) % 5 == 0 &&
+          town.heightAt(x, y - 1) < h) {
         items.add(Detail(Kind.chimney, x, y, variant: h));
       }
     }
@@ -290,6 +311,7 @@ class Details {
       if (t.at(x, y) == Ground.shallows || t.at(x + 2, y) == Ground.shallows) {
         continue;
       }
+      if (entrances.contains(t.index(x + 1, y))) continue;
       if (hash(seed, i, 25) % 3 != 0) items.add(Detail(Kind.line, x, y));
     }
 
