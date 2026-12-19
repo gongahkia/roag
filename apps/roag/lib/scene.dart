@@ -262,12 +262,13 @@ SceneLayers recordScene(
   final fill = Paint();
   final sprite = Paint()..filterQuality = FilterQuality.none;
   final shown = (items ?? details.items).where((d) => !hidden.contains(d.key));
+  final detailLook = look ?? PlantLook(Seasons(town.now, t.landscape), t.seed);
   drawGround(
     canvas,
     atlas,
     shown.where((d) => groundLayer(d.kind)),
     alpha,
-    look,
+    detailLook,
   );
   final rowItems = List.generate(t.height, (_) => <Detail>[]);
   for (final d in shown) {
@@ -389,7 +390,7 @@ SceneLayers recordScene(
       );
     }
     for (final d in rowItems[y]) {
-      drawDetail(canvas, atlas, town, d, look);
+      drawDetail(canvas, atlas, town, d, detailLook);
       if (d.kind == Kind.aqueduct) {
         final left = d.x * _c, top = (y - 3) * _c;
         occluders[y].addAll([
@@ -401,11 +402,7 @@ SceneLayers recordScene(
       if (d.kind == Kind.chimney) {
         (scene.chimneys[y] ??= []).add(chimneyTop(town, d));
       }
-      if (d.kind == Kind.lamp) {
-        // the lamp hangs to the right on 'streetlamp-a', left on '-b'.
-        final hx = d.sprite == 'streetlamp-a' ? 8.5 : 3.5;
-        lamps.add((Offset(d.x * _c + d.dx + hx, d.y * _c + d.dy + 3.5), y));
-      }
+      if (d.kind == Kind.lamp) lamps.add((lampHead(d), y));
     }
     pictures[y] = recorder.endRecording();
   }
@@ -494,12 +491,18 @@ Picture recordLights(
         p.translate(0, 8),
         20,
         Paint()
-          ..shader = Gradient.radial(p.translate(0, 8), 20, const [
-            Color(0x66ffb050),
-            Color(0x00ffb050),
-          ]),
+          ..shader = Gradient.radial(
+            p.translate(0, 8),
+            20,
+            terrain.landscape == Landscape.crystalHighlands
+                ? const [Color(0x665ecbff), Color(0x005ecbff)]
+                : const [Color(0x66ffb050), Color(0x00ffb050)],
+          ),
       );
-      canvas.drawRect(Rect.fromCenter(center: p, width: 3, height: 2), pane);
+      canvas.drawRect(
+        Rect.fromCenter(center: p, width: 3, height: 3),
+        glassLight,
+      );
     }
     for (final (:glass, :cool) in scene.glows[y] ?? const <LandmarkGlow>[]) {
       final c = glass.center;

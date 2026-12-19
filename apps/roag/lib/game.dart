@@ -665,7 +665,7 @@ class RoagGame extends Game {
     canvas.drawPicture(_scene!.base);
     canvas.drawPicture(_shadows!);
     _drawLayers(canvas, _scene!, view, season, night);
-    _drawFading(canvas);
+    _drawFading(canvas, season);
     // weather, in world space over what is on screen. Particles move in real
     // time, so rain neither races at x4 nor hangs in the air when paused.
     final t = clock;
@@ -920,7 +920,9 @@ class RoagGame extends Game {
   }
 
   // details that just appeared pop up; ones that just went fade away.
-  void _drawFading(ui.Canvas canvas) {
+  void _drawFading(ui.Canvas canvas, Seasons season) {
+    if (_born.isEmpty && _dying.isEmpty) return;
+    final look = PlantLook(season, seed);
     void draw(Detail d, double alpha, double scale) {
       final ax = d.x * cellPixels + 6.0, ay = (d.y + 1) * cellPixels * 1.0;
       canvas.save();
@@ -931,7 +933,7 @@ class RoagGame extends Game {
         ui.Rect.fromLTWH(ax - 30, ay - 100, 60, 112),
         ui.Paint()..color = ui.Color.fromRGBO(0, 0, 0, alpha.clamp(0, 1)),
       );
-      drawDetail(canvas, atlas, town, d);
+      drawDetail(canvas, atlas, town, d, look);
       canvas.restore();
       canvas.restore();
     }

@@ -165,6 +165,37 @@ class PlantLook {
   final Seasons season;
   final int seed;
 
+  // cultivated beds keep their layout and age, even where the species differ.
+  (String, Paint)? garden(String sprite, int key) {
+    final shrub =
+        sprite == 'habitat-rounded-shrub' || sprite == 'habitat-leafy-shoot';
+    if (shrub) {
+      return call(switch (season.landscape) {
+        Landscape.temperate => sprite,
+        Landscape.tundra => 'polar-pines',
+        Landscape.desert => 'wild-cactus',
+        Landscape.mushroomForest => 'mushroom',
+        Landscape.crystalHighlands => 'wild-crystal',
+      }, key);
+    }
+    if (!_flowers.contains(sprite)) return call(sprite, key);
+    final accent = hash(seed, key, 114).isEven;
+    return switch (season.landscape) {
+      Landscape.tundra =>
+        call(sprite, key) == null
+            ? null
+            : (sprite, accent ? _heather : _orchid),
+      Landscape.desert =>
+        accent ? ('habitat-broad-leaf', _sage) : (sprite, _sandstone),
+      Landscape.mushroomForest => call(
+        accent ? 'wild-mushrooms' : 'mushroom',
+        key,
+      ),
+      Landscape.crystalHighlands when accent => call('wild-crystal', key),
+      _ => call(sprite, key),
+    };
+  }
+
   (String, Paint)? call(String sprite, int key) {
     final h = hash01(seed, key, 95);
     if (season.landscape == Landscape.mushroomForest) {

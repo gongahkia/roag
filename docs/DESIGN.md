@@ -87,7 +87,7 @@ Update it as work lands.
 | Space between doors | Paths form and connect into a network. |
 | Path corners and long paths | Lamps and benches. |
 | A building next to water | A jetty, then a moored boat. |
-| Two houses close together | A washing line between them. |
+| Two houses one cell apart | A washing line can appear. Taller pairs share a walkway. |
 | Over time, near homes | Trees, flowers and vegetable plots spread. |
 | Removing blocks | Details that no longer fit fade out. |
 
@@ -165,7 +165,7 @@ Update it as work lands.
 | 11a.2 | Eight new building types shared by every landscape | **Done** |
 | 11a.3 | Five landmarks each for temperate land, tundra and desert | **Done** |
 | 11a.4 | Five landmarks each for mushroom forest and crystal highlands | **Done** |
-| 11b | Regional streets, gardens and building connections | Planned |
+| 11b | Regional streets, gardens and building connections | **Done** |
 | 11c | Regional atmosphere | Planned |
 
 ## Milestone 0 · Setup (done)
@@ -944,3 +944,30 @@ Urizen supplies the mushrooms, trees, books, lanterns, tankard, stars,
 telescope, globe, cave mouths, arches and crystals. Code draws the roofs,
 stump rings, beams, shrine frame, ledges, trim, snow, light, drifting
 spores and moving glint. All five landscapes keep the same block controls.
+
+## Milestone 11b · Regional streets, gardens and building connections
+
+Busy roads still take three days to turn from dirt into paving. Squares
+use the local paving too. Stone bridges, gates and lamp posts pick up
+local colours. Crystal lamps cast blue light at night. Court and park beds,
+doorstep flowers and balcony plants follow the saved landscape, including
+while they fade in. Wild plants keep their existing seasonal rules.
+
+| Landscape | Paving | Plantings | Upper walkway |
+|---|---|---|---|
+| Temperate | Cobbles | Shrubs and flowers | Timber rail with flowers |
+| Tundra | Slate flags | Pines and heather | Covered timber with a snowy top in winter |
+| Desert | Sandstone brick | Cacti and sage leaves | Stone rail under a teal awning |
+| Mushroom forest | Woven pattern | Coral and mint mushrooms | Spotted cap over timber |
+| Crystal highlands | Diamond tiles | Crystals and lilac flowers | Crystal crest over stone |
+
+Two stacks of at least two storeys facing across one dry cell east to west
+share a walkway above the lane. It leaves the ground open for paths, people
+and building. Lower pairs can still hang washing. Courts, public spaces,
+stilts and water crossings keep their own details. Filling the gap removes
+the walkway. Opening it restores the connection without extra save data.
+
+Urizen supplies the road shapes, five paving patterns, plants, lamp posts,
+arches, bridge, fence, awning, cap and crystal sprites. Code clips the paving
+to the road, colours the sprites and draws path edges, bridge decks, walkway
+beams, trim, snow, lamp glass and light.

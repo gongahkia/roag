@@ -1143,6 +1143,22 @@
   "yard-horse": [
    407,
    113
+  ],
+  "yard-paving-brick": [
+   421,
+   113
+  ],
+  "yard-paving-diamond": [
+   435,
+   113
+  ],
+  "yard-paving-flags": [
+   1,
+   127
+  ],
+  "yard-paving-weave": [
+   15,
+   127
   ]
  },
  "masks": {

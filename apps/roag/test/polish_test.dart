@@ -142,6 +142,58 @@ void main() {
   });
 
   test(
+    'five paving patterns and five walkways keep the same footprint',
+    () async {
+      final patterns = <String>{}, spans = <String>{};
+      for (final land in Landscape.values) {
+        final look = PlantLook(Seasons(6, land), 36);
+        final rgba = await pixels((c) {
+          drawGround(
+            c,
+            atlas,
+            [
+              Detail(Kind.path, 2, 2, variant: 1, mask: 17),
+              Detail(Kind.path, 3, 2, variant: 1, mask: 17),
+              Detail(Kind.square, 4, 2),
+            ],
+            const {},
+            look,
+          );
+          drawDetail(c, atlas, null, Detail(Kind.walkway, 2, 5), look);
+        });
+        int channel(int x, int y, int offset) =>
+            rgba[(y * 120 + x) * 4 + offset];
+        int alpha(int x, int y) => channel(x, y, 3);
+        for (var x = 24; x < 60; x++) {
+          expect(alpha(x, 30), 255, reason: 'paving seam in ${land.name}');
+        }
+        for (var x = 24; x < 36; x++) {
+          expect(alpha(x, 59), 255);
+          for (var y = 60; y < 72; y++) {
+            expect(alpha(x, y), 0);
+          }
+        }
+        // compare shapes independently of their colours.
+        patterns.add(
+          [
+            for (var y = 24; y < 36; y++)
+              for (var x = 48; x < 60; x++)
+                channel(x, y, 0) == channel(48, 24, 0) ? 0 : 1,
+          ].join(),
+        );
+        spans.add(
+          [
+            for (var y = 48; y < 60; y++)
+              for (var x = 24; x < 36; x++) alpha(x, y),
+          ].join(','),
+        );
+      }
+      expect(patterns, hasLength(Landscape.values.length));
+      expect(spans, hasLength(Landscape.values.length));
+    },
+  );
+
+  test(
     'old path arms meet a rerouted road until the grass grows back',
     () async {
       // the old turns point into a straight road that no longer points back.
@@ -155,19 +207,31 @@ void main() {
           variant: Detail.fadingPath,
         );
         final road = Detail(Kind.path, 4, 4, mask: dx == 0 ? 17 : 68);
-        Future<int> join(double opacity) async {
+        Future<int> join(Landscape land, double opacity) async {
           final rgba = await pixels((canvas) {
-            drawGround(canvas, atlas, [old, road], {old.key: opacity});
+            drawGround(
+              canvas,
+              atlas,
+              [old, road],
+              {old.key: opacity},
+              PlantLook(Seasons(6, land), 36),
+            );
           });
           // sample the gap, one pixel in from the edge of the live tile.
           final x = 54 - dx * 5, y = 54 - dy * 5;
           return rgba[(y * 120 + x) * 4 + 3];
         }
 
-        final full = await join(1), fading = await join(.3);
-        expect(full, 255, reason: 'link from ${old.x},${old.y}');
-        expect(fading, inExclusiveRange(0, full));
-        expect(await join(0), 0);
+        for (final land in Landscape.values) {
+          final full = await join(land, 1), fading = await join(land, .3);
+          expect(
+            full,
+            255,
+            reason: 'link from ${old.x},${old.y} in ${land.name}',
+          );
+          expect(fading, inExclusiveRange(0, full));
+          expect(await join(land, 0), 0);
+        }
       }
     },
   );

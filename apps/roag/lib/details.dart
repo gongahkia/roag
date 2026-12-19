@@ -37,6 +37,7 @@ enum Kind {
   seating,
   orchard,
   field,
+  walkway,
 }
 
 bool groundLayer(Kind k) =>
@@ -387,7 +388,7 @@ class Details {
       }
     }
 
-    // washing lines across a one-cell gap between houses.
+    // span a dry lane at the second storey, leaving the ground free.
     for (final i in town.storeys.keys) {
       final x = i % w, y = i ~/ w;
       if (!built(x + 2, y) || !open(x + 1, y)) continue;
@@ -395,8 +396,16 @@ class Details {
         continue;
       }
       final gap = t.index(x + 1, y);
-      if (entrances.contains(gap) || spaces.containsKey(gap)) continue;
-      if (hash(seed, i, 25) % 3 != 0) items.add(Detail(Kind.line, x, y));
+      if (entrances.contains(gap) ||
+          gardens.contains(gap) ||
+          spaces.containsKey(gap)) {
+        continue;
+      }
+      if (town.heightAt(x, y) >= 2 && town.heightAt(x + 2, y) >= 2) {
+        items.add(Detail(Kind.walkway, x + 1, y));
+      } else if (hash(seed, i, 25) % 3 != 0) {
+        items.add(Detail(Kind.line, x, y));
+      }
     }
 
     // yards beside small houses; crates or flower pots by doors.

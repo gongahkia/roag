@@ -91,6 +91,40 @@ void main() {
     expect(d.items.where((e) => e.kind == Kind.line), isNotEmpty);
   });
 
+  test('upper walkways leave lanes open and yield to courts and water', () {
+    final t = Terrain(36, width: 12, height: 12);
+    t.ground.fillRange(0, t.ground.length, Ground.meadow);
+    final town = Town(t)
+      ..raise(3, 5)
+      ..raise(3, 5)
+      ..raise(5, 5);
+    Iterable<Kind> kinds() => Details(town).items.map((d) => d.kind);
+    expect(kinds(), isNot(contains(Kind.walkway)));
+    town.raise(5, 5);
+    final d = Details(town);
+    final span = d.items.singleWhere((d) => d.kind == Kind.walkway);
+    expect((span.x, span.y), (4, 5));
+    expect(d.obstacles, isNot(contains(t.index(4, 5))));
+    expect(kinds(), isNot(contains(Kind.line)));
+    town.raise(4, 5);
+    expect(kinds(), isNot(contains(Kind.walkway)));
+    town.lower(4, 5);
+    expect(Details(town).byKey, contains(span.key));
+    town.raise(4, 4);
+    expect(kinds(), contains(Kind.arch));
+    expect(kinds(), isNot(contains(Kind.walkway)));
+    town.lower(4, 4);
+    t.ground[t.index(3, 5)] = Ground.shallows;
+    expect(kinds(), isNot(contains(Kind.walkway)));
+    t.ground[t.index(3, 5)] = Ground.meadow;
+    t.ground[t.index(4, 5)] = Ground.river;
+    town
+      ..raise(3, 5)
+      ..raise(5, 5);
+    expect(kinds(), contains(Kind.aqueduct));
+    expect(kinds(), isNot(contains(Kind.walkway)));
+  });
+
   test('a house by the water gets a jetty', () {
     final (x, y) = find(
       (dx, dy, g) => dx > 0 ? g == Ground.lake : g == Ground.meadow,

@@ -10,8 +10,6 @@ import 'terrain.dart';
 import 'town.dart';
 
 const _c = 12.0;
-const _dirt = Color(0xffb89c6a), _dirtEdge = Color(0xff8a7048);
-const _cobble = Color(0xffa39d92), _cobbleEdge = Color(0xff6f6a62);
 const _wood = Color(0xff9a7048), _woodDark = Color(0xff6e4e32);
 const _post = Color(0xff3b2a1f);
 const _cloth = [
@@ -25,15 +23,74 @@ const _cloth = [
 final _sprite = Paint()..filterQuality = FilterQuality.none;
 final _fill = Paint();
 
+// the same paving runs from busy lanes into the square.
+class _Street {
+  const _Street(
+    this.dirt,
+    this.edge,
+    this.stone,
+    this.joint,
+    this.trim, [
+    this.pattern,
+  ]);
+  final Color dirt, edge, stone, joint, trim;
+  final String? pattern;
+
+  String paving(int h) => pattern ?? (h.isEven ? 'cobble-a' : 'cobble-b');
+}
+
+_Street _street(Landscape land) => switch (land) {
+  Landscape.temperate => const _Street(
+    Color(0xffb89c6a),
+    Color(0xff8a7048),
+    Color(0xffa39d92),
+    Color(0xff6f6a62),
+    Color(0xffdcaa69),
+  ),
+  Landscape.tundra => const _Street(
+    Color(0xff947665),
+    Color(0xff645b60),
+    Color(0xffa5b8c2),
+    Color(0xff657483),
+    Color(0xffe1eef3),
+    'yard-paving-flags',
+  ),
+  Landscape.desert => const _Street(
+    Color(0xffcb824b),
+    Color(0xff995136),
+    Color(0xffffcb86),
+    Color(0xffad6344),
+    Color(0xff368f8a),
+    'yard-paving-brick',
+  ),
+  Landscape.mushroomForest => const _Street(
+    Color(0xffba7959),
+    Color(0xff773f42),
+    Color(0xffdf9060),
+    Color(0xff924750),
+    Color(0xffffbd69),
+    'yard-paving-weave',
+  ),
+  Landscape.crystalHighlands => const _Street(
+    Color(0xff8674a9),
+    Color(0xff584f82),
+    Color(0xffb6c9ed),
+    Color(0xff6a67a1),
+    Color(0xff9cf5ff),
+    'yard-paving-diamond',
+  ),
+};
+
 /// ground-layer details in passes, so path edges never cover path centres.
 /// [alpha] fades paths that are still wearing in or being grassed over.
 void drawGround(
   Canvas canvas,
   SpriteAtlas atlas,
-  Iterable<Detail> items, [
-  Map<int, double> alpha = const {},
-  PlantLook? look,
-]) {
+  Iterable<Detail> items,
+  Map<int, double> alpha,
+  PlantLook look,
+) {
+  final street = _street(look.season.landscape);
   final paths = items.where((d) => d.kind == Kind.path).toList();
   // a rerouted tile loses the return arm before the old path has faded.
   // borrow just that arm from the crossroads at the old path's opacity.
@@ -59,10 +116,10 @@ void drawGround(
   }
   for (final edge in const [true, false]) {
     for (final (d, arm, opacity) in joins) {
-      _pathPass(canvas, atlas, d, edge: edge, alpha: opacity, arm: arm);
+      _pathPass(canvas, atlas, d, street, edge: edge, alpha: opacity, arm: arm);
     }
     for (final d in paths) {
-      _pathPass(canvas, atlas, d, edge: edge, alpha: alpha[d.key] ?? 1);
+      _pathPass(canvas, atlas, d, street, edge: edge, alpha: alpha[d.key] ?? 1);
     }
   }
   for (final d in items) {
@@ -107,7 +164,8 @@ const _roads = {
 void _pathPass(
   Canvas canvas,
   SpriteAtlas atlas,
-  Detail d, {
+  Detail d,
+  _Street street, {
   required bool edge,
   double alpha = 1,
   Rect? arm,
@@ -118,9 +176,9 @@ void _pathPass(
   final from = part.shift(src.topLeft);
   var to = part.shift(Offset(d.x * _c, d.y * _c));
   if (edge) to = to.shift(const Offset(0, 1)); // a darker lip below
-  final tint =
-      (edge ? (cobble ? _cobbleEdge : _dirtEdge) : (cobble ? _cobble : _dirt))
-          .withValues(alpha: alpha);
+  final surface = cobble ? street.stone : street.dirt;
+  final rim = cobble ? street.joint : street.edge;
+  final tint = (edge ? rim : surface).withValues(alpha: alpha);
   final paint = Paint()
     ..filterQuality = FilterQuality.none
     ..colorFilter = ColorFilter.mode(tint, BlendMode.srcIn);
@@ -128,10 +186,10 @@ void _pathPass(
     canvas.drawImageRect(atlas.image, from, to, paint);
     return;
   }
-  // cobbles: the sheet's cobblestone pattern, only inside the road shape.
+  // clip the paving pattern to the road, including bends and half tiles.
   canvas.saveLayer(to, Paint());
   canvas.drawImageRect(atlas.image, from, to, paint);
-  final stones = atlas[h.isEven ? 'cobble-a' : 'cobble-b'];
+  final stones = atlas[street.paving(h)];
   canvas.drawImageRect(
     atlas.image,
     part.shift(stones.topLeft),
@@ -139,7 +197,7 @@ void _pathPass(
     Paint()
       ..filterQuality = FilterQuality.none
       ..blendMode = BlendMode.srcATop
-      ..colorFilter = const ColorFilter.mode(_cobbleEdge, BlendMode.srcIn),
+      ..colorFilter = ColorFilter.mode(street.joint, BlendMode.srcIn),
   );
   canvas.restore();
 }
@@ -159,20 +217,27 @@ Offset chimneyTop(Town? town, Detail d) {
   );
 }
 
-/// one detail on its own. [town] is needed for roof details only; [look]
-/// gives plants their seasonal colours.
+// both lamp sprites face inward, with the bulb on opposite sides.
+Offset lampHead(Detail d) => Offset(
+  d.x * _c + d.dx + (d.sprite == 'streetlamp-a' ? 9.5 : 3.5),
+  d.y * _c + d.dy + 3.5,
+);
+
+/// one detail on its own. [town] is needed for roof details only.
 void drawDetail(
   Canvas canvas,
   SpriteAtlas atlas,
   Town? town,
-  Detail d, [
-  PlantLook? look,
-]) {
+  Detail d,
+  PlantLook look,
+) {
+  final land = look.season.landscape;
+  final street = _street(land);
   final left = d.x * _c, top = d.y * _c;
   switch (d.kind) {
     case Kind.path:
-      _pathPass(canvas, atlas, d, edge: true);
-      _pathPass(canvas, atlas, d, edge: false);
+      _pathPass(canvas, atlas, d, street, edge: true);
+      _pathPass(canvas, atlas, d, street, edge: false);
     case Kind.bridge:
       final ew = d.mask & (1 | 16) != 0;
       final stone = d.variant == 1;
@@ -187,15 +252,12 @@ void drawDetail(
         deck.shift(const Offset(1, 2)),
         _fill..color = const Color(0x55000000),
       );
-      canvas.drawRect(
-        deck,
-        _fill..color = stone ? const Color(0xff565461) : _woodDark,
-      );
+      canvas.drawRect(deck, _fill..color = stone ? street.joint : _woodDark);
       atlas.draw(
         canvas,
         ew ? '$name-ew' : '$name-ns',
         dst,
-        paint: stone ? _stoneBridge : _timberBridge,
+        paint: stone ? _tint(street.stone) : _timberBridge,
       );
     case Kind.square ||
         Kind.park ||
@@ -205,7 +267,7 @@ void drawDetail(
         Kind.field ||
         Kind.fountain ||
         Kind.orchard:
-      _publicArt(canvas, atlas, d, left, top, look);
+      _publicArt(canvas, atlas, d, left, top, look, street);
     case Kind.pier:
       final vertical = d.variant == 2 || d.variant == 6;
       final dst = Rect.fromLTWH(left, top, _c, _c);
@@ -226,7 +288,7 @@ void drawDetail(
         canvas.drawRect(post, _fill..color = _post);
         canvas.drawRect(
           Rect.fromLTWH(post.left, post.top, 2, 1),
-          _fill..color = _dirt,
+          _fill..color = street.dirt,
         );
       }
     case Kind.jetty:
@@ -259,9 +321,11 @@ void drawDetail(
         Rect.fromLTWH(left, top - 3 * _c, _c, _c),
         3,
         _wood,
-        look?.season.snow ?? 0,
+        look.season.snow,
         span: true,
       );
+    case Kind.walkway:
+      _walkway(canvas, atlas, left, top, land, street, look.season.snow);
     case Kind.arch:
       final dst = Rect.fromLTWH(left, top + d.dy, _c, _c);
       final paint = Paint()..filterQuality = FilterQuality.none;
@@ -272,11 +336,29 @@ void drawDetail(
         dst.shift(const Offset(0, 1)),
         paint: paint,
       );
-      paint.colorFilter = const ColorFilter.mode(
-        Color(0xffdcaa69),
-        BlendMode.srcIn,
-      );
+      paint.colorFilter = ColorFilter.mode(street.trim, BlendMode.srcIn);
       atlas.draw(canvas, d.sprite!, dst, paint: paint);
+    case Kind.lamp:
+      final post = switch (land) {
+        Landscape.temperate => _woodDark,
+        Landscape.tundra => const Color(0xff453c43),
+        Landscape.desert => street.trim,
+        Landscape.mushroomForest => const Color(0xff8b3946),
+        Landscape.crystalHighlands => const Color(0xff48417b),
+      };
+      atlas.draw(
+        canvas,
+        d.sprite!,
+        Rect.fromLTWH(left + d.dx, top + d.dy, _c, _c),
+        paint: _tint(post),
+      );
+      final bulb = land == Landscape.crystalHighlands
+          ? street.trim
+          : const Color(0xffffd777);
+      canvas.drawRect(
+        Rect.fromCenter(center: lampHead(d), width: 3, height: 3),
+        _fill..color = bulb,
+      );
     case Kind.bench:
       final bx = left + (d.variant == 0 ? 1 : 6), by = top + 4;
       _fill.color = _post;
@@ -329,25 +411,23 @@ void drawDetail(
       final right = hash(d.x, d.y, 35).isEven;
       final rail = top - (town?.lift(d.x, d.y) ?? 0);
       final height = d.variant == 1 ? 6.0 : 10.0;
-      const shoot = 'habitat-leafy-shoot';
+      final shoot = look.garden('habitat-leafy-shoot', d.key)!;
       atlas.draw(
         canvas,
-        shoot,
+        shoot.$1,
         Rect.fromLTWH(left + (right ? 5 : 0), rail + 1 - height, 7, height),
-        paint: look?.call(shoot, d.key)?.$2 ?? _sprite,
+        paint: shoot.$2,
       );
-      if (d.variant == 2 &&
-          (look == null || look('season-flowers', d.key) != null)) {
+      if (d.variant == 2) {
+        final flowers = look.garden('season-flowers', d.key);
+        if (flowers == null) return;
         atlas.draw(
           canvas,
-          'season-flowers',
+          flowers.$1,
           Rect.fromLTWH(left + (right ? 0 : 3), rail - 7, 9, 6),
-          paint: Paint()
-            ..filterQuality = FilterQuality.none
-            ..colorFilter = ColorFilter.mode(
-              right ? const Color(0xffffab96) : const Color(0xffffdb72),
-              BlendMode.srcIn,
-            ),
+          paint: land == Landscape.temperate
+              ? _tint(right ? const Color(0xffffab96) : const Color(0xffffdb72))
+              : flowers.$2,
         );
       }
     case Kind.ivy:
@@ -368,14 +448,78 @@ void drawDetail(
     default:
       final s = d.sprite;
       if (s == null) return;
-      final seen = look == null ? (s, _sprite) : look(s, d.key);
+      final planted =
+          d.kind == Kind.garden ||
+          d.kind == Kind.planting ||
+          (d.kind == Kind.growth && d.variant <= 1);
+      final seen = planted ? look.garden(s, d.key) : look(s, d.key);
       if (seen == null) return;
-      canvas.drawImageRect(
-        atlas.image,
-        atlas[seen.$1],
-        Rect.fromLTWH(left + d.dx, top + d.dy, _c, _c),
-        seen.$2,
-      );
+      final inset = planted && seen.$1 != s && s != 'oak' ? 2.0 : 0.0;
+      final dst = Rect.fromLTWH(left + d.dx, top + d.dy, _c, _c).deflate(inset);
+      atlas.draw(canvas, seen.$1, dst, paint: seen.$2);
+  }
+}
+
+// the deck meets the floor above the doors. Keep the whole lane open below.
+void _walkway(
+  Canvas canvas,
+  SpriteAtlas atlas,
+  double x,
+  double y,
+  Landscape land,
+  _Street street,
+  double snow,
+) {
+  void box(double dx, double dy, double w, double h, Color c) {
+    canvas.drawRect(Rect.fromLTWH(x + dx, y + dy, w, h), _fill..color = c);
+  }
+
+  void tile(
+    String name,
+    double dy,
+    double height,
+    Color colour, [
+    double rows = 12,
+  ]) {
+    final origin = atlas[name].topLeft;
+    canvas.drawImageRect(
+      atlas.image,
+      origin & Size(_c, rows),
+      Rect.fromLTWH(x, y + dy, _c, height),
+      _tint(colour),
+    );
+  }
+
+  final stone = land == Landscape.desert || land == Landscape.crystalHighlands;
+  box(0, -2, 12, 2, stone ? street.joint : _post);
+  box(0, -2, 12, 1, stone ? street.stone : _wood);
+  if (stone) {
+    tile('bridge-ew', -7, 6, street.joint, 6);
+    box(2, -6, 8, 1, street.stone);
+  } else {
+    tile('yard-fence', -7, 6, _wood);
+    box(0, -6, 12, 1, street.trim);
+  }
+  switch (land) {
+    case Landscape.temperate:
+      if (snow < .5) tile('season-flowers', -10, 6, const Color(0xffff9a8d));
+    case Landscape.tundra:
+      for (final dx in [1.0, 9.0]) {
+        box(dx, -11, 2, 6, _woodDark);
+      }
+      box(0, -12, 12, 3, _post);
+      box(0, -12, 12, 2, snow > 0 ? street.trim : street.joint);
+    case Landscape.desert:
+      tile('village-awning', -12, 5, street.trim, 5);
+    case Landscape.mushroomForest:
+      box(3, -10, 6, 3, street.trim);
+      tile('mushroom', -12, 6, const Color(0xfff36357), 6);
+    case Landscape.crystalHighlands:
+      tile('wild-crystal', -12, 8, street.trim);
+      tile('wild-crystal-edge', -12, 8, street.joint);
+  }
+  if (snow >= .5 && land != Landscape.tundra) {
+    box(0, -7, 12, 1, const Color(0xffeff7fc));
   }
 }
 
@@ -383,9 +527,7 @@ Paint _tint(Color colour) => Paint()
   ..filterQuality = FilterQuality.none
   ..colorFilter = ColorFilter.mode(colour, BlendMode.srcIn);
 
-final _stoneBridge = _tint(const Color(0xffc4bfaf));
 final _timberBridge = _tint(const Color(0xffc7945a));
-final _pavers = _tint(const Color(0xffc5b89f));
 final _canopy = _tint(const Color(0xffc55842));
 final _grain = _tint(const Color(0xffefc75e));
 
@@ -395,7 +537,8 @@ void _publicArt(
   Detail d,
   double x,
   double y,
-  PlantLook? look,
+  PlantLook look,
+  _Street street,
 ) {
   void box(double dx, double dy, double w, double h, Color c) {
     canvas.drawRect(Rect.fromLTWH(x + dx, y + dy, w, h), _fill..color = c);
@@ -411,16 +554,16 @@ void _publicArt(
   }
 
   final h = hash(d.x, d.y, 113);
-  final winter = (look?.season.snow ?? 0) >= .5;
+  final winter = look.season.snow >= .5;
   switch (d.kind) {
     case Kind.square || Kind.seating || Kind.stall:
-      box(0, 0, 12, 12, const Color(0xff968675));
-      tile(h.isEven ? 'cobble-a' : 'cobble-b', 0, 0, 12, _pavers);
+      box(0, 0, 12, 12, street.joint);
+      tile(street.paving(h), 0, 0, 12, _tint(street.stone));
       if (d.kind == Kind.square) {
-        if (d.mask & 1 != 0) box(0, 0, 1, 12, _cobble);
-        if (d.mask & 2 != 0) box(11, 0, 1, 12, _cobble);
-        if (d.mask & 4 != 0) box(0, 0, 12, 1, _cobble);
-        if (d.mask & 8 != 0) box(0, 11, 12, 1, _cobble);
+        if (d.mask & 1 != 0) box(0, 0, 1, 12, street.stone);
+        if (d.mask & 2 != 0) box(11, 0, 1, 12, street.stone);
+        if (d.mask & 4 != 0) box(0, 0, 12, 1, street.stone);
+        if (d.mask & 8 != 0) box(0, 11, 12, 1, street.stone);
       } else if (d.kind == Kind.seating) {
         tile('cafe-left', -1, 3, 6);
         tile('cafe-right', 7, 3, 6);
@@ -456,17 +599,17 @@ void _publicArt(
       }
       final a = dx > 0 ? 10.0 : 0.0, b = dy > 0 ? 10.0 : 0.0;
       box(a, b, dx == 0 ? 12 : 2, dy == 0 ? 12 : 2, _post);
-      box(a, b - 1, 2, 2, _dirt);
+      box(a, b - 1, 2, 2, street.dirt);
     case Kind.fountain:
-      box(1, 6, 10, 6, _cobbleEdge);
+      box(1, 6, 10, 6, street.joint);
       box(0, 7, 12, 3, const Color(0xffebe0c4));
       box(1, 7, 10, 2, const Color(0xff337387));
       tile('town-fountain', 0, -2, 12);
     case Kind.orchard:
-      final tree = look == null ? ('oak', _sprite) : look('oak', d.key)!;
+      final tree = look('oak', d.key)!;
       tile(tree.$1, 0, -1, 12, tree.$2);
       if (tree.$1 != 'oak-winter') {
-        final fruit = (look?.season.spring ?? 0) > .5 ? _cloth[3] : _cloth[0];
+        final fruit = look.season.spring > .5 ? _cloth[3] : _cloth[0];
         box(3, 4, 2, 1, fruit);
         box(7, 2, 1, 2, fruit);
         box(8, 6, 1, 1, fruit);

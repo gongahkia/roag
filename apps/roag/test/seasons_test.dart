@@ -42,6 +42,25 @@ void main() {
     expect(hidden, greaterThan(25));
   });
 
+  test('regional planting keeps wild shrubs and winter dormancy separate', () {
+    const shrub = 'habitat-rounded-shrub';
+    for (final land in Landscape.values) {
+      final look = PlantLook(Seasons(17, land), 36);
+      expect(look(shrub, 5)!.$1, shrub);
+      expect(look.garden(shrub, 5)!.$1, switch (land) {
+        Landscape.temperate => shrub,
+        Landscape.tundra => 'polar-pines',
+        Landscape.desert => 'wild-cactus',
+        Landscape.mushroomForest => 'mushroom',
+        Landscape.crystalHighlands => 'wild-crystal',
+      });
+      expect(
+        look.garden('season-flowers', 5) == null,
+        land == Landscape.tundra || land == Landscape.temperate,
+      );
+    }
+  });
+
   test('weather starts fair, repeats by seed, and never rains in winter', () {
     expect(Weather(9, .1).name, 'clear');
     final kinds = <String>{};

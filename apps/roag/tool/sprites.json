@@ -1097,6 +1097,22 @@
    11,
    12
   ],
+  "yard-paving-flags": [
+   5,
+   5
+  ],
+  "yard-paving-brick": [
+   5,
+   8
+  ],
+  "yard-paving-weave": [
+   6,
+   2
+  ],
+  "yard-paving-diamond": [
+   6,
+   6
+  ],
   "cobble-a": [
    5,
    10
