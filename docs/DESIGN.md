@@ -347,7 +347,9 @@ growth away from the town until seasons.
 - **Paths wear in.** New path cells start at 35% opacity and become solid over a
   day, in eight steps. Busy paths stay dirt for 3 days before turning to cobbles.
   A path left unused by an edit is grassed over across half a day, unless built
-  on (then it goes at once).
+  on (then it goes at once). When a route changes, a short piece of the Urizen
+  crossroads keeps the old branch joined to the new road until it fades.
+  This detail only affects the drawing.
 - **Dev aid.** `?daylen=SECONDS` shortens the day, to watch growth quickly.
 - **Not yet.** Nothing is saved, so a reload starts a fresh town (milestone 7).
 

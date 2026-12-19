@@ -31,6 +31,37 @@ void main() {
   tearDownAll(() => atlas.image.dispose());
 
   test(
+    'old path arms meet a rerouted road until the grass grows back',
+    () async {
+      // the old turns point into a straight road that no longer points back.
+      for (final dir in [0, 2, 4, 6]) {
+        final (dx, dy) = dirs[dir];
+        final old = Detail(
+          Kind.path,
+          4 - dx,
+          4 - dy,
+          mask: 1 << dir,
+          variant: Detail.fadingPath,
+        );
+        final road = Detail(Kind.path, 4, 4, mask: dx == 0 ? 17 : 68);
+        Future<int> join(double opacity) async {
+          final rgba = await pixels((canvas) {
+            drawGround(canvas, atlas, [old, road], {old.key: opacity});
+          });
+          // sample the gap, one pixel in from the edge of the live tile.
+          final x = 54 - dx * 5, y = 54 - dy * 5;
+          return rgba[(y * 120 + x) * 4 + 3];
+        }
+
+        final full = await join(1), fading = await join(.3);
+        expect(full, 255, reason: 'link from ${old.x},${old.y}');
+        expect(fading, inExclusiveRange(0, full));
+        expect(await join(0), 0);
+      }
+    },
+  );
+
+  test(
     'water glints, smoke and hawks move and disappear at zero strength',
     () async {
       final ocean = terrain.ground.indexOf(Ground.deep);

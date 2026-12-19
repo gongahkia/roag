@@ -48,6 +48,8 @@ bool groundLayer(Kind k) =>
 /// one thing that grew out of the town's layout. [key] stays the same while
 /// the thing is still there, so it can fade in once and out once.
 class Detail {
+  static const fadingPath = 200;
+
   Detail(
     this.kind,
     this.x,

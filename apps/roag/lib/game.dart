@@ -445,7 +445,7 @@ class RoagGame extends Game {
         Kind.path,
         d.x,
         d.y,
-        variant: 200 + d.variant,
+        variant: Detail.fadingPath + d.variant,
         mask: d.mask,
       );
       alpha[ghost.key] = from * (1 - step / 8);
@@ -462,7 +462,7 @@ class RoagGame extends Game {
     }
     for (final e in _shown.entries) {
       final d = e.value;
-      if (shown.containsKey(e.key) || d.variant >= 200) continue;
+      if (shown.containsKey(e.key) || d.variant >= Detail.fadingPath) continue;
       if (d.kind == Kind.path &&
           ghostCells.contains(d.y * terrain.width + d.x)) {
         continue;

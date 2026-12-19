@@ -34,11 +34,35 @@ void drawGround(
   PlantLook? look,
 ]) {
   final paths = items.where((d) => d.kind == Kind.path).toList();
-  for (final d in paths) {
-    _pathPass(canvas, atlas, d, edge: true, alpha: alpha[d.key] ?? 1);
+  // a rerouted tile loses the return arm before the old path has faded.
+  // borrow just that arm from the crossroads at the old path's opacity.
+  final joins = <(Detail, Rect, double)>[];
+  final fading = paths.where((d) => d.variant >= Detail.fadingPath);
+  if (fading.isNotEmpty) {
+    final at = {for (final d in paths) (d.x, d.y): d};
+    for (final old in fading) {
+      for (var dir = 0; dir < 8; dir += 2) {
+        if (old.mask & (1 << dir) == 0) continue;
+        final (dx, dy) = dirs[dir];
+        final next = at[(old.x + dx, old.y + dy)];
+        if (next == null || next.mask & (1 << ((dir + 4) % 8)) != 0) continue;
+        final arm = switch (dir) {
+          0 => const Rect.fromLTWH(0, 3, 3, 6),
+          2 => const Rect.fromLTWH(3, 0, 6, 3),
+          4 => const Rect.fromLTWH(9, 3, 3, 6),
+          _ => const Rect.fromLTWH(3, 9, 6, 3),
+        };
+        joins.add((next, arm, alpha[old.key] ?? 1));
+      }
+    }
   }
-  for (final d in paths) {
-    _pathPass(canvas, atlas, d, edge: false, alpha: alpha[d.key] ?? 1);
+  for (final edge in const [true, false]) {
+    for (final (d, arm, opacity) in joins) {
+      _pathPass(canvas, atlas, d, edge: edge, alpha: opacity, arm: arm);
+    }
+    for (final d in paths) {
+      _pathPass(canvas, atlas, d, edge: edge, alpha: alpha[d.key] ?? 1);
+    }
   }
   for (final d in items) {
     if (d.kind != Kind.path) drawDetail(canvas, atlas, null, d, look);
@@ -85,9 +109,10 @@ void _pathPass(
   Detail d, {
   required bool edge,
   double alpha = 1,
+  Rect? arm,
 }) {
   final cobble = d.variant == 1, h = hash(d.x, d.y, 31);
-  final (name, part) = _roadPiece(d.mask, h);
+  final (name, part) = arm == null ? _roadPiece(d.mask, h) : ('road-nswe', arm);
   final src = atlas[name];
   final from = part.shift(src.topLeft);
   var to = part.shift(Offset(d.x * _c, d.y * _c));
