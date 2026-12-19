@@ -124,6 +124,16 @@ class Details {
     _commons(open);
     _promenades(open);
     _paths(steps);
+    // the public square and any paths through a cloister have first claim.
+    for (final plan in layout.complexes.values.toSet()) {
+      if (plan.form != BuildingForm.cloister) continue;
+      for (var y = plan.top + 1; y < plan.bottom; y++) {
+        for (var x = plan.left + 1; x < plan.right; x++) {
+          final i = t.index(x, y);
+          if (open(x, y) && !clears(i)) gardens.add(i);
+        }
+      }
+    }
     _furnish();
     final shopfronts = <int>{};
     for (final e in paths.entries) {
@@ -366,6 +376,14 @@ class Details {
       }
     }
 
+    // the three-storey curtain walls link the existing flag towers.
+    for (final e in layout.complexes.entries) {
+      if (e.value.form != BuildingForm.castle) continue;
+      final site = layout.landmarks[e.key];
+      if (site == null || site == Landmark.clock || site == Landmark.bell) {
+        layout.landmarks[e.key] = Landmark.castle;
+      }
+    }
     addFrontageBuildings(town, layout.landmarks);
     _frontages(open);
 
@@ -378,7 +396,9 @@ class Details {
         Landmark.hearthHall => h == 4,
         Landmark.blacksmith => h == 3,
         null =>
-          layout.houses[i]!.roof != Roof.garden && hash(seed, i, 24) % 5 == 0,
+          !layout.complexes.containsKey(i) &&
+              layout.houses[i]!.roof != Roof.garden &&
+              hash(seed, i, 24) % 5 == 0,
         _ => false,
       };
       if (landmark == Landmark.bell) {

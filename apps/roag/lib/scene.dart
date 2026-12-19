@@ -117,6 +117,7 @@ class TownLayout {
           members.add(j);
         }
       }
+      joinComplex(town, members, houses, complexes);
       // doors on ground floors that face open land to the south.
       final fronts = members.where((i) {
         final x = i % t.width, y = i ~/ t.width;
@@ -142,6 +143,7 @@ class TownLayout {
 
   final Town town;
   final houses = <int, House>{};
+  final complexes = <int, Complex>{};
   final landmarks = <int, Landmark>{};
   final wheelSide = <int, int>{}; // -1 west, 0 south, 1 east
   final anchor = <int, int>{};
@@ -149,6 +151,7 @@ class TownLayout {
 
   // keep one roof treatment across a group, even if only one cell has fittings.
   bool houseRoof(House house) {
+    if (complexes.containsKey(house.origin)) return true;
     bool ordinary(int i) => landmarks[i]?.houseRoof ?? true;
     final north = house.origin, south = north + town.terrain.width;
     bool row(int i) => ordinary(i) && (!house.wide || ordinary(i + 1));
@@ -159,7 +162,9 @@ class TownLayout {
     final house = houses[cell];
     return town.storeys[cell] == 2 &&
         house != null &&
-        (house.wide || house.terraced) &&
+        (house.wide ||
+            house.terraced ||
+            complexes[cell]?.form == BuildingForm.corner) &&
         !landmarks.containsKey(cell);
   }
 }
@@ -674,6 +679,7 @@ LandmarkMotion? _drawBuilding(
   final sprite = Paint()..filterQuality = FilterQuality.none;
   // the last block still shrinks away after it has left the layout.
   final house = layout.houses[i] ?? House.at(town, x, y, h);
+  final plan = layout.complexes[i];
   final westSeam = house.column == 0;
   final special = town.storeys.containsKey(i) ? layout.landmarks[i] : null;
   final landscape = town.terrain.landscape;
@@ -723,7 +729,7 @@ LandmarkMotion? _drawBuilding(
   final id = house.origin;
   final wall = m.walls[hash(seed, id, 1) % m.walls.length];
   final frontage = special?.frontage.isNotEmpty ?? false;
-  final style = special == null || frontage ? landscape : null;
+  final style = special == null || frontage || plan != null ? landscape : null;
   final window = switch (style) {
     Landscape.tundra => m == plank ? 'wall-r04-c004' : 'wall-r02-c003',
     Landscape.desert => 'wall-r03-c016',
@@ -846,8 +852,22 @@ LandmarkMotion? _drawBuilding(
   final west = house.wide
       ? house.column == 0
       : x == 0 || layout.landmarks[i - 1] != special;
+  void trim(Complex plan) => _complexTrim(
+    canvas,
+    atlas,
+    fill,
+    dst,
+    plan,
+    landscape,
+    roof,
+    x,
+    y,
+    h,
+    snow,
+  );
   if (special != null && special.customRoof) {
     drawLandmark(canvas, atlas, special, dst, h, roof, snow, west: west);
+    if (plan != null && special == Landmark.castle) trim(plan);
     return switch (special) {
       Landmark.windmill || Landmark.clock || Landmark.watchtower => motion(),
       Landmark.castle when h >= 5 => motion(),
@@ -858,6 +878,14 @@ LandmarkMotion? _drawBuilding(
       Landmark.floatingShrine when h == 2 => motion(),
       _ => null,
     };
+  }
+  // a wing behind the slope needs a solid join under its clipped corners.
+  if (plan != null &&
+      house.row == 0 &&
+      layout.complexes.containsKey(i - t.width) &&
+      town.heightAt(x, y - 1) == h &&
+      town.lift(x, y - 1) == lift) {
+    canvas.drawRect(dst, fill..color = _shade(roof, .72));
   }
   final ordinary = layout.houseRoof(house);
   final profile = frontage && house.roof == Roof.garden
@@ -879,6 +907,7 @@ LandmarkMotion? _drawBuilding(
       ordinary ? profile : null,
     );
   }
+  if (plan != null) trim(plan);
   if (special != null) {
     drawLandmark(canvas, atlas, special, dst, h, roof, snow, west: west);
     if (special == Landmark.schoolhouse && west) return motion();
@@ -905,8 +934,7 @@ void _tiledRoof(
   final profile = houseProfile ?? Roof.ridge;
   final seed = terrain.seed, landscape = terrain.landscape;
   final left = dst.left, top = dst.top, id = house.origin;
-  final westSeam = house.column == 0,
-      eastSeam = !house.wide || house.column == 1;
+  final westSeam = house.column == 0, eastSeam = house.column == house.span - 1;
   final depth = house.deep ? 2 * _c : _c, ridge = (depth * .42).round();
   final strip = (house.deep ? 1 + house.row : 0) * _c;
   final roof = roofColors[colour];

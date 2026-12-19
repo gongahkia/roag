@@ -167,6 +167,10 @@ Update it as work lands.
 | 11a.4 | Five landmarks each for mushroom forest and crystal highlands | **Done** |
 | 11b | Regional streets, gardens and building connections | **Done** |
 | 11c | Regional atmosphere | **Done** |
+| 12a | Multi-row buildings and connected wings | **Done** |
+| 12b | Neighbourhoods shaped by nearby buildings and terrain | Planned |
+| 12c | Local activities and occasional celebrations | Planned |
+| 12d | Undo and redo by stroke | Planned |
 
 ## Milestone 0 · Setup (done)
 
@@ -997,3 +1001,42 @@ the changing light, mist, aurora, heat shimmer, floating lights and rays.
 For unsaved previews, use `?weather=clear&seed=36&time=.09` for the mist,
 seed 3307111766 at .38 for heat, or seeds 3793781010, 2547446903 and
 3929933799 at .86 for the three night effects.
+
+## Milestone 12 · Towns with character
+
+The owner chose all four layers. Buildings can occupy up to 5×5 cells
+per wing. Neighbourhoods emerge from nearby buildings, density and terrain.
+They share themes across landscapes with local architecture, decoration
+and activities. Small activities happen regularly and larger celebrations
+occasionally. Keep the art to Urizen and ROAG's existing procedural
+techniques throughout this milestone.
+
+## Milestone 12a · Multi-row buildings
+
+Use the same add and remove controls. Each complete group of blocks
+connected along their edges is read in both directions. The forms below
+can turn or mirror. Keep the stacks at equal height unless indicated.
+
+| Footprint | Result |
+|---|---|
+| L with one-cell-wide arms | Corner house with a gallery wrapping the roof edge |
+| U with three complete sides | Courtyard residence with lanterns |
+| Hollow rectangle | Cloister with a row of arches and a garden on free interior cells |
+| Solid rectangle at least 2×3, one or two storeys | Manor with dormers |
+| Same rectangle, three to eight storeys | Civic hall with columns, banners and a regional crest |
+| Solid rectangle with at least three levels, stepping by one storey per row or column | Roof gardens on the lower steps. Descend towards the viewer or sideways for the clearest view |
+| Ring or filled rectangle with at least two corner towers of five to eight storeys and all other stacks three high | Castle with flags, battlements and local emblems |
+| A U or ring around water, or a level group in one of these shapes or a rectangle on stilts | Canal houses with timber landings and ship's wheels |
+
+A level 2×2 on land keeps its hipped roof. Larger solid, level rectangles
+divide into adjoining wings of up to five cells per side. Other unmatched
+shapes retain the existing house and landmark rules. Roofs join at the
+same height and lift. A stilt roof stays separate from one on dry land.
+Roads and public squares have first claim on garden space. Water stays
+open for the existing docks and routes. Individual blocks remain editable.
+Loading a town derives the group from its saved blocks without new fields.
+
+Urizen supplies the walls, windows, plants, arches, lanterns, shields,
+banners, busts, wheels, towers and regional emblems. Code draws roof
+profiles and joins, dormers, rails, columns, landings, trim, flag motion,
+shadows, snow and light.

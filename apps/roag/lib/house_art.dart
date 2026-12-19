@@ -81,7 +81,7 @@ void _regionalRoof(
   Color roof,
   double snow,
 ) {
-  final width = house.wide ? 24.0 : 12.0, depth = house.deep ? 24.0 : 12.0;
+  final width = house.span * _c, depth = house.deep ? 24.0 : 12.0;
   final mid = width / 2;
   canvas.save();
   canvas.clipRect(tile, doAntiAlias: false);
@@ -202,4 +202,126 @@ void _regionalRoof(
       box(0, depth - 1, width, 1, shade);
   }
   canvas.restore();
+}
+
+// fittings follow the roof cell while it bounces, and stay out of lit panes.
+void _complexTrim(
+  Canvas canvas,
+  SpriteAtlas atlas,
+  Paint fill,
+  Rect tile,
+  Complex plan,
+  Landscape land,
+  Color roof,
+  int x,
+  int y,
+  int height,
+  double snow,
+) {
+  final left = tile.left, top = tile.top;
+  final end = x == plan.left || x == plan.right;
+  final front = y == plan.bottom;
+  final centre = (plan.left + plan.right - 2 * x) * 6.0;
+  final middle = centre.abs() <= 6;
+  final (trim, emblem) = switch (land) {
+    Landscape.temperate => (const Color(0xffffd589), 'works-buckler'),
+    Landscape.tundra => (const Color(0xffcce9ff), 'works-mountain'),
+    Landscape.desert => (const Color(0xffffdc93), 'world-star'),
+    Landscape.mushroomForest => (const Color(0xffffbe72), 'mushroom'),
+    Landscape.crystalHighlands => (const Color(0xff8cf4ff), 'world-gem'),
+  };
+  final dark = _shade(roof, .47);
+  void box(double dx, double dy, double w, double h, Color c) {
+    canvas.drawRect(Rect.fromLTWH(left + dx, top + dy, w, h), fill..color = c);
+  }
+
+  void sprite(String name, double dy, double size, Color c) {
+    atlas.draw(
+      canvas,
+      name,
+      Rect.fromLTWH(left + (12 - size) / 2, top + dy, size, size),
+      paint: Paint()
+        ..filterQuality = FilterQuality.none
+        ..colorFilter = ColorFilter.mode(c, BlendMode.srcIn),
+    );
+  }
+
+  // centre a single crest across the seam on even-width buildings.
+  void crest(String name) {
+    canvas.save();
+    canvas.clipRect(tile, doAntiAlias: false);
+    canvas.translate(centre, 0);
+    box(1, 2, 10, 8, dark);
+    sprite(name, 0, 11, trim);
+    canvas.restore();
+  }
+
+  if ((plan.form == BuildingForm.manor || plan.form == BuildingForm.hall) &&
+      plan.depth >= 4 &&
+      y == plan.top + 1 &&
+      !end) {
+    _gable(canvas, fill, tile, roof, true, snow);
+  }
+  switch (plan.form) {
+    case BuildingForm.corner:
+      // return the gallery along the outer side of the wing.
+      _rail(canvas, fill, left, tile.bottom);
+      if (end) {
+        final edge = x == plan.left ? 0.0 : 10.0;
+        final start = y == plan.top ? 6.0 : 0.0;
+        box(edge, start, 2, 10 - start, dark);
+        box(edge, start, 1, 10 - start, trim);
+        for (var k = start + 1; k < 9; k += 4) {
+          box(edge, k, 2, 1, trim);
+        }
+      }
+    case BuildingForm.court:
+      box(0, 10, 12, 2, dark);
+      box(0, 10, 12, 1, trim);
+      if (end && front) {
+        sprite('reading-lantern', 2, 9, dark);
+        sprite('reading-lantern', 1, 9, trim);
+      }
+    case BuildingForm.cloister:
+      box(0, 5, 12, 7, dark);
+      sprite('yard-arch', 0, 12, trim);
+      if (front && !end && snow < .5) {
+        sprite('season-flowers', -3, 8, const Color(0xffffa798));
+      }
+    case BuildingForm.manor:
+      if (!front) return;
+      if (end) _gable(canvas, fill, tile, roof, true, snow);
+      box(0, 11, 12, 1, trim);
+      if (middle && !end) crest('works-bust');
+    case BuildingForm.hall:
+      if (!front) return;
+      box(0, 10, 12, 2, dark);
+      box(0, 10, 12, 1, trim);
+      for (final dx in [0.0, 10.0]) {
+        box(dx, 12, 2, height * 12.0, trim);
+        box(dx + 1, 12, 1, height * 12.0, dark);
+      }
+      if (middle) {
+        crest(emblem);
+      } else if (end) {
+        sprite('workshop-banner', 1, 10, trim);
+      }
+    case BuildingForm.terraces:
+      box(0, 11, 12, 1, trim);
+    case BuildingForm.castle:
+      box(0, 10, 12, 2, dark);
+      box(0, 10, 12, 1, trim);
+      if (height >= 5) {
+        sprite(emblem, 1, 9, trim);
+      } else if (middle && front) {
+        crest('workshop-banner');
+      }
+    case BuildingForm.canal:
+      final deck = (height + 1) * 12.0;
+      box(0, deck - 1, 12, 2, const Color(0xff573928));
+      box(0, deck - 1, 12, 1, const Color(0xffd7a56a));
+      box(1, deck - 3, 2, 4, const Color(0xff70442d));
+      box(1, deck - 3, 2, 1, trim);
+      if (end && front) sprite('village-wheel', 1, 10, trim);
+  }
 }

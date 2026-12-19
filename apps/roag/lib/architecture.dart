@@ -2,6 +2,8 @@ import 'rng.dart';
 import 'terrain.dart';
 import 'town.dart';
 
+part 'complexes.dart';
+
 enum Neighbourhood { rural, centre, coast }
 
 enum Roof { ridge, gable, dormer, hip, garden }
@@ -12,7 +14,7 @@ class House {
     this.origin,
     this.column,
     this.row,
-    this.wide,
+    this.span,
     this.deep,
     this.terraced,
     this.area,
@@ -21,7 +23,9 @@ class House {
   );
 
   final int origin, column, row, colour;
-  final bool wide, deep, terraced;
+  final int span;
+  bool get wide => span > 1;
+  final bool deep, terraced;
   final Neighbourhood area;
   final Roof roof;
 
@@ -77,7 +81,7 @@ class House {
       origin,
       x - left,
       y - top,
-      wide,
+      wide ? 2 : 1,
       deep,
       terraced,
       area,
