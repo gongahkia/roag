@@ -23,12 +23,28 @@ enum Landmark {
   schoolhouse([2, 1, 2]),
   theatre([2, 3, 3, 2]),
   courthouse([3, 4, 3]),
-  guildHall([4, 3, 4]);
+  guildHall([4, 3, 4]),
+  greenhouse([1, 2, 2, 1], Landscape.temperate),
+  townHall([2, 4, 4, 2], Landscape.temperate),
+  vineyard([1, 1, 2], Landscape.temperate),
+  waterGarden([2, 1, 1, 2], Landscape.temperate),
+  clockworkWorkshop([1, 4, 1], Landscape.temperate),
+  bathhouse([1, 2, 2, 1], Landscape.tundra),
+  mountainLodge([2, 4, 4, 2], Landscape.tundra),
+  icehouse([1, 1, 2], Landscape.tundra),
+  timberLonghouse([2, 1, 1, 2], Landscape.tundra),
+  hearthHall([1, 4, 1], Landscape.tundra),
+  oasisPavilion([1, 2, 2, 1], Landscape.desert),
+  domedPalace([2, 4, 4, 2], Landscape.desert),
+  windcatcher([1, 1, 2], Landscape.desert),
+  caravanserai([2, 1, 1, 2], Landscape.desert),
+  minaret([1, 4, 1], Landscape.desert);
 
-  const Landmark([this.frontage = const []]);
+  const Landmark([this.frontage = const [], this.landscape]);
   final List<int> frontage;
-  bool get shared => frontage.isNotEmpty;
-  bool get houseRoof => shared || this == shop;
+  final Landscape? landscape;
+  bool get houseRoof =>
+      this == shop || frontage.isNotEmpty && landscape == null;
 
   bool get customRoof => switch (this) {
     _ when houseRoof => false,
@@ -38,7 +54,7 @@ enum Landmark {
 
   // Do not light windows behind a clock, lantern or covered frontage.
   bool covered(int k, int height) => switch (this) {
-    _ when shared => height > 1 && k == height - 1,
+    _ when frontage.isNotEmpty => height > 1 && k == height - 1,
     boathouse || market || warehouse => k == 0,
     lighthouse || windmill || watermill || farmhouse => k > 0,
     church => height == 4 && k == height - 1,
@@ -174,19 +190,30 @@ Map<int, Landmark> landmarks(
 
 // match complete rows after reserving waterfront sites and towers. A shop
 // may join the frontage, but a competing landmark keeps the whole row out.
-final _shared = Landmark.values.where((kind) => kind.shared).toList();
+final _frontages = {
+  for (final land in Landscape.values)
+    land: [
+      for (final kind in Landmark.values)
+        if (kind.frontage.isNotEmpty &&
+            (kind.landscape == null || kind.landscape == land))
+          kind,
+    ],
+};
 
-void addSharedBuildings(Town town, Map<int, Landmark> sites) {
+void addFrontageBuildings(Town town, Map<int, Landmark> sites) {
   final t = town.terrain, w = t.width;
   bool land(int x, int y) => town.heightAt(x, y) > 0 && !t.at(x, y).water;
   for (final i in town.storeys.keys) {
     final x = i % w, y = i ~/ w;
     if (!land(x, y) || land(x - 1, y)) continue;
-    for (final kind in _shared) {
+    for (final kind in _frontages[t.landscape]!) {
       final row = kind.frontage;
-      if (row.first != town.storeys[i] || land(x + row.length, y)) continue;
+      final reverse = row.first != town.storeys[i];
+      if (reverse && row.last != town.storeys[i]) continue;
+      if (land(x + row.length, y)) continue;
       var matches = true;
-      for (final (dx, h) in row.indexed) {
+      for (var dx = 0; dx < row.length; dx++) {
+        final h = row[reverse ? row.length - 1 - dx : dx];
         final site = sites[i + dx];
         if (!land(x + dx, y) ||
             town.storeys[i + dx] != h ||

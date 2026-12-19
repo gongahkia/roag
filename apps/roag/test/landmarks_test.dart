@@ -172,7 +172,114 @@ void main() {
     expect(at(13, 7), isNot(Landmark.library));
   });
 
-  test('save round trip derives and renders all landmarks', () async {
+  const shapes = [
+    [1, 2, 2, 1],
+    [2, 4, 4, 2],
+    [1, 1, 2],
+    [2, 1, 1, 2],
+    [1, 4, 1],
+  ];
+  const regional = {
+    Landscape.temperate: [
+      Landmark.greenhouse,
+      Landmark.townHall,
+      Landmark.vineyard,
+      Landmark.waterGarden,
+      Landmark.clockworkWorkshop,
+    ],
+    Landscape.tundra: [
+      Landmark.bathhouse,
+      Landmark.mountainLodge,
+      Landmark.icehouse,
+      Landmark.timberLonghouse,
+      Landmark.hearthHall,
+    ],
+    Landscape.desert: [
+      Landmark.oasisPavilion,
+      Landmark.domedPalace,
+      Landmark.windcatcher,
+      Landmark.caravanserai,
+      Landmark.minaret,
+    ],
+  };
+
+  test(
+    'the saved landscape chooses each local frontage, including mirrored rows',
+    () async {
+      final atlas = await SpriteAtlas.load();
+      addTearDown(atlas.image.dispose);
+      for (final landscape in Landscape.values) {
+        // override the seed's default as when restoring an older town.
+        final land = Terrain(42, width: 32, height: 16, landscape: landscape);
+        land.ground.fillRange(0, land.ground.length, Ground.meadow);
+        land.props.clear();
+        town = Town(land);
+        final expected = <int, Landmark>{};
+        for (final (j, heights) in shapes.indexed) {
+          final x = j * 5;
+          row(x, 7, heights);
+          final kind = regional[landscape]?[j];
+          if (kind == null) continue;
+          for (var dx = 0; dx < heights.length; dx++) {
+            expected[land.index(x + dx, 7)] = kind;
+          }
+        }
+        row(29, 7, [2, 1, 1]);
+        if (regional[landscape] case final kinds?) {
+          for (var x = 29; x < 32; x++) {
+            expected[land.index(x, 7)] = kinds[2];
+          }
+        }
+        final raw = WorldSave(
+          1,
+          1,
+          false,
+          {
+            for (final e in town.storeys.entries.toList().reversed)
+              e.key: (e.value, 0.0),
+          },
+          {},
+          {},
+          landscape: landscape,
+        ).encode();
+        final restored = Town(land);
+        WorldSave.decode(raw, restored, 4).restore(restored);
+        expect(restored.storeys, town.storeys);
+        final details = Details(restored);
+        final local = Map.of(details.layout.landmarks)
+          ..removeWhere((_, kind) => kind.landscape == null);
+        expect(local, expected, reason: landscape.name);
+        final scene = recordScene(restored, atlas, details);
+        addTearDown(scene.dispose);
+        if (landscape == Landscape.temperate) {
+          expect(scene.motion[7]!.map((m) => m.kind), [
+            Landmark.townHall,
+            Landmark.clockworkWorkshop,
+          ]);
+        }
+        if (landscape == Landscape.tundra) {
+          expect(scene.chimneys[7], hasLength(3));
+          expect(scene.glows[7], hasLength(1));
+        }
+        if (expected.isEmpty) continue;
+        restored.lower(30, 7);
+        expect(
+          Details(restored).layout.landmarks[land.index(29, 7)]?.landscape,
+          isNull,
+        );
+      }
+    },
+  );
+
+  test('a waterfront landmark reserves its part of a local frontage', () {
+    row(2, 5, [2, 1, 1, 2]);
+    expect(at(2, 5), Landmark.waterGarden);
+    t.ground[t.index(1, 5)] = Ground.river;
+    expect(at(2, 5), Landmark.watermill);
+    expect(at(5, 5), isNot(Landmark.waterGarden));
+  });
+
+  test('save round trip derives and renders all common landmarks', () async {
     row(51, 47, [2, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 5]);
     row(67, 47, [1, 1, 5, 1, 1]);
     row(74, 47, [2, 4, 2]);
@@ -192,7 +299,14 @@ void main() {
       row(40 + 5 * j, 65, heights);
     }
     final before = Details(town).layout.landmarks;
-    expect(before.values.toSet(), Landmark.values.toSet());
+    expect(
+      before.values.toSet(),
+      Landmark.values.where((k) => k.landscape == null).toSet(),
+    );
+    expect({
+      ...before.values,
+      ...regional.values.expand((kinds) => kinds),
+    }, Landmark.values.toSet());
     final raw = WorldSave(
       1,
       1,

@@ -248,6 +248,7 @@ void main() {
         });
     for (final kind in [
       Landmark.windmill,
+      Landmark.clockworkWorkshop,
       Landmark.castle,
       Landmark.watchtower,
       Landmark.shop,
@@ -257,10 +258,12 @@ void main() {
       expect(await frame(kind, .8, .375), isNot(start), reason: kind.name);
       expect(await frame(kind, 0, .5), start);
     }
-    final noon = await frame(Landmark.clock, 0, .375);
-    expect(await frame(Landmark.clock, 15, .375), noon);
-    expect(await frame(Landmark.clock, 0, .5), isNot(noon));
-    expect(await frame(Landmark.clock, 0, .375 + 1 / 96), isNot(noon));
+    for (final kind in [Landmark.clock, Landmark.townHall]) {
+      final noon = await frame(kind, 0, .375);
+      expect(await frame(kind, 15, .375), noon);
+      expect(await frame(kind, 0, .5), isNot(noon));
+      expect(await frame(kind, 0, .375 + 1 / 96), isNot(noon));
+    }
   });
 
   test('the night beam sweeps across water and stays off land', () async {

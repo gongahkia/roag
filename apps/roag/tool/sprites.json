@@ -1,6 +1,46 @@
 {
  "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
  "tiles": {
+  "works-cog": [
+   19,
+   59
+  ],
+  "works-grapes": [
+   17,
+   11
+  ],
+  "works-mountain": [
+   34,
+   15
+  ],
+  "works-logs": [
+   23,
+   0
+  ],
+  "works-hearth": [
+   42,
+   1
+  ],
+  "works-buckler": [
+   12,
+   28
+  ],
+  "works-wagon": [
+   29,
+   32
+  ],
+  "works-boiler": [
+   25,
+   26
+  ],
+  "works-bust": [
+   24,
+   26
+  ],
+  "works-tub": [
+   13,
+   59
+  ],
   "workshop-bread": [
    20,
    2

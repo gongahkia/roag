@@ -163,7 +163,7 @@ Update it as work lands.
 | 10c | Mushroom forest and crystal highlands | **Done** |
 | 11a.1 | Regional house silhouettes and façades | **Done** |
 | 11a.2 | Eight new building types shared by every landscape | **Done** |
-| 11a.3 | Five landmarks each for temperate land, tundra and desert | Planned |
+| 11a.3 | Five landmarks each for temperate land, tundra and desert | **Done** |
 | 11a.4 | Five landmarks each for mushroom forest and crystal highlands | Planned |
 | 11b | Regional streets, gardens and building connections | Planned |
 | 11c | Regional atmosphere | Planned |
@@ -894,3 +894,29 @@ Urizen supplies the emblems, instruments, shelves, banners, wheat, flames,
 bell, lanterns, clock face and stone arches. Code draws the shopfronts,
 awning stripes, beams, book colours, curtains, columns, marquee, clock
 hands, chimneys, smoke, snow and night lighting.
+
+## Milestone 11a.3 · Landmarks of the three natural landscapes
+
+Five new rows have a different meaning in each landscape. The same
+recognition rules as 11a.2 apply, including priority for existing
+landmarks. A row can face either way. The saved landscape determines
+the result even when the name would generate different land today.
+
+| Storeys | Temperate | Tundra | Desert |
+|---|---|---|---|
+| 1–2–2–1 | Greenhouse | Bathhouse | Oasis pavilion |
+| 2–4–4–2 | Town hall | Mountain lodge | Domed palace |
+| 1–1–2 or 2–1–1 | Vineyard | Icehouse | Windcatcher |
+| 2–1–1–2 | Water garden | Timber longhouse | Caravanserai |
+| 1–4–1 | Clockwork workshop | Hearth hall | Minaret |
+
+The town hall clock follows the day. The workshop cog keeps turning
+while paused. Bathhouse chimneys and the hearth hall use the existing
+smoke effect. The hearth glows at night. All are visual details derived
+from the blocks. There are no additional controls, unlocks or save fields.
+
+Urizen supplies the plants, fruit, barrels, fountains, busts, banner, clock
+face, cog, boilers, tubs, peaks, logs, shields, hearth, flame, wagon and
+arches. Code draws glass panes, trellises, pools, roof slopes, domes,
+ice blocks, chimneys, vents, awnings, balconies, stonework, trim, clock
+hands, shadows, smoke, snow and light.

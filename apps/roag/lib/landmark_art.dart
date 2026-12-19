@@ -79,7 +79,264 @@ void drawLandmark(
     box(3, 15, 6, 6, _cream); // clear the printed hands inside the dial
   }
 
+  const jade = Color(0xff327773), aqua = Color(0xff70cecb);
+  const sand = Color(0xffffd494), clay = Color(0xffa95738);
+  const frost = Color(0xffa5d4ed), pine = Color(0xff365a55);
+
+  void band(double y, Color c) {
+    box(0, y, 12, 2, c);
+    box(0, y + 2, 12, 1, _ink);
+    ledge(0, y, 12);
+  }
+
+  // two adjoining cells form the two halves of one pitched roof.
+  void pitch(Color c) {
+    for (var j = 0; j < 6; j++) {
+      final x = west ? 10.0 - j * 2 : j * 2.0;
+      box(x, j * 2.0, 2, 12 - j * 2.0, c);
+      if (!west) box(x, j * 2.0, 2, 12 - j * 2.0, const Color(0x550e1a22));
+      box(x, j * 2.0, 2, 1, _cream);
+      ledge(x, j * 2.0, 2);
+    }
+    box(0, 11, 12, 1, _ink);
+  }
+
+  void pool() {
+    box(0, 3, 12, 9, _stone);
+    box(0, 4, 12, 6, jade);
+    box(1, 5, 10, 4, aqua);
+    box(2, 6, 4, 1, _ice);
+    ledge(0, 3, 12);
+    ledge(0, 10, 12);
+  }
+
+  void dome(bool wide) {
+    for (var j = 0; j < 6; j++) {
+      final inset = const [5, 3, 2, 1, 1, 0][j].toDouble();
+      final y = 2.0 + j;
+      if (wide) {
+        box(
+          west ? inset * 2 : 0,
+          y,
+          12 - inset * 2,
+          10 - j.toDouble(),
+          west ? aqua : jade,
+        );
+      } else {
+        box(inset, y, 12 - inset * 2, 10 - j.toDouble(), jade);
+        box(inset, y, 6 - inset, 10 - j.toDouble(), aqua);
+      }
+    }
+    box(wide ? (west ? 11 : 0) : 5, -2, wide ? 1 : 2, 5, _gold);
+    band(10, _gold);
+  }
+
   switch (kind) {
+    case Landmark.greenhouse:
+      // glass bays with a continuous frame across the central pair.
+      final tall = height == 2;
+      final end = tall ? 23.0 : 11.0;
+      for (var j = 0; j < 4; j++) {
+        final inset = const [5.0, 3.0, 1.0, 0.0][j];
+        final l = tall && !west ? 0.0 : inset;
+        final r = tall && west ? 0.0 : inset;
+        box(l, j * 2.0, 12 - l - r, end - j * 2, aqua);
+        box(l, j * 2.0, 12 - l - r, 1, jade);
+        ledge(l, j * 2.0, (12 - l - r).toInt());
+      }
+      if (tall) {
+        final plant = west ? 'habitat-broad-leaf' : 'habitat-leafy-shoot';
+        tile(plant, 0, 11, 12, pine);
+      }
+      tile('habitat-rounded-shrub', 1, end - 9, 10, pine);
+      for (final x in [0.0, 5.0, 11.0]) {
+        box(x, x == 5 ? 1 : 6, 1, end - (x == 5 ? 1 : 6), jade);
+      }
+      box(0, end - 5, 12, 1, _ice);
+      box(0, end, 12, 1, pine);
+    case Landmark.townHall:
+      if (height == 4) {
+        pitch(_red);
+        box(0, 12, 12, 12, _ink);
+        if (west) {
+          dial();
+        } else {
+          tile('workshop-banner', 0, 12, 12, _gold);
+        }
+      } else {
+        peak(0, _red);
+        box(0, 12, 12, 12, _slate);
+        tile('works-bust', 0, 12, 12, _cream);
+      }
+      for (final x in [0.0, 10.0]) {
+        box(x, 24, 2, base - 24, _cream);
+        box(x + 1, 24, 1, base - 24, _stone);
+      }
+      band(22, _cream);
+    case Landmark.vineyard:
+      if (height == 2) {
+        peak(0, _red);
+        box(0, 12, 12, 12, _wood);
+        tile('ferry-barrel', 0, 12, 12, _gold);
+      } else {
+        box(0, 2, 12, 2, _wood);
+        box(0, 3, 1, 9, _wood);
+        box(11, 3, 1, 9, _wood);
+        tile('habitat-rounded-shrub', 0, -3, 12, pine);
+        tile('works-grapes', west ? 1 : 3, 3, 9, const Color(0xff873e79));
+        ledge(0, 2, 12);
+      }
+      band(base - 13, _timber);
+    case Landmark.waterGarden:
+      if (height == 1) {
+        pool();
+        tile('shore-waterlily', west ? 1 : 3, 1, 9, pine);
+        box(west ? 5 : 7, 5, 2, 2, const Color(0xffffa8bc));
+      } else {
+        peak(0, jade);
+        box(0, 12, 12, 12, _slate);
+        tile('town-fountain', 0, 12, 12, aqua);
+      }
+    case Landmark.clockworkWorkshop:
+      if (height == 4) {
+        peak(0, _slate);
+        box(0, 12, 12, 12, _ink);
+        band(23, _timber);
+      } else {
+        box(0, 4, 12, 8, _slate);
+        tile('works-boiler', 0, -1, 12, _gold);
+        band(10, _timber);
+      }
+      band(base - 13, _wood);
+    case Landmark.bathhouse:
+      if (height == 2) {
+        pitch(pine);
+        box(0, 12, 12, 12, _wood);
+        box(2, 15, 9, 5, aqua);
+        tile('works-tub', 0, 12, 12, _cream);
+      } else {
+        pool();
+        tile('ferry-barrel', west ? 0 : 4, 3, 8, _wood);
+      }
+      band(base - 13, pine);
+    case Landmark.mountainLodge:
+      if (height == 4) {
+        pitch(pine);
+      } else {
+        peak(0, pine);
+      }
+      box(0, 12, 12, 12, _wood);
+      tile(height == 4 ? 'works-mountain' : 'spruce', 0, 12, 12, _ice);
+      for (var x = 1.0; x < 12; x += 3) {
+        box(x, base - 17, 1, 5, _wood);
+      }
+      band(base - 17, _timber);
+      band(base - 13, _wood);
+    case Landmark.icehouse:
+      for (var j = 0; j < 4; j++) {
+        final inset = const [4.0, 2.0, 1.0, 0.0][j];
+        box(inset, j * 3.0, 12 - inset * 2, 3, frost);
+        box(inset, j * 3.0, 12 - inset * 2, 1, _ice);
+        box(j.isEven ? 5 : 8, j * 3.0, 1, 3, _ice);
+      }
+      if (height == 2) {
+        box(0, 12, 12, 12, _slate);
+        tile('winter-sparkles', 0, 12, 12, _ice);
+      }
+      band(base - 13, _slate);
+    case Landmark.timberLonghouse:
+      if (height == 2) {
+        peak(0, _red);
+        box(0, 12, 12, 12, _wood);
+        tile('works-buckler', 0, 12, 12, _gold);
+      } else {
+        box(0, 1, 12, 11, _wood);
+        for (var j = 0.0; j < 4; j++) {
+          box(0, 1 + j * 3, 12, 2, _timber);
+          ledge(0, 1 + j * 3, 12);
+        }
+      }
+      band(base - 13, _wood);
+    case Landmark.hearthHall:
+      peak(0, _red);
+      if (height == 4) {
+        box(0, 12, 12, 12, _ink);
+        tile('works-hearth', 0, 12, 12, _stone);
+        tile('workshop-flame', 1, 14, 9, _gold);
+        band(23, _red);
+      } else {
+        tile('works-logs', 0, 1, 10, _timber);
+      }
+      band(base - 13, _wood);
+    case Landmark.oasisPavilion:
+      if (height == 2) {
+        for (var x = 0.0; x < 12; x += 3) {
+          box(x, 4, 3, 9, x % 6 == 0 ? jade : sand);
+        }
+        box(0, 13, 12, 11, _ink);
+        tile('town-fountain', 0, 12, 12, aqua);
+      } else {
+        pool();
+        tile(west ? 'habitat-palm-a' : 'habitat-palm-b', 0, -3, 12, pine);
+      }
+      band(base - 13, jade);
+    case Landmark.domedPalace:
+      dome(height == 4);
+      box(0, 13, 12, 11, jade);
+      tile('wall-r03-c016', 0, 12, 12, sand);
+      band(23, _gold);
+      for (final x in [0.0, 10.0]) {
+        box(x, 26, 2, base - 26, sand);
+      }
+    case Landmark.windcatcher:
+      if (height == 2) {
+        box(1, 0, 10, 24, sand);
+        for (var x = 2.0; x < 11; x += 3) {
+          box(x, 2, 2, 16, _wood);
+          box(x, 4, 1, 14, clay);
+        }
+        band(0, clay);
+        band(19, jade);
+      } else {
+        box(0, 4, 12, 8, sand);
+        box(1, 5, 10, 4, clay);
+        for (var x = 2.0; x < 12; x += 4) {
+          box(x, 5, 1, 4, sand);
+        }
+        band(10, jade);
+      }
+    case Landmark.caravanserai:
+      if (height == 2) {
+        box(0, 3, 12, 21, sand);
+        for (var x = 0.0; x < 12; x += 4) {
+          box(x, 1, 2, 4, sand);
+        }
+        band(7, clay);
+        tile('works-wagon', 0, 12, 12, _wood);
+      } else {
+        box(0, 2, 12, 10, _wood);
+        tile('yard-arch', 0, 1, 12, sand);
+      }
+      band(base - 13, clay);
+    case Landmark.minaret:
+      if (height == 4) {
+        dome(false);
+        box(5, -6, 2, 5, _gold);
+        box(4, -4, 4, 2, _gold);
+        box(0, 13, 12, 11, sand);
+        for (final x in [2.0, 5.0, 8.0]) {
+          box(x, 14, 2, 8, _wood);
+        }
+        for (var x = 0.0; x < 12; x += 3) {
+          box(x, 20, 1, 4, clay);
+        }
+        band(23, jade);
+        band(35, sand);
+      } else {
+        box(0, 4, 12, 8, sand);
+        tile('wall-r03-c016', 0, 2, 12, clay);
+        band(10, jade);
+      }
     case Landmark.bakery:
       if (height == 2) {
         box(0, 12, 12, 12, _wood);
@@ -389,7 +646,18 @@ class LandmarkMotion {
           const Rect.fromLTWH(-2, 0, 4, 4),
           _board,
         );
-      case Landmark.clock || Landmark.schoolhouse:
+      case Landmark.clockworkWorkshop:
+        canvas.translate(6, 18);
+        canvas.rotate(clock * .45 + phase);
+        atlas.draw(
+          canvas,
+          'works-cog',
+          const Rect.fromLTWH(-6, -6, 12, 12),
+          paint: Paint()
+            ..colorFilter = const ColorFilter.mode(_gold, BlendMode.srcIn),
+        );
+        box(-1, -1, 2, 2, _cream);
+      case Landmark.clock || Landmark.schoolhouse || Landmark.townHall:
         canvas.translate(6, 18);
         // solar noon is halfway between dawn and dusk (.05 and .70).
         final hours = (day - .375) * 24;

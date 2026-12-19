@@ -374,6 +374,12 @@ SceneLayers recordScene(
               3,
               2,
             ),
+            Landmark.hearthHall when h == 4 => Rect.fromLTWH(
+              left + 4,
+              base - 42,
+              4,
+              3,
+            ),
             Landmark.inn when h == 2 => Rect.fromLTWH(
               left + 4,
               base - 20,
@@ -718,8 +724,8 @@ LandmarkMotion? _drawBuilding(
   }
   final id = house.origin;
   final wall = m.walls[hash(seed, id, 1) % m.walls.length];
-  final shared = special?.shared ?? false;
-  final style = special == null || shared ? landscape : null;
+  final frontage = special?.frontage.isNotEmpty ?? false;
+  final style = special == null || frontage ? landscape : null;
   final window = switch (style) {
     Landscape.tundra => m == plank ? 'wall-r04-c004' : 'wall-r02-c003',
     Landscape.desert => 'wall-r03-c016',
@@ -771,7 +777,7 @@ LandmarkMotion? _drawBuilding(
       piece = door;
       windows.add(Window(dst, door, y, i * Town.maxStoreys));
     } else if (balcony ||
-        k == 0 && (shared || house.wide || house.terraced) ||
+        k == 0 && (frontage || house.wide || house.terraced) ||
         hash01(seed, i, k + 10) < (k == 0 ? .35 : .6)) {
       piece = window;
       windows.add(Window(dst, window, y, i * Town.maxStoreys + k));
@@ -839,16 +845,23 @@ LandmarkMotion? _drawBuilding(
     h,
     hash01(seed, i, 71) * 2 * pi,
   );
+  final west = house.wide
+      ? house.column == 0
+      : x == 0 || layout.landmarks[i - 1] != special;
   if (special != null && special.customRoof) {
-    drawLandmark(canvas, atlas, special, dst, h, roof, snow);
+    drawLandmark(canvas, atlas, special, dst, h, roof, snow, west: west);
     return switch (special) {
       Landmark.windmill || Landmark.clock || Landmark.watchtower => motion(),
       Landmark.castle when h >= 5 => motion(),
+      Landmark.townHall when west && h == 4 => motion(),
+      Landmark.clockworkWorkshop when h == 4 => motion(),
       _ => null,
     };
   }
   final ordinary = layout.houseRoof(house);
-  final profile = shared && house.roof == Roof.garden ? Roof.ridge : house.roof;
+  final profile = frontage && house.roof == Roof.garden
+      ? Roof.ridge
+      : house.roof;
   if (ordinary && profile != Roof.garden && landscape != Landscape.temperate) {
     _regionalRoof(canvas, atlas, fill, dst, house, landscape, roof, snow);
   } else {
@@ -866,9 +879,6 @@ LandmarkMotion? _drawBuilding(
     );
   }
   if (special != null) {
-    final west = house.wide
-        ? house.column == 0
-        : x == 0 || layout.landmarks[i - 1] != special;
     drawLandmark(canvas, atlas, special, dst, h, roof, snow, west: west);
     if (special == Landmark.schoolhouse && west) return motion();
   }
