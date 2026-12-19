@@ -5,7 +5,7 @@ typedef _Stop = ({int cell, Doing activity, int facing});
 extension on Residents {
   void _season(double day) {
     _f = day - day.floorToDouble();
-    final season = Seasons(day);
+    final season = Seasons(day, t.landscape);
     _snowy = season.snow >= .5;
     _butterflies = _f >= .09 && _f < .66 && season.index < 2 && !_snowy;
   }

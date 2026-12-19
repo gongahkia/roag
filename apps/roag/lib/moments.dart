@@ -62,7 +62,7 @@ class Moments {
     };
     final phase = (f - start) / duration;
     if (phase <= 0 || phase >= 1) return null;
-    var strength = 1 - sky.rain - sky.fog - sky.snow;
+    var strength = 1 - sky.rain - sky.fog - sky.snow - sky.dust;
     if (kind == Moment.stars) strength *= (1 - sky.cloud / .7).clamp(0, 1);
     if (strength <= 0) return null;
     final key = hash(seed, whole, 208);

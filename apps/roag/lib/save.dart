@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'details.dart';
+import 'terrain.dart';
 import 'town.dart';
 
 typedef FadingPath = (Detail, double, double);
@@ -14,9 +15,18 @@ class WorldSave {
     this.paths,
     this.fading, {
     this.name,
+    this.landscape = Landscape.temperate,
   });
 
   final String? name;
+  final Landscape landscape;
+
+  // every save before 10b used the original generator, even named towns.
+  static Landscape landscapeOf(Map<String, dynamic> data) =>
+      data.containsKey('landscape')
+      ? Landscape.values.byName(data['landscape'] as String)
+      : Landscape.temperate;
+
   final double day;
   final int speed;
   final bool paused;
@@ -26,6 +36,7 @@ class WorldSave {
 
   String encode() => jsonEncode({
     if (name != null) 'name': name,
+    'landscape': landscape.name,
     'day': day,
     'speed': speed,
     'paused': paused,
@@ -42,8 +53,20 @@ class WorldSave {
   });
 
   // validate the complete snapshot before applying any edits.
-  factory WorldSave.decode(String raw, Town town, int speedCount) {
-    final data = jsonDecode(raw) as Map;
+  factory WorldSave.decode(String raw, Town town, int speedCount) =>
+      WorldSave.fromMap(
+        jsonDecode(raw) as Map<String, dynamic>,
+        town,
+        speedCount,
+      );
+
+  factory WorldSave.fromMap(
+    Map<String, dynamic> data,
+    Town town,
+    int speedCount,
+  ) {
+    final landscape = landscapeOf(data);
+    if (town.terrain.landscape != landscape) throw const FormatException();
     final w = town.terrain.width;
     int index(dynamic value, int limit) {
       if (value is! int || value < 0 || value >= limit) {
@@ -96,6 +119,7 @@ class WorldSave {
       paths,
       fading,
       name: data['name'] as String?,
+      landscape: landscape,
     );
   }
 

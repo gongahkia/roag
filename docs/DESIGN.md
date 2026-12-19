@@ -24,8 +24,8 @@ Update it as work lands.
   Clicking a building adds a storey; right-clicking removes the top storey.
 - **Missing art.** Roofs, coastline edges, shadows and light are drawn in code
   using the pack's palette.
-- **World.** Start on a meadow, with ocean where the terrain has it. Every seed
-  generates realistic terrain.
+- **World.** The name determines the landscape. Temperate grasslands,
+  tundra and desert can all have a coast. Building controls stay the same.
 - **Residents.** People drawn with Urizen's 12-pixel figures move in and wander.
   They have no schedules, needs or money, and cannot be inspected.
 - **Time.** Day and night, seasons and weather are visual only. Visuals are the
@@ -67,11 +67,12 @@ Update it as work lands.
   - A continent mask to place ocean.
   - Rivers carved downhill to the sea or into lakes.
   - Rock outcrops on high ground.
-- Mostly meadow, plus forest patches, wetlands, beaches, shallows and deep water.
+- Open land, groves, wetlands, beaches, shallows and deep water. The
+  landscape determines the local plants, materials and weather.
 - **Placement:**
-  - Buildable on meadow, forest (trees are cleared), beach and shallows (as stilts
-    or a pier).
-  - Not buildable on deep water or rock.
+  - Build on open land, forest (trees are cleared), wetlands, beach and
+    coastal shallows (on stilts or a pier).
+  - Deep water, lakes, rivers and rock stay clear.
 - The town name determines its seed. You can also open a numeric seed.
 
 ## Growth rules (first pass)
@@ -157,7 +158,7 @@ Update it as work lands.
 | 9c | Street life, visual occupations and wildlife | **Done** |
 | 9d | Occasional atmospheric moments | **Done** |
 | 10a | Name a town and generate its landscape | **Done** |
-| 10b | Tundra and desert | Planned |
+| 10b | Tundra and desert | **Done** |
 | 10c | Mushroom forest and crystal highlands | Planned |
 
 ## Milestone 0 · Setup (done)
@@ -780,3 +781,29 @@ table accents and bridge decks beneath the sprites.
   desert in 10b, then mushroom forest and crystal highlands in 10c. Give
   each distinct landforms, plants, weather and building materials. Keep
   the same building controls and preserve the land under saved towns.
+
+## Milestone 10b · Tundra and desert
+
+- **Selection.** The menu shows the landscape alongside the season. Named
+  seeds occupy the upper half of the 32-bit range. Remainders 0 and 1 after
+  division by five give tundra and desert respectively. The other three
+  currently give temperate land. Seeds outside that range stay temperate.
+- **Saved land.** Save the landscape with the town. A missing landscape
+  means temperate, including named towns from 10a. Restore this choice before
+  generating terrain and checking buildings. A new player can therefore get
+  different land from an older save of the same name. Unknown landscapes
+  leave the original save untouched.
+- **Tundra.** Long ridges enclose meltwater lakes. Spruce, clusters of pines,
+  low shrubs and heather grow between patches of stone. Fog and snow are
+  frequent. Summer brings rain and a thaw. Low houses use weathered timber,
+  taller ones use grey stone, with red and blue roofs.
+- **Desert.** Wind-shaped dunes surround deep basins and a single river.
+  Palms cluster by fresh water. Cacti and dry grasses grow on open sand.
+  Dust drifts across the ground, rain is rare and winter stays free of snow.
+  Houses use clay brick and sandstone with baked clay and glazed tile roofs.
+- **Art.** Urizen supplies the cactus, pine cluster and two sand textures
+  alongside the existing plant, stone and wall sprites. Code shapes and
+  shades the land and draws the water, weather, dust, snow, ice and roofs.
+- **Preview.** Try **Frostfall** (3793781010) and **Amber Dunes** (3307111766).
+  Use `?seed=3793781010&time=1.3&weather=snow` or
+  `?seed=3307111766&time=1.3&weather=dust` for an unsaved weather preview.

@@ -1,0 +1,145 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:roag/save.dart';
+import 'package:roag/seasons.dart';
+import 'package:roag/sprites.dart';
+import 'package:roag/terrain.dart';
+import 'package:roag/terrain_image.dart';
+import 'package:roag/town.dart';
+import 'package:roag/town_name.dart';
+import 'package:roag/weather.dart';
+
+void main() {
+  final frost = townSeed('Frostfall'), amber = townSeed('Amber Dunes');
+
+  test(
+    'names select repeatable landscapes and numeric worlds stay temperate',
+    () {
+      expect(Landscape.forSeed(frost), Landscape.tundra);
+      expect(Landscape.forSeed(amber), Landscape.desert);
+      expect(
+        Landscape.forSeed(townSeed('  amber    DUNES ')),
+        Landscape.desert,
+      );
+      expect(Landscape.forSeed(townSeed('Driftwood')), Landscape.temperate);
+      for (final seed in [1, 36, 0x7fffffff]) {
+        expect(Landscape.forSeed(seed), Landscape.temperate);
+      }
+    },
+  );
+
+  test(
+    'different landforms, buildable centres, regional plants and textures',
+    () {
+      final atlas = File('assets/sprites/atlas.json').readAsStringSync();
+      final frames = SpriteAtlas.parseFrames(atlas);
+      final masks = parseMasks(atlas);
+      expect(masks.keys, containsAll(['tex-dune', 'tex-desert']));
+      for (final seed in [frost, amber]) {
+        final t = Terrain(seed);
+        final original = Terrain(seed, landscape: Landscape.temperate);
+        expect(t.elevation, isNot(original.elevation));
+        expect(t.ground, Terrain(seed).ground);
+        expect(t.count(Ground.meadow), greaterThan(t.ground.length ~/ 3));
+        expect(t.count(Ground.lake), greaterThan(0));
+        final plants = t.props.map((p) => p.sprite).toSet();
+        expect(plants.difference(frames.keys.toSet()), isEmpty);
+        if (seed == amber) {
+          expect(plants, containsAll(['wild-cactus', 'habitat-palm-a']));
+          expect(t.rivers, hasLength(1));
+        } else {
+          expect(plants, containsAll(['spruce', 'polar-pines']));
+          expect(t.rivers.length, greaterThan(1));
+        }
+        final small = Terrain(seed, width: 24, height: 18);
+        expect(paintTerrain(small, masks), isNot(paintTerrain(small)));
+        final town = Town(t);
+        expect(town.raise(64, 48), isTrue);
+        expect(town.raise(64, 48), isTrue);
+        expect(town.lower(64, 48), isTrue);
+        expect(town.heightAt(64, 48), 1);
+      }
+    },
+  );
+
+  test(
+    'legacy named towns keep their original terrain before validating blocks',
+    () {
+      const seed = 3384811745;
+      final old = <String, dynamic>{
+        'name': 'Willow Brook',
+        'day': 2.0,
+        'paused': true,
+        'speed': 1,
+        'blocks': [
+          [5948, 3, .5],
+        ],
+        'paths': [],
+        'fading': [],
+      };
+      expect(Terrain(seed).ground[5948], Ground.rock);
+      final t = Terrain(seed, landscape: WorldSave.landscapeOf(old));
+      expect(t.ground[5948], Ground.meadow);
+      final town = Town(t);
+      final save = WorldSave.fromMap(old, town, 4)..restore(town);
+      expect(town.storeys, {5948: 3});
+      expect(jsonDecode(save.encode())['landscape'], 'temperate');
+      expect(
+        () => WorldSave.landscapeOf({'landscape': 'unknown'}),
+        throwsArgumentError,
+      );
+    },
+  );
+
+  test(
+    'saved landscape is restored and cannot be loaded against different land',
+    () {
+      for (final seed in [frost, amber]) {
+        final t = Terrain(seed);
+        final save = WorldSave(
+          2,
+          1,
+          false,
+          {t.index(64, 48): (2, 1.0)},
+          {},
+          {},
+          landscape: t.landscape,
+        );
+        final raw = save.encode();
+        expect(WorldSave.landscapeOf(jsonDecode(raw)), t.landscape);
+        expect(WorldSave.decode(raw, Town(t), 4).encode(), raw);
+        final wrong = Town(Terrain(seed, landscape: Landscape.temperate));
+        expect(() => WorldSave.decode(raw, wrong, 4), throwsFormatException);
+      }
+    },
+  );
+
+  test('dry winters, tundra thaw and regional weather across five years', () {
+    const dry = Landscape.desert, cold = Landscape.tundra;
+    final kinds = <String>{};
+    for (var slot = 1; slot < 200; slot++) {
+      final day = slot / 2 + .25;
+      final sand = Weather(amber, day, dry), ice = Weather(frost, day, cold);
+      expect(sand.snow, 0);
+      expect(Seasons(day, dry).snow, 0);
+      expect(ice.dust, 0);
+      if (Seasons(day).index != 1) expect(ice.rain, 0);
+      if (sand.dust > 0) {
+        final mid = Weather(amber, slot / 2 + .04, dry);
+        expect(
+          mid.dust,
+          closeTo((1 + Weather(amber, day - .5, dry).dust) / 2, 1e-10),
+        );
+      }
+      kinds.addAll([sand.name, ice.name]);
+    }
+    expect(kinds, containsAll(['dust', 'snow', 'rain', 'fog']));
+    expect(Seasons(1, cold).snow, greaterThan(0));
+    expect(Seasons(7, cold).snow, 0);
+    expect(Seasons(17, cold).snow, 1);
+    expect(PlantLook(Seasons(17, dry), amber)('oak', 1)!.$1, 'habitat-palm-a');
+    expect(PlantLook(Seasons(1, cold), frost)('oak', 1)!.$1, 'spruce');
+  });
+}

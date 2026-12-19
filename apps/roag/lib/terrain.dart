@@ -4,6 +4,25 @@ import 'dart:typed_data';
 import 'noise.dart';
 import 'rng.dart';
 
+enum Landscape {
+  temperate('Temperate'),
+  tundra('Tundra'),
+  desert('Desert');
+
+  const Landscape(this.label);
+  final String label;
+
+  static Landscape forSeed(int seed) {
+    // named towns occupy the upper half of the 32-bit range.
+    if (seed < 0x80000000 || seed > 0xffffffff) return temperate;
+    return switch (seed % 5) {
+      0 => tundra,
+      1 => desert,
+      _ => temperate,
+    };
+  }
+}
+
 enum Ground {
   deep,
   shallows,
@@ -34,11 +53,13 @@ class Prop {
 
 /// Seeded landscape: elevation, water and ground types for a bounded map.
 class Terrain {
-  Terrain(this.seed, {this.width = 128, this.height = 96}) {
+  Terrain(this.seed, {this.width = 128, this.height = 96, Landscape? landscape})
+    : landscape = landscape ?? Landscape.forSeed(seed) {
     _generate();
   }
 
   final int seed, width, height;
+  final Landscape landscape;
   late final Float64List elevation; // 0..1 land height
   late final Float64List depth; // >0 water depth at the cell centre, <0 on land
   late final List<Ground> ground;
@@ -62,8 +83,9 @@ class Terrain {
     final rough = ValueNoise(hash(seed, 5));
     final aspect = width / height;
 
-    // most worlds have a coast along one side; some are entirely inland.
-    coastal = rng.nextDouble() < .75;
+    final dry = landscape == Landscape.desert,
+        cold = landscape == Landscape.tundra;
+    coastal = rng.nextDouble() < (dry ? .22 : .75);
     var dx = rng.nextDouble() * 2 - 1, dy = rng.nextDouble() * 2 - 1;
     final len = math.sqrt(dx * dx + dy * dy) + 1e-9;
     dx /= len;
@@ -81,6 +103,16 @@ class Terrain {
         var e =
             base.fbm(px, py) * .6 +
             broad.fbm(u * 1.5, v * 1.5, octaves: 2) * .4;
+        if (dry) {
+          // wind bows the crests, with a long incline and a short slip face.
+          final phase = (v * 10 + u * 2 + wx * 1.6 + wy * .7) % 1;
+          final dune = math.min(phase / .72, (1 - phase) / .28);
+          e = e * .75 + dune * .17;
+        } else if (cold) {
+          // glacial troughs run between long parallel spurs.
+          final ridge = (rough.at(u * 9 + wy, v * 2 + wx) - .5).abs();
+          e = e * .68 + ridge * .56;
+        }
         if (coastal) {
           // signed distance towards the sea side, roughened by noise.
           final t = (u - .5) * dx + (v - .5) * dy;
@@ -196,8 +228,13 @@ class Terrain {
 
     // lakes: basins at least a little deep and of a reasonable size.
     final lake = Uint8List(n);
+    final basinDepth = dry
+        ? .21
+        : cold
+        ? .009
+        : .012;
     for (var i = 0; i < n; i++) {
-      if (ocean[i] == 0 && filled[i] - elevation[i] > .012) lake[i] = 1;
+      if (ocean[i] == 0 && filled[i] - elevation[i] > basinDepth) lake[i] = 1;
     }
     _dropSmall(lake, 6);
 
@@ -208,7 +245,7 @@ class Terrain {
       for (var i = 0; i < n; i++)
         if (ocean[i] == 0 && lake[i] == 0) i,
     ]..sort((a, b) => elevation[b].compareTo(elevation[a]));
-    final wanted = 2 + rng.nextInt(4);
+    final wanted = dry ? 1 : 2 + rng.nextInt(4);
     for (final i in land.take(land.length ~/ 3)) {
       if (springs.length == wanted) break;
       if (hash01(seed, i, 99) > .35) continue;
@@ -252,7 +289,7 @@ class Terrain {
     final landRank = [for (final i in land) elevation[i]]..sort();
     final high = landRank.isEmpty
         ? 1.0
-        : landRank[(landRank.length * .9).floor()];
+        : landRank[(landRank.length * (cold ? .84 : .9)).floor()];
     ground = List.filled(n, Ground.meadow);
     for (var i = 0; i < n; i++) {
       final x = i % width, y = i ~/ width;
@@ -271,9 +308,15 @@ class Terrain {
       } else if (elevation[i] >= high &&
           rough.fbm(x * .3, y * .3, octaves: 2) > .48) {
         g = Ground.rock;
+      } else if (dry) {
+        g = toFresh[i] <= 1
+            ? Ground.wetland
+            : toFresh[i] <= 4 && moisture[i] > .42
+            ? Ground.forest
+            : Ground.meadow;
       } else if (toFresh[i] <= 2 && moisture[i] > .5) {
         g = Ground.wetland;
-      } else if (moisture[i] > .56 + (jitter - .5) * .04) {
+      } else if (moisture[i] > (cold ? .62 : .56) + (jitter - .5) * .04) {
         g = Ground.forest;
       } else {
         g = Ground.meadow;
@@ -369,6 +412,25 @@ class Terrain {
         final e = elevation[index(x, y)];
         String? sprite;
         switch (at(x, y)) {
+          case final ground when landscape == Landscape.desert:
+            sprite = switch (ground) {
+              Ground.forest || Ground.wetland when r < .32 =>
+                pick.isEven ? 'habitat-palm-a' : 'habitat-palm-b',
+              Ground.meadow when r < .045 => 'wild-cactus',
+              Ground.meadow when r < .09 => 'habitat-grass-c',
+              Ground.rock when r < .42 => 'boulder',
+              _ => null,
+            };
+          case final ground when landscape == Landscape.tundra:
+            sprite = switch (ground) {
+              Ground.forest when r < .52 =>
+                pick.isEven ? 'spruce' : 'polar-pines',
+              Ground.meadow when r < .035 => 'spruce',
+              Ground.meadow || Ground.wetland when r < .14 =>
+                pick.isEven ? 'habitat-rounded-shrub' : 'habitat-grass-a',
+              Ground.rock || Ground.beach when r < .35 => 'boulder',
+              _ => null,
+            };
           case Ground.forest:
             if (r < .6) {
               sprite = e > .55

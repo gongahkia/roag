@@ -1,6 +1,22 @@
 {
  "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
  "tiles": {
+  "wild-cactus": [
+   9,
+   0
+  ],
+  "polar-pines": [
+   34,
+   3
+  ],
+  "tex-desert": [
+   34,
+   18
+  ],
+  "tex-dune": [
+   34,
+   19
+  ],
   "footbridge-ew": [
    40,
    11
@@ -1007,6 +1023,8 @@
   ]
  },
  "masks": [
+  "tex-desert",
+  "tex-dune",
   "tex-dirt",
   "tex-grass-a",
   "tex-grass-b",

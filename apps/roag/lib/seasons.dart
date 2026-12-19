@@ -1,11 +1,12 @@
 import 'dart:ui';
 
 import 'rng.dart';
+import 'terrain.dart';
 
 /// the year: four seasons of [length] days, starting in spring on day 0.
 /// Each season blends in over its first half day.
 class Seasons {
-  Seasons(double day) {
+  Seasons(double day, [this.landscape = Landscape.temperate]) {
     final d = day < 0 ? 0.0 : day;
     index = (d / length).floor() % 4;
     into = d - (d / length).floor() * length;
@@ -16,6 +17,7 @@ class Seasons {
     dayOfSeason = into.floor() + 1;
   }
 
+  final Landscape landscape;
   static const length = 5.0;
   static const names = ['Spring', 'Summer', 'Autumn', 'Winter'];
 
@@ -33,7 +35,12 @@ class Seasons {
   /// over spring's first half day. Quantised to eighths.
   double get snow {
     final s = index == 3 ? (into / 1).clamp(0.0, 1.0) : winter;
-    return (s * 8).floorToDouble() / 8;
+    final cover = switch (landscape) {
+      Landscape.temperate => s,
+      Landscape.desert => 0.0,
+      Landscape.tundra => .75 * s + .25 * (1 - weights[1]),
+    };
+    return (cover * 8).floorToDouble() / 8;
   }
 
   /// a key that changes whenever the look of plants or snow changes, so the
@@ -79,6 +86,12 @@ class Seasons {
     ]) {
       for (var k = 0; k < 20; k++) {
         m[k] += w * src[k];
+      }
+    }
+    // keep the sand warm and the snow cool through the seasonal tint.
+    if (landscape != Landscape.temperate) {
+      for (var k = 0; k < 20; k++) {
+        m[k] = m[k] * .28 + identity[k] * .72;
       }
     }
     return ColorFilter.matrix(m);
@@ -131,6 +144,15 @@ final _frost = _matrix(const [
   .4, .45, .2, 0, 30, .35, .5, .2, 0, 30, .3, .45, .35, 0, 40, 0, 0, 0, 1, 0, //
 ]);
 
+Paint _tinted(int rgb) => Paint()
+  ..filterQuality = FilterQuality.none
+  ..colorFilter = ColorFilter.mode(Color(rgb), BlendMode.srcIn);
+final _granite = _tinted(0xff4d536b);
+final _pine = _tinted(0xff295960), _fir = _tinted(0xff457779);
+final _heather = _tinted(0xff925976), _lichen = _tinted(0xff657751);
+final _sage = _tinted(0xff42754c), _palm = _tinted(0xff28634d);
+final _straw = _tinted(0xffa06838), _sandstone = _tinted(0xff8f4938);
+
 /// how plants look on a given day: which sprite, drawn with which paint, or
 /// null to hide (flowers in deep winter). Each plant turns at its own moment.
 class PlantLook {
@@ -140,6 +162,25 @@ class PlantLook {
 
   (String, Paint)? call(String sprite, int key) {
     final h = hash01(seed, key, 95);
+    if (season.landscape == Landscape.desert) {
+      if (_deciduous.contains(sprite)) sprite = 'habitat-palm-a';
+      if (sprite.startsWith('habitat-palm') || sprite == 'wild-cactus') {
+        return (sprite, h < .5 ? _palm : _sage);
+      }
+      if (sprite == 'boulder') return (sprite, _sandstone);
+      if (_greens.contains(sprite)) return (sprite, h < .7 ? _straw : _sage);
+    } else if (season.landscape == Landscape.tundra) {
+      if (sprite == 'boulder') return (sprite, _granite);
+      if (_deciduous.contains(sprite)) sprite = 'spruce';
+      if (sprite == 'spruce' || sprite == 'polar-pines') {
+        if (season.snow > h) return (sprite, _frost);
+        return (sprite, h < .6 ? _pine : _fir);
+      }
+      if (_greens.contains(sprite)) {
+        if (season.snow > h) return (sprite, _frost);
+        return (sprite, h < .35 + season.autumn * .4 ? _heather : _lichen);
+      }
+    }
     if (_deciduous.contains(sprite)) {
       if (season.winter > h) return ('oak-winter', _plain);
       if (season.autumn > h) {

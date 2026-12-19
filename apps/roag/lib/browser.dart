@@ -7,6 +7,7 @@ import 'package:web/web.dart' as web;
 
 import 'game.dart';
 import 'save.dart';
+import 'terrain.dart';
 import 'town_name.dart';
 import 'weather.dart';
 
@@ -74,10 +75,22 @@ class BrowserSaves {
       _readFailed = true;
       warning = 'Storage unavailable · changes unsaved';
     }
+    Map<String, dynamic>? data;
+    Landscape? landscape;
+    if (saved != null) {
+      try {
+        data = jsonDecode(saved) as Map<String, dynamic>;
+        landscape = WorldSave.landscapeOf(data);
+      } catch (_) {
+        data = null;
+        _readFailed = true;
+        warning = 'Unreadable save · changes unsaved';
+      }
+    }
     // time overrides are previews and must not age a saved town.
     if (start != null) {
       seed ??= Random().nextInt(1 << 30);
-      saved = null;
+      data = null;
       warning = 'Time preview · changes unsaved';
       _readFailed = true;
     }
@@ -88,7 +101,8 @@ class BrowserSaves {
     final game = RoagGame(
       seed: seed,
       townName: newName,
-      saved: saved,
+      saved: data,
+      landscape: landscape,
       onReady: ready,
       onEdit: edit,
       secondsPerDay: length != null && length.isFinite && length > 0

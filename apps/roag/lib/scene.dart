@@ -66,6 +66,10 @@ const roofColors = [
   Color(0xff3d7774), // teal
   Color(0xff8a5a7a), // plum
   Color(0xffb88a3e), // ochre
+  Color(0xff9e3d36), // red pine
+  Color(0xff375078), // blue slate
+  Color(0xffdf9857), // baked clay
+  Color(0xff228685), // glazed tile
 ];
 
 Color _shade(Color c, double k) => Color.from(
@@ -262,7 +266,7 @@ SceneLayers recordScene(
   }
   // spring brings extra flowers to open meadow.
   final spring = look?.season.spring ?? 0;
-  if (spring > 0) {
+  if (spring > 0 && t.landscape == Landscape.temperate) {
     for (var i = 0; i < t.ground.length; i++) {
       if (t.ground[i] != Ground.meadow || details.clears(i)) continue;
       final x = i % t.width, y = i ~/ t.width;
@@ -508,7 +512,7 @@ void _drawProps(
   }
 }
 
-// the six one- and two-cell roofs repeat across the map. Bake their tile
+// the one- and two-cell roofs repeat across the map. Bake their tile
 // courses once and keep the seams and snow specific to each building.
 final _roofs = _roofSheet();
 
@@ -572,14 +576,28 @@ LandmarkMotion? _drawBuilding(
   final westSeam = house.column == 0;
   final eastSeam = !house.wide || house.column == 1;
   final special = town.storeys.containsKey(i) ? layout.landmarks[i] : null;
-  final m = special != null && special.masonry
-      ? stone
-      : switch (house.area) {
-          Neighbourhood.coast when h <= 3 => plank,
-          Neighbourhood.centre when h <= 2 => brick,
-          _ => materialFor(h),
-        };
-  if (m == plank && house.area == Neighbourhood.coast) {
+  final landscape = town.terrain.landscape;
+  final m = switch (landscape) {
+    _ when special?.masonry == true => stone,
+    Landscape.tundra => h <= 2 ? plank : stone,
+    Landscape.desert => h <= 3 ? brick : stone,
+    Landscape.temperate => switch (house.area) {
+      Neighbourhood.coast when h <= 3 => plank,
+      Neighbourhood.centre when h <= 2 => brick,
+      _ => materialFor(h),
+    },
+  };
+  if (landscape == Landscape.desert) {
+    sprite.colorFilter = ColorFilter.mode(
+      m == brick ? const Color(0xbff8ca8b) : const Color(0xcee7ae78),
+      BlendMode.srcATop,
+    );
+  } else if (landscape == Landscape.tundra) {
+    sprite.colorFilter = ColorFilter.mode(
+      m == plank ? const Color(0x82628591) : const Color(0x9c91a8ba),
+      BlendMode.srcATop,
+    );
+  } else if (m == plank && house.area == Neighbourhood.coast) {
     sprite.colorFilter = const ColorFilter.mode(
       Color(0x49799b9a),
       BlendMode.srcATop,
@@ -599,7 +617,11 @@ LandmarkMotion? _drawBuilding(
     Landmark.watermill => 0,
     Landmark.market => 0,
     Landmark.warehouse => 1,
-    _ => house.colour,
+    _ => switch (landscape) {
+      Landscape.tundra => const [6, 7, 1, 7, 6, 3][house.colour],
+      Landscape.desert => const [8, 9, 0, 9, 5, 8][house.colour],
+      Landscape.temperate => house.colour,
+    },
   };
   final roof = roofColors[colour];
 
@@ -630,7 +652,11 @@ LandmarkMotion? _drawBuilding(
     } else {
       piece = wall;
     }
-    fill.color = piece == wall ? m.gap : m.glass;
+    fill.color = piece != wall
+        ? m.glass
+        : landscape == Landscape.desert
+        ? const Color(0xff996040)
+        : m.gap;
     canvas.drawRect(dst, fill);
     canvas.drawImageRect(atlas.image, atlas[piece], dst, sprite);
     if (piece == window && special == null) {
@@ -747,7 +773,12 @@ LandmarkMotion? _drawBuilding(
     case Roof.gable || Roof.dormer:
       _gable(canvas, fill, dst, roof, house.roof == Roof.dormer, snow);
     case Roof.garden:
-      final plant = snow > .5 ? 'oak-winter' : 'habitat-rounded-shrub';
+      final plant = switch (landscape) {
+        Landscape.desert => 'wild-cactus',
+        Landscape.tundra => 'polar-pines',
+        Landscape.temperate =>
+          snow > .5 ? 'oak-winter' : 'habitat-rounded-shrub',
+      };
       atlas.draw(canvas, plant, Rect.fromLTWH(left, top, 8, 9));
       if (snow < .5) {
         atlas.draw(

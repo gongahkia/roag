@@ -14,12 +14,16 @@ part 'moments.dart';
 /// the sky for a half-day slot, picked by seed and season, blending in from
 /// the previous slot over its first part. All drawn in code.
 class Weather {
-  factory Weather(int seed, double day) {
+  factory Weather(
+    int seed,
+    double day, [
+    Landscape landscape = Landscape.temperate,
+  ]) {
     final slot = (day * 2).floor();
-    final now = _pick(seed, slot);
+    final now = _pick(seed, slot, landscape);
     final into = day * 2 - slot, blend = (into / .16).clamp(0.0, 1.0);
     if (blend >= 1 || slot <= 0) return now;
-    final before = _pick(seed, slot - 1);
+    final before = _pick(seed, slot - 1, landscape);
     double mix(double a, double b) => a + (b - a) * blend;
     return Weather._(
       mix(before.cloud, now.cloud),
@@ -27,36 +31,53 @@ class Weather {
       mix(before.snow, now.snow),
       mix(before.fog, now.fog),
       blend < .5 ? before.name : now.name,
+      mix(before.dust, now.dust),
     );
   }
 
-  Weather._(this.cloud, this.rain, this.snow, this.fog, this.name);
+  Weather._(
+    this.cloud,
+    this.rain,
+    this.snow,
+    this.fog,
+    this.name, [
+    this.dust = 0,
+  ]);
 
-  /// a fixed sky by name (clear, cloudy, rain, snow, fog), for dev previews.
+  /// a fixed sky by name (clear, cloudy, rain, snow, fog, dust), for dev previews.
   static Weather? named(String? name) => switch (name) {
     'clear' => Weather._(.15, 0, 0, 0, 'clear'),
     'cloudy' => Weather._(.7, 0, 0, 0, 'cloudy'),
     'rain' => Weather._(.85, 1, 0, 0, 'rain'),
     'snow' => Weather._(.7, 0, 1, 0, 'snow'),
+    'dust' => Weather._(.25, 0, 0, 0, 'dust', 1),
     'fog' => Weather._(.4, 0, 0, 1, 'fog'),
     _ => null,
   };
 
-  final double cloud, rain, snow, fog; // 0..1 each
+  final double cloud, rain, snow, fog, dust; // 0..1 each
   final String name;
 
-  static Weather _pick(int seed, int slot) {
-    if (slot <= 0) return Weather._(.15, 0, 0, 0, 'clear'); // a fair start
+  static Weather _pick(int seed, int slot, Landscape landscape) {
+    if (slot <= 0) return named('clear')!; // a fair start
     final r = hash01(seed, slot, 97);
-    final winter = Seasons(slot / 2).index == 3;
-    if (r < .5) return Weather._(.15, 0, 0, 0, 'clear');
-    if (r < .75) return Weather._(.7, 0, 0, 0, 'cloudy');
-    if (r < .9) {
-      return winter
-          ? Weather._(.7, 0, 1, 0, 'snow')
-          : Weather._(.85, 1, 0, 0, 'rain');
+    final season = Seasons(slot / 2).index;
+    if (landscape == Landscape.desert) {
+      if (r < .68) return named('clear')!;
+      if (r < .81) return named('cloudy')!;
+      if (r > .95 && season != 1) return named('rain')!;
+      return named('dust')!;
     }
-    return Weather._(.4, 0, 0, 1, 'fog');
+    if (landscape == Landscape.tundra) {
+      if (r < .32) return named('clear')!;
+      if (r < .54) return named('cloudy')!;
+      if (r > .85) return named('fog')!;
+      return named(season == 1 ? 'rain' : 'snow')!;
+    }
+    if (r < .5) return named('clear')!;
+    if (r < .75) return named('cloudy')!;
+    if (r < .9) return named(season == 3 ? 'snow' : 'rain')!;
+    return named('fog')!;
   }
 
   /// how much the sky dims the world.
@@ -236,9 +257,26 @@ class WeatherArt {
     }
   }
 
+  // low, wind-blown ribbons of sand, fading into the next half-day.
+  void dust(Canvas canvas, Rect view, double t, double amount) {
+    if (amount <= 0) return;
+    _paint.color = Color.fromRGBO(246, 182, 95, .16 * amount);
+    canvas.drawRect(view, _paint);
+    const size = 52.0;
+    for (final (tx, ty, x, y) in _tiles(view, size)) {
+      final h = _h(tx, ty, 119);
+      final p = (t * (.34 + h % 4 * .06) + (h >> 4) % 100 / 100) % 1;
+      final px = x + p * size, py = y + (h >> 12) % 48;
+      final a = math.sin(p * math.pi) * amount;
+      _paint.color = Color.fromRGBO(255, 229, 167, .67 * a);
+      canvas.drawRect(Rect.fromLTWH(px, py, 4 + h % 8.0, 1), _paint);
+      canvas.drawRect(Rect.fromLTWH(px - 4, py + 2, 3, 1), _paint);
+    }
+  }
+
   /// leaves drifting down in autumn.
   void leaves(Canvas canvas, Rect view, double t, double amount) {
-    if (amount <= 0) return;
+    if (amount <= 0 || terrain.landscape != Landscape.temperate) return;
     const size = 64.0;
     for (final (tx, ty, x, y) in _tiles(view, size)) {
       final h = _h(tx, ty, 60);

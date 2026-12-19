@@ -8,14 +8,6 @@ import 'terrain.dart';
 
 const cellPixels = 12;
 
-// three shades per ground, darkest last.
-const _palette = <Ground, List<int>>{
-  Ground.meadow: [0xff77a656, 0xff6b9a4f, 0xff5f8d48],
-  Ground.forest: [0xff4f7f44, 0xff48743e, 0xff3f6837],
-  Ground.wetland: [0xff62906a, 0xff58855f, 0xff4d7855],
-  Ground.beach: [0xffe3d19c, 0xffd9c58f, 0xffcdb882],
-  Ground.rock: [0xff9c9b92, 0xff8e8d85, 0xff7f7e77],
-};
 const _foam = 0xffe6f0e8, _wetSand = 0xffbfac7e;
 
 // 4x4 ordered dither thresholds in [0, 1).
@@ -96,12 +88,45 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
     }
   }
 
+  final dry = t.landscape == Landscape.desert;
+  final cold = t.landscape == Landscape.tundra;
+  final palette = switch (t.landscape) {
+    Landscape.temperate => const {
+      Ground.meadow: 0xff6b9a4f,
+      Ground.forest: 0xff48743e,
+      Ground.wetland: 0xff58855f,
+      Ground.beach: 0xffd9c58f,
+      Ground.rock: 0xff8e8d85,
+    },
+    Landscape.tundra => const {
+      Ground.meadow: 0xffb5c8c7,
+      Ground.forest: 0xff789b9c,
+      Ground.wetland: 0xff89aba4,
+      Ground.beach: 0xffd6dce1,
+      Ground.rock: 0xff737d96,
+    },
+    Landscape.desert => const {
+      Ground.meadow: 0xffe2ad69,
+      Ground.forest: 0xffbdb66b,
+      Ground.wetland: 0xff87aa6a,
+      Ground.beach: 0xfff4cb88,
+      Ground.rock: 0xffbd6949,
+    },
+  };
+  final (shallow, deep) = switch (t.landscape) {
+    Landscape.tundra => (0xff99d6e3, 0xff447596),
+    Landscape.desert => (0xff6ed9bd, 0xff2b9293),
+    Landscape.temperate => (0xff69aab3, 0xff3f7f96),
+  };
   // per-cell ground colour, blended between cells for soft borders.
   final cellColor = Uint32List(t.width * t.height);
   for (var i = 0; i < cellColor.length; i++) {
     final g = t.ground[i];
     final land = g.water ? (t.coastal ? Ground.beach : Ground.meadow) : g;
-    cellColor[i] = _palette[land]![1];
+    final color = palette[land]!;
+    cellColor[i] = cold && g == Ground.meadow
+        ? _lerp(color, 0xfff1f6fa, ((t.elevation[i] - .35) * 2.4).clamp(0, 1))
+        : color;
   }
   final rivers = _paintRivers(t, w, h);
 
@@ -118,8 +143,13 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
     cellDense[i] =
         patch.at(x * 12 / 23 + 40, y * 12 / 23) + (cellHash[i] >>> 12) % 8 / 20;
   }
+  final textures = {
+    ..._textures,
+    if (dry) Ground.meadow: ('tex-desert', 'tex-dune', .93),
+    if (cold) Ground.meadow: ('tex-grit', 'tex-gravel', .93),
+  };
   final resolved = <Uint8List?>[
-    for (final (a, b, _) in _textures.values) ...[masks[a], masks[b]],
+    for (final (a, b, _) in textures.values) ...[masks[a], masks[b]],
     masks['tex-wave-a'],
     masks['tex-wave-b'],
     masks['tex-sand'],
@@ -134,7 +164,7 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
       medium = NoiseRows(patch, w, 40, octave: 1),
       fine = NoiseRows(patch, w, 40, octave: 2);
   final pairs = [for (final g in Ground.values) _texturePair[g] ?? -1];
-  final shades = [for (final g in Ground.values) _textures[g]?.$3 ?? 1.0];
+  final shades = [for (final g in Ground.values) textures[g]?.$3 ?? 1.0];
   final depth = t.depth, width = t.width, height = t.height;
   void paintRow(int py) {
     final dx = x14.row(py),
@@ -189,7 +219,7 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
         if (d < .07) {
           color = _foam;
         } else if (fresh) {
-          color = _lerp(0xff69aab3, 0xff3f7f96, ((d - .07) * 2.5).clamp(0, 1));
+          color = _lerp(shallow, deep, ((d - .07) * 2.5).clamp(0, 1));
         } else {
           final k = ((d - .07) * 1.3).clamp(0.0, 1.0);
           color = k < .5
@@ -208,7 +238,7 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
         }
       } else {
         if (g == Ground.beach && d > -.1) {
-          color = _wetSand;
+          color = cold ? 0xff92acbb : _wetSand;
           if (resolved[_wetSandTex * 2 + variant]?[pixel] == 1) {
             color = _shade(color, .92);
           }

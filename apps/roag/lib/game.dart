@@ -32,6 +32,7 @@ class RoagGame extends Game {
   RoagGame({
     required this.seed,
     this.townName,
+    Landscape? landscape,
     this.secondsPerDay = 150,
     double startDay = .15,
     this.fixedWeather,
@@ -41,7 +42,8 @@ class RoagGame extends Game {
     this.onReady,
     this.onEdit,
     Sound? sound,
-  }) : day = startDay,
+  }) : landscape = landscape ?? Landscape.forSeed(seed),
+       day = startDay,
        sound = sound ?? Sound(),
        _player = MusicPlayer(seed);
 
@@ -58,7 +60,8 @@ class RoagGame extends Game {
 
   final int seed;
   String? townName;
-  final String? saved;
+  final Map<String, dynamic>? saved;
+  final Landscape landscape;
   final void Function()? onReady, onEdit;
   bool saveDamaged = false;
 
@@ -75,6 +78,7 @@ class RoagGame extends Game {
       _pathSince,
       _ghosts,
       name: townName,
+      landscape: landscape,
     ).encode();
   }
 
@@ -139,7 +143,7 @@ class RoagGame extends Game {
   @override
   Future<void> onLoad() async {
     atlas = await SpriteAtlas.load();
-    terrain = Terrain(seed);
+    terrain = Terrain(seed, landscape: landscape);
     final size = terrainPixels(terrain);
     final masks = parseMasks(
       await rootBundle.loadString('assets/sprites/atlas.json'),
@@ -149,7 +153,7 @@ class RoagGame extends Game {
     details = Details(town);
     if (saved != null) {
       try {
-        final world = WorldSave.decode(saved!, town, speeds.length);
+        final world = WorldSave.fromMap(saved!, town, speeds.length);
         world.restore(town);
         townName = world.name;
         day = world.day;
@@ -272,11 +276,13 @@ class RoagGame extends Game {
     status.value = sound.muted ? 'Sound off' : 'Sound on';
   }
 
+  Weather get _sky => fixedWeather ?? Weather(seed, day, landscape);
+
   // schedules the music a little ahead of the audio clock.
   void _playMusic() {
     final now = sound.time;
     if (!music || now < 0) return;
-    Mood mood() => Mood.at(day, fixedWeather ?? Weather(seed, day));
+    Mood mood() => Mood.at(day, _sky);
     for (final (n, at, seconds) in _player.due(now, mood)) {
       sound.note(n, at, seconds);
     }
@@ -286,7 +292,7 @@ class RoagGame extends Game {
   void _mix() {
     if (clock < _mixAt) return;
     _mixAt = clock + .25;
-    final sky = fixedWeather ?? Weather(seed, day);
+    final sky = _sky;
     final now = sound.time;
     final playing = music && now >= 0 && _player.playingAt(now);
     if (music) {
@@ -567,7 +573,7 @@ class RoagGame extends Game {
     canvas.translate(screen.x / 2, screen.y / 2);
     canvas.scale(zoom);
     canvas.translate(-camera.x, -camera.y);
-    final season = Seasons(day);
+    final season = Seasons(day, landscape);
     final paint = ui.Paint()
       ..filterQuality = ui.FilterQuality.none
       ..colorFilter = season.groundFilter;
@@ -584,7 +590,7 @@ class RoagGame extends Game {
       height: screen.y / zoom + 24,
     );
     final light = Daylight(day);
-    final weather = fixedWeather ?? Weather(seed, day);
+    final weather = _sky;
     final moment = _moments.at(day, weather);
     _weatherArt.shimmer(
       canvas,
@@ -675,6 +681,7 @@ class RoagGame extends Game {
       ..clouds(canvas, view, t, weather.cloud)
       ..rain(canvas, view, t, weather.rain)
       ..snowfall(canvas, view, t, weather.snow)
+      ..dust(canvas, view, t, weather.dust)
       ..leaves(canvas, view, t, weather.rain > 0 ? 0 : season.autumn)
       ..fog(canvas, view, t, weather.fog);
     final dim = weather.dim;
