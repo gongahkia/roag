@@ -14,7 +14,10 @@ const _ink = Color(0xff29252a),
     _red = Color(0xffb74b37),
     _slate = Color(0xff4f5d72),
     _stone = Color(0xff99969a),
-    _ice = Color(0xffe5edf2);
+    _ice = Color(0xffe5edf2),
+    _indigo = Color(0xff362d5b),
+    _violet = Color(0xff8465cc),
+    _cyan = Color(0xff95f5ff);
 
 /// Local coordinates start at the roof. The front of the first floor ends
 /// at the base, including on stilts. Aqueduct arches have no building below.
@@ -131,7 +134,155 @@ void drawLandmark(
     band(10, _gold);
   }
 
+  // sample two halves of one tile for a continuous canopy across a pair.
+  void canopy(String name, Color tint, double top, double depth) {
+    final source = atlas[name].topLeft + Offset(west ? 0 : 6, 0);
+    canvas.drawImageRect(
+      atlas.image,
+      source & const Size(6, 12),
+      Rect.fromLTWH(roof.left, roof.top + top, 12, depth),
+      paint..colorFilter = ColorFilter.mode(tint, BlendMode.srcIn),
+    );
+    paint.colorFilter = null;
+  }
+
+  void crystal(double y) {
+    tile('wild-crystal', 0, y, 12, _violet);
+    tile('wild-crystal-edge', 0, y, 12, _cyan);
+  }
+
   switch (kind) {
+    case Landmark.mushroomLibrary:
+      if (height == 2) {
+        box(0, 6, 12, 6, _wood);
+        box(west ? 4 : 0, 3, 8, 4, _cream);
+        canopy('mushroom', _red, -2, 24);
+        box(0, 12, 12, 12, _ink);
+        tile(west ? 'workshop-open-book' : 'reading-lantern', 0, 12, 12, _gold);
+      } else {
+        box(0, 0, 12, 12, _ink);
+        box(2, 5, 4, 6, _red);
+        box(6, 5, 4, 6, jade);
+        tile('workshop-bookcase', 0, 0, 12, _timber);
+      }
+      band(base - 13, _timber);
+    case Landmark.lanternTree:
+      box(1, 9, 10, 15, _wood);
+      box(0, 12, 12, 12, _ink);
+      if (height == 4) {
+        canopy('oak', pine, -7, 25);
+        canopy('oak', const Color(0xff5f994f), -10, 23);
+        tile('winter-sparkles', west ? 4 : 0, -2, 7, _gold);
+      } else {
+        tile('shore-willow', -2, -4, 16, pine);
+      }
+      box(0, 10, 12, 2, _wood);
+      box(4, 16, 4, 5, _gold);
+      tile('reading-lantern', 0, 12, 12, _cream);
+      for (final x in [0.0, 10.0]) {
+        box(x, 23, 2, base - 23, _wood);
+        box(x, 23, 1, base - 23, _timber);
+      }
+    case Landmark.hollowStumpInn:
+      box(0, 2, 12, 10, _wood);
+      for (var x = 1.0; x < 12; x += 3) {
+        box(x, 4, 1, 8, _timber);
+      }
+      box(1, 0, 10, 5, _timber);
+      box(2, 1, 8, 3, _wood);
+      box(4, 2, 4, 1, _gold);
+      if (height == 2) {
+        box(0, 12, 12, 12, _ink);
+        tile('workshop-mug', 0, 12, 12, _cream);
+      } else {
+        tile('wild-mushrooms', 0, 1, 12, _gold);
+      }
+      band(base - 13, pine);
+    case Landmark.glowcapNursery:
+      if (height == 2) {
+        peak(0, jade);
+        box(0, 12, 12, 12, pine);
+        tile('habitat-leafy-shoot', 0, 12, 12, aqua);
+      } else {
+        box(0, 4, 12, 8, pine);
+        tile('habitat-rounded-shrub', 0, 1, 12, jade);
+      }
+      tile('mushroom', 0, base - 24, 12, _gold);
+      band(base - 13, _wood);
+    case Landmark.sporeTower:
+      if (height == 4) {
+        box(2, 7, 8, 8, _wood);
+        box(2, 0, 8, 5, _cream);
+        tile('mushroom', -3, -3, 18, const Color(0xffec765b));
+        box(0, 12, 12, 12, _ink);
+        tile('winter-sparkles', 0, 12, 12, _gold);
+        band(23, _red);
+      } else {
+        box(0, 8, 12, 4, _wood);
+        tile('mushroom', 0, 1, 12, _red);
+      }
+      band(base - 13, _timber);
+    case Landmark.crystalObservatory:
+      if (height == 2) {
+        dome(true);
+        box(0, 13, 12, 11, _indigo);
+        tile(west ? 'world-globe' : 'world-stars', 0, 12, 12, _cyan);
+        if (!west) tile('world-telescope', 0, -6, 12, _gold);
+      } else {
+        box(0, 5, 12, 7, _indigo);
+        tile('world-stars', 0, 0, 12, _gold);
+      }
+      band(base - 13, _violet);
+    case Landmark.crystalCathedral:
+      peak(0, _violet);
+      tile('world-star', 1, -6, 10, _cyan);
+      box(0, 12, 12, 12, _indigo);
+      box(4, 16, 5, 5, const Color(0xffef83d9));
+      tile('wall-r02-c004', 0, 12, 12, _cyan);
+      for (final x in [0.0, 10.0]) {
+        box(x, 23, 2, base - 23, _ice);
+        box(x + 1, 23, 1, base - 23, _violet);
+      }
+      band(23, _violet);
+    case Landmark.floatingShrine:
+      if (height == 2) {
+        // the shrine floats above this fixed plinth.
+        box(0, 12, 12, 12, _indigo);
+        tile('world-gem', 0, 12, 12, _cyan);
+        band(12, _violet);
+      } else {
+        crystal(0);
+      }
+      band(base - 13, _violet);
+    case Landmark.geodeHall:
+      if (height == 2) {
+        box(1, 7, 10, 17, _indigo);
+        tile('world-cave', 0, 0, 12, _violet);
+        crystal(11);
+      } else {
+        box(0, 3, 12, 9, _indigo);
+        tile('world-cave', 0, -2, 12, _violet);
+        tile('world-prism', 2, 3, 8, const Color(0xffef83d9));
+      }
+      band(base - 13, _violet);
+    case Landmark.prismTower:
+      if (height == 4) {
+        peak(0, _indigo);
+        crystal(-5);
+        box(0, 12, 12, 12, _indigo);
+        tile('world-prism', 0, 12, 12, _cyan);
+        for (final (i, c) in const [
+          _cyan,
+          _violet,
+          Color(0xffef83d9),
+        ].indexed) {
+          box(0, 23.0 + i, 12, 1, c);
+        }
+        ledge(0, 23, 12);
+      } else {
+        crystal(0);
+        band(10, _indigo);
+      }
     case Landmark.greenhouse:
       // glass bays with a continuous frame across the central pair.
       final tall = height == 2;
@@ -605,6 +756,42 @@ class LandmarkMotion {
     canvas.save();
     canvas.translate(roof.dx, roof.dy);
     switch (kind) {
+      case Landmark.sporeTower:
+        for (var i = 0; i < 6; i++) {
+          final t = (clock * .24 + phase + i / 6) % 1;
+          final x = 5 + 5 * sin(phase + i * 2.4 + t * 3);
+          box(
+            x.roundToDouble(),
+            -(t * 13).roundToDouble(),
+            1,
+            1,
+            i.isEven ? _gold : _cream,
+          );
+        }
+      case Landmark.floatingShrine:
+        canvas.translate(0, (sin(clock * 1.6 + phase) * 2).roundToDouble() - 3);
+        for (var j = 0.0; j < 5; j++) {
+          box(4 - j, -7 + j, 4 + 2 * j, 1, j == 4 ? _gold : _violet);
+        }
+        box(1, -2, 10, 9, _indigo);
+        for (final x in [1.0, 10.0]) {
+          box(x, -2, 1, 9, _ice);
+        }
+        atlas.draw(
+          canvas,
+          'world-star',
+          const Rect.fromLTWH(2, -2, 8, 8),
+          paint: p
+            ..colorFilter = const ColorFilter.mode(_gold, BlendMode.srcIn),
+        );
+        p.colorFilter = null;
+        box(0, 7, 12, 2, _cyan);
+      case Landmark.prismTower:
+        final t = .5 + .5 * sin(clock * 1.8 + phase);
+        final x = 1 + (9 * t).roundToDouble();
+        final y = 20 - (6 * t).roundToDouble();
+        box(x - 1, y, 3, 1, _ice);
+        box(x, y - 1, 1, 3, _ice);
       case Landmark.watermill:
         canvas.rotate(clock * .55 + phase);
         canvas.drawCircle(Offset.zero, 5, p..color = _wood);

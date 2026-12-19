@@ -38,7 +38,17 @@ enum Landmark {
   domedPalace([2, 4, 4, 2], Landscape.desert),
   windcatcher([1, 1, 2], Landscape.desert),
   caravanserai([2, 1, 1, 2], Landscape.desert),
-  minaret([1, 4, 1], Landscape.desert);
+  minaret([1, 4, 1], Landscape.desert),
+  mushroomLibrary([1, 2, 2, 1], Landscape.mushroomForest),
+  lanternTree([2, 4, 4, 2], Landscape.mushroomForest),
+  hollowStumpInn([1, 1, 2], Landscape.mushroomForest),
+  glowcapNursery([2, 1, 1, 2], Landscape.mushroomForest),
+  sporeTower([1, 4, 1], Landscape.mushroomForest),
+  crystalObservatory([1, 2, 2, 1], Landscape.crystalHighlands),
+  crystalCathedral([2, 4, 4, 2], Landscape.crystalHighlands),
+  floatingShrine([1, 1, 2], Landscape.crystalHighlands),
+  geodeHall([2, 1, 1, 2], Landscape.crystalHighlands),
+  prismTower([1, 4, 1], Landscape.crystalHighlands);
 
   const Landmark([this.frontage = const [], this.landscape]);
   final List<int> frontage;

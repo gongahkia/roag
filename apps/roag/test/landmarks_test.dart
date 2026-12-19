@@ -201,6 +201,20 @@ void main() {
       Landmark.caravanserai,
       Landmark.minaret,
     ],
+    Landscape.mushroomForest: [
+      Landmark.mushroomLibrary,
+      Landmark.lanternTree,
+      Landmark.hollowStumpInn,
+      Landmark.glowcapNursery,
+      Landmark.sporeTower,
+    ],
+    Landscape.crystalHighlands: [
+      Landmark.crystalObservatory,
+      Landmark.crystalCathedral,
+      Landmark.floatingShrine,
+      Landmark.geodeHall,
+      Landmark.prismTower,
+    ],
   };
 
   test(
@@ -215,20 +229,17 @@ void main() {
         land.props.clear();
         town = Town(land);
         final expected = <int, Landmark>{};
+        final kinds = regional[landscape]!;
         for (final (j, heights) in shapes.indexed) {
           final x = j * 5;
           row(x, 7, heights);
-          final kind = regional[landscape]?[j];
-          if (kind == null) continue;
           for (var dx = 0; dx < heights.length; dx++) {
-            expected[land.index(x + dx, 7)] = kind;
+            expected[land.index(x + dx, 7)] = kinds[j];
           }
         }
         row(29, 7, [2, 1, 1]);
-        if (regional[landscape] case final kinds?) {
-          for (var x = 29; x < 32; x++) {
-            expected[land.index(x, 7)] = kinds[2];
-          }
+        for (var x = 29; x < 32; x++) {
+          expected[land.index(x, 7)] = kinds[2];
         }
         final raw = WorldSave(
           1,
@@ -261,7 +272,20 @@ void main() {
           expect(scene.chimneys[7], hasLength(3));
           expect(scene.glows[7], hasLength(1));
         }
-        if (expected.isEmpty) continue;
+        if (landscape == Landscape.mushroomForest) {
+          expect(scene.motion[7]!.single.kind, Landmark.sporeTower);
+          expect(scene.glows[7], hasLength(9));
+          expect(scene.glows[7]!.every((g) => !g.cool), isTrue);
+        }
+        if (landscape == Landscape.crystalHighlands) {
+          expect(scene.motion[7]!.map((m) => m.kind), [
+            Landmark.floatingShrine,
+            Landmark.prismTower,
+            Landmark.floatingShrine,
+          ]);
+          expect(scene.glows[7], hasLength(11));
+          expect(scene.glows[7]!.every((g) => g.cool), isTrue);
+        }
         restored.lower(30, 7);
         expect(
           Details(restored).layout.landmarks[land.index(29, 7)]?.landscape,
@@ -341,7 +365,7 @@ void main() {
     expect(animated.where((k) => k == Landmark.castle), hasLength(2));
     expect(scene.beacons, hasLength(1));
     expect(
-      scene.glows[55]!.any((r) => r.center == scene.beacons.single.lamp),
+      scene.glows[55]!.any((r) => r.glass.center == scene.beacons.single.lamp),
       isTrue,
     );
     // the clock face covers the highest window.

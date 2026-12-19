@@ -1,6 +1,34 @@
 {
  "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
  "tiles": {
+  "world-globe": [
+   24,
+   30
+  ],
+  "world-telescope": [
+   24,
+   31
+  ],
+  "world-stars": [
+   21,
+   82
+  ],
+  "world-gem": [
+   22,
+   1
+  ],
+  "world-prism": [
+   22,
+   3
+  ],
+  "world-star": [
+   25,
+   33
+  ],
+  "world-cave": [
+   3,
+   30
+  ],
   "works-cog": [
    19,
    59

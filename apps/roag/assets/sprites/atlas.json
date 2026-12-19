@@ -1092,28 +1092,56 @@
    225,
    113
   ],
-  "yard-arch": [
+  "world-cave": [
    239,
    113
   ],
-  "yard-chicken": [
+  "world-gem": [
    253,
    113
   ],
-  "yard-dog": [
+  "world-globe": [
    267,
    113
   ],
-  "yard-fence": [
+  "world-prism": [
    281,
    113
   ],
-  "yard-goat": [
+  "world-star": [
    295,
    113
   ],
-  "yard-horse": [
+  "world-stars": [
    309,
+   113
+  ],
+  "world-telescope": [
+   323,
+   113
+  ],
+  "yard-arch": [
+   337,
+   113
+  ],
+  "yard-chicken": [
+   351,
+   113
+  ],
+  "yard-dog": [
+   365,
+   113
+  ],
+  "yard-fence": [
+   379,
+   113
+  ],
+  "yard-goat": [
+   393,
+   113
+  ],
+  "yard-horse": [
+   407,
    113
   ]
  },

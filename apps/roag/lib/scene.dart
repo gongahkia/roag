@@ -210,6 +210,8 @@ class BlockMotion {
   }
 }
 
+typedef LandmarkGlow = ({Rect glass, bool cool});
+
 /// the settled scene: ground-level things, then one picture per cell row, so
 /// moving things can be drawn between rows and pass behind buildings.
 class SceneLayers {
@@ -219,7 +221,7 @@ class SceneLayers {
   final motion = <int, List<LandmarkMotion>>{};
   final beacons = <Beacon>[];
   final wildLights = <int, List<Offset>>{};
-  final glows = <int, List<Rect>>{};
+  final glows = <int, List<LandmarkGlow>>{};
   final lit = <int>{}; // building cells reflected in the water
   final List<Picture?> rows; // null for empty rows
   final List<Window> windows;
@@ -352,44 +354,34 @@ SceneLayers recordScene(
         if (motion != null) (scene.motion[y] ??= []).add(motion);
         final kind = layout.landmarks[i];
         final base = (y + 1) * _c - lift;
-        if (kind == Landmark.lighthouse) {
-          final glass = Rect.fromLTWH(
-            x * _c + 2,
-            base - (h + 1) * _c + 7,
-            8,
-            5,
-          );
-          (scene.glows[y] ??= []).add(glass);
-          scene.beacons.add(
-            Beacon(t, glass.center, hash01(t.seed, i, 72) * 2 * pi),
-          );
-        } else {
-          final left = x * _c;
-          final glow = switch (kind) {
-            Landmark.shop ||
-            Landmark.market => Rect.fromLTWH(left + 1, base - 8, 10, 1),
-            Landmark.blacksmith when h == 3 => Rect.fromLTWH(
-              left + 4,
-              base - 33,
-              3,
-              2,
-            ),
-            Landmark.hearthHall when h == 4 => Rect.fromLTWH(
-              left + 4,
-              base - 42,
-              4,
-              3,
-            ),
-            Landmark.inn when h == 2 => Rect.fromLTWH(
-              left + 4,
-              base - 20,
-              4,
-              5,
-            ),
-            Landmark.theatre => Rect.fromLTWH(left + 1, base - 13, 10, 1),
-            _ => null,
-          };
-          if (glow != null) (scene.glows[y] ??= []).add(glow);
+        final left = x * _c, top = base - (h + 1) * _c;
+        Rect light(double dx, double dy, double width, double height) =>
+            Rect.fromLTWH(left + dx, top + dy, width, height);
+        final glass = switch (kind) {
+          Landmark.lighthouse => light(2, 7, 8, 5),
+          Landmark.shop ||
+          Landmark.market => Rect.fromLTWH(left + 1, base - 8, 10, 1),
+          Landmark.blacksmith when h == 3 => light(4, 15, 3, 2),
+          Landmark.hearthHall when h == 4 => light(4, 18, 4, 3),
+          Landmark.lanternTree => light(4, 16, 4, 5),
+          Landmark.inn when h == 2 => light(4, 16, 4, 5),
+          Landmark.glowcapNursery => Rect.fromLTWH(left + 4, base - 21, 4, 2),
+          Landmark.sporeTower when h == 4 => light(3, 15, 2, 2),
+          Landmark.floatingShrine when h == 2 => light(5, 17, 3, 2),
+          Landmark.crystalCathedral => light(5, 17, 3, 4),
+          Landmark.geodeHall => Rect.fromLTWH(left + 5, base - 19, 2, 2),
+          Landmark.prismTower when h == 4 => light(5, 17, 2, 3),
+          Landmark.theatre => Rect.fromLTWH(left + 1, base - 13, 10, 1),
+          _ => null,
+        };
+        if (glass != null) {
+          final cool = kind?.landscape == Landscape.crystalHighlands;
+          (scene.glows[y] ??= []).add((glass: glass, cool: cool));
+          if (kind == Landmark.lighthouse) {
+            scene.beacons.add(
+              Beacon(t, glass.center, hash01(t.seed, i, 72) * 2 * pi),
+            );
+          }
         }
       }
       occluders[y].add(
@@ -509,19 +501,22 @@ Picture recordLights(
       );
       canvas.drawRect(Rect.fromCenter(center: p, width: 3, height: 2), pane);
     }
-    for (final glass in scene.glows[y] ?? const <Rect>[]) {
+    for (final (:glass, :cool) in scene.glows[y] ?? const <LandmarkGlow>[]) {
       final c = glass.center;
       scene.lit.add(terrain.index(c.dx ~/ _c, y));
       canvas.drawCircle(
         c,
         16,
         Paint()
-          ..shader = Gradient.radial(c, 16, const [
-            Color(0x99ffa844),
-            Color(0x00ffa844),
-          ]),
+          ..shader = Gradient.radial(
+            c,
+            16,
+            cool
+                ? const [Color(0x955ecbff), Color(0x005ecbff)]
+                : const [Color(0x99ffa844), Color(0x00ffa844)],
+          ),
       );
-      canvas.drawRect(glass, pane);
+      canvas.drawRect(glass, cool ? glassLight : pane);
     }
     for (final w in byRow[y] ?? const <Window>[]) {
       final c = w.tile.center;
@@ -854,7 +849,10 @@ LandmarkMotion? _drawBuilding(
       Landmark.windmill || Landmark.clock || Landmark.watchtower => motion(),
       Landmark.castle when h >= 5 => motion(),
       Landmark.townHall when west && h == 4 => motion(),
-      Landmark.clockworkWorkshop when h == 4 => motion(),
+      Landmark.clockworkWorkshop ||
+      Landmark.sporeTower ||
+      Landmark.prismTower when h == 4 => motion(),
+      Landmark.floatingShrine when h == 2 => motion(),
       _ => null,
     };
   }

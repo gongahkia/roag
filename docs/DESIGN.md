@@ -164,7 +164,7 @@ Update it as work lands.
 | 11a.1 | Regional house silhouettes and façades | **Done** |
 | 11a.2 | Eight new building types shared by every landscape | **Done** |
 | 11a.3 | Five landmarks each for temperate land, tundra and desert | **Done** |
-| 11a.4 | Five landmarks each for mushroom forest and crystal highlands | Planned |
+| 11a.4 | Five landmarks each for mushroom forest and crystal highlands | **Done** |
 | 11b | Regional streets, gardens and building connections | Planned |
 | 11c | Regional atmosphere | Planned |
 
@@ -920,3 +920,27 @@ face, cog, boilers, tubs, peaks, logs, shields, hearth, flame, wagon and
 arches. Code draws glass panes, trellises, pools, roof slopes, domes,
 ice blocks, chimneys, vents, awnings, balconies, stonework, trim, clock
 hands, shadows, smoke, snow and light.
+
+## Milestone 11a.4 · Landmarks of the two fantasy landscapes
+
+The five shapes from 11a.3 now have local forms in every landscape.
+Existing towns use their saved landscape. The same rules for complete
+rows, mirrored placement and waterfront priority apply.
+
+| Storeys | Mushroom forest | Crystal highlands |
+|---|---|---|
+| 1–2–2–1 | Mushroom library | Crystal observatory |
+| 2–4–4–2 | Lantern tree | Crystal cathedral |
+| 1–1–2 or 2–1–1 | Hollow stump inn | Floating shrine |
+| 2–1–1–2 | Glowcap nursery | Geode hall |
+| 1–4–1 | Spore tower | Prism tower |
+
+Golden spores rise over the tower. The shrine hovers above a fixed
+plinth and a glint crosses the prism. These details keep moving while
+game time is paused. Night lighting gives the tree, nursery and spore
+tower a warm glow. The cathedral, shrine, geodes and prism glow blue.
+
+Urizen supplies the mushrooms, trees, books, lanterns, tankard, stars,
+telescope, globe, cave mouths, arches and crystals. Code draws the roofs,
+stump rings, beams, shrine frame, ledges, trim, snow, light, drifting
+spores and moving glint. All five landscapes keep the same block controls.

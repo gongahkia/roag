@@ -249,6 +249,9 @@ void main() {
     for (final kind in [
       Landmark.windmill,
       Landmark.clockworkWorkshop,
+      Landmark.sporeTower,
+      Landmark.floatingShrine,
+      Landmark.prismTower,
       Landmark.castle,
       Landmark.watchtower,
       Landmark.shop,
@@ -263,6 +266,24 @@ void main() {
       expect(await frame(kind, 15, .375), noon);
       expect(await frame(kind, 0, .5), isNot(noon));
       expect(await frame(kind, 0, .375 + 1 / 96), isNot(noon));
+    }
+  });
+
+  test('the floating shrine clears its base throughout the hover', () async {
+    const kind = Landmark.floatingShrine;
+    const roof = Rect.fromLTWH(48, 36, 12, 12);
+    final shrine = LandmarkMotion(kind, roof.topLeft, 2, 0);
+    for (final clock in [0.0, 1.0, 2.0, 3.0]) {
+      final rgba = await pixels((canvas) {
+        drawLandmark(canvas, atlas, kind, roof, 2, const Color(0xff000000), 0);
+        shrine.draw(canvas, atlas, clock, .3);
+      });
+      int alpha(int y) => rgba[4 * (y * 120 + 54) + 3];
+      expect(alpha(36), 255);
+      expect(alpha(48), 255);
+      for (var y = 45; y < 48; y++) {
+        expect(alpha(y), 0);
+      }
     }
   });
 
