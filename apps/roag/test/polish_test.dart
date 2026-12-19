@@ -3,6 +3,8 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roag/detail_art.dart';
 import 'package:roag/details.dart';
+import 'package:roag/landmark_art.dart';
+import 'package:roag/landmarks.dart';
 import 'package:roag/scene.dart';
 import 'package:roag/sprites.dart';
 import 'package:roag/terrain.dart';
@@ -90,6 +92,82 @@ void main() {
       expect(town.storeys, isEmpty);
     },
   );
+
+  test('clock hands follow game time while sails, flags and signs follow real time', () async {
+    Future<List<int>> frame(Landmark kind, double clock, double day) =>
+        pixels((canvas) {
+          canvas.scale(3);
+          LandmarkMotion(
+            kind,
+            const Offset(14, 9),
+            2,
+            0,
+          ).draw(canvas, atlas, clock, day);
+        });
+    for (final kind in [
+      Landmark.windmill,
+      Landmark.castle,
+      Landmark.watchtower,
+      Landmark.shop,
+    ]) {
+      final start = await frame(kind, 0, .375);
+      expect(start.any((v) => v != 0), isTrue);
+      expect(await frame(kind, .8, .375), isNot(start), reason: kind.name);
+      expect(await frame(kind, 0, .5), start);
+    }
+    final noon = await frame(Landmark.clock, 0, .375);
+    expect(await frame(Landmark.clock, 15, .375), noon);
+    expect(await frame(Landmark.clock, 0, .5), isNot(noon));
+    expect(await frame(Landmark.clock, 0, .375 + 1 / 96), isNot(noon));
+  });
+
+  test('the night beam sweeps across water and stays off land', () async {
+    final coast = Terrain(1);
+    coast.ground.fillRange(0, coast.ground.length, Ground.meadow);
+    coast.ground.fillRange(0, coast.width * 5, Ground.deep);
+    final beam = Beacon(coast, const Offset(60, 72), 0);
+    Future<List<int>> frame(double t, double night) =>
+        pixels((canvas) => beam.draw(canvas, t, night));
+    expect(await frame(0, 0), everyElement(0));
+    final lit = await frame(0, 1);
+    expect(lit.any((v) => v != 0), isTrue);
+    expect(lit.skip(60 * 120 * 4), everyElement(0));
+    expect(await frame(1, 1), isNot(lit));
+  });
+
+  test('snow accumulates on spires and battlements in stages', () async {
+    for (final kind in [
+      Landmark.clock,
+      Landmark.castle,
+      Landmark.watchtower,
+      Landmark.aqueduct,
+    ]) {
+      Future<int> ice(double snow) async {
+        final rgba = await pixels(
+          (canvas) => drawLandmark(
+            canvas,
+            atlas,
+            kind,
+            const Rect.fromLTWH(20, 20, 12, 12),
+            5,
+            const Color(0xff000000),
+            snow,
+          ),
+        );
+        var count = 0;
+        for (var i = 0; i < rgba.length; i += 4) {
+          if (rgba[i] == 0xe5 && rgba[i + 1] == 0xed && rgba[i + 2] == 0xf2) {
+            count++;
+          }
+        }
+        return count;
+      }
+
+      final dusting = await ice(.5);
+      expect(dusting, greaterThan(await ice(0)), reason: kind.name);
+      expect(await ice(1), greaterThan(dusting), reason: kind.name);
+    }
+  });
 
   test('smoke starts at the chimney cap and respects the roof height', () {
     final town = Town(terrain)..raise(63, 48);

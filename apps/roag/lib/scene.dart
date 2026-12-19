@@ -1,3 +1,4 @@
+import 'dart:math' show pi;
 import 'dart:typed_data';
 import 'dart:ui';
 
@@ -134,6 +135,14 @@ class TownLayout {
   final landmarks = <int, Landmark>{};
   final anchor = <int, int>{};
   final doors = <int>{};
+
+  bool hasBalcony(int cell) {
+    final house = houses[cell];
+    return town.storeys[cell] == 2 &&
+        house != null &&
+        (house.wide || house.terraced) &&
+        !landmarks.containsKey(cell);
+  }
 }
 
 /// short, foot-anchored deformation of an edited cell.
@@ -165,7 +174,7 @@ class BlockMotion {
     canvas.translate(cx, base);
     canvas.scale(sx, sy);
     canvas.translate(-cx, -base);
-    _drawBuilding(
+    final motion = _drawBuilding(
       canvas,
       atlas,
       town,
@@ -177,6 +186,7 @@ class BlockMotion {
       [],
       snow,
     );
+    motion?.draw(canvas, atlas, clock, town.now);
     canvas.restore();
   }
 }
@@ -187,6 +197,9 @@ class SceneLayers {
   SceneLayers(this.base, this.rows, this.windows, this.lamps, this.occluders);
   final Picture base;
   final chimneys = <int, List<Offset>>{};
+  final motion = <int, List<LandmarkMotion>>{};
+  final beacons = <Beacon>[];
+  final glows = <int, List<Rect>>{};
   final List<Picture?> rows; // null for empty rows
   final List<Window> windows;
   final List<(Offset, int)> lamps; // lamp head, row
@@ -281,8 +294,9 @@ SceneLayers recordScene(
     for (var x = 0; x < t.width; x++) {
       final h = town.heightAt(x, y);
       if (h == 0) continue;
-      if (!moving.containsKey(t.index(x, y))) {
-        _drawBuilding(
+      final i = t.index(x, y), lift = town.lift(x, y);
+      if (!moving.containsKey(i)) {
+        final motion = _drawBuilding(
           canvas,
           atlas,
           town,
@@ -294,8 +308,26 @@ SceneLayers recordScene(
           windows,
           snow,
         );
+        if (motion != null) (scene.motion[y] ??= []).add(motion);
+        final kind = layout.landmarks[i];
+        final base = (y + 1) * _c - lift;
+        if (kind == Landmark.lighthouse) {
+          final glass = Rect.fromLTWH(
+            x * _c + 2,
+            base - (h + 1) * _c + 7,
+            8,
+            5,
+          );
+          (scene.glows[y] ??= []).add(glass);
+          scene.beacons.add(
+            Beacon(t, glass.center, hash01(t.seed, i, 72) * 2 * pi),
+          );
+        } else if (kind == Landmark.shop || kind == Landmark.market) {
+          (scene.glows[y] ??= []).add(
+            Rect.fromLTWH(x * _c + 1, base - 8, 10, 1),
+          );
+        }
       }
-      final lift = town.lift(x, y);
       occluders[y].add(
         Rect.fromLTWH(x * _c, (y - h) * _c - lift, _c, (h + 1) * _c + lift),
       );
@@ -387,6 +419,19 @@ Picture recordLights(SceneLayers scene, SpriteAtlas atlas, int seed, double f) {
           ]),
       );
       canvas.drawRect(Rect.fromCenter(center: p, width: 3, height: 2), pane);
+    }
+    for (final glass in scene.glows[y] ?? const <Rect>[]) {
+      final c = glass.center;
+      canvas.drawCircle(
+        c,
+        16,
+        Paint()
+          ..shader = Gradient.radial(c, 16, const [
+            Color(0x99ffa844),
+            Color(0x00ffa844),
+          ]),
+      );
+      canvas.drawRect(glass, pane);
     }
     for (final w in byRow[y] ?? const <Window>[]) {
       final c = w.tile.center;
@@ -489,7 +534,7 @@ Image _roofSheet() {
   return image;
 }
 
-void _drawBuilding(
+LandmarkMotion? _drawBuilding(
   Canvas canvas,
   SpriteAtlas atlas,
   Town town,
@@ -552,8 +597,7 @@ void _drawBuilding(
   final hW = town.heightAt(x - 1, y), hE = town.heightAt(x + 1, y);
   for (var k = 0; k < h; k++) {
     final dst = Rect.fromLTWH(left, base - (k + 1) * _c, _c, _c);
-    final balcony =
-        special == null && k == 1 && h == 2 && (house.wide || house.terraced);
+    final balcony = k == 1 && layout.hasBalcony(i);
     final String piece;
     if (special != null && special.covered(k, h)) {
       piece = wall;
@@ -609,9 +653,15 @@ void _drawBuilding(
   final top = base - (h + 1) * _c;
   final strip = (house.deep ? 1 + house.row : 0) * _c;
   final dst = Rect.fromLTWH(left, top, _c, _c);
+  LandmarkMotion motion() =>
+      LandmarkMotion(special!, dst.topLeft, h, hash01(seed, i, 71) * 2 * pi);
   if (special != null && special.customRoof) {
     drawLandmark(canvas, atlas, special, dst, h, roof, snow);
-    return;
+    return switch (special) {
+      Landmark.windmill || Landmark.clock || Landmark.watchtower => motion(),
+      Landmark.castle when h >= 5 => motion(),
+      _ => null,
+    };
   }
   final profile = special == null || special == Landmark.shop
       ? house.roof
@@ -693,6 +743,7 @@ void _drawBuilding(
   if (special != null) {
     drawLandmark(canvas, atlas, special, dst, h, roof, snow);
   }
+  return special == Landmark.shop ? motion() : null;
 }
 
 final _flowers = Paint()

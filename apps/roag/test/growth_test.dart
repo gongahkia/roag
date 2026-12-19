@@ -80,6 +80,30 @@ void main() {
     }
   });
 
+  test('balcony shoots bloom with age and leave with the rail', () {
+    final t = Town(terrain)..now = 2;
+    for (final x in [mx, mx + 1]) {
+      t
+        ..raise(x, my)
+        ..raise(x, my);
+    }
+    Iterable<int> plants(double day) {
+      t.now = day;
+      return Growth(
+        Details(t),
+        day,
+      ).items.where((d) => d.kind == Kind.balcony).map((d) => d.variant);
+    }
+
+    expect(plants(2), isEmpty);
+    expect(plants(4), [1, 1]);
+    expect(plants(7), [2, 2]);
+    t.raise(mx, my);
+    expect(plants(7), isEmpty);
+    t.lower(mx, my);
+    expect(plants(7), [2, 2]);
+  });
+
   test('growth keeps off buildings, paths and doorsteps, and repeats', () {
     final a = at(20), b = at(20);
     expect(a.items.map((d) => d.key), b.items.map((d) => d.key));

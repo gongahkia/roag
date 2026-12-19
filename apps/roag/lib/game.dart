@@ -11,6 +11,7 @@ import 'detail_art.dart';
 import 'daylight.dart';
 import 'details.dart';
 import 'growth.dart';
+import 'landmark_art.dart';
 import 'music.dart';
 import 'residents.dart';
 import 'save.dart';
@@ -618,6 +619,12 @@ class RoagGame extends Game {
       _lights = recordLights(_scene!, atlas, seed, light.f);
       _lightsAt = day;
     }
+    if (night > 0) {
+      final near = view.inflate(Beacon.reach);
+      for (final beacon in _scene!.beacons) {
+        if (near.contains(beacon.lamp)) beacon.draw(canvas, clock, night);
+      }
+    }
     canvas.drawPicture(_scene!.base);
     canvas.drawPicture(_shadows!);
     _drawLayers(canvas, _scene!, view, season, night);
@@ -716,6 +723,11 @@ class RoagGame extends Game {
       }
       final picture = scene.rows[y];
       if (picture != null) canvas.drawPicture(picture);
+      for (final m in scene.motion[y] ?? const <LandmarkMotion>[]) {
+        if (m.roof.dx >= view.left - 24 && m.roof.dx <= view.right + 12) {
+          m.draw(canvas, atlas, clock, day);
+        }
+      }
       for (final m in edits[y] ?? const <BlockMotion>[]) {
         m.draw(canvas, atlas, town, details.layout, clock, season.snow);
       }

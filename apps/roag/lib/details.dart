@@ -25,6 +25,7 @@ enum Kind {
   ivy,
   arch,
   aqueduct,
+  balcony,
 }
 
 bool groundLayer(Kind k) => k.index <= Kind.boat.index;

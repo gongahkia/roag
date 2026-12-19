@@ -151,7 +151,7 @@ Update it as work lands.
 | 7c | Performance, visual polish and sound refinements | **Done** |
 | 8a | Eight storeys, house shapes and neighbourhoods | **Done** |
 | 8b | Special buildings and landmarks | **Done** |
-| 8c | Architectural animation and seasonal details | Next, after playtest |
+| 8c | Architectural animation and seasonal details | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -630,5 +630,18 @@ striped cloth, produce, timber framing, sails, flags, spires, stained glass,
 lighthouse bands and lantern, shutters, channel and piers. Covered windows
 stay dark behind new façades.
 
-**8c** adds turning sails, lighthouse beams, swaying flags and signs, glowing
-shopfronts, clocks following game time, seasonal snow detail and balcony growth.
+## Milestone 8c · Architectural animation and seasonal details
+
+- Windmills turn once every 20 seconds. Flags ripple and hanging signs
+  swing from fixed brackets. Like smoke, these keep moving while paused.
+  The game paints them between cached rows so nearer buildings hide them.
+- Clock hands follow game speed and pause. Noon falls halfway between the
+  middle of dawn and the middle of dusk, at day fraction 0.375.
+- At dusk, shop and market awnings glow and lighthouse lanterns light up.
+  A slow sweep follows the nearby sea and shallows beneath the buildings.
+- Snow gathers on spires, battlements, ledges, awnings and aqueduct rims
+  using the existing winter cover. Two-storey balconies sprout leaves after
+  one to two days and bloom after three to five. Flowers retreat in winter.
+  The seed and the cell’s original build date determine growth.
+- Urizen supplies the signboard and post, clock rim, shoots and flowers.
+  Code draws the bracket, sails, flags, clock hands, snow and lighting.

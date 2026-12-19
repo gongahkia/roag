@@ -244,6 +244,31 @@ void drawDetail(
       canvas.drawRect(Rect.fromLTWH(cx, roofTop - 2, 1, 6), _fill);
       _fill.color = const Color(0xff3a2420);
       canvas.drawRect(Rect.fromLTWH(cx - 1, roofTop - 3, 5, 1), _fill);
+    case Kind.balcony:
+      final right = hash(d.x, d.y, 35).isEven;
+      final rail = top - (town?.lift(d.x, d.y) ?? 0);
+      final height = d.variant == 1 ? 6.0 : 10.0;
+      const shoot = 'habitat-leafy-shoot';
+      atlas.draw(
+        canvas,
+        shoot,
+        Rect.fromLTWH(left + (right ? 5 : 0), rail + 1 - height, 7, height),
+        paint: look?.call(shoot, d.key)?.$2 ?? _sprite,
+      );
+      if (d.variant == 2 &&
+          (look == null || look('season-flowers', d.key) != null)) {
+        atlas.draw(
+          canvas,
+          'season-flowers',
+          Rect.fromLTWH(left + (right ? 0 : 3), rail - 7, 9, 6),
+          paint: Paint()
+            ..filterQuality = FilterQuality.none
+            ..colorFilter = ColorFilter.mode(
+              right ? const Color(0xffffab96) : const Color(0xffffdb72),
+              BlendMode.srcIn,
+            ),
+        );
+      }
     case Kind.ivy:
       // leaves climbing the ground floor from the bottom, column by column.
       final base = top + _c, h = hash(d.x, d.y, 34);

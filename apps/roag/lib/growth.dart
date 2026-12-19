@@ -89,6 +89,13 @@ class Growth {
     for (final e in town.storeys.entries) {
       if (e.value > 2) continue;
       final x = e.key % w, y = e.key ~/ w;
+      if (layout.hasBalcony(e.key)) {
+        final age = town.age(e.key), delay = hash01(seed, e.key, 64);
+        if (_after(age, 1 + delay, reached)) {
+          final blooming = _after(age, 3 + 2 * delay, reached);
+          items.add(Detail(Kind.balcony, x, y, variant: blooming ? 2 : 1));
+        }
+      }
       for (final side in const [-1, 1]) {
         if (!open(x + side, y)) continue;
         final i = t.index(x + side, y);

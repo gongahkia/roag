@@ -1,8 +1,10 @@
-import 'dart:math' show pi;
+import 'dart:math' show pi, sin, cos;
 import 'dart:ui';
 
 import 'landmarks.dart';
+import 'rng.dart';
 import 'sprites.dart';
+import 'terrain.dart';
 
 const _ink = Color(0xff29252a),
     _wood = Color(0xff693d2b),
@@ -47,19 +49,27 @@ void drawLandmark(
     paint.colorFilter = null;
   }
 
+  // drift along exposed ledges, leaving gaps in a light dusting.
+  void ledge(double x, double y, int width) {
+    if (snow == 0) return;
+    for (var j = 0; j < width; j++) {
+      final h = hash01(roof.left.toInt() + j, roof.top.toInt(), y.toInt());
+      if (h < snow) box(x + j, y, 1, h + .65 < snow ? 2 : 1, _ice);
+    }
+  }
+
   void peak(double y, Color c) {
     for (var j = 0; j < 6; j++) {
       box(5.0 - j, y + 2 * j, 2.0 + j * 2, 2, c);
       box(6, y + 2 * j, 1.0 + j, 2, const Color(0x550e1a22));
-      if (snow > .5) box(5.0 - j, y + 2 * j, 1, 2, _ice);
+      if (snow > 0) {
+        final depth = (snow * (6 - j * .6)).roundToDouble();
+        final w = depth.clamp(0.0, j + 1.0);
+        box(5.0 - j, y + 2 * j, w, 2, _ice);
+        box(7.0 + j - w, y + 2 * j, w, 2, const Color(0xffbccddd));
+      }
     }
     box(0, y + 11, 12, 1, _ink);
-  }
-
-  void flag() {
-    box(5, -7, 1, 9, _ink);
-    box(6, -7, 6, 3, _red);
-    box(6, -7, 4, 1, _gold);
   }
 
   switch (kind) {
@@ -78,7 +88,12 @@ void drawLandmark(
         box(2, y + 8, 3, 2, _red);
         box(7, y + 7, 2, 3, _gold);
       } else {
+        // keep the post and bracket fixed as the board swings.
+        canvas.save();
+        canvas.clipRect(Rect.fromLTWH(roof.left + 7, roof.top + y - 6, 2, 7));
         tile('craft-hanging-sign', 7, y - 6, 7, _cream);
+        canvas.restore();
+        box(8, y - 6, 5, 1, _cream);
       }
       final cloth = market ? _red : colour;
       box(0, y, 12, 5, _wood);
@@ -86,6 +101,7 @@ void drawLandmark(
         box(x, y, 2, 4, x % 4 == 0 ? cloth : _cream);
         box(x, y + 3, 2, 1, const Color(0x440e1a22));
       }
+      ledge(0, y, 12);
     case Landmark.farmhouse:
       box(0, 12, 12, 12, _cream);
       for (final x in [0.0, 5.0, 10.0]) {
@@ -104,30 +120,13 @@ void drawLandmark(
       box(10, 12, 2, 24, _timber);
       box(0, 34, 12, 2, _wood);
       box(5, 27, 2, 4, _ink);
-      canvas.save();
-      canvas.translate(roof.center.dx, roof.top + 15);
-      for (var i = 0; i < 4; i++) {
-        canvas.rotate(pi / 2);
-        for (var r = 0; r < 11; r++) {
-          paint.color = _wood;
-          canvas.drawRect(
-            Rect.fromLTWH(r.toDouble(), r.toDouble(), 2, 2),
-            paint,
-          );
-          if (r < 4) continue;
-          paint.color = r % 3 == 0 ? _timber : _cream;
-          canvas.drawRect(Rect.fromLTWH(r + 2.0, r - 2.0, 2, 4), paint);
-        }
-      }
-      canvas.restore();
-      box(4, 13, 4, 4, _ink);
-      box(5, 14, 2, 2, _gold);
     case Landmark.lighthouse:
       peak(-6, _red);
       box(0, 6, 12, 8, _ink);
       box(2, 7, 8, 5, _gold);
       box(4, 7, 4, 5, _cream);
       box(-1, 13, 14, 2, _ink);
+      ledge(-1, 13, 14);
       for (var y = 15.0; y < base - 12; y += 6) {
         final h = (base - 12 - y).clamp(0.0, 6.0);
         box(0, y, 12, h, y % 12 == 3 ? _ice : _red);
@@ -154,6 +153,7 @@ void drawLandmark(
       box(0, 12, 12, 12, _ink);
       box(1, 13, 10, 10, _cream);
       tile('village-clock', 0, 12, 12, _ink);
+      box(3, 15, 6, 6, _cream); // clear the printed hands inside the dial
       box(0, 24, 12, 1, _gold);
     case Landmark.bell:
       peak(-12, _slate);
@@ -163,8 +163,12 @@ void drawLandmark(
       box(0, 10, 12, 2, _stone);
     case Landmark.castle:
       box(0, 2, 12, 10, _slate);
-      tile('village-tower', 0, 0, 12, snow > .5 ? _ice : _stone);
-      if (height >= 5) flag();
+      tile('village-tower', 0, 0, 12, _stone);
+      if (height >= 5) box(5, -7, 1, 9, _ink);
+      for (final x in [1.0, 5.0, 9.0]) {
+        ledge(x, 0, 2);
+        if (x < 9) ledge(x + 2, 2, 2);
+      }
     case Landmark.church:
       if (height == 4) {
         peak(0, _slate);
@@ -180,9 +184,10 @@ void drawLandmark(
     case Landmark.watchtower:
       box(0, 3, 12, 14, _ink);
       tile('village-watch', -1, 2, 14, _timber);
-      box(-1, 2, 14, 2, snow > .5 ? _ice : _wood);
+      box(-1, 2, 14, 2, _wood);
       box(-1, 15, 14, 2, _wood);
-      flag();
+      box(5, -7, 1, 9, _ink);
+      ledge(-1, 2, 14);
     case Landmark.aqueduct:
       if (span) {
         for (final x in [0.0, 10.0]) {
@@ -202,6 +207,134 @@ void drawLandmark(
       tile('wall-r02-c005', 0, 2, 12, _stone);
       box(0, 1, 12, 4, const Color(0xff3d7774));
       box(0, 2, 12, 1, const Color(0xff99cdd6));
-      box(0, 5, 12, 2, snow > .5 ? _ice : _cream);
+      box(0, 5, 12, 2, _cream);
+      ledge(0, 0, 12);
+      ledge(0, 5, 12);
+  }
+}
+
+final _board = Paint()
+  ..filterQuality = FilterQuality.none
+  ..colorFilter = const ColorFilter.mode(_cream, BlendMode.srcIn);
+
+/// Drawn between cached rows so a nearer building hides the moving parts.
+class LandmarkMotion {
+  LandmarkMotion(this.kind, this.roof, this.height, this.phase);
+
+  final Landmark kind;
+  final Offset roof;
+  final int height;
+  final double phase;
+
+  void draw(Canvas canvas, SpriteAtlas atlas, double clock, double day) {
+    final p = Paint()..isAntiAlias = false;
+    void box(double x, double y, double w, double h, Color colour) {
+      canvas.drawRect(Rect.fromLTWH(x, y, w, h), p..color = colour);
+    }
+
+    canvas.save();
+    canvas.translate(roof.dx, roof.dy);
+    switch (kind) {
+      case Landmark.windmill:
+        canvas.translate(6, 15);
+        canvas.rotate(clock * pi / 10 + phase);
+        for (var i = 0; i < 4; i++) {
+          canvas.rotate(pi / 2);
+          box(0, -1, 15, 2, _wood);
+          box(6, -4, 9, 3, _cream);
+          for (var r = 6.0; r < 15; r += 4) {
+            box(r, -4, 1, 3, _timber);
+          }
+        }
+        box(-2, -2, 4, 4, _ink);
+        box(-1, -1, 2, 2, _gold);
+      case Landmark.castle || Landmark.watchtower:
+        for (var j = 0; j < 6; j++) {
+          final wave = sin(clock * 2.4 + phase - j * .65) * j / 5;
+          final y = -7 + wave.roundToDouble();
+          box(6.0 + j, y, 1, 3, _red);
+          if (j < 4) box(6.0 + j, y, 1, 1, _gold);
+        }
+      case Landmark.shop:
+        canvas.translate(11, height * 12.0 - 6);
+        canvas.rotate(.14 * sin(clock * 2 + phase));
+        final src = atlas['craft-hanging-sign'].topLeft;
+        canvas.drawImageRect(
+          atlas.image,
+          const Rect.fromLTWH(4, 3, 6, 6).shift(src),
+          const Rect.fromLTWH(-2, 0, 4, 4),
+          _board,
+        );
+      case Landmark.clock:
+        canvas.translate(6, 18);
+        // solar noon is halfway between dawn and dusk (.05 and .70).
+        final hours = (day - .375) * 24;
+        void hand(double turns, double length, double width) {
+          final a = turns * 2 * pi;
+          canvas.drawLine(
+            Offset.zero,
+            Offset(sin(a), -cos(a)) * length,
+            p
+              ..color = _ink
+              ..strokeWidth = width,
+          );
+        }
+        hand(hours / 12, 2.4, 1.4);
+        hand(hours, 3.6, .85);
+        box(-.5, -.5, 1, 1, _wood);
+      default:
+        break;
+    }
+    canvas.restore();
+  }
+}
+
+/// Build the water mask once with the scene. Aim the sweep towards open sea.
+class Beacon {
+  Beacon(Terrain t, this.lamp, this.phase) {
+    final cx = (lamp.dx / 12).floor(), cy = (lamp.dy / 12).floor();
+    var direction = Offset.zero;
+    for (var y = cy - 11; y <= cy + 11; y++) {
+      for (var x = cx - 11; x <= cx + 11; x++) {
+        if (!t.inside(x, y)) continue;
+        final g = t.at(x, y);
+        if (g != Ground.shallows && g != Ground.deep) continue;
+        final cell = Rect.fromLTWH(x * 12.0, y * 12.0, 12, 12);
+        final delta = cell.center - lamp;
+        if (delta.distanceSquared > reach * reach) continue;
+        _water.addRect(cell);
+        direction += delta;
+      }
+    }
+    _bearing = direction.direction;
+  }
+
+  static const reach = 132.0;
+  static final _cone = Path()
+    ..moveTo(0, -1)
+    ..lineTo(reach, -19)
+    ..lineTo(reach, 19)
+    ..lineTo(0, 1)
+    ..close();
+  final Offset lamp;
+  final double phase;
+  final _water = Path();
+  late final double _bearing;
+
+  void draw(Canvas canvas, double clock, double night) {
+    if (night <= 0) return;
+    canvas.save();
+    canvas.clipPath(_water, doAntiAlias: false);
+    canvas.translate(lamp.dx, lamp.dy);
+    canvas.rotate(_bearing + 1.22 * sin(clock * .42 + phase));
+    canvas.drawPath(
+      _cone,
+      Paint()
+        ..shader = Gradient.linear(Offset.zero, const Offset(reach, 0), [
+          Color.fromRGBO(255, 236, 166, .72 * night),
+          const Color(0x00ffeca6),
+        ]),
+    );
+    canvas.restore();
   }
 }

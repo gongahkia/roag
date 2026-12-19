@@ -141,6 +141,25 @@ void main() {
     final scene = recordScene(restored, atlas, d);
     addTearDown(scene.dispose);
     expect(scene.rows[55], isNotNull);
+    final animated = scene.motion.values
+        .expand((row) => row)
+        .map((m) => m.kind);
+    expect(
+      animated,
+      containsAll([
+        Landmark.clock,
+        Landmark.shop,
+        Landmark.windmill,
+        Landmark.watchtower,
+        Landmark.castle,
+      ]),
+    );
+    expect(animated.where((k) => k == Landmark.castle), hasLength(2));
+    expect(scene.beacons, hasLength(1));
+    expect(
+      scene.glows[55]!.any((r) => r.center == scene.beacons.single.lamp),
+      isTrue,
+    );
     // the clock face covers the highest window.
     expect(
       scene.windows.where(
