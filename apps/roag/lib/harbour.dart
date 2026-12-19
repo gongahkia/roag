@@ -1,0 +1,263 @@
+import 'dart:typed_data';
+import 'dart:ui';
+
+import 'details.dart';
+import 'landmarks.dart';
+import 'rng.dart';
+import 'terrain.dart';
+
+enum Boat { ferry, skiff, sail }
+
+/// One trip out and back. Position follows the saved game day, including pause.
+class Voyage {
+  Voyage(this.boat, this.cells, this.start, this.freezes);
+
+  final Boat boat;
+  final List<int> cells;
+  final double start;
+  final bool freezes;
+
+  double progress(double day) {
+    final (speed, rest) = switch (boat) {
+      Boat.ferry => (.85, 4.0),
+      Boat.skiff => (.58, 7.0),
+      Boat.sail => (.32, 0.0),
+    };
+    if (cells.length < 2 || day <= start) return 0;
+    final last = cells.length - 1.0;
+    final half = last / speed + rest;
+    final t = ((day - start) * 150) % (2 * half);
+    return t < half
+        ? ((t - rest) * speed).clamp(0.0, last)
+        : last - ((t - half - rest) * speed).clamp(0.0, last);
+  }
+
+  Offset position(int width, double step) {
+    Offset centre(int i) => Offset(i % width * 12.0 + 6, i ~/ width * 12.0 + 6);
+    return Offset.lerp(
+      centre(cells[step.floor()]),
+      centre(cells[step.ceil()]),
+      step % 1,
+    )!;
+  }
+}
+
+/// Rebuilt on edits. Each vessel gets its own stretch of open water.
+class Harbour {
+  Harbour(Details details) : terrain = details.town.terrain {
+    final town = details.town, t = terrain, w = t.width;
+    final open = Uint8List(t.ground.length);
+    var sea = false;
+    for (var i = 0; i < open.length; i++) {
+      final g = t.ground[i];
+      if ((g == Ground.deep || g == Ground.shallows || g == Ground.lake) &&
+          !town.storeys.containsKey(i) &&
+          !details.jetties.containsKey(i) &&
+          !details.paths.containsKey(i) &&
+          details.layout.landmarks[i] != Landmark.aqueduct) {
+        open[i] = 1;
+        if (g == Ground.deep) sea = true;
+      }
+    }
+
+    // prefer water directly below the facade, then either side or beyond the roof.
+    for (final e in town.storeys.entries) {
+      final x = e.key % w, y = e.key ~/ w;
+      for (final d in const [2, 0, 4, 6]) {
+        final (dx, dy) = dirs[d];
+        final reach = dy < 0 ? e.value + 1 : 1;
+        for (var k = 1; k <= reach; k++) {
+          final u = x + k * dx, v = y + k * dy;
+          if (!t.inside(u, v)) break;
+          final j = t.index(u, v);
+          if (open[j] == 0 && !details.jetties.containsKey(j)) break;
+          if (k < reach) continue;
+          // if a dock occupies the waterline, reflect beside the planks.
+          for (final side in const [0, -1, 1]) {
+            final a = u + dy * side, b = v + dx * side;
+            if (t.inside(a, b) && open[t.index(a, b)] != 0) {
+              reflections[e.key] = t.index(a, b);
+              break;
+            }
+          }
+        }
+        if (reflections.containsKey(e.key)) break;
+      }
+    }
+
+    final tips = details.docks.keys.toList()..sort();
+    if (tips.isNotEmpty) _fromDocks(details, tips, open);
+    if (sea) {
+      _offshore(
+        open,
+        tips.isEmpty ? t.index(w ~/ 2, t.height ~/ 2) : tips.first,
+      );
+    }
+  }
+
+  final Terrain terrain;
+  final trips = <Voyage>[];
+  final reflections = <int, int>{}; // building -> open water
+
+  void _fromDocks(Details details, List<int> tips, Uint8List open) {
+    final t = terrain, w = t.width;
+    final berths = <int, List<int>>{};
+    for (final tip in tips) {
+      final dir = details.jetties[tip]!;
+      final (dx, dy) = dirs[dir];
+      final places = <int>[];
+      void berth(int x, int y) {
+        if (t.inside(x, y) && open[t.index(x, y)] != 0) {
+          places.add(t.index(x, y));
+        }
+      }
+
+      final x = tip % w, y = tip ~/ w;
+      berth(x + dx, y + dy);
+      for (final s in [-1, 1]) {
+        final u = x + dy * s, v = y + dx * s;
+        berth(u, v);
+        if (t.inside(u, v) && details.jetties[t.index(u, v)] == dir) {
+          berth(u + dx, v + dy);
+        }
+      }
+      if (places.isNotEmpty) berths[tip] = places;
+    }
+
+    final previous = Int32List(open.length);
+    // breadth first, edge to edge. No diagonal shortcuts around headlands.
+    List<int> search(
+      List<int> starts,
+      int dir, {
+      Map<int, int>? targets,
+      int range = 0,
+    }) {
+      final queue = [
+        for (final i in starts)
+          if (open[i] != 0) i,
+      ];
+      if (queue.isEmpty) return [];
+      previous.fillRange(0, previous.length, -1);
+      for (final i in queue) {
+        previous[i] = i;
+      }
+      var distance = 0, end = queue.length;
+      for (var head = 0; head < queue.length; head++) {
+        if (head == end) {
+          end = queue.length;
+          distance++;
+        }
+        final i = queue[head], x = i % w, y = i ~/ w;
+        if (targets == null
+            ? distance >= range
+            : distance > 0 && targets.containsKey(i)) {
+          return _trace(previous, i);
+        }
+        for (final turn in const [0, 2, 6, 4]) {
+          final (dx, dy) = dirs[(dir + turn) % 8];
+          if (!t.inside(x + dx, y + dy)) continue;
+          final j = t.index(x + dx, y + dy);
+          if (open[j] == 0 || previous[j] != -1) continue;
+          previous[j] = i;
+          queue.add(j);
+        }
+      }
+      return targets == null ? _trace(previous, queue.last) : [];
+    }
+
+    double built(int tip) => details.town.builtAt[details.docks[tip]]!;
+    // bound route searches while dragging along a crowded coast.
+    final active = berths.keys.take(16);
+    final waiting = active.toSet();
+    while (waiting.length > 1) {
+      final tip = waiting.first;
+      waiting.remove(tip);
+      final targets = {
+        for (final j in waiting)
+          for (final c in berths[j]!) c: j,
+      };
+      final route = search(
+        berths[tip]!,
+        details.jetties[tip]!,
+        targets: targets,
+      );
+      if (route.isEmpty) continue;
+      final other = targets[route.last]!;
+      waiting.remove(other);
+      _add(
+        open,
+        Boat.ferry,
+        route,
+        built(tip) > built(other) ? built(tip) : built(other),
+      );
+    }
+    for (final tip in active) {
+      final route = search(
+        berths[tip]!,
+        details.jetties[tip]!,
+        range: 6 + hash(t.seed, tip, 114) % 5,
+      );
+      if (route.isNotEmpty) _add(open, Boat.skiff, route, built(tip));
+    }
+  }
+
+  void _add(Uint8List open, Boat boat, List<int> route, double start) {
+    for (final i in route) {
+      open[i] = 0;
+    }
+    final freezes = route.any((i) => terrain.ground[i] != Ground.deep);
+    trips.add(Voyage(boat, route, start, freezes));
+  }
+
+  // favour long stretches of deep water within sight of the harbour.
+  void _offshore(Uint8List open, int near) {
+    final t = terrain, w = t.width;
+    final lanes = <List<int>>[];
+    for (final horizontal in [true, false]) {
+      final across = horizontal ? w : t.height,
+          down = horizontal ? t.height : w;
+      for (var v = 0; v < down; v++) {
+        var run = <int>[];
+        for (var u = 0; u <= across; u++) {
+          final i = horizontal ? v * w + u : u * w + v;
+          if (u < across && open[i] != 0 && t.ground[i] == Ground.deep) {
+            run.add(i);
+            if (run.length < 24) continue;
+          }
+          if (run.length >= 10) {
+            lanes.add(run);
+            run = [];
+          } else {
+            run.clear();
+          }
+        }
+      }
+    }
+    int distance(int i, int j) =>
+        (i % w - j % w).abs() + (i ~/ w - j ~/ w).abs();
+    int middle(List<int> lane) => lane[lane.length ~/ 2];
+    int score(List<int> lane) =>
+        distance(middle(lane), near) * 100 +
+        hash(t.seed, lane.first, 115) % 100;
+    lanes.sort((a, b) => score(a).compareTo(score(b)));
+    final sails = <int>[];
+    for (final lane in lanes) {
+      if (sails.any((i) => distance(i, middle(lane)) < 20) ||
+          lane.any((i) => open[i] == 0)) {
+        continue;
+      }
+      sails.add(middle(lane));
+      _add(open, Boat.sail, lane, -hash01(t.seed, lane.first, 116) * 80);
+      if (sails.length == 3) break;
+    }
+  }
+
+  List<int> _trace(Int32List previous, int i) {
+    final path = [i];
+    while (previous[i] != i) {
+      i = previous[i];
+      path.add(i);
+    }
+    return path.reversed.toList();
+  }
+}

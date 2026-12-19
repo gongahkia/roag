@@ -108,7 +108,7 @@ void main() {
     expect(at(31, 10), isNot(Landmark.warehouse));
   });
 
-  test('save round trip derives and renders all thirteen landmarks', () async {
+  test('save round trip derives and renders all landmarks', () async {
     row(51, 47, [2, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 5]);
     row(67, 47, [1, 1, 5, 1, 1]);
     row(74, 47, [2, 4, 2]);
@@ -122,6 +122,8 @@ void main() {
     t.ground[t.index(69, 56)] = Ground.lake;
     row(73, 54, [2, 2, 2]);
     row(73, 55, [1, 0, 1]);
+    row(80, 55, [2]);
+    t.ground[t.index(81, 55)] = Ground.river;
     final before = Details(town).layout.landmarks;
     expect(before.values.toSet(), Landmark.values.toSet());
     final raw = WorldSave(
@@ -150,6 +152,7 @@ void main() {
         Landmark.clock,
         Landmark.shop,
         Landmark.windmill,
+        Landmark.watermill,
         Landmark.watchtower,
         Landmark.castle,
       ]),

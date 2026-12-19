@@ -135,14 +135,7 @@ class Residents {
       for (final d in details.items)
         if (d.kind == Kind.bench) d.y * w + d.x: d.variant == 0 ? 3.5 : 8.5,
     };
-    _jettyEnds = {};
-    for (final e in details.jetties.entries) {
-      final (dx, dy) = dirs[e.value];
-      final nx = e.key % w + dx, ny = e.key ~/ w + dy;
-      if (!t.inside(nx, ny) || !details.jetties.containsKey(t.index(nx, ny))) {
-        _jettyEnds[e.key] = e.value;
-      }
-    }
+    _jettyEnds = {for (final i in details.docks.keys) i: details.jetties[i]!};
     _tending = [...details.gardens, ...details.yards]..sort();
     _junctions = [
       for (final d in details.items)

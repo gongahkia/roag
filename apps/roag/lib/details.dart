@@ -13,7 +13,7 @@ enum Kind {
   path, // ground layer
   bridge,
   jetty,
-  boat,
+  pier,
   lamp, // row layer, drawn after the buildings of their row
   sign,
   bench,
@@ -40,7 +40,7 @@ enum Kind {
 }
 
 bool groundLayer(Kind k) =>
-    k.index <= Kind.boat.index ||
+    k.index <= Kind.pier.index ||
     k == Kind.square ||
     k == Kind.park ||
     k == Kind.promenade;
@@ -280,7 +280,7 @@ class Details {
       );
     }
 
-    // a jetty per structure that touches water, and a boat at long ones.
+    // one dock per waterside structure, with a wider pier at warehouses.
     final spans = aqueducts(town);
     final best =
         <int, (int, int, int, int)>{}; // anchor -> hash, cell, dir, len
@@ -320,26 +320,46 @@ class Details {
       }
     }
     for (final (h, i, d, avail) in best.values) {
-      final len = 1 + h % avail;
+      final pier = layout.landmarks[i] == Landmark.warehouse;
+      final len = pier ? avail : 1 + h % avail;
       final x = i % w, y = i ~/ w;
       final (dx, dy) = dirs[d];
       for (var k = 1; k <= len; k++) {
-        final cx = x + dx * k, cy = y + dy * k;
-        jetties[t.index(cx, cy)] = d;
-        items.add(Detail(Kind.jetty, cx, cy, variant: d));
+        final cx = x + dx * k, cy = y + dy * k, j = t.index(cx, cy);
+        if (jetties.containsKey(j)) break;
+        jetties[j] = d;
+        items.add(Detail(pier ? Kind.pier : Kind.jetty, cx, cy, variant: d));
+        if (k == len) docks[j] = i;
       }
-      if (len >= 2) {
-        final ex = x + dx * len, ey = y + dy * len;
-        items.add(
-          Detail(
-            Kind.boat,
-            ex,
-            ey,
-            sprite: 'fishing-skiff',
-            dx: dy != 0 ? 8 : 0,
-            dy: dx != 0 ? 7 : 0,
-          ),
-        );
+    }
+    // add the crosspiece last so it cannot cut off a neighbouring jetty.
+    for (final e in docks.entries) {
+      if (layout.landmarks[e.value] != Landmark.warehouse) continue;
+      final d = jetties[e.key]!;
+      final (dx, dy) = dirs[d];
+      for (final side in [-1, 1]) {
+        final x = e.key % w + dy * side, y = e.key ~/ w + dx * side;
+        if (!t.inside(x, y) || !_water(t.at(x, y)) || built(x, y)) continue;
+        final j = t.index(x, y);
+        if (spans.contains(j) || jetties.containsKey(j)) continue;
+        jetties[j] = d;
+        items.add(Detail(Kind.pier, x, y, variant: (d + 2) % 8));
+      }
+    }
+
+    // keep turning wheels off crossings and out of each other's way.
+    final used = <int>{};
+    for (final i in town.storeys.keys.toList()..sort()) {
+      if (town.storeys[i] != 2 || layout.landmarks.containsKey(i)) continue;
+      for (final d in [2, 0, 4]) {
+        final (dx, dy) = dirs[d];
+        final x = i % w + dx, y = i ~/ w + dy;
+        if (!t.inside(x, y) || t.at(x, y) != Ground.river) continue;
+        final j = t.index(x, y);
+        if (paths.containsKey(j) || spans.contains(j) || !used.add(j)) continue;
+        layout.landmarks[i] = Landmark.watermill;
+        layout.wheelSide[i] = dx;
+        break;
       }
     }
 
@@ -440,6 +460,7 @@ class Details {
   final spaces = <int, Kind>{};
   final obstacles = <int>{}; // solid fittings off paths and doorsteps
   final yards = <int>{};
+  final docks = <int, int>{}; // tip -> building
   final jetties = <int, int>{}; // cell -> direction from the house
   final items = <Detail>[];
   final byKey = <int, Detail>{};

@@ -6,6 +6,7 @@ enum Landmark {
   market,
   farmhouse,
   windmill,
+  watermill,
   lighthouse,
   boathouse,
   warehouse,
@@ -17,14 +18,14 @@ enum Landmark {
   aqueduct;
 
   bool get customRoof => switch (this) {
-    shop || market || farmhouse || warehouse || boathouse => false,
+    shop || market || farmhouse || watermill || warehouse || boathouse => false,
     _ => true,
   };
 
   // Do not light windows behind a clock, lantern or covered frontage.
   bool covered(int k, int height) => switch (this) {
     boathouse || market || warehouse => k == 0,
-    lighthouse || windmill || farmhouse => k > 0,
+    lighthouse || windmill || watermill || farmhouse => k > 0,
     church => height == 4 && k == height - 1,
     watchtower || clock => k == height - 1,
     _ => false,

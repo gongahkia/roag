@@ -133,6 +133,7 @@ class TownLayout {
   final Town town;
   final houses = <int, House>{};
   final landmarks = <int, Landmark>{};
+  final wheelSide = <int, int>{}; // -1 west, 0 south, 1 east
   final anchor = <int, int>{};
   final doors = <int>{};
 
@@ -200,6 +201,7 @@ class SceneLayers {
   final motion = <int, List<LandmarkMotion>>{};
   final beacons = <Beacon>[];
   final glows = <int, List<Rect>>{};
+  final lit = <int>{}; // building cells reflected in the water
   final List<Picture?> rows; // null for empty rows
   final List<Window> windows;
   final List<(Offset, int)> lamps; // lamp head, row
@@ -394,12 +396,20 @@ Picture recordShadows(Town town, (double, double, double) sun) {
 /// warm light from lit windows and lamps at day fraction [f], drawn row by row
 /// so buildings further south hide the lights behind them. Draw it inside its
 /// own layer (it erases), added (BlendMode.plus) over the darkened world.
-Picture recordLights(SceneLayers scene, SpriteAtlas atlas, int seed, double f) {
+Picture recordLights(
+  SceneLayers scene,
+  SpriteAtlas atlas,
+  Terrain terrain,
+  double f,
+) {
+  scene.lit.clear();
   final recorder = PictureRecorder();
   final canvas = Canvas(recorder);
   final byRow = <int, List<Window>>{};
   for (final w in scene.windows) {
-    if (Daylight.windowLit(seed, w.key, f)) (byRow[w.row] ??= []).add(w);
+    if (!Daylight.windowLit(terrain.seed, w.key, f)) continue;
+    scene.lit.add(w.key ~/ Town.maxStoreys);
+    (byRow[w.row] ??= []).add(w);
   }
   final lampRows = <int, List<Offset>>{};
   for (final (p, row) in scene.lamps) {
@@ -428,6 +438,7 @@ Picture recordLights(SceneLayers scene, SpriteAtlas atlas, int seed, double f) {
     }
     for (final glass in scene.glows[y] ?? const <Rect>[]) {
       final c = glass.center;
+      scene.lit.add(terrain.index(c.dx ~/ _c, y));
       canvas.drawCircle(
         c,
         16,
@@ -585,6 +596,7 @@ LandmarkMotion? _drawBuilding(
   final door = m.doors[hash(seed, id, 2) % m.doors.length];
   final colour = switch (special) {
     Landmark.farmhouse => 5,
+    Landmark.watermill => 0,
     Landmark.market => 0,
     Landmark.warehouse => 1,
     _ => house.colour,
@@ -659,8 +671,12 @@ LandmarkMotion? _drawBuilding(
   final top = base - (h + 1) * _c;
   final strip = (house.deep ? 1 + house.row : 0) * _c;
   final dst = Rect.fromLTWH(left, top, _c, _c);
-  LandmarkMotion motion() =>
-      LandmarkMotion(special!, dst.topLeft, h, hash01(seed, i, 71) * 2 * pi);
+  LandmarkMotion motion([Offset? origin]) => LandmarkMotion(
+    special!,
+    origin ?? dst.topLeft,
+    h,
+    hash01(seed, i, 71) * 2 * pi,
+  );
   if (special != null && special.customRoof) {
     drawLandmark(canvas, atlas, special, dst, h, roof, snow);
     return switch (special) {
@@ -748,6 +764,10 @@ LandmarkMotion? _drawBuilding(
   if (eastSeam) canvas.drawRect(Rect.fromLTWH(left + _c - 1, top, 1, _c), fill);
   if (special != null) {
     drawLandmark(canvas, atlas, special, dst, h, roof, snow);
+  }
+  if (special == Landmark.watermill) {
+    final side = layout.wheelSide[i]!;
+    return motion(Offset(left + 6 + side * 9, base + (side == 0 ? 2 : -5)));
   }
   return special == Landmark.shop ? motion() : null;
 }

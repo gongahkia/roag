@@ -11,6 +11,8 @@ import 'detail_art.dart';
 import 'daylight.dart';
 import 'details.dart';
 import 'growth.dart';
+import 'harbour.dart';
+import 'harbour_art.dart';
 import 'landmark_art.dart';
 import 'music.dart';
 import 'residents.dart';
@@ -78,6 +80,7 @@ class RoagGame extends Game {
   late final ui.Image ground;
   late final Town town;
   late Details details;
+  late Harbour _harbour = Harbour(details);
   SceneLayers? _scene; // everything settled; re-recorded when that changes
   late Residents residents;
   ui.Picture? _shadows, _lights; // re-recorded as the sun and lights change
@@ -397,6 +400,7 @@ class RoagGame extends Game {
         (c, _) => town.storeys.containsKey(c) || next.spaces.containsKey(c),
       );
       details = next;
+      _harbour = Harbour(next);
       _detailsRevision = town.revision;
       if (newPaths > 0 && clock - _pathSoundAt > 1.5) {
         _pathSoundAt = clock;
@@ -620,7 +624,7 @@ class RoagGame extends Game {
     final night = light.night;
     if (night > 0 && (day - _lightsAt).abs() >= 1 / 96) {
       _lights?.dispose();
-      _lights = recordLights(_scene!, atlas, seed, light.f);
+      _lights = recordLights(_scene!, atlas, terrain, light.f);
       _lightsAt = day;
     }
     if (night > 0) {
@@ -629,6 +633,16 @@ class RoagGame extends Game {
         if (near.contains(beacon.lamp)) beacon.draw(canvas, clock, night);
       }
     }
+    _harbour.draw(
+      canvas,
+      atlas,
+      view,
+      _scene!.lit,
+      day,
+      clock,
+      night,
+      season.snow,
+    );
     canvas.drawPicture(_scene!.base);
     canvas.drawPicture(_shadows!);
     _drawLayers(canvas, _scene!, view, season, night);

@@ -102,7 +102,7 @@ void drawLandmark(
         box(x, y + 3, 2, 1, const Color(0x440e1a22));
       }
       ledge(0, y, 12);
-    case Landmark.farmhouse:
+    case Landmark.watermill || Landmark.farmhouse:
       box(0, 12, 12, 12, _cream);
       for (final x in [0.0, 5.0, 10.0]) {
         box(x, 12, 2, 12, _wood);
@@ -112,7 +112,12 @@ void drawLandmark(
         box(10.0 - j, 15.0 + j * 2, 1, 2, _wood);
       }
       box(0, 22, 12, 2, _wood);
-      tile('village-wheat', -4, base - 9, 10, _gold);
+      if (kind == Landmark.watermill) {
+        box(0, 22, 12, 2, _slate);
+        box(4, 16, 4, 5, _ink);
+      } else {
+        tile('village-wheat', -4, base - 9, 10, _gold);
+      }
     case Landmark.windmill:
       peak(0, _red);
       box(0, 12, 12, 24, _cream);
@@ -235,6 +240,17 @@ class LandmarkMotion {
     canvas.save();
     canvas.translate(roof.dx, roof.dy);
     switch (kind) {
+      case Landmark.watermill:
+        canvas.rotate(clock * .55 + phase);
+        canvas.drawCircle(Offset.zero, 5, p..color = _wood);
+        atlas.draw(
+          canvas,
+          'village-wheel',
+          const Rect.fromLTWH(-7, -7, 13, 13),
+          paint: Paint()
+            ..colorFilter = const ColorFilter.mode(_timber, BlendMode.srcIn),
+        );
+        box(-1, -1, 2, 2, _cream);
       case Landmark.windmill:
         canvas.translate(6, 15);
         canvas.rotate(clock * pi / 10 + phase);

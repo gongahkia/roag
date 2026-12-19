@@ -153,7 +153,7 @@ Update it as work lands.
 | 8b | Special buildings and landmarks | **Done** |
 | 8c | Architectural animation and seasonal details | **Done** |
 | 9a | Streets and public spaces | **Done** |
-| 9b | Waterfront life and navigable boat routes | Planned |
+| 9b | Waterfront life and navigable boat routes | **Done** |
 | 9c | Street life, visual occupations and wildlife | Planned |
 | 9d | Occasional atmospheric moments | Planned |
 
@@ -685,3 +685,30 @@ Urizen provides the fountain, bridges, cobbles, lamps, trees, flowers, crops,
 awning, chairs and tables. Code draws the fountain basin, pavement borders,
 lawn tint, boardwalk, benches, crop furrows, fruit, stall stripes and produce,
 table accents and bridge decks beneath the sprites.
+
+## Milestone 9b · Waterfront life and navigable boat routes
+
+- **Docks.** Build at the edge of the sea or a lake. One jetty grows from
+  each connected structure. Harbour warehouses get a wider timber pier up
+  to three cells long with a crosspiece where the water is clear.
+- **Ferries.** Build two separate waterfront structures along connected
+  water. A ferry with a red roof shuttles between free berths, pausing at
+  each end. The boats are scenery and carry no simulated passengers.
+- **Fishing.** Skiffs take the remaining berths, head out up to 6–10 cells
+  and return. A seabird circles each skiff away from shore by day. Up to
+  three sailboats drift along uninterrupted stretches of deep sea.
+- **Navigation.** Rebuild routes on edits. Search seas, shallows and lakes
+  across cell edges, keeping clear of land, buildings, docks, aqueducts
+  and crossings. River channels are too narrow for boats. Each trip has
+  its own water cells. Up to 16 docks with free berths participate, in
+  map order. Routes can change immediately when the shoreline is edited.
+- **Time.** Boat positions follow the game day, speed and pause. The seed,
+  layout and build dates reconstruct trips on reload. Routes touching
+  shallows or lakes hold at the dock from half snow cover until thaw.
+  Bobbing, birds, reflections and waterwheels follow real time like smoke.
+- **Watermills.** A two-storey building without another landmark gets a
+  turning wheel beside an open river to its south, east or west. Bridges
+  and aqueducts take priority. A river cell fits one wheel.
+- **Art.** Urizen supplies the skiff, sailboat, wheel, timber planks and
+  recoloured bird. Code draws pier posts, wheel backing, cabin, pennants,
+  wakes, ripples and broken reflections beside lit waterfront buildings.

@@ -170,6 +170,29 @@ void drawDetail(
         Kind.fountain ||
         Kind.orchard:
       _publicArt(canvas, atlas, d, left, top, look);
+    case Kind.pier:
+      final vertical = d.variant == 2 || d.variant == 6;
+      final dst = Rect.fromLTWH(left, top, _c, _c);
+      canvas.drawRect(dst, _fill..color = _woodDark);
+      atlas.draw(
+        canvas,
+        vertical ? 'footbridge-ns' : 'footbridge-ew',
+        dst,
+        paint: _timberBridge,
+      );
+      for (final a in [0.0, 10.0]) {
+        final post = Rect.fromLTWH(
+          left + (vertical ? a : 1),
+          top + (vertical ? 1 : a),
+          2,
+          3,
+        );
+        canvas.drawRect(post, _fill..color = _post);
+        canvas.drawRect(
+          Rect.fromLTWH(post.left, post.top, 2, 1),
+          _fill..color = _dirt,
+        );
+      }
     case Kind.jetty:
       final vertical = d.variant == 2 || d.variant == 6;
       final r = vertical
