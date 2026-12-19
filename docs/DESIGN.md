@@ -120,7 +120,8 @@ Update it as work lands.
 
 - Nearly invisible: a small corner menu with new world (seed), screenshot (PNG),
   volume controls, and time speed (pause, ×½, ×1, ×2, ×4).
-- Camera: drag or arrow keys to pan, mouse wheel to zoom. Touch comes later.
+- Camera: WASD, arrows, middle drag, Space-drag or two fingers to pan.
+  Zoom with the mouse wheel or pinch.
 - The world saves automatically in the browser.
 
 ## Milestones
@@ -138,8 +139,8 @@ Update it as work lands.
 | 6a | Audio engine, ambient sound and effects | **Done** |
 | 6b | Generated lo-fi music | **Done** (owner approved the music) |
 | 7a | Loading screen, local saves, corner menu and controls help | **Done** |
-| 7b | Crisp 2× PNGs, touch controls and Space-drag panning | Next |
-| 7c | Performance, visual polish and sound refinements | Planned |
+| 7b | Crisp 2× PNGs, touch controls and Space-drag panning | **Done** |
+| 7c | Performance, visual polish and sound refinements | Next |
 | 8 | More emergent architecture | Discuss before building |
 
 ## Milestone 0 · Setup (done)
@@ -499,9 +500,6 @@ varied architecture from placement, surroundings and height.
 
 ### Agreed follow-up
 
-- **7b.** Menu and P key for crisp 2× screenshots without UI. Touch-only
-  build/remove toggle, drag to paint, two fingers to pan and pinch. Space-drag
-  pans with a mouse, tapping Space still pauses.
 - **7c.** Profile large towns and terrain loading. Add code-drawn water shimmer
   and chimney smoke, small placement and removal animations, and birds if
   Urizen has a suitable sprite. Fade in ambience and music, remove vinyl hiss
@@ -509,3 +507,19 @@ varied architecture from placement, surroundings and height.
   generated noise accounts for all the buzz the owner heard.
 - **8.** Discuss emergent building variety after checking the sprite sheet.
   Keep the player's actions limited to adding and removing blocks.
+
+## Milestone 7b · Screenshots, touch and camera controls
+
+- **Screenshots.** Press P while playing or choose Save PNG in the menu.
+  The game renders the same view at twice the logical width and height,
+  without the interface or pointer outline. The download uses
+  `roag-<seed>-<season>-day<N>.png` with the day within the season.
+- **Touch.** The code-drawn Build / Remove switch uses the existing menu
+  frame and palette. Tap to edit, or drag to paint or erase. The first
+  contact waits for release or 8 logical pixels of movement before editing.
+  A second finger ends the stroke. Pan and pinch together around the midpoint
+  until a finger lifts. Lift both before starting another edit.
+- **Mouse.** Hold Space and left-drag to pan. Releasing Space without a pan
+  toggles pause. Middle drag, keyboard panning and trackpad gestures remain.
+  A stroke beginning on a wall follows the row of the picked building, just
+  as a stroke beginning on its roof does.

@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'dart:js_interop';
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:web/web.dart' as web;
 
@@ -120,4 +122,26 @@ void revealWorld() {
   final loading = web.document.getElementById('loading');
   loading?.classList.add('ready');
   Future.delayed(const Duration(milliseconds: 550), () => loading?.remove());
+}
+
+bool get hasTouch => web.window.navigator.maxTouchPoints > 0;
+
+void downloadPng(String name, Uint8List png) {
+  final blob = web.Blob(
+    [png.toJS].toJS,
+    web.BlobPropertyBag(type: 'image/png'),
+  );
+  final url = web.URL.createObjectURL(blob);
+  try {
+    web.HTMLAnchorElement()
+      ..href = url
+      ..download = name
+      ..click();
+  } finally {
+    // let the browser start reading the blob before releasing it.
+    Future.delayed(
+      const Duration(seconds: 5),
+      () => web.URL.revokeObjectURL(url),
+    );
+  }
 }

@@ -181,6 +181,14 @@ class RoagGame extends Game {
     _clamp();
   }
 
+  // keep the world point under the moving midpoint between two fingers.
+  void pinch(Vector2 from, Vector2 to, double factor) {
+    final anchor = toWorld(from);
+    zoom = _targetZoom = (zoom * factor).clamp(minZoom, maxZoom);
+    camera += anchor - toWorld(to);
+    _clamp();
+  }
+
   void zoomAt(Vector2 screenPoint, double factor) {
     _targetZoom = (_targetZoom * factor).clamp(minZoom, maxZoom);
     _zoomAnchor = screenPoint.clone();
@@ -195,7 +203,8 @@ class RoagGame extends Game {
     _raising = raise;
     _touched.clear();
     _last = w;
-    _plane = hit?.level ?? 0;
+    // a stroke starting on a wall must stay on the same row as the first hit.
+    _plane = hit == null ? 0 : hit.y - (w.y / cellPixels).floor();
     if (hit != null) _apply(hit.x, hit.y);
   }
 
@@ -482,8 +491,44 @@ class RoagGame extends Game {
     }
   }
 
+  String get screenshotName {
+    final season = Seasons(day);
+    final name = Seasons.names[season.index].toLowerCase();
+    return 'roag-$seed-$name-day${season.dayOfSeason}.png';
+  }
+
+  Future<Uint8List> screenshot() async {
+    final recorder = ui.PictureRecorder();
+    final canvas = ui.Canvas(recorder)..scale(2);
+    _drawWorld(canvas, target: false);
+    final picture = recorder.endRecording();
+    try {
+      final image = await picture.toImage(
+        (screen.x * 2).round(),
+        (screen.y * 2).round(),
+      );
+      try {
+        final data = await image.toByteData(format: ui.ImageByteFormat.png);
+        if (data == null) throw StateError('PNG encoding failed');
+        return Uint8List.sublistView(data);
+      } finally {
+        image.dispose();
+      }
+    } finally {
+      picture.dispose();
+    }
+  }
+
   @override
   void render(ui.Canvas canvas) {
+    _drawWorld(canvas, target: true);
+    if (_ready && !_rendered) {
+      _rendered = true;
+      onReady?.call();
+    }
+  }
+
+  void _drawWorld(ui.Canvas canvas, {required bool target}) {
     canvas.drawRect(
       ui.Rect.fromLTWH(0, 0, screen.x, screen.y),
       ui.Paint()..color = const ui.Color(0xff28507a),
@@ -599,11 +644,7 @@ class RoagGame extends Game {
     if (night > 0 && summer > 0 && weather.rain == 0) {
       _weatherArt.fireflies(canvas, view, t, night * summer);
     }
-    _drawTarget(canvas);
-    if (!_rendered) {
-      _rendered = true;
-      onReady?.call();
-    }
+    if (target) _drawTarget(canvas);
     canvas.restore();
   }
 

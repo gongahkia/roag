@@ -20,11 +20,12 @@ class TownMenu extends StatefulWidget {
     required this.open,
     required this.changed,
     required this.close,
+    required this.screenshot,
   });
   final RoagGame game;
   final List<int> recent;
   final void Function(int?) open;
-  final VoidCallback changed, close;
+  final VoidCallback changed, close, screenshot;
   @override
   State<TownMenu> createState() => _TownMenuState();
 }
@@ -126,7 +127,10 @@ class _TownMenuState extends State<TownMenu> {
               ),
             ] else if (help) ...[
               const Text(
-                'Left click to build.\nClick a roof to add a floor.\nRight click to remove.\nHold and drag to paint or erase.\n\nPan with WASD, arrows, middle drag or two fingers.\nZoom with the wheel or pinch.\n\nSpace   Pause / resume\n-  +    Change speed\nM       Mute / unmute\nEsc     Close menu',
+                'Left click to build. Click a roof to add a floor. Right click to remove. Drag to paint or erase.\n\n'
+                'On touch, choose Build or Remove, then tap or drag. Pan or pinch with two fingers.\n\n'
+                'Pan with WASD, arrows, middle drag or Space + drag. Zoom with the wheel or pinch.\n\n'
+                'Space   Pause / resume\n-  +    Change speed\nM       Mute / unmute\nP       Save PNG (2×)\nEsc     Close menu',
                 style: TextStyle(height: 1.5),
               ),
               button('Back', () => setState(() => help = false)),
@@ -135,6 +139,7 @@ class _TownMenuState extends State<TownMenu> {
                 'New world / recent worlds',
                 () => setState(() => worlds = true),
               ),
+              button('Save PNG · 2×', widget.screenshot),
               const Divider(color: leaf),
               Text(Seasons(game.day).label),
               Wrap(

@@ -11,7 +11,7 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final game = RoagGame(seed: 36);
     int? selected;
-    var changes = 0;
+    var changes = 0, captures = 0;
     await tester.pumpWidget(
       MaterialApp(
         home: Material(
@@ -23,6 +23,7 @@ void main() {
               open: (seed) => selected = seed,
               changed: () => changes++,
               close: () {},
+              screenshot: () => captures++,
             ),
           ),
         ),
@@ -35,6 +36,8 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    await tap('Save PNG · 2×');
+    expect(captures, 1);
     await tap('Pause');
     expect(game.timePaused, isTrue);
     await tap('4×');

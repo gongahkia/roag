@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'browser.dart';
+import 'controls.dart';
 import 'game.dart';
 import 'menu.dart';
 
@@ -37,7 +38,8 @@ class RoagApp extends StatefulWidget {
 class _RoagAppState extends State<RoagApp> {
   final _focus = FocusNode();
   final _held = <LogicalKeyboardKey>{};
-  Offset? _panFrom;
+  late final TownControls controls = TownControls(game);
+  bool _touch = hasTouch, _capturing = false;
   double _pinch = 1; // trackpad scale reported so far in this gesture
 
   final saves = BrowserSaves();
@@ -73,8 +75,7 @@ class _RoagAppState extends State<RoagApp> {
   void _stop() {
     _held.clear();
     game.keyPan.setZero();
-    _endPointer();
-    game.hover = null;
+    controls.reset();
   }
 
   void _changed() {
@@ -108,9 +109,7 @@ class _RoagAppState extends State<RoagApp> {
     LogicalKeyboardKey.keyS: (0.0, 1.0),
   };
 
-  // Space pauses time; - and + step through the speeds.
   static final _timeKeys = {
-    LogicalKeyboardKey.space: 0,
     LogicalKeyboardKey.minus: -1,
     LogicalKeyboardKey.numpadSubtract: -1,
     LogicalKeyboardKey.equal: 1,
@@ -121,11 +120,24 @@ class _RoagAppState extends State<RoagApp> {
   bool _toastOn = false;
   Timer? _toastTimer;
 
-  void _showStatus() {
-    _changed();
+  Future<void> _capture() async {
+    if (!_ready || _capturing) return;
+    _capturing = true;
+    try {
+      downloadPng(game.screenshotName, await game.screenshot());
+    } catch (error) {
+      debugPrint('Screenshot failed: $error');
+      if (mounted) _showStatus('Could not create screenshot');
+    } finally {
+      _capturing = false;
+    }
+  }
+
+  void _showStatus([String? message]) {
+    if (message == null) _changed();
     _toastTimer?.cancel();
     setState(() {
-      _toast = game.status.value;
+      _toast = message ?? game.status.value;
       _toastOn = true;
     });
     _toastTimer = Timer(const Duration(milliseconds: 1400), () {
@@ -142,6 +154,22 @@ class _RoagAppState extends State<RoagApp> {
       return KeyEventResult.handled;
     }
     game.sound.start(); // browsers allow audio only after a gesture
+    if (event.logicalKey == LogicalKeyboardKey.keyP) {
+      final keys = HardwareKeyboard.instance;
+      if (keys.isControlPressed || keys.isMetaPressed || keys.isAltPressed) {
+        return KeyEventResult.ignored;
+      }
+      if (event is KeyDownEvent) _capture();
+      return KeyEventResult.handled;
+    }
+    if (event.logicalKey == LogicalKeyboardKey.space) {
+      if (event is KeyDownEvent) controls.spaceDown();
+      if (event is KeyUpEvent && controls.spaceUp()) {
+        game.togglePause();
+        _showStatus();
+      }
+      return KeyEventResult.handled;
+    }
     if (event.logicalKey == LogicalKeyboardKey.keyM) {
       if (event is KeyDownEvent) {
         game.toggleMute();
@@ -152,7 +180,7 @@ class _RoagAppState extends State<RoagApp> {
     final time = _timeKeys[event.logicalKey];
     if (time != null) {
       if (event is KeyDownEvent) {
-        time == 0 ? game.togglePause() : game.changeSpeed(time);
+        game.changeSpeed(time);
         _showStatus();
       }
       return KeyEventResult.handled;
@@ -173,9 +201,24 @@ class _RoagAppState extends State<RoagApp> {
 
   Vector2 _v(Offset o) => Vector2(o.dx, o.dy);
 
-  void _endPointer() {
-    _panFrom = null;
-    game.strokeEnd();
+  Widget _mode(String label, bool remove) {
+    final active = controls.remove == remove;
+    return Semantics(
+      selected: active,
+      child: TextButton(
+        style: TextButton.styleFrom(
+          backgroundColor: active ? leaf : pine,
+          foregroundColor: active ? pine : cream,
+          shape: const RoundedRectangleBorder(),
+        ),
+        onPressed: () {
+          game.sound.start();
+          setState(() => controls.remove = remove);
+          _focus.requestFocus();
+        },
+        child: Text(label),
+      ),
+    );
   }
 
   @override
@@ -199,28 +242,17 @@ class _RoagAppState extends State<RoagApp> {
         fit: StackFit.expand,
         children: [
           Listener(
-            // left builds, right removes (hold to paint); middle-drag pans.
             onPointerDown: (e) {
               game.sound.start();
-              game.hover = _v(e.localPosition);
-              if (e.buttons & kMiddleMouseButton != 0) {
-                _panFrom = e.localPosition;
-              } else if (e.buttons & kSecondaryMouseButton != 0) {
-                game.strokeStart(_v(e.localPosition), raise: false);
-              } else if (e.buttons & kPrimaryButton != 0) {
-                game.strokeStart(_v(e.localPosition), raise: true);
+              if (!_touch && e.kind == PointerDeviceKind.touch) {
+                setState(() => _touch = true);
               }
+              controls.down(e);
             },
-            onPointerMove: (e) {
-              game.hover = _v(e.localPosition);
-              final from = _panFrom;
-              if (from == null) return game.strokeTo(_v(e.localPosition));
-              game.panBy(_v(e.localPosition - from));
-              _panFrom = e.localPosition;
-            },
-            onPointerHover: (e) => game.hover = _v(e.localPosition),
-            onPointerUp: (_) => _endPointer(),
-            onPointerCancel: (_) => _endPointer(),
+            onPointerMove: controls.move,
+            onPointerHover: controls.hover,
+            onPointerUp: controls.end,
+            onPointerCancel: controls.end,
             onPointerSignal: (e) {
               if (e is PointerScrollEvent) {
                 final k = math.pow(1.0015, -e.scrollDelta.dy).toDouble();
@@ -239,6 +271,17 @@ class _RoagAppState extends State<RoagApp> {
             child: GameWidget(game: game, autofocus: false),
           ),
           if (_ready) ...[
+            if (!_menu && _touch)
+              Positioned(
+                left: 12,
+                top: 12,
+                child: DecoratedBox(
+                  decoration: frame,
+                  child: Row(
+                    children: [_mode('Build', false), _mode('Remove', true)],
+                  ),
+                ),
+              ),
             if (!_menu)
               Positioned(
                 right: 12,
@@ -263,6 +306,10 @@ class _RoagAppState extends State<RoagApp> {
                       recent: saves.recent,
                       changed: _changed,
                       close: _toggle,
+                      screenshot: () {
+                        _toggle();
+                        _capture();
+                      },
                       open: (seed) {
                         if (_save()) saves.open(seed);
                       },
@@ -292,6 +339,8 @@ class _RoagAppState extends State<RoagApp> {
                           saves.warning ??
                               (_toastOn
                                   ? _toast
+                                  : _touch
+                                  ? 'Tap to build · two fingers to pan or pinch'
                                   : 'Click to build · right click to remove'),
                           textAlign: TextAlign.center,
                           style: const TextStyle(color: cream),
