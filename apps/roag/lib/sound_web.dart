@@ -23,7 +23,24 @@ class _Loop {
 
 class _WebSound implements Sound {
   web.AudioContext? _ctx;
-  web.GainNode? _master;
+  web.GainNode? _master, _sounds, _songs;
+  double _musicVolume = 1, _soundVolume = 1;
+  @override
+  double get musicVolume => _musicVolume;
+  @override
+  set musicVolume(double value) {
+    _musicVolume = value;
+    _songs?.gain.setTargetAtTime(value, time, .03);
+  }
+
+  @override
+  double get soundVolume => _soundVolume;
+  @override
+  set soundVolume(double value) {
+    _soundVolume = value;
+    _sounds?.gain.setTargetAtTime(value, time, .03);
+  }
+
   final _buffers = <String, web.AudioBuffer>{};
   final _loopNodes = <String, _Loop>{};
   final _wanted = <String, double>{}; // gains asked for before loading
@@ -52,7 +69,11 @@ class _WebSound implements Sound {
     final master = ctx.createGain()..connect(ctx.destination);
     master.gain.value = _muted ? 0 : 1;
     _master = master;
-    _music(ctx, master);
+    _sounds = ctx.createGain()..connect(master);
+    _songs = ctx.createGain()..connect(master);
+    _sounds!.gain.value = _soundVolume;
+    _songs!.gain.value = _musicVolume;
+    _music(ctx, _songs!);
     for (final name in _clips) {
       _load(ctx, name);
     }
@@ -72,7 +93,7 @@ class _WebSound implements Sound {
   }
 
   void _startLoop(web.AudioContext ctx, String name, web.AudioBuffer buffer) {
-    final gain = ctx.createGain()..connect(_master!);
+    final gain = ctx.createGain()..connect(_sounds!);
     gain.gain.value = 0;
     final source = ctx.createBufferSource()
       ..buffer = buffer
@@ -98,7 +119,7 @@ class _WebSound implements Sound {
   void play(String name, {double gain = 1, double rate = 1}) {
     final ctx = _ctx, buffer = _buffers[name];
     if (ctx == null || buffer == null || _muted) return;
-    final g = ctx.createGain()..connect(_master!);
+    final g = ctx.createGain()..connect(_sounds!);
     g.gain.value = gain;
     final source = ctx.createBufferSource()
       ..buffer = buffer

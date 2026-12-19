@@ -5,6 +5,10 @@ Sound create() => _Silent();
 
 class _Silent implements Sound {
   @override
+  double musicVolume = 1;
+  @override
+  double soundVolume = 1;
+  @override
   bool muted = false;
   @override
   void start() {}

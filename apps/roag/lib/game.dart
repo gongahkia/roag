@@ -13,6 +13,7 @@ import 'details.dart';
 import 'growth.dart';
 import 'music.dart';
 import 'residents.dart';
+import 'save.dart';
 import 'scene.dart';
 import 'seasons.dart';
 import 'snow.dart';
@@ -32,6 +33,9 @@ class RoagGame extends Game {
     this.fixedWeather,
     this.ambient = true,
     this.music = true,
+    this.saved,
+    this.onReady,
+    this.onEdit,
     Sound? sound,
   }) : day = startDay,
        sound = sound ?? Sound(),
@@ -48,6 +52,25 @@ class RoagGame extends Game {
   final Weather? fixedWeather; // dev aid: ?weather=NAME
 
   final int seed;
+  final String? saved;
+  final void Function()? onReady, onEdit;
+  bool saveDamaged = false;
+
+  String snapshot() {
+    if (_detailsRevision != town.revision) _refresh();
+    return WorldSave(
+      day,
+      speedIndex,
+      timePaused,
+      {
+        for (final e in town.storeys.entries)
+          e.key: (e.value, town.builtAt[e.key]!),
+      },
+      _pathSince,
+      _ghosts,
+    ).encode();
+  }
+
   late final SpriteAtlas atlas;
   late final Terrain terrain;
   late final ui.Image ground;
@@ -100,7 +123,7 @@ class RoagGame extends Game {
   final Vector2 keyPan = Vector2.zero(); // -1..1 per axis from held keys
   Vector2 screen = Vector2.zero();
   static const minZoom = 1.0, maxZoom = 8.0;
-  bool _ready = false;
+  bool _ready = false, _rendered = false;
 
   @override
   Future<void> onLoad() async {
@@ -113,6 +136,20 @@ class RoagGame extends Game {
     ground = await _image(paintTerrain(terrain, masks), size.x, size.y);
     town = Town(terrain);
     details = Details(town);
+    if (saved != null) {
+      try {
+        final world = WorldSave.decode(saved!, town, speeds.length);
+        world.restore(town);
+        day = world.day;
+        speedIndex = world.speed;
+        timePaused = world.paused;
+        _pathSince.addAll(world.paths);
+        _ghosts.addAll(world.fading);
+      } catch (_) {
+        saveDamaged = true;
+      }
+    }
+    town.now = day;
     residents = Residents(town, secondsPerDay: secondsPerDay);
     _weatherArt = WeatherArt(terrain);
     camera = Vector2(size.x / 2, size.y / 2);
@@ -184,7 +221,9 @@ class RoagGame extends Game {
   void _apply(int x, int y) {
     if (!_touched.add(terrain.index(x, y))) return;
     final changed = _raising! ? town.raise(x, y) : town.lower(x, y);
-    if (changed) _effect(_raising! ? town.heightAt(x, y) : -1);
+    if (!changed) return;
+    onEdit?.call();
+    _effect(_raising! ? town.heightAt(x, y) : -1);
   }
 
   // a few effects a second at most, so a fast stroke doesn't clatter.
@@ -561,6 +600,10 @@ class RoagGame extends Game {
       _weatherArt.fireflies(canvas, view, t, night * summer);
     }
     _drawTarget(canvas);
+    if (!_rendered) {
+      _rendered = true;
+      onReady?.call();
+    }
     canvas.restore();
   }
 

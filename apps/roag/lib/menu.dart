@@ -1,0 +1,173 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'game.dart';
+import 'seasons.dart';
+
+const cream = Color(0xfff4eedc),
+    pine = Color(0xff223e37),
+    leaf = Color(0xffa2c57a);
+const frame = BoxDecoration(
+  color: pine,
+  border: Border.fromBorderSide(BorderSide(color: leaf, width: 2)),
+  boxShadow: [BoxShadow(color: Color(0x66000000), offset: Offset(2, 3))],
+);
+
+class TownMenu extends StatefulWidget {
+  const TownMenu({
+    super.key,
+    required this.game,
+    required this.recent,
+    required this.open,
+    required this.changed,
+    required this.close,
+  });
+  final RoagGame game;
+  final List<int> recent;
+  final void Function(int?) open;
+  final VoidCallback changed, close;
+  @override
+  State<TownMenu> createState() => _TownMenuState();
+}
+
+class _TownMenuState extends State<TownMenu> {
+  bool help = false, worlds = false;
+  String seed = '';
+  void change(VoidCallback action) {
+    setState(action);
+    widget.changed();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final game = widget.game, sound = game.sound;
+    Widget button(String label, VoidCallback action, {bool selected = false}) =>
+        TextButton(
+          style: TextButton.styleFrom(
+            foregroundColor: selected ? pine : cream,
+            backgroundColor: selected ? leaf : null,
+            minimumSize: const Size(42, 40),
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            shape: const RoundedRectangleBorder(),
+          ),
+          onPressed: action,
+          child: Text(label),
+        );
+    Widget volume(String label, double value, ValueChanged<double> update) =>
+        Row(
+          children: [
+            SizedBox(width: 64, child: Text(label)),
+            Expanded(
+              child: Slider(
+                value: value,
+                activeColor: leaf,
+                semanticFormatterCallback: (v) =>
+                    '$label ${(v * 100).round()}%',
+                onChanged: (v) => change(() => update(v)),
+              ),
+            ),
+            Text('${(value * 100).round()}%'),
+          ],
+        );
+    final target = int.tryParse(seed);
+    return Container(
+      width: 310,
+      decoration: frame,
+      padding: const EdgeInsets.all(14),
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'World ${game.seed}',
+                    style: const TextStyle(color: leaf),
+                  ),
+                ),
+                button('Close', widget.close),
+              ],
+            ),
+            if (worlds) ...[
+              button('New random world', () => widget.open(null)),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      keyboardType: TextInputType.number,
+                      decoration: const InputDecoration(hintText: 'Enter seed'),
+                      onChanged: (v) => setState(() => seed = v.trim()),
+                      onSubmitted: (_) {
+                        if (target != null) widget.open(target);
+                      },
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: target == null
+                        ? null
+                        : () => widget.open(target),
+                    child: const Text('Open'),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              const Text('Recent worlds', style: TextStyle(color: leaf)),
+              for (final id in widget.recent)
+                button(
+                  id == game.seed ? '$id · here' : '$id',
+                  () => id == game.seed ? widget.close() : widget.open(id),
+                ),
+              button(
+                'Back',
+                () => setState(() {
+                  worlds = false;
+                  seed = '';
+                }),
+              ),
+            ] else if (help) ...[
+              const Text(
+                'Left click to build.\nClick a roof to add a floor.\nRight click to remove.\nHold and drag to paint or erase.\n\nPan with WASD, arrows, middle drag or two fingers.\nZoom with the wheel or pinch.\n\nSpace   Pause / resume\n-  +    Change speed\nM       Mute / unmute\nEsc     Close menu',
+                style: TextStyle(height: 1.5),
+              ),
+              button('Back', () => setState(() => help = false)),
+            ] else ...[
+              button(
+                'New world / recent worlds',
+                () => setState(() => worlds = true),
+              ),
+              const Divider(color: leaf),
+              Text(Seasons(game.day).label),
+              Wrap(
+                children: [
+                  button(
+                    'Pause',
+                    () => change(game.togglePause),
+                    selected: game.timePaused,
+                  ),
+                  for (var i = 0; i < 4; i++)
+                    button(
+                      const ['½', '1×', '2×', '4×'][i],
+                      () => change(() => game.changeSpeed(i - game.speedIndex)),
+                      selected: !game.timePaused && game.speedIndex == i,
+                    ),
+                ],
+              ),
+              const Divider(color: leaf),
+              volume('Music', sound.musicVolume, (v) => sound.musicVolume = v),
+              volume('Sound', sound.soundVolume, (v) => sound.soundVolume = v),
+              Wrap(
+                children: [
+                  button(
+                    sound.muted ? 'Unmute' : 'Mute',
+                    () => change(game.toggleMute),
+                  ),
+                  button('Controls', () => setState(() => help = true)),
+                ],
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}

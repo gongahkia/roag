@@ -136,8 +136,11 @@ Update it as work lands.
 | 5a | Day and night, lighting, moving shadows, residents at night | **Done** |
 | 5b | Seasons and weather | **Done** |
 | 6a | Audio engine, ambient sound and effects | **Done** |
-| 6b | Generated lo-fi music | **Done** (awaiting the owner's listen) |
-| 7 | Polish, saves, screenshots and touch input | Next |
+| 6b | Generated lo-fi music | **Done** (owner approved the music) |
+| 7a | Loading screen, local saves, corner menu and controls help | **Done** |
+| 7b | Crisp 2× PNGs, touch controls and Space-drag panning | Next |
+| 7c | Performance, visual polish and sound refinements | Planned |
+| 8 | More emergent architecture | Discuss before building |
 
 ## Milestone 0 · Setup (done)
 
@@ -469,4 +472,40 @@ and day (5b).
   - shared tape wobble (6 cents), a small generated room, a soft compressor;
   - vinyl crackle (hiss, clicks, the odd pop) while music plays.
 - Checked in headless Chromium: plays without errors, output peak about 0.3.
-  [Unverified] how it sounds; the fallback is CC0 tracks from OpenGameArt.
+  The owner approved the generated music on 19 December 2026.
+
+## Milestone 7a · Loading, local saves and the corner menu
+
+Owner playtest (19 December 2026). Keep the generated music and the current
+look and feel. Make camera controls easier to find and let towns develop more
+varied architecture from placement, surroundings and height.
+
+- **Loading.** The HTML screen stays up until the first world render, then
+  fades away. BigBlue lettering sits above Urizen trees, houses and a walking
+  resident from the game's atlas. CSS draws the ground line and animates the
+  walker and loading text. Reduced motion disables those animations.
+- **Worlds.** Browser local storage holds one JSON record per seed and a list
+  of eight recent seeds. Opening the base URL resumes the most recent world.
+  Open an older world by entering its seed or using `?seed=N`. New random
+  worlds skip occupied seeds. Clearing site data removes the saves.
+- **Autosave.** Save at first render, two seconds after edits or settings
+  changes, every 30 seconds, on hide and before switching. Save heights in
+  insertion order, build dates, active and fading paths, day, speed and pause.
+  Volumes, mute and the first-build hint are shared across worlds. A damaged
+  save is left intact. The `?time=` developer preview starts empty and unsaved.
+- **Interface.** Top-right menu with a code-drawn frame, world picker, time
+  controls, separate music and sound sliders, mute and controls help. Escape
+  or click outside to close. The hint fades after the first successful build.
+
+### Agreed follow-up
+
+- **7b.** Menu and P key for crisp 2× screenshots without UI. Touch-only
+  build/remove toggle, drag to paint, two fingers to pan and pinch. Space-drag
+  pans with a mouse, tapping Space still pauses.
+- **7c.** Profile large towns and terrain loading. Add code-drawn water shimmer
+  and chimney smoke, small placement and removal animations, and birds if
+  Urizen has a suitable sprite. Fade in ambience and music, remove vinyl hiss
+  and crackle, soften and vary building sounds. [Unverified] whether the
+  generated noise accounts for all the buzz the owner heard.
+- **8.** Discuss emergent building variety after checking the sprite sheet.
+  Keep the player's actions limited to adding and removing blocks.

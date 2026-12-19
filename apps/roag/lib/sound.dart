@@ -8,6 +8,10 @@ abstract class Sound {
 
   /// call from a user gesture: browsers only allow audio to start then.
   void start();
+  double get musicVolume;
+  set musicVolume(double value);
+  double get soundVolume;
+  set soundVolume(double value);
   bool get muted;
   set muted(bool value);
 

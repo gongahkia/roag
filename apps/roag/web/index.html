@@ -10,13 +10,43 @@
   <link rel="icon" href="data:,">
   <style>
     html,body{margin:0;height:100%;background:#2f4a3a;overflow:hidden}
-    #loading{position:fixed;inset:0;display:grid;place-items:center;color:#d8e6c8;font:16px/1.4 monospace;letter-spacing:.1em}
+    @font-face{font-family:BigBlue;src:url(assets/assets/fonts/BigBlue_TerminalPlus.ttf)}
+    #loading{position:fixed;inset:0;z-index:10;display:grid;place-content:center;text-align:center;
+      background:#223e37;color:#f4eedc;font:14px BigBlue,monospace;transition:opacity .5s}
+    #loading.ready{opacity:0;pointer-events:none}
+    #loading strong{font:52px BigBlue,monospace;letter-spacing:8px;padding-left:8px}
+    #village{display:flex;align-items:end;height:76px;border-bottom:3px solid #a2c57a;position:relative;margin-bottom:24px}
+    #village canvas{width:36px;height:36px;image-rendering:pixelated}
+    #village .walker{position:absolute;bottom:-3px;width:24px;height:24px;animation:walk 5s steps(76) infinite,bob .25s steps(2) infinite alternate}
+    @keyframes walk{from{left:0}to{left:calc(100% - 24px)}}
+    @keyframes bob{to{transform:translateY(-3px)}}
+    #loading small{font-size:13px;color:#d8e6c8;animation:breathe 1.4s ease-in-out infinite alternate}
+    @keyframes breathe{to{opacity:.55}}
+    @media(prefers-reduced-motion:reduce){#loading .walker,#loading small{animation:none}}
   </style>
 </head>
 <body>
-  <div id="loading">ROAG</div>
+  <div id="loading" role="status">
+    <strong>ROAG</strong>
+    <div id="village" aria-hidden="true"></div>
+    <small>Growing a landscape...</small>
+  </div>
   <script>
-    window.addEventListener('flutter-first-frame', () => document.getElementById('loading')?.remove());
+    const atlas = 'assets/assets/sprites/atlas.';
+    const sheet = new Image();
+    sheet.src = atlas + 'png';
+    Promise.all([sheet.decode(), fetch(atlas + 'json').then(r => r.json())])
+      .then(([, {frames}]) => {
+        const village = document.getElementById('village');
+        if (!village) return;
+        for (const name of ['spruce','oak','cottage1','council-house','cottage3','spruce','oak','folk-r00-c104']) {
+          const tile = document.createElement('canvas');
+          tile.width = tile.height = 12;
+          tile.getContext('2d').drawImage(sheet, ...frames[name], 12, 12, 0, 0, 12, 12);
+          if (name.startsWith('folk')) tile.className = 'walker';
+          village.append(tile);
+        }
+      }).catch(() => document.querySelector('#loading small')?.replaceChildren('Could not load village art'));
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>

@@ -1,0 +1,57 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:roag/game.dart';
+import 'package:roag/menu.dart';
+
+void main() {
+  testWidgets('menu controls, help and world selection fit a small screen', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(320, 480));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final game = RoagGame(seed: 36);
+    int? selected;
+    var changes = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Material(
+          child: Align(
+            alignment: Alignment.topRight,
+            child: TownMenu(
+              game: game,
+              recent: const [36, 1],
+              open: (seed) => selected = seed,
+              changed: () => changes++,
+              close: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    Future<void> tap(String text) async {
+      final target = find.text(text);
+      await tester.ensureVisible(target);
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+    }
+
+    await tap('Pause');
+    expect(game.timePaused, isTrue);
+    await tap('4×');
+    expect(game.timePaused, isFalse);
+    expect(game.speedIndex, 3);
+    await tap('Mute');
+    expect(game.sound.muted, isTrue);
+    expect(changes, 3);
+    await tap('Controls');
+    expect(find.textContaining('WASD'), findsOneWidget);
+    await tap('Back');
+    await tap('New world / recent worlds');
+    await tap('1');
+    expect(selected, 1);
+    await tester.enterText(find.byType(TextField), '123');
+    await tester.pump();
+    await tap('Open');
+    expect(selected, 123);
+  });
+}

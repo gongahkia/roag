@@ -5,40 +5,31 @@ import 'package:flame/game.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 
+import 'browser.dart';
 import 'game.dart';
-import 'weather.dart';
+import 'menu.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   if (kIsWeb) BrowserContextMenu.disableContextMenu(); // right click removes
-  final param = int.tryParse(Uri.base.queryParameters['seed'] ?? '');
-  final seed = param ?? math.Random().nextInt(1 << 30);
-  // dev aid: ?daylen=SECONDS shortens the day to watch growth quickly.
-  final dayLength = double.tryParse(Uri.base.queryParameters['daylen'] ?? '');
-  // dev aids: ?time=DAY starts on that day (its fraction is the time of day:
-  // 0 dawn, .8 night; days 0-5 spring, 5-10 summer, 10-15 autumn, 15-20
-  // winter); ?weather=clear|cloudy|rain|snow|fog fixes the sky.
-  final start = double.tryParse(Uri.base.queryParameters['time'] ?? '');
-  // dev aid: ?audio=ambient|music|off picks what plays.
-  final audio = Uri.base.queryParameters['audio'];
-  final game = RoagGame(
-    seed: seed,
-    secondsPerDay: dayLength ?? 150,
-    startDay: start ?? .15,
-    fixedWeather: Weather.named(Uri.base.queryParameters['weather']),
-    ambient: audio != 'music' && audio != 'off',
-    music: audio != 'ambient' && audio != 'off',
+  runApp(
+    MaterialApp(
+      title: 'ROAG',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        brightness: Brightness.dark,
+        fontFamily: 'BigBlue',
+        colorSchemeSeed: leaf,
+      ),
+      home: const Material(color: pine, child: RoagApp()),
+    ),
   );
-  if (audio == 'off') game.sound.muted = true;
-  runApp(RoagApp(game: game));
 }
 
 class RoagApp extends StatefulWidget {
-  const RoagApp({super.key, required this.game});
-  final RoagGame game;
-
+  const RoagApp({super.key});
   @override
   State<RoagApp> createState() => _RoagAppState();
 }
@@ -49,7 +40,62 @@ class _RoagAppState extends State<RoagApp> {
   Offset? _panFrom;
   double _pinch = 1; // trackpad scale reported so far in this gesture
 
-  RoagGame get game => widget.game;
+  final saves = BrowserSaves();
+  late final RoagGame game;
+  Timer? _debounce, _periodic;
+  late final AppLifecycleListener _life;
+  bool _ready = false, _menu = false;
+
+  @override
+  void initState() {
+    super.initState();
+    game = saves.load(
+      () {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) return;
+          setState(() => _ready = true);
+          _save();
+          revealWorld();
+          _periodic = Timer.periodic(
+            const Duration(seconds: 30),
+            (_) => _save(),
+          );
+        });
+      },
+      () {
+        if (saves.hint) setState(() => saves.hint = false);
+        _changed();
+      },
+    );
+    _life = AppLifecycleListener(onHide: _save, onInactive: _stop);
+  }
+
+  void _stop() {
+    _held.clear();
+    game.keyPan.setZero();
+    _endPointer();
+    game.hover = null;
+  }
+
+  void _changed() {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(seconds: 2), _save);
+  }
+
+  bool _save() {
+    if (!_ready) return false;
+    final before = saves.warning;
+    final ok = saves.write(game);
+    if (before != saves.warning) setState(() {});
+    return ok;
+  }
+
+  void _toggle() {
+    game.sound.start();
+    _stop();
+    setState(() => _menu = !_menu);
+    if (!_menu) _focus.requestFocus();
+  }
 
   static final _directions = {
     LogicalKeyboardKey.arrowLeft: (-1.0, 0.0),
@@ -76,6 +122,7 @@ class _RoagAppState extends State<RoagApp> {
   Timer? _toastTimer;
 
   void _showStatus() {
+    _changed();
     _toastTimer?.cancel();
     setState(() {
       _toast = game.status.value;
@@ -87,6 +134,13 @@ class _RoagAppState extends State<RoagApp> {
   }
 
   KeyEventResult _key(FocusNode node, KeyEvent event) {
+    if (_menu) {
+      if (event.logicalKey != LogicalKeyboardKey.escape) {
+        return KeyEventResult.ignored;
+      }
+      if (event is KeyDownEvent) _toggle();
+      return KeyEventResult.handled;
+    }
     game.sound.start(); // browsers allow audio only after a gesture
     if (event.logicalKey == LogicalKeyboardKey.keyM) {
       if (event is KeyDownEvent) {
@@ -127,6 +181,9 @@ class _RoagAppState extends State<RoagApp> {
   @override
   void dispose() {
     _toastTimer?.cancel();
+    _life.dispose();
+    _periodic?.cancel();
+    _debounce?.cancel();
     _focus.dispose();
     super.dispose();
   }
@@ -138,83 +195,115 @@ class _RoagAppState extends State<RoagApp> {
       focusNode: _focus,
       autofocus: true,
       onKeyEvent: _key,
-      child: Listener(
-        // left builds, right removes (hold to paint); middle-drag pans.
-        onPointerDown: (e) {
-          game.sound.start();
-          game.hover = _v(e.localPosition);
-          if (e.buttons & kMiddleMouseButton != 0) {
-            _panFrom = e.localPosition;
-          } else if (e.buttons & kSecondaryMouseButton != 0) {
-            game.strokeStart(_v(e.localPosition), raise: false);
-          } else if (e.buttons & kPrimaryButton != 0) {
-            game.strokeStart(_v(e.localPosition), raise: true);
-          }
-        },
-        onPointerMove: (e) {
-          game.hover = _v(e.localPosition);
-          final from = _panFrom;
-          if (from == null) return game.strokeTo(_v(e.localPosition));
-          game.panBy(_v(e.localPosition - from));
-          _panFrom = e.localPosition;
-        },
-        onPointerHover: (e) => game.hover = _v(e.localPosition),
-        onPointerUp: (_) => _endPointer(),
-        onPointerCancel: (_) => _endPointer(),
-        onPointerSignal: (e) {
-          if (e is PointerScrollEvent) {
-            final k = math.pow(1.0015, -e.scrollDelta.dy).toDouble();
-            game.zoomAt(_v(e.localPosition), k);
-          }
-        },
-        // trackpads: two-finger drag pans, pinch zooms.
-        onPointerPanZoomStart: (_) => _pinch = 1,
-        onPointerPanZoomUpdate: (e) {
-          game.panBy(_v(e.panDelta));
-          if (e.scale != _pinch) {
-            game.zoomAt(_v(e.localPosition), e.scale / _pinch);
-            _pinch = e.scale;
-          }
-        },
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            GameWidget(
-              game: game,
-              loadingBuilder: (_) => const Center(
-                child: Text(
-                  'Growing a landscape…',
-                  style: TextStyle(
-                    fontFamily: 'BigBlue',
-                    fontSize: 16,
-                    color: Color(0xffd8e6c8),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Listener(
+            // left builds, right removes (hold to paint); middle-drag pans.
+            onPointerDown: (e) {
+              game.sound.start();
+              game.hover = _v(e.localPosition);
+              if (e.buttons & kMiddleMouseButton != 0) {
+                _panFrom = e.localPosition;
+              } else if (e.buttons & kSecondaryMouseButton != 0) {
+                game.strokeStart(_v(e.localPosition), raise: false);
+              } else if (e.buttons & kPrimaryButton != 0) {
+                game.strokeStart(_v(e.localPosition), raise: true);
+              }
+            },
+            onPointerMove: (e) {
+              game.hover = _v(e.localPosition);
+              final from = _panFrom;
+              if (from == null) return game.strokeTo(_v(e.localPosition));
+              game.panBy(_v(e.localPosition - from));
+              _panFrom = e.localPosition;
+            },
+            onPointerHover: (e) => game.hover = _v(e.localPosition),
+            onPointerUp: (_) => _endPointer(),
+            onPointerCancel: (_) => _endPointer(),
+            onPointerSignal: (e) {
+              if (e is PointerScrollEvent) {
+                final k = math.pow(1.0015, -e.scrollDelta.dy).toDouble();
+                game.zoomAt(_v(e.localPosition), k);
+              }
+            },
+            // trackpads: two-finger drag pans, pinch zooms.
+            onPointerPanZoomStart: (_) => _pinch = 1,
+            onPointerPanZoomUpdate: (e) {
+              game.panBy(_v(e.panDelta));
+              if (e.scale != _pinch) {
+                game.zoomAt(_v(e.localPosition), e.scale / _pinch);
+                _pinch = e.scale;
+              }
+            },
+            child: GameWidget(game: game, autofocus: false),
+          ),
+          if (_ready) ...[
+            if (!_menu)
+              Positioned(
+                right: 12,
+                top: 12,
+                child: DecoratedBox(
+                  decoration: frame,
+                  child: TextButton(
+                    onPressed: _toggle,
+                    child: const Text('Menu', style: TextStyle(color: cream)),
                   ),
                 ),
               ),
-            ),
+            if (_menu) ...[
+              GestureDetector(behavior: HitTestBehavior.opaque, onTap: _toggle),
+              SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Align(
+                    alignment: Alignment.topRight,
+                    child: TownMenu(
+                      game: game,
+                      recent: saves.recent,
+                      changed: _changed,
+                      close: _toggle,
+                      open: (seed) {
+                        if (_save()) saves.open(seed);
+                      },
+                    ),
+                  ),
+                ),
+              ),
+            ],
             Positioned(
-              left: 16,
+              left: 12,
+              right: 12,
               bottom: 14,
               child: IgnorePointer(
-                child: AnimatedOpacity(
-                  opacity: _toastOn ? 1 : 0,
-                  duration: const Duration(milliseconds: 300),
-                  child: Text(
-                    _toast,
-                    style: const TextStyle(
-                      fontFamily: 'BigBlue',
-                      fontSize: 16,
-                      color: Color(0xfff4eedc),
-                      shadows: [
-                        Shadow(color: Color(0xaa000000), offset: Offset(1, 1)),
-                      ],
+                child: Center(
+                  child: AnimatedOpacity(
+                    opacity:
+                        saves.warning != null ||
+                            !_menu && (_toastOn || saves.hint)
+                        ? 1
+                        : 0,
+                    duration: const Duration(milliseconds: 350),
+                    child: ColoredBox(
+                      color: const Color(0xdd223e37),
+                      child: Padding(
+                        padding: const EdgeInsets.all(9),
+                        child: Text(
+                          saves.warning ??
+                              (_toastOn
+                                  ? _toast
+                                  : 'Click to build · right click to remove'),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(color: cream),
+                        ),
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
           ],
-        ),
+        ],
       ),
     ),
   );
