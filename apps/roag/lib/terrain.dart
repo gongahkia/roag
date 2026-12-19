@@ -7,7 +7,9 @@ import 'rng.dart';
 enum Landscape {
   temperate('Temperate'),
   tundra('Tundra'),
-  desert('Desert');
+  desert('Desert'),
+  mushroomForest('Mushroom forest'),
+  crystalHighlands('Crystal highlands');
 
   const Landscape(this.label);
   final String label;
@@ -18,6 +20,8 @@ enum Landscape {
     return switch (seed % 5) {
       0 => tundra,
       1 => desert,
+      3 => mushroomForest,
+      4 => crystalHighlands,
       _ => temperate,
     };
   }
@@ -45,10 +49,10 @@ extension GroundInfo on Ground {
 
 /// A decorative sprite standing in a cell, offset in pixels from its centre.
 class Prop {
-  const Prop(this.x, this.y, this.sprite, this.dx, this.dy);
+  const Prop(this.x, this.y, this.sprite, this.dx, this.dy, {this.scale = 1});
   final int x, y;
   final String sprite;
-  final double dx, dy;
+  final double dx, dy, scale;
 }
 
 /// Seeded landscape: elevation, water and ground types for a bounded map.
@@ -84,8 +88,16 @@ class Terrain {
     final aspect = width / height;
 
     final dry = landscape == Landscape.desert,
-        cold = landscape == Landscape.tundra;
-    coastal = rng.nextDouble() < (dry ? .22 : .75);
+        cold = landscape == Landscape.tundra,
+        forest = landscape == Landscape.mushroomForest,
+        peaks = landscape == Landscape.crystalHighlands;
+    final coastChance = switch (landscape) {
+      Landscape.desert => .22,
+      Landscape.mushroomForest => .38,
+      Landscape.crystalHighlands => .32,
+      _ => .75,
+    };
+    coastal = rng.nextDouble() < coastChance;
     var dx = rng.nextDouble() * 2 - 1, dy = rng.nextDouble() * 2 - 1;
     final len = math.sqrt(dx * dx + dy * dy) + 1e-9;
     dx /= len;
@@ -112,6 +124,15 @@ class Terrain {
           // glacial troughs run between long parallel spurs.
           final ridge = (rough.at(u * 9 + wy, v * 2 + wx) - .5).abs();
           e = e * .68 + ridge * .56;
+        } else if (forest) {
+          // round hollows catch water beneath the canopy.
+          final hollow = rough.at(px * 1.5, py * 1.5);
+          e = e * .7 - hollow * hollow * .21;
+        } else if (peaks) {
+          // compress slopes into shelves separated by steep faces.
+          final level = e * 9, step = level.floor();
+          final slope = ((level - step - .36) / .28).clamp(0.0, 1.0);
+          e = e * .2 + (step + slope) * .8 / 9;
         }
         if (coastal) {
           // signed distance towards the sea side, roughened by noise.
@@ -228,11 +249,13 @@ class Terrain {
 
     // lakes: basins at least a little deep and of a reasonable size.
     final lake = Uint8List(n);
-    final basinDepth = dry
-        ? .21
-        : cold
-        ? .009
-        : .012;
+    final basinDepth = switch (landscape) {
+      Landscape.desert => .21,
+      Landscape.tundra => .009,
+      Landscape.mushroomForest => .007,
+      Landscape.crystalHighlands => .055,
+      Landscape.temperate => .012,
+    };
     for (var i = 0; i < n; i++) {
       if (ocean[i] == 0 && filled[i] - elevation[i] > basinDepth) lake[i] = 1;
     }
@@ -287,9 +310,14 @@ class Terrain {
     final toFresh = _distance((i) => lake[i] == 1 || flow[i] > 0);
 
     final landRank = [for (final i in land) elevation[i]]..sort();
+    final rockLine = switch (landscape) {
+      Landscape.tundra => .84,
+      Landscape.crystalHighlands => .78,
+      _ => .9,
+    };
     final high = landRank.isEmpty
         ? 1.0
-        : landRank[(landRank.length * (cold ? .84 : .9)).floor()];
+        : landRank[(landRank.length * rockLine).floor()];
     ground = List.filled(n, Ground.meadow);
     for (var i = 0; i < n; i++) {
       final x = i % width, y = i ~/ width;
@@ -312,6 +340,12 @@ class Terrain {
         g = toFresh[i] <= 1
             ? Ground.wetland
             : toFresh[i] <= 4 && moisture[i] > .42
+            ? Ground.forest
+            : Ground.meadow;
+      } else if (forest) {
+        g = toFresh[i] <= 2
+            ? Ground.wetland
+            : moisture[i] > .49
             ? Ground.forest
             : Ground.meadow;
       } else if (toFresh[i] <= 2 && moisture[i] > .5) {
@@ -412,6 +446,30 @@ class Terrain {
         final e = elevation[index(x, y)];
         String? sprite;
         switch (at(x, y)) {
+          case final ground when landscape == Landscape.mushroomForest:
+            sprite = switch (ground) {
+              Ground.forest when r < .23 => 'mushroom',
+              Ground.forest when r < .49 => 'habitat-bent-tree',
+              Ground.forest when r < .60 => 'wild-mushrooms',
+              Ground.wetland when r < .2 => 'wild-mushrooms',
+              Ground.wetland when r < .35 => 'shore-willow',
+              Ground.meadow when r < .065 => 'mushroom',
+              Ground.meadow when r < .17 => 'habitat-broad-leaf',
+              Ground.lake when r < .1 => 'shore-waterlily',
+              Ground.rock when r < .4 => 'boulder',
+              _ => null,
+            };
+          case final ground when landscape == Landscape.crystalHighlands:
+            sprite = switch (ground) {
+              Ground.rock when r < .39 => 'wild-crystal',
+              Ground.rock when r < .64 => 'boulder',
+              Ground.forest when r < .3 => 'spruce',
+              Ground.forest when r < .42 => 'wild-crystal',
+              Ground.meadow when r < .045 => 'wild-crystal',
+              Ground.meadow || Ground.wetland when r < .15 =>
+                pick.isEven ? 'habitat-flowering-sprig' : 'habitat-grass-b',
+              _ => null,
+            };
           case final ground when landscape == Landscape.desert:
             sprite = switch (ground) {
               Ground.forest || Ground.wetland when r < .32 =>
@@ -463,7 +521,12 @@ class Terrain {
             if (r < .08) sprite = 'shore-waterlily';
           default:
         }
-        if (sprite != null) props.add(Prop(x, y, sprite, ox, oy));
+        if (sprite == null) continue;
+        final tall =
+            (landscape == Landscape.mushroomForest && sprite == 'mushroom' ||
+                sprite == 'wild-crystal') &&
+            pick % 6 == 0;
+        props.add(Prop(x, y, sprite, ox, oy, scale: tall ? 2 : 1));
       }
     }
   }

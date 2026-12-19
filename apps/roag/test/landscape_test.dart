@@ -14,9 +14,13 @@ import 'package:roag/weather.dart';
 void main() {
   final frost = townSeed('Frostfall'), amber = townSeed('Amber Dunes');
 
+  final grove = townSeed('Toadstool'), peak = townSeed('Quartz Peak');
+
   test(
     'names select repeatable landscapes and numeric worlds stay temperate',
     () {
+      expect(Landscape.forSeed(grove), Landscape.mushroomForest);
+      expect(Landscape.forSeed(peak), Landscape.crystalHighlands);
       expect(Landscape.forSeed(frost), Landscape.tundra);
       expect(Landscape.forSeed(amber), Landscape.desert);
       expect(
@@ -65,6 +69,72 @@ void main() {
   );
 
   test(
+    'wooded hollows and crystal shelves have distinct plants and terrain',
+    () {
+      final frames = SpriteAtlas.parseFrames(
+        File('assets/sprites/atlas.json').readAsStringSync(),
+      );
+      for (final seed in [grove, peak]) {
+        final t = Terrain(seed);
+        final again = Terrain(seed);
+        expect(t.ground, again.ground);
+        final symbols = t.props.map((p) => p.sprite).toSet();
+        expect(symbols.difference(frames.keys.toSet()), isEmpty);
+        expect(t.props.where((p) => p.scale > 1).map((p) => p.sprite).toSet(), {
+          seed == grove ? 'mushroom' : 'wild-crystal',
+        });
+        final old = Terrain(seed, landscape: Landscape.temperate);
+        expect(t.elevation, isNot(old.elevation));
+        if (seed == grove) {
+          expect(symbols, containsAll(['wild-mushrooms', 'shore-willow']));
+          expect(t.count(Ground.forest), greaterThan(old.count(Ground.forest)));
+        } else {
+          expect(symbols, containsAll(['spruce', 'habitat-flowering-sprig']));
+          expect(frames, contains('wild-crystal-edge'));
+          expect(t.count(Ground.rock), greaterThan(old.count(Ground.rock)));
+        }
+        final town = Town(t);
+        expect(town.raise(64, 48), isTrue);
+        expect(town.raise(64, 48), isTrue);
+        expect(town.lower(64, 48), isTrue);
+        expect(town.heightAt(64, 48), 1);
+      }
+    },
+  );
+
+  test('a 10b save keeps its temperate land when the name now picks fantasy terrain', () {
+    for (final seed in [grove, peak]) {
+      final raw = WorldSave(1, 1, false, {}, {}, {}).encode();
+      final saved = WorldSave.landscapeOf(jsonDecode(raw));
+      expect(saved, Landscape.temperate);
+      expect(saved, isNot(Landscape.forSeed(seed)));
+      final town = Town(Terrain(seed, landscape: saved));
+      expect(WorldSave.decode(raw, town, 4).encode(), raw);
+    }
+  });
+
+  test('spores and glints blend in and stay in their own landscapes', () {
+    for (final seed in [grove, peak]) {
+      final land = Landscape.forSeed(seed);
+      final kind = seed == grove ? 'spores' : 'glints';
+      double strength(double day) {
+        final sky = Weather(seed, day, land);
+        expect(seed == grove ? sky.glints : sky.spores, 0);
+        return seed == grove ? sky.spores : sky.glints;
+      }
+
+      expect(strength(.25), 0);
+      final slot = List.generate(
+        80,
+        (i) => i,
+      ).firstWhere((i) => strength(i / 2 + .25) == 1);
+      expect(Weather(seed, slot / 2 + .25, land).name, kind);
+      expect(strength(slot / 2 + .04), closeTo(.5, 1e-10));
+      expect(Seasons(17, land).snow, seed == grove ? 0 : 1);
+    }
+  });
+
+  test(
     'legacy named towns keep their original terrain before validating blocks',
     () {
       const seed = 3384811745;
@@ -96,7 +166,7 @@ void main() {
   test(
     'saved landscape is restored and cannot be loaded against different land',
     () {
-      for (final seed in [frost, amber]) {
+      for (final seed in [frost, amber, grove, peak]) {
         final t = Terrain(seed);
         final save = WorldSave(
           2,

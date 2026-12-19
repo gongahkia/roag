@@ -6,6 +6,7 @@ import 'package:roag/details.dart';
 import 'package:roag/landmark_art.dart';
 import 'package:roag/landmarks.dart';
 import 'package:roag/scene.dart';
+import 'package:roag/seasons.dart';
 import 'package:roag/sprites.dart';
 import 'package:roag/terrain.dart';
 import 'package:roag/town.dart';
@@ -29,6 +30,47 @@ void main() {
   late SpriteAtlas atlas;
   setUpAll(() async => atlas = await SpriteAtlas.load());
   tearDownAll(() => atlas.image.dispose());
+
+  test('tall props and their lights yield to doors and paths', () {
+    for (final land in [Landscape.mushroomForest, Landscape.crystalHighlands]) {
+      final t = Terrain(42, width: 12, height: 12, landscape: land);
+      t.ground.fillRange(0, t.ground.length, Ground.meadow);
+      t.props
+        ..clear()
+        ..add(
+          Prop(
+            5,
+            6,
+            land == Landscape.mushroomForest ? 'mushroom' : 'wild-crystal',
+            0,
+            0,
+            scale: 2,
+          ),
+        );
+      final town = Town(t);
+      int lights({bool path = false}) {
+        final details = Details(town);
+        if (path) details.paths[t.index(5, 5)] = 17;
+        final scene = recordScene(
+          town,
+          atlas,
+          details,
+          look: PlantLook(Seasons(1, land), 42),
+        );
+        addTearDown(scene.dispose);
+        return scene.wildLights[6]?.length ?? 0;
+      }
+
+      expect(lights(), 1);
+      expect(lights(path: true), 0);
+      town.raise(5, 5);
+      expect(lights(), 0);
+      town.lower(5, 5);
+      expect(lights(), 1);
+      town.raise(5, 6);
+      expect(lights(), 0);
+    }
+  });
 
   test(
     'old path arms meet a rerouted road until the grass grows back',

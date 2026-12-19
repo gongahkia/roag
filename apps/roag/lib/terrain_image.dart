@@ -91,6 +91,20 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
   final dry = t.landscape == Landscape.desert;
   final cold = t.landscape == Landscape.tundra;
   final palette = switch (t.landscape) {
+    Landscape.mushroomForest => const {
+      Ground.meadow: 0xff78a378,
+      Ground.forest: 0xff396657,
+      Ground.wetland: 0xff568985,
+      Ground.beach: 0xffdeba92,
+      Ground.rock: 0xff845972,
+    },
+    Landscape.crystalHighlands => const {
+      Ground.meadow: 0xffaca2cc,
+      Ground.forest: 0xff7778ad,
+      Ground.wetland: 0xff7dbac1,
+      Ground.beach: 0xffe6cfee,
+      Ground.rock: 0xff665886,
+    },
     Landscape.temperate => const {
       Ground.meadow: 0xff6b9a4f,
       Ground.forest: 0xff48743e,
@@ -114,6 +128,8 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
     },
   };
   final (shallow, deep) = switch (t.landscape) {
+    Landscape.mushroomForest => (0xff6cc5ba, 0xff265078),
+    Landscape.crystalHighlands => (0xff91eaeb, 0xff4e75bf),
     Landscape.tundra => (0xff99d6e3, 0xff447596),
     Landscape.desert => (0xff6ed9bd, 0xff2b9293),
     Landscape.temperate => (0xff69aab3, 0xff3f7f96),
@@ -145,6 +161,10 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
   }
   final textures = {
     ..._textures,
+    if (t.landscape == Landscape.mushroomForest)
+      Ground.meadow: ('tex-leaves', 'tex-grass-a', .9),
+    if (t.landscape == Landscape.crystalHighlands)
+      Ground.meadow: ('tex-stones', 'tex-grit', .94),
     if (dry) Ground.meadow: ('tex-desert', 'tex-dune', .93),
     if (cold) Ground.meadow: ('tex-grit', 'tex-gravel', .93),
   };

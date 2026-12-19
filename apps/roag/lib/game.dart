@@ -710,6 +710,7 @@ class RoagGame extends Game {
       canvas.drawPicture(_lights!);
       canvas.restore();
     }
+    _weatherArt.motes(canvas, atlas, view, t, weather);
     // fireflies glow on clear summer nights.
     final summer = season.weights[1];
     if (night > 0 && summer > 0 && weather.rain == 0) {

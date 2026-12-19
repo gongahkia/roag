@@ -25,7 +25,8 @@ Update it as work lands.
 - **Missing art.** Roofs, coastline edges, shadows and light are drawn in code
   using the pack's palette.
 - **World.** The name determines the landscape. Temperate grasslands,
-  tundra and desert can all have a coast. Building controls stay the same.
+  tundra, desert, mushroom forest and crystal highlands can all have a
+  coast. Building controls stay the same.
 - **Residents.** People drawn with Urizen's 12-pixel figures move in and wander.
   They have no schedules, needs or money, and cannot be inspected.
 - **Time.** Day and night, seasons and weather are visual only. Visuals are the
@@ -159,7 +160,7 @@ Update it as work lands.
 | 9d | Occasional atmospheric moments | **Done** |
 | 10a | Name a town and generate its landscape | **Done** |
 | 10b | Tundra and desert | **Done** |
-| 10c | Mushroom forest and crystal highlands | Planned |
+| 10c | Mushroom forest and crystal highlands | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -787,7 +788,7 @@ table accents and bridge decks beneath the sprites.
 - **Selection.** The menu shows the landscape alongside the season. Named
   seeds occupy the upper half of the 32-bit range. Remainders 0 and 1 after
   division by five give tundra and desert respectively. The other three
-  currently give temperate land. Seeds outside that range stay temperate.
+  gave temperate land in 10b. Seeds outside that range stay temperate.
 - **Saved land.** Save the landscape with the town. A missing landscape
   means temperate, including named towns from 10a. Restore this choice before
   generating terrain and checking buildings. A new player can therefore get
@@ -807,3 +808,26 @@ table accents and bridge decks beneath the sprites.
 - **Preview.** Try **Frostfall** (3793781010) and **Amber Dunes** (3307111766).
   Use `?seed=3793781010&time=1.3&weather=snow` or
   `?seed=3307111766&time=1.3&weather=dust` for an unsaved weather preview.
+
+## Milestone 10c · Mushroom forest and crystal highlands
+
+- **Selection.** New named towns now use all five remainders. Tundra (0),
+  desert (1) and temperate land (2) keep their assignments. Mushroom forest
+  uses 3 and crystal highlands uses 4. Existing saves keep the landscape
+  recorded in 10b, including temperate worlds with remainders 3 and 4.
+- **Mushroom forest.** Rounded hollows hold ponds surrounded by willows,
+  moss and groves of spotted caps. Rain, fog and drifting golden spores
+  alternate with clear spells. The forest stays snow-free. Buildings use
+  reddish timber and dark brick with cap-red and moss-green roofs.
+- **Crystal highlands.** Steep faces separate shelves of lavender grass,
+  indigo spruce and crystal outcrops. Light glints across the slopes between
+  clear spells, clouds and showers. Winter brings snow. Pale stone houses
+  have violet, blue and turquoise roofs.
+- **Art and light.** Urizen supplies both mushroom shapes, two crystal
+  layers, foliage, sparkles, ground textures and walls. Code shades the land,
+  water, roofs and sprites, draws airborne spores and adds warm or cool
+  halos to large specimens at night. Tall props shrink near doors and paths. Their
+  glow returns when the space opens up. Building and removal work as before.
+- **Preview.** Try **Toadstool** (2547446903) or **Quartz Peak** (3929933799).
+  Use `?seed=2547446903&time=.86&weather=spores` or
+  `?seed=3929933799&time=.86&weather=glints` for unsaved night previews.

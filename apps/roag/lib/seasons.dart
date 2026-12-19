@@ -36,8 +36,8 @@ class Seasons {
   double get snow {
     final s = index == 3 ? (into / 1).clamp(0.0, 1.0) : winter;
     final cover = switch (landscape) {
-      Landscape.temperate => s,
-      Landscape.desert => 0.0,
+      Landscape.temperate || Landscape.crystalHighlands => s,
+      Landscape.desert || Landscape.mushroomForest => 0.0,
       Landscape.tundra => .75 * s + .25 * (1 - weights[1]),
     };
     return (cover * 8).floorToDouble() / 8;
@@ -88,7 +88,7 @@ class Seasons {
         m[k] += w * src[k];
       }
     }
-    // keep the sand warm and the snow cool through the seasonal tint.
+    // preserve the regional palette through seasonal tints.
     if (landscape != Landscape.temperate) {
       for (var k = 0; k < 20; k++) {
         m[k] = m[k] * .28 + identity[k] * .72;
@@ -147,6 +147,11 @@ final _frost = _matrix(const [
 Paint _tinted(int rgb) => Paint()
   ..filterQuality = FilterQuality.none
   ..colorFilter = ColorFilter.mode(Color(rgb), BlendMode.srcIn);
+final _coral = _tinted(0xfff16254), _apricot = _tinted(0xffffb456);
+final _orchid = _tinted(0xffdf80c4), _mint = _tinted(0xffade7a1);
+final _cypress = _tinted(0xff214947), _moss = _tinted(0xff356653);
+final _aqua = _tinted(0xff61e4eb), _amethyst = _tinted(0xffce92ff);
+final _indigo = _tinted(0xff3d4079), _lilac = _tinted(0xfff2cbff);
 final _granite = _tinted(0xff4d536b);
 final _pine = _tinted(0xff295960), _fir = _tinted(0xff457779);
 final _heather = _tinted(0xff925976), _lichen = _tinted(0xff657751);
@@ -162,7 +167,33 @@ class PlantLook {
 
   (String, Paint)? call(String sprite, int key) {
     final h = hash01(seed, key, 95);
-    if (season.landscape == Landscape.desert) {
+    if (season.landscape == Landscape.mushroomForest) {
+      if (sprite == 'mushroom') {
+        return (
+          sprite,
+          h < .5
+              ? _coral
+              : h < .8
+              ? _apricot
+              : _orchid,
+        );
+      }
+      if (sprite == 'wild-mushrooms') return (sprite, _mint);
+      if (sprite == 'shore-waterlily') return (sprite, _moss);
+      if (_deciduous.contains(sprite)) return (sprite, _cypress);
+      if (_greens.contains(sprite) || sprite == 'habitat-broad-leaf') {
+        return (sprite, season.autumn > h ? _gold : _moss);
+      }
+      if (sprite == 'boulder') return (sprite, _heather);
+    } else if (season.landscape == Landscape.crystalHighlands) {
+      if (sprite == 'wild-crystal') return (sprite, h < .6 ? _aqua : _amethyst);
+      if (_deciduous.contains(sprite) || sprite == 'spruce') {
+        return ('spruce', season.snow > h ? _frost : _indigo);
+      }
+      if (sprite == 'boulder') return (sprite, _granite);
+      if (_greens.contains(sprite)) return (sprite, _fir);
+      if (_flowers.contains(sprite)) return (sprite, _lilac);
+    } else if (season.landscape == Landscape.desert) {
       if (_deciduous.contains(sprite)) sprite = 'habitat-palm-a';
       if (sprite.startsWith('habitat-palm') || sprite == 'wild-cactus') {
         return (sprite, h < .5 ? _palm : _sage);

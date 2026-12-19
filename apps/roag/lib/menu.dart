@@ -175,7 +175,8 @@ class _TownMenuState extends State<TownMenu> {
               ),
               button('Save PNG · 2×', widget.screenshot),
               const Divider(color: leaf),
-              Text('${game.landscape.label} · ${Seasons(game.day).label}'),
+              Text(game.landscape.label, style: const TextStyle(color: leaf)),
+              Text(Seasons(game.day).label),
               Wrap(
                 children: [
                   button(

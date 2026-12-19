@@ -17,7 +17,7 @@ void main() {
   ) async {
     await tester.binding.setSurfaceSize(const Size(320, 480));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    final game = RoagGame(seed: 1073741823);
+    final game = RoagGame(seed: 3929933799);
     int? selected;
     var changes = 0, captures = 0;
     await tester.pumpWidget(
@@ -30,7 +30,7 @@ void main() {
               alignment: Alignment.topRight,
               child: TownMenu(
                 game: game,
-                recent: const [1073741823, 1, 3384811745],
+                recent: const [3929933799, 1, 3384811745],
                 names: const {3384811745: 'Willow Brook'},
                 open: (seed) => selected = seed,
                 changed: () => changes++,
@@ -57,6 +57,8 @@ void main() {
       tester.getCenter(find.text('4×')).dy,
       tester.getCenter(find.text('Pause')).dy,
     );
+    expect(find.text('Crystal highlands'), findsOneWidget);
+    expect(find.text('Spring, day 1'), findsOneWidget);
     await tap('Save PNG · 2×');
     expect(captures, 1);
     await tap('Pause');

@@ -31,7 +31,9 @@ class Weather {
       mix(before.snow, now.snow),
       mix(before.fog, now.fog),
       blend < .5 ? before.name : now.name,
-      mix(before.dust, now.dust),
+      dust: mix(before.dust, now.dust),
+      spores: mix(before.spores, now.spores),
+      glints: mix(before.glints, now.glints),
     );
   }
 
@@ -40,28 +42,44 @@ class Weather {
     this.rain,
     this.snow,
     this.fog,
-    this.name, [
+    this.name, {
     this.dust = 0,
-  ]);
+    this.spores = 0,
+    this.glints = 0,
+  });
 
-  /// a fixed sky by name (clear, cloudy, rain, snow, fog, dust), for dev previews.
+  /// a fixed sky by name for dev previews.
   static Weather? named(String? name) => switch (name) {
     'clear' => Weather._(.15, 0, 0, 0, 'clear'),
     'cloudy' => Weather._(.7, 0, 0, 0, 'cloudy'),
     'rain' => Weather._(.85, 1, 0, 0, 'rain'),
     'snow' => Weather._(.7, 0, 1, 0, 'snow'),
-    'dust' => Weather._(.25, 0, 0, 0, 'dust', 1),
+    'dust' => Weather._(.25, 0, 0, 0, 'dust', dust: 1),
+    'spores' => Weather._(.35, 0, 0, 0, 'spores', spores: 1),
+    'glints' => Weather._(.1, 0, 0, 0, 'glints', glints: 1),
     'fog' => Weather._(.4, 0, 0, 1, 'fog'),
     _ => null,
   };
 
-  final double cloud, rain, snow, fog, dust; // 0..1 each
+  final double cloud, rain, snow, fog, dust, spores, glints; // 0..1 each
   final String name;
 
   static Weather _pick(int seed, int slot, Landscape landscape) {
     if (slot <= 0) return named('clear')!; // a fair start
     final r = hash01(seed, slot, 97);
     final season = Seasons(slot / 2).index;
+    if (landscape == Landscape.mushroomForest) {
+      if (r < .30) return named('clear')!;
+      if (r < .55) return named('rain')!;
+      if (r < .72) return named('fog')!;
+      return named('spores')!;
+    }
+    if (landscape == Landscape.crystalHighlands) {
+      if (r < .44) return named('clear')!;
+      if (r < .69) return named('glints')!;
+      if (r < .82) return named('cloudy')!;
+      return named(season == 3 ? 'snow' : 'rain')!;
+    }
     if (landscape == Landscape.desert) {
       if (r < .68) return named('clear')!;
       if (r < .81) return named('cloudy')!;
@@ -271,6 +289,46 @@ class WeatherArt {
       _paint.color = Color.fromRGBO(255, 229, 167, .67 * a);
       canvas.drawRect(Rect.fromLTWH(px, py, 4 + h % 8.0, 1), _paint);
       canvas.drawRect(Rect.fromLTWH(px - 4, py + 2, 3, 1), _paint);
+    }
+  }
+
+  // spores rise on a slow draft. Highland light flashes in place.
+  void motes(
+    Canvas canvas,
+    SpriteAtlas atlas,
+    Rect view,
+    double t,
+    Weather sky,
+  ) {
+    if (sky.spores <= 0 && sky.glints <= 0) return;
+    const size = 42.0;
+    for (final (tx, ty, x, y) in _tiles(view.inflate(size), size)) {
+      final h = _h(tx, ty, 123);
+      final phase = (t * (.10 + h % 4 * .02) + (h >> 8) % 100 / 100) % 1;
+      final origin = Offset(x + h % 42, y + (h >> 16) % 42);
+      if (sky.spores > 0) {
+        final alpha = sky.spores * math.sin(phase * math.pi);
+        final c = origin.translate(
+          math.sin(phase * 6 + h % 7) * 6,
+          -phase * size,
+        );
+        _glow(canvas, c, 6, 0xffffcf63, .45 * alpha);
+        _paint.color = Color.fromRGBO(255, 250, 172, alpha);
+        canvas.drawRect(Rect.fromLTWH(c.dx, c.dy, h.isEven ? 2 : 1, 2), _paint);
+      }
+      if (sky.glints > 0 && phase < .24) {
+        final alpha = sky.glints * math.sin(phase * math.pi / .24);
+        final width = (alpha * 10).ceilToDouble();
+        _glow(canvas, origin, 8, 0xff72f5ff, alpha * .6);
+        _tile(
+          canvas,
+          atlas,
+          'winter-sparkles',
+          Rect.fromCenter(center: origin, width: width, height: width),
+          0xfff3ffff,
+          alpha,
+        );
+      }
     }
   }
 

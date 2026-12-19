@@ -1,6 +1,18 @@
 {
  "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
  "tiles": {
+  "wild-mushrooms": [
+   10,
+   3
+  ],
+  "wild-crystal": [
+   22,
+   5
+  ],
+  "wild-crystal-edge": [
+   22,
+   4
+  ],
   "wild-cactus": [
    9,
    0

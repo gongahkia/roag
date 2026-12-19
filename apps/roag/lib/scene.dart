@@ -70,6 +70,10 @@ const roofColors = [
   Color(0xff375078), // blue slate
   Color(0xffdf9857), // baked clay
   Color(0xff228685), // glazed tile
+  Color(0xffc34e47), // cap red
+  Color(0xff458473), // forest moss
+  Color(0xff7956ac), // violet slate
+  Color(0xff409bad), // blue crystal
 ];
 
 Color _shade(Color c, double k) => Color.from(
@@ -204,6 +208,7 @@ class SceneLayers {
   final chimneys = <int, List<Offset>>{};
   final motion = <int, List<LandmarkMotion>>{};
   final beacons = <Beacon>[];
+  final wildLights = <int, List<Offset>>{};
   final glows = <int, List<Rect>>{};
   final lit = <int>{}; // building cells reflected in the water
   final List<Picture?> rows; // null for empty rows
@@ -259,9 +264,21 @@ SceneLayers recordScene(
 
   // props grouped by row so buildings can overlap them properly.
   final rows = List.generate(t.height, (_) => <Prop>[]);
+  bool occupied(int x, int y) =>
+      t.inside(x, y) &&
+      (town.heightAt(x, y) > 0 || details.clears(t.index(x, y)));
+
   for (final p in t.props) {
-    if (town.heightAt(p.x, p.y) == 0 && !details.clears(t.index(p.x, p.y))) {
-      rows[p.y].add(p);
+    if (!occupied(p.x, p.y)) {
+      // double-sized caps and crystals can hide a door or a path to the north.
+      final crowded =
+          p.scale > 1 &&
+          (occupied(p.x, p.y - 1) ||
+              occupied(p.x - 1, p.y - 1) ||
+              occupied(p.x + 1, p.y - 1) ||
+              occupied(p.x - 1, p.y) ||
+              occupied(p.x + 1, p.y));
+      rows[p.y].add(crowded ? Prop(p.x, p.y, p.sprite, 0, 0) : p);
     }
   }
   // spring brings extra flowers to open meadow.
@@ -302,7 +319,9 @@ SceneLayers recordScene(
     if (row.isEmpty && !built && rowItems[y].isEmpty) continue;
     recorder = PictureRecorder();
     canvas = Canvas(recorder);
-    if (row.isNotEmpty) _drawProps(canvas, atlas, row, sprite, look, t.width);
+    if (row.isNotEmpty) {
+      _drawProps(canvas, atlas, row, sprite, look, t, scene);
+    }
     for (var x = 0; x < t.width; x++) {
       final h = town.heightAt(x, y);
       if (h == 0) continue;
@@ -397,7 +416,7 @@ Picture recordShadows(Town town, (double, double, double) sun) {
   return recorder.endRecording();
 }
 
-/// warm light from lit windows and lamps at day fraction [f], drawn row by row
+/// lights from buildings, lamps and wild props at day fraction [f], row by row
 /// so buildings further south hide the lights behind them. Draw it inside its
 /// own layer (it erases), added (BlendMode.plus) over the darkened world.
 Picture recordLights(
@@ -425,6 +444,17 @@ Picture recordLights(
     ..blendMode = BlendMode.dstOut
     ..filterQuality = FilterQuality.none;
   for (var y = 0; y < scene.occluders.length; y++) {
+    for (final c in scene.wildLights[y] ?? const <Offset>[]) {
+      final glow = terrain.landscape == Landscape.mushroomForest
+          ? const Color(0x9cff9752)
+          : const Color(0xad50eaff);
+      canvas.drawCircle(
+        c,
+        14,
+        Paint()
+          ..shader = Gradient.radial(c, 14, [glow, glow.withValues(alpha: 0)]),
+      );
+    }
     for (final r in scene.occluders[y]) {
       canvas.drawRect(r, hide);
     }
@@ -473,6 +503,16 @@ Picture recordLights(
   return recorder.endRecording();
 }
 
+final _stem = Paint()
+  ..filterQuality = FilterQuality.none
+  ..colorFilter = const ColorFilter.mode(Color(0xffffe2ad), BlendMode.srcIn);
+final _gleam = Paint()
+  ..filterQuality = FilterQuality.none
+  ..colorFilter = const ColorFilter.mode(Color(0xb5f6ffff), BlendMode.srcIn);
+final _facet = Paint()
+  ..filterQuality = FilterQuality.none
+  ..colorFilter = const ColorFilter.mode(Color(0xff504485), BlendMode.srcIn);
+
 // one batched draw per paint, so seasonal colours cost little.
 void _drawProps(
   Canvas canvas,
@@ -480,32 +520,56 @@ void _drawProps(
   List<Prop> row,
   Paint plain,
   PlantLook? look,
-  int width,
+  Terrain terrain,
+  SceneLayers scene,
 ) {
   final groups = <Paint, List<(Prop, String)>>{};
+  final accents = <Paint, List<(Prop, String)>>{};
   for (final p in row) {
     final seen = look == null
         ? (p.sprite, plain)
-        : look(p.sprite, (p.y * width + p.x) * 4 + (p.dx * 7).round() % 4);
+        : look(
+            p.sprite,
+            (p.y * terrain.width + p.x) * 4 + (p.dx * 7).round() % 4,
+          );
     if (seen == null) continue;
     (groups[seen.$2] ??= []).add((p, seen.$1));
+    if (seen.$1 == 'mushroom' &&
+        terrain.landscape == Landscape.mushroomForest) {
+      (accents[_stem] ??= []).add((p, 'mushroom'));
+    } else if (seen.$1 == 'wild-crystal') {
+      (accents[_gleam] ??= []).add((p, 'wild-crystal'));
+      (accents[_facet] ??= []).add((p, 'wild-crystal-edge'));
+    }
+    if (p.scale > 1) {
+      (scene.wildLights[p.y] ??= []).add(
+        Offset(p.x * _c + p.dx + 6, p.y * _c + p.dy - 3),
+      );
+    }
   }
+  groups.addAll(accents);
   for (final e in groups.entries) {
     final list = e.value;
+    // tint the stalk or the sunward facet without moving the sprite.
+    final top = e.key == _stem ? 6 : 0;
+    final left = e.key == _gleam ? 4 : 0;
     final xf = Float32List(list.length * 4);
     final rects = Float32List(list.length * 4);
     for (var k = 0; k < list.length; k++) {
       final (prop, name) = list[k];
       final src = atlas[name];
+      final extra = (prop.scale - 1) * cellPixels;
       xf
-        ..[k * 4] = 1
+        ..[k * 4] = prop.scale
         ..[k * 4 + 1] = 0
-        ..[k * 4 + 2] = prop.x * cellPixels + prop.dx
-        ..[k * 4 + 3] = prop.y * cellPixels + prop.dy;
+        ..[k * 4 + 2] =
+            prop.x * cellPixels + prop.dx - extra / 2 + left * prop.scale
+        ..[k * 4 + 3] =
+            prop.y * cellPixels + prop.dy - extra + top * prop.scale;
       rects
-        ..[k * 4] = src.left
-        ..[k * 4 + 1] = src.top
-        ..[k * 4 + 2] = src.right
+        ..[k * 4] = src.left + left
+        ..[k * 4 + 1] = src.top + top
+        ..[k * 4 + 2] = e.key == _gleam ? src.left + 6 : src.right
         ..[k * 4 + 3] = src.bottom;
     }
     canvas.drawRawAtlas(atlas.image, xf, rects, null, null, null, e.key);
@@ -579,6 +643,8 @@ LandmarkMotion? _drawBuilding(
   final landscape = town.terrain.landscape;
   final m = switch (landscape) {
     _ when special?.masonry == true => stone,
+    Landscape.mushroomForest => h <= 4 ? plank : brick,
+    Landscape.crystalHighlands => stone,
     Landscape.tundra => h <= 2 ? plank : stone,
     Landscape.desert => h <= 3 ? brick : stone,
     Landscape.temperate => switch (house.area) {
@@ -587,7 +653,17 @@ LandmarkMotion? _drawBuilding(
       _ => materialFor(h),
     },
   };
-  if (landscape == Landscape.desert) {
+  if (landscape == Landscape.mushroomForest) {
+    sprite.colorFilter = ColorFilter.mode(
+      m == plank ? const Color(0x96c66f55) : const Color(0x99874b61),
+      BlendMode.srcATop,
+    );
+  } else if (landscape == Landscape.crystalHighlands) {
+    sprite.colorFilter = const ColorFilter.mode(
+      Color(0xc5c6c4f2),
+      BlendMode.srcATop,
+    );
+  } else if (landscape == Landscape.desert) {
     sprite.colorFilter = ColorFilter.mode(
       m == brick ? const Color(0xbff8ca8b) : const Color(0xcee7ae78),
       BlendMode.srcATop,
@@ -618,6 +694,8 @@ LandmarkMotion? _drawBuilding(
     Landmark.market => 0,
     Landmark.warehouse => 1,
     _ => switch (landscape) {
+      Landscape.mushroomForest => const [10, 11, 11, 4, 10, 5][house.colour],
+      Landscape.crystalHighlands => const [12, 13, 7, 13, 12, 7][house.colour],
       Landscape.tundra => const [6, 7, 1, 7, 6, 3][house.colour],
       Landscape.desert => const [8, 9, 0, 9, 5, 8][house.colour],
       Landscape.temperate => house.colour,
@@ -774,6 +852,8 @@ LandmarkMotion? _drawBuilding(
       _gable(canvas, fill, dst, roof, house.roof == Roof.dormer, snow);
     case Roof.garden:
       final plant = switch (landscape) {
+        Landscape.mushroomForest => 'mushroom',
+        Landscape.crystalHighlands => 'wild-crystal',
         Landscape.desert => 'wild-cactus',
         Landscape.tundra => 'polar-pines',
         Landscape.temperate =>

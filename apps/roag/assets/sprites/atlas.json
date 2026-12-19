@@ -984,41 +984,53 @@
    295,
    99
   ],
-  "wild-hawk": [
+  "wild-crystal": [
    309,
    99
   ],
-  "wild-rabbit": [
+  "wild-crystal-edge": [
    323,
    99
   ],
-  "winter-sparkles": [
+  "wild-hawk": [
    337,
    99
   ],
-  "yard-arch": [
+  "wild-mushrooms": [
    351,
    99
   ],
-  "yard-chicken": [
+  "wild-rabbit": [
    365,
    99
   ],
-  "yard-dog": [
+  "winter-sparkles": [
    379,
    99
   ],
-  "yard-fence": [
+  "yard-arch": [
    393,
    99
   ],
-  "yard-goat": [
+  "yard-chicken": [
    407,
    99
   ],
-  "yard-horse": [
+  "yard-dog": [
    421,
    99
+  ],
+  "yard-fence": [
+   435,
+   99
+  ],
+  "yard-goat": [
+   1,
+   113
+  ],
+  "yard-horse": [
+   15,
+   113
   ]
  },
  "masks": {
