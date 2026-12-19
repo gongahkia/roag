@@ -19,12 +19,12 @@ flutter:
   uses-material-design: true
   assets:
     - assets/sprites/
-    - assets/fonts/LICENSE-BigBlue-Terminal.txt
+    - assets/fonts/LICENSE-Pixeloid.txt
     - assets/fonts/LICENSE-MEKSans.txt
   fonts:
-    - family: BigBlue
+    - family: PixeloidSans
       fonts:
-        - asset: assets/fonts/BigBlue_TerminalPlus.ttf
+        - asset: assets/fonts/PixeloidSans.ttf
     - family: MEKSans
       fonts:
         - asset: assets/fonts/MEKSans-Regular.ttf

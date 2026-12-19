@@ -10,17 +10,17 @@
   <link rel="icon" href="data:,">
   <style>
     html,body{margin:0;height:100%;background:#2f4a3a;overflow:hidden}
-    @font-face{font-family:BigBlue;src:url(assets/assets/fonts/BigBlue_TerminalPlus.ttf)}
+    @font-face{font-family:PixeloidSans;src:url(assets/assets/fonts/PixeloidSans.ttf)}
     #loading{position:fixed;inset:0;z-index:10;display:grid;place-content:center;text-align:center;
-      background:#223e37;color:#f4eedc;font:14px BigBlue,monospace;transition:opacity .5s}
+      background:#223e37;color:#f4eedc;font:18px PixeloidSans,sans-serif;transition:opacity .5s}
     #loading.ready{opacity:0;pointer-events:none}
-    #loading strong{font:52px BigBlue,monospace;letter-spacing:8px;padding-left:8px}
+    #loading strong{font:45px PixeloidSans,sans-serif;letter-spacing:8px;padding-left:8px}
     #village{display:flex;align-items:end;height:76px;border-bottom:3px solid #a2c57a;position:relative;margin-bottom:24px}
     #village canvas{width:36px;height:36px;image-rendering:pixelated}
     #village .walker{position:absolute;bottom:-3px;width:24px;height:24px;animation:walk 5s steps(76) infinite,bob .25s steps(2) infinite alternate}
     @keyframes walk{from{left:0}to{left:calc(100% - 24px)}}
     @keyframes bob{to{transform:translateY(-3px)}}
-    #loading small{font-size:13px;color:#d8e6c8;animation:breathe 1.4s ease-in-out infinite alternate}
+    #loading small{font-size:inherit;color:#d8e6c8;animation:breathe 1.4s ease-in-out infinite alternate}
     @keyframes breathe{to{opacity:.55}}
     @media(prefers-reduced-motion:reduce){#loading .walker,#loading small{animation:none}}
   </style>

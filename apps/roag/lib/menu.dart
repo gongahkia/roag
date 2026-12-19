@@ -6,6 +6,24 @@ import 'seasons.dart';
 const cream = Color(0xfff4eedc),
     pine = Color(0xff223e37),
     leaf = Color(0xffa2c57a);
+// two screen pixels per pixel of Pixeloid's nine-pixel grid.
+const _text = TextStyle(
+  fontSize: 18,
+  height: 24 / 18,
+  letterSpacing: 0,
+  fontWeight: FontWeight.normal,
+);
+final gameTheme = ThemeData(
+  brightness: Brightness.dark,
+  fontFamily: 'PixeloidSans',
+  colorSchemeSeed: leaf,
+  textTheme: const TextTheme(
+    bodyMedium: _text,
+    bodyLarge: _text,
+    labelLarge: _text,
+  ),
+);
+
 const frame = BoxDecoration(
   color: pine,
   border: Border.fromBorderSide(BorderSide(color: leaf, width: 2)),
@@ -47,7 +65,7 @@ class _TownMenuState extends State<TownMenu> {
             foregroundColor: selected ? pine : cream,
             backgroundColor: selected ? leaf : null,
             minimumSize: const Size(42, 40),
-            padding: const EdgeInsets.symmetric(horizontal: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 5),
             shape: const RoundedRectangleBorder(),
           ),
           onPressed: action,
@@ -73,7 +91,7 @@ class _TownMenuState extends State<TownMenu> {
     return Container(
       width: 310,
       decoration: frame,
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
       child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -129,10 +147,23 @@ class _TownMenuState extends State<TownMenu> {
               const Text(
                 'Left click to build. Click a roof to add a floor. Right click to remove. Drag to paint or erase.\n\n'
                 'On touch, choose Build or Remove, then tap or drag. Pan or pinch with two fingers.\n\n'
-                'Pan with WASD, arrows, middle drag or Space + drag. Zoom with the wheel or pinch.\n\n'
-                'Space   Pause / resume\n-  +    Change speed\nM       Mute / unmute\nP       Save PNG (2×)\nEsc     Close menu',
+                'Pan with WASD, arrows, middle drag or Space + drag. Zoom with the wheel or pinch.',
                 style: TextStyle(height: 1.5),
               ),
+              const SizedBox(height: 20),
+              for (final (key, action) in const [
+                ('Space', 'Pause / resume'),
+                ('-  +', 'Change speed'),
+                ('M', 'Mute / unmute'),
+                ('P', 'Save PNG (2×)'),
+                ('Esc', 'Close menu'),
+              ])
+                Row(
+                  children: [
+                    SizedBox(width: 80, child: Text(key)),
+                    Expanded(child: Text(action)),
+                  ],
+                ),
               button('Back', () => setState(() => help = false)),
             ] else ...[
               button(

@@ -19,11 +19,7 @@ void main() {
     MaterialApp(
       title: 'ROAG',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        brightness: Brightness.dark,
-        fontFamily: 'BigBlue',
-        colorSchemeSeed: leaf,
-      ),
+      theme: gameTheme,
       home: const Material(color: pine, child: RoagApp()),
     ),
   );

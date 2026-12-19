@@ -1,29 +1,41 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:roag/game.dart';
 import 'package:roag/menu.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async {
+    final font = FontLoader('PixeloidSans')
+      ..addFont(rootBundle.load('assets/fonts/PixeloidSans.ttf'));
+    await font.load();
+  });
+
   testWidgets('menu controls, help and world selection fit a small screen', (
     tester,
   ) async {
     await tester.binding.setSurfaceSize(const Size(320, 480));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    final game = RoagGame(seed: 36);
+    final game = RoagGame(seed: 1073741823);
     int? selected;
     var changes = 0, captures = 0;
     await tester.pumpWidget(
       MaterialApp(
+        theme: gameTheme,
         home: Material(
-          child: Align(
-            alignment: Alignment.topRight,
-            child: TownMenu(
-              game: game,
-              recent: const [36, 1],
-              open: (seed) => selected = seed,
-              changed: () => changes++,
-              close: () {},
-              screenshot: () => captures++,
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Align(
+              alignment: Alignment.topRight,
+              child: TownMenu(
+                game: game,
+                recent: const [1073741823, 1],
+                open: (seed) => selected = seed,
+                changed: () => changes++,
+                close: () {},
+                screenshot: () => captures++,
+              ),
             ),
           ),
         ),
@@ -36,6 +48,14 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    expect(
+      tester.getSize(find.text('New world / recent worlds')).height,
+      lessThanOrEqualTo(24),
+    );
+    expect(
+      tester.getCenter(find.text('4×')).dy,
+      tester.getCenter(find.text('Pause')).dy,
+    );
     await tap('Save PNG · 2×');
     expect(captures, 1);
     await tap('Pause');

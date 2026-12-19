@@ -118,6 +118,14 @@ Update it as work lands.
 
 ## Interface
 
+- **Type.** Pixeloid Sans Regular 1.0 by GGBotNet, chosen on 19 December
+  2026 after the 8b playtest build. The menu, hints and loading message
+  use 18 px and the loading title uses 45 px, both multiples of the
+  nine-pixel grid. Keyboard shortcuts use separate columns because the
+  font is proportional. Flutter and the HTML loader share the unmodified
+  [itch.io font](https://ggbot.itch.io/pixeloid-font) and the release
+  includes its SIL Open Font License 1.1 in `assets/fonts/LICENSE-Pixeloid.txt`
+  within the Flutter asset bundle.
 - Nearly invisible: a small corner menu with new world (seed), screenshot (PNG),
   volume controls, and time speed (pause, ×½, ×1, ×2, ×4).
 - Camera: WASD, arrows, middle drag, Space-drag or two fingers to pan.
@@ -484,7 +492,7 @@ look and feel. Make camera controls easier to find and let towns develop more
 varied architecture from placement, surroundings and height.
 
 - **Loading.** The HTML screen stays up until the first world render, then
-  fades away. BigBlue lettering sits above Urizen trees, houses and a walking
+  fades away. The title sits above Urizen trees, houses and a walking
   resident from the game's atlas. CSS draws the ground line and animates the
   walker and loading text. Reduced motion disables those animations.
 - **Worlds.** Browser local storage holds one JSON record per seed and a list
