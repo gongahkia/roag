@@ -7,6 +7,8 @@ import 'scene.dart' show TownLayout;
 import 'terrain.dart';
 import 'town.dart';
 
+part 'public_spaces.dart';
+
 enum Kind {
   path, // ground layer
   bridge,
@@ -26,9 +28,22 @@ enum Kind {
   arch,
   aqueduct,
   balcony,
+  square,
+  park,
+  promenade,
+  fountain,
+  planting,
+  stall,
+  seating,
+  orchard,
+  field,
 }
 
-bool groundLayer(Kind k) => k.index <= Kind.boat.index;
+bool groundLayer(Kind k) =>
+    k.index <= Kind.boat.index ||
+    k == Kind.square ||
+    k == Kind.park ||
+    k == Kind.promenade;
 
 /// one thing that grew out of the town's layout. [key] stays the same while
 /// the thing is still there, so it can fade in once and out once.
@@ -45,7 +60,8 @@ class Detail {
   });
   final Kind kind;
   final int x, y, variant;
-  final int mask; // path links to the 8 neighbours (bit = direction index)
+  final int
+  mask; // path links, or west/east/north/south edges of a public space
   final String? sprite;
   final double dx, dy;
 
@@ -101,20 +117,26 @@ class Details {
       }
     }
 
+    // reserve fountains before routing roads. Plant around the finished paths.
+    _commons(open);
+    _promenades(open);
     _paths(steps);
+    _furnish();
     final shopfronts = <int>{};
     for (final e in paths.entries) {
       final i = e.key, x = i % w, y = i ~/ w;
+      final river = t.at(x, y) == Ground.river;
+      // count both approaches, including houses beyond the first riverbank.
+      final radius = river ? 3 : 2;
       var busy = 0, tall = false;
-      for (var dy = -2; dy <= 2; dy++) {
-        for (var dx = -2; dx <= 2; dx++) {
+      for (var dy = -radius; dy <= radius; dy++) {
+        for (var dx = -radius; dx <= radius; dx++) {
           final h = town.heightAt(x + dx, y + dy);
           if (h > 0) busy++;
           if (h >= 3) tall = true;
         }
       }
-      final river = t.at(x, y) == Ground.river;
-      final busyPath = !river && (tall || busy >= 6);
+      final busyPath = busy >= 6 || (!river && tall);
       if (busyPath && stepSet.contains(i) && _bits(e.value) > 1) {
         shopfronts.add(i - w);
       }
@@ -123,20 +145,27 @@ class Details {
           river ? Kind.bridge : Kind.path,
           x,
           y,
-          variant: busyPath ? 1 : 0, // 1 = cobbles
+          variant: busyPath ? 1 : 0, // cobbles or stone
           mask: e.value,
         ),
       );
     }
 
     // lamps, signposts and benches along the network.
-    final lamps = <int>[], benches = <int>[];
+    final lamps = [
+      for (final d in items)
+        if (d.kind == Kind.lamp) t.index(d.x, d.y),
+    ];
+    final benches = [
+      for (final d in items)
+        if (d.kind == Kind.bench) t.index(d.x, d.y),
+    ];
     bool near(List<int> cells, int i, int r) => cells.any(
       (j) => (j % w - i % w).abs() <= r && (j ~/ w - i ~/ w).abs() <= r,
     );
     for (final i in (paths.keys.toList()..sort())) {
       final x = i % w, y = i ~/ w, mask = paths[i]!;
-      if (t.at(x, y) == Ground.river) continue;
+      if (t.at(x, y) == Ground.river || spaces.containsKey(i)) continue;
       final links = _bits(mask);
       final corner = links == 2 && (mask & (mask >> 4 | mask << 4) & 255) == 0;
       final h = hash(seed, i, 21);
@@ -314,6 +343,8 @@ class Details {
       }
     }
 
+    _frontages(open);
+
     // reserve landmark roofs for their own fittings.
     for (final e in town.storeys.entries) {
       final i = e.key, x = i % w, y = i ~/ w, h = e.value;
@@ -335,7 +366,8 @@ class Details {
       if (t.at(x, y) == Ground.shallows || t.at(x + 2, y) == Ground.shallows) {
         continue;
       }
-      if (entrances.contains(t.index(x + 1, y))) continue;
+      final gap = t.index(x + 1, y);
+      if (entrances.contains(gap) || spaces.containsKey(gap)) continue;
       if (hash(seed, i, 25) % 3 != 0) items.add(Detail(Kind.line, x, y));
     }
 
@@ -343,7 +375,7 @@ class Details {
     for (var y = 0; y < t.height; y++) {
       for (var x = 0; x < t.width; x++) {
         final i = t.index(x, y);
-        if (!open(x, y) || paths.containsKey(i) || gardens.contains(i)) {
+        if (!open(x, y) || clears(i)) {
           continue;
         }
         final hw = town.heightAt(x - 1, y), he = town.heightAt(x + 1, y);
@@ -369,6 +401,7 @@ class Details {
       }
     }
     for (final s in steps) {
+      if (spaces.containsKey(s)) continue;
       final x = s % w, y = s ~/ w, h = hash(seed, s, 27);
       var wet = false;
       for (var dy = -3; dy <= 3 && !wet; dy++) {
@@ -404,6 +437,8 @@ class Details {
   late final TownLayout layout;
   final paths = <int, int>{}; // cell -> link mask
   final gardens = <int>{};
+  final spaces = <int, Kind>{};
+  final obstacles = <int>{}; // solid fittings off paths and doorsteps
   final yards = <int>{};
   final jetties = <int, int>{}; // cell -> direction from the house
   final items = <Detail>[];
@@ -411,7 +446,10 @@ class Details {
 
   /// cells whose wild props (trees, flowers) make way for the town.
   bool clears(int i) =>
-      paths.containsKey(i) || gardens.contains(i) || yards.contains(i);
+      paths.containsKey(i) ||
+      gardens.contains(i) ||
+      yards.contains(i) ||
+      spaces.containsKey(i);
 
   // links every doorstep into one network: repeatedly grow the cheapest route
   // from the network so far to the nearest unlinked doorstep.
@@ -422,7 +460,7 @@ class Details {
     for (var i = 0; i < n; i++) {
       final x = i % w, y = i ~/ w;
       final g = t.ground[i];
-      cost[i] = town.heightAt(x, y) > 0
+      cost[i] = town.heightAt(x, y) > 0 || obstacles.contains(i)
           ? double.infinity
           : switch (g) {
               Ground.meadow => 1,

@@ -107,6 +107,13 @@ class Residents {
     for (final i in details.jetties.keys) {
       _cost[i] = 1;
     }
+    for (final e in details.spaces.entries) {
+      if (e.value == Kind.square || e.value == Kind.promenade) _cost[e.key] = 1;
+      if (e.value == Kind.park) _cost[e.key] = 2;
+    }
+    for (final i in details.obstacles) {
+      _cost[i] = double.infinity;
+    }
     for (final i in details.paths.keys) {
       _cost[i] = 1;
     }
@@ -138,6 +145,8 @@ class Residents {
     }
     _tending = [...details.gardens, ...details.yards]..sort();
     _junctions = [
+      for (final d in details.items)
+        if (d.kind == Kind.fountain) (d.y + 1) * w + d.x,
       for (final e in details.paths.entries)
         if (_links(e.value) >= 3) e.key,
     ]..sort();

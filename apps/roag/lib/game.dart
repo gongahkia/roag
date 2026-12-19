@@ -393,7 +393,9 @@ class RoagGame extends Game {
         _pathSince.putIfAbsent(c, () => day);
         _ghosts.remove(c);
       }
-      _ghosts.removeWhere((c, _) => town.storeys.containsKey(c));
+      _ghosts.removeWhere(
+        (c, _) => town.storeys.containsKey(c) || next.spaces.containsKey(c),
+      );
       details = next;
       _detailsRevision = town.revision;
       if (newPaths > 0 && clock - _pathSoundAt > 1.5) {
@@ -409,18 +411,20 @@ class RoagGame extends Game {
       if (d.kind == Kind.yard && d.variant == 1 && d.sprite != 'vegetables') {
         continue; // yard animals move: residents.dart draws them
       }
-      if (d.kind != Kind.path) {
+      if (d.kind != Kind.path && d.kind != Kind.bridge) {
         items.add(d);
         continue;
       }
       final cell = d.y * terrain.width + d.x, since = _pathSince[cell]!;
+      final space = details.spaces[cell];
+      if (space == Kind.promenade || space == Kind.square) continue;
       var shown = d;
       if (d.variant == 1 && day - since < _cobbleDays) {
-        // busy paths stay dirt until they have been walked for a while.
-        shown = Detail(Kind.path, d.x, d.y, mask: d.mask);
+        // stone bridges and cobbles arrive together.
+        shown = Detail(d.kind, d.x, d.y, mask: d.mask);
         nextChange = math.min(nextChange, since + _cobbleDays);
       }
-      final a = wear(cell);
+      final a = d.kind == Kind.bridge ? 1.0 : wear(cell);
       if (a < 1) alpha[shown.key] = a;
       items.add(shown);
     }

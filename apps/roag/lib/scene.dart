@@ -239,7 +239,13 @@ SceneLayers recordScene(
   final fill = Paint();
   final sprite = Paint()..filterQuality = FilterQuality.none;
   final shown = (items ?? details.items).where((d) => !hidden.contains(d.key));
-  drawGround(canvas, atlas, shown.where((d) => groundLayer(d.kind)), alpha);
+  drawGround(
+    canvas,
+    atlas,
+    shown.where((d) => groundLayer(d.kind)),
+    alpha,
+    look,
+  );
   final rowItems = List.generate(t.height, (_) => <Detail>[]);
   for (final d in shown) {
     if (!groundLayer(d.kind)) rowItems[d.y].add(d);

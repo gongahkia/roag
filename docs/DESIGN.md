@@ -152,6 +152,10 @@ Update it as work lands.
 | 8a | Eight storeys, house shapes and neighbourhoods | **Done** |
 | 8b | Special buildings and landmarks | **Done** |
 | 8c | Architectural animation and seasonal details | **Done** |
+| 9a | Streets and public spaces | **Done** |
+| 9b | Waterfront life and navigable boat routes | Planned |
+| 9c | Street life, visual occupations and wildlife | Planned |
+| 9d | Occasional atmospheric moments | Planned |
 
 ## Milestone 0 · Setup (done)
 
@@ -645,3 +649,39 @@ stay dark behind new façades.
   The seed and the cell’s original build date determine growth.
 - Urizen supplies the signboard and post, clock rim, shoots and flowers.
   Code draws the bracket, sails, flags, clock hands, snow and lighting.
+
+## Milestone 9a · Streets and public spaces
+
+Owner decisions (19 December 2026). Public spaces emerge from the buildings.
+Keep boat routes navigable, occupations purely visual and occasional moments
+grounded with a little whimsy. Look for complementary CC0 pixel art on itch.io
+where Urizen falls short. The existing sheet covers 9a.
+
+### Building guide
+
+- Leave a square of clear land with buildings along at least two thirds of
+  each of three sides. A **3×3 or 4×4** opening gets a paved square and a
+  fountain. A **5×5 to 7×7** opening becomes a park. Larger openings take
+  priority where candidates overlap. A single enclosed cell stays a courtyard.
+- Roads go around fountains. People can linger beside the water and sit
+  on benches. Lamps, trees and planting line the edges where space allows.
+- A river crossing starts as a wooden footbridge. After three game days on
+  the same route it turns to stone if at least six building cells lie in
+  the surrounding 7×7 area. Rural crossings keep their planks.
+- Leave a strip of one or two dry cells between at least three buildings
+  in a row and a straight stretch of sea or lake for a promenade. On the
+  north side leave two cells behind one-storey houses so the walk clears
+  the roofs. It has lamps and benches, and leaves the water open for jetties.
+- Leave space beside a market hall for stalls or a shop for outdoor tables.
+  Both keep off paths, courtyards and doorsteps.
+- Isolated meadow farmhouses get fruit trees on one side and grain on the
+  other. Windmills get corn and wheat. Plots give way to buildings and paths.
+  Fruit trees blossom in spring and crops disappear under winter snow.
+
+All placements follow the blocks and terrain. Bridge wear uses the existing
+path dates. There are no new controls or save fields.
+
+Urizen provides the fountain, bridges, cobbles, lamps, trees, flowers, crops,
+awning, chairs and tables. Code draws the fountain basin, pavement borders,
+lawn tint, boardwalk, benches, crop furrows, fruit, stall stripes and produce,
+table accents and bridge decks beneath the sprites.
