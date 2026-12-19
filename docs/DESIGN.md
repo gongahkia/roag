@@ -161,6 +161,12 @@ Update it as work lands.
 | 10a | Name a town and generate its landscape | **Done** |
 | 10b | Tundra and desert | **Done** |
 | 10c | Mushroom forest and crystal highlands | **Done** |
+| 11a.1 | Regional house silhouettes and façades | **Done** |
+| 11a.2 | Eight new building types shared by every landscape | Planned |
+| 11a.3 | Five landmarks each for temperate land, tundra and desert | Planned |
+| 11a.4 | Five landmarks each for mushroom forest and crystal highlands | Planned |
+| 11b | Regional streets, gardens and building connections | Planned |
+| 11c | Regional atmosphere | Planned |
 
 ## Milestone 0 · Setup (done)
 
@@ -831,3 +837,32 @@ table accents and bridge decks beneath the sprites.
 - **Preview.** Try **Toadstool** (2547446903) or **Quartz Peak** (3929933799).
   Use `?seed=2547446903&time=.86&weather=spores` or
   `?seed=3929933799&time=.86&weather=glints` for unsaved night previews.
+
+## Milestone 11 · Regional architecture
+
+The owner chose both regional styles and more kinds of buildings. Keep the
+three natural landscapes grounded and give the two fantasy landscapes more
+magic. Players discover buildings by experimenting with blocks. There are
+no unlocks, placement previews or in-game guide. Existing towns take on the
+new art automatically, keeping their seed, terrain and placed blocks.
+
+## Milestone 11a.1 · Houses
+
+- **Temperate.** Pitched tile roofs have stepped ends. Timber posts and
+  braces frame the walls. Shutters, flower boxes and ivy remain.
+- **Tundra.** Steep gables carry snow over heavy timber posts, small windows
+  and stone footings.
+- **Desert.** Arched sandstone openings sit below a flat terrace with a
+  raised rim and striped shade cloth.
+- **Mushroom forest.** Rounded spotted caps sit over curved timber frames
+  and honey-coloured panes.
+- **Crystal highlands.** Faceted roofs carry crystal spires. Pale columns
+  flank arched windows with blue light at night.
+- **Joining.** A pair or a two-by-two house shares a single silhouette.
+  Shops can tuck their awnings under it. Other landmarks keep their roof
+  treatment. Stepped blocks still grow planted terraces. The clickable
+  area stays the full block, including the corners above a sloping roof.
+- **Art.** Urizen supplies walls, doors, windows, the spotted cap cut from
+  the mushroom sprite, both crystal layers and plants. Code draws the roof
+  slopes, tile courses, cap undersides, facets, parapets, shade cloth,
+  braces, posts, footings, trim, chimneys, shadows, snow and light.

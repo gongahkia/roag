@@ -6,6 +6,7 @@ import 'landmarks.dart';
 import 'rng.dart';
 import 'seasons.dart';
 import 'sprites.dart';
+import 'terrain.dart';
 import 'town.dart';
 
 const _c = 12.0;
@@ -143,10 +144,20 @@ void _pathPass(
   canvas.restore();
 }
 
-Offset chimneyTop(Town? town, Detail d) => Offset(
-  d.x * _c + 4.5 + hash(d.x, d.y, 33) % 5,
-  (d.y - d.variant) * _c - (town?.lift(d.x, d.y) ?? 0) - 3,
-);
+Offset chimneyTop(Town? town, Detail d) {
+  // sink the stack into sloping roofs and keep the crystal spire clear.
+  final side = hash(d.x, d.y, 33);
+  final (x, y) = switch (town?.terrain.landscape) {
+    Landscape.crystalHighlands => (side.isEven ? 2.5 : 9.5, 2.0),
+    Landscape.tundra => (side.isEven ? 5.5 : 6.5, 0.0),
+    Landscape.mushroomForest => (4.5 + side % 5, -1.0),
+    _ => (4.5 + side % 5, -3.0),
+  };
+  return Offset(
+    d.x * _c + x,
+    (d.y - d.variant) * _c - (town?.lift(d.x, d.y) ?? 0) + y,
+  );
+}
 
 /// one detail on its own. [town] is needed for roof details only; [look]
 /// gives plants their seasonal colours.
@@ -307,13 +318,13 @@ void drawDetail(
         );
         return;
       }
-      final cx = chimneyTop(town, d).dx - 1.5;
+      final tip = chimneyTop(town, d), cx = tip.dx - 1.5;
       _fill.color = const Color(0xff7a3e30);
-      canvas.drawRect(Rect.fromLTWH(cx, roofTop - 2, 3, 6), _fill);
+      canvas.drawRect(Rect.fromLTWH(cx, tip.dy + 1, 3, 6), _fill);
       _fill.color = const Color(0xff9a5a48);
-      canvas.drawRect(Rect.fromLTWH(cx, roofTop - 2, 1, 6), _fill);
+      canvas.drawRect(Rect.fromLTWH(cx, tip.dy + 1, 1, 6), _fill);
       _fill.color = const Color(0xff3a2420);
-      canvas.drawRect(Rect.fromLTWH(cx - 1, roofTop - 3, 5, 1), _fill);
+      canvas.drawRect(Rect.fromLTWH(cx - 1, tip.dy, 5, 1), _fill);
     case Kind.balcony:
       final right = hash(d.x, d.y, 35).isEven;
       final rail = top - (town?.lift(d.x, d.y) ?? 0);

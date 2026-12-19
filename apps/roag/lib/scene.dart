@@ -15,6 +15,8 @@ import 'terrain.dart';
 import 'terrain_image.dart' show cellPixels;
 import 'town.dart';
 
+part 'house_art.dart';
+
 const _c = 12.0; // cell size in world pixels, same as cellPixels
 
 /// wall pieces per material: plain walls, windows, ground-floor doors.
@@ -144,6 +146,16 @@ class TownLayout {
   final wheelSide = <int, int>{}; // -1 west, 0 south, 1 east
   final anchor = <int, int>{};
   final doors = <int>{};
+
+  // a shop's awning can share a house roof. Other landmarks need their
+  // own roof across the whole group, even if only one cell has fittings.
+  bool houseRoof(House house) {
+    bool ordinary(int i) =>
+        landmarks[i] == null || landmarks[i] == Landmark.shop;
+    final north = house.origin, south = north + town.terrain.width;
+    bool row(int i) => ordinary(i) && (!house.wide || ordinary(i + 1));
+    return row(north) && (!house.deep || row(south));
+  }
 
   bool hasBalcony(int cell) {
     final house = houses[cell];
@@ -440,6 +452,12 @@ Picture recordLights(
   }
   final hide = Paint()..blendMode = BlendMode.clear;
   final pane = Paint()..color = const Color(0xffffc86a);
+  final glassLight = Paint()
+    ..color = switch (terrain.landscape) {
+      Landscape.crystalHighlands => const Color(0xff81ebff),
+      Landscape.mushroomForest => const Color(0xffff9e45),
+      _ => pane.color,
+    };
   final frame = Paint()
     ..blendMode = BlendMode.dstOut
     ..filterQuality = FilterQuality.none;
@@ -496,7 +514,7 @@ Picture recordLights(
           ]),
       );
       // glass glows inside the frame; the frame itself stays dark.
-      canvas.drawRect(w.tile.deflate(2.5), pane);
+      canvas.drawRect(w.tile.deflate(2.5), glassLight);
       canvas.drawImageRect(atlas.image, atlas[w.sprite], w.tile, frame);
     }
   }
@@ -638,7 +656,6 @@ LandmarkMotion? _drawBuilding(
   // the last block still shrinks away after it has left the layout.
   final house = layout.houses[i] ?? House.at(town, x, y, h);
   final westSeam = house.column == 0;
-  final eastSeam = !house.wide || house.column == 1;
   final special = town.storeys.containsKey(i) ? layout.landmarks[i] : null;
   final landscape = town.terrain.landscape;
   final m = switch (landscape) {
@@ -686,8 +703,19 @@ LandmarkMotion? _drawBuilding(
   }
   final id = house.origin;
   final wall = m.walls[hash(seed, id, 1) % m.walls.length];
-  final window = m.windows[hash(seed, id, 3) % m.windows.length];
-  final door = m.doors[hash(seed, id, 2) % m.doors.length];
+  final style = special == null ? landscape : null;
+  final window = switch (style) {
+    Landscape.tundra => m == plank ? 'wall-r04-c004' : 'wall-r02-c003',
+    Landscape.desert => 'wall-r03-c016',
+    Landscape.mushroomForest => 'wall-r04-c013',
+    Landscape.crystalHighlands => 'wall-r02-c004',
+    _ => m.windows[hash(seed, id, 3) % m.windows.length],
+  };
+  final door = switch (style) {
+    Landscape.desert => 'wall-r03-c018',
+    Landscape.mushroomForest => 'wall-r04-c015',
+    _ => m.doors[hash(seed, id, 2) % m.doors.length],
+  };
   final colour = switch (special) {
     Landmark.farmhouse => 5,
     Landmark.watermill => 0,
@@ -702,6 +730,9 @@ LandmarkMotion? _drawBuilding(
     },
   };
   final roof = roofColors[colour];
+  final glass = style == Landscape.mushroomForest
+      ? const Color(0xffefab57)
+      : m.glass;
 
   if (lift > 0) {
     // posts down into the water, and a deck edge.
@@ -731,16 +762,29 @@ LandmarkMotion? _drawBuilding(
       piece = wall;
     }
     fill.color = piece != wall
-        ? m.glass
+        ? glass
         : landscape == Landscape.desert
         ? const Color(0xff996040)
         : m.gap;
     canvas.drawRect(dst, fill);
     canvas.drawImageRect(atlas.image, atlas[piece], dst, sprite);
+    if (special == null) {
+      _front(
+        canvas,
+        fill,
+        dst,
+        landscape,
+        roof,
+        door: piece == door,
+        window: piece == window,
+        ground: k == 0,
+      );
+    }
     if (piece == window && special == null) {
       if (balcony) {
         _rail(canvas, fill, left, dst.bottom);
-      } else if (k == 0 || hash(seed, i, k, 50) % 4 == 0) {
+      } else if (landscape == Landscape.temperate &&
+          (k == 0 || hash(seed, i, k, 50) % 4 == 0)) {
         fill.color = _shade(roof, .72);
         for (final dx in [1, 9]) {
           canvas.drawRect(Rect.fromLTWH(left + dx, dst.top + 3, 2, 6), fill);
@@ -770,10 +814,7 @@ LandmarkMotion? _drawBuilding(
   fill.color = const Color(0x55000000);
   canvas.drawRect(Rect.fromLTWH(left, base - h * _c, _c, 2), fill);
 
-  sprite.colorFilter = null;
-  final depth = house.deep ? 2 * _c : _c, ridge = (depth * .42).round();
   final top = base - (h + 1) * _c;
-  final strip = (house.deep ? 1 + house.row : 0) * _c;
   final dst = Rect.fromLTWH(left, top, _c, _c);
   LandmarkMotion motion([Offset? origin]) => LandmarkMotion(
     special!,
@@ -789,9 +830,61 @@ LandmarkMotion? _drawBuilding(
       _ => null,
     };
   }
-  final profile = special == null || special == Landmark.shop
-      ? house.roof
-      : Roof.ridge;
+  final ordinary = layout.houseRoof(house);
+  if (ordinary &&
+      house.roof != Roof.garden &&
+      landscape != Landscape.temperate) {
+    _regionalRoof(canvas, atlas, fill, dst, house, landscape, roof, snow);
+  } else {
+    _tiledRoof(canvas, atlas, fill, dst, house, t, colour, snow, i, ordinary);
+  }
+  if (special != null) {
+    drawLandmark(canvas, atlas, special, dst, h, roof, snow);
+  }
+  if (special == Landmark.watermill) {
+    final side = layout.wheelSide[i]!;
+    return motion(Offset(left + 6 + side * 9, base + (side == 0 ? 2 : -5)));
+  }
+  return special == Landmark.shop ? motion() : null;
+}
+
+void _tiledRoof(
+  Canvas canvas,
+  SpriteAtlas atlas,
+  Paint fill,
+  Rect dst,
+  House house,
+  Terrain terrain,
+  int colour,
+  double snow,
+  int i,
+  bool ordinary,
+) {
+  final profile = ordinary ? house.roof : Roof.ridge;
+  final seed = terrain.seed, landscape = terrain.landscape;
+  final left = dst.left, top = dst.top, id = house.origin;
+  final westSeam = house.column == 0,
+      eastSeam = !house.wide || house.column == 1;
+  final depth = house.deep ? 2 * _c : _c, ridge = (depth * .42).round();
+  final strip = (house.deep ? 1 + house.row : 0) * _c;
+  final roof = roofColors[colour];
+  final taper = ordinary && profile != Roof.garden && house.row == 0;
+  if (taper) {
+    final slope = Path();
+    for (var k = 0; k < 4; k++) {
+      final inset = 3.0 - k;
+      slope.addRect(
+        Rect.fromLTRB(
+          left + (westSeam ? inset : 0),
+          top + k,
+          dst.right - (eastSeam ? inset : 0),
+          k == 3 ? dst.bottom : top + k + 1,
+        ),
+      );
+    }
+    canvas.save();
+    canvas.clipPath(slope, doAntiAlias: false);
+  }
   if (profile == Roof.garden) {
     fill.color = const Color(0xff997458);
     canvas.drawRect(dst, fill);
@@ -804,7 +897,7 @@ LandmarkMotion? _drawBuilding(
       _roofs,
       Rect.fromLTWH(colour * _c, strip, _c, _c),
       dst,
-      sprite,
+      Paint(),
     );
   }
   // snow settles on the roof, more on the back slope, never on the eave.
@@ -873,14 +966,7 @@ LandmarkMotion? _drawBuilding(
   fill.color = _shade(roof, .5);
   if (westSeam) canvas.drawRect(Rect.fromLTWH(left, top, 1, _c), fill);
   if (eastSeam) canvas.drawRect(Rect.fromLTWH(left + _c - 1, top, 1, _c), fill);
-  if (special != null) {
-    drawLandmark(canvas, atlas, special, dst, h, roof, snow);
-  }
-  if (special == Landmark.watermill) {
-    final side = layout.wheelSide[i]!;
-    return motion(Offset(left + 6 + side * 9, base + (side == 0 ? 2 : -5)));
-  }
-  return special == Landmark.shop ? motion() : null;
+  if (taper) canvas.restore();
 }
 
 final _flowers = Paint()

@@ -31,6 +31,75 @@ void main() {
   setUpAll(() async => atlas = await SpriteAtlas.load());
   tearDownAll(() => atlas.image.dispose());
 
+  test(
+    'ordinary roofs have five silhouettes and snow follows their edges',
+    () async {
+      final shapes = <String>{};
+      for (final land in Landscape.values) {
+        final t = Terrain(42, width: 12, height: 12, landscape: land);
+        t.ground.fillRange(0, t.ground.length, Ground.meadow);
+        t.props.clear();
+        final town = Town(t)..raise(4, 5);
+        final details = Details(town);
+        expect(details.layout.landmarks, isEmpty);
+        Future<String> silhouette(double snow) async {
+          final scene = recordScene(
+            town,
+            atlas,
+            details,
+            items: const [],
+            snow: snow,
+          );
+          addTearDown(scene.dispose);
+          final rgba = await pixels((c) => c.drawPicture(scene.rows[5]!));
+          return [
+            for (var y = 48; y < 60; y++)
+              for (var x = 48; x < 60; x++) rgba[4 * (y * 120 + x) + 3],
+          ].join(',');
+        }
+
+        final shape = await silhouette(0);
+        shapes.add(shape);
+        if (Seasons(16, land).snow > 0) {
+          expect(await silhouette(1), shape, reason: land.name);
+        }
+      }
+      expect(shapes, hasLength(Landscape.values.length));
+    },
+  );
+
+  test('joined roofs cover the rear wall across both columns', () async {
+    for (final land in Landscape.values) {
+      final t = Terrain(42, width: 12, height: 12, landscape: land);
+      t.ground.fillRange(0, t.ground.length, Ground.meadow);
+      t.props.clear();
+      final town = Town(t)
+        ..raise(4, 4)
+        ..raise(4, 5)
+        ..raise(5, 4)
+        ..raise(5, 5);
+      final details = Details(town);
+      expect(details.layout.landmarks, isEmpty);
+      final scene = recordScene(town, atlas, details, items: const []);
+      addTearDown(scene.dispose);
+      // draw the front row alone so the rear wall can't hide a hole.
+      final rgba = await pixels((c) => c.drawPicture(scene.rows[5]!));
+      for (var y = 48; y < 60; y++) {
+        for (var x = 48; x < 72; x++) {
+          expect(
+            rgba[4 * (y * 120 + x) + 3],
+            255,
+            reason: '${land.name} at $x, $y',
+          );
+        }
+      }
+      expect(scene.windows.where((w) => w.row == 5), hasLength(2));
+      final lights = recordLights(scene, atlas, t, .8);
+      addTearDown(lights.dispose);
+      expect(scene.lit, containsAll([t.index(4, 5), t.index(5, 5)]));
+    }
+  });
+
   test('tall props and their lights yield to doors and paths', () {
     for (final land in [Landscape.mushroomForest, Landscape.crystalHighlands]) {
       final t = Terrain(42, width: 12, height: 12, landscape: land);
@@ -239,6 +308,31 @@ void main() {
       final dusting = await ice(.5);
       expect(dusting, greaterThan(await ice(0)), reason: kind.name);
       expect(await ice(1), greaterThan(dusting), reason: kind.name);
+    }
+  });
+
+  test('chimneys meet both slopes of a shared roof', () async {
+    for (final land in Landscape.values) {
+      final t = Terrain(42, width: 12, height: 12, landscape: land);
+      t.ground.fillRange(0, t.ground.length, Ground.meadow);
+      t.props.clear();
+      final town = Town(t)
+        ..raise(4, 5)
+        ..raise(5, 5);
+      final scene = recordScene(town, atlas, Details(town), items: const []);
+      addTearDown(scene.dispose);
+      final rgba = await pixels((c) => c.drawPicture(scene.rows[5]!));
+      for (final x in [4, 5]) {
+        final tip = chimneyTop(town, Detail(Kind.chimney, x, 5, variant: 1));
+        final base = tip.dy.toInt() + 7;
+        for (var dx = -1; dx <= 1; dx++) {
+          expect(
+            rgba[4 * (base * 120 + tip.dx.floor() + dx) + 3],
+            255,
+            reason: land.name,
+          );
+        }
+      }
     }
   });
 
