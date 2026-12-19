@@ -1,0 +1,200 @@
+part of 'weather.dart';
+
+extension RegionalArt on WeatherArt {
+  // only the ground effects have their own hours. The others fade with the lamps.
+  double groundStrength(Daylight light, Seasons season) {
+    double peak(double centre, double radius) =>
+        (1 - (light.f - centre).abs() / radius).clamp(0.0, 1.0);
+    return switch (terrain.landscape) {
+      Landscape.temperate => peak(.09, .09) * (1 - season.snow),
+      Landscape.desert => peak(.38, .22),
+      _ => 0,
+    };
+  }
+
+  // draw against the terrain before paths, boats and buildings.
+  void mist(Canvas canvas, Rect view, double t, double amount) {
+    for (final (tx, ty, x, y) in _tiles(view.inflate(48), 24)) {
+      final h = _h(tx, ty, 211);
+      final u = tx * 2 + (h & 1), v = ty * 2 + ((h >> 1) & 1);
+      if (!terrain.inside(u, v)) continue;
+      final g = terrain.at(u, v);
+      if (g != Ground.wetland &&
+          g != Ground.lake &&
+          g != Ground.river &&
+          g != Ground.shallows) {
+        continue;
+      }
+      final p = (t / 13 + (h >> 4) % 100 / 100) % 1;
+      canvas.save();
+      canvas.translate(x + 24 * p, y + (h >> 14) % 20 - p * 6);
+      canvas.scale(1, .23);
+      _glow(
+        canvas,
+        Offset.zero,
+        30 + h % 16.0,
+        0xffe6fbff,
+        .47 * amount * math.sin(p * math.pi),
+      );
+      canvas.restore();
+    }
+  }
+
+  void nightLights(
+    Canvas canvas,
+    SpriteAtlas atlas,
+    Rect view,
+    double t,
+    double amount,
+    Map<int, List<Offset>> sources,
+  ) {
+    if (amount <= 0 || view.isEmpty) return;
+    if (terrain.landscape == Landscape.tundra) {
+      _aurora(canvas, view, t, amount);
+    } else if (sources.isNotEmpty) {
+      final near = view.inflate(48);
+      for (final row in sources.values) {
+        for (final c in row) {
+          if (near.contains(c)) _wildLight(canvas, atlas, c, t, amount);
+        }
+      }
+    }
+  }
+
+  // a curtain of light across the snow, with a bright folded lower edge.
+  void _aurora(Canvas canvas, Rect view, double t, double amount) {
+    const gap = 210.0;
+    final paint = Paint();
+    // including folds and colour falloff, each band extends from -14 to 159.
+    for (
+      var band = ((view.top - 160) / gap).ceil();
+      band * gap < view.bottom + 16;
+      band++
+    ) {
+      final h = _h(band, 0, 212);
+      final base = band * gap + 80 + h % 44;
+      final points = <Offset>[], colours = <Color>[], indices = <int>[];
+      for (var i = (view.left / 4).floor(); i <= (view.right / 4).ceil(); i++) {
+        final x = i * 4.0, phase = x / 49 + t * .14 + h % 19;
+        final y =
+            base + 20 * math.sin(phase) + 7 * math.sin(phase * 3 - t * .25);
+        final a = amount * (.65 + .35 * math.sin(phase * 2 + t * .37));
+        final height = 42 + 15 * math.cos(phase * 2) + _h(i, band, 213) % 11;
+        final n = points.length;
+        points.addAll([
+          Offset(x, y - height),
+          Offset(x, y - 18),
+          Offset(x, y),
+          Offset(x, y + 9),
+        ]);
+        colours.addAll([
+          const Color(0x00000000),
+          Color.fromRGBO(158, 103, 255, a * (.08 + .04 * math.sin(i + phase))),
+          Color.fromRGBO(68, 255, 173, a * .29),
+          const Color(0x00000000),
+        ]);
+        if (n == 0) continue;
+        for (var j = n; j < n + 3; j++) {
+          indices.addAll([j - 4, j, j + 1, j - 4, j + 1, j - 3]);
+        }
+      }
+      final mesh = Vertices(
+        VertexMode.triangles,
+        points,
+        colors: colours,
+        indices: indices,
+      );
+      canvas.drawVertices(mesh, BlendMode.dst, paint);
+      mesh.dispose();
+    }
+  }
+
+  // refract thin strips of the original sand texture, leaving silhouettes still.
+  void heat(
+    Canvas canvas,
+    Rect view,
+    double t,
+    double amount,
+    Image ground,
+    Paint groundPaint,
+  ) {
+    final paint = Paint()
+      ..filterQuality = FilterQuality.none
+      ..colorFilter = groundPaint.colorFilter;
+    for (final (tx, ty, _, _) in _tiles(view.inflate(12), 36)) {
+      final h = _h(tx, ty, 214);
+      final u = tx * 3 + h % 3, v = ty * 3 + (h >> 6) % 3;
+      if (!terrain.inside(u, v)) continue;
+      final g = terrain.at(u, v);
+      if (g != Ground.meadow && g != Ground.beach) continue;
+      final p = (t * .42 + (h >> 10) % 100 / 100) % 1;
+      final a = amount * math.sin(p * math.pi);
+      final x = u * 12 + 6.0, y = v * 12 + 9 - (p * 8).floorToDouble();
+      final r = Rect.fromCenter(center: Offset(x, y), width: 12, height: 2);
+      paint.color = Color.fromRGBO(255, 255, 255, a);
+      canvas.drawImageRect(ground, r.shift(const Offset(0, 2)), r, paint);
+      _momentPaint.color = Color.fromRGBO(255, 242, 185, .34 * a);
+      canvas.drawRect(Rect.fromLTWH(x - 4, y, 8, 1), _momentPaint);
+    }
+  }
+
+  // use the same visible caps and geodes as the night light pass.
+  void _wildLight(
+    Canvas canvas,
+    SpriteAtlas atlas,
+    Offset c,
+    double t,
+    double amount,
+  ) {
+    final h = _h(c.dx.floor(), c.dy.floor(), 215);
+    final phase = t / (8 + h % 5) + (h >> 8) % 100 / 100;
+    if (terrain.landscape == Landscape.mushroomForest) {
+      for (var k = 0; k < 3; k++) {
+        final p = (phase + k / 3) % 1;
+        final a = math.sin(p * math.pi) * amount;
+        final o = c.translate(
+          math.sin(12 * p + h % 7) * (5 + 6 * p),
+          -4 - 24 * p,
+        );
+        _glow(canvas, o, 5, 0xffffb055, .4 * a);
+        _momentPaint.color = Color.fromRGBO(255, 209, 129, a * .86);
+        canvas.drawRect(
+          Rect.fromLTWH(o.dx.roundToDouble(), o.dy.roundToDouble(), 1, 1),
+          _momentPaint,
+        );
+      }
+    } else if (terrain.landscape == Landscape.crystalHighlands) {
+      final p = phase % 1;
+      if (p > .52) return;
+      final a = math.sin(p * math.pi / .52) * amount;
+      final tip = c.translate(0, -6);
+      final tilt = 10 * math.sin((p - .26) * math.pi);
+      for (final (i, rgb) in const [
+        0xff36efff,
+        0xff90aaff,
+        0xffed67ff,
+      ].indexed) {
+        final end = tip.translate(tilt + (i - 1) * 11, i == 1 ? -38 : -26);
+        final ray = Path()
+          ..moveTo(tip.dx, tip.dy)
+          ..lineTo(end.dx - 3, end.dy)
+          ..lineTo(end.dx + 3, end.dy)
+          ..close();
+        final paint = Paint()
+          ..shader = Gradient.linear(tip, end, [
+            Color(rgb).withValues(alpha: .49 * a),
+            Color(rgb).withValues(alpha: 0),
+          ]);
+        canvas.drawPath(ray, paint);
+      }
+      _tile(
+        canvas,
+        atlas,
+        'winter-sparkles',
+        Rect.fromCenter(center: tip, width: 9, height: 9),
+        0xffecffff,
+        a,
+      );
+    }
+  }
+}

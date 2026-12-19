@@ -166,7 +166,7 @@ Update it as work lands.
 | 11a.3 | Five landmarks each for temperate land, tundra and desert | **Done** |
 | 11a.4 | Five landmarks each for mushroom forest and crystal highlands | **Done** |
 | 11b | Regional streets, gardens and building connections | **Done** |
-| 11c | Regional atmosphere | Planned |
+| 11c | Regional atmosphere | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -971,3 +971,29 @@ Urizen supplies the road shapes, five paving patterns, plants, lamp posts,
 arches, bridge, fence, awning, cap and crystal sprites. Code clips the paving
 to the road, colours the sprites and draws path edges, bridge decks, walkway
 beams, trim, snow, lamp glass and light.
+
+## Milestone 11c · Regional atmosphere
+
+Dawn, dusk and night take their colours from the saved landscape. Full
+daylight stays white. Day length, shadow direction, window timing and the
+half-day weather cycle stay the same.
+
+| Landscape | Light | On a clear day or night |
+|---|---|---|
+| Temperate | Peach to blue | Morning mist rises over wetlands, rivers, lakes and shallows. It recedes as snow builds. |
+| Tundra | Icy blue and pink | A green and violet aurora moves across the snow at night. |
+| Desert | Gold and burnt orange | Midday heat ripples through the sand beneath the town. |
+| Mushroom forest | Amber to plum | Golden lights spiral up from tall caps after dark. |
+| Crystal highlands | Aqua to violet | Tall crystals cast fans of coloured light at night. |
+
+The effects fade with the weather. Their motion follows real time, even
+while paused. Mist and heat sit beneath roads, boats and buildings. Night
+effects share the lamp layer so buildings hide the light behind them. Only
+the large mushrooms and crystals still visible after an edit emit light.
+
+Urizen supplies the sand textures, caps, crystals and sparkles. Code draws
+the changing light, mist, aurora, heat shimmer, floating lights and rays.
+
+For unsaved previews, use `?weather=clear&seed=36&time=.09` for the mist,
+seed 3307111766 at .38 for heat, or seeds 3793781010, 2547446903 and
+3929933799 at .86 for the three night effects.

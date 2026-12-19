@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'daylight.dart';
 import 'details.dart';
 import 'rng.dart';
 import 'seasons.dart';
@@ -9,6 +10,7 @@ import 'sprites.dart';
 import 'terrain.dart';
 import 'terrain_image.dart' show cellPixels;
 
+part 'atmosphere.dart';
 part 'moments.dart';
 
 /// the sky for a half-day slot, picked by seed and season, blending in from
@@ -97,6 +99,11 @@ class Weather {
     if (r < .9) return named(season == 3 ? 'snow' : 'rain')!;
     return named('fog')!;
   }
+
+  // fade the regional light with the sky, independently of its display name.
+  double get clearLight =>
+      ((.7 - cloud) / .55).clamp(0.0, 1.0) *
+      (1 - rain - fog - snow - dust - spores - glints).clamp(0.0, 1.0);
 
   /// how much the sky dims the world.
   double get dim => 1 - .16 * cloud - .06 * rain - .04 * snow;

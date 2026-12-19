@@ -23,6 +23,29 @@ void main() {
     expect(Daylight(3.6).sun.$1, greaterThan(0));
   });
 
+  test('each landscape has its own twilight and the same daylight hours', () {
+    for (final f in [.05, .7, .85]) {
+      final colours = {for (final l in Landscape.values) Daylight(f, l).tint};
+      expect(colours, hasLength(Landscape.values.length));
+    }
+    for (final land in Landscape.values) {
+      expect(Daylight(.35, land).tint, const Color(0xffffffff));
+      expect(Daylight(1, land).tint, Daylight(.99, land).tint);
+      for (final f in [.05, .1, .65, .7, .75, .8]) {
+        final before = Daylight(f - .00001, land);
+        final after = Daylight(f + .00001, land);
+        expect(before.night, Daylight(f - .00001).night);
+        for (final (a, b) in [
+          (before.tint.r, after.tint.r),
+          (before.tint.g, after.tint.g),
+          (before.tint.b, after.tint.b),
+        ]) {
+          expect(a, closeTo(b, .001));
+        }
+      }
+    }
+  });
+
   test('windows light up in the evening and go dark by morning', () {
     var evening = 0, midnight = 0, noon = 0;
     for (var k = 0; k < 400; k++) {

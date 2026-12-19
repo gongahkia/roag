@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:roag/daylight.dart';
 import 'package:roag/detail_art.dart';
 import 'package:roag/details.dart';
 import 'package:roag/landmark_art.dart';
@@ -277,6 +278,98 @@ void main() {
       }
     },
   );
+
+  test('local light fades with the sky and yields to other weather', () {
+    expect(Weather.named('clear')!.clearLight, closeTo(1, 1e-9));
+    for (final name in [
+      'cloudy',
+      'rain',
+      'fog',
+      'dust',
+      'snow',
+      'spores',
+      'glints',
+    ]) {
+      expect(Weather.named(name)!.clearLight, 0, reason: name);
+    }
+    final seed = List.generate(
+      100,
+      (i) => i,
+    ).firstWhere((i) => Weather(i, .75).name == 'cloudy');
+    expect(Weather(seed, .54).clearLight, closeTo(.5, 1e-9));
+  });
+
+  test('mist stays near water and heat rises from dry sand', () async {
+    const view = Rect.fromLTWH(0, 0, 120, 120);
+    final recorder = PictureRecorder();
+    Canvas(recorder).drawColor(const Color(0xffd6a869), BlendMode.src);
+    final picture = recorder.endRecording();
+    final ground = await picture.toImage(120, 120);
+    picture.dispose();
+    addTearDown(ground.dispose);
+    for (final land in [Landscape.temperate, Landscape.desert]) {
+      final t = Terrain(36, width: 10, height: 10, landscape: land);
+      final art = WeatherArt(t);
+      final wet = land == Landscape.temperate;
+      double strength(double day) =>
+          art.groundStrength(Daylight(day, land), Seasons(day, land));
+      expect(strength(wet ? .09 : .38), 1);
+      expect(strength(.85), 0);
+      if (wet) expect(strength(16.09), 0);
+      Future<List<int>> frame(double time) => pixels((c) {
+        if (wet) {
+          art.mist(c, view, time, 1);
+        } else {
+          art.heat(c, view, time, 1, ground, Paint());
+        }
+      });
+      t.ground.fillRange(0, t.ground.length, wet ? Ground.meadow : Ground.lake);
+      expect(await frame(2), everyElement(0));
+      t.ground.fillRange(0, t.ground.length, wet ? Ground.lake : Ground.meadow);
+      final first = await frame(2);
+      expect(first.any((v) => v != 0), isTrue);
+      expect(await frame(3), isNot(first));
+    }
+  });
+
+  test('night effects track the world and visible sources', () async {
+    const sources = {
+      4: [Offset(30, 65), Offset(70, 65), Offset(95, 65)],
+    };
+    const view = Rect.fromLTWH(0, 0, 120, 120);
+    for (final land in [
+      Landscape.tundra,
+      Landscape.mushroomForest,
+      Landscape.crystalHighlands,
+    ]) {
+      final art = WeatherArt(
+        Terrain(36, width: 12, height: 12, landscape: land),
+      );
+      Future<List<int>> frame(
+        double t, {
+        double amount = 1,
+        bool empty = false,
+        Rect bounds = view,
+      }) => pixels(
+        (c) => art.nightLights(
+          c,
+          atlas,
+          bounds,
+          t,
+          amount,
+          empty ? const {} : sources,
+        ),
+      );
+      expect(await frame(1, amount: 0), everyElement(0));
+      if (land != Landscape.tundra) {
+        expect(await frame(1, empty: true), everyElement(0));
+      }
+      final first = await frame(1);
+      expect(first.any((v) => v != 0), isTrue, reason: land.name);
+      expect(await frame(2), isNot(first));
+      expect(await frame(1, bounds: view.inflate(20)), first);
+    }
+  });
 
   test(
     'edited blocks settle on their cell and shrink away after removal',

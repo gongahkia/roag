@@ -589,9 +589,10 @@ class RoagGame extends Game {
       width: screen.x / zoom + 24,
       height: screen.y / zoom + 24,
     );
-    final light = Daylight(day);
+    final light = Daylight(day, landscape);
     final weather = _sky;
     final moment = _moments.at(day, weather);
+    final clear = weather.clearLight;
     _weatherArt.shimmer(
       canvas,
       view,
@@ -610,6 +611,14 @@ class RoagGame extends Game {
       );
       if (moment != null && moment.kind == Moment.frost) {
         _weatherArt.frost(canvas, atlas, view, moment, _snowPixels!);
+      }
+    }
+    final air = clear * _weatherArt.groundStrength(light, season);
+    if (air > 0) {
+      if (landscape == Landscape.temperate) {
+        _weatherArt.mist(canvas, view, clock, air);
+      } else if (landscape == Landscape.desert) {
+        _weatherArt.heat(canvas, view, clock, air, ground, paint);
       }
     }
     if (season.lookKey != _lookKey) {
@@ -706,6 +715,15 @@ class RoagGame extends Game {
         ui.Paint()
           ..blendMode = ui.BlendMode.plus
           ..color = ui.Color.fromRGBO(0, 0, 0, night),
+      );
+      // the recorded lights erase the parts hidden behind buildings.
+      _weatherArt.nightLights(
+        canvas,
+        atlas,
+        view.intersect(world),
+        t,
+        clear,
+        _scene!.wildLights,
       );
       canvas.drawPicture(_lights!);
       canvas.restore();
