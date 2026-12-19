@@ -21,5 +21,5 @@ class _Silent implements Sound {
   @override
   void note(Note n, double at, double seconds) {}
   @override
-  void tone(double brightness, double crackle) {}
+  void tone(double brightness, bool playing) {}
 }

@@ -48,6 +48,7 @@ class RoagGame extends Game {
   final MusicPlayer _player;
   double _mixAt = 0, _pathSoundAt = -9, _waveAt = 2, _sfxAt = 0;
   int _sfxCount = 0;
+  final _random = math.Random();
 
   final Weather? fixedWeather; // dev aid: ?weather=NAME
 
@@ -90,6 +91,7 @@ class RoagGame extends Game {
   int _detailsRevision = 0;
   double clock = 0; // seconds since load
   static const fadeTime = .4;
+  final _moving = <int, BlockMotion>{};
   final _born = <int, double>{}; // detail key -> when it appeared
   final _dying = <int, (Detail, double)>{}; // detail -> when it went
 
@@ -231,6 +233,7 @@ class RoagGame extends Game {
     if (!_touched.add(terrain.index(x, y))) return;
     final changed = _raising! ? town.raise(x, y) : town.lower(x, y);
     if (!changed) return;
+    _moving[terrain.index(x, y)] = BlockMotion(x, y, clock, _raising!);
     onEdit?.call();
     _effect(_raising! ? town.heightAt(x, y) : -1);
   }
@@ -243,10 +246,15 @@ class RoagGame extends Game {
       _sfxCount = 0;
     }
     if (++_sfxCount > 2) return;
-    final r = .94 + .12 * math.Random().nextDouble();
-    height < 0
-        ? sound.play('remove', gain: .5, rate: r)
-        : sound.play('build', gain: .55, rate: r * (1 + .06 * (height - 1)));
+    if (height < 0) {
+      sound.play('remove', gain: .5, rate: .94 + .12 * _random.nextDouble());
+    } else {
+      sound.play(
+        'build',
+        gain: .32 + .1 * _random.nextDouble(),
+        rate: (.84 + .24 * _random.nextDouble()) * (1 + .05 * (height - 1)),
+      );
+    }
   }
 
   void toggleMute() {
@@ -273,7 +281,7 @@ class RoagGame extends Game {
     final playing = music && now >= 0 && _player.playingAt(now);
     if (music) {
       final mood = Mood.at(day, sky);
-      sound.tone(mood.brightness, playing ? 1 : 0);
+      sound.tone(mood.brightness, playing);
     }
     if (!ambient) return;
     final half = screen / (2 * zoom * cellPixels);
@@ -472,6 +480,9 @@ class RoagGame extends Game {
       dt / fadeTime,
       day,
     );
+    final moving = _moving.length;
+    _moving.removeWhere((_, m) => clock - m.start >= BlockMotion.duration);
+    if (_moving.length != moving) _sceneDirty = true;
     final before = _born.length;
     _born.removeWhere((_, t) => clock - t >= fadeTime);
     if (_born.length != before) _sceneDirty = true;
@@ -549,6 +560,19 @@ class RoagGame extends Game {
       terrain.width * cellPixels * 1.0,
       terrain.height * cellPixels * 1.0,
     );
+    final view = ui.Rect.fromCenter(
+      center: ui.Offset(camera.x, camera.y),
+      width: screen.x / zoom + 24,
+      height: screen.y / zoom + 24,
+    );
+    final light = Daylight(day);
+    final weather = fixedWeather ?? Weather(seed, day);
+    _weatherArt.shimmer(
+      canvas,
+      view,
+      clock,
+      (1 - light.night * .8) * (1 - weather.rain),
+    );
     _snowWanted = season.snow;
     if (_snowWanted != _snowLevel && !_snowBusy) _paintSnow(_snowWanted);
     final snow = _snow;
@@ -572,6 +596,7 @@ class RoagGame extends Game {
         details,
         items: _items,
         hidden: _born.keys.toSet(),
+        moving: _moving,
         alpha: _alpha,
         look: PlantLook(season, seed),
         snow: season.snow,
@@ -580,7 +605,6 @@ class RoagGame extends Game {
       _sunStep = -1;
       _lightsAt = -1;
     }
-    final light = Daylight(day);
     final sunStep = (day * 24).floor();
     if (sunStep != _sunStep) {
       _shadows?.dispose();
@@ -596,17 +620,18 @@ class RoagGame extends Game {
     }
     canvas.drawPicture(_scene!.base);
     canvas.drawPicture(_shadows!);
-    _drawLayers(canvas, _scene!);
+    _drawLayers(canvas, _scene!, view, season, night);
     _drawFading(canvas);
     // weather, in world space over what is on screen. Particles move in real
     // time, so rain neither races at x4 nor hangs in the air when paused.
-    final weather = fixedWeather ?? Weather(seed, day);
-    final view = ui.Rect.fromCenter(
-      center: ui.Offset(camera.x, camera.y),
-      width: screen.x / zoom + 24,
-      height: screen.y / zoom + 24,
-    );
     final t = clock;
+    _weatherArt.hawks(
+      canvas,
+      atlas,
+      view,
+      t,
+      (1 - night) * (1 - weather.rain) * (1 - weather.snow),
+    );
     _weatherArt
       ..clouds(canvas, view, t, weather.cloud)
       ..rain(canvas, view, t, weather.rain)
@@ -650,18 +675,57 @@ class RoagGame extends Game {
 
   // the scene row by row, with people and animals between the rows so they
   // pass behind buildings and trees further south.
-  void _drawLayers(ui.Canvas canvas, SceneLayers scene) {
+  void _drawLayers(
+    ui.Canvas canvas,
+    SceneLayers scene,
+    ui.Rect view,
+    Seasons season,
+    double night,
+  ) {
+    // cool grey against daytime snow, pale smoke after dark.
+    final smoke = ui.Color.lerp(
+      const ui.Color(0x80809199),
+      const ui.Color(0x85eee7d5),
+      night,
+    )!;
+    final smokeColor = smoke.withValues(
+      alpha: smoke.a * math.max(night, season.winter),
+    );
+    bool visible(double x, double y) =>
+        x >= view.left - 6 &&
+        x <= view.right + 6 &&
+        y >= view.top &&
+        y <= view.bottom + 4;
+    final edits = <int, List<BlockMotion>>{};
+    for (final m in _moving.values) {
+      (edits[m.y] ??= []).add(m);
+    }
     final rows = <int, List<Object>>{};
     int row(double y) => ((y - 1) / cellPixels).floor();
     for (final p in residents.people) {
-      if (p.alpha > 0) (rows[row(p.y)] ??= []).add(p);
+      if (p.alpha > 0 && visible(p.x, p.y)) (rows[row(p.y)] ??= []).add(p);
     }
     for (final a in residents.animals) {
-      if (a.alpha > 0) (rows[row(a.y)] ??= []).add(a);
+      if (a.alpha > 0 && visible(a.x, a.y)) (rows[row(a.y)] ??= []).add(a);
     }
     for (var y = 0; y < scene.rows.length; y++) {
+      // allow for the tallest tower, stilts and drifting smoke.
+      if ((y + 1) * cellPixels < view.top ||
+          (y - Town.maxStoreys) * cellPixels > view.bottom + 36) {
+        continue;
+      }
       final picture = scene.rows[y];
       if (picture != null) canvas.drawPicture(picture);
+      for (final m in edits[y] ?? const <BlockMotion>[]) {
+        m.draw(canvas, atlas, town, details.layout, clock, season.snow);
+      }
+      if (smokeColor.a > 0) {
+        for (final tip in scene.chimneys[y] ?? const <ui.Offset>[]) {
+          if (tip.dx >= view.left - 12 && tip.dx <= view.right) {
+            _weatherArt.smoke(canvas, tip, clock, smokeColor);
+          }
+        }
+      }
       final movers = rows[y];
       if (movers == null) continue;
       movers.sort(

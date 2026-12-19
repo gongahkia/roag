@@ -896,24 +896,28 @@
    435,
    85
   ],
-  "yard-chicken": [
+  "wild-hawk": [
    1,
    99
   ],
-  "yard-dog": [
+  "yard-chicken": [
    15,
    99
   ],
-  "yard-fence": [
+  "yard-dog": [
    29,
    99
   ],
-  "yard-goat": [
+  "yard-fence": [
    43,
    99
   ],
-  "yard-horse": [
+  "yard-goat": [
    57,
+   99
+  ],
+  "yard-horse": [
+   71,
    99
   ]
  },

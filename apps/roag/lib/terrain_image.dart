@@ -21,18 +21,21 @@ const _foam = 0xffe6f0e8, _wetSand = 0xffbfac7e;
 // 4x4 ordered dither thresholds in [0, 1).
 const _bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
-int _lerp(int a, int b, double t) {
-  int ch(int s) =>
-      (((a >> s) & 255) + ((((b >> s) & 255) - ((a >> s) & 255)) * t))
-          .round()
-          .clamp(0, 255);
-  return 0xff000000 | ch(16) << 16 | ch(8) << 8 | ch(0);
-}
+int _channel(int a, int b, double t) => (a + (b - a) * t).round();
 
-int _shade(int c, double k) {
-  int ch(int s) => (((c >> s) & 255) * k).round().clamp(0, 255);
-  return 0xff000000 | ch(16) << 16 | ch(8) << 8 | ch(0);
-}
+int _lerp(int a, int b, double t) => a == b
+    ? a
+    : 0xff000000 |
+          _channel((a >>> 16) & 255, (b >>> 16) & 255, t) << 16 |
+          _channel((a >>> 8) & 255, (b >>> 8) & 255, t) << 8 |
+          _channel(a & 255, b & 255, t);
+
+int _shade(int c, double k) => k == 1
+    ? c
+    : 0xff000000 |
+          math.min(255, (((c >>> 16) & 255) * k).round()) << 16 |
+          math.min(255, (((c >>> 8) & 255) * k).round()) << 8 |
+          math.min(255, ((c & 255) * k).round());
 
 /// 12x12 one-bit masks of Urizen ground textures, from atlas.json.
 Map<String, Uint8List> parseMasks(String atlasJson) {
@@ -57,6 +60,17 @@ const _textures = <Ground, (String, String, double)>{
 
 final _texturePair = {for (final (k, g) in _textures.keys.indexed) g: k};
 final _wave = _textures.length, _wetSandTex = _textures.length + 1;
+
+double _sample(Float64List f, int a, int b, int c, int d, double u, double v) {
+  final top = f[a] + (f[b] - f[a]) * u, bottom = f[c] + (f[d] - f[c]) * u;
+  return top + (bottom - top) * v;
+}
+
+int _blend(Uint32List f, int a, int b, int c, int d, double u, double v) {
+  final x = f[a], y = f[b], z = f[c], w = f[d];
+  if (x == y && x == z && x == w) return x;
+  return _lerp(_lerp(x, y, u), _lerp(z, w, u), v);
+}
 
 /// RGBA pixels for the whole map, one 12x12 block per cell. With [masks], the
 /// Urizen ground textures are stamped over the painted colours.
@@ -83,7 +97,7 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
   }
 
   // per-cell ground colour, blended between cells for soft borders.
-  final cellColor = Int32List(t.width * t.height);
+  final cellColor = Uint32List(t.width * t.height);
   for (var i = 0; i < cellColor.length; i++) {
     final g = t.ground[i];
     final land = g.water ? (t.coastal ? Ground.beach : Ground.meadow) : g;
@@ -91,40 +105,18 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
   }
   final rivers = _paintRivers(t, w, h);
 
-  int blend(double cx, double cy) {
-    final x0 = cx.floorToDouble(), y0 = cy.floorToDouble();
-    final u = cx - x0, v = cy - y0;
-    int ix(double a) => a.toInt().clamp(0, t.width - 1);
-    int iy(double a) => a.toInt().clamp(0, t.height - 1);
-    final a = cellColor[t.index(ix(x0), iy(y0))];
-    final b = cellColor[t.index(ix(x0 + 1), iy(y0))];
-    final c = cellColor[t.index(ix(x0), iy(y0 + 1))];
-    final d = cellColor[t.index(ix(x0 + 1), iy(y0 + 1))];
-    return _lerp(_lerp(a, b, u), _lerp(c, d, u), v);
-  }
-
-  double sample(Float64List f, double cx, double cy) {
-    final x0 = cx.floorToDouble(), y0 = cy.floorToDouble();
-    final u = cx - x0, v = cy - y0;
-    int ix(double a) => a.toInt().clamp(0, t.width - 1);
-    int iy(double a) => a.toInt().clamp(0, t.height - 1);
-    final a = f[t.index(ix(x0), iy(y0))], b = f[t.index(ix(x0 + 1), iy(y0))];
-    final c = f[t.index(ix(x0), iy(y0 + 1))];
-    final d = f[t.index(ix(x0 + 1), iy(y0 + 1))];
-    final top = a + (b - a) * u, bottom = c + (d - c) * u;
-    return top + (bottom - top) * v;
-  }
-
   // per-cell texture hash, and masks resolved once: pair k -> [2k], [2k+1].
   final cellHash = Uint32List(t.width * t.height);
-  for (var i = 0; i < cellHash.length; i++) {
-    cellHash[i] = hash(t.seed, i % t.width, i ~/ t.width, 41);
-  }
+  final shiftX = Uint8List(cellHash.length),
+      shiftY = Uint8List(cellHash.length);
   final cellDense = Float64List(t.width * t.height);
   for (var i = 0; i < cellDense.length; i++) {
     final x = i % t.width, y = i ~/ t.width;
+    cellHash[i] = hash(t.seed, x, y, 41);
+    shiftX[i] = (cellHash[i] >>> 4) % 12;
+    shiftY[i] = (cellHash[i] >>> 8) % 12;
     cellDense[i] =
-        patch.at(x * 12 / 23 + 40, y * 12 / 23) + (cellHash[i] >> 12) % 8 / 20;
+        patch.at(x * 12 / 23 + 40, y * 12 / 23) + (cellHash[i] >>> 12) % 8 / 20;
   }
   final resolved = <Uint8List?>[
     for (final (a, b, _) in _textures.values) ...[masks[a], masks[b]],
@@ -134,36 +126,62 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
     masks['tex-sand'],
   ];
 
-  for (var py = 0; py < h; py++) {
-    for (var px = 0; px < w; px++) {
+  final x14 = NoiseRows(warpX, w, 14), y14 = NoiseRows(warpY, w, 14);
+  final x9 = NoiseRows(warpX, w, 9), y9 = NoiseRows(warpY, w, 9);
+  final edge = NoiseRows(jitter, w, 5),
+      sparkle = NoiseRows(patch, w, 7, yPeriod: 3);
+  final broad = NoiseRows(patch, w, 40),
+      medium = NoiseRows(patch, w, 40, octave: 1),
+      fine = NoiseRows(patch, w, 40, octave: 2);
+  final pairs = [for (final g in Ground.values) _texturePair[g] ?? -1];
+  final shades = [for (final g in Ground.values) _textures[g]?.$3 ?? 1.0];
+  final depth = t.depth, width = t.width, height = t.height;
+  void paintRow(int py) {
+    final dx = x14.row(py),
+        dy = y14.row(py),
+        tx9 = x9.row(py),
+        ty9 = y9.row(py);
+    final jitterRow = edge.row(py), sparkleRow = sparkle.row(py);
+    final p0 = broad.row(py), p1 = medium.row(py), p2 = fine.row(py);
+    final tileY = py % 12;
+    for (var px = 0, tileX = 0; px < w; px++, tileX++) {
+      if (tileX == 12) tileX = 0;
       // sample cell fields at a noise-warped spot so the 12px grid never shows.
-      final cx =
-          (px + .5) / cellPixels - .5 + (warpX.at(px / 14, py / 14) - .5) * .9;
-      final cy =
-          (py + .5) / cellPixels - .5 + (warpY.at(px / 14, py / 14) - .5) * .9;
+      final cx = (px + .5) / cellPixels - .5 + (dx[px] - .5) * .9;
+      final cy = (py + .5) / cellPixels - .5 + (dy[px] - .5) * .9;
       final river = rivers[py * w + px];
+      // depth, hillshade and colour share the same four neighbours.
+      final ix = cx.floor(), iy = cy.floor(), u = cx - ix, v = cy - iy;
+      final x0 = ix < 0 ? 0 : ix, x1 = ix + 1 >= width ? width - 1 : ix + 1;
+      final y0 = (iy < 0 ? 0 : iy) * width,
+          y1 = (iy + 1 >= height ? height - 1 : iy + 1) * width;
+      final a = y0 + x0, b = y0 + x1, c = y1 + x0, e = y1 + x1;
       final d = math.max(
-        sample(t.depth, cx, cy) + (jitter.at(px / 5, py / 5) - .5) * .16,
+        _sample(depth, a, b, c, e, u, v) + (jitterRow[px] - .5) * .16,
         river,
       );
       // ground type from a gently warped nearest cell, for organic borders.
-      final wx = ((px + (warpX.at(px / 9, py / 9) - .5) * 9) / cellPixels)
-          .floor()
-          .clamp(0, t.width - 1);
-      final wy = ((py + (warpY.at(px / 9, py / 9) - .5) * 9) / cellPixels)
-          .floor()
-          .clamp(0, t.height - 1);
-      final g = t.at(wx, wy);
+      final gx = ((px + (tx9[px] - .5) * 9) / cellPixels).floor();
+      final gy = ((py + (ty9[px] - .5) * 9) / cellPixels).floor();
+      final wx = gx < 0
+          ? 0
+          : gx >= width
+          ? width - 1
+          : gx;
+      final wy = gy < 0
+          ? 0
+          : gy >= height
+          ? height - 1
+          : gy;
+      final cell = wy * width + wx, g = t.ground[cell];
       // texture pixel of the warped cell's tile: variant and mirror by hash.
-      final th = cellHash[t.index(wx, wy)];
+      final th = cellHash[cell];
       // shift the tile within the cell so marks never line up in rows.
-      final tx = (px + (th >> 4) % 12) % 12, ty = (py + (th >> 8) % 12) % 12;
+      var tx = tileX + shiftX[cell], ty = tileY + shiftY[cell];
+      if (tx >= 12) tx -= 12;
+      if (ty >= 12) ty -= 12;
       final lx = (th & 2) != 0 ? 11 - tx : tx;
-      int texel(int pair) {
-        final m = resolved[pair * 2 + (th & 1)];
-        return m == null ? 0 : m[ty * 12 + lx];
-      }
-
+      final pixel = ty * 12 + lx, variant = th & 1;
       final dither = _bayer[(py & 3) * 4 + (px & 3)] / 16;
       int color;
       if (d > 0) {
@@ -180,46 +198,54 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
         }
         // the sheet's ripple marks, faintly, on some open water cells.
         if (d > .14 && !(river > 0) && g.water && th % 5 == 0) {
-          if (texel(_wave) == 1) {
+          if (resolved[_wave * 2 + variant]?[pixel] == 1) {
             color = _shade(color, 1.1);
           }
         }
         // faint dithered sparkle on water.
-        if (patch.at(px / 7, py / 3) > .78 && dither < .25) {
+        if (sparkleRow[px] > .78 && dither < .25) {
           color = _shade(color, 1.08);
         }
       } else {
         if (g == Ground.beach && d > -.1) {
           color = _wetSand;
-          if (texel(_wetSandTex) == 1) color = _shade(color, .92);
+          if (resolved[_wetSandTex * 2 + variant]?[pixel] == 1) {
+            color = _shade(color, .92);
+          }
         } else {
           // three tones from slow patches, dithered at their edges.
           final p =
-              patch.fbm(px / 40, py / 40, octaves: 3) + (dither - .5) * .12;
+              (p0[px] + .5 * p1[px] + .25 * p2[px]) / 1.75 +
+              (dither - .5) * .12;
           color = _shade(
-            blend(cx, cy),
+            _blend(cellColor, a, b, c, e, u, v),
             p > .56
                 ? 1.07
                 : p > .44
                 ? 1.0
                 : .93,
           );
-          final tex = _textures[g];
-          final pair = tex == null ? -1 : _texturePair[g]!;
+          final pair = pairs[g.index];
           // patchy: some cells bare, so the pattern never tiles evenly.
-          final dense = cellDense[t.index(wx, wy)];
-          if (tex != null && dense > .42 && texel(pair) == 1) {
-            color = _shade(color, tex.$3);
+          final dense = cellDense[cell];
+          if (pair >= 0 &&
+              dense > .42 &&
+              resolved[pair * 2 + variant]?[pixel] == 1) {
+            color = _shade(color, shades[g.index]);
           }
         }
-        color = _shade(color, sample(light, cx, cy));
+        color = _shade(color, _sample(light, a, b, c, e, u, v));
       }
       final o = (py * w + px) * 4;
-      out[o] = (color >> 16) & 255;
-      out[o + 1] = (color >> 8) & 255;
+      out[o] = (color >>> 16) & 255;
+      out[o + 1] = (color >>> 8) & 255;
       out[o + 2] = color & 255;
       out[o + 3] = 255;
     }
+  }
+
+  for (var py = 0; py < h; py++) {
+    paintRow(py);
   }
   return out;
 }

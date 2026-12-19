@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+import 'dart:typed_data';
+
 import 'rng.dart';
 
 /// smooth value noise; arithmetic only, so results match across platforms.
@@ -30,5 +33,59 @@ class ValueNoise {
       f *= 2.03;
     }
     return sum / norm;
+  }
+}
+
+/// scanline sampler for a regular grid. Adjacent pixel rows share the same
+/// two horizontal interpolations until the next lattice boundary.
+class NoiseRows {
+  NoiseRows(this.noise, int width, this.period, {this.octave = 0, this.yPeriod})
+    : _top = Float64List(width),
+      _bottom = Float64List(width),
+      _row = Float64List(width);
+  final ValueNoise noise;
+  final double period;
+  final double? yPeriod;
+  final int octave;
+  late final double _scale = math.pow(2.03, octave).toDouble();
+  Float64List _top, _bottom;
+  final Float64List _row;
+  int? _last;
+
+  void _fill(Float64List line, int y) {
+    var xi = -1;
+    double a = 0, b = 0;
+    for (var x = 0; x < line.length; x++) {
+      final at = x / period * _scale + octave * 17.31;
+      final i = at.floor();
+      if (i != xi) {
+        a = i == xi + 1 && xi >= 0 ? b : noise._lattice(i, y);
+        b = noise._lattice(i + 1, y);
+        xi = i;
+      }
+      line[x] = a + (b - a) * ValueNoise._fade(at - i);
+    }
+  }
+
+  Float64List row(int y) {
+    final at = y / (yPeriod ?? period) * _scale - octave * 9.73;
+    final i = at.floor();
+    if (_last != i) {
+      if (_last == i - 1) {
+        final swap = _top;
+        _top = _bottom;
+        _bottom = swap;
+      } else {
+        _fill(_top, i);
+      }
+      _fill(_bottom, i + 1);
+      _last = i;
+    }
+    final v = ValueNoise._fade(at - i);
+    final top = _top, bottom = _bottom, line = _row;
+    for (var x = 0; x < line.length; x++) {
+      line[x] = top[x] + (bottom[x] - top[x]) * v;
+    }
+    return line;
   }
 }

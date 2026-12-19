@@ -123,13 +123,57 @@ class TownLayout {
   final doors = <int>{};
 }
 
-/// records paths, shadows, props, buildings and details, back to front, into
-/// one picture. Details in [hidden] are left out (they are being animated).
+/// short, foot-anchored deformation of an edited cell.
+class BlockMotion {
+  BlockMotion(this.x, this.y, this.start, this.raising);
+  final int x, y;
+  final double start;
+  final bool raising;
+  static const duration = .24;
+
+  void draw(
+    Canvas canvas,
+    SpriteAtlas atlas,
+    Town town,
+    TownLayout layout,
+    double clock,
+    double snow,
+  ) {
+    final h = town.heightAt(x, y);
+    final t = ((clock - start) / duration).clamp(0.0, 1.0);
+    final rest = 1 - t;
+    final bounce = rest * rest * (1 - 5 * t);
+    final sy = h == 0 ? 1 - t * t : 1 + (raising ? -.16 : .12) * bounce / h;
+    final sx = h == 0
+        ? (1 + .45 * t) * (1 - t * t)
+        : 1 + (raising ? .09 : -.07) * bounce;
+    final cx = (x + .5) * _c, base = (y + 1) * _c;
+    canvas.save();
+    canvas.translate(cx, base);
+    canvas.scale(sx, sy);
+    canvas.translate(-cx, -base);
+    _drawBuilding(
+      canvas,
+      atlas,
+      town,
+      layout,
+      x,
+      y,
+      h == 0 ? 1 : h,
+      Paint(),
+      [],
+      snow,
+    );
+    canvas.restore();
+  }
+}
+
 /// the settled scene: ground-level things, then one picture per cell row, so
 /// moving things can be drawn between rows and pass behind buildings.
 class SceneLayers {
   SceneLayers(this.base, this.rows, this.windows, this.lamps, this.occluders);
   final Picture base;
+  final chimneys = <int, List<Offset>>{};
   final List<Picture?> rows; // null for empty rows
   final List<Window> windows;
   final List<(Offset, int)> lamps; // lamp head, row
@@ -158,6 +202,7 @@ SceneLayers recordScene(
   Details details, {
   Iterable<Detail>? items,
   Set<int> hidden = const {},
+  Map<int, BlockMotion> moving = const {},
   Map<int, double> alpha = const {},
   PlantLook? look,
   double snow = 0,
@@ -209,6 +254,7 @@ SceneLayers recordScene(
   final pictures = List<Picture?>.filled(t.height, null);
   final windows = <Window>[], lamps = <(Offset, int)>[];
   final occluders = List.generate(t.height, (_) => <Rect>[]);
+  final scene = SceneLayers(base, pictures, windows, lamps, occluders);
   for (var y = 0; y < t.height; y++) {
     final row = rows[y]..sort((a, b) => a.dy.compareTo(b.dy));
     var built = false;
@@ -222,7 +268,20 @@ SceneLayers recordScene(
     for (var x = 0; x < t.width; x++) {
       final h = town.heightAt(x, y);
       if (h == 0) continue;
-      _drawBuilding(canvas, atlas, town, layout, x, y, h, fill, windows, snow);
+      if (!moving.containsKey(t.index(x, y))) {
+        _drawBuilding(
+          canvas,
+          atlas,
+          town,
+          layout,
+          x,
+          y,
+          h,
+          fill,
+          windows,
+          snow,
+        );
+      }
       final lift = town.lift(x, y);
       occluders[y].add(
         Rect.fromLTWH(x * _c, (y - h) * _c - lift, _c, (h + 1) * _c + lift),
@@ -230,6 +289,9 @@ SceneLayers recordScene(
     }
     for (final d in rowItems[y]) {
       drawDetail(canvas, atlas, town, d, look);
+      if (d.kind == Kind.chimney) {
+        (scene.chimneys[y] ??= []).add(chimneyTop(town, d));
+      }
       if (d.kind == Kind.lamp) {
         // the lamp hangs to the right on 'streetlamp-a', left on '-b'.
         final hx = d.sprite == 'streetlamp-a' ? 8.5 : 3.5;
@@ -238,7 +300,7 @@ SceneLayers recordScene(
     }
     pictures[y] = recorder.endRecording();
   }
-  return SceneLayers(base, pictures, windows, lamps, occluders);
+  return scene;
 }
 
 /// building shadows for the sun's direction, length and strength (see
@@ -363,6 +425,49 @@ void _drawProps(
   }
 }
 
+// the six one- and two-cell roofs repeat across the map. Bake their tile
+// courses once and keep the seams and snow specific to each building.
+final _roofs = _roofSheet();
+
+Image _roofSheet() {
+  final recorder = PictureRecorder();
+  final canvas = Canvas(recorder), fill = Paint();
+  for (final (i, roof) in roofColors.indexed) {
+    final left = i * _c;
+    for (final depth in [_c, 2 * _c]) {
+      final top = depth - _c, ridge = (depth * .42).round();
+      for (var p = 0; p < depth; p++) {
+        Color c;
+        if (p == ridge) {
+          c = _shade(roof, 1.22);
+        } else if (p < ridge) {
+          c = _shade(roof, (ridge - p) % 3 == 0 ? .64 : .74);
+        } else {
+          c = _shade(roof, (p - ridge) % 3 == 0 ? .86 : 1);
+        }
+        if (p == 0) c = _shade(roof, .5);
+        if (p == depth - 1) c = const Color(0xff1b1716);
+        fill.color = c;
+        canvas.drawRect(Rect.fromLTWH(left, top + p, _c, 1), fill);
+        // staggered joints between tiles on each course.
+        final d = (p - ridge).abs();
+        if (p == 0 || p == ridge || p == depth - 1 || d % 3 == 0) continue;
+        fill.color = _shade(roof, p < ridge ? .62 : .84);
+        for (var jx = (d ~/ 3).isEven ? 1.0 : 3.0; jx < _c; jx += 4) {
+          canvas.drawRect(Rect.fromLTWH(left + jx, top + p, 1, 1), fill);
+        }
+      }
+    }
+  }
+  final picture = recorder.endRecording();
+  final image = picture.toImageSync(
+    roofColors.length * cellPixels,
+    3 * cellPixels,
+  );
+  picture.dispose();
+  return image;
+}
+
 void _drawBuilding(
   Canvas canvas,
   SpriteAtlas atlas,
@@ -444,30 +549,16 @@ void _drawBuilding(
 
   // roof: a gable whose ridge runs east-west across the house.
   final depth = (segEnd - segStart + 1) * _c, ridge = (depth * .42).round();
-  final roof = roofColors[hash(seed, house, 4) % roofColors.length];
+  final roofIndex = hash(seed, house, 4) % roofColors.length,
+      roof = roofColors[roofIndex];
   final top = base - (h + 1) * _c;
-  for (var r = 0; r < _c; r++) {
-    final p = (y - segStart) * _c.toInt() + r;
-    Color c;
-    if (p == ridge) {
-      c = _shade(roof, 1.22);
-    } else if (p < ridge) {
-      c = _shade(roof, (ridge - p) % 3 == 0 ? .64 : .74);
-    } else {
-      c = _shade(roof, (p - ridge) % 3 == 0 ? .86 : 1);
-    }
-    if (p == 0) c = _shade(roof, .5);
-    if (p == depth - 1) c = const Color(0xff1b1716);
-    fill.color = c;
-    canvas.drawRect(Rect.fromLTWH(left, top + r, _c, 1), fill);
-    // staggered joints between tiles on each course.
-    final d = (p - ridge).abs();
-    if (p == 0 || p == ridge || p == depth - 1 || d % 3 == 0) continue;
-    fill.color = _shade(roof, p < ridge ? .62 : .84);
-    for (var jx = (d ~/ 3).isEven ? 1.0 : 3.0; jx < _c; jx += 4) {
-      canvas.drawRect(Rect.fromLTWH(left + jx, top + r, 1, 1), fill);
-    }
-  }
+  final strip = (segStart == segEnd ? 0 : 1 + y - segStart) * _c;
+  canvas.drawImageRect(
+    _roofs,
+    Rect.fromLTWH(roofIndex * _c, strip, _c, _c),
+    Rect.fromLTWH(left, top, _c, _c),
+    sprite,
+  );
   // snow settles on the roof, more on the back slope, never on the eave.
   if (snow > 0) {
     for (var r = 0; r < _c; r++) {

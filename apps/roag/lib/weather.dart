@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'rng.dart';
 import 'seasons.dart';
+import 'sprites.dart';
 import 'terrain.dart';
 
 /// the sky for a half-day slot, picked by seed and season, blending in from
@@ -57,7 +58,7 @@ class Weather {
   double get dim => 1 - .16 * cloud - .06 * rain - .04 * snow;
 }
 
-/// draws weather in world space over [view]. [t] is game time in seconds.
+/// weather and ambient motion stay in world space as the camera moves.
 class WeatherArt {
   WeatherArt(this.terrain);
   final Terrain terrain;
@@ -73,6 +74,79 @@ class WeatherArt {
       for (var tx = x0; tx <= x1; tx++) {
         yield (tx, ty, tx * size, ty * size);
       }
+    }
+  }
+
+  // small reflections below ice, jetties and boats.
+  void shimmer(Canvas canvas, Rect view, double t, double amount) {
+    if (amount <= 0) return;
+    for (final (tx, ty, _, _) in _tiles(view, 24)) {
+      final h = _h(tx, ty, 200);
+      final phase = (t / (2.4 + h % 9 * .25) + (h >> 8) % 100 / 100) % 1;
+      if (phase > .38) continue;
+      final cx = tx * 2 + (h & 1), cy = ty * 2 + ((h >> 1) & 1);
+      if (!terrain.inside(cx, cy) ||
+          terrain.depth[terrain.index(cx, cy)] < .15) {
+        continue;
+      }
+      final k = math.sin(phase * math.pi / .38);
+      _paint.color = Color.fromRGBO(211, 247, 239, .38 * k * amount);
+      canvas.drawRect(
+        Rect.fromLTWH(
+          cx * 12 + 5 + (phase * 5).floorToDouble(),
+          cy * 12 + 5.0 + (h >> 16) % 3,
+          (1 + 3 * k).roundToDouble(),
+          1,
+        ),
+        _paint,
+      );
+    }
+  }
+
+  void smoke(Canvas canvas, Offset tip, double t, Color color) {
+    final phase = t * .27 + tip.dx * .23 + tip.dy * .11;
+    for (var i = 0; i < 3; i++) {
+      final p = (phase + i / 3) % 1;
+      final size = 1 + (p * 4).floorToDouble();
+      final x = tip.dx + p * (6 + math.sin(t * 2 + p * 5) * 2) - size / 2;
+      _paint.color = color.withValues(alpha: color.a * (1 - p));
+      canvas.drawRect(
+        Rect.fromLTWH(
+          x.roundToDouble(),
+          (tip.dy - p * 19 - size).roundToDouble(),
+          size,
+          size,
+        ),
+        _paint,
+      );
+    }
+  }
+
+  // a pair of Urizen hawks glides west, with a long gap between passes.
+  void hawks(
+    Canvas canvas,
+    SpriteAtlas atlas,
+    Rect view,
+    double t,
+    double amount,
+  ) {
+    if (amount <= 0) return;
+    const period = 53.0;
+    final pass = (t / period).floor(), width = terrain.width * 12.0;
+    final x = width + 20 - (t % period) * (width + 60) / 32;
+    if (x < view.left - 24 || x > view.right + 12) return;
+    final y =
+        terrain.height * 6 +
+        (_h(pass, 0, 201) % 181 - 90) +
+        math.sin(t * .5) * 15;
+    for (var i = 0; i < 2; i++) {
+      final px = x + 18 * i, py = y + 9 * i + math.sin(t * 1.5 + i) * 2;
+      atlas.draw(
+        canvas,
+        'wild-hawk',
+        Rect.fromLTWH(px.roundToDouble(), py.roundToDouble(), 10, 10),
+        tint: Color.fromRGBO(52, 54, 62, .85 * amount),
+      );
     }
   }
 

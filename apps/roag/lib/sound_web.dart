@@ -112,25 +112,52 @@ class _WebSound implements Sound {
     if (node == null || ctx == null) return;
     if ((node.target - gain).abs() < .005) return;
     node.target = gain;
-    node.gain.gain.setTargetAtTime(gain, ctx.currentTime, 1.5);
+    node.gain.gain.setTargetAtTime(
+      gain,
+      ctx.currentTime,
+      node.gain.gain.value == 0 ? 2 : 1.5,
+    );
   }
 
   @override
   void play(String name, {double gain = 1, double rate = 1}) {
     final ctx = _ctx, buffer = _buffers[name];
-    if (ctx == null || buffer == null || _muted) return;
-    final g = ctx.createGain()..connect(_sounds!);
-    g.gain.value = gain;
-    final source = ctx.createBufferSource()
-      ..buffer = buffer
-      ..connect(g);
+    if (ctx == null || _muted) return;
+    final now = ctx.currentTime;
+    if (name == 'build') {
+      // a short wooden resonance also gives feedback while the clip loads.
+      final body = _gain(_sounds!);
+      body.gain
+        ..setValueAtTime(0, now)
+        ..linearRampToValueAtTime(.14 * gain, now + .006)
+        ..exponentialRampToValueAtTime(.0001, now + .18);
+      final knock = _osc('sine', 260 * rate, body);
+      knock.frequency.exponentialRampToValueAtTime(170 * rate, now + .08);
+      knock
+        ..start(now)
+        ..stop(now + .19);
+    }
+    if (buffer == null) return;
+    final g = _gain(_sounds!);
+    g.gain.value = name == 'shore' ? gain * (now / 4).clamp(0, 1) : gain;
+    final source = ctx.createBufferSource()..buffer = buffer;
+    if (name == 'build') {
+      final wood = ctx.createBiquadFilter()
+        ..type = 'lowpass'
+        ..connect(g);
+      wood.frequency.value = 1300 + _random.nextDouble() * 1000;
+      wood.Q.value = .5;
+      source.connect(wood);
+    } else {
+      source.connect(g);
+    }
     source.playbackRate.value = rate;
     source.start();
   }
 
   // music bus: notes -> low-pass -> (dry + small room) -> soft compressor.
-  // Vinyl crackle runs beside it, unfiltered.
-  web.GainNode? _musicIn, _crackle, _wobble;
+  web.GainNode? _musicIn, _musicOut, _wobble;
+  bool _playing = false;
   web.BiquadFilterNode? _filter;
   web.AudioBuffer? _noise;
 
@@ -145,7 +172,8 @@ class _WebSound implements Sound {
   void _music(web.AudioContext ctx, web.GainNode master) {
     final rate = ctx.sampleRate.toInt(), r = math.Random(7);
     final out = ctx.createGain()..connect(master);
-    out.gain.value = .5;
+    out.gain.value = 0;
+    _musicOut = out;
     final squash = ctx.createDynamicsCompressor()..connect(out);
     squash.threshold.value = -20;
     squash.ratio.value = 3;
@@ -179,31 +207,6 @@ class _WebSound implements Sound {
         for (var i = 0; i < rate; i++) r.nextDouble() * 2 - 1,
       ]),
     ]);
-    // crackle: faint hiss with sparse clicks and the odd pop.
-    final crackle = Float32List(rate * 4);
-    for (var i = 0; i < crackle.length; i++) {
-      crackle[i] = (r.nextDouble() * 2 - 1) * .015;
-    }
-    for (var k = 0; k < 60; k++) {
-      final at = r.nextInt(crackle.length - 40), big = r.nextDouble() < .1;
-      final amp = (big ? .7 : .25) * (.5 + r.nextDouble());
-      final sign = r.nextBool() ? 1 : -1;
-      for (var j = 0; j < (big ? 30 : 6); j++) {
-        crackle[at + j] += sign * amp * math.exp(-j / (big ? 6 : 1.5));
-      }
-    }
-    final crackleGain = ctx.createGain()..connect(master);
-    crackleGain.gain.value = 0;
-    final high = ctx.createBiquadFilter()
-      ..type = 'highpass'
-      ..connect(crackleGain);
-    high.frequency.value = 700;
-    ctx.createBufferSource()
-      ..buffer = _buffer(ctx, [crackle])
-      ..loop = true
-      ..connect(high)
-      ..start();
-    _crackle = crackleGain;
     // tape wobble: a slow shared pitch drift on the keys and pads.
     final wobble = ctx.createGain();
     wobble.gain.value = 6; // cents
@@ -221,12 +224,15 @@ class _WebSound implements Sound {
   }
 
   @override
-  void tone(double brightness, double crackle) {
-    final ctx = _ctx, filter = _filter, cr = _crackle;
-    if (ctx == null || filter == null || cr == null) return;
+  void tone(double brightness, bool playing) {
+    final ctx = _ctx, filter = _filter, out = _musicOut;
+    if (ctx == null || filter == null || out == null) return;
     final now = ctx.currentTime;
     filter.frequency.setTargetAtTime(900 + 3400 * brightness, now, 2);
-    cr.gain.setTargetAtTime(crackle * .25, now, 1.5);
+    if (_playing != playing) {
+      _playing = playing;
+      out.gain.setTargetAtTime(playing ? .5 : 0, now, 1.1);
+    }
   }
 
   static double _hz(int midi) => 440 * math.pow(2, (midi - 69) / 12).toDouble();

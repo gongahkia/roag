@@ -110,8 +110,8 @@ Update it as work lands.
 
 ## Audio
 
-- Generated lo-fi in the browser (Web Audio): chord progressions, soft drums,
-  vinyl crackle.
+- Generated lo-fi in the browser (Web Audio) with chord progressions, soft
+  drums and a gradual fade into each piece.
 - Ambient sounds: waves near the coast, birds by day, crickets at night, and a
   soft sound when a block is placed.
 - Separate volume controls for music and sound, plus mute.
@@ -140,7 +140,7 @@ Update it as work lands.
 | 6b | Generated lo-fi music | **Done** (owner approved the music) |
 | 7a | Loading screen, local saves, corner menu and controls help | **Done** |
 | 7b | Crisp 2× PNGs, touch controls and Space-drag panning | **Done** |
-| 7c | Performance, visual polish and sound refinements | Next |
+| 7c | Performance, visual polish and sound refinements | **Done** |
 | 8 | More emergent architecture | Discuss before building |
 
 ## Milestone 0 · Setup (done)
@@ -471,7 +471,7 @@ and day (5b).
   - bass: sine plus a little triangle; pad: two detuned saws, low-passed;
   - drums: pitch-dropping sine kick, noise snare and hats;
   - shared tape wobble (6 cents), a small generated room, a soft compressor;
-  - vinyl crackle (hiss, clicks, the odd pop) while music plays.
+  - the original vinyl crackle was removed in 7c after the playtest.
 - Checked in headless Chromium: plays without errors, output peak about 0.3.
   The owner approved the generated music on 19 December 2026.
 
@@ -498,16 +498,6 @@ varied architecture from placement, surroundings and height.
   controls, separate music and sound sliders, mute and controls help. Escape
   or click outside to close. The hint fades after the first successful build.
 
-### Agreed follow-up
-
-- **7c.** Profile large towns and terrain loading. Add code-drawn water shimmer
-  and chimney smoke, small placement and removal animations, and birds if
-  Urizen has a suitable sprite. Fade in ambience and music, remove vinyl hiss
-  and crackle, soften and vary building sounds. [Unverified] whether the
-  generated noise accounts for all the buzz the owner heard.
-- **8.** Discuss emergent building variety after checking the sprite sheet.
-  Keep the player's actions limited to adding and removing blocks.
-
 ## Milestone 7b · Screenshots, touch and camera controls
 
 - **Screenshots.** Press P while playing or choose Save PNG in the menu.
@@ -523,3 +513,49 @@ varied architecture from placement, surroundings and height.
   toggles pause. Middle drag, keyboard panning and trackpad gestures remain.
   A stroke beginning on a wall follows the row of the picked building, just
   as a stroke beginning on its roof does.
+
+## Milestone 7c · Performance, visual polish and sound
+
+- **Terrain.** Reuse interpolated noise rows between lattice boundaries.
+  Sample depth, light and ground colour from the same four cells. Resolve
+  texture shifts once per cell. The RGBA output matched 7b byte for byte on
+  seeds 1, 36 and 42.
+- **Drawing.** Skip offscreen rows and movers, allowing for tall buildings
+  and smoke. Draw the six code-made roof colours at both depths once into
+  a small sheet. Snow and seams still depend on the building.
+- **Motion.** Edited buildings squash and stretch around the base for 240 ms.
+  Removing the last block shrinks the cottage away. The town changes at once
+  and saves contain no animation state.
+- **Atmosphere.** Code draws short water glints below ice and boats, and
+  chimney smoke at night and in winter. Smoke follows the chimney cap and
+  renders behind nearer houses. It turns cool grey against daytime snow
+  and pale after dark. A pair of Urizen hawks (row 14, column 6) glides
+  west in daylight, fading out in rain and snow.
+- **Audio.** Keep the seeded composer and four-second lead-in. Ease in the
+  ambient loops and fade each piece in from silence. Remove the vinyl hiss,
+  clicks and pops. Building uses a quieter, low-pass filtered CC0 sample
+  with varied pitch, gain and cutoff, plus a short descending sine that
+  also works before the sample loads. [Unverified] how the mix feels and
+  whether the buzz the owner heard is entirely gone.
+
+### Chrome profile · 19 December 2026
+
+Profiled before the last smoke colour adjustment. Headless Chrome ran the
+release builds at 1100 × 700 on seed 1 with clear weather, starting on day
+3.3, default zoom. The fixture had three storeys on each buildable cell in
+columns 42–85 excluding multiples of five, on even rows 32–62. That gave
+503 homes, 1,509 blocks and 200 residents. Timings cover the terrain paint
+alone. Frame rates sample animation callbacks for five seconds after warmup.
+
+- With software rendering, three runs per build gave median terrain times
+  of 3,016 ms for 7b and 373 ms for 7c. The 7c range was 302–382 ms, above
+  the 300 ms goal. Frame rates varied from 5–13 fps and 11–12 fps respectively.
+- With the default Apple M3 Metal renderer, one run per build measured
+  45.7 fps for 7b and 59.2 fps for 7c. The 7c terrain paint took 366 ms.
+  These short samples describe this workload only.
+
+### Next discussion
+
+Milestone 8 covers architectural variety. Inspect the sprite sheet and agree
+on the new emergent buildings first. Keep adding and removing blocks as the
+only building actions.

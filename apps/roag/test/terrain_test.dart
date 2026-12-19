@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:roag/noise.dart';
 import 'package:roag/rng.dart';
 import 'package:roag/sprites.dart';
 import 'package:roag/terrain.dart';
@@ -13,6 +14,27 @@ void main() {
     expect(imul(123456789, 987654321), (123456789 * 987654321) & 0xffffffff);
     expect(hash(1, 2, 3, 4), hash(1, 2, 3, 4));
     expect(hash(1, 2, 3, 4), isNot(hash(1, 2, 3, 5)));
+  });
+
+  test('cached noise rows match direct sampling across lattice boundaries', () {
+    final noise = ValueNoise(42);
+    final rows = [
+      for (var i = 0; i < 3; i++) NoiseRows(noise, 96, 40, octave: i),
+    ];
+    final sparkle = NoiseRows(noise, 96, 7, yPeriod: 3);
+    for (final y in [0, 1, 2, 3, 4, 11, 39, 40, 41, 80, 7]) {
+      final a = rows[0].row(y),
+          b = rows[1].row(y),
+          c = rows[2].row(y),
+          d = sparkle.row(y);
+      for (var x = 0; x < 96; x++) {
+        expect(
+          (a[x] + .5 * b[x] + .25 * c[x]) / 1.75,
+          noise.fbm(x / 40, y / 40, octaves: 3),
+        );
+        expect(d[x], noise.at(x / 7, y / 3));
+      }
+    }
   });
 
   test('the same seed always grows the same landscape', () {

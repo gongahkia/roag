@@ -115,6 +115,11 @@ void _pathPass(
   canvas.restore();
 }
 
+Offset chimneyTop(Town? town, Detail d) => Offset(
+  d.x * _c + 4.5 + hash(d.x, d.y, 33) % 5,
+  (d.y - d.variant) * _c - (town?.lift(d.x, d.y) ?? 0) - 3,
+);
+
 /// one detail on its own. [town] is needed for roof details only; [look]
 /// gives plants their seasonal colours.
 void drawDetail(
@@ -206,7 +211,7 @@ void drawDetail(
         );
         return;
       }
-      final cx = left + 3 + hash(d.x, d.y, 33) % 5;
+      final cx = chimneyTop(town, d).dx - 1.5;
       _fill.color = const Color(0xff7a3e30);
       canvas.drawRect(Rect.fromLTWH(cx, roofTop - 2, 3, 6), _fill);
       _fill.color = const Color(0xff9a5a48);

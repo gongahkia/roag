@@ -27,6 +27,6 @@ abstract class Sound {
   /// synthesises a music note at audio time [at], lasting [seconds].
   void note(Note n, double at, double seconds);
 
-  /// the music bus: tone 0 (muffled) to 1 (open), and vinyl crackle level.
-  void tone(double brightness, double crackle);
+  /// the music bus: tone 0 (muffled) to 1 (open), and piece fade.
+  void tone(double brightness, bool playing);
 }
