@@ -204,6 +204,106 @@ void _regionalRoof(
   canvas.restore();
 }
 
+(Color, String) _regionalTrim(Landscape land) => switch (land) {
+  Landscape.temperate => (const Color(0xffffd589), 'works-buckler'),
+  Landscape.tundra => (const Color(0xffcce9ff), 'works-mountain'),
+  Landscape.desert => (const Color(0xffffdc93), 'world-star'),
+  Landscape.mushroomForest => (const Color(0xffffbe72), 'mushroom'),
+  Landscape.crystalHighlands => (const Color(0xff8cf4ff), 'world-gem'),
+};
+
+// keep the silhouette of the local roof above a narrow band at the eaves.
+void _districtEaves(
+  Canvas canvas,
+  SpriteAtlas atlas,
+  Paint fill,
+  Rect tile,
+  District district,
+  Landscape land,
+  Color roof,
+  double snow,
+) {
+  final x = tile.left, y = tile.bottom;
+  final trim = _regionalTrim(land).$1, dark = _shade(roof, .45);
+  void box(double dx, double dy, double w, double h, Color c) {
+    canvas.drawRect(Rect.fromLTWH(x + dx, y + dy, w, h), fill..color = c);
+  }
+
+  switch (district) {
+    case District.harbour:
+      box(0, -2, 12, 2, const Color(0xff254451));
+      box(0, -2, 12, 1, const Color(0xff80d4ce));
+      for (final dx in [1.0, 9.0]) {
+        box(dx, -3, 2, 4, dark);
+        box(dx, -3, 1, 3, trim);
+      }
+    case District.market:
+      box(0, -4, 12, 5, dark);
+      final cloth = land == Landscape.desert ? const Color(0xffb65636) : roof;
+      for (var dx = 0.0; dx < 12; dx += 4) {
+        box(dx, -3, 2, 4, trim);
+        box(dx + 2, -3, 2, 3, cloth);
+      }
+    case District.craft:
+      box(0, -3, 12, 3, const Color(0xff432b26));
+      box(0, -3, 12, 1, const Color(0xffd58653));
+      for (var dx = 1.0; dx < 12; dx += 3) {
+        box(dx, -2, 1, 1, trim);
+      }
+    case District.garden:
+      box(0, -2, 12, 2, const Color(0xff3c6241));
+      box(0, -1, 12, 1, dark);
+      if (snow < .5) {
+        final (plant, leaves) = switch (land) {
+          Landscape.temperate => (
+            'habitat-leafy-shoot',
+            const Color(0xff76a953),
+          ),
+          Landscape.tundra => ('polar-pines', const Color(0xff63a89a)),
+          Landscape.desert => ('wild-cactus', const Color(0xff548357)),
+          Landscape.mushroomForest => (
+            'wild-mushrooms',
+            const Color(0xfff79c87),
+          ),
+          Landscape.crystalHighlands => (
+            'wild-crystal',
+            const Color(0xff69ddd8),
+          ),
+        };
+        atlas.draw(
+          canvas,
+          plant,
+          Rect.fromLTWH(x + 2, y - 6, 8, 7),
+          paint: Paint()
+            ..colorFilter = ColorFilter.mode(leaves, BlendMode.srcIn),
+        );
+        box(3, -3, 2, 2, trim);
+        box(8, -5, 1, 2, trim);
+      }
+    case District.civic:
+      box(0, -3, 12, 3, dark);
+      box(0, -3, 12, 1, trim);
+      for (var dx = 1.0; dx < 12; dx += 3) {
+        box(dx, -2, 2, 1, trim);
+      }
+      box(0, 0, 12, 1, trim);
+    case District.castle:
+      box(0, -2, 12, 2, dark);
+      for (var dx = 0.0; dx < 12; dx += 4) {
+        box(dx, -4, 3, 3, dark);
+        box(dx, -4, 3, 1, trim);
+      }
+      box(4, -2, 4, 4, dark);
+      box(5, -2, 2, 3, const Color(0xffcb473b));
+      box(5, 1, 2, 1, trim);
+    case District.residential:
+      for (final dx in [1.0, 9.0]) {
+        box(dx, -2, 2, 3, dark);
+        box(dx, -2, 1, 2, trim);
+      }
+  }
+}
+
 // fittings follow the roof cell while it bounces, and stay out of lit panes.
 void _complexTrim(
   Canvas canvas,
@@ -223,13 +323,7 @@ void _complexTrim(
   final front = y == plan.bottom;
   final centre = (plan.left + plan.right - 2 * x) * 6.0;
   final middle = centre.abs() <= 6;
-  final (trim, emblem) = switch (land) {
-    Landscape.temperate => (const Color(0xffffd589), 'works-buckler'),
-    Landscape.tundra => (const Color(0xffcce9ff), 'works-mountain'),
-    Landscape.desert => (const Color(0xffffdc93), 'world-star'),
-    Landscape.mushroomForest => (const Color(0xffffbe72), 'mushroom'),
-    Landscape.crystalHighlands => (const Color(0xff8cf4ff), 'world-gem'),
-  };
+  final (trim, emblem) = _regionalTrim(land);
   final dark = _shade(roof, .47);
   void box(double dx, double dy, double w, double h, Color c) {
     canvas.drawRect(Rect.fromLTWH(left + dx, top + dy, w, h), fill..color = c);

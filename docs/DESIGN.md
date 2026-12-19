@@ -168,7 +168,7 @@ Update it as work lands.
 | 11b | Regional streets, gardens and building connections | **Done** |
 | 11c | Regional atmosphere | **Done** |
 | 12a | Multi-row buildings and connected wings | **Done** |
-| 12b | Neighbourhoods shaped by nearby buildings and terrain | Planned |
+| 12b | Neighbourhoods shaped by nearby buildings and terrain | **Done** |
 | 12c | Local activities and occasional celebrations | Planned |
 | 12d | Undo and redo by stroke | Planned |
 
@@ -1040,3 +1040,37 @@ Urizen supplies the walls, windows, plants, arches, lanterns, shields,
 banners, busts, wheels, towers and regional emblems. Code draws roof
 profiles and joins, dormers, rails, columns, landings, trim, flag motion,
 shadows, snow and light.
+
+## Milestone 12b · Neighbourhoods
+
+Build a blacksmith (1–3–1) and put a few homes three rows in front.
+Lower its middle stack once to make a bakery. The nearby homes trade
+copper trim for striped awnings. Raise it again to bring the workshop back.
+
+Each roof or multi-row wing looks up to four steps north, south, east or
+west in total from its bounding rectangle. It needs at least three built
+cells including its own and at least one other roof or wing. Nearby
+landmarks carry the most weight, followed by docks, public spaces, shops
+and courtyards. Influence drops by one per step. Ties between sites go
+to the northernmost, then the westernmost. Water, beaches, forest and
+wetland within two cells on each axis also influence the result.
+
+| Neighbourhood | Examples | Ordinary homes and doorsteps |
+|---|---|---|
+| Harbour | Docks, canals, promenades and shores | Blue rails, barrels and crates |
+| Market | Bakeries, inns, stalls and low dense streets | Striped awnings, bread and baskets |
+| Craft | Blacksmiths, workshops, watermills and guild halls | Studded copper bands, logs and anvils |
+| Garden | Parks, cloisters, roof gardens and woodland | Local plants on the eaves, shrubs and flowers |
+| Civic | Halls, schools, libraries, squares and tall dense streets | Stepped cornices, busts and lanterns |
+| Castle | Fortified walls and watchtowers | Battlements, red pennants and shields |
+| Residential | Quiet groups without a stronger influence | Timber brackets, pots and shoots |
+
+Eight nearby built cells count as dense. Three or more of them at least
+three storeys high favour a civic centre. Roof colours follow the local
+landscape palette. Landmarks and multi-row wings keep their own fittings.
+Doorstep decorations leave public spaces and existing street furniture
+alone. Edits and reloads recalculate neighbourhoods from the layout.
+The controls, routes and save format stay the same.
+
+Urizen supplies the plants and doorstep objects. Code draws the coloured
+eaves, rails, awning stripes, brackets, pennants, plinths and shadows.

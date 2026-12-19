@@ -144,6 +144,7 @@ class TownLayout {
   final Town town;
   final houses = <int, House>{};
   final complexes = <int, Complex>{};
+  final districts = <int, District>{};
   final landmarks = <int, Landmark>{};
   final wheelSide = <int, int>{}; // -1 west, 0 south, 1 east
   final anchor = <int, int>{};
@@ -742,17 +743,28 @@ LandmarkMotion? _drawBuilding(
     Landscape.mushroomForest => 'wall-r04-c015',
     _ => m.doors[hash(seed, id, 2) % m.doors.length],
   };
+  final district = layout.districts[i];
+  // keep the regional palette and bias neighbouring roofs towards two hues.
+  final hue = switch (district) {
+    District.harbour => house.colour.isEven ? 3 : 1,
+    District.market => house.colour.isEven ? 0 : 5,
+    District.craft => house.colour.isEven ? 1 : 0,
+    District.garden => house.colour.isEven ? 2 : 5,
+    District.civic => house.colour.isEven ? 4 : 3,
+    District.castle => house.colour.isEven ? 1 : 4,
+    _ => house.colour,
+  };
   final colour = switch (special) {
     Landmark.farmhouse => 5,
     Landmark.watermill => 0,
     Landmark.market => 0,
     Landmark.warehouse => 1,
     _ => switch (landscape) {
-      Landscape.mushroomForest => const [10, 11, 11, 4, 10, 5][house.colour],
-      Landscape.crystalHighlands => const [12, 13, 7, 13, 12, 7][house.colour],
-      Landscape.tundra => const [6, 7, 1, 7, 6, 3][house.colour],
-      Landscape.desert => const [8, 9, 0, 9, 5, 8][house.colour],
-      Landscape.temperate => house.colour,
+      Landscape.mushroomForest => const [10, 11, 11, 4, 10, 5][hue],
+      Landscape.crystalHighlands => const [12, 13, 7, 13, 12, 7][hue],
+      Landscape.tundra => const [6, 7, 1, 7, 6, 3][hue],
+      Landscape.desert => const [8, 9, 0, 9, 5, 8][hue],
+      Landscape.temperate => hue,
     },
   };
   final roof = roofColors[colour];
@@ -907,7 +919,14 @@ LandmarkMotion? _drawBuilding(
       ordinary ? profile : null,
     );
   }
-  if (plan != null) trim(plan);
+  if (plan != null) {
+    trim(plan);
+  } else if (district != null &&
+      special == null &&
+      profile != Roof.garden &&
+      (!house.deep || house.row == 1)) {
+    _districtEaves(canvas, atlas, fill, dst, district, landscape, roof, snow);
+  }
   if (special != null) {
     drawLandmark(canvas, atlas, special, dst, h, roof, snow, west: west);
     if (special == Landmark.schoolhouse && west) return motion();

@@ -7,6 +7,7 @@ import 'scene.dart' show TownLayout;
 import 'terrain.dart';
 import 'town.dart';
 
+part 'districts.dart';
 part 'public_spaces.dart';
 
 enum Kind {
@@ -38,6 +39,7 @@ enum Kind {
   orchard,
   field,
   walkway,
+  doorstep,
 }
 
 bool groundLayer(Kind k) =>
@@ -386,6 +388,7 @@ class Details {
     }
     addFrontageBuildings(town, layout.landmarks);
     _frontages(open);
+    _districts();
 
     // reserve landmark roofs for their own fittings.
     for (final e in town.storeys.entries) {
@@ -457,16 +460,44 @@ class Details {
           );
       }
     }
+    final furnished = {
+      for (final d in items)
+        if (!groundLayer(d.kind)) t.index(d.x, d.y),
+    };
     for (final s in steps) {
       if (spaces.containsKey(s)) continue;
       final x = s % w, y = s ~/ w, h = hash(seed, s, 27);
+      final side = h.isEven ? -4.0 : 4.0;
+      final district = layout.districts[s - w];
+      if (district != null) {
+        if (furnished.contains(s) || h % 3 == 0) continue;
+        final pair = switch (district) {
+          District.harbour => ('ferry-barrel', 'ferry-crate'),
+          District.market => ('market-basket', 'workshop-bread'),
+          District.craft => ('works-logs', 'workshop-anvil'),
+          District.garden => ('habitat-rounded-shrub', 'season-flowers'),
+          District.civic => ('works-bust', 'reading-lantern'),
+          District.castle => ('works-buckler', 'workshop-shield'),
+          District.residential => ('flower-pot', 'habitat-leafy-shoot'),
+        };
+        items.add(
+          Detail(
+            Kind.doorstep,
+            x,
+            y,
+            variant: district.index,
+            sprite: (h >> 2).isEven ? pair.$1 : pair.$2,
+            dx: side,
+          ),
+        );
+        continue;
+      }
       var wet = false;
       for (var dy = -3; dy <= 3 && !wet; dy++) {
         for (var dx = -3; dx <= 3 && !wet; dx++) {
           wet = t.inside(x + dx, y + dy) && _water(t.at(x + dx, y + dy));
         }
       }
-      final side = h.isEven ? -4.0 : 4.0;
       if (wet && h % 3 != 0) {
         items.add(
           Detail(

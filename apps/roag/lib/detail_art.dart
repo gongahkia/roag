@@ -359,6 +359,29 @@ void drawDetail(
         Rect.fromCenter(center: lampHead(d), width: 3, height: 3),
         _fill..color = bulb,
       );
+    case Kind.doorstep:
+      final district = District.values[d.variant];
+      final sprite = d.sprite!;
+      final dst = Rect.fromLTWH(left + d.dx + 2, top - 1, 8, 8);
+      if (district == District.garden || district == District.residential) {
+        final plant = look.garden(sprite, d.key);
+        if (plant == null) return;
+        atlas.draw(canvas, plant.$1, dst, paint: plant.$2);
+      } else {
+        final stone = district == District.civic || district == District.castle;
+        final colour = stone ? street.trim : const Color(0xffe6ab61);
+        canvas.drawRect(
+          Rect.fromLTWH(dst.left, dst.bottom - 1, 8, 2),
+          _fill..color = stone ? street.joint : _woodDark,
+        );
+        atlas.draw(
+          canvas,
+          sprite,
+          dst.shift(const Offset(0, 1)),
+          paint: _tint(_post),
+        );
+        atlas.draw(canvas, sprite, dst, paint: _tint(colour));
+      }
     case Kind.bench:
       final bx = left + (d.variant == 0 ? 1 : 6), by = top + 4;
       _fill.color = _post;
