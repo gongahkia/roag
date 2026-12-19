@@ -156,6 +156,20 @@ Update it as work lands.
 | 9b | Waterfront life and navigable boat routes | **Done** |
 | 9c | Street life, visual occupations and wildlife | Planned |
 | 9d | Occasional atmospheric moments | Planned |
+| After 9 | Named towns and more varied landscapes | To discuss |
+
+### After Milestone 9 · Town creation and terrain
+
+- **Town names.** On first play and whenever the player creates a new town,
+  ask for its name before generating the map. Derive a stable seed from the
+  name so another player can type the same name and discover the same land.
+  Resuming a town skips naming. Keep existing numeric seeds and saves working.
+- **Landscapes.** Explore tundra and more fantastical settings alongside the
+  current temperate worlds. Review the Urizen sheet for ground textures,
+  plants and other features before choosing which settings to build.
+- **For discussion.** Saves are keyed by seed. Decide how to handle a name
+  that leads to an existing save, and whether the name determines the
+  landscape or the player chooses it.
 
 ## Milestone 0 · Setup (done)
 
