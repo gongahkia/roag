@@ -1,7 +1,7 @@
 # ROAG handoff (updated 20 December 2026)
 
 This is the briefing for a Claude Code session that is seeing ROAG for the
-first time. It covers milestones 0–17d. `docs/DESIGN.md` is the source of
+first time. It covers milestones 0–18a. `docs/DESIGN.md` is the source of
 truth for rules and art; this file explains how to work and what comes next.
 
 ## What ROAG is
@@ -158,10 +158,16 @@ systems: no needs, jobs, inventories, money or goals.
   `pages.yml` publishes only when run by hand
   (`gh workflow run pages.yml --ref main`), and only after `game.yml` has
   passed for that commit. Push and deploy only with the owner's go-ahead.
-- **State on 20 December 2026.** Milestones 0–17d are done, plus a
-  playtest fix and a performance pass (below). All 159 tests pass. `main`
-  and `origin/main` are at `ef406bee` (the handoff after 17), which is
-  deployed via `game.yml` run 50591947810 and `pages.yml` run 50592133891.
+- **State on 20 December 2026.** Milestones 0–18a are done, plus a
+  playtest fix and a performance pass (below). All 163 tests pass. `main`
+  and `origin/main` are at `3726a86a` (18a), which is deployed via
+  `game.yml` run 50593462976 and `pages.yml` run 50593697378.
+- **Milestone 18a** (separate hamlets): roads no longer join every door
+  however far apart. A doorstep's road is kept only if its weight is at most
+  12 + 2√(doors on the larger side); boardwalks weigh as plain distance.
+  Far groups keep their own lanes, and residents keep 9 in 10 outings in
+  their own hamlet. Two departures from the agreed proposal are recorded in
+  `docs/DESIGN.md` §18a (larger side, boardwalks as distance).
 - **Milestone 17** (living edges and varied buildings) was built straight
   from the owner's go-ahead, in four commits: 17a varied walls, windows and
   doors by block shape; 17b farmland and paddocks at the temperate town's
@@ -225,7 +231,7 @@ systems: no needs, jobs, inventories, money or goals.
 
 | File | What it holds |
 |---|---|
-| `details.dart` | Paths (incremental Dijkstra), gardens, lamps, jetties and so on |
+| `details.dart` | Paths (incremental Dijkstra, then `_hamlets` drops roads too long for what they join), gardens, lamps, jetties and so on |
 | `architecture.dart`, `complexes.dart` | House tiles, shared roofs, and multi-row wings (12a) |
 | `landmarks.dart` | Row patterns to landmarks, and aqueducts |
 | `districts.dart` | Neighbourhoods (12b) |
@@ -274,7 +280,7 @@ licence included).
 Milestones 13 (more musical variety), 14a (building on deep water), 15
 (water life and weather on water) and 16a (menu motion, the die/send name
 button, a random opening village) and 17 (varied buildings, farms, nook
-gardens, carts) are finished and deployed, with the
+gardens, carts) and 18a (separate hamlets) are finished and deployed, with the
 playtest fix and performance pass above. The owner approved 13a and 13b by
 ear and played 15 once (reporting the zoom lag and reflections under
 boardwalks, both addressed); nothing since has been played on real devices.
@@ -297,6 +303,9 @@ boardwalks, both addressed); nothing since has been played on real devices.
   exploration is covered by milestone 10.
 
 **Unverified so far:**
+
+- 18a on non-temperate maps (e.g. the owner's desert town) and how often
+  hamlets appear in ordinary play
 
 - Milestone 17 in motion and over a long session: farms only appear in
   temperate towns 2–4 days after their homes, nooks over 1–9 days, carts
