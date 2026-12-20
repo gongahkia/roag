@@ -240,12 +240,14 @@ class SceneLayers {
   final List<Window> windows;
   final List<(Offset, int)> lamps; // lamp head, row
   final List<List<Rect>> occluders; // per row: what hides lights behind it
+  bool cached = false; // rows and mirror belong to a [SceneCache]
   Image? mirror; // daytime reflections, flipped at the waterline
   Offset mirrorAt = Offset.zero; // where the image's top left sits
   final mirrored = <Rect>[]; // the water each reflection covers
 
   void dispose() {
     base.dispose();
+    if (cached) return;
     mirror?.dispose();
     for (final r in rows) {
       r?.dispose();
@@ -272,8 +274,17 @@ SceneLayers recordScene(
   Map<int, double> alpha = const {},
   PlantLook? look,
   double snow = 0,
+  SceneCache? cache,
 }) {
   final t = town.terrain, layout = details.layout;
+  final watch = Stopwatch()..start();
+  void lap(String name) {
+    sceneLaps[name] = (sceneLaps[name] ?? 0) + watch.elapsedMicroseconds;
+    watch
+      ..reset()
+      ..start();
+  }
+
   var recorder = PictureRecorder();
   var canvas = Canvas(recorder);
   final fill = Paint();
@@ -287,6 +298,7 @@ SceneLayers recordScene(
     alpha,
     detailLook,
   );
+  lap('ground');
   final rowItems = List.generate(t.height, (_) => <Detail>[]);
   for (final d in shown) {
     if (!groundLayer(d.kind)) rowItems[d.y].add(d);
@@ -335,18 +347,52 @@ SceneLayers recordScene(
       );
     }
   }
+  lap('props');
   final base = recorder.endRecording();
+  lap('base');
   final pictures = List<Picture?>.filled(t.height, null);
   final windows = <Window>[], lamps = <(Offset, int)>[];
   final occluders = List.generate(t.height, (_) => <Rect>[]);
   final scene = SceneLayers(base, pictures, windows, lamps, occluders);
+  // rows only change with the town, the snow, the season's look and their
+  // own details; a growth tick re-records just the rows it touched.
+  final context = Object.hash(
+    identityHashCode(details),
+    identityHashCode(atlas),
+    snow,
+    detailLook.season.lookKey,
+  );
+  if (cache != null) {
+    scene.cached = true;
+    if (cache._context != context) cache._clear();
+    cache._context = context;
+  }
   for (var y = 0; y < t.height; y++) {
     final row = rows[y]..sort((a, b) => a.dy.compareTo(b.dy));
     var built = false;
     for (var x = 0; x < t.width && !built; x++) {
       built = town.heightAt(x, y) > 0;
     }
-    if (row.isEmpty && !built && rowItems[y].isEmpty) continue;
+    if (row.isEmpty && !built && rowItems[y].isEmpty) {
+      cache?._drop(y);
+      continue;
+    }
+    final sig = Object.hash(
+      Object.hashAll([
+        for (final d in rowItems[y])
+          Object.hash(d.key, d.sprite, d.mask, d.dx, d.dy),
+      ]),
+      Object.hashAll([
+        for (var x = 0; x < t.width; x++)
+          if (moving.containsKey(t.index(x, y))) x,
+      ]),
+    );
+    final old = cache?._rows[y];
+    if (old != null && old.sig == sig) {
+      old.restore(scene, y);
+      continue;
+    }
+    final w0 = windows.length, l0 = lamps.length, b0 = scene.beacons.length;
     recorder = PictureRecorder();
     canvas = Canvas(recorder);
     if (row.isNotEmpty) {
@@ -422,16 +468,138 @@ SceneLayers recordScene(
       if (d.kind == Kind.lamp) lamps.add((lampHead(d), y));
     }
     pictures[y] = recorder.endRecording();
+    if (cache != null) {
+      cache._drop(y);
+      cache._rows[y] = _Row(
+        sig,
+        pictures[y]!,
+        windows.sublist(w0),
+        lamps.sublist(l0),
+        [...occluders[y]],
+        scene.motion[y],
+        scene.glows[y],
+        scene.chimneys[y],
+        scene.wildLights[y],
+        scene.beacons.sublist(b0),
+      );
+    }
   }
-  _recordMirror(scene, town, atlas, details, moving, snow);
+  lap('rows');
+  final mirrorKey = Object.hash(
+    context,
+    Object.hashAll(moving.keys.toList()..sort()),
+  );
+  if (cache != null && cache._mirrorKey == mirrorKey) {
+    scene.mirror = cache._mirror;
+    scene.mirrorAt = cache._mirrorAt;
+    scene.mirrored.addAll(cache._mirrored);
+  } else {
+    _recordMirror(scene, town, atlas, details, moving, snow);
+    if (cache != null) {
+      cache._mirror?.dispose();
+      cache
+        .._mirror = scene.mirror
+        .._mirrorAt = scene.mirrorAt
+        .._mirrored = [...scene.mirrored]
+        .._mirrorKey = mirrorKey;
+    }
+  }
+  lap('mirror');
   return scene;
 }
 
 // the lowest two storeys of each building that stands over open water,
 // flipped at the waterline and clipped to the open water below: never under
-// a boardwalk, bridge or jetty. Frozen lakes and shallows show none. Baked
+// a boardwalk or bridge. Frozen lakes and shallows show none. Baked
 // once into an image, so each frame draws it in one cheap call.
 void _recordMirror(
+  SceneLayers scene,
+  Town town,
+  SpriteAtlas atlas,
+  Details details,
+  Map<int, BlockMotion> moving,
+  double snow,
+) {
+  mirrorWatch.start();
+  try {
+    _bakeMirror(scene, town, atlas, details, moving, snow);
+  } finally {
+    mirrorWatch.stop();
+  }
+}
+
+/// keeps row pictures and the reflection image between recordings, so only
+/// what changed is drawn again. Owns them: call [dispose] when done.
+class SceneCache {
+  int? _context, _mirrorKey;
+  final _rows = <int, _Row>{};
+  Image? _mirror;
+  Offset _mirrorAt = Offset.zero;
+  var _mirrored = <Rect>[];
+
+  void _drop(int y) => _rows.remove(y)?.picture.dispose();
+
+  void _clear() {
+    for (final r in _rows.values) {
+      r.picture.dispose();
+    }
+    _rows.clear();
+    _mirror?.dispose();
+    _mirror = null;
+    _mirrorKey = null;
+    _mirrored = [];
+  }
+
+  void dispose() {
+    _clear();
+    _context = null;
+  }
+}
+
+// one recorded row and everything it added to the scene.
+class _Row {
+  _Row(
+    this.sig,
+    this.picture,
+    this.windows,
+    this.lamps,
+    this.occluders,
+    this.motion,
+    this.glows,
+    this.chimneys,
+    this.wild,
+    this.beacons,
+  );
+  final int sig;
+  final Picture picture;
+  final List<Window> windows;
+  final List<(Offset, int)> lamps;
+  final List<Rect> occluders;
+  final List<LandmarkMotion>? motion;
+  final List<LandmarkGlow>? glows;
+  final List<Offset>? chimneys, wild;
+  final List<Beacon> beacons;
+
+  void restore(SceneLayers scene, int y) {
+    scene.rows[y] = picture;
+    scene.windows.addAll(windows);
+    scene.lamps.addAll(lamps);
+    scene.occluders[y].addAll(occluders);
+    if (motion != null) scene.motion[y] = motion!;
+    if (glows != null) scene.glows[y] = glows!;
+    if (chimneys != null) scene.chimneys[y] = chimneys!;
+    if (wild != null) scene.wildLights[y] = wild!;
+    scene.beacons.addAll(beacons);
+  }
+}
+
+/// dev only: time spent baking reflections, read by the profiler.
+final mirrorWatch = Stopwatch();
+
+/// dev only: microseconds spent in each stage of [recordScene].
+final sceneLaps = <String, int>{};
+
+void _bakeMirror(
   SceneLayers scene,
   Town town,
   SpriteAtlas atlas,
@@ -443,8 +611,9 @@ void _recordMirror(
   bool open(int x, int y) {
     if (!t.inside(x, y) || town.heightAt(x, y) > 0) return false;
     final i = t.index(x, y), g = t.ground[i];
+    // boardwalk and bridge planks have gaps a reflection would show through;
+    // solid jetties leave the water beside them to reflect.
     if (!g.water || details.paths.containsKey(i)) return false;
-    if (details.jetties.containsKey(i)) return false;
     return g == Ground.deep || g == Ground.river || snow < .5;
   }
 

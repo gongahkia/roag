@@ -145,14 +145,12 @@ void main() {
     for (final i in cells) {
       expect(t.ground[i].water, isTrue);
       expect(town.storeys.containsKey(i), isFalse);
-      // never under a boardwalk or a jetty, where it would show through.
+      // never under a boardwalk, where it would show through the planks.
       expect(d.paths.containsKey(i), isFalse);
-      expect(d.jetties.containsKey(i), isFalse);
     }
-    expect(cells, isNotEmpty);
-    // the island's jetty runs south from it, so no reflection there.
+    // the island reflects around the solid jetty that runs south from it.
     expect(d.jetties.containsKey(t.index(22, 41)), isTrue);
-    expect(cells, isNot(contains(t.index(22, 41))));
+    expect(cells, contains(t.index(22, 41)));
     expect(cells, isNot(contains(t.index(20, 17)))); // land houses: none
     // a frozen lake shows no reflection.
     for (var i = 0; i < t.ground.length; i++) {

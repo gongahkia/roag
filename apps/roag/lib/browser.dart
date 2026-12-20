@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'dart:js_interop';
+import 'dart:js_interop_unsafe';
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:flutter/scheduler.dart';
 import 'package:web/web.dart' as web;
 
 import 'game.dart';
@@ -113,6 +115,23 @@ class BrowserSaves {
       ambient: audio != 'music',
       music: audio != 'ambient',
     );
+    // dev only: per-phase render times and engine frame timings for scripts.
+    if (params['profile'] == '1') {
+      game.onProfile = (laps) =>
+          globalContext.setProperty('roagProfile'.toJS, jsonEncode(laps).toJS);
+      final log = <List<double>>[];
+      SchedulerBinding.instance.addTimingsCallback((timings) {
+        for (final t in timings) {
+          log.add([
+            t.buildDuration.inMicroseconds / 1000,
+            t.rasterDuration.inMicroseconds / 1000,
+            t.totalSpan.inMicroseconds / 1000,
+          ]);
+        }
+        if (log.length > 4000) log.removeRange(0, log.length - 4000);
+        globalContext.setProperty('roagFrames'.toJS, jsonEncode(log).toJS);
+      });
+    }
     game.sound
       ..musicVolume = music
       ..soundVolume = sound

@@ -102,6 +102,7 @@ class RoagGame extends Game {
   late final WeatherArt _weatherArt;
   double _lightsAt = -1; // day the lights were last recorded
   bool _sceneDirty = true;
+  final _sceneCache = SceneCache(); // unchanged rows carry over
   int _detailsRevision = 0;
   double clock = 0; // seconds since load
   static const fadeTime = .4;
@@ -444,6 +445,8 @@ class RoagGame extends Game {
   void _refresh() {
     final edited = _detailsRevision != town.revision;
     if (!edited && day < _nextChange) return;
+    _runs++;
+    _lap('refresh');
     var nextChange = double.infinity;
     double wear(int cell) {
       final age = day - _pathSince[cell]!;
@@ -492,7 +495,9 @@ class RoagGame extends Game {
       }
     }
 
+    _lap('refresh.details');
     final growth = Growth(details, day);
+    _lap('refresh.growth');
     nextChange = math.min(nextChange, growth.next);
     final items = <Detail>[], alpha = <int, double>{}, ghostKeys = <int>{};
     for (final d in details.items) {
@@ -552,27 +557,52 @@ class RoagGame extends Game {
     _shown = shown;
     _items = items;
     _alpha = alpha;
+    _lap('refresh.items');
     _nextChange = math.min(
       nextChange,
       residents.sync(details, growth.items, day),
     );
+    _lap('refresh.sync');
     _sceneDirty = true;
+  }
+
+  /// dev only (?profile=1): milliseconds per frame for each part of
+  /// update and render, averaged over [profileFrames] frames.
+  void Function(Map<String, double>)? onProfile;
+  static const profileFrames = 60;
+  final _laps = <String, int>{};
+  final _lapWatch = Stopwatch();
+  var _lapCount = 0, _runs = 0;
+  void _lap(String name) {
+    if (onProfile == null) return;
+    _laps[name] = (_laps[name] ?? 0) + _lapWatch.elapsedMicroseconds;
+    _lapWatch
+      ..reset()
+      ..start();
   }
 
   @override
   void update(double dt) {
     if (!_ready) return;
+    if (onProfile != null) {
+      _lapWatch
+        ..reset()
+        ..start(); // not the idle time since the last frame
+    }
     clock += dt;
     if (!timePaused) day += dt * speeds[speedIndex] / secondsPerDay;
     town.now = day;
     _refresh();
+    _lap('refresh');
     _mix();
     _playMusic();
+    _lap('audio');
     residents.update(
       timePaused ? 0 : dt * speeds[speedIndex],
       dt / fadeTime,
       day,
     );
+    _lap('residents');
     final moving = _moving.length;
     _moving.removeWhere((_, m) => clock - m.start >= BlockMotion.duration);
     if (_moving.length != moving) _sceneDirty = true;
@@ -646,6 +676,11 @@ class RoagGame extends Game {
     final paint = ui.Paint()
       ..filterQuality = ui.FilterQuality.none
       ..colorFilter = season.groundFilter;
+    if (onProfile != null) {
+      _lapWatch
+        ..reset()
+        ..start();
+    }
     canvas.drawImage(ground, ui.Offset.zero, paint);
     final world = ui.Rect.fromLTWH(
       0,
@@ -690,6 +725,7 @@ class RoagGame extends Game {
         _weatherArt.heat(canvas, view, clock, air, ground, paint);
       }
     }
+    _lap('ground');
     if (season.lookKey != _lookKey) {
       _lookKey = season.lookKey;
       _sceneDirty = true;
@@ -697,6 +733,7 @@ class RoagGame extends Game {
     if (_sceneDirty) {
       _scene?.dispose();
       _scene = recordScene(
+        cache: _sceneCache,
         town,
         atlas,
         details,
@@ -711,6 +748,7 @@ class RoagGame extends Game {
       _sunStep = -1;
       _lightsAt = -1;
     }
+    _lap('scene');
     final sunStep = (day * 24).floor();
     if (sunStep != _sunStep) {
       _shadows?.dispose();
@@ -730,7 +768,9 @@ class RoagGame extends Game {
         if (near.contains(beacon.lamp)) beacon.draw(canvas, clock, night);
       }
     }
+    _lap('shadows+lights');
     _drawMirror(canvas, view, clock, night, weather);
+    _lap('mirror');
     // sun glitter, strongest at noon and in the afternoon.
     final sun = light.f > .25 && light.f < .62
         ? math.sin((light.f - .25) / .37 * math.pi)
@@ -754,11 +794,14 @@ class RoagGame extends Game {
       season.snow,
       fog: _sky.fog,
     );
+    _lap('water');
     canvas.drawPicture(_scene!.base);
     _harbour.wet(canvas, view, _wetness());
     canvas.drawPicture(_shadows!);
     final fest = residents.celebrations?.at(day);
+    _lap('base');
     _drawLayers(canvas, _scene!, view, season, night, fest);
+    _lap('layers');
     if (fest != null) _drawBunting(canvas, fest);
     _drawFading(canvas, season);
     // weather, in world space over what is on screen. Particles move in real
@@ -824,6 +867,21 @@ class RoagGame extends Game {
     if (moment != null) _weatherArt.overhead(canvas, atlas, view, moment);
     if (target) _drawTarget(canvas);
     canvas.restore();
+    _lap('weather');
+    if (onProfile != null && ++_lapCount == profileFrames) {
+      onProfile!({
+        for (final e in _laps.entries) e.key: e.value / profileFrames / 1000,
+        'zoom': zoom,
+        'refreshes': _runs * 1.0,
+        for (final e in sceneLaps.entries)
+          'scene.${e.key}': e.value / profileFrames / 1000,
+        'nextIn': (_nextChange - day) * secondsPerDay,
+      });
+      _laps.clear();
+      _lapCount = 0;
+      _runs = 0;
+      sceneLaps.clear();
+    }
   }
 
   // the scene row by row, with people and animals between the rows so they
