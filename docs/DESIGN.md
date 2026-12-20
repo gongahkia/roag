@@ -186,6 +186,7 @@ Update it as work lands.
 | 19a | Hamlets take on a trade from the land around them | **Done** |
 | 19b | Trails wear into the grass where people walk | **Done** |
 | 19c | Every landscape farms its own way | **Done** |
+| 19d | Each seasonal gathering gets a tune of its own | **Done** (approved by ear) |
 
 ## Milestone 0 · Setup (done)
 
@@ -1585,3 +1586,30 @@ A grove plants a palm on every other cell, one more about every 0.7 days.
 New Urizen mappings: llama, carrot. Checked: a test per landscape that only
 its own crops and herds appear (and palms in the desert); a screenshot of a
 desert village with vines, a bucket, hay and llamas.
+
+### 19d · Gathering tunes
+
+When a seasonal gathering (12c) begins, the music plays a tune written for
+it, once per evening:
+
+- **Never two at once.** A piece already playing skips to its outro at the
+  next 4-bar phrase, keeping the beat; the gathering's tune starts 2 s
+  after that piece's last note. If nothing is playing it starts at once,
+  without waiting out the usual 1–3 minute gap.
+- **Its own flavour.** About a minute long, 10 bpm livelier than usual,
+  never an ambient drift or drumless, no pad, and in a major mode except at
+  the bonfire, which is dorian:
+
+| Gathering | Groove | Keys | Lead |
+|---|---|---|---|
+| Blossom fair | mostly waltz | guitar | flute |
+| Music night | brushes or lazy | electric piano, guitar | vibes, guitar |
+| Harbour night | mostly waltz | organ | bell, flute |
+| Harvest feast | brushes | guitar | flute, marimba |
+| Bonfire | half-time | guitar | marimba, guitar |
+
+- The mood during it is lifted to at least 0.7 energy and brightness.
+
+Checked: tests of each gathering's tune and that it follows the previous
+piece without overlapping and plays once. Performance against 18a: same
+within noise (Dart benchmark, grid and village).

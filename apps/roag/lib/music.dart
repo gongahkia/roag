@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'celebrations.dart' show Festival;
 import 'daylight.dart';
 import 'rng.dart';
 import 'seasons.dart';
@@ -225,11 +226,14 @@ class Piece {
     Mood mood, {
     this.land = Landscape.temperate,
     Piece? after,
+    this.festival,
   }) {
     int h(int k) => hash(seed, index, 3100 + k);
     final r = Rng(h(0));
-    final flavour = _flavours[land]!;
-    minor = hash01(seed, index, 3099) < mood.minor;
+    final flavour = festival == null ? _flavours[land]! : _festivals[festival]!;
+    minor = festival == null
+        ? hash01(seed, index, 3099) < mood.minor
+        : festival == Festival.bonfire;
     mode = _pick(
       r,
       minor
@@ -253,7 +257,12 @@ class Piece {
             Groove.waltz: .08,
           }, flavour.grooves);
     meter = groove == Groove.waltz ? 3 : 4;
-    tempo = 60 + (14 * (1 - mood.night)).round() + r.nextInt(13); // 60-86
+    // 60-86 bpm; a little livelier for a gathering.
+    tempo =
+        60 +
+        (14 * (1 - mood.night)).round() +
+        r.nextInt(13) +
+        (festival != null ? 10 : 0);
     swing = .08 + .06 * r.nextDouble();
     key = r.nextInt(12);
     // three progressions, all different where the mode allows.
@@ -279,12 +288,13 @@ class Piece {
         ? const [(0.0, 3.5)]
         : _comps[r.nextInt(_comps.length)];
     pad =
-        form == Form.drift ||
-        r.nextDouble() <
-            .3 +
-                .4 * mood.night +
-                .3 * (mood.season == 3 ? 1 : 0) +
-                flavour.pad;
+        festival == null && form == Form.drift ||
+        festival == null &&
+            r.nextDouble() <
+                .3 +
+                    .4 * mood.night +
+                    .3 * (mood.season == 3 ? 1 : 0) +
+                    flavour.pad;
     // a small band: something to comp, something to sing, a bass.
     var keys = _pick(r, {
       'ep': .5,
@@ -314,8 +324,11 @@ class Piece {
     tuneB = _tune(r, .34);
     tuneC = _tune(r, .3);
     sequence = const [2, 1, -1, 3][r.nextInt(4)];
-    // 2-5 minutes; an ambient drift stays short.
-    final seconds = form == Form.drift
+    // 2-5 minutes; an ambient drift stays short; a gathering's tune is about
+    // a minute, as long as the evening lasts.
+    final seconds = festival != null
+        ? 45 + 20 * r.nextDouble()
+        : form == Form.drift
         ? 120 + 60 * r.nextDouble()
         : 120 + 180 * r.nextDouble();
     final body = ((seconds / barSeconds - 8) / 8).round().clamp(2, 40) * 8;
@@ -392,6 +405,7 @@ class Piece {
   int liftFrom = 1 << 30; // the bar the key lifts from, if it does
 
   int get bars => roles.length;
+  final Festival? festival; // the gathering it was written for, if any
   double get beatSeconds => 60 / tempo;
   double get barSeconds => meter * beatSeconds;
   double get seconds => bars * barSeconds;
@@ -694,6 +708,50 @@ const _flavours = <Landscape, _Flavour>{
   ),
 };
 
+// what each gathering plays: brighter keys and dance grooves, never a drift.
+const _festivals = <Festival, _Flavour>{
+  Festival.blossomFair: (
+    modes: {Mode.major: 3, Mode.lydian: 2},
+    forms: {Form.drift: 0},
+    grooves: {Groove.waltz: 15, Groove.none: 0},
+    keys: {'guitar': 2},
+    leads: {'flute': 4},
+    pad: 0,
+  ),
+  Festival.musicNight: (
+    modes: {Mode.mixolydian: 2},
+    forms: {Form.drift: 0},
+    grooves: {Groove.brushes: 3, Groove.lazy: 2, Groove.none: 0},
+    keys: {'ep': 2, 'guitar': 2},
+    leads: {'vibes': 2, 'guitar': 2},
+    pad: 0,
+  ),
+  Festival.harbourNight: (
+    modes: {Mode.major: 2},
+    forms: {Form.drift: 0},
+    grooves: {Groove.waltz: 15, Groove.none: 0},
+    keys: {'organ': 3},
+    leads: {'bell': 2, 'flute': 2},
+    pad: 0,
+  ),
+  Festival.harvestFeast: (
+    modes: {Mode.major: 2, Mode.mixolydian: 2},
+    forms: {Form.drift: 0},
+    grooves: {Groove.brushes: 4, Groove.none: 0},
+    keys: {'guitar': 4},
+    leads: {'flute': 2, 'marimba': 2},
+    pad: 0,
+  ),
+  Festival.bonfire: (
+    modes: {Mode.dorian: 4},
+    forms: {Form.drift: 0},
+    grooves: {Groove.halfTime: 3, Groove.none: 0},
+    keys: {'guitar': 3},
+    leads: {'marimba': 2, 'guitar': 2},
+    pad: 0,
+  ),
+};
+
 /// plays pieces with quiet gaps between them, a little ahead of the audio
 /// clock. Feed it the clock; it hands back notes with start times and
 /// lengths in seconds.
@@ -709,17 +767,54 @@ class MusicPlayer {
   double _start = 0; // audio time of the current piece's first beat
   double? _nextAt; // when the next piece begins
   double _endedAt = -1e9;
+  Festival? _played; // the gathering whose tune has been played
 
   /// true while a piece plays, and a moment after.
   bool playingAt(double now) => piece != null || now - _endedAt < 3;
 
-  List<(Note, double, double)> due(double now, Mood Function() mood) {
+  /// [festival] is the gathering under way, if any: it gets its own tune
+  /// once, straight away. A piece already playing rounds off its phrase and
+  /// goes to its ending first.
+  List<(Note, double, double)> due(
+    double now,
+    Mood Function() mood, [
+    Festival? Function()? festival,
+  ]) {
     _nextAt ??= now + firstDelay;
     final out = <(Note, double, double)>[];
+    final fest = festival?.call();
+    if (fest == null) _played = null;
+    final wanted = fest != null && _played != fest;
     var p = piece;
+    if (p != null && wanted && p.festival == null && _bar < p.bars - 4) {
+      // at the next phrase, skip ahead to the outro, keeping the beat.
+      if (_bar % 4 == 0 && _bar > 0) {
+        _start -= (p.bars - 4 - _bar) * p.barSeconds;
+        _bar = p.bars - 4;
+      }
+    }
     if (p == null) {
-      if (now < _nextAt!) return out;
-      p = piece = Piece(seed, _index, mood(), land: land, after: _last);
+      // one tune at a time: a gathering's waits for the last one to finish.
+      if (wanted ? now < _endedAt - 2 : now < _nextAt!) return out;
+      Mood m = mood();
+      if (wanted) {
+        _played = fest;
+        m = Mood(
+          energy: math.max(.7, m.energy),
+          brightness: math.max(.7, m.brightness),
+          minor: 0,
+          season: m.season,
+          night: m.night,
+        );
+      }
+      p = piece = Piece(
+        seed,
+        _index,
+        m,
+        land: land,
+        after: _last,
+        festival: wanted ? fest : null,
+      );
       _start = now + .1;
       _bar = 0;
     }

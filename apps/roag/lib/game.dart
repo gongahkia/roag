@@ -350,7 +350,8 @@ class RoagGame extends Game {
     final now = sound.time;
     if (!music || now < 0) return;
     Mood mood() => Mood.at(day, _sky);
-    for (final (n, at, seconds) in _player.due(now, mood)) {
+    Festival? fest() => residents.celebrations?.at(day)?.kind;
+    for (final (n, at, seconds) in _player.due(now, mood, fest)) {
       sound.note(n, at, seconds);
     }
   }

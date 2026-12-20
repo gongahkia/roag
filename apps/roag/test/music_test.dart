@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:roag/celebrations.dart';
 import 'package:roag/music.dart';
 import 'package:roag/terrain.dart';
 import 'package:roag/weather.dart';
@@ -188,5 +189,56 @@ void main() {
     for (final (_, at, _) in late) {
       expect(at, greaterThanOrEqualTo(60));
     }
+  });
+
+  test('each gathering gets a lively tune of its own', () {
+    for (final f in Festival.values) {
+      for (var i = 0; i < 6; i++) {
+        final p = Piece(5, i, night, festival: f);
+        expect(p.festival, f);
+        expect(p.form, isNot(Form.drift));
+        expect(p.groove, isNot(Groove.none));
+        expect(p.seconds, lessThan(110)); // about the length of the evening
+        expect(p.minor, f == Festival.bonfire);
+      }
+    }
+    final waltzes = [
+      for (var i = 0; i < 12; i++)
+        Piece(5, i, night, festival: Festival.blossomFair).groove,
+    ].where((g) => g == Groove.waltz);
+    expect(waltzes.length, greaterThanOrEqualTo(6)); // mostly waltzes
+  });
+
+  test('a gathering\'s tune follows the last piece, never over it', () {
+    final player = MusicPlayer(9);
+    Festival? now;
+    final notes = <(double, bool)>[]; // (start, from a gathering's tune)
+    for (var t = 0.0; t < 400; t += .05) {
+      if (t >= 30 && t < 200) now = Festival.harvestFeast;
+      if (t >= 200) now = null;
+      for (final (_, at, len) in player.due(t, () => day, () => now)) {
+        notes.add((at, player.piece?.festival != null));
+        expect(len, greaterThan(0));
+      }
+    }
+    final ordinary = [
+      for (final (a, f) in notes)
+        if (!f) a,
+    ]..sort();
+    final festive = [
+      for (final (a, f) in notes)
+        if (f) a,
+    ]..sort();
+    expect(festive, isNotEmpty);
+    // the first piece rounds off and ends before the gathering's begins.
+    final before = ordinary.where((a) => a < festive.first);
+    expect(before.last, lessThan(festive.first));
+    expect(festive.first, lessThan(30 + 50)); // it doesn't wait for a gap
+    // played once: no second gathering tune during the same evening.
+    final spans = <double>[];
+    for (var i = 1; i < festive.length; i++) {
+      if (festive[i] - festive[i - 1] > 20) spans.add(festive[i]);
+    }
+    expect(spans, isEmpty);
   });
 }
