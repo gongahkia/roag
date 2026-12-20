@@ -179,6 +179,7 @@ Update it as work lands.
 | 15b | Weather on water: reflections, glitter, ice collars, wet boardwalks, mist, fireflies | **Done** |
 | 16a | Menu motion and a single dice/send button for naming towns | **Done** |
 | 17a | Varied buildings: the block's shape picks its walls, windows and doors | **Done** |
+| 17b | Farms and fields grow outward from the town's quiet edge | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -1413,3 +1414,25 @@ landscape: no save fields, controls, goals or hints.
 Checked: a test of towers, cottages and terraces; screenshots of a lake
 tower (arched windows, attic light) and the dense test grid (each terrace
 run reads as one street front, neighbouring runs differ).
+
+### 17b · Farms and fields
+
+- **Where.** Temperate meadow 2–3 cells from homes, never on or beside a
+  path, and not where more than 8 homes stand within 3 cells (the busy middle
+  stays open). Cells group into 3x3 blocks; a block needs 4+ such cells.
+  Other landscapes keep their wild edges.
+- **What.** Of every ten blocks, five become crops, two paddocks and three
+  stay meadow. A block starts 2–4 days after the oldest home near it.
+  - Crops (wheat, corn, cabbage or vegetables) are tilled soil first, then
+    sprouts a day later, then ripe a day or two after that. A ripe block gets
+    a scarecrow, and hay a few days later. Fields stay hidden in winter, as
+    the farmhouse fields already did.
+  - Paddocks get a fence along the front row, a water trough and 1–3 cows,
+    pigs, hens or horses. The animals walk like yard animals do.
+- Farmland is laid out before self-seeded trees, so trees grow around it.
+- New Urizen mappings: cabbage, sprouts, scarecrow, hay, cow, pig, hen and
+  a trough (`tool/sprites.json`); paddocks reuse the yard fence.
+
+Checked: tests for the three stages, scarecrows and troughs, paddock animals
+walking, and no farmland outside temperate; a screenshot of a nine-day-old
+village edge (pig paddock, wheat, corn, cabbages).

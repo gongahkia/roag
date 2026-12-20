@@ -645,7 +645,14 @@ void _publicArt(
       for (var k = 0.0; k < 12; k += 4) {
         box(k, 0, 1, 12, _woodDark);
       }
-      tile(d.sprite!, 1, 0, 10, _grain);
+      // farmland grows in stages: tilled (10), sprouting (11), ripe (12).
+      if (d.variant == 10) return;
+      final grain = d.sprite == 'village-wheat' || d.sprite == 'farm-corn';
+      if (d.variant == 11) {
+        tile('farm-sprouts', 1, 1, 10);
+      } else {
+        tile(d.sprite!, 1, 0, 10, grain ? _grain : null);
+      }
     default:
       break;
   }

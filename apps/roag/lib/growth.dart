@@ -110,7 +110,7 @@ class Growth {
       }
     }
 
-    // trees seed themselves 2-4 cells from homes: shoot, shrub, then tree.
+    // how far each cell is from the nearest home, and the oldest home near.
     final near = <int, (int, double)>{}; // cell -> (distance, oldest age)
     for (final b in town.storeys.keys) {
       final bx = b % w, by = b ~/ w, age = town.age(b);
@@ -126,6 +126,104 @@ class Growth {
         }
       }
     }
+    bool byPath(int x, int y) {
+      for (final (dx, dy) in dirs) {
+        if (t.inside(x + dx, y + dy) &&
+            details.paths.containsKey(t.index(x + dx, y + dy))) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    // farmland spreads from the town's quiet edge over temperate meadow:
+    // 3x3 blocks 2-3 cells from homes are tilled, sprout, then ripen, with a
+    // scarecrow and later hay; some become paddocks with a fence along the
+    // front, a trough and a few animals. The busy middle stays open.
+    if (t.landscape == Landscape.temperate) {
+      const crops = [
+        'village-wheat',
+        'farm-corn',
+        'farm-cabbage',
+        'vegetables',
+      ];
+      const herds = ['yard-cow', 'yard-pig', 'yard-hen', 'yard-horse'];
+      final blocks = <int, List<int>>{};
+      for (final c in near.keys) {
+        final (d, _) = near[c]!;
+        final x = c % w, y = c ~/ w;
+        if (d < 2 || d > 3 || t.at(x, y) != Ground.meadow) continue;
+        if (!open(x, y) || byPath(x, y)) continue;
+        var homes = 0;
+        for (var v = y - 3; v <= y + 3; v++) {
+          for (var u = x - 3; u <= x + 3; u++) {
+            if (town.heightAt(u, v) > 0) homes++;
+          }
+        }
+        if (homes > 8) continue;
+        blocks.putIfAbsent((y ~/ 3) * w + x ~/ 3, () => []).add(c);
+      }
+      for (final b in blocks.keys.toList()..sort()) {
+        final cells = blocks[b]!..sort();
+        if (cells.length < 4) continue; // a scrap of land stays meadow
+        final pick = hash(seed, b, 70) % 10;
+        if (pick >= 7) continue;
+        final age = cells.map((c) => near[c]!.$2).reduce(math.max);
+        final start = 2 + 2 * hash01(seed, b, 71);
+        if (!_after(age, start, reached)) continue;
+        taken.addAll(cells);
+        Detail at(
+          int c,
+          Kind kind,
+          int variant,
+          String sprite, [
+          double dy = 0,
+        ]) => Detail(
+          kind,
+          c % w,
+          c ~/ w,
+          variant: variant,
+          sprite: sprite,
+          dy: dy,
+        );
+        final spot = cells[hash(seed, b, 74) % cells.length];
+        if (pick < 5) {
+          final crop = crops[hash(seed, b, 72) % crops.length];
+          final stage = _after(age, start + 2 + hash01(seed, b, 73), reached)
+              ? 2
+              : _after(age, start + 1, reached)
+              ? 1
+              : 0;
+          for (final c in cells) {
+            items.add(at(c, Kind.field, 10 + stage, crop));
+          }
+          if (stage == 2) {
+            items.add(at(spot, Kind.growth, 20, 'farm-scarecrow', -2));
+            if (_after(age, start + 5 + hash01(seed, b, 76), reached)) {
+              final hay = cells[(cells.indexOf(spot) + 1) % cells.length];
+              items.add(at(hay, Kind.growth, 21, 'farm-hay'));
+            }
+          }
+        } else {
+          final herd = herds[hash(seed, b, 75) % herds.length];
+          final front = cells.map((c) => c ~/ w).reduce(math.max);
+          var animals = 1 + hash(seed, b, 77) % 3;
+          for (final c in cells) {
+            if (c ~/ w == front) {
+              items.add(at(c, Kind.yard, 0, 'yard-fence', 3));
+            }
+            if (c == spot) {
+              items.add(at(c, Kind.growth, 22, 'farm-trough', 1));
+            } else if (animals > 0 && hash(seed, c, 78) % 3 == 0) {
+              animals--;
+              items.add(at(c, Kind.yard, 1, herd, -2));
+            }
+          }
+        }
+      }
+    }
+
+    // trees seed themselves 2-4 cells from homes: shoot, shrub, then tree.
     const chance = [0.0, 0.0, .14, .1, .06];
     for (final c in (near.keys.toList()..sort())) {
       final (d, age) = near[c]!;
@@ -134,15 +232,7 @@ class Growth {
       if (g != Ground.meadow && g != Ground.forest && g != Ground.wetland) {
         continue;
       }
-      if (!open(x, y)) continue;
-      var byPath = false;
-      for (final (dx, dy) in dirs) {
-        if (t.inside(x + dx, y + dy) &&
-            details.paths.containsKey(t.index(x + dx, y + dy))) {
-          byPath = true;
-        }
-      }
-      if (byPath) continue;
+      if (!open(x, y) || byPath(x, y)) continue;
       taken.add(c);
       final h = hash01(seed, c, 59);
       final stage = _after(age, 5 + 3 * h, reached)

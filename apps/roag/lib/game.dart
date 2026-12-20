@@ -537,7 +537,10 @@ class RoagGame extends Game {
       ghostKeys.add(ghost.key);
       items.add(ghost);
     }
-    items.addAll(growth.items);
+    // paddock animals walk: residents.dart draws them.
+    items.addAll(
+      growth.items.where((d) => !(d.kind == Kind.yard && d.variant == 1)),
+    );
 
     final shown = {for (final d in items) d.key: d};
     final ghostCells = _ghosts.keys.toSet();

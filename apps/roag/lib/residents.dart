@@ -338,9 +338,9 @@ class Residents {
 
   void _syncAnimals(Details details, List<Detail> grown) {
     final w = t.width;
-    // yard animals follow their yards.
+    // yard and paddock animals follow their yards and paddocks.
     final yardAnimals = {
-      for (final d in details.items)
+      for (final d in [...details.items, ...grown])
         if (d.kind == Kind.yard && d.variant == 1 && d.sprite != 'vegetables')
           d.y * w + d.x: d.sprite!,
     };

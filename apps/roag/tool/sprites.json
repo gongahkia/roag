@@ -1160,6 +1160,38 @@
   "tex-gravel": [
    13,
    5
+  ],
+  "farm-cabbage": [
+   24,
+   7
+  ],
+  "farm-sprouts": [
+   24,
+   6
+  ],
+  "farm-scarecrow": [
+   24,
+   4
+  ],
+  "farm-hay": [
+   24,
+   3
+  ],
+  "yard-cow": [
+   16,
+   1
+  ],
+  "yard-pig": [
+   16,
+   2
+  ],
+  "yard-hen": [
+   16,
+   6
+  ],
+  "farm-trough": [
+   32,
+   3
   ]
  },
  "masks": [
