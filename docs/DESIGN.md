@@ -189,6 +189,7 @@ Update it as work lands.
 | 19d | Each seasonal gathering gets a tune of its own | **Done** (approved by ear) |
 | 16b | Menu picture buttons and an instant die | **Done** |
 | 20a | Speed buttons as pictures | **Done** |
+| 20b | Hamlet lanterns and evening mist by fishers | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -1650,3 +1651,13 @@ arrow for half speed, then one, two and three arrows. The pause button now
 always shows pause bars (highlighted while paused) so it is not mistaken
 for normal speed. Screen readers say "Half speed", "Normal speed", "Double
 speed" and "Four times speed".
+
+### 20b · Hamlets after dark
+
+Every hamlet apart from the main town keeps a street lantern by its first
+doorstep (unless a lamp already stands within two cells), so a far cluster
+has its own light at night. A door no road can reach, such as one on an
+island, now counts as a hamlet of its own. The hamlet's trade is decided in
+`Details` (it was in growth), and the water within four cells of a fishing
+hamlet's doorstep gathers a soft mist around dusk, in clear weather and
+without snow. The mist reuses the temperate ground-mist drawing.

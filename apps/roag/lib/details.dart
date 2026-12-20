@@ -181,6 +181,26 @@ class Details {
     bool near(List<int> cells, int i, int r) => cells.any(
       (j) => (j % w - i % w).abs() <= r && (j ~/ w - i ~/ w).abs() <= r,
     );
+    // every hamlet apart from the town keeps a lantern by its first door.
+    final firstDoor = <int, int>{};
+    for (final step in hamlets.keys.toList()..sort()) {
+      firstDoor.putIfAbsent(hamlets[step]!, () => step);
+    }
+    for (final MapEntry(key: h, value: i) in firstDoor.entries) {
+      final x = i % w, y = i ~/ w;
+      if (h == mainHamlet || t.at(x, y).water || near(lamps, i, 2)) continue;
+      lamps.add(i);
+      items.add(
+        Detail(
+          Kind.lamp,
+          x,
+          y,
+          sprite: 'streetlamp-b',
+          dx: _freeSide(paths[i] ?? 0) * 4.0,
+          dy: -4,
+        ),
+      );
+    }
     for (final i in (paths.keys.toList()..sort())) {
       final x = i % w, y = i ~/ w, mask = paths[i]!;
       // bridges and boardwalks stay bare.
@@ -534,6 +554,10 @@ class Details {
   // doorstep -> its hamlet (a group joined by roads), and the biggest one.
   final hamlets = <int, int>{};
   int mainHamlet = -1;
+  // each hamlet's trade, from the land around its first doorstep: 0 fishing,
+  // 1 woodcutting, 2 farmstead (not the main town); and the water by fishers.
+  final trades = <int, int>{};
+  final fishingWater = <int>{};
   final gardens = <int>{};
   final spaces = <int, Kind>{};
   final obstacles = <int>{}; // solid fittings off paths and doorsteps
@@ -651,7 +675,7 @@ class Details {
         }
       }
     }
-    _hamlets(chains, costs, meets, owner, at);
+    _hamlets(chains, costs, meets, owner, at, steps);
   }
 
   /// lays the roads, keeping each one only if it is short enough for the
@@ -665,6 +689,7 @@ class Details {
     List<int> meets,
     Int32List owner,
     Int32List at,
+    List<int> steps,
   ) {
     final m = chains.length;
     final parent = List<int>.generate(m, (k) => k), size = List.filled(m, 1);
@@ -699,8 +724,39 @@ class Details {
       hamlets[chains[c].first] = h;
       doors[h] = (doors[h] ?? 0) + 1;
     }
+    // a door no road can reach (an island) is a hamlet of its own.
+    for (final s in steps) {
+      if (hamlets.containsKey(s)) continue;
+      hamlets[s] = m + s;
+      doors[m + s] = 1;
+    }
     for (final h in doors.keys.toList()..sort()) {
       if (mainHamlet < 0 || doors[h]! > doors[mainHamlet]!) mainHamlet = h;
+    }
+    final t = town.terrain, w = t.width;
+    for (final step in hamlets.keys.toList()..sort()) {
+      final h = hamlets[step]!;
+      if (h == mainHamlet) continue;
+      final first = !trades.containsKey(h);
+      final hx = step % w, hy = step ~/ w;
+      var water = 0, wood = 0;
+      for (var v = hy - 4; v <= hy + 4; v++) {
+        for (var u = hx - 4; u <= hx + 4; u++) {
+          if (!t.inside(u, v)) continue;
+          final g = t.at(u, v);
+          if (g.water) water++;
+          if (g == Ground.forest) wood++;
+        }
+      }
+      if (first) trades[h] = water >= 8 ? 0 : (wood >= 12 ? 1 : 2);
+      if (trades[h] != 0) continue;
+      for (var v = hy - 4; v <= hy + 4; v++) {
+        for (var u = hx - 4; u <= hx + 4; u++) {
+          if (t.inside(u, v) && t.at(u, v).water) {
+            fishingWater.add(t.index(u, v));
+          }
+        }
+      }
     }
     // a dropped road still keeps the stretch that kept roads branch from.
     final reach = List.filled(m, 0);

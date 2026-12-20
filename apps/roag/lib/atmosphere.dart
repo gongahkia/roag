@@ -13,19 +13,22 @@ extension RegionalArt on WeatherArt {
   }
 
   // draw against the terrain before paths, boats and buildings.
-  /// [harbour] adds deep water near the town to the misty ground.
+  /// [harbour] adds deep water near the town to the misty ground; with
+  /// [only], the mist lies over those cells alone.
   void mist(
     Canvas canvas,
     Rect view,
     double t,
     double amount, [
     Set<int> harbour = const {},
+    bool only = false,
   ]) {
     for (final (tx, ty, x, y) in _tiles(view.inflate(48), 24)) {
       final h = _h(tx, ty, 211);
       final u = tx * 2 + (h & 1), v = ty * 2 + ((h >> 1) & 1);
       if (!terrain.inside(u, v)) continue;
       final g = terrain.at(u, v);
+      if (only && !harbour.contains(terrain.index(u, v))) continue;
       if (g != Ground.wetland &&
           g != Ground.lake &&
           g != Ground.river &&

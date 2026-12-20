@@ -67,24 +67,12 @@ class Growth {
       ['works-logs', 'hamlet-saw', 'hamlet-axe'], // woodcutting
       ['farm-hay', 'hamlet-bucket', 'hamlet-sack'], // farmstead
     ];
-    final trade = <int, int>{};
     for (final door in layout.doors.toList()..sort()) {
       final step = door + w;
       final h = details.hamlets[step] ?? step;
       if (h == details.mainHamlet) continue;
-      final kind = trade.putIfAbsent(h, () {
-        var water = 0, wood = 0;
-        final hx = step % w, hy = step ~/ w;
-        for (var v = hy - 4; v <= hy + 4; v++) {
-          for (var u = hx - 4; u <= hx + 4; u++) {
-            if (!t.inside(u, v)) continue;
-            final g = t.at(u, v);
-            if (g.water) water++;
-            if (g == Ground.forest) wood++;
-          }
-        }
-        return water >= 8 ? 0 : (wood >= 12 ? 1 : 2);
-      });
+      final kind = details.trades[h];
+      if (kind == null) continue;
       final x = door % w, y = door ~/ w, age = town.age(door);
       var placed = 0;
       for (final (dx, dy) in const [(1, 0), (-1, 0), (2, 1), (-2, 1)]) {

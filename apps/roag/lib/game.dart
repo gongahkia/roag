@@ -733,6 +733,21 @@ class RoagGame extends Game {
         _weatherArt.heat(canvas, view, clock, air, ground, paint);
       }
     }
+    // evening mist gathers on the water by fishing hamlets.
+    final dusk =
+        clear *
+        (1 - (light.f - .8).abs() / .1).clamp(0.0, 1.0) *
+        (1 - season.snow);
+    if (dusk > 0 && details.fishingWater.isNotEmpty) {
+      _weatherArt.mist(
+        canvas,
+        view,
+        clock,
+        dusk * .8,
+        details.fishingWater,
+        true,
+      );
+    }
     _lap('ground');
     if (season.lookKey != _lookKey) {
       _lookKey = season.lookKey;
