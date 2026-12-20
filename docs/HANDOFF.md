@@ -158,12 +158,45 @@ systems: no needs, jobs, inventories, money or goals.
   `pages.yml` publishes only when run by hand
   (`gh workflow run pages.yml --ref main`), and only after `game.yml` has
   passed for that commit. Push and deploy only with the owner's go-ahead.
-- **State on 20 December 2026.** Milestones 0–15b are done. `main` and
-  `origin/main` are at `631d758b` (15b), and all 151 tests pass. That
-  commit is deployed via `game.yml` run 50579630488 and `pages.yml` run
-  50579880165; the live `main.dart.js` contains the rowboat sprite name.
+- **State on 20 December 2026.** Milestones 0–15b are done, plus a
+  playtest fix and a performance pass (below). `main` and `origin/main` are
+  at `4aba83e2`, and all 152 tests pass. That commit is deployed via
+  `game.yml` run 50586455579 and `pages.yml` run 50586661392; the live
+  `main.dart.js` contains `roagProfile`.
+- **Profiling.** Add `?profile=1` to the URL (dev only; no effect without
+  it). Every 10 frames the game writes per-part CPU timings in ms per frame
+  to `window.roagProfile` (JSON: update parts, `ground`, `scene`,
+  `scene.rows`/`scene.ground`/`scene.mirror` per redraw stage,
+  `shadows+lights`, `mirror`, `layers`, `weather`, `zoom`, `refreshes`).
+  `window.roagFrames` holds the engine's per-frame `[build, raster, total]`
+  ms (last 4,000). The heavy test town is a 7c-style grid plus 170 water
+  buildings (688 homes, seed 1); rebuild it with a throwaway test if the
+  scratch copy is gone. A hidden Browser pane throttles to ~2 fps, so read
+  engine timings, not frame rates, unless the owner has it on screen.
 
-## Code map (`apps/roag/lib`, about 13,800 lines)
+## Playtest fix and performance pass (after 15b)
+
+- **Reflections** never show under boardwalk or bridge planks (the owner saw
+  them through the gaps); they do show beside solid jetties. They're baked
+  to one image per redraw (`SceneLayers.mirror`, `mirrorAt`).
+- **Fine water effects** (ripples, glitter) are skipped below zoom 2.
+- **The lag** was the scene redraw: about 330 ms in the browser on the
+  heavy town, run after every edit, growth step, finished block animation
+  or finished fade. `SceneCache` (in `scene.dart`, owned by the game) keeps
+  each row's picture and everything it added to the scene, keyed by a
+  signature of its details and moving blocks; the ground layer and the
+  reflection image are cached the same way. Growth redraws took 2 ms warm
+  against 28–76 ms cold in a Dart benchmark.
+- **Zooming out** was GPU-bound (about 41 ms raster per frame, up to 73).
+  Below zoom 2, rows and ground draw from images baked on first use
+  (`SceneCache.rowImage`, `groundImage`): about 13 ms.
+- **Not done:** edits still clear the cache and redraw everything, because a
+  building's look depends on its district, complex and doors, which can
+  change far from the edited cell (`TownLayout`'s `House`, `Complex` and
+  `District` have no equality to fingerprint). Zoomed-out images cost
+  [Unverified] roughly 10–100 MB of GPU memory on a large town.
+
+## Code map (`apps/roag/lib`, about 14,000 lines)
 
 **World and edits**
 
@@ -192,7 +225,7 @@ systems: no needs, jobs, inventories, money or goals.
 
 | File | What it holds |
 |---|---|
-| `scene.dart` | Rows recorded into pictures: buildings, shadows, lights |
+| `scene.dart` | Rows recorded into pictures: buildings, shadows, lights; `SceneCache` keeps unchanged rows, ground and reflections, and bakes images for zoomed-out views |
 | `house_art.dart`, `landmark_art.dart`, `harbour_art.dart`, `detail_art.dart` | Code-drawn art on top of the sprites |
 | `daylight.dart`, `seasons.dart`, `snow.dart`, `weather.dart`, `atmosphere.dart`, `moments.dart` | Light, season, snow, sky and occasional moments, each driven by the day |
 
@@ -227,18 +260,21 @@ licence included).
 ## Next work
 
 Milestones 13 (more musical variety), 14a (building on deep water) and 15
-(water life and weather on water) are finished and deployed. The owner
-approved 13a and 13b by ear but has not playtested 14a, 15 or anything
-since 12 on real devices.
+(water life and weather on water) are finished and deployed, with the
+playtest fix and performance pass above. The owner approved 13a and 13b by
+ear and played 15 once (reporting the zoom lag and reflections under
+boardwalks, both addressed); nothing since has been played on real devices.
 
-- **Ask the owner what to do next.** Nothing further is planned. Offer a
+- **Ask the owner what to do next.** Nothing further is planned. Offer to
+  confirm the performance pass on their device first; cheaper edits (see
+  "Not done" above) are the open optimisation. Offer a
   playtest pass first, then follow their direction, discussing any new
   milestone before building it. Don't propose guides or discovery features.
 - **Choices made without an owner recommendation** (any can be revisited):
   - 12c adds no new audio, celebrations are evening only, pets don't join,
     and residential musicians play on ordinary doorsteps.
   - 12d's touch buttons are text labels, not drawn arrows.
-  - No rowboat for island residents and no special celebration music.
+  - No special celebration music.
   - 14a: shallows houses now get doors and boardwalks too; boardwalks
     carry no lamps, signs or benches; boardwalks cost 5 to route through.
 - **Ideas the owner was offered and hasn't picked yet:** expression without
@@ -261,9 +297,9 @@ since 12 on real devices.
 - 12d's Undo and Redo buttons on real touch devices
 - 14a foundations in deep sea (only a lake was screenshotted) and in the
   other landscapes; frame rate in a large water town
-- 15's fish, glitter, ripples, wet decks and firefly reflections in motion,
-  and the reflection layer's frame-rate cost (one `saveLayer` per frame over
-  the reflected water in view)
+- 15's fish, glitter, ripples, wet decks and firefly reflections in motion
+- How smooth zooming and growth feel on real devices after the performance
+  pass; browser timings were taken with the pane hidden (engine timings only)
 
 The 7c profile on an Apple M3 measured 59 fps with 1,509 blocks and 200
 residents.
