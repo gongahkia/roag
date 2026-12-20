@@ -79,6 +79,103 @@ void main() {
     expect(residents.people.where((p) => p.holding == 'ferry-crate'), isEmpty);
   });
 
+  void row(int x, int y, String heights) {
+    for (var k = 0; k < heights.length; k++) {
+      for (var n = 0; n < int.parse(heights[k]); n++) {
+        town.raise(x + k, y);
+      }
+    }
+  }
+
+  // outings already under way may finish first.
+  Set<String> watch(double day, [int steps = 3000, int settle = 0]) {
+    final props = <String>{};
+    for (var k = 0; k < steps; k++) {
+      residents.update(.1, .2, day);
+      if (k < settle) continue;
+      for (final p in residents.people) {
+        if (p.beside != null) props.add(p.beside!);
+        if (p.holding != null) props.add(p.holding!);
+      }
+    }
+    return props;
+  }
+
+  test('a craft street hammers at the forge and carries logs by day', () {
+    row(6, 4, '131');
+    row(7, 7, '1');
+    row(9, 7, '1');
+    settle();
+    final props = watch(2.3);
+    expect(props, containsAll(['workshop-anvil', 'works-logs']));
+    for (final p in residents.people.where((p) => p.beside != null)) {
+      expect(p.doing, Doing.work);
+    }
+    // nothing set down or carried for the forge after dark.
+    expect(watch(2.8, 1200, 600), isNot(contains('workshop-anvil')));
+  });
+
+  test('outings keep to their part of the day', () {
+    row(6, 4, '121'); // a bakery makes a market street
+    row(7, 7, '1');
+    row(9, 7, '1');
+    settle();
+    expect(watch(2.15), contains('workshop-bread'));
+    expect(watch(2.5, 3000, 600), isNot(contains('workshop-bread')));
+  });
+
+  test('desert towns head indoors at midday', () {
+    for (var x = 4; x < 20; x += 2) {
+      row(x, 10, '3');
+    }
+    settle();
+    int indoors(double day) {
+      var n = 0;
+      for (var k = 0; k < 900; k++) {
+        residents.update(.1, .2, day);
+        n += residents.people.where((p) => p.doing == Doing.inside).length;
+      }
+      return n;
+    }
+
+    final temperate = indoors(2.38);
+    final desert = Terrain(36, landscape: Landscape.desert);
+    desert.ground.fillRange(0, desert.ground.length, Ground.meadow);
+    desert.elevation.fillRange(0, desert.elevation.length, 0);
+    town = Town(desert);
+    residents = Residents(town);
+    for (var x = 4; x < 20; x += 2) {
+      row(x, 10, '3');
+    }
+    town.now = 2.3;
+    final d = Details(town);
+    residents.sync(d, Growth(d, town.now).items, town.now);
+    expect(indoors(2.38), greaterThan(temperate * 1.5));
+  });
+
+  void land(Landscape kind) {
+    final t = Terrain(36, landscape: kind);
+    t.ground.fillRange(0, t.ground.length, Ground.meadow);
+    t.elevation.fillRange(0, t.elevation.length, 0);
+    t.props
+      ..clear()
+      ..add(const Prop(12, 14, 'wild-crystal', 0, 0, scale: 2));
+    town = Town(t);
+    residents = Residents(town);
+    for (var x = 4; x < 20; x += 2) {
+      row(x, 10, '1');
+    }
+    settle();
+  }
+
+  test('tundra fires at dusk, crystal polishing by day', () {
+    land(Landscape.tundra);
+    expect(watch(2.6), contains('works-hearth'));
+    expect(watch(2.3, 1200, 600), isNot(contains('works-hearth')));
+    land(Landscape.crystalHighlands);
+    expect(watch(2.3), contains('winter-sparkles'));
+  });
+
   test('people stop on opposite sides of the fountain and face it', () {
     for (var j = 0; j < 3; j++) {
       town

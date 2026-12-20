@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'details.dart';
 import 'landmarks.dart';
 import 'rng.dart';
+import 'scene.dart' show TownLayout;
 import 'seasons.dart';
 import 'terrain.dart';
 import 'town.dart';
@@ -25,6 +26,7 @@ enum Doing {
   farm,
   trade,
   haul,
+  work, // bends over a pot, an anvil or a crystal
 }
 
 /// someone who lives in the town. Positions are world pixels at the feet.
@@ -43,11 +45,19 @@ class Person {
   int facing = 1; // 1 right, -1 left
   bool leaving = false, gone = false;
   _Stop? _stop;
-  String? get holding => switch (_stop?.activity) {
-    Doing.trade => 'market-basket',
-    Doing.haul => 'ferry-crate',
-    _ => doing == Doing.fish ? 'fishing-rod' : null,
-  };
+  String? get holding => _stop?.prop != null
+      ? (_stop!.ground ? null : _stop!.prop)
+      : switch (_stop?.activity) {
+          Doing.trade => 'market-basket',
+          Doing.haul => 'ferry-crate',
+          _ => doing == Doing.fish ? 'fishing-rod' : null,
+        };
+
+  /// a prop set down beside them once they have arrived.
+  String? get beside =>
+      _stop != null && _stop!.ground && doing == _stop!.activity
+      ? _stop!.prop
+      : null;
   bool get pitchfork => doing == Doing.tend || _stop?.activity == Doing.farm;
 }
 
@@ -445,7 +455,8 @@ class Residents {
         return;
       }
     }
-    if (_f >= .09 && _f < .66 && _visit(p, from)) return;
+    if (_siesta(p, from)) return;
+    if (_f >= .09 && _f < .76 && _visit(p, from)) return;
     int? to;
     Doing then = Doing.linger;
     for (var tries = 0; tries < 4 && to == null; tries++) {

@@ -1,6 +1,27 @@
 part of 'residents.dart';
 
-typedef _Stop = ({int cell, Doing activity, int facing});
+typedef _Stop = ({
+  int cell,
+  Doing activity,
+  int facing,
+  String? prop, // held, or set down beside them when [ground]
+  bool ground,
+  double from, // the part of the day it happens in
+  double to,
+});
+
+typedef _Add = void Function(
+  int x,
+  int y,
+  Doing activity, [
+  int facing,
+  String? prop,
+  bool ground,
+  (double, double) when,
+]);
+
+// morning, daytime and evening outings, as fractions of the day.
+const _morning = (.09, .35), _day = (.09, .66), _evening = (.55, .76);
 
 extension on Residents {
   void _season(double day) {
@@ -11,18 +32,38 @@ extension on Residents {
   }
 
   void _streetLife(Details details) {
-    final stops = <int, _Stop>{};
+    final stops = <int, _Stop>{}; // by cell, then by part of the day
     final planted = {
       for (final d in details.items)
         if (d.kind == Kind.planting) t.index(d.x, d.y),
     };
-    void add(int x, int y, Doing activity, [int facing = 0]) {
+    final w = t.width;
+    var keep = false; // neighbourhood outings leave earlier ones in place
+    void add(
+      int x,
+      int y,
+      Doing activity, [
+      int facing = 0,
+      String? prop,
+      bool ground = false,
+      (double, double) when = _day,
+    ]) {
       if (!t.inside(x, y)) return;
       final i = t.index(x, y);
       if (_cost[i].isInfinite || t.ground[i].water || planted.contains(i)) {
         return;
       }
-      stops[i] = (cell: i, activity: activity, facing: facing);
+      final key = i * 2 + (when == _evening ? 1 : 0);
+      if (keep && stops.containsKey(key)) return;
+      stops[key] = (
+        cell: i,
+        activity: activity,
+        facing: facing,
+        prop: prop,
+        ground: ground,
+        from: when.$1,
+        to: when.$2,
+      );
     }
 
     for (final d in details.items) {
@@ -36,8 +77,19 @@ extension on Residents {
           add(x - 1, y, activity, 1);
           add(x + 1, y, activity, -1);
           if (d.kind == Kind.stall) add(x, y + 1, activity);
+          if (d.kind == Kind.seating) {
+            // a mug at the café tables after work.
+            for (final s in const [-1, 1]) {
+              add(x + s, y, Doing.meet, -s, 'workshop-mug', false, _evening);
+            }
+          }
         case Kind.park:
-          if (d.mask == 0) add(x, y, Doing.meet);
+          // some lawns hold a picnic instead of a stroll.
+          if (d.mask == 0) {
+            hash(t.seed, t.index(x, y), 33).isEven
+                ? add(x, y, Doing.sit, 1, 'works-grapes', true)
+                : add(x, y, Doing.meet);
+          }
         case Kind.promenade:
           add(x, y, Doing.meet, dirs[d.variant].$1);
         default:
@@ -50,13 +102,108 @@ extension on Residents {
         Landmark.warehouse => Doing.haul,
         _ => null,
       };
-      if (activity != null) add(i % t.width, i ~/ t.width + 1, activity);
+      if (activity != null) add(i % w, i ~/ w + 1, activity);
     }
+    // a drink at the end of a jetty as the light goes.
+    for (final e in _jettyEnds.entries) {
+      final (dx, _) = dirs[e.value];
+      final i = e.key;
+      add(i % w, i ~/ w, Doing.meet, dx, 'workshop-mug', false, _evening);
+    }
+    keep = true;
+    _neighbourhoods(details.layout, add);
+    _wildSites(details, add);
     _stops = stops.values.toList();
+    final current = _stops.toSet();
     for (final p in people) {
       final stop = p._stop;
-      if (stop != null && stops[stop.cell] != stop) _stopWalking(p);
+      if (stop != null && !current.contains(stop)) _stopWalking(p);
     }
+  }
+
+  // one small doorstep activity per structure, chosen by its neighbourhood.
+  void _neighbourhoods(TownLayout layout, _Add add) {
+    final w = t.width, seen = <int>{};
+    final tundra = t.landscape == Landscape.tundra;
+    for (final door in layout.doors.toList()..sort()) {
+      if (!seen.add(layout.anchor[door] ?? door)) continue;
+      final district = districtAt(layout, door);
+      if (district == null) continue;
+      final x = door % w, y = door ~/ w + 1, h = hash(t.seed, door, 32);
+      final pick = h.isEven;
+      final site = layout.landmarks[door] != null;
+      switch (district) {
+        case District.harbour:
+          add(x, y, Doing.haul, 0, pick ? 'ferry-barrel' : 'ferry-crate');
+        case District.market:
+          add(x, y, Doing.trade, 0, 'workshop-bread', false, _morning);
+        case District.craft:
+          site
+              ? add(x, y, Doing.work, 1, 'workshop-anvil', true)
+              : add(x, y, Doing.haul, 0, 'works-logs');
+        case District.garden:
+          add(x, y, Doing.work, pick ? 1 : -1, 'flower-pot', true);
+        case District.civic:
+          final book = pick ? 'workshop-open-book' : 'workshop-scroll';
+          add(x, y, Doing.sit, 0, book);
+        case District.castle:
+          final arms = pick ? 'workshop-shield' : 'works-buckler';
+          add(x, y, Doing.meet, 0, arms, false, (.09, .76));
+        case District.residential:
+          if (h % 4 == 1) {
+            final tune = pick ? 'workshop-lute' : 'workshop-harp';
+            add(x, y, Doing.meet, 0, tune, false, (.4, .76));
+          }
+      }
+      // tundra homes light a small fire outside on cold evenings.
+      if (tundra &&
+          h % 3 == 0 &&
+          (district == District.residential || district == District.garden)) {
+        add(x, y, Doing.sit, 1, 'works-hearth', true, _evening);
+      }
+    }
+  }
+
+  // people gather by tall caps at dusk, or polish tall crystals by day.
+  void _wildSites(Details details, _Add add) {
+    final caps = t.landscape == Landscape.mushroomForest;
+    if (!caps && t.landscape != Landscape.crystalHighlands) return;
+    final w = t.width, near = <int>{};
+    for (final b in town.storeys.keys) {
+      for (var dy = -6; dy <= 6; dy++) {
+        for (var dx = -6; dx <= 6; dx++) {
+          if (t.inside(b % w + dx, b ~/ w + dy)) near.add(b + dy * w + dx);
+        }
+      }
+    }
+    var count = 0;
+    for (final p in t.props) {
+      if (p.scale <= 1 || count >= 12) continue;
+      final i = t.index(p.x, p.y);
+      if (!near.contains(i) || details.clears(i)) continue;
+      if (town.storeys.containsKey(i)) continue;
+      // stand to one side, facing it.
+      final side = hash(t.seed, i, 34).isEven ? 1 : -1;
+      if (!t.inside(p.x + side, p.y)) continue;
+      if (_cost[i + side].isInfinite) continue;
+      count++;
+      caps
+          ? add(p.x + side, p.y, Doing.meet, -side, null, false, _evening)
+          : add(p.x + side, p.y, Doing.work, -side, 'winter-sparkles', true);
+    }
+  }
+
+  // in the desert, many head indoors from the midday heat.
+  bool _siesta(Person p, int from) {
+    if (t.landscape != Landscape.desert || _f < .3 || _f >= .45) return false;
+    if (rng.nextDouble() >= .6) return false;
+    final home = _homeDoor[p.home];
+    final route = home == null ? null : _route(from, home);
+    if (route == null) return false;
+    _walk(p, route);
+    _plans[p] = Doing.inside;
+    p.wait = (.45 - _f) * secondsPerDay + rng.nextDouble() * 6;
+    return true;
   }
 
   // prefer a nearby outing, with room for one visitor per spot.
@@ -68,6 +215,7 @@ extension on Residents {
     for (var k = 0; k < 5; k++) {
       final stop = _stops[rng.nextInt(_stops.length)];
       if (_snowy && stop.activity == Doing.farm) continue;
+      if (_f < stop.from || _f >= stop.to) continue;
       final i = stop.cell;
       final d = (i % w - from % w).abs() + (i ~/ w - from ~/ w).abs();
       if (d >= distance || people.any((q) => q._stop?.cell == i)) continue;

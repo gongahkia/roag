@@ -860,7 +860,8 @@ class RoagGame extends Game {
     final x = p.x.roundToDouble(), y = p.y.roundToDouble();
     final bob = p.doing == Doing.walk && (p.stride / 3).floor().isOdd ? -1 : 0;
     final bend =
-        p.doing == Doing.sit || (p.doing == Doing.farm && p.wait % 2 < .55);
+        p.doing == Doing.sit ||
+        ((p.doing == Doing.farm || p.doing == Doing.work) && p.wait % 2 < .55);
     _shadow.color = ui.Color.fromRGBO(0, 0, 0, .25 * p.alpha);
     canvas.drawOval(ui.Rect.fromLTWH(x - 3.5, y - 1.5, 7, 2.5), _shadow);
     final paint = ui.Paint()
@@ -869,7 +870,8 @@ class RoagGame extends Game {
         p.tint.withValues(alpha: p.alpha),
         ui.BlendMode.modulate,
       );
-    final held = p.holding;
+    final held = p.holding, beside = p.beside;
+    if (beside != null) _drawBeside(canvas, p, beside, x, y, bend);
     final sprite = p.pitchfork
         ? p.sprite.replaceRange(p.sprite.length - 3, null, '110')
         : held != null && p.item
@@ -898,6 +900,61 @@ class RoagGame extends Game {
         rod ? 0 : p.alpha,
         rod ? 12 : 8,
       );
+    }
+  }
+
+  // a set-down prop in front of them: sparks off the anvil, a fire's glow
+  // and a glint on the crystal are code-drawn.
+  void _drawBeside(
+    ui.Canvas canvas,
+    Person p,
+    String name,
+    double x,
+    double y,
+    bool bend,
+  ) {
+    final bx = x + p.facing * 7, a = p.alpha;
+    final paint = ui.Paint()
+      ..filterQuality = ui.FilterQuality.none
+      ..color = ui.Color.fromRGBO(0, 0, 0, a);
+    if (name == 'works-hearth') {
+      final flicker = .5 + .12 * math.sin(clock * 9 + x);
+      canvas.drawCircle(
+        ui.Offset(bx, y - 4),
+        11,
+        ui.Paint()
+          ..shader = ui.Gradient.radial(ui.Offset(bx, y - 4), 11, [
+            ui.Color.fromRGBO(255, 170, 80, flicker * a),
+            const ui.Color(0x00ffaa50),
+          ]),
+      );
+    }
+    if (name == 'winter-sparkles') {
+      paint.color = ui.Color.fromRGBO(
+        0,
+        0,
+        0,
+        a * (.5 + .5 * math.sin(clock * 5 + x)).clamp(0, 1),
+      );
+    }
+    _drawSprite(
+      canvas,
+      name,
+      bx,
+      y + 1,
+      p.facing,
+      paint,
+      name == 'winter-sparkles' ? 0 : a,
+      8,
+    );
+    if (name == 'workshop-anvil' && bend) {
+      // a few sparks as the hammer lands.
+      final h = (clock * 6).floor() * 31 + x.toInt();
+      _shadow.color = ui.Color.fromRGBO(255, 214, 110, a);
+      for (var k = 0; k < 3; k++) {
+        final sx = bx + (h >> k) % 7 - 3, sy = y - 8 - (h >> (k + 3)) % 4;
+        canvas.drawRect(ui.Rect.fromLTWH(sx, sy, 1, 1), _shadow);
+      }
     }
   }
 

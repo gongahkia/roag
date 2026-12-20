@@ -2,6 +2,10 @@ part of 'details.dart';
 
 enum District { harbour, market, craft, garden, civic, castle, residential }
 
+/// the neighbourhood of a built cell, its own landmark first.
+District? districtAt(TownLayout layout, int i) =>
+    _districtSite(layout.landmarks[i]) ?? layout.districts[i];
+
 // a landmark has more reach than a shop or a planted courtyard.
 District? _districtSite(Landmark? site) => switch (site) {
   Landmark.boathouse ||

@@ -169,7 +169,8 @@ Update it as work lands.
 | 11c | Regional atmosphere | **Done** |
 | 12a | Multi-row buildings and connected wings | **Done** |
 | 12b | Neighbourhoods shaped by nearby buildings and terrain | **Done** |
-| 12c | Local activities and occasional celebrations | Planned |
+| 12c.1 | Local activities in each neighbourhood | **Done** |
+| 12c.2 | Occasional seasonal celebrations | Planned |
 | 12d | Undo and redo by stroke | Planned |
 
 ## Milestone 0 · Setup (done)
@@ -1074,3 +1075,40 @@ The controls, routes and save format stay the same.
 
 Urizen supplies the plants and doorstep objects. Code draws the coloured
 eaves, rails, awning stripes, brackets, pennants, plinths and shadows.
+
+## Milestone 12c · Local activities and celebrations
+
+Owner decisions (20 December 2026): the recommendations were accepted.
+Build it in two layers. Activities and celebrations stay visual, with
+no rewards, prompts or save fields.
+
+## Milestone 12c.1 · Local activities
+
+Each structure with a door gets one small doorstep outing from its
+neighbourhood. A landmark's own neighbourhood comes first. Residents pick
+these by chance, like the 9c outings, one visitor per spot.
+
+| Neighbourhood | Outing | When |
+|---|---|---|
+| Harbour | Carry a barrel or crate to the door | Day |
+| Market | Carry bread to the door | Morning |
+| Craft | Hammer at an anvil outside a landmark, or carry logs to a home | Day |
+| Garden | Bend over a potted plant | Day |
+| Civic | Sit and read a book or scroll on the step | Day |
+| Castle | Stand guard with a shield | Day and evening |
+| Residential | One home in four has a musician with a lute or harp | Afternoon and evening |
+
+- Café tables and jetty ends hold an evening drink. Half the park lawns
+  hold a picnic of grapes.
+- Morning runs to .35 of the day, daytime to .66 and evening from .55 to
+  .76. Outings already under way finish first. Bedtimes still win.
+- **Landscapes.** In the tundra, one residential or garden home in three
+  lights a small fire outside at dusk. In the desert, many people go
+  indoors from .3 to .45 of the day. In the mushroom forest, people gather
+  beside tall caps at dusk. In the crystal highlands, they polish tall
+  crystals by day. Up to 12 caps or crystals within six cells of town
+  take part.
+- **Art.** Urizen supplies the barrels, crates, bread, logs, anvil, pot,
+  books, scrolls, shields, lute, harp, mugs, grapes, hearth and sparkles.
+  Code draws the anvil sparks, the fire's glow and the sparkle's blink.
+
