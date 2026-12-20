@@ -160,9 +160,8 @@ systems: no needs, jobs, inventories, money or goals.
   passed for that commit. Push and deploy only with the owner's go-ahead.
 - **State on 20 December 2026.** Milestones 0–17d are done, plus a
   playtest fix and a performance pass (below). All 159 tests pass. `main`
-  is at `9294141a` (17's performance check) and is **not pushed**:
-  `origin/main` and the live site are at `927da444`/`90874677` (16a), deployed
-  via `game.yml` run 50587891078 and `pages.yml` run 50588095780.
+  and `origin/main` are at `ef406bee` (the handoff after 17), which is
+  deployed via `game.yml` run 50591947810 and `pages.yml` run 50592133891.
 - **Milestone 17** (living edges and varied buildings) was built straight
   from the owner's go-ahead, in four commits: 17a varied walls, windows and
   doors by block shape; 17b farmland and paddocks at the temperate town's
@@ -274,8 +273,8 @@ licence included).
 
 Milestones 13 (more musical variety), 14a (building on deep water), 15
 (water life and weather on water) and 16a (menu motion, the die/send name
-button, a random opening village) are finished and deployed; 17 (varied
-buildings, farms, nook gardens, carts) is committed but not yet pushed, with the
+button, a random opening village) and 17 (varied buildings, farms, nook
+gardens, carts) are finished and deployed, with the
 playtest fix and performance pass above. The owner approved 13a and 13b by
 ear and played 15 once (reporting the zoom lag and reflections under
 boardwalks, both addressed); nothing since has been played on real devices.
