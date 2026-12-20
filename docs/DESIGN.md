@@ -191,6 +191,7 @@ Update it as work lands.
 | 20a | Speed buttons as pictures | **Done** |
 | 20b | Hamlet lanterns and evening mist by fishers | **Done** |
 | 20c | Well-worn trails become lanes | **Done** |
+| 21a | Old houses gather moss and taller ivy | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -1678,3 +1679,18 @@ never removed otherwise.
 
 Checked in the browser: the 120-home test village run at four times speed
 from day 9.3 to day 20.5 kept 57 lane cells in its save.
+
+## 21 · Towns that live longer
+
+### 21a · Graceful age
+
+Houses keep changing long after they are built:
+
+- **Ivy** on a house of two storeys or more climbs on up the second floor
+  about two weeks after it first appears (a third stage).
+- **Moss** gathers on about half the visible house roofs in temperate and
+  mushroom-forest towns, from day 14 to 22 after building, thickening ten
+  days later. It is code-drawn speckles on the roof and hides under snow.
+  Desert, tundra and crystal towns stay free of moss.
+
+Both follow the blocks' build days like all growth, so nothing is saved.

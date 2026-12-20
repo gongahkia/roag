@@ -383,12 +383,34 @@ class Growth {
         continue;
       }
       final start = 5 + 3 * hash01(seed, b, 63), age = town.age(b);
-      final stage = _after(age, start + 5, reached)
+      // on a house of two storeys or more it reaches the upper floor (21a).
+      final stage = town.storeys[b]! >= 2 && _after(age, start + 14, reached)
+          ? 3
+          : _after(age, start + 5, reached)
           ? 2
           : _after(age, start, reached)
           ? 1
           : 0;
       if (stage > 0) items.add(Detail(Kind.ivy, x, y, variant: stage));
+    }
+
+    // moss gathers on about half the old roofs in damp lands (21a).
+    if (t.landscape == Landscape.temperate ||
+        t.landscape == Landscape.mushroomForest) {
+      for (final MapEntry(key: b, value: h) in town.storeys.entries) {
+        final x = b % w, y = b ~/ w;
+        if (t.at(x, y).afloat || hash(seed, b, 65) % 2 != 0) continue;
+        if (town.heightAt(x, y - 1) >= h || layout.complexes.containsKey(b)) {
+          continue; // the roof is hidden, or not a house's
+        }
+        final start = 14 + 8 * hash01(seed, b, 66), age = town.age(b);
+        final stage = _after(age, start + 10, reached)
+            ? 2
+            : _after(age, start, reached)
+            ? 1
+            : 0;
+        if (stage > 0) items.add(Detail(Kind.moss, x, y, variant: stage));
+      }
     }
   }
 

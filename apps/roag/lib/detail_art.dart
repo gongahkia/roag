@@ -458,13 +458,43 @@ void drawDetail(
               : flowers.$2,
         );
       }
+    case Kind.moss:
+      // soft green speckles on the roof, hidden under snow.
+      if (look.season.snow > .3) return;
+      final h = town?.heightAt(d.x, d.y) ?? 0;
+      if (h == 0) return;
+      final roof = (d.y - h) * _c - (town?.lift(d.x, d.y) ?? 0);
+      final seedBits = hash(d.x, d.y, 36);
+      for (var k = 0; k < (d.variant == 1 ? 7 : 16); k++) {
+        final r = hash(seedBits, k);
+        _fill.color = r.isEven
+            ? const Color(0xcc5f7d3a)
+            : const Color(0xcc7d9a48);
+        canvas.drawRect(
+          Rect.fromLTWH(
+            left + 2 + (r >> 2) % 8,
+            roof + 4 + (r >> 6) % 5,
+            1 + (r >> 10) % 2,
+            1,
+          ),
+          _fill,
+        );
+      }
     case Kind.ivy:
-      // leaves climbing the ground floor from the bottom, column by column.
+      // leaves climbing the ground floor from the bottom, column by column;
+      // on old houses, on up the next floor.
       final base = top + _c, h = hash(d.x, d.y, 34);
       for (var col = 0; col < 12; col++) {
         final r = hash(h, col);
         if (r % 3 == 0) continue;
-        final tall = (r >> 3) % (d.variant == 1 ? 4 : 9) + 1;
+        final tall =
+            (r >> 3) %
+                switch (d.variant) {
+                  1 => 4,
+                  2 => 9,
+                  _ => 18,
+                } +
+            1;
         for (var k = 0; k < tall; k++) {
           if ((r >> (k + 6)) & 3 == 0) continue; // gaps between leaves
           _fill.color = (r >> (k + 9)).isEven

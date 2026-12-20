@@ -41,6 +41,7 @@ enum Kind {
   field,
   walkway,
   doorstep,
+  moss, // on old roofs (21a)
 }
 
 bool groundLayer(Kind k) =>

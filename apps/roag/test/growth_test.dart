@@ -66,6 +66,47 @@ void main() {
     expect(late.where((d) => d.kind == Kind.ivy), isNotEmpty);
   });
 
+  test('old houses gather moss and taller ivy, a little at a time', () {
+    Town tall(double now) {
+      final t = Town(terrain);
+      for (var dx = -6; dx <= 6; dx += 2) {
+        for (var dy = -4; dy <= 4; dy += 4) {
+          t
+            ..raise(mx + dx, my + dy)
+            ..raise(mx + dx, my + dy);
+        }
+      }
+      t.now = now;
+      return t;
+    }
+
+    List<Detail> grown(double day, Kind kind) => [
+      for (final d in Growth(Details(tall(day)), day).items)
+        if (d.kind == kind) d,
+    ];
+    expect(grown(13, Kind.moss), isEmpty); // not before two weeks
+    final some = grown(23, Kind.moss), more = grown(40, Kind.moss);
+    expect(some, isNotEmpty);
+    expect(more.length, greaterThan(some.length ~/ 2));
+    expect(more.where((d) => d.variant == 2), isNotEmpty);
+    expect(more.length, lessThan(21)); // about half the roofs
+    expect(grown(12, Kind.ivy).where((d) => d.variant == 3), isEmpty);
+    expect(grown(30, Kind.ivy).where((d) => d.variant == 3), isNotEmpty);
+    // the dry and snowy lands stay free of moss.
+    final desert = Terrain(0x80000001);
+    final dry = Town(desert)..now = 0;
+    for (var k = 0; k < desert.ground.length; k += 97) {
+      if (dry.storeys.length > 30) break;
+      final x = k % desert.width, y = k ~/ desert.width;
+      if (desert.at(x, y) == Ground.meadow) dry.raise(x, y);
+    }
+    dry.now = 60;
+    expect(
+      Growth(Details(dry), 60).items.where((d) => d.kind == Kind.moss),
+      isEmpty,
+    );
+  });
+
   test('the next change is exactly when something new appears', () {
     var day = 0.0;
     for (var k = 0; k < 6; k++) {
