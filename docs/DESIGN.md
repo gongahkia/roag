@@ -173,7 +173,7 @@ Update it as work lands.
 | 12c.2 | Occasional seasonal celebrations | **Done** |
 | 12d | Undo and redo by stroke | **Done** |
 | 13a | More musical variety: harmony, melody and instruments | **Done** (owner approved by ear) |
-| 13b | More musical variety: groove, form, landscape flavour and no repeats | Planned |
+| 13b | More musical variety: groove, form, landscape flavour and no repeats | **Done** (owner approved by ear) |
 | 14a | Building on deep sea and lakes | Planned |
 
 ## Milestone 0 · Setup (done)
@@ -1208,4 +1208,36 @@ added anywhere in the game. 13a covers harmony, melody and instruments;
 - **Checked.** Headless Chromium played seeds 4, 8, 10 and 16 (covering
   every new voice) for 95 seconds with no errors and output peaks of
   0.32–0.44. The owner listened and approved it on 20 December 2026.
+
+## Milestone 13b · Groove, form, landscape and no repeats
+
+- **Grooves.** Each piece picks lazy kick and snare (40%), brushes and a
+  shaker (25%), half-time (17%), no drums (10%) or a rare 3/4 waltz (8%),
+  which also comps and phrases in threes. When the mood is up, most
+  sections end with a short three-note fill on hand drums.
+- **Forms.** AABA (45%), ABAC (25%) with a third progression and tune for
+  C, through-composed (20%) where the drums, bass or chords sit out some
+  sections, and an ambient drift (10%) with no drums, long chords, a pad,
+  a sparse tune and bass in only half the sections.
+- **Tempo and length.** 60–86 bpm, slower at night. Pieces last two to five
+  minutes; a drift lasts two to three.
+- **Landscapes** lean the choices without forcing them:
+
+| Landscape | Leans towards |
+|---|---|
+| Temperate | Electric piano and guitar chords |
+| Tundra | No drums or brushes, drifts, bell and vibraphone, more pads |
+| Desert | Hand drums for the kick and snare, mixolydian and dorian, guitar, flute |
+| Mushroom forest | Lydian, marimba, half-time and waltzes |
+| Crystal highlands | Lydian, vibraphone chords, bell, drifts, more pads |
+
+- **No repeats.** The player remembers the piece before. The next one
+  avoids its chords (when the mode is the same) and its pair of chord and
+  lead instruments. Nothing is saved.
+- **Synth.** New code-made drums: a low-passed noise brush, a high-passed
+  shaker, and a low and a high hand drum that drop in pitch.
+- **Checked.** Muted headless Chromium played seeds 2 (half-time), 5
+  (brushes), 9 (waltz), 30 (drift) and 3307111766 (desert hand drums)
+  one at a time for 95 seconds each, with no errors and output peaks of
+  0.29–0.38. The owner listened and approved it on 20 December 2026.
 

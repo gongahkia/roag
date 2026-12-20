@@ -46,7 +46,7 @@ class RoagGame extends Game {
   }) : landscape = landscape ?? Landscape.forSeed(seed),
        day = startDay,
        sound = sound ?? Sound(),
-       _player = MusicPlayer(seed);
+       _player = MusicPlayer(seed, landscape ?? Landscape.forSeed(seed));
 
   // audio: ambience beds follow the view; effects follow edits.
   final Sound sound;

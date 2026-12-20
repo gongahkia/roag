@@ -448,6 +448,37 @@ class _WebSound implements Sound {
         o
           ..start(at)
           ..stop(at + .45);
+      case 'brush' || 'shaker':
+        // a brushed snare sweeps; a shaker is a tiny bright hiss.
+        final brush = n.inst == 'brush';
+        final amp = _gain(input);
+        amp.gain
+          ..setValueAtTime(0, at)
+          ..linearRampToValueAtTime(v * (brush ? .09 : .035), at + .012)
+          ..setTargetAtTime(0, at + .015, brush ? .09 : .025);
+        final band = ctx.createBiquadFilter()
+          ..type = brush ? 'lowpass' : 'highpass'
+          ..connect(amp);
+        band.frequency.value = brush ? 3200 : 6500;
+        ctx.createBufferSource()
+          ..buffer = _noise
+          ..connect(band)
+          ..start(at, _random.nextDouble() * .5)
+          ..stop(at + .4);
+      case 'tom' || 'tomhi':
+        // a hand drum: a short thump that drops in pitch.
+        final hi = n.inst == 'tomhi', hz = hi ? 230.0 : 130.0;
+        final amp = _gain(input);
+        amp.gain
+          ..setValueAtTime(v * (hi ? .22 : .32), at)
+          ..setTargetAtTime(0, at, hi ? .07 : .12);
+        final o = _osc('sine', hz, amp);
+        o.frequency
+          ..setValueAtTime(hz, at)
+          ..exponentialRampToValueAtTime(hz * .72, at + .1);
+        o
+          ..start(at)
+          ..stop(at + .5);
       case 'snare' || 'hat':
         final snare = n.inst == 'snare';
         final amp = _gain(input);
