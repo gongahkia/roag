@@ -1746,3 +1746,25 @@ when their lake is frozen; open sea keeps them out in winter.
 - a lane nobody walks on for eight game days grasses over, fading like any
   unused path. Use is counted from when the town was loaded, since the save
   keeps lanes but not when they were last walked.
+
+Checked in the browser with the same village and run: 67 lane cells by day
+20.5 (57 before). The slower rule delays each lane but did not lower the
+count over eleven days, since the busiest routes stay worn regardless; the
+grassing-over only shows once routes change.
+
+### 21 · Performance check
+
+Compared in headless Chromium (software rendering, so absolute frame times
+are high) against the 20c build, one run at a time, on the 518-block test
+town and the 120-home village:
+
+| Case | 20c | 21 |
+|---|---|---|
+| Heavy town zoomed out, game code per frame (`layers`) | 6.1–6.9 ms | 4.7–6.8 ms |
+| Heavy town zoomed out, whole frame (avg) | 112–122 ms | 100–116 ms |
+| Village zoomed in, whole frame (avg) | 88 ms | 69 ms |
+| One edit in the heavy town: scene rows / details, 10-frame average | 20–23 / 4.8–8.5 ms | 16–23 / 4.7–6.5 ms |
+
+Nothing got slower; the differences are within run-to-run noise. The
+largest remaining cost is still rebuilding the scene rows after an edit
+in a very large town.
