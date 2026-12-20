@@ -739,7 +739,8 @@ class RoagGame extends Game {
       canvas,
       view,
       clock,
-      sun * (1 - weather.cloud) * (1 - weather.fog),
+      // single-pixel sparkles vanish when zoomed far out; skip the work.
+      zoom < 2 ? 0 : sun * (1 - weather.cloud) * (1 - weather.fog),
       frozen: season.snow >= .5,
     );
     _harbour.draw(
@@ -1062,8 +1063,8 @@ class RoagGame extends Game {
     );
   }
 
-  // daytime reflections, faint and broken by moving ripples; dimmer at
-  // night, in rain and in fog.
+  // daytime reflections, faint and crossed by moving ripples; dimmer at
+  // night, in rain and in fog. One image draw, with no layer.
   void _drawMirror(
     ui.Canvas canvas,
     ui.Rect view,
@@ -1075,32 +1076,49 @@ class RoagGame extends Game {
     final a =
         .32 * (1 - .75 * night) * (1 - .6 * weather.rain) * (1 - weather.fog);
     if (mirror == null || a <= .01) return;
-    ui.Rect? bounds;
+    final at = _scene!.mirrorAt;
+    final area = ui.Rect.fromLTWH(
+      at.dx,
+      at.dy,
+      mirror.width * 1.0,
+      mirror.height * 1.0,
+    );
+    if (!area.overlaps(view)) return;
+    canvas.drawImage(
+      mirror,
+      at,
+      _mirrorPaint..color = ui.Color.fromRGBO(0, 0, 0, a),
+    );
+    if (zoom < 2) return; // ripples too fine to see from far out
+    _ripple.color = ui.Color.fromRGBO(200, 235, 240, .5 * a);
     for (final r in _scene!.mirrored) {
       if (!r.overlaps(view)) continue;
-      bounds = bounds == null ? r : bounds.expandToInclude(r);
-    }
-    if (bounds == null) return;
-    canvas.saveLayer(bounds, ui.Paint()..color = ui.Color.fromRGBO(0, 0, 0, a));
-    canvas.drawPicture(mirror);
-    final cut = ui.Paint()..blendMode = ui.BlendMode.dstOut;
-    for (final r in _scene!.mirrored) {
-      if (!r.overlaps(view)) continue;
-      for (var k = 0; k < 3; k++) {
-        final y = r.top + (clock * 3 + k * 4 + r.left / 7) % r.height;
+      for (var k = 0; k < 2; k++) {
+        final y = r.top + (clock * 3 + k * 6 + r.left / 7) % r.height;
         final dx = math.sin(clock * 1.7 + k + r.left) * 2;
         canvas.drawRect(
           ui.Rect.fromLTWH(r.left + 2 + dx, y.floorToDouble(), 7, 1),
-          cut,
+          _ripple,
         );
       }
     }
-    canvas.restore();
   }
+
+  final _mirrorPaint = ui.Paint()..filterQuality = ui.FilterQuality.none;
+  final _ripple = ui.Paint();
 
   // rain soaks the boardwalks; they dry over a tenth of a day.
   double _wetness() {
     if (fixedWeather != null) return fixedWeather!.rain;
+    // re-read the weather only every 1/500 of a day.
+    if ((day - _wetAt).abs() < .002) return _wet;
+    _wetAt = day;
+    return _wet = _soak();
+  }
+
+  double _wetAt = -1, _wet = 0;
+
+  double _soak() {
     var wet = 0.0;
     for (var k = 0; k < 6; k++) {
       final back = k * .02;

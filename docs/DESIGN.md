@@ -1310,20 +1310,29 @@ water; 15b adds weather on it.
 
 - **Reflections.** Any building with open water directly south (standing in
   water or at the waterline) reflects its lowest two storeys, flipped at the
-  waterline and clipped to at most two water cells below. They are recorded
-  once with the scene (`SceneLayers.mirror`), then drawn each frame in one
-  layer at 32% opacity, dimmer at night (to a quarter), in rain and in fog,
-  with three thin moving gaps per cell for ripples. Frozen lakes and
-  shallows (snow of .5 or more) reflect nothing; deep sea and rivers still do.
+  waterline and clipped to at most two open water cells below: never under
+  a boardwalk, bridge or jetty, where it showed through the planks. They are
+  baked once with the scene into one image (`SceneLayers.mirror`), then
+  drawn each frame in a single call at 32% opacity, dimmer at night (to a
+  quarter), in rain and in fog, with two thin moving light lines per cell
+  for ripples (only from zoom 2 in). Frozen lakes and shallows (snow of .5
+  or more) reflect nothing; deep sea and rivers still do.
 - **Sun glitter.** Bright twinkling pixels on deep water and unfrozen lakes
   from .25 to .62 of the day, peaking in between, fewer under cloud or fog.
-  Desert water glitters more; crystal highlands glitter lilac. The existing
-  general shimmer stays.
+  Desert water glitters more; crystal highlands glitter lilac. Skipped below
+  zoom 2, where single pixels can't be seen. The existing general shimmer
+  stays.
 - **Ice collars.** In a hard winter (snow from .5, from .35 in the tundra)
   ice rings each foundation that stands beside open deep water. Rowboats
   always wait out the ice.
 - **Wet boardwalks.** Planks darken with a pale sheen at the edges in rain,
-  drying over a tenth of a day (the last six weather samples, .02 apart).
+  drying over a tenth of a day (the last six weather samples, .02 apart,
+  re-read every 1/500 of a day).
+- **After the owner's playtest (20 December 2026).** Reflections showed
+  through boardwalk planks, and zooming out and in felt laggy. The fixes
+  above (no reflections under decks; a baked image instead of a per-frame
+  layer; no glitter or ripples far out; cached wetness) address both.
+  [Unverified] that the lag is gone on the owner's machine.
 - **Mist and fireflies.** Dawn mist (temperate) also drifts over deep water
   and lakes within 5 cells of the town. On summer nights fireflies also
   hover over lake and shallows cells at the shore, with a faint dot

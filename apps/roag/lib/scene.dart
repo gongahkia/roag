@@ -240,7 +240,8 @@ class SceneLayers {
   final List<Window> windows;
   final List<(Offset, int)> lamps; // lamp head, row
   final List<List<Rect>> occluders; // per row: what hides lights behind it
-  Picture? mirror; // daytime reflections, flipped at the waterline
+  Image? mirror; // daytime reflections, flipped at the waterline
+  Offset mirrorAt = Offset.zero; // where the image's top left sits
   final mirrored = <Rect>[]; // the water each reflection covers
 
   void dispose() {
@@ -422,59 +423,64 @@ SceneLayers recordScene(
     }
     pictures[y] = recorder.endRecording();
   }
-  _recordMirror(scene, town, atlas, layout, moving, snow);
+  _recordMirror(scene, town, atlas, details, moving, snow);
   return scene;
 }
 
 // the lowest two storeys of each building that stands over open water,
-// flipped at the waterline and clipped to the water below. Frozen lakes and
-// shallows show none.
+// flipped at the waterline and clipped to the open water below: never under
+// a boardwalk, bridge or jetty. Frozen lakes and shallows show none. Baked
+// once into an image, so each frame draws it in one cheap call.
 void _recordMirror(
   SceneLayers scene,
   Town town,
   SpriteAtlas atlas,
-  TownLayout layout,
+  Details details,
   Map<int, BlockMotion> moving,
   double snow,
 ) {
-  final t = town.terrain;
+  final t = town.terrain, layout = details.layout;
   bool open(int x, int y) {
     if (!t.inside(x, y) || town.heightAt(x, y) > 0) return false;
-    final g = t.at(x, y);
-    if (!g.water) return false;
+    final i = t.index(x, y), g = t.ground[i];
+    if (!g.water || details.paths.containsKey(i)) return false;
+    if (details.jetties.containsKey(i)) return false;
     return g == Ground.deep || g == Ground.river || snow < .5;
   }
 
-  final recorder = PictureRecorder();
-  final canvas = Canvas(recorder);
-  final fill = Paint();
-  var any = false;
+  final shown = <(int, int, int, Path)>[];
+  Rect? bounds;
   for (final e
       in (town.storeys.entries.toList()
         ..sort((a, b) => a.key.compareTo(b.key)))) {
     final i = e.key, x = i % t.width, y = i ~/ t.width;
     if (moving.containsKey(i) || !open(x, y + 1)) continue;
-    final water = (y + 1) * _c;
     final clip = Path();
     for (var k = 1; k <= 2 && open(x, y + k); k++) {
       final cell = Rect.fromLTWH(x * _c, (y + k) * _c, _c, _c);
       clip.addRect(cell);
       scene.mirrored.add(cell);
+      bounds = bounds == null ? cell : bounds.expandToInclude(cell);
     }
+    shown.add((x, y, e.value, clip));
+  }
+  if (bounds == null) return;
+  final recorder = PictureRecorder();
+  final canvas = Canvas(recorder)..translate(-bounds.left, -bounds.top);
+  final fill = Paint();
+  for (final (x, y, h, clip) in shown) {
+    final water = (y + 1) * _c;
     canvas.save();
     canvas.clipPath(clip);
     canvas.translate(0, 2 * water);
     canvas.scale(1, -1);
-    _drawBuilding(canvas, atlas, town, layout, x, y, e.value, fill, [], snow);
+    _drawBuilding(canvas, atlas, town, layout, x, y, h, fill, [], snow);
     canvas.restore();
-    any = true;
   }
   final picture = recorder.endRecording();
-  if (any) {
-    scene.mirror = picture;
-  } else {
-    picture.dispose();
-  }
+  scene.mirror = picture.toImageSync(bounds.width.ceil(), bounds.height.ceil());
+  scene.mirrorAt = bounds.topLeft;
+  picture.dispose();
 }
 
 /// building shadows for the sun's direction, length and strength (see
