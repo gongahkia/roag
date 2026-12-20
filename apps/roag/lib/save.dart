@@ -16,6 +16,7 @@ class WorldSave {
     this.fading, {
     this.name,
     this.landscape = Landscape.temperate,
+    this.lanes = const {},
   });
 
   final String? name;
@@ -33,6 +34,7 @@ class WorldSave {
   final Map<int, (int, double)> blocks;
   final Map<int, double> paths;
   final Map<int, FadingPath> fading;
+  final Set<int> lanes; // worn trails that became lanes (since 20c)
 
   String encode() => jsonEncode({
     if (name != null) 'name': name,
@@ -50,6 +52,7 @@ class WorldSave {
       for (final e in fading.entries)
         [e.key, e.value.$1.mask, e.value.$1.variant, e.value.$2, e.value.$3],
     ],
+    if (lanes.isNotEmpty) 'lanes': (lanes.toList()..sort()),
   });
 
   // validate the complete snapshot before applying any edits.
@@ -111,6 +114,12 @@ class WorldSave {
         number(row[4], 1),
       );
     }
+    final lanes = <int>{
+      for (final c in (data['lanes'] as List?) ?? const []) cell(c),
+    };
+    if (lanes.any((i) => town.terrain.ground[i].water)) {
+      throw const FormatException();
+    }
     return WorldSave(
       day,
       index(data['speed'], speedCount),
@@ -120,6 +129,7 @@ class WorldSave {
       fading,
       name: data['name'] as String?,
       landscape: landscape,
+      lanes: lanes,
     );
   }
 
@@ -129,6 +139,9 @@ class WorldSave {
       town.storeys[e.key] = e.value.$1;
       town.builtAt[e.key] = e.value.$2;
     }
+    town.lanes
+      ..clear()
+      ..addAll(lanes);
     town.revision++;
   }
 }

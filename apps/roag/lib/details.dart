@@ -127,6 +127,7 @@ class Details {
     _commons(open);
     _promenades(open);
     _paths(steps);
+    _lanes();
     // the public square and any paths through a cloister have first claim.
     for (final plan in layout.complexes.values.toSet()) {
       if (plan.form != BuildingForm.cloister) continue;
@@ -775,6 +776,34 @@ class Details {
         _link(cells[k], cells[k + 1]);
       }
       if (keep[c] && meets[c] >= 0) _link(cells.last, meets[c]);
+    }
+  }
+
+  // lanes people wore join whatever road or lane they touch.
+  void _lanes() {
+    final t = town.terrain, w = t.width;
+    final open = [
+      for (final i in town.lanes.toList()..sort())
+        if (!town.storeys.containsKey(i) &&
+            !t.ground[i].water &&
+            !obstacles.contains(i))
+          i,
+    ];
+    final added = <int>[];
+    for (final i in open) {
+      if (paths.containsKey(i)) continue;
+      paths[i] = 0;
+      added.add(i);
+    }
+    for (final i in added) {
+      final x = i % w, y = i ~/ w;
+      for (var d = 0; d < 8; d += 2) {
+        final (dx, dy) = dirs[d];
+        if (!t.inside(x + dx, y + dy)) continue;
+        final j = t.index(x + dx, y + dy);
+        if (!paths.containsKey(j) || paths[i]! & 1 << d != 0) continue;
+        _link(i, j);
+      }
     }
   }
 

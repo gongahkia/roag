@@ -41,4 +41,54 @@ void main() {
     }
     expect(r.trails, isEmpty);
   });
+
+  test('a trail worn deep for two days beside a road becomes a lane', () {
+    final t = Terrain(36);
+    t.ground.fillRange(0, t.ground.length, Ground.meadow);
+    t.elevation.fillRange(0, t.elevation.length, 0);
+    t.props.clear();
+    final town = Town(t)..now = 0;
+    for (final x in [30, 34]) {
+      town
+        ..raise(x, 30)
+        ..raise(x, 30);
+    }
+    town.now = 2.3;
+    var d = Details(town);
+    final r = Residents(town)..sync(d, Growth(d, 2.3).items, 2.3);
+    r.people.clear(); // wear the cells by hand
+    final w = t.width;
+    final road = d.paths.keys.firstWhere(
+      (i) => !d.paths.containsKey(i + w) && !town.storeys.containsKey(i + w),
+    );
+    final trail = road + w, far = road + 3 * w; // beside the road, and not
+    final revision = town.revision;
+    // one game day of steady walking keeps them worn: not yet a lane.
+    void walk(double seconds) {
+      for (var k = 0; k < seconds * 10; k++) {
+        if (k % 50 == 0) {
+          for (var n = 0; n < 20; n++) {
+            r
+              ..tread(trail)
+              ..tread(far);
+          }
+        }
+        r.update(.1, .2, 2.3);
+      }
+    }
+
+    walk(150);
+    expect(town.lanes, isEmpty);
+    walk(160);
+    expect(town.lanes, {trail}); // the far cell touches no road
+    expect(town.revision, greaterThan(revision));
+    d = Details(town);
+    expect(d.paths[trail], isNot(0)); // joined to the road
+    expect(d.paths[road]! & 1 << 2, isNot(0)); // the road links south to it
+    // a building over a lane hides it; taking the building away brings it back.
+    town.raise(trail % w, trail ~/ w);
+    expect(Details(town).paths.containsKey(trail), isFalse);
+    town.lower(trail % w, trail ~/ w);
+    expect(Details(town).paths.containsKey(trail), isTrue);
+  });
 }

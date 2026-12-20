@@ -115,6 +115,9 @@ class Residents {
   // the grass. Not saved: they wear in again as people walk.
   Float32List wear = Float32List(0);
   final _worn = <int>{};
+  // seconds each cell has stayed deeply worn; after two game days beside a
+  // road or lane it becomes a lane itself (20c).
+  final _deep = <int, double>{};
   int wornVersion = 0; // bumps when any cell's trail level changes
   static int trail(double v) =>
       v >= .8 ? 3 : (v >= .4 ? 2 : (v >= .15 ? 1 : 0));
@@ -198,6 +201,7 @@ class Residents {
       if (details.paths.containsKey(i) || town.storeys.containsKey(i)) {
         wear[i] = 0;
         _worn.remove(i);
+        _deep.remove(i);
         wornVersion++;
       }
     }
@@ -731,7 +735,8 @@ class Residents {
   // each crossing wears a cell a little (a trail shows after 3 crossings and
   // is well worn after 14); unused trails grass over in about a quarter of an
   // hour.
-  void _tread(int i) {
+  /// wears a cell as one crossing does.
+  void tread(int i) {
     final d = _details;
     if (i < 0 || d == null || d.paths.containsKey(i)) return;
     if (t.ground[i].water || town.storeys.containsKey(i)) return;
@@ -742,12 +747,35 @@ class Residents {
   }
 
   void _wearAway(double dt) {
+    final lanes = <int>[];
     _worn.removeWhere((i) {
       final before = trail(wear[i]);
       wear[i] = math.max(0, wear[i] - dt / 900);
       if (trail(wear[i]) != before) wornVersion++;
+      if (wear[i] >= 1) {
+        final held = (_deep[i] ?? 0) + dt;
+        _deep[i] = held;
+        if (held >= 2 * secondsPerDay && _besideRoad(i)) lanes.add(i);
+      } else {
+        _deep.remove(i);
+      }
       return wear[i] == 0;
     });
+    for (final i in lanes) {
+      if (town.addLane(i)) _deep.remove(i);
+    }
+  }
+
+  bool _besideRoad(int i) {
+    final paths = _details?.paths;
+    if (paths == null) return false;
+    final w = t.width, x = i % w, y = i ~/ w;
+    for (final (dx, dy) in const [(1, 0), (-1, 0), (0, 1), (0, -1)]) {
+      if (!t.inside(x + dx, y + dy)) continue;
+      final j = t.index(x + dx, y + dy);
+      if (paths.containsKey(j) || town.lanes.contains(j)) return true;
+    }
+    return false;
   }
 
   /// the cells with a visible trail, and how worn: 1 to 3.
@@ -782,7 +810,7 @@ class Residents {
         ..x = tx
         ..y = ty
         ..step = p.step + 1;
-      _tread(cell);
+      tread(cell);
     } else {
       p
         ..x += dx / len * move

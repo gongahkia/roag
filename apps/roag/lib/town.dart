@@ -12,6 +12,19 @@ class Town {
   final builtAt = <int, double>{}; // cell index -> game day it was first built
   double now = 0; // current game day, set by the game each frame
   int revision = 0;
+  // trails people wore into lanes. Kept under buildings (and undo), but a
+  // lane only shows on open land.
+  final lanes = <int>{};
+
+  /// a worn trail becomes a lane. Returns whether anything changed.
+  bool addLane(int i) {
+    if (i < 0 || i >= terrain.ground.length || terrain.ground[i].water) {
+      return false;
+    }
+    if (storeys.containsKey(i) || !lanes.add(i)) return false;
+    revision++;
+    return true;
+  }
 
   /// game days since a cell was built (0 for open cells).
   double age(int i) => builtAt.containsKey(i) ? now - builtAt[i]! : 0;

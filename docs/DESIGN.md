@@ -190,6 +190,7 @@ Update it as work lands.
 | 16b | Menu picture buttons and an instant die | **Done** |
 | 20a | Speed buttons as pictures | **Done** |
 | 20b | Hamlet lanterns and evening mist by fishers | **Done** |
+| 20c | Well-worn trails become lanes | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -1661,3 +1662,19 @@ island, now counts as a hamlet of its own. The hamlet's trade is decided in
 `Details` (it was in growth), and the water within four cells of a fishing
 hamlet's doorstep gathers a soft mist around dusk, in clear weather and
 without snow. The mist reuses the temperate ground-mist drawing.
+
+### 20c · Trails become lanes
+
+A trail cell that stays deeply worn (wear 1.0 or more, about 17 crossings
+kept up) for two game days, and touches a road or another lane, becomes a
+lane: it joins the road network, links to whatever road or lane it touches,
+and wears in like any new path. So lanes grow out from the roads along the
+ways people actually walk. Lanes are kept in a new optional `lanes` list in
+the save, the first new save field since 10b: unlike everything else they
+come from where residents happened to walk, so they cannot be derived again.
+Saves without it load with no lanes. A building over a lane hides it, and
+the lane returns if the building is taken away (undo included). Lanes are
+never removed otherwise.
+
+Checked in the browser: the 120-home test village run at four times speed
+from day 9.3 to day 20.5 kept 57 lane cells in its save.

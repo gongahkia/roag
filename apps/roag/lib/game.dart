@@ -81,6 +81,7 @@ class RoagGame extends Game {
       _ghosts,
       name: townName,
       landscape: landscape,
+      lanes: town.lanes,
     ).encode();
   }
 

@@ -23,6 +23,26 @@ void main() {
     expect(restored.fading[43]!.$1.mask, 85);
     expect(restored.encode(), world.encode());
   });
+  test('lanes round trip; saves from before lanes load with none', () {
+    final world = WorldSave(2, 1, false, {}, {}, {}, lanes: {cell, cell + 1});
+    final town = Town(terrain);
+    final restored = WorldSave.decode(world.encode(), town, 4);
+    restored.restore(town);
+    expect(town.lanes, {cell, cell + 1});
+    expect(restored.encode(), world.encode());
+    final old = WorldSave(2, 1, false, {}, {}, {}).encode();
+    expect(old.contains('lanes'), isFalse);
+    expect(WorldSave.decode(old, Town(terrain), 4).lanes, isEmpty);
+    final water = terrain.ground.indexWhere((g) => g.water);
+    expect(
+      () => WorldSave.decode(
+        WorldSave(2, 1, false, {}, {}, {}, lanes: {water}).encode(),
+        Town(terrain),
+        4,
+      ),
+      throwsFormatException,
+    );
+  });
   test('a named town preserves the original spelling', () {
     final world = WorldSave(1, 0, false, {}, {}, {}, name: 'Willow Brook');
     final restored = WorldSave.decode(world.encode(), Town(terrain), 4);
