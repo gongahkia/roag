@@ -739,6 +739,7 @@ class RoagGame extends Game {
       clock,
       night,
       season.snow,
+      fog: _sky.fog,
     );
     canvas.drawPicture(_scene!.base);
     canvas.drawPicture(_shadows!);

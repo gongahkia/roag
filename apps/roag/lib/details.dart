@@ -319,7 +319,9 @@ class Details {
           len++;
         }
         if (len == 0) continue;
-        final h = hash(seed, i, 23 + d);
+        // an island's jetty faces south, where its rowboat can be seen.
+        final island = t.ground[i].afloat && layout.reach[i] == 0;
+        final h = island && d == 2 ? -1 : hash(seed, i, 23 + d);
         final prev = best[anchor];
         if (prev == null || h < prev.$1) best[anchor] = (h, i, d, len);
       }

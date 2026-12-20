@@ -126,6 +126,21 @@ class Residents {
   Details? _details;
 
   Terrain get t => town.terrain;
+
+  // ducks keep to lakes and the shallows, and to deep water beside buildings.
+  bool _duckWater(int x, int y) {
+    if (!t.inside(x, y)) return false;
+    final g = t.at(x, y);
+    if (g == Ground.lake || g == Ground.shallows) return true;
+    if (g != Ground.deep) return false;
+    for (var v = y - 2; v <= y + 2; v++) {
+      for (var u = x - 2; u <= x + 2; u++) {
+        if (town.heightAt(u, v) > 0 && t.at(u, v).afloat) return true;
+      }
+    }
+    return false;
+  }
+
   double _cx(int i) => (i % t.width) * _c + 6;
   double _cy(int i) => (i ~/ t.width) * _c + 9;
 
@@ -181,6 +196,24 @@ class Residents {
         if (d.kind == Kind.bench) d.y * w + d.x: d.variant == 0 ? 3.5 : 8.5,
     };
     _jettyEnds = {for (final i in details.docks.keys) i: details.jetties[i]!};
+    // some boardwalks have a spot to fish from, beside open water.
+    for (final i in details.paths.keys.toList()..sort()) {
+      final x = i % w, y = i ~/ w;
+      if (!t.ground[i].afloat || hash(t.seed, i, 130) % 3 != 0) continue;
+      if (details.layout.doors.contains(i - w)) continue; // a doorstep
+      for (final d in const [0, 4]) {
+        final (dx, _) = dirs[d];
+        if (!t.inside(x + dx, y)) continue;
+        final j = t.index(x + dx, y);
+        if (t.ground[j].afloat &&
+            !details.paths.containsKey(j) &&
+            !details.jetties.containsKey(j) &&
+            town.heightAt(x + dx, y) == 0) {
+          _jettyEnds[i] = d;
+          break;
+        }
+      }
+    }
     _tending = [...details.gardens, ...details.yards]..sort();
     _junctions = [
       for (final d in details.items)
@@ -358,10 +391,17 @@ class Residents {
       }
     }
     _wildlife(details, grown, near);
-    final water = near.where((i) {
-      final g = t.ground[i];
-      return g == Ground.lake || g == Ground.shallows;
-    }).toList()..sort();
+    final water =
+        near
+            .where(
+              (i) =>
+                  _duckWater(i % w, i ~/ w) &&
+                  !town.storeys.containsKey(i) &&
+                  !details.paths.containsKey(i) &&
+                  !details.jetties.containsKey(i),
+            )
+            .toList()
+          ..sort();
     _resize(Critter.duck, math.min(6, water.length ~/ 6), (_) {
       final cell = water[rng.nextInt(water.length)];
       return Animal(Critter.duck, 'habitat-duck', cell, _cx(cell), _cy(cell));
@@ -725,9 +765,10 @@ class Residents {
         final x = a.cell % w + rng.nextInt(3) - 1;
         final y = a.cell ~/ w + rng.nextInt(3) - 1;
         if (t.inside(x, y) &&
-            (t.at(x, y) == Ground.lake || t.at(x, y) == Ground.shallows) &&
+            _duckWater(x, y) &&
             town.heightAt(x, y) == 0 &&
-            !(_details?.jetties.containsKey(t.index(x, y)) ?? false)) {
+            !(_details?.jetties.containsKey(t.index(x, y)) ?? false) &&
+            !(_details?.paths.containsKey(t.index(x, y)) ?? false)) {
           a.cell = t.index(x, y);
         }
         a

@@ -1,7 +1,8 @@
-import 'dart:math' show sin, cos;
+import 'dart:math' show sin, cos, pi;
 import 'dart:ui';
 
 import 'harbour.dart';
+import 'rng.dart';
 import 'sprites.dart';
 import 'terrain.dart';
 
@@ -26,7 +27,75 @@ void _pixel(
   );
 }
 
+final _scales = _ink(0xffd3e4ea);
+
 extension HarbourArt on Harbour {
+  // now and then a fish jumps near the town, by day, in open water.
+  void _leap(
+    Canvas canvas,
+    SpriteAtlas atlas,
+    Rect view,
+    double clock,
+    double night,
+    double snow,
+    double fog,
+  ) {
+    if (leaps.isEmpty || night > .5 || fog > .5) return;
+    final w = terrain.width;
+    final chance = terrain.landscape == Landscape.tundra ? 12 : 25;
+    const every = 7.0, length = 1.4;
+    final slot = (clock / every).floor();
+    for (final s in [slot - 1, slot]) {
+      final h = hash(terrain.seed, s, 140);
+      if (h % 100 >= chance) continue;
+      final p = (clock - s * every - (h >> 8) % 40 / 10) / length;
+      if (p < 0 || p > 1.6) continue;
+      final seen = [
+        for (final i in leaps)
+          if (view.contains(Offset(i % w * 12.0 + 6, i ~/ w * 12.0 + 6))) i,
+      ];
+      if (seen.isEmpty) return;
+      final cell = seen[(h >> 14) % seen.length];
+      if (terrain.ground[cell] == Ground.lake && snow >= .5) continue; // ice
+      final x = cell % w * 12.0 + 6, y = cell ~/ w * 12.0 + 8;
+      final dir = h & 1 == 0 ? 1.0 : -1.0;
+      void ring(double cx, double q) {
+        _paint
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = .6
+          ..color = Color.fromRGBO(225, 240, 245, .8 * (1 - q));
+        canvas.drawOval(
+          Rect.fromCenter(
+            center: Offset(cx, y + 2),
+            width: 3 + q * 7,
+            height: 1 + q * 3,
+          ),
+          _paint,
+        );
+        _paint.style = PaintingStyle.fill;
+      }
+
+      if (p < .6) ring(x - dir * 5, p / .6);
+      if (p >= 1) {
+        ring(x + dir * 5, (p - 1) / .6);
+        continue;
+      }
+      canvas.save();
+      canvas.translate(
+        (x + dir * (p - .5) * 10).roundToDouble(),
+        (y - sin(p * pi) * 9).roundToDouble(),
+      );
+      canvas.scale(dir, 1);
+      atlas.draw(
+        canvas,
+        'habitat-dolphin-fish',
+        const Rect.fromLTWH(-4, -4, 8, 8),
+        paint: _scales,
+      );
+      canvas.restore();
+    }
+  }
+
   void draw(
     Canvas canvas,
     SpriteAtlas atlas,
@@ -35,9 +104,11 @@ extension HarbourArt on Harbour {
     double day,
     double clock,
     double night,
-    double snow,
-  ) {
+    double snow, {
+    double fog = 0,
+  }) {
     final w = terrain.width;
+    _leap(canvas, atlas, view, clock, night, snow, fog);
     if (night > 0) {
       for (final e in reflections.entries) {
         if (!lit.contains(e.key)) continue;
@@ -139,7 +210,14 @@ extension HarbourArt on Harbour {
 
 void _hull(Canvas c, SpriteAtlas atlas, Boat boat) {
   const cream = Color(0xffffe4af), red = Color(0xffca533e);
-  if (boat == Boat.sail) {
+  if (boat == Boat.row) {
+    atlas.draw(
+      c,
+      'initiative-pilot-boat',
+      const Rect.fromLTWH(-6, -8, 12, 12),
+      paint: _wood,
+    );
+  } else if (boat == Boat.sail) {
     final src = atlas['village-sailboat'].topLeft;
     c.drawImageRect(
       atlas.image,

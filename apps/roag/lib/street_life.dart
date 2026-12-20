@@ -53,7 +53,10 @@ extension on Residents {
     ]) {
       if (!t.inside(x, y)) return;
       final i = t.index(x, y);
-      if (_cost[i].isInfinite || t.ground[i].water || planted.contains(i)) {
+      // on water, only decks: jetties and boardwalks.
+      if (_cost[i].isInfinite ||
+          (t.ground[i].water && _cost[i] > 1) ||
+          planted.contains(i)) {
         return;
       }
       final key = i * 2 + (when == _evening ? 1 : 0);

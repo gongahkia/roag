@@ -6,7 +6,7 @@ import 'landmarks.dart';
 import 'rng.dart';
 import 'terrain.dart';
 
-enum Boat { ferry, skiff, sail }
+enum Boat { ferry, skiff, sail, row }
 
 /// One trip out and back. Position follows the saved game day, including pause.
 class Voyage {
@@ -22,6 +22,7 @@ class Voyage {
       Boat.ferry => (.85, 4.0),
       Boat.skiff => (.58, 7.0),
       Boat.sail => (.32, 0.0),
+      Boat.row => (.4, 12.0), // slow, with a long wait at each end
     };
     if (cells.length < 2 || day <= start) return 0;
     final last = cells.length - 1.0;
@@ -58,6 +59,21 @@ class Harbour {
         open[i] = 1;
         if (g == Ground.deep) sea = true;
       }
+    }
+
+    // open deep water and lakes near the town, where fish leap now and then.
+    final close = <int>{};
+    for (final b in town.storeys.keys) {
+      final bx = b % w, by = b ~/ w;
+      for (var dy = -5; dy <= 5; dy++) {
+        for (var dx = -5; dx <= 5; dx++) {
+          if (t.inside(bx + dx, by + dy)) close.add(t.index(bx + dx, by + dy));
+        }
+      }
+    }
+    for (final i in close.toList()..sort()) {
+      final g = t.ground[i];
+      if (open[i] != 0 && (g == Ground.deep || g == Ground.lake)) leaps.add(i);
     }
 
     // prefer water directly below the facade, then either side or beyond the roof.
@@ -98,6 +114,7 @@ class Harbour {
   final Terrain terrain;
   final trips = <Voyage>[];
   final reflections = <int, int>{}; // building -> open water
+  final leaps = <int>[]; // where a fish may jump
 
   void _fromDocks(Details details, List<int> tips, Uint8List open) {
     final t = terrain, w = t.width;
@@ -166,8 +183,44 @@ class Harbour {
     }
 
     double built(int tip) => details.town.builtAt[details.docks[tip]]!;
+    // an island rows to the nearest boardwalk, shore or other jetty.
+    final reach = details.layout.reach;
+    bool island(int tip) {
+      final home = details.docks[tip]!;
+      return t.ground[home].afloat && reach[home] == 0;
+    }
+
+    final islands = [
+      for (final tip in berths.keys)
+        if (island(tip)) tip,
+    ];
+    if (islands.isNotEmpty) {
+      final landing = <int, int>{};
+      for (var i = 0; i < open.length; i++) {
+        if (open[i] == 0) continue;
+        final x = i % w, y = i ~/ w;
+        for (final (dx, dy) in const [(1, 0), (-1, 0), (0, 1), (0, -1)]) {
+          if (!t.inside(x + dx, y + dy)) continue;
+          final j = t.index(x + dx, y + dy), g = t.ground[j];
+          if (details.paths.containsKey(j) ||
+              (!g.water && g != Ground.rock) ||
+              (details.docks.containsKey(j) && !island(j))) {
+            landing[i] = j;
+            break;
+          }
+        }
+      }
+      for (final tip in islands.take(8)) {
+        final route = search(
+          berths[tip]!,
+          details.jetties[tip]!,
+          targets: landing,
+        );
+        if (route.isNotEmpty) _add(open, Boat.row, route, built(tip));
+      }
+    }
     // bound route searches while dragging along a crowded coast.
-    final active = berths.keys.take(16);
+    final active = berths.keys.where((tip) => !island(tip)).take(16);
     final waiting = active.toSet();
     while (waiting.length > 1) {
       final tip = waiting.first;

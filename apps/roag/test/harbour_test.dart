@@ -58,7 +58,11 @@ void main() {
     }
     final d = Details(town), h = Harbour(d);
     checkWater(d, h);
-    expect(h.trips.map((route) => route.boat).toSet(), Boat.values.toSet());
+    expect(h.trips.map((route) => route.boat).toSet(), {
+      Boat.ferry,
+      Boat.skiff,
+      Boat.sail,
+    }); // no islands here
     final ferry = h.trips.singleWhere((r) => r.boat == Boat.ferry);
     expect(ferry.cells.any((i) => i ~/ w >= 16), isTrue);
     for (final trip in h.trips.where((v) => v.boat != Boat.sail)) {

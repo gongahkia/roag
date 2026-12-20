@@ -175,6 +175,8 @@ Update it as work lands.
 | 13a | More musical variety: harmony, melody and instruments | **Done** (owner approved by ear) |
 | 13b | More musical variety: groove, form, landscape flavour and no repeats | **Done** (owner approved by ear) |
 | 14a | Building on deep sea and lakes | **Done** |
+| 15a | Water life: fish, fishing, rowboats, ducks | **Done** |
+| 15b | Weather on water: reflections, glitter, ice collars, wet boardwalks, mist, fireflies | Planned |
 
 ## Milestone 0 · Setup (done)
 
@@ -1271,4 +1273,36 @@ from the blocks.
   between reaching an island) plus the existing water-walking test. A muted
   headless screenshot of a lake town (seed 3) showed foundations,
   boardwalks with residents on them, and an island.
+
+## Milestone 15 · Water life and weather on water
+
+Owner decisions (20 December 2026): accept the recommendations. Visual
+only, no save fields, no sound, no wading birds. 15a adds life on the
+water; 15b adds weather on it.
+
+## Milestone 15a · Water life
+
+- **Leaping fish.** Open deep water and lakes within 5 cells of a building
+  (`Harbour.leaps`). Every 7 seconds there is a one-in-four chance (one in
+  eight in the tundra) that a fish in view jumps: a 1.4-second arc with a
+  ring where it leaves and lands. Never at night, in fog or on a frozen lake.
+- **Rowboats.** Each island (a building in water that no boardwalk reaches)
+  rows from its jetty to the nearest landing: open water beside a boardwalk,
+  dry ground or another jetty. Slow, with a long wait at each end, and held
+  by ice like the other boats. Islands get no ferries or skiffs. An island's
+  jetty faces south when it can, so the boat isn't hidden behind it.
+- **Fishing from boardwalks.** One boardwalk cell in three with open water
+  beside it (east or west) is a fishing spot, alongside jetty ends.
+- **Ducks** also paddle in deep water within 2 cells of a building in water.
+  They never sit on a boardwalk, a jetty or a building.
+- **Fixed from 12c.** Street-life stops on water were always rejected, so
+  the evening drink at jetty ends never happened. Decks (jetties and
+  boardwalks) now take stops.
+- **Art.** Urizen: `initiative-pilot-boat` for rowboats and
+  `habitat-dolphin-fish` (drawn at 8 px, tinted silver) for fish.
+  Code-drawn: the splash rings.
+- **Checked.** 3 new tests (island rowboat route and leap cells, fishing and
+  drinks on decks, ducks beside buildings). A muted screenshot of the seed 3
+  lake town showed the island's south jetty and its rowboat at the shore.
+  [Unverified] how a leaping fish looks in motion.
 
