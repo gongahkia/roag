@@ -1,7 +1,7 @@
 # ROAG handoff (updated 20 December 2026)
 
 This is the briefing for a Claude Code session that is seeing ROAG for the
-first time. It covers milestones 0–18a. `docs/DESIGN.md` is the source of
+first time. It covers milestones 0–19d. `docs/DESIGN.md` is the source of
 truth for rules and art; this file explains how to work and what comes next.
 
 ## What ROAG is
@@ -158,10 +158,22 @@ systems: no needs, jobs, inventories, money or goals.
   `pages.yml` publishes only when run by hand
   (`gh workflow run pages.yml --ref main`), and only after `game.yml` has
   passed for that commit. Push and deploy only with the owner's go-ahead.
-- **State on 20 December 2026.** Milestones 0–18a are done, plus a
-  playtest fix and a performance pass (below). All 163 tests pass. `main`
-  and `origin/main` are at `3726a86a` (18a), which is deployed via
-  `game.yml` run 50593462976 and `pages.yml` run 50593697378.
+- **State on 20 December 2026.** Milestones 0–19d are done, plus a
+  playtest fix and a performance pass (below). All 167 tests pass. `main`
+  is at the handoff after 19d and is **not pushed**: `origin/main` and the
+  live site are at 18a (`3726a86a` deployed via `game.yml` run 50593462976
+  and `pages.yml` run 50593697378; `a7d436e6` is its handoff).
+- **Milestone 19** (character of place), built from the owner's go-ahead:
+  19a far hamlets take on a trade (fishing, woodcutting, farmstead) from
+  their land; 19b residents wear trails into open ground (not saved; open
+  land now costs 3 to walk instead of 5); 19c every landscape farms its own
+  way; 19d each seasonal gathering gets its own tune, once per evening and
+  never over another piece (approved by ear). Details in `docs/DESIGN.md`
+  §19. Speed matched 18a in the Dart benchmark.
+- **Listening pages** for gathering music: after a release build, write
+  `build/site/listen-<name>.html` pages that put the seed-36 bonfire save
+  (scratchpad `bonfire.json`, festival days 1, 8, 11, 18) into
+  `localStorage` at day + .595 and open `?seed=36`; they are not committed.
 - **Milestone 18a** (separate hamlets): roads no longer join every door
   however far apart. A doorstep's road is kept only if its weight is at most
   12 + 2√(doors on the larger side); boardwalks weigh as plain distance.
@@ -214,7 +226,7 @@ systems: no needs, jobs, inventories, money or goals.
   `District` have no equality to fingerprint). Zoomed-out images cost
   [Unverified] roughly 10–100 MB of GPU memory on a large town.
 
-## Code map (`apps/roag/lib`, about 14,800 lines)
+## Code map (`apps/roag/lib`, about 15,300 lines)
 
 **World and edits**
 
@@ -280,7 +292,9 @@ licence included).
 Milestones 13 (more musical variety), 14a (building on deep water), 15
 (water life and weather on water) and 16a (menu motion, the die/send name
 button, a random opening village) and 17 (varied buildings, farms, nook
-gardens, carts) and 18a (separate hamlets) are finished and deployed, with the
+gardens, carts) and 18a (separate hamlets) are finished and deployed; 19
+(hamlet trades, worn trails, landscape farms, gathering tunes) is committed
+but not yet pushed, with the
 playtest fix and performance pass above. The owner approved 13a and 13b by
 ear and played 15 once (reporting the zoom lag and reflections under
 boardwalks, both addressed); nothing since has been played on real devices.
@@ -297,12 +311,18 @@ boardwalks, both addressed); nothing since has been played on real devices.
   - No special celebration music.
   - 14a: shallows houses now get doors and boardwalks too; boardwalks
     carry no lamps, signs or benches; boardwalks cost 5 to route through.
-- **Ideas the owner was offered and hasn't picked yet:** share links (one "Copy link" menu line), a gentler first
-  minute, and seasonal-celebration music.
+- **The owner declined for now:** share links ("Copy link") and removing
+  the first-play hint toast.
+- **Ideas the owner was offered and hasn't picked yet:** a gentler first
+  minute.
 - A note recorded after milestone 9 about named towns and terrain
   exploration is covered by milestone 10.
 
 **Unverified so far:**
+
+- Milestone 19 in ordinary play: how often hamlets get trades, how fast
+  trails show at ×1, other landscapes' farms on real maps, and the harbour
+  night tune (no test town has a harbour)
 
 - 18a on non-temperate maps (e.g. the owner's desert town) and how often
   hamlets appear in ordinary play
