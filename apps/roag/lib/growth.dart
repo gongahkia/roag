@@ -243,18 +243,15 @@ class Growth {
       return false;
     }
 
-    // farmland spreads from the town's quiet edge over temperate meadow:
-    // 3x3 blocks 2-3 cells from homes are tilled, sprout, then ripen, with a
-    // scarecrow and later hay; some become paddocks with a fence along the
-    // front, a trough and a few animals. The busy middle stays open.
-    if (t.landscape == Landscape.temperate) {
-      const crops = [
-        'village-wheat',
-        'farm-corn',
-        'farm-cabbage',
-        'vegetables',
-      ];
-      const herds = ['yard-cow', 'yard-pig', 'yard-hen', 'yard-horse'];
+    // farmland spreads from the town's quiet edge over meadow: 3x3 blocks
+    // 2-3 cells from homes are tilled, sprout, then ripen, with a marker (a
+    // scarecrow, a drying rack, sacks) and later hay; some become paddocks
+    // with a fence along the front, a trough and a few animals; in the desert
+    // some become date-palm groves. Each landscape farms its own way. The busy
+    // middle stays open.
+    {
+      final farm = _farms[t.landscape]!;
+      final crops = farm.crops, herds = farm.herds;
       // homes within 3 cells, from a summed-area table of built cells.
       final sums = Int32List((w + 1) * (t.height + 1));
       for (var y = 0; y < t.height; y++) {
@@ -287,6 +284,7 @@ class Growth {
         if (cells.length < 4) continue; // a scrap of land stays meadow
         final pick = hash(seed, b, 70) % 10;
         if (pick >= 7) continue;
+        final grove = farm.groves && pick >= 3 && pick < 5;
         final age = cells.map((c) => near[c]!.$2).reduce(math.max);
         final start = 2 + 2 * hash01(seed, b, 71);
         if (!_after(age, start, reached)) continue;
@@ -306,7 +304,18 @@ class Growth {
           dy: dy,
         );
         final spot = cells[hash(seed, b, 74) % cells.length];
-        if (pick < 5) {
+        if (grove) {
+          // palms on every other cell, one more each day after the first.
+          var k = 0;
+          for (final c in cells) {
+            if ((c % w + c ~/ w).isOdd) continue;
+            if (!_after(age, start + k++ * .7, reached)) break;
+            final palm = hash(seed, c, 79).isEven
+                ? 'habitat-palm-a'
+                : 'habitat-palm-b';
+            items.add(at(c, Kind.growth, 27, palm, -2));
+          }
+        } else if (pick < 5) {
           final crop = crops[hash(seed, b, 72) % crops.length];
           final stage = _after(age, start + 2 + hash01(seed, b, 73), reached)
               ? 2
@@ -317,7 +326,7 @@ class Growth {
             items.add(at(c, Kind.field, 10 + stage, crop));
           }
           if (stage == 2) {
-            items.add(at(spot, Kind.growth, 20, 'farm-scarecrow', -2));
+            items.add(at(spot, Kind.growth, 20, farm.marker, -2));
             if (_after(age, start + 5 + hash01(seed, b, 76), reached)) {
               final hay = cells[(cells.indexOf(spot) + 1) % cells.length];
               items.add(at(hay, Kind.growth, 21, 'farm-hay'));
@@ -403,3 +412,45 @@ class Growth {
   bool _after(double age, double delay, bool Function(double) reached) =>
       reached(day - age + delay);
 }
+
+/// how a landscape farms: what grows in its fields, what grazes its
+/// paddocks, what stands in a ripe field, and whether it plants groves.
+class _Farm {
+  const _Farm(this.crops, this.herds, this.marker, {this.groves = false});
+  final List<String> crops, herds;
+  final String marker;
+  final bool groves;
+}
+
+const _farms = {
+  Landscape.temperate: _Farm(
+    ['village-wheat', 'farm-corn', 'farm-cabbage', 'vegetables'],
+    ['yard-cow', 'yard-pig', 'yard-hen', 'yard-horse'],
+    'farm-scarecrow',
+  ),
+  // vines and date palms; goats and llamas.
+  Landscape.desert: _Farm(
+    ['works-grapes', 'farm-carrot'],
+    ['yard-goat', 'yard-llama'],
+    'hamlet-bucket',
+    groves: true,
+  ),
+  // hardy roots and greens, fish drying on racks; goats and ponies.
+  Landscape.tundra: _Farm(
+    ['farm-cabbage', 'farm-carrot'],
+    ['yard-goat', 'yard-horse'],
+    'hamlet-net',
+  ),
+  // mushroom beds; pigs and hens.
+  Landscape.mushroomForest: _Farm(
+    ['mushroom', 'wild-mushrooms'],
+    ['yard-pig', 'yard-hen'],
+    'hamlet-sack',
+  ),
+  // terraced roots and greens; llamas and goats.
+  Landscape.crystalHighlands: _Farm(
+    ['farm-carrot', 'farm-cabbage', 'vegetables'],
+    ['yard-llama', 'yard-goat'],
+    'farm-scarecrow',
+  ),
+};

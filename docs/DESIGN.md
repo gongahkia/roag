@@ -185,6 +185,7 @@ Update it as work lands.
 | 18a | Far groups of buildings keep their own lanes as hamlets | **Done** |
 | 19a | Hamlets take on a trade from the land around them | **Done** |
 | 19b | Trails wear into the grass where people walk | **Done** |
+| 19c | Every landscape farms its own way | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -1566,3 +1567,21 @@ hamlet's axe.
 Checked: a test that 15 minutes of walking leaves trails only on open land,
 and that they are gone after half an hour with no one out; a screenshot
 after 2.5 minutes at ×4 shows the first faint trails.
+
+### 19c · Landscape farms
+
+17b's farmland now grows in every landscape (same placement rules), each
+with its own crops, herds and the marker that stands in a ripe field:
+
+| Landscape | Crops | Herds | Marker |
+|---|---|---|---|
+| Temperate | wheat, corn, cabbage, vegetables | cow, pig, hen, horse | scarecrow |
+| Desert | vines, carrots; 2 in 10 blocks are date-palm groves | goat, llama | well bucket |
+| Tundra | cabbage, carrots | goat, pony | drying rack (net) |
+| Mushroom forest | mushroom beds | pig, hen | sacks |
+| Crystal highlands | carrots, cabbage, vegetables | llama, goat | scarecrow |
+
+A grove plants a palm on every other cell, one more about every 0.7 days.
+New Urizen mappings: llama, carrot. Checked: a test per landscape that only
+its own crops and herds appear (and palms in the desert); a screenshot of a
+desert village with vines, a bucket, hay and llamas.

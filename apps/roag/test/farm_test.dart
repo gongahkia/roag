@@ -63,14 +63,47 @@ void main() {
     expect(walking, containsAll(herd));
   });
 
-  test('other landscapes keep their wild edges', () {
-    final t = Terrain(3793781010); // tundra
-    t.ground.fillRange(0, t.ground.length, Ground.meadow);
-    final town = Town(t)..now = 1;
-    for (var x = 20; x < 100; x += 7) {
-      town.raise(x, 30);
+  test('each landscape farms its own way', () {
+    const expected = {
+      0x80000000: ({'mushroom', 'wild-mushrooms'}, {'yard-pig', 'yard-hen'}),
+      0x80000001: (
+        {'farm-carrot', 'farm-cabbage', 'vegetables'},
+        {'yard-llama', 'yard-goat'},
+      ),
+      0x80000002: (
+        {'farm-cabbage', 'farm-carrot'},
+        {'yard-goat', 'yard-horse'},
+      ),
+      0x80000003: (
+        {'works-grapes', 'farm-carrot'},
+        {'yard-goat', 'yard-llama'},
+      ),
+    };
+    for (final MapEntry(key: seed, value: (crops, herds)) in expected.entries) {
+      final t = Terrain(seed);
+      t.ground.fillRange(0, t.ground.length, Ground.meadow);
+      t.props.clear();
+      final town = Town(t)..now = 1;
+      for (var y = 20; y < 60; y += 7) {
+        for (var x = 20; x < 100; x += 7) {
+          town.raise(x, y);
+        }
+      }
+      final grown = grow(town, Details(town), 12);
+      final fields = {
+        for (final i in grown)
+          if (i.kind == Kind.field) i.sprite,
+      };
+      final animals = {
+        for (final i in grown)
+          if (i.kind == Kind.yard && i.variant == 1) i.sprite,
+      };
+      expect(fields, isNotEmpty, reason: t.landscape.name);
+      expect(crops.containsAll(fields), isTrue, reason: '$fields');
+      expect(herds.containsAll(animals), isTrue, reason: '$animals');
+      if (t.landscape == Landscape.desert) {
+        expect(grown.where((i) => i.variant == 27), isNotEmpty); // palms
+      }
     }
-    final grown = grow(town, Details(town), 12);
-    expect(grown.where((i) => i.kind == Kind.field), isEmpty);
   });
 }
