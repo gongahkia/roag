@@ -8,7 +8,9 @@ import 'weather.dart';
 /// one note or drum hit. [beat] counts from the start of its bar.
 class Note {
   const Note(this.inst, this.beat, this.dur, this.midi, this.vel);
-  final String inst; // ep, bell, bass, pad, kick, snare, hat
+  // keys: ep, guitar, vibes, organ; leads: bell, flute, marimba (or a key);
+  // bass, upright, pad, kick, snare, hat.
+  final String inst;
   final double beat, dur; // in beats
   final int midi; // 0 for drums
   final double vel; // 0..1
@@ -69,9 +71,14 @@ const _shapes = <String, List<int>>{
   'm7b5': [0, 3, 6, 10],
   '7b9': [0, 4, 7, 10, 13],
   'sus': [0, 5, 7, 10, 14],
+  '6/9': [0, 4, 7, 9, 14],
+  'm11': [0, 3, 10, 14, 17],
+  'add9': [0, 4, 7, 14],
+  '7sus': [0, 5, 7, 10],
 };
 
-// one chord per bar: (semitones above the key, shape).
+// one chord per bar, (semitones above the key, shape), four or eight bars,
+// in five modes.
 const _major = <List<(int, String)>>[
   [(2, 'm9'), (7, 'dom13'), (0, 'maj9'), (9, 'm9')],
   [(5, 'maj7'), (4, 'm7'), (2, 'm9'), (0, 'maj9')],
@@ -79,6 +86,30 @@ const _major = <List<(int, String)>>[
   [(0, 'maj7'), (9, 'm9'), (2, 'm9'), (7, 'dom9')],
   [(5, 'maj9'), (7, 'dom13'), (4, 'm7'), (9, 'm9')],
   [(2, 'm9'), (7, 'dom9'), (4, 'm7'), (9, '7b9')],
+  [(0, 'maj9'), (4, 'm7'), (9, 'm9'), (5, '6/9')],
+  [(5, 'maj9'), (0, 'add9'), (5, 'maj9'), (7, '7sus')],
+  [(9, 'm9'), (2, 'm9'), (7, 'dom9'), (0, 'maj9')],
+  [(0, 'maj9'), (10, 'dom9'), (5, 'maj9'), (0, 'add9')],
+  [
+    (0, '6/9'),
+    (2, 'm11'),
+    (4, 'm7'),
+    (5, 'maj9'),
+    (0, 'maj9'),
+    (9, 'm9'),
+    (2, 'm9'),
+    (7, '7sus'),
+  ],
+  [
+    (0, 'maj7'),
+    (2, 'm9'),
+    (4, 'm7'),
+    (5, 'maj7'),
+    (2, 'm9'),
+    (7, 'dom13'),
+    (0, 'maj9'),
+    (0, '6/9'),
+  ],
 ];
 const _minor = <List<(int, String)>>[
   [(0, 'm9'), (5, 'm9'), (10, 'dom13'), (3, 'maj7')],
@@ -86,7 +117,68 @@ const _minor = <List<(int, String)>>[
   [(0, 'm9'), (0, 'm9'), (5, 'm7'), (5, 'm7')],
   [(8, 'maj9'), (10, 'dom9'), (0, 'm9'), (0, 'm9')],
   [(0, 'm7'), (10, 'sus'), (8, 'maj7'), (7, '7b9')],
+  [(0, 'm9'), (3, 'maj7'), (8, 'maj9'), (7, '7sus')],
+  [(5, 'm9'), (0, 'm9'), (5, 'm9'), (7, '7b9')],
+  [(0, 'm9'), (10, 'add9'), (8, '6/9'), (10, 'add9')],
+  [(8, 'maj7'), (7, 'm7'), (5, 'm9'), (0, 'm9')],
+  [
+    (0, 'm11'),
+    (10, '7sus'),
+    (8, 'maj7'),
+    (10, 'dom9'),
+    (0, 'm9'),
+    (5, 'm9'),
+    (3, 'maj9'),
+    (7, '7b9'),
+  ],
 ];
+const _dorian = <List<(int, String)>>[
+  [(0, 'm9'), (5, 'dom9'), (0, 'm9'), (5, 'dom9')],
+  [(0, 'm11'), (0, 'm11'), (5, 'dom13'), (5, 'dom13')],
+  [(0, 'm9'), (2, 'm7'), (3, 'maj7'), (5, 'dom9')],
+  [
+    (0, 'm11'),
+    (10, '6/9'),
+    (5, 'dom9'),
+    (0, 'm9'),
+    (3, 'maj9'),
+    (2, 'm7'),
+    (5, '7sus'),
+    (5, 'dom9'),
+  ],
+];
+const _lydian = <List<(int, String)>>[
+  [(0, 'maj7#11'), (2, 'dom9'), (0, 'maj7#11'), (2, 'dom9')],
+  [(0, 'maj9'), (2, 'add9'), (7, 'm9'), (0, 'maj7#11')],
+  [
+    (0, '6/9'),
+    (2, 'dom9'),
+    (4, 'm7'),
+    (2, 'dom9'),
+    (0, 'maj7#11'),
+    (11, 'm7'),
+    (9, 'm9'),
+    (2, 'dom9'),
+  ],
+];
+const _mixolydian = <List<(int, String)>>[
+  [(0, 'dom9'), (10, 'maj9'), (5, 'maj9'), (0, 'dom9')],
+  [(0, '7sus'), (0, 'dom9'), (10, '6/9'), (5, 'add9')],
+  [(0, 'dom13'), (10, 'maj7'), (7, 'm7'), (0, 'dom9')],
+];
+
+/// the colour of a piece: its chords and the notes of its tunes.
+enum Mode {
+  major([0, 2, 4, 7, 9], _major),
+  lydian([0, 2, 4, 6, 9], _lydian),
+  mixolydian([0, 2, 4, 7, 10], _mixolydian),
+  minor([0, 3, 5, 7, 10], _minor),
+  dorian([0, 2, 3, 7, 9], _dorian);
+
+  const Mode(this.scale, this.pool);
+  final List<int> scale; // five notes, for the tunes
+  final List<List<(int, String)>> pool;
+}
 
 // electric piano rhythms over a bar: (beat, length).
 const _comps = <List<(double, double)>>[
@@ -97,39 +189,51 @@ const _comps = <List<(double, double)>>[
   [(0, 3.5)],
 ];
 
-/// one seeded piece: key, tempo, chords, parts and its form.
+/// one seeded piece: key, mode, tempo, chords, band, tunes and its form.
 class Piece {
   Piece(this.seed, this.index, Mood mood) {
     int h(int k) => hash(seed, index, 3100 + k);
     final r = Rng(h(0));
     minor = hash01(seed, index, 3099) < mood.minor;
+    final m = r.nextDouble();
+    mode = minor
+        ? (m < .35 ? Mode.dorian : Mode.minor)
+        : (m < .2
+              ? Mode.lydian
+              : m < .4
+              ? Mode.mixolydian
+              : Mode.major);
     tempo = 68 + (6 * (1 - mood.night)).round() + r.nextInt(5); // 68-79 bpm
     swing = .08 + .06 * r.nextDouble();
     key = r.nextInt(12);
-    final pool = minor ? _minor : _major;
-    var chords = pool[r.nextInt(pool.length)];
-    // season colour: wintry chords hang, summer ones stretch.
-    chords = [
-      for (final (deg, shape) in chords)
-        (
-          deg,
-          switch ((mood.season, shape)) {
-            (3, 'maj9') => 'maj7#11',
-            (3, 'dom9' || 'dom13') => 'sus',
-            (1, 'dom9') => 'dom13',
-            _ => shape,
-          },
-        ),
-    ];
-    progression = chords;
-    _voice();
+    final pool = mode.pool, a = r.nextInt(pool.length);
+    // the B section has chords of its own where the mode has more than one.
+    final b = (a + 1 + r.nextInt(math.max(1, pool.length - 1))) % pool.length;
+    progression = _season(pool[a], mood);
+    bridge = _season(pool[b], mood);
     comp = _comps[r.nextInt(_comps.length)];
     pad =
         r.nextDouble() < .3 + .4 * mood.night + .3 * (mood.season == 3 ? 1 : 0);
-    lead = mood.season == 0 || mood.season == 3 || r.nextDouble() < .3
-        ? 'bell'
-        : 'ep';
-    _motif(r);
+    // a small band: something to comp, something to sing, a bass.
+    final k = r.nextDouble();
+    keys = k < .5
+        ? 'ep'
+        : k < .7
+        ? 'guitar'
+        : k < .85
+        ? 'vibes'
+        : 'organ';
+    const leads = ['ep', 'bell', 'flute', 'marimba', 'vibes', 'guitar'];
+    var lead = mood.season == 0 || mood.season == 3
+        ? (r.nextDouble() < .5 ? 'bell' : leads[r.nextInt(leads.length)])
+        : leads[r.nextInt(leads.length)];
+    if (lead == keys) lead = keys == 'bell' ? 'flute' : 'bell';
+    this.lead = lead;
+    bass = r.nextDouble() < .6 ? 'bass' : 'upright';
+    phrase = r.nextDouble() < .5 ? 2 : 4;
+    tuneA = _tune(r, .26);
+    tuneB = _tune(r, .34);
+    sequence = const [2, 1, -1, 3][r.nextInt(4)];
     final seconds = 180 + 120 * r.nextDouble(); // 3-5 minutes
     final body = ((seconds / barSeconds - 8) / 8).round().clamp(2, 40) * 8;
     form = ['intro', 'intro', 'intro', 'intro'];
@@ -140,36 +244,66 @@ class Piece {
     }
     form = form.sublist(0, 4 + body)
       ..addAll(['outro', 'outro', 'outro', 'end']);
+    // now and then the last A lifts a whole step, and stays up to the end.
+    if (r.nextDouble() < .2) {
+      for (var i = form.length - 1; i > 4; i--) {
+        if (form[i] == 'A' && form[i - 1] != 'A') {
+          liftFrom = i;
+          break;
+        }
+      }
+    }
+    _voicings = {
+      for (final lift in {0, if (liftFrom < form.length) 2})
+        for (final b in [false, true])
+          (b, lift): _voice(b ? bridge : progression, (key + lift) % 12),
+    };
+    voicings = _voicings[(false, 0)]!;
   }
+
+  // season colour: wintry chords hang, summer ones stretch.
+  static List<(int, String)> _season(List<(int, String)> chords, Mood mood) => [
+    for (final (deg, shape) in chords)
+      (
+        deg,
+        switch ((mood.season, shape)) {
+          (3, 'maj9') => 'maj7#11',
+          (3, 'dom9' || 'dom13') => 'sus',
+          (1, 'dom9') => 'dom13',
+          _ => shape,
+        },
+      ),
+  ];
 
   final int seed, index;
   late final bool minor, pad;
-  late final int tempo, key;
+  late final Mode mode;
+  late final int tempo, key, phrase, sequence;
   late final double swing; // how late the off-beats fall, in beats
-  late final List<(int, String)> progression;
-  late final List<List<int>> voicings; // electric piano notes per chord
+  late final List<(int, String)> progression, bridge;
+  late final List<List<int>> voicings; // the A section's chords, unlifted
+  late final Map<(bool, int), List<List<int>>> _voicings;
   late final List<(double, double)> comp;
-  late final String lead;
-  late final List<(double, double, int)> motif; // beat in 2 bars, length, step
+  late final String keys, lead, bass;
+  late final List<(double, double, int)> tuneA, tuneB; // beat, length, step
   late List<String> form; // role of each bar
+  int liftFrom = 1 << 30; // the bar the key lifts from, if it does
 
   int get bars => form.length;
   double get beatSeconds => 60 / tempo;
   double get barSeconds => 4 * beatSeconds;
   double get seconds => bars * barSeconds;
 
-  int _root(int k) => (key + progression[k % progression.length].$1) % 12;
-
   // rootless close voicings, each led smoothly from the last.
-  void _voice() {
+  static List<List<int>> _voice(List<(int, String)> chords, int key) {
     var centre = 63.0;
-    voicings = [];
-    for (var k = 0; k < progression.length; k++) {
-      final shape = _shapes[progression[k].$2]!;
-      final tones = shape.length > 4 ? shape.sublist(1) : shape;
+    final out = <List<int>>[];
+    for (final (deg, shape) in chords) {
+      final ivs = _shapes[shape]!;
+      final tones = ivs.length > 4 ? ivs.sublist(1) : ivs;
       final notes = <int>[];
       for (final iv in tones) {
-        final pc = (_root(k) + iv) % 12;
+        final pc = (key + deg + iv) % 12;
         var m = pc + 12 * ((centre - pc) / 12).round();
         while (notes.contains(m)) {
           m += 12;
@@ -178,27 +312,27 @@ class Piece {
       }
       notes.sort();
       centre = .5 * centre + .5 * notes.reduce((a, b) => a + b) / notes.length;
-      voicings.add(notes);
+      out.add(notes);
     }
+    return out;
   }
 
-  // a short tune over two bars, as steps on the pentatonic scale.
-  void _motif(Rng r) {
+  // a phrase of [phrase] bars, as steps on the mode's five-note scale.
+  List<(double, double, int)> _tune(Rng r, double density) {
     final out = <(double, double, int)>[];
     var step = 3 + r.nextInt(4);
-    for (var b = 0.0; b < 8; b += .5) {
-      if (r.nextDouble() > .32) continue;
+    for (var b = 0.0; b < phrase * 4; b += .5) {
+      if (r.nextDouble() > density) continue;
       step = (step + r.nextInt(5) - 2).clamp(0, 7);
       out.add((b, .5 + r.nextInt(3) * .5, step));
     }
     if (out.isEmpty) out.add((0, 1.5, 5));
-    motif = out;
+    return out;
   }
 
-  int _scale(int step) {
-    const major = [0, 2, 4, 7, 9], minor = [0, 3, 5, 7, 10];
-    final s = this.minor ? minor : major;
-    return 57 + (key - 9) % 12 + s[step % 5] + 12 * (step ~/ 5); // 57-87
+  int _scale(int step, int key) {
+    final s = mode.scale;
+    return 57 + (key - 9) % 12 + s[step % 5] + 12 * (step ~/ 5); // 57-90
   }
 
   // off-beats fall late; everything drifts a hair.
@@ -212,80 +346,100 @@ class Piece {
   List<Note> bar(int bar, Mood mood) {
     if (bar < 0 || bar >= bars) return const [];
     final role = form[bar], out = <Note>[];
-    final chord = bar % progression.length;
-    final root = 36 + _root(chord);
+    final lift = bar >= liftFrom ? 2 : 0, key = (this.key + lift) % 12;
+    final b = role == 'B', chords = b ? bridge : progression;
+    final shapes = _voicings[(b, lift)]!;
+    final chord = bar % chords.length;
+    int rootOf(int k) => 36 + (key + chords[k % chords.length].$1) % 12;
+    final root = rootOf(chord);
     double rnd(int k) => hash01(seed, index * 977 + bar, 50 + k);
     final e = mood.energy;
     if (role == 'end') {
-      for (final m in voicings[0]) {
-        out.add(Note('ep', .02 * (m % 4), 7, m, .5));
+      for (final m in shapes[0]) {
+        out.add(Note(keys, .02 * (m % 4), 7, m, .5));
       }
-      out.add(Note('bass', 0, 7, 36 + _root(0), .6));
+      out.add(Note(bass, 0, 7, rootOf(0), .6));
       return out;
     }
-    // electric piano comping, rolled a little.
-    final pattern = role == 'break' || role == 'outro'
+    // comping, rolled a little; a guitar strums, an organ holds.
+    final pattern = role == 'break' || role == 'outro' || keys == 'organ'
         ? const [(0.0, 3.5)]
         : comp;
+    final roll = keys == 'guitar' ? .045 : .025;
     for (final (beat, len) in pattern) {
       final v = (beat == 0 ? .62 : .5) + .12 * rnd(1);
-      final notes = voicings[chord];
+      final notes = shapes[chord];
       for (var i = 0; i < notes.length; i++) {
-        out.add(Note('ep', _at(beat, bar, i) + i * .025, len, notes[i], v));
+        out.add(Note(keys, _at(beat, bar, i) + i * roll, len, notes[i], v));
       }
     }
     // pad holds the chord under breaks, B sections and quiet pieces.
-    if (pad || role == 'break' || (role == 'B' && e < .5)) {
-      for (final m in voicings[chord]) {
+    if (pad || role == 'break' || (b && e < .5)) {
+      for (final m in shapes[chord]) {
         out.add(Note('pad', 0, 4, m - 12 * (m > 66 ? 1 : 0), .5));
       }
     }
     // bass: root, a fifth or octave later, and a lead-in to the next chord.
-    final bass = role == 'A' || role == 'B' || (role == 'intro' && bar >= 2);
-    if (bass) {
-      out.add(Note('bass', _at(0, bar, 20), 1.5, root, .75));
-      final next = 36 + _root(chord + 1);
+    if (role == 'A' || b || (role == 'intro' && bar >= 2)) {
+      out.add(Note(bass, _at(0, bar, 20), 1.5, root, .75));
+      final next = rootOf(chord + 1);
       if (rnd(2) < .7) {
         out.add(
-          Note(
-            'bass',
-            _at(2.5, bar, 21),
-            1,
-            root + (rnd(3) < .5 ? 7 : 12),
-            .55,
-          ),
+          Note(bass, _at(2.5, bar, 21), 1, root + (rnd(3) < .5 ? 7 : 12), .55),
         );
       }
       if (rnd(4) < .45 && next != root) {
         out.add(
-          Note(
-            'bass',
-            _at(3.5, bar, 22),
-            .5,
-            next + (rnd(5) < .5 ? -1 : 1),
-            .5,
-          ),
+          Note(bass, _at(3.5, bar, 22), .5, next + (rnd(5) < .5 ? -1 : 1), .5),
         );
       }
     }
-    // the tune in B sections; a few notes of it in some A bars.
-    if (role == 'B' || (role == 'A' && rnd(6) < .25)) {
-      final half = (bar % 2) * 4.0;
-      for (final (b, len, step) in motif) {
-        if (b < half || b >= half + 4) continue;
+    // the tune: B sings it whole and develops it phrase by phrase; A hums a
+    // few notes of its own in some bars.
+    if (b || (role == 'A' && rnd(6) < .25)) {
+      var start = bar;
+      while (start > 0 && form[start - 1] == role) {
+        start--;
+      }
+      final within = bar - start, n = within ~/ phrase;
+      final turn = b ? n % 4 : 0; // 0 as is, 1 moved, 2 varied, 3 answered
+      if (turn == 2 && hash01(seed, index * 977 + start + n, 60) < .2) {
+        return _drums(out, role, bar, e, rnd); // a rest
+      }
+      final tune = b ? tuneB : tuneA;
+      final half = (within % phrase) * 4.0;
+      final first = tune.first.$3, last = tune.last.$3;
+      for (final (k, (beat, len, step)) in tune.indexed) {
+        if (beat < half || beat >= half + 4) continue;
         if (role == 'A' && rnd(7 + step) < .5) continue;
+        if (turn == 2 && rnd(70 + k) < .35) continue;
+        final s = switch (turn) {
+          1 => step + sequence,
+          3 => k == tune.length - 1 ? (last < 3 ? 0 : 5) : 2 * first - step,
+          _ => step,
+        }.clamp(0, 9);
         out.add(
           Note(
             lead,
-            _at(b - half, bar, 30 + step),
+            _at(beat - half, bar, 30 + k),
             len,
-            _scale(step),
+            _scale(s, key),
             .55 + .15 * rnd(8),
           ),
         );
       }
     }
-    // drums: lazy kick and snare, swung hats; sparse when the mood is low.
+    return _drums(out, role, bar, e, rnd);
+  }
+
+  // drums: lazy kick and snare, swung hats; sparse when the mood is low.
+  List<Note> _drums(
+    List<Note> out,
+    String role,
+    int bar,
+    double e,
+    double Function(int) rnd,
+  ) {
     if (role == 'A' || role == 'B') {
       if (e < .3) {
         out.add(Note('kick', _at(0, bar, 40), .5, 0, .7));

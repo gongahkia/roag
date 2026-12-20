@@ -275,6 +275,133 @@ class _WebSound implements Sound {
             ..start(at)
             ..stop(end);
         }
+      case 'marimba':
+        // a quick wooden FM knock.
+        final hz = _hz(n.midi), amp = _gain(input);
+        amp.gain
+          ..setValueAtTime(0, at)
+          ..linearRampToValueAtTime(v * .11, at + .003)
+          ..setTargetAtTime(0, at + .004, .16);
+        final carrier = _osc('sine', hz, amp);
+        final depth = _gain(carrier.frequency);
+        depth.gain
+          ..setValueAtTime(hz * 1.4, at)
+          ..setTargetAtTime(0, at, .04);
+        final mod = _osc('sine', hz * 4, depth);
+        for (final o in [carrier, mod]) {
+          o
+            ..start(at)
+            ..stop(at + 1);
+        }
+      case 'vibes':
+        // two sines with a slow tremolo and a long ring.
+        final hz = _hz(n.midi), amp = _gain(input);
+        amp.gain
+          ..setValueAtTime(0, at)
+          ..linearRampToValueAtTime(v * .07, at + .005)
+          ..setTargetAtTime(v * .02, at + .01, 1.1)
+          ..setTargetAtTime(0, at + dur, .4);
+        final trem = _gain(amp)..gain.value = .8;
+        final lfo = _gain(trem.gain)..gain.value = .2;
+        final wave = _osc('sine', 4.6, lfo);
+        final body = _osc('sine', hz, trem);
+        final ring = _gain(trem)..gain.value = .18;
+        final over = _osc('sine', hz * 4, ring);
+        for (final o in [wave, body, over]) {
+          o
+            ..start(at)
+            ..stop(at + dur + 2);
+        }
+      case 'guitar':
+        // a nylon pluck: bright at first, mellowing as it rings.
+        final hz = _hz(n.midi), amp = _gain(input);
+        amp.gain
+          ..setValueAtTime(0, at)
+          ..linearRampToValueAtTime(v * .075, at + .004)
+          ..setTargetAtTime(0, at + .005, .55)
+          ..setTargetAtTime(0, at + dur, .12);
+        final tone = ctx.createBiquadFilter()
+          ..type = 'lowpass'
+          ..connect(amp);
+        tone.Q.value = .7;
+        tone.frequency
+          ..setValueAtTime(math.min(6000, hz * 9), at)
+          ..setTargetAtTime(hz * 2, at, .18);
+        final string = _osc('triangle', hz, tone);
+        final edge = _gain(tone)..gain.value = .3;
+        final saw = _osc('sawtooth', hz, edge)..detune.value = 4;
+        for (final o in [string, saw]) {
+          _wobble!.connect(o.detune);
+          o
+            ..start(at)
+            ..stop(at + dur + 1.5);
+        }
+      case 'flute':
+        // a breathy sine with a gentle vibrato.
+        final hz = _hz(n.midi), amp = _gain(input);
+        amp.gain
+          ..setValueAtTime(0, at)
+          ..linearRampToValueAtTime(v * .055, at + .08)
+          ..setTargetAtTime(0, at + dur, .12);
+        final body = _osc('sine', hz, amp);
+        final shake = _gain(body.frequency)..gain.value = hz * .006;
+        final vib = _osc('sine', 5.2, shake);
+        final reed = _gain(amp)..gain.value = .15;
+        final tri = _osc('triangle', hz, reed);
+        final breath = ctx.createBiquadFilter()
+          ..type = 'bandpass'
+          ..connect(_gain(amp)..gain.value = .12);
+        breath.frequency.value = hz * 2;
+        ctx.createBufferSource()
+          ..buffer = _noise
+          ..connect(breath)
+          ..start(at, _random.nextDouble() * .5)
+          ..stop(at + dur + .3);
+        for (final o in [body, vib, tri]) {
+          o
+            ..start(at)
+            ..stop(at + dur + .6);
+        }
+      case 'organ':
+        // three soft drawbars, low-passed, slow to speak.
+        final hz = _hz(n.midi), amp = _gain(input);
+        amp.gain
+          ..setValueAtTime(0, at)
+          ..linearRampToValueAtTime(v * .026, at + .04)
+          ..setTargetAtTime(0, at + dur, .1);
+        final low = ctx.createBiquadFilter()
+          ..type = 'lowpass'
+          ..connect(amp);
+        low.frequency.value = 2400;
+        for (final (k, level) in const [(1, 1.0), (2, .5), (3, .25)]) {
+          final bar = _gain(low)..gain.value = level;
+          final o = _osc('sine', hz * k, bar);
+          _wobble!.connect(o.detune);
+          o
+            ..start(at)
+            ..stop(at + dur + .6);
+        }
+      case 'upright':
+        // a plucked double bass: a thump that fades.
+        final hz = _hz(n.midi), amp = _gain(input);
+        amp.gain
+          ..setValueAtTime(0, at)
+          ..linearRampToValueAtTime(v * .34, at + .008)
+          ..setTargetAtTime(v * .05, at + .01, .3)
+          ..setTargetAtTime(0, at + dur * .9, .07);
+        final low = ctx.createBiquadFilter()
+          ..type = 'lowpass'
+          ..connect(amp);
+        low.frequency
+          ..setValueAtTime(hz * 6, at)
+          ..setTargetAtTime(hz * 2.5, at, .08);
+        final body = _osc('sine', hz, amp);
+        final tri = _osc('triangle', hz, low);
+        for (final o in [body, tri]) {
+          o
+            ..start(at)
+            ..stop(at + dur + .6);
+        }
       case 'pad':
         final amp = _gain(input);
         amp.gain

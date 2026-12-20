@@ -172,6 +172,9 @@ Update it as work lands.
 | 12c.1 | Local activities in each neighbourhood | **Done** |
 | 12c.2 | Occasional seasonal celebrations | **Done** |
 | 12d | Undo and redo by stroke | **Done** |
+| 13a | More musical variety: harmony, melody and instruments | **Done** (owner approved by ear) |
+| 13b | More musical variety: groove, form, landscape flavour and no repeats | Planned |
+| 14a | Building on deep sea and lakes | Planned |
 
 ## Milestone 0 · Setup (done)
 
@@ -1170,4 +1173,39 @@ Owner decisions (20 December 2026): the recommendations were accepted.
 - **Feedback.** Changed cells squash and stretch and play the usual
   build or remove sound.
 - **Art.** None. The buttons are text in the menu's style.
+
+## Milestone 13 · More musical variety
+
+Owner decisions (20 December 2026): keep the approved lo-fi style and widen
+it. Music comes before deep-water building. No guides of any kind are to be
+added anywhere in the game. 13a covers harmony, melody and instruments;
+13b covers groove, form, landscape flavour and avoiding repeats.
+
+## Milestone 13a · Harmony, melody and instruments
+
+- **Modes.** A piece in the major family is major (60%), lydian (20%) or
+  mixolydian (20%). One in the minor family is minor (65%) or dorian (35%).
+  The mood still sets the chance of the minor family.
+- **Chords.** 32 progressions across the five modes, some eight bars long.
+  New shapes: 6/9, m11, add9 and 7sus. The B section takes a different
+  progression from the same mode. One piece in five lifts the key a whole
+  step from its last A section to the end. Seasons still colour the chords.
+- **Tunes.** A and B have tunes of their own, two or four bars long, on the
+  mode's five-note scale. A hums a few notes of its tune in some bars. B
+  plays its tune phrase by phrase: as written, moved up or down the scale,
+  with some notes left out (sometimes a whole phrase rests), then answered,
+  ending on the home note.
+- **Bands.** Each piece picks the chords from electric piano (50%), nylon
+  guitar, vibraphone or organ; a different lead from electric piano, bell,
+  flute, marimba, vibraphone or guitar (spring and winter favour the bell);
+  and a round electric bass (60%) or a plucked upright. The guitar strums
+  its chords a little slower; the organ holds them.
+- **Synth.** All code-made in Web Audio. Marimba: a quick FM knock.
+  Vibraphone: two sines with a tremolo. Guitar: a triangle and a soft saw
+  through a closing low-pass. Flute: a sine with vibrato, a little reed
+  and band-passed breath. Organ: three sine drawbars. Upright: a plucked
+  sine and triangle.
+- **Checked.** Headless Chromium played seeds 4, 8, 10 and 16 (covering
+  every new voice) for 95 seconds with no errors and output peaks of
+  0.32–0.44. The owner listened and approved it on 20 December 2026.
 

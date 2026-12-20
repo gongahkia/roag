@@ -15,7 +15,7 @@ void main() {
   });
 
   test('pieces are seeded, 3-5 minutes, 68-80 bpm, notes in range', () {
-    for (var seed = 1; seed < 30; seed++) {
+    for (var seed = 1; seed < 80; seed++) {
       final p = Piece(seed, seed % 4, seed.isEven ? day : night);
       expect(p.tempo, inInclusiveRange(68, 80));
       expect(p.seconds, inInclusiveRange(150, 330));
@@ -29,9 +29,10 @@ void main() {
           expect(n.beat, inInclusiveRange(0, 4.2), reason: n.inst);
           expect(n.vel, inInclusiveRange(0, 1));
           final (lo, hi) = switch (n.inst) {
-            'bass' => (34, 60),
-            'ep' || 'pad' => (40, 80),
-            'bell' => (55, 90),
+            'bass' || 'upright' => (34, 60),
+            'pad' => (40, 80),
+            'ep' || 'guitar' || 'vibes' || 'organ' => (40, 90),
+            'bell' || 'flute' || 'marimba' => (55, 90),
             _ => (0, 0),
           };
           expect(n.midi, inInclusiveRange(lo, hi), reason: n.inst);
@@ -43,6 +44,47 @@ void main() {
       [a.key, a.tempo, a.progression] == [b.key, b.tempo, b.progression],
       isFalse,
     );
+  });
+
+  test('pieces vary in mode, band, chords and tunes', () {
+    final modes = <Mode>{}, keys = <String>{}, leads = <String>{};
+    final basses = <String>{}, progressions = <String>{};
+    var bridges = 0, lifts = 0, eights = 0;
+    for (var i = 0; i < 400; i++) {
+      final p = Piece(7, i, i.isEven ? day : night);
+      modes.add(p.mode);
+      keys.add(p.keys);
+      leads.add(p.lead);
+      basses.add(p.bass);
+      progressions.add('${p.mode} ${p.progression}');
+      expect(p.keys, isNot(p.lead));
+      if ('${p.bridge}' != '${p.progression}') bridges++;
+      if (p.progression.length == 8) eights++;
+      if (p.liftFrom < p.bars) {
+        lifts++;
+        expect(p.form[p.liftFrom], 'A');
+      }
+    }
+    expect(modes, Mode.values.toSet());
+    expect(keys, {'ep', 'guitar', 'vibes', 'organ'});
+    expect(leads, containsAll(['bell', 'flute', 'marimba']));
+    expect(basses, {'bass', 'upright'});
+    expect(progressions.length, greaterThan(25));
+    expect(bridges, greaterThan(380));
+    expect(eights, greaterThan(20));
+    expect(lifts, inInclusiveRange(40, 130));
+  });
+
+  test('a lifted piece moves its last A up a whole step', () {
+    final p = [for (var i = 0; i < 200; i++) Piece(11, i, day)]
+        .firstWhere((p) => p.liftFrom < p.bars);
+    int low(int bar) =>
+        p.bar(bar, day).where((n) => n.inst == p.bass).map((n) => n.midi).first;
+    final a = p.form.indexOf('A');
+    // the same chord of the progression, before and after the lift.
+    final after = p.liftFrom + (a - p.liftFrom) % p.progression.length;
+    final before = a;
+    expect((low(after) - low(before)) % 12, 2);
   });
 
   test('drums thin out when the mood is low', () {
