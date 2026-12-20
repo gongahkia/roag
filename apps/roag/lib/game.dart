@@ -607,6 +607,10 @@ class RoagGame extends Game {
     _mix();
     _playMusic();
     _lap('audio');
+    final sky = _sky;
+    residents
+      ..wet = sky.rain
+      ..fine = (1 - sky.rain - sky.fog - sky.snow - sky.cloud).clamp(0.0, 1.0);
     residents.update(
       timePaused ? 0 : dt * speeds[speedIndex],
       dt / fadeTime,

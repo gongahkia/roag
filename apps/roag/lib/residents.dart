@@ -103,6 +103,9 @@ class Residents {
 
   final double secondsPerDay;
   double _f = .15; // fraction of the day, for bedtimes
+  // the sky, set by the game (21c): how wet it is (0 to 1), and how fine
+  // the evening is (0 to 1).
+  double wet = 0, fine = 0;
 
   final Town town;
   final Rng rng;
@@ -601,13 +604,27 @@ class Residents {
       }
     }
     if (_siesta(p, from)) return;
-    if (_f >= .09 && _f < .76 && _visit(p, from)) return;
+    // in the rain, people hurry home or wait it out under the eaves.
+    final raining = wet > .4;
+    if (!raining && _f >= .09 && _f < .76 && _visit(p, from)) return;
+    final evening = fine > .5 && _f >= .6;
     int? to;
     Doing then = Doing.linger;
     for (var tries = 0; tries < 4 && to == null; tries++) {
       final r = rng.nextDouble();
       List<int> pool;
-      if (r < .22) {
+      if (raining) {
+        if (r < .55) {
+          pool = [_homeDoor[p.home] ?? -1];
+          then = Doing.inside;
+        } else {
+          pool = _doors; // a doorstep: under the eaves
+          then = Doing.linger;
+        }
+      } else if (evening && r < .3) {
+        pool = _benches.keys.toList(); // a fine evening on a bench
+        then = Doing.sit;
+      } else if (r < .22) {
         pool = _doors; // visit someone
       } else if (r < .36) {
         pool = _benches.keys.toList();
@@ -654,7 +671,8 @@ class Residents {
       Doing.sit => 8 + rng.nextDouble() * 12,
       Doing.fish => 12 + rng.nextDouble() * 18,
       Doing.tend => 6 + rng.nextDouble() * 8,
-      Doing.inside => 6 + rng.nextDouble() * 20,
+      Doing.inside => 6 + rng.nextDouble() * (raining ? 40 : 20),
+      _ when raining => 10 + rng.nextDouble() * 15, // waiting it out
       _ => 3 + rng.nextDouble() * 6,
     };
     _plans[p] = then;
@@ -697,7 +715,9 @@ class Residents {
   double _asleep(Person p) {
     final h = hash(t.seed, p.home, p.slot, 91);
     if (h % 10 == 0) return 0;
-    final bed = .66 + (h >> 4) % 100 / 1000, wake = .03 + (h >> 12) % 80 / 1000;
+    // fine evenings keep people out a little later.
+    final bed = .66 + (h >> 4) % 100 / 1000 + .05 * fine,
+        wake = .03 + (h >> 12) % 80 / 1000;
     if (_f < bed && _f >= wake) return 0;
     return ((wake - _f) % 1) * secondsPerDay;
   }
@@ -808,7 +828,7 @@ class Residents {
     final tx = _cx(cell) + (last ? p.ox + p.fx : p.ox * .5);
     final ty = _cy(cell) + (last ? p.oy + p.fy : p.oy * .5);
     final dx = tx - p.x, dy = ty - p.y, len = math.sqrt(dx * dx + dy * dy);
-    final move = walkSpeed * dt;
+    final move = walkSpeed * dt * (1 + .6 * wet.clamp(0, 1)); // hurrying
     if (dx.abs() > .3) p.facing = dx > 0 ? 1 : -1;
     p.stride += move;
     if (len <= move) {

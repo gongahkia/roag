@@ -193,6 +193,7 @@ Update it as work lands.
 | 20c | Well-worn trails become lanes | **Done** |
 | 21a | Old houses gather moss and taller ivy | **Done** |
 | 21b | Seasonal life: ducklings, dragonflies, skaters | **Done** |
+| 21c | Residents react to the weather | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -1710,3 +1711,15 @@ still water ducks use). Autumn already had its passing flock.
   sent there, so no one's day changes.
 
 Everyone is indoors after dark, and nothing is saved (`seasonal_life.dart`).
+
+### 21c · Weather people feel
+
+The game tells the residents how wet it is and how fine the evening is.
+
+- **Rain** (above 0.4): no visits. About half of each choice is home,
+  where people stay up to twice as long; the rest wait under the eaves on a
+  doorstep for 10 to 25 seconds. Walkers hurry, up to 60% faster in heavy
+  rain.
+- **Fine evenings** (clear, no rain, fog, snow or cloud): from 0.6 of the
+  day, three in ten outings are to a bench, and bedtimes move up to 0.05 of
+  a day later.
