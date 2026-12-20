@@ -1472,3 +1472,23 @@ Checked: a test of the stages and of alleys staying clear.
 Checked: tests that carts appear only in larger towns, stay on land paths
 over 300 s and travel more than ten cells; a screenshot of a cart in the
 village (horse facing its way, wagon behind).
+
+### 17 · Performance check
+
+Measured against the build before milestone 17 (`90874677`), same machine:
+
+| | before | after |
+|---|---|---|
+| Growth pass, 518-home grid (Dart) | 4.7 ms | 6.1 ms |
+| Growth pass, 120-home village (Dart) | 0.6 ms | 1.4 ms |
+| Cold scene redraw, grid / village (Dart) | 44 / 7.7 ms | 29 / 6.4 ms |
+| Warm scene redraw, grid / village (Dart) | 1.6 / 1.8 ms | 0.9 / 1.3 ms |
+| Residents per frame, village (Dart) | 0.15 ms | 0.09 ms |
+| Headless browser, village, build / raster p50 (zoomed in) | 4.5 / 44 ms | 4.7 / 44 ms |
+| Headless browser, village, build / raster p50 (zoomed out) | 5.5 / 31 ms | 5.8 / 31 ms |
+
+The growth pass runs only when a stage is due (every several seconds), not
+each frame. Nook search was limited to cells beside buildings and the
+farmland's homes count uses a summed-area table, which halved their first
+cost. Headless raster is software-rendered, so its absolute numbers are
+far above a real GPU; only the before/after comparison is meaningful.

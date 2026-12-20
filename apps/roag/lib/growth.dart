@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'details.dart';
 import 'rng.dart';
@@ -62,14 +63,20 @@ class Growth {
     // into the corner: a flower bed after a day or two, then a shrub or pots,
     // and in some, after a week, a young tree or a well.
     bool built(int x, int y) => town.heightAt(x, y) > 0;
-    for (var y = 0; y < t.height; y++) {
-      for (var x = 0; x < t.width; x++) {
+    // only cells beside a building can be nooks.
+    final beside = <int>{
+      for (final b in town.storeys.keys)
+        for (final (dx, dy) in const [(1, 0), (-1, 0), (0, 1), (0, -1)])
+          if (t.inside(b % w + dx, b ~/ w + dy)) b + dy * w + dx,
+    };
+    for (final i in beside.toList()..sort()) {
+      final x = i % w, y = i ~/ w;
+      {
         if (!open(x, y)) continue;
         final n = built(x, y - 1), s = built(x, y + 1);
         final wst = built(x - 1, y), e = built(x + 1, y);
         if ([n, s, wst, e].where((b) => b).length != 2) continue;
         if (n == s || wst == e) continue; // an alley, not a corner
-        final i = t.index(x, y);
         final side = wst ? -1 : 1, back = n ? -1 : 1;
         final age = math.min(
           town.age(t.index(x + side, y)),
@@ -196,19 +203,31 @@ class Growth {
         'vegetables',
       ];
       const herds = ['yard-cow', 'yard-pig', 'yard-hen', 'yard-horse'];
+      // homes within 3 cells, from a summed-area table of built cells.
+      final sums = Int32List((w + 1) * (t.height + 1));
+      for (var y = 0; y < t.height; y++) {
+        var row = 0;
+        for (var x = 0; x < w; x++) {
+          if (town.storeys.containsKey(y * w + x)) row++;
+          sums[(y + 1) * (w + 1) + x + 1] = sums[y * (w + 1) + x + 1] + row;
+        }
+      }
+      int homes(int x, int y) {
+        final l = math.max(0, x - 3), r = math.min(w, x + 4);
+        final top = math.max(0, y - 3), bottom = math.min(t.height, y + 4);
+        return sums[bottom * (w + 1) + r] -
+            sums[top * (w + 1) + r] -
+            sums[bottom * (w + 1) + l] +
+            sums[top * (w + 1) + l];
+      }
+
       final blocks = <int, List<int>>{};
       for (final c in near.keys) {
         final (d, _) = near[c]!;
         final x = c % w, y = c ~/ w;
         if (d < 2 || d > 3 || t.at(x, y) != Ground.meadow) continue;
         if (!open(x, y) || byPath(x, y)) continue;
-        var homes = 0;
-        for (var v = y - 3; v <= y + 3; v++) {
-          for (var u = x - 3; u <= x + 3; u++) {
-            if (town.heightAt(u, v) > 0) homes++;
-          }
-        }
-        if (homes > 8) continue;
+        if (homes(x, y) > 8) continue;
         blocks.putIfAbsent((y ~/ 3) * w + x ~/ 3, () => []).add(c);
       }
       for (final b in blocks.keys.toList()..sort()) {
