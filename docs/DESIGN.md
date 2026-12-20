@@ -1632,3 +1632,10 @@ Then also: Back became a left arrow at the top left of the menu (shown on
 the Controls and towns pages), New town a plus, and Open a right arrow
 (greyed until a seed is typed). A named town's seed now sits in brackets
 after its name in the menu's title, instead of on its own line.
+
+Space + drag panning, after the owner found it unreliable (it worked in a
+headless check, so the cause was not reproduced): Space pressed during a
+drag now turns the rest of the drag into a pan instead of building; a click
+pans whenever the keyboard reports Space held, even if the key press went to
+another element; and the cursor is an open hand while Space is held and a
+closed hand while dragging the view.

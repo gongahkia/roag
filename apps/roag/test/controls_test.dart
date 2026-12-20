@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flame/game.dart';
 import 'package:flutter/gestures.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roag/controls.dart';
 import 'package:roag/game.dart';
@@ -141,6 +142,35 @@ void main() {
       input.spaceDown();
       input.reset();
       expect(input.spaceUp(), isFalse);
+    },
+  );
+
+  test(
+    'Space pressed mid-drag turns the drag into a pan; the cursor shows it',
+    () {
+      final mid = Offset((start.dx + end.dx) / 2, start.dy);
+      input.down(
+        const PointerDownEvent(kind: PointerDeviceKind.mouse, position: start),
+      );
+      input.move(
+        PointerMoveEvent(kind: PointerDeviceKind.mouse, position: mid),
+      );
+      final built = game.town.revision;
+      expect(input.cursor.value, MouseCursor.defer);
+      input.spaceDown();
+      expect(input.cursor.value, SystemMouseCursors.grabbing);
+      final x = game.camera.x;
+      input.move(
+        const PointerMoveEvent(kind: PointerDeviceKind.mouse, position: end),
+      );
+      expect(game.camera.x, lessThan(x)); // the view follows the drag
+      expect(game.town.revision, built); // and nothing more is built
+      input.end(
+        const PointerUpEvent(kind: PointerDeviceKind.mouse, position: end),
+      );
+      expect(input.cursor.value, SystemMouseCursors.grab); // Space still held
+      expect(input.spaceUp(), isFalse); // it panned, so no pause
+      expect(input.cursor.value, MouseCursor.defer);
     },
   );
 

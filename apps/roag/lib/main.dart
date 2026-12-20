@@ -322,7 +322,12 @@ class _RoagAppState extends State<RoagApp> {
                 _pinch = e.scale;
               }
             },
-            child: GameWidget(game: game, autofocus: false),
+            child: ValueListenableBuilder(
+              valueListenable: controls.cursor,
+              builder: (context, cursor, child) =>
+                  MouseRegion(cursor: cursor, child: child),
+              child: GameWidget(game: game, autofocus: false),
+            ),
           ),
           if (!_ready)
             ColoredBox(

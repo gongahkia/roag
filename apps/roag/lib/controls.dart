@@ -1,5 +1,9 @@
 import 'package:flame/game.dart';
+import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:flutter/gestures.dart';
+import 'package:flutter/rendering.dart' show MouseCursor, SystemMouseCursors;
+import 'package:flutter/services.dart'
+    show HardwareKeyboard, LogicalKeyboardKey;
 
 import 'game.dart';
 
@@ -8,27 +12,55 @@ class TownControls {
   final RoagGame game;
   bool remove = false;
   bool _space = false, _panned = false;
-  Offset? _panFrom, _tap;
+  Offset? _panFrom, _tap, _mouse;
+  bool _pressed = false; // the primary mouse button is down
+  /// a hand while Space is held, a closed hand while dragging the view.
+  final cursor = ValueNotifier<MouseCursor>(MouseCursor.defer);
+
+  // Space counts as held if this widget saw it go down, or if the keyboard
+  // says so (the key press may have gone to another element).
+  bool get _spaceHeld =>
+      _space ||
+      HardwareKeyboard.instance.isLogicalKeyPressed(LogicalKeyboardKey.space);
+
+  void _cursor() => cursor.value = _panFrom != null
+      ? SystemMouseCursors.grabbing
+      : _space
+      ? SystemMouseCursors.grab
+      : MouseCursor.defer;
   final _fingers = <int, Offset>{};
   bool _navigating = false;
 
   Vector2 _v(Offset o) => Vector2(o.dx, o.dy);
 
   void spaceDown() {
+    if (_space) return; // a held key repeats
     _space = true;
     _panned = false;
+    // Space pressed mid-drag: the drag becomes a pan from here on.
+    final at = _mouse;
+    if (_pressed && _panFrom == null && at != null) {
+      game.strokeEnd();
+      _panFrom = at;
+      _panned = true;
+      game.hover = null;
+    }
+    _cursor();
   }
 
   bool spaceUp() {
     final pause = _space && !_panned;
     _space = false;
+    _cursor();
     return pause;
   }
 
   void reset() {
     _space = false;
     _panFrom = _tap = null;
+    _pressed = false;
     _fingers.clear();
+    _cursor();
     _navigating = false;
     game.strokeEnd();
     game.hover = null;
@@ -36,6 +68,7 @@ class TownControls {
 
   void hover(PointerHoverEvent e) {
     if (e.kind != PointerDeviceKind.touch && _fingers.isEmpty) {
+      _mouse = e.localPosition;
       game.hover = _v(e.localPosition);
     }
   }
@@ -56,11 +89,14 @@ class TownControls {
       return;
     }
     game.hover = _v(p);
-    if (e.buttons & kMiddleMouseButton != 0 ||
-        _space && e.buttons & kPrimaryButton != 0) {
-      _panned = _space;
+    _mouse = p;
+    _pressed = e.buttons & kPrimaryButton != 0;
+    final space = _spaceHeld;
+    if (e.buttons & kMiddleMouseButton != 0 || space && _pressed) {
+      _panned = space;
       _panFrom = p;
       game.hover = null;
+      _cursor();
     } else if (e.buttons & kSecondaryMouseButton != 0) {
       game.strokeStart(_v(p), raise: false);
     } else if (e.buttons & kPrimaryButton != 0) {
@@ -97,6 +133,7 @@ class TownControls {
       game.strokeTo(_v(p));
       return;
     }
+    _mouse = p;
     final from = _panFrom;
     if (from != null) {
       game.panBy(_v(p - from));
@@ -119,6 +156,8 @@ class TownControls {
       _navigating = false;
     } else {
       _panFrom = null;
+      _pressed = false;
+      _cursor();
     }
     game.strokeEnd();
   }
