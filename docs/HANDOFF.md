@@ -158,11 +158,19 @@ systems: no needs, jobs, inventories, money or goals.
   `pages.yml` publishes only when run by hand
   (`gh workflow run pages.yml --ref main`), and only after `game.yml` has
   passed for that commit. Push and deploy only with the owner's go-ahead.
-- **State on 20 December 2026.** Milestones 0–19d are done, plus a
-  playtest fix and a performance pass (below). All 167 tests pass. `main`
-  is at the handoff after 19d and is **not pushed**: `origin/main` and the
-  live site are at 18a (`3726a86a` deployed via `game.yml` run 50593462976
-  and `pages.yml` run 50593697378; `a7d436e6` is its handoff).
+- **State on 20 December 2026.** Milestones 0–19d and 16b are done, plus
+  a playtest fix, a performance pass (below) and a Space + drag fix. All 168
+  tests pass. `main` and `origin/main` are at `ab6de597`, deployed via
+  `game.yml` run 50598414993 and `pages.yml` run 50598627600. The owner
+  confirmed Space + drag panning works after that fix.
+- **16b** (owner's requests): the menu's Close, Save PNG, Pause, Mute,
+  Controls, Back, New town and Open are pixel icons (`pixel_icons.dart`, no
+  tooltips, screen-reader labels keep the words); Back is an arrow at the
+  top left; a named town's seed shows in brackets in the menu title; the
+  die no longer tumbles. Speed buttons keep ½ 1× 2× 4×.
+- **Space + drag**: Space pressed mid-drag turns it into a pan, a click pans
+  whenever the keyboard reports Space held, and the cursor is a hand while
+  Space is held (`controls.dart`).
 - **Milestone 19** (character of place), built from the owner's go-ahead:
   19a far hamlets take on a trade (fishing, woodcutting, farmstead) from
   their land; 19b residents wear trails into open ground (not saved; open
@@ -281,6 +289,7 @@ systems: no needs, jobs, inventories, money or goals.
 |---|---|
 | `game.dart` | `RoagGame`: camera, strokes, undo and redo (12d), clock, refresh, render |
 | `main.dart`, `browser.dart`, `controls.dart`, `menu.dart` | Input, URL params (incl. `?profile=1`), touch and mouse, the corner menu (slides and fades; sections cross-fade), and the fade from naming into the town |
+| `pixel_icons.dart` | The menu's code-drawn picture buttons (`Glyph`, `GlyphButton`) on a 12-pixel grid at 2x |
 | `save.dart` | Local-storage saves |
 
 Tests are in `apps/roag/test`, mostly one file per module. The web assets are
@@ -293,8 +302,8 @@ Milestones 13 (more musical variety), 14a (building on deep water), 15
 (water life and weather on water) and 16a (menu motion, the die/send name
 button, a random opening village) and 17 (varied buildings, farms, nook
 gardens, carts) and 18a (separate hamlets) are finished and deployed; 19
-(hamlet trades, worn trails, landscape farms, gathering tunes) is committed
-but not yet pushed, with the
+(hamlet trades, worn trails, landscape farms, gathering tunes) and 16b
+(picture buttons) are finished and deployed, with the
 playtest fix and performance pass above. The owner approved 13a and 13b by
 ear and played 15 once (reporting the zoom lag and reflections under
 boardwalks, both addressed); nothing since has been played on real devices.
