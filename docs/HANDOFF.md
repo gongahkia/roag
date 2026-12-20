@@ -1,7 +1,7 @@
 # ROAG handoff (updated 20 December 2026)
 
 This is the briefing for a Claude Code session that is seeing ROAG for the
-first time. It covers milestones 0–12d. `docs/DESIGN.md` is the source of
+first time. It covers milestones 0–14a. `docs/DESIGN.md` is the source of
 truth for rules and art; this file explains how to work and what comes next.
 
 ## What ROAG is
@@ -29,6 +29,9 @@ Townscaper's look, names or content.
 
   None of these has a control, unlock, placement preview or in-game guide.
   Players discover them by experimenting.
+- **Water** can be built on: stilts in the shallows, stone foundations in
+  deep sea and lakes, boardwalks within 8 cells of land, islands beyond
+  (14a). Rivers and rock stay clear.
 - **Towns are named.** The name hashes to a seed, and the seed picks one of
   five landscapes: temperate, tundra, desert, mushroom forest or crystal
   highlands. Each landscape has its own terrain, plants, materials, weather,
@@ -41,7 +44,8 @@ Townscaper's look, names or content.
 - **Audio** uses Web Audio:
   - ambient loops mixed from what is in view
   - sound effects
-  - generated lo-fi music, which the owner approved
+  - generated lo-fi music, which the owner approved, varying in mode,
+    band, groove, form and landscape flavour (13a, 13b)
 - **Saves** go to browser local storage: one record per seed, plus the eight
   most recent towns.
 
@@ -54,7 +58,8 @@ systems: no needs, jobs, inventories, money or goals.
 1. **Discuss before each milestone.** Present the design with your
    recommendations and the open questions, and wait for the owner's answers.
    Then build one layer at a time (for example 12c, then 12d). Small fixes
-   don't need a discussion.
+   don't need a discussion. The owner wants no in-game guides, discovery
+   lists, name pop-ups or hints of any kind: the game must stay calm.
 2. **Commit each agreed layer after the gate passes.** Use the message style
    `12b: <what changed, in plain words>`. Push only when the owner asks.
 3. **The gate:**
@@ -79,6 +84,9 @@ systems: no needs, jobs, inventories, money or goals.
    are inline, short and lowercase. Keep the code dense.
 8. **Honesty.** Label anything unchecked as [Unverified]. You can't hear audio
    or judge motion and feel, so ask the owner to playtest.
+9. **Music changes need the owner's ears.** Serve the build (`make serve`),
+   give seeds that show each change, and commit only after the owner
+   approves. 13a and 13b were approved this way.
 
 ## Environment
 
@@ -108,6 +116,14 @@ systems: no needs, jobs, inventories, money or goals.
     to bring the town into view. Touch mode needs CDP touch events with
     touch emulation on. The 12c and 12d checks used a scratch copy of
     `tool/screenshot.mjs` with these three additions; it was not committed.
+  - **Headless Chromium plays audio through the owner's speakers.** Add
+    `--mute-audio` to its flags for any audio check (Web Audio analysis
+    still works muted), and never run more than one page with sound at a
+    time. The owner found five at once jarring.
+  - For audio levels, inject a script before load (CDP
+    `Page.addScriptToEvaluateOnNewDocument`) that wraps `AudioContext` and
+    taps an `AnalyserNode` on the destination, then read its peak after
+    ~95 s. Approved music peaks were about 0.29–0.44.
 - **Dev URL params** (parsed in `lib/browser.dart`):
   - `?seed=N`
   - `?time=DAY`: an unsaved, empty preview. The fraction is the time of day
@@ -122,6 +138,7 @@ systems: no needs, jobs, inventories, money or goals.
   |---|---|
   | 36 | Temperate and inland (the test town) |
   | 1 | Temperate, with coast |
+  | 3 | Temperate, with a lake shore near the map's centre (the 14a screenshot) |
   | 3793781010 | Frostfall (tundra) |
   | 3307111766 | Amber Dunes (desert) |
   | 2547446903 | Toadstool (mushroom forest) |
@@ -137,13 +154,12 @@ systems: no needs, jobs, inventories, money or goals.
   `pages.yml` publishes only when run by hand
   (`gh workflow run pages.yml --ref main`), and only after `game.yml` has
   passed for that commit. Push and deploy only with the owner's go-ahead.
-- **State on 20 December 2026.** Milestones 0–12d are done. `main` and
-  `origin/main` are at `787ca65d` (12d), and all 140 tests pass. That commit
-  is deployed: ROAG's first deploy since the pivot, via `game.yml` run
-  50562159816 and `pages.yml` run 50562380806. The live `main.dart.js` was
-  checked to contain the 12d help text.
+- **State on 20 December 2026.** Milestones 0–14a are done. `main` and
+  `origin/main` are at `7689bc8c` (14a), and all 147 tests pass. That
+  commit is deployed via `game.yml` run 50570999830 and `pages.yml` run
+  50571213005.
 
-## Code map (`apps/roag/lib`, about 12,700 lines)
+## Code map (`apps/roag/lib`, about 13,300 lines)
 
 **World and edits**
 
@@ -152,7 +168,8 @@ systems: no needs, jobs, inventories, money or goals.
 | `rng.dart`, `noise.dart` | Deterministic 32-bit hashing (the same on the VM and the web) and value noise |
 | `terrain.dart`, `terrain_image.dart` | Landscape generation per landscape type, and the ground painted once |
 | `town_name.dart`, `new_town.dart` | Hashing a name to a seed, and the new-town screen |
-| `town.dart` | The player's edits: storeys per cell and build dates |
+| `town.dart` | The player's edits: storeys per cell and build dates; what is buildable, and stilt lift |
+| `boardwalks.dart` | `waterReach`: still water a boardwalk can reach (14a) |
 
 **Emergent layout** (all pure, all rebuilt after edits)
 
@@ -188,7 +205,7 @@ systems: no needs, jobs, inventories, money or goals.
 |---|---|
 | `sound.dart`, `sound_web.dart`, `sound_stub.dart` | Web Audio behind a conditional import; the stub is silent for VM tests |
 | `ambience.dart` | The ambient mix |
-| `music.dart` | Seeded composer and scheduler |
+| `music.dart` | Seeded composer and scheduler: modes, bands, tunes, grooves, forms, landscape flavour (13a, 13b) |
 
 **Shell and saves**
 
@@ -204,17 +221,20 @@ licence included).
 
 ## Next work
 
-Milestone 12 is finished and deployed. The owner accepted the recommended
-designs for 12c and 12d on 20 December 2026 (see `docs/DESIGN.md`) but has
-not playtested them yet.
+Milestones 13 (more musical variety) and 14a (building on deep water) are
+finished and deployed. The owner approved 13a and 13b by ear but has not
+playtested 14a or anything since 12 on real devices.
 
-- **Ask the owner what to do next.** No milestone 13 is planned. Offer a
+- **Ask the owner what to do next.** Nothing further is planned. Offer a
   playtest pass first, then follow their direction, discussing any new
-  milestone before building it.
+  milestone before building it. Don't propose guides or discovery features.
 - **Choices made without an owner recommendation** (any can be revisited):
-  12c adds no new audio, celebrations are evening only, pets don't join,
-  and residential musicians play on ordinary doorsteps. 12d's touch
-  buttons are text labels, not drawn arrows.
+  - 12c adds no new audio, celebrations are evening only, pets don't join,
+    and residential musicians play on ordinary doorsteps.
+  - 12d's touch buttons are text labels, not drawn arrows.
+  - No rowboat for island residents and no special celebration music.
+  - 14a: shallows houses now get doors and boardwalks too; boardwalks
+    carry no lamps, signs or benches; boardwalks cost 5 to route through.
 - A note recorded after milestone 9 about named towns and terrain
   exploration is covered by milestone 10.
 
@@ -229,6 +249,9 @@ not playtested them yet.
 - 12c's mushroom-cap gatherings in a real town (only a unit test covers
   crystals and tundra fires)
 - 12d's Undo and Redo buttons on real touch devices
+- 14a foundations in deep sea (only a lake was screenshotted) and in the
+  other landscapes; an island's jetty on screen; frame rate in a large
+  water town
 
 The 7c profile on an Apple M3 measured 59 fps with 1,509 blocks and 200
 residents.
