@@ -17,6 +17,7 @@ import 'harbour_art.dart';
 import 'landmark_art.dart';
 import 'music.dart';
 import 'residents.dart';
+import 'rng.dart';
 import 'save.dart';
 import 'scene.dart';
 import 'seasons.dart';
@@ -93,6 +94,8 @@ class RoagGame extends Game {
   SceneLayers? _scene; // everything settled; re-recorded when that changes
   late Residents residents;
   ui.Picture? _shadows, _lights; // re-recorded as the sun and lights change
+  ui.Picture? _trails; // worn trails, re-recorded when a level changes
+  var _trailsKey = -1;
   int _sunStep = -1;
   int _lookKey = -1; // seasonal look the scene was recorded with
   ui.Image? _snow; // snow and ice layer, re-painted as the level changes
@@ -810,6 +813,7 @@ class RoagGame extends Game {
     } else {
       canvas.drawPicture(_scene!.base);
     }
+    _drawTrails(canvas, season.snow);
     _harbour.wet(canvas, view, _wetness());
     canvas.drawPicture(_shadows!);
     final fest = residents.celebrations?.at(day);
@@ -1337,6 +1341,34 @@ class RoagGame extends Game {
           const ui.Color(0x00ff9640),
         ]),
     );
+  }
+
+  // trails worn by feet: speckles of bare earth, denser the more walked,
+  // and hidden under lying snow.
+  void _drawTrails(ui.Canvas canvas, double snow) {
+    final cover = (snow * 4).round();
+    if (cover >= 4) return;
+    final key = residents.wornVersion * 5 + cover;
+    if (key != _trailsKey) {
+      _trailsKey = key;
+      _trails?.dispose();
+      final rec = ui.PictureRecorder(), c = ui.Canvas(rec);
+      final w = terrain.width, seed = terrain.seed;
+      final paint = ui.Paint()
+        ..color = trailColour(terrain.landscape)
+            .withValues(alpha: .7 * (1 - cover / 4));
+      for (final (i, level) in residents.trails) {
+        final x = (i % w) * cellPixels.toDouble(),
+            y = (i ~/ w) * cellPixels.toDouble();
+        for (var k = 0; k < level * 6; k++) {
+          final h = hash(seed, i, 200 + k);
+          final px = 2 + h % 8, py = 2 + (h >> 4) % 8;
+          c.drawRect(ui.Rect.fromLTWH(x + px, y + py, 2, 1), paint);
+        }
+      }
+      _trails = rec.endRecording();
+    }
+    canvas.drawPicture(_trails!);
   }
 
   void _drawAnimal(ui.Canvas canvas, Animal a) {

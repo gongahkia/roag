@@ -184,6 +184,7 @@ Update it as work lands.
 | 17d | Horse carts roll along the land paths | **Done** |
 | 18a | Far groups of buildings keep their own lanes as hamlets | **Done** |
 | 19a | Hamlets take on a trade from the land around them | **Done** |
+| 19b | Trails wear into the grass where people walk | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -1547,3 +1548,21 @@ doorstep, 2–5 days after it was built:
 New Urizen mappings: net, rope, saw, axe, bucket, sack. Checked: a test of
 the three trades and of the town staying as it is; a screenshot of a forest
 hamlet's axe.
+
+### 19b · Worn trails
+
+- Each time a resident crosses an open land cell that is not a lane, it
+  wears a little (0.06, up to 1.2). A trail shows at 0.15 (about three
+  crossings), deepens at 0.4 and is well worn at 0.8. Every worn cell grasses
+  over by a unit per quarter-hour of game time (it scales with game speed).
+- To let people cut corners at all, open land now costs 3 to walk instead
+  of 5 (lanes cost 1); with 5, a 15-minute test saw almost no crossings.
+- Drawn in code as speckles of the landscape's lane dirt, 6/12/18 per cell
+  by level, at 70% opacity, fading out under lying snow. The trails are one
+  picture, re-recorded only when a cell changes level.
+- Not saved, like residents: trails wear in again as people walk. A lane or
+  building over a trail replaces it.
+
+Checked: a test that 15 minutes of walking leaves trails only on open land,
+and that they are gone after half an hour with no one out; a screenshot
+after 2.5 minutes at ×4 shows the first faint trails.

@@ -111,6 +111,13 @@ class Residents {
   static const maxPeople = 200, walkSpeed = 9.0; // pixels per game second
 
   Float32List _cost = Float32List(0);
+  // how worn each open cell is by feet: trails show where people cut across
+  // the grass. Not saved: they wear in again as people walk.
+  Float32List wear = Float32List(0);
+  final _worn = <int>{};
+  int wornVersion = 0; // bumps when any cell's trail level changes
+  static int trail(double v) =>
+      v >= .8 ? 3 : (v >= .4 ? 2 : (v >= .15 ? 1 : 0));
   var _doors = <int>[]; // doorsteps
   var _homeDoor = <int, int>{}; // built cell -> its structure's doorstep
   var _hamlet = <int, int>{}; // path cell -> which joined-up network
@@ -153,10 +160,11 @@ class Residents {
     _details = details;
     final n = t.ground.length, w = t.width;
     _cost = Float32List(n);
+    if (wear.length != n) wear = Float32List(n);
     for (var i = 0; i < n; i++) {
       final g = t.ground[i];
       _cost[i] = switch (g) {
-        Ground.meadow || Ground.forest || Ground.wetland || Ground.beach => 5,
+        Ground.meadow || Ground.forest || Ground.wetland || Ground.beach => 3,
         Ground.rock => 8,
         _ => double.infinity,
       };
@@ -185,6 +193,14 @@ class Residents {
     }
 
     _paths = details.paths.keys.toList()..sort();
+    // a lane or a building over a trail takes its place.
+    for (final i in _worn.toList()) {
+      if (details.paths.containsKey(i) || town.storeys.containsKey(i)) {
+        wear[i] = 0;
+        _worn.remove(i);
+        wornVersion++;
+      }
+    }
     // number each joined-up stretch of road: a far hamlet keeps its own.
     _hamlet = {};
     _near.clear();
@@ -700,13 +716,46 @@ class Residents {
       _choose(p);
     }
     people.removeWhere((p) => p.gone && p.alpha <= 0);
-    if (dt > 0) _chats();
+    if (dt > 0) {
+      _chats();
+      _wearAway(dt);
+    }
     for (final a in animals) {
       final hidden = a.gone || (a.kind == Critter.butterfly && !_butterflies);
       a.alpha = (a.alpha + (hidden ? -fade : fade)).clamp(0, 1);
       if (dt > 0 && !hidden) _animal(a, dt);
     }
     animals.removeWhere((a) => a.gone && a.alpha <= 0);
+  }
+
+  // each crossing wears a cell a little (a trail shows after 3 crossings and
+  // is well worn after 14); unused trails grass over in about a quarter of an
+  // hour.
+  void _tread(int i) {
+    final d = _details;
+    if (i < 0 || d == null || d.paths.containsKey(i)) return;
+    if (t.ground[i].water || town.storeys.containsKey(i)) return;
+    final before = trail(wear[i]);
+    wear[i] = math.min(1.2, wear[i] + .06);
+    _worn.add(i);
+    if (trail(wear[i]) != before) wornVersion++;
+  }
+
+  void _wearAway(double dt) {
+    _worn.removeWhere((i) {
+      final before = trail(wear[i]);
+      wear[i] = math.max(0, wear[i] - dt / 900);
+      if (trail(wear[i]) != before) wornVersion++;
+      return wear[i] == 0;
+    });
+  }
+
+  /// the cells with a visible trail, and how worn: 1 to 3.
+  Iterable<(int, int)> get trails sync* {
+    for (final i in _worn.toList()..sort()) {
+      final l = trail(wear[i]);
+      if (l > 0) yield (i, l);
+    }
   }
 
   void _step(Person p, double dt) {
@@ -733,6 +782,7 @@ class Residents {
         ..x = tx
         ..y = ty
         ..step = p.step + 1;
+      _tread(cell);
     } else {
       p
         ..x += dx / len * move

@@ -39,6 +39,9 @@ class _Street {
   String paving(int h) => pattern ?? (h.isEven ? 'cobble-a' : 'cobble-b');
 }
 
+/// the bare earth of a lane, for trails worn in by feet.
+Color trailColour(Landscape land) => _street(land).dirt;
+
 _Street _street(Landscape land) => switch (land) {
   Landscape.temperate => const _Street(
     Color(0xffb89c6a),
