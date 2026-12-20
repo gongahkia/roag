@@ -8,12 +8,15 @@ truth for rules and art; this file explains how to work and what comes next.
 
 ROAG is a calm, goal-free town builder in the genre of Townscaper. It runs in
 the browser, is built with Flutter 3.50.0, Dart 3.14 and Flame 1.38, and
-deploys to GitHub Pages at `/roag/`. It must stay original: never copy
+is live at https://gabrielongzm.com/roag/ (GitHub Pages, path `/roag/`;
+`gongahkia.github.io/roag/` redirects there). It must stay original: never copy
 Townscaper's look, names or content.
 
 - **The only actions** are adding a block (left click or tap) and removing one
   (right click, or the touch Remove switch). Click-and-hold paints or erases.
-  Clicking a building adds a storey, up to eight.
+  Clicking a building adds a storey, up to eight. Ctrl/Cmd+Z and
+  Ctrl/Cmd+Shift+Z (or Ctrl+Y) undo and redo whole strokes; touch has Undo
+  and Redo buttons.
 - **Everything else emerges** from where blocks sit, how tall they are and what
   surrounds them:
   - house shapes, terraces, multi-row wings and castles
@@ -22,6 +25,7 @@ Townscaper's look, names or content.
   - neighbourhood character
   - paths, squares, parks, promenades, docks, boats, crops, residents,
     wildlife and occasional moments
+  - small neighbourhood activities and a celebration each season
 
   None of these has a control, unlock, placement preview or in-game guide.
   Players discover them by experimenting.
@@ -96,6 +100,14 @@ systems: no needs, jobs, inventories, money or goals.
   - `WHEEL=dy` zooms.
   - The JS argument runs before the mouse events; use it for instrumentation.
   - Serve a copy of `build/site` under a `roag/` folder.
+  - To shoot a saved town: write a `WorldSave` JSON from a throwaway test,
+    load the page once with `?time=` (an unsaved preview, so nothing is
+    written on leaving), set `localStorage['roag.v1.world.SEED']` from the
+    page, then load `?seed=SEED`. The camera starts at the screen-size
+    point, so pan with held WASD key events (CDP `Input.dispatchKeyEvent`)
+    to bring the town into view. Touch mode needs CDP touch events with
+    touch emulation on. The 12c and 12d checks used a scratch copy of
+    `tool/screenshot.mjs` with these three additions; it was not committed.
 - **Dev URL params** (parsed in `lib/browser.dart`):
   - `?seed=N`
   - `?time=DAY`: an unsaved, empty preview. The fraction is the time of day
@@ -121,15 +133,17 @@ systems: no needs, jobs, inventories, money or goals.
   - The wheel or a pinch zooms.
   - Space pauses (a tap without a drag); `-` and `+` change the speed.
   - M mutes, P saves a 2× PNG, Escape closes the menu.
-- **CI.** Pushing to `main` runs `.github/workflows/game.yml`. `pages.yml`
-  publishes only when run by hand, and only after `game.yml` has passed for
-  that commit. Pages was last published on 13 December, before the pivot, so
-  ROAG itself has never been deployed. Deploy only with the owner's
-  go-ahead.
-- **State on 20 December 2026.** `main` has 12c.1, 12c.2 and 12d on top
-  of `079881be` (12b), and all 140 tests pass. Nothing is pushed yet.
+- **CI and deploys.** Pushing to `main` runs `.github/workflows/game.yml`.
+  `pages.yml` publishes only when run by hand
+  (`gh workflow run pages.yml --ref main`), and only after `game.yml` has
+  passed for that commit. Push and deploy only with the owner's go-ahead.
+- **State on 20 December 2026.** Milestones 0–12d are done. `main` and
+  `origin/main` are at `787ca65d` (12d), and all 140 tests pass. That commit
+  is deployed: ROAG's first deploy since the pivot, via `game.yml` run
+  50562159816 and `pages.yml` run 50562380806. The live `main.dart.js` was
+  checked to contain the 12d help text.
 
-## Code map (`apps/roag/lib`, about 12,000 lines)
+## Code map (`apps/roag/lib`, about 12,700 lines)
 
 **World and edits**
 
@@ -190,19 +204,19 @@ licence included).
 
 ## Next work
 
-12c is done; the owner accepted the recommended design on 20 December
-2026. See `docs/DESIGN.md`. The owner has not yet playtested it.
-[Unverified] how the dancing, sparks, bunting and fire look in motion, and
-the frame rate with a full celebration on a large town.
+Milestone 12 is finished and deployed. The owner accepted the recommended
+designs for 12c and 12d on 20 December 2026 (see `docs/DESIGN.md`) but has
+not playtested them yet.
 
-12d (undo and redo by stroke) is done too; the owner accepted the
-recommended design on 20 December 2026. [Unverified] the touch buttons
-on real devices.
-
-- **After milestone 12:** offer a deploy (push, wait for `game.yml` to pass,
-  run `pages.yml` by hand). Then ask the owner what to do next. A note
-  recorded after milestone 9 about named towns and terrain exploration is now
-  covered by milestone 10.
+- **Ask the owner what to do next.** No milestone 13 is planned. Offer a
+  playtest pass first, then follow their direction, discussing any new
+  milestone before building it.
+- **Choices made without an owner recommendation** (any can be revisited):
+  12c adds no new audio, celebrations are evening only, pets don't join,
+  and residential musicians play on ordinary doorsteps. 12d's touch
+  buttons are text labels, not drawn arrows.
+- A note recorded after milestone 9 about named towns and terrain
+  exploration is covered by milestone 10.
 
 **Unverified so far:**
 
@@ -210,6 +224,11 @@ on real devices.
 - Touch on real devices
 - Safari's Ogg decoding
 - Whether the buzz the owner heard in the audio is fully gone (7c)
+- How 12c's dancing, anvil sparks, bunting and fires look in motion
+- Frame rate with a full celebration (16 guests) on a large town
+- 12c's mushroom-cap gatherings in a real town (only a unit test covers
+  crystals and tundra fires)
+- 12d's Undo and Redo buttons on real touch devices
 
 The 7c profile on an Apple M3 measured 59 fps with 1,509 blocks and 200
 residents.
