@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:flutter/services.dart' show rootBundle;
 
 import 'ambience.dart';
+import 'celebrations.dart';
 import 'detail_art.dart';
 import 'daylight.dart';
 import 'details.dart';
@@ -673,7 +674,9 @@ class RoagGame extends Game {
     );
     canvas.drawPicture(_scene!.base);
     canvas.drawPicture(_shadows!);
-    _drawLayers(canvas, _scene!, view, season, night);
+    final fest = residents.celebrations?.at(day);
+    _drawLayers(canvas, _scene!, view, season, night, fest);
+    if (fest != null) _drawBunting(canvas, fest);
     _drawFading(canvas, season);
     // weather, in world space over what is on screen. Particles move in real
     // time, so rain neither races at x4 nor hangs in the air when paused.
@@ -734,6 +737,7 @@ class RoagGame extends Game {
     if (night > 0 && summer > 0 && weather.rain == 0) {
       _weatherArt.fireflies(canvas, view, t, night * summer);
     }
+    if (fest?.kind == Festival.bonfire) _fireGlow(canvas, fest!, night);
     if (moment != null) _weatherArt.overhead(canvas, atlas, view, moment);
     if (target) _drawTarget(canvas);
     canvas.restore();
@@ -746,8 +750,9 @@ class RoagGame extends Game {
     SceneLayers scene,
     ui.Rect view,
     Seasons season,
-    double night,
-  ) {
+    double night, [
+    Celebration? fest,
+  ]) {
     // cool grey against daytime snow, pale smoke after dark.
     final smoke = ui.Color.lerp(
       const ui.Color(0x80809199),
@@ -796,6 +801,9 @@ class RoagGame extends Game {
             _weatherArt.smoke(canvas, tip, clock, smokeColor);
           }
         }
+      }
+      if (fest != null && fest.anchor ~/ terrain.width == y) {
+        _drawFeast(canvas, fest);
       }
       final movers = rows[y];
       if (movers == null) continue;
@@ -858,7 +866,13 @@ class RoagGame extends Game {
 
   void _drawPerson(ui.Canvas canvas, Person p) {
     final x = p.x.roundToDouble(), y = p.y.roundToDouble();
-    final bob = p.doing == Doing.walk && (p.stride / 3).floor().isOdd ? -1 : 0;
+    final dance =
+        p.doing == Doing.celebrate &&
+        p.holding == null &&
+        (clock * 2.5 + p.home % 7 / 7).floor().isOdd;
+    final bob = (p.doing == Doing.walk && (p.stride / 3).floor().isOdd) || dance
+        ? -1
+        : 0;
     final bend =
         p.doing == Doing.sit ||
         ((p.doing == Doing.farm || p.doing == Doing.work) && p.wait % 2 < .55);
@@ -956,6 +970,140 @@ class RoagGame extends Game {
         canvas.drawRect(ui.Rect.fromLTWH(sx, sy, 1, 1), _shadow);
       }
     }
+  }
+
+  ui.Offset _heart(Celebration fest) {
+    final w = terrain.width;
+    return ui.Offset(
+      fest.anchor % w * cellPixels + 6.0,
+      (fest.anchor ~/ w + 1) * cellPixels - 2.0,
+    );
+  }
+
+  // the centrepiece: a bonfire, a laden table or spring flowers. The table
+  // top and the glow are code-drawn; the rest are Urizen sprites.
+  void _drawFeast(ui.Canvas canvas, Celebration fest) {
+    final c = _heart(fest), a = fest.strength;
+    final paint = ui.Paint()
+      ..filterQuality = ui.FilterQuality.none
+      ..color = ui.Color.fromRGBO(0, 0, 0, a);
+    switch (fest.kind) {
+      case Festival.bonfire:
+        _drawSprite(canvas, 'works-logs', c.dx, c.dy + 1, 1, paint, a, 10);
+        final lick = 10 + (math.sin(clock * 11) * 1.5).roundToDouble();
+        _drawSprite(
+          canvas,
+          'workshop-flame',
+          c.dx,
+          c.dy - 2,
+          1,
+          paint,
+          a,
+          lick,
+        );
+      case Festival.harvestFeast:
+        _shadow.color = ui.Color.fromRGBO(0, 0, 0, .25 * a);
+        canvas.drawRect(ui.Rect.fromLTWH(c.dx - 11, c.dy - 1, 22, 2), _shadow);
+        canvas.drawRect(
+          ui.Rect.fromLTWH(c.dx - 11, c.dy - 6, 22, 5),
+          ui.Paint()..color = ui.Color.fromRGBO(122, 78, 46, a),
+        );
+        canvas.drawRect(
+          ui.Rect.fromLTWH(c.dx - 11, c.dy - 6, 22, 1),
+          ui.Paint()..color = ui.Color.fromRGBO(170, 118, 70, a),
+        );
+        for (final (dx, name) in const [
+          (-7.0, 'workshop-bread'),
+          (0.0, 'works-grapes'),
+          (7.0, 'workshop-mug'),
+        ]) {
+          _drawSprite(canvas, name, c.dx + dx, c.dy - 5, 1, paint, 0, 6);
+        }
+      case Festival.blossomFair:
+        for (final dx in const [-8.0, 8.0]) {
+          _drawSprite(
+            canvas,
+            'season-flowers',
+            c.dx + dx,
+            c.dy,
+            1,
+            paint,
+            a,
+            8,
+          );
+        }
+        _drawSprite(canvas, 'flower-pot', c.dx, c.dy, 1, paint, a, 8);
+      case Festival.musicNight || Festival.harbourNight:
+        for (final dx in const [-9.0, 9.0]) {
+          _drawSprite(
+            canvas,
+            'workshop-banner',
+            c.dx + dx,
+            c.dy,
+            1,
+            paint,
+            a,
+            10,
+          );
+        }
+    }
+  }
+
+  // code-drawn strings of pennants over the gathering, in local colours.
+  void _drawBunting(ui.Canvas canvas, Celebration fest) {
+    final c = _heart(fest), a = fest.strength;
+    final colours = switch (landscape) {
+      Landscape.tundra => const [0xffd04848, 0xfff2f2ee, 0xff3a9a9a],
+      Landscape.desert => const [0xffe07a2a, 0xff3a3a8a, 0xffe8c048],
+      Landscape.mushroomForest => const [0xffe8a040, 0xff8a3a7a, 0xff6aa84a],
+      Landscape.crystalHighlands => const [0xff40d8e8, 0xff8a6ae0, 0xffe870c8],
+      _ => const [0xffd04a3a, 0xffe8c048, 0xff4a7ac0],
+    };
+    final line = ui.Paint()
+      ..color = ui.Color.fromRGBO(60, 44, 36, .8 * a)
+      ..strokeWidth = 1;
+    final flag = ui.Paint();
+    for (final (x0, y0, x1, y1) in const [
+      (-30.0, -30.0, 30.0, -30.0),
+      (-26.0, -22.0, 26.0, -38.0),
+    ]) {
+      const n = 9;
+      ui.Offset at(double u) => c.translate(
+        x0 + (x1 - x0) * u,
+        y0 + (y1 - y0) * u + 6 * math.sin(u * math.pi),
+      );
+      for (var k = 0; k < n; k++) {
+        final p = at(k / n), q = at((k + 1) / n);
+        canvas.drawLine(p, q, line);
+        if (k == 0) continue;
+        flag.color = ui.Color(colours[k % 3]).withValues(alpha: a);
+        final sway = math.sin(clock * 3 + k) * .8;
+        canvas.drawPath(
+          ui.Path()
+            ..moveTo(p.dx - 1.5, p.dy)
+            ..lineTo(p.dx + 1.5, p.dy)
+            ..lineTo(p.dx + sway, p.dy + 4)
+            ..close(),
+          flag,
+        );
+      }
+    }
+  }
+
+  // the bonfire lights the faces around it, most of all after dark.
+  void _fireGlow(ui.Canvas canvas, Celebration fest, double night) {
+    final c = _heart(fest).translate(0, -6);
+    final r = 30 + 2 * math.sin(clock * 7);
+    canvas.drawCircle(
+      c,
+      r,
+      ui.Paint()
+        ..blendMode = ui.BlendMode.plus
+        ..shader = ui.Gradient.radial(c, r, [
+          ui.Color.fromRGBO(255, 150, 60, (.18 + .3 * night) * fest.strength),
+          const ui.Color(0x00ff9640),
+        ]),
+    );
   }
 
   void _drawAnimal(ui.Canvas canvas, Animal a) {

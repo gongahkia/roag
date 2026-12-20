@@ -1,7 +1,7 @@
 # ROAG handoff (updated 20 December 2026)
 
 This is the briefing for a Claude Code session that is seeing ROAG for the
-first time. It covers milestones 0–12b. `docs/DESIGN.md` is the source of
+first time. It covers milestones 0–12c. `docs/DESIGN.md` is the source of
 truth for rules and art; this file explains how to work and what comes next.
 
 ## What ROAG is
@@ -126,8 +126,8 @@ systems: no needs, jobs, inventories, money or goals.
   that commit. Pages was last published on 13 December, before the pivot, so
   ROAG itself has never been deployed. Deploy only with the owner's
   go-ahead.
-- **State on 20 December 2026.** `main` is at `079881be` (12b), and all 129
-  tests pass.
+- **State on 20 December 2026.** `main` has 12c.1 and 12c.2 on top of
+  `079881be` (12b), and all 137 tests pass. Nothing is pushed yet.
 
 ## Code map (`apps/roag/lib`, about 12,000 lines)
 
@@ -165,7 +165,8 @@ systems: no needs, jobs, inventories, money or goals.
 | File | What it holds |
 |---|---|
 | `residents.dart` | People, pets, ducks and yard animals |
-| `street_life.dart` | Visits, visual occupations and wildlife |
+| `street_life.dart` | Visits, visual occupations, neighbourhood outings (12c.1), places at a celebration (12c.2) and wildlife |
+| `celebrations.dart` | The season's celebration: its evening, venue and kind (12c.2) |
 
 **Audio**
 
@@ -189,20 +190,14 @@ licence included).
 
 ## Next work
 
-Both remaining layers of milestone 12 are planned but not yet designed.
-Discuss each with the owner first.
+12c is done; the owner accepted the recommended design on 20 December
+2026. See `docs/DESIGN.md`. The owner has not yet playtested it.
+[Unverified] how the dancing, sparks, bunting and fire look in motion, and
+the frame rate with a full celebration on a large town.
 
-- **12c · Local activities and occasional celebrations.**
-  - Small activities happen regularly, tied to neighbourhoods (12b) and
-    landscapes.
-  - Larger celebrations happen occasionally.
-  - Everything stays visual: no rewards, prompts or save fields.
-  - Build on `street_life.dart`, `moments.dart` and `districts.dart`.
-  - Questions to raise:
-    - what each neighbourhood type does
-    - how often celebrations happen and what triggers them
-    - whether celebrations interact with seasons and weather
-    - the performance budget with 200 residents
+The remaining layer of milestone 12 is planned but not yet designed.
+Discuss it with the owner first.
+
 - **12d · Undo and redo by stroke.**
   - One click-and-hold stroke is one step.
   - Questions to raise:

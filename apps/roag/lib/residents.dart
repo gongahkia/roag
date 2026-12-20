@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui';
 
+import 'celebrations.dart';
 import 'details.dart';
 import 'landmarks.dart';
 import 'rng.dart';
@@ -27,6 +28,7 @@ enum Doing {
   trade,
   haul,
   work, // bends over a pot, an anvil or a crystal
+  celebrate, // dances or plays at the season's gathering
 }
 
 /// someone who lives in the town. Positions are world pixels at the feet.
@@ -45,7 +47,12 @@ class Person {
   int facing = 1; // 1 right, -1 left
   bool leaving = false, gone = false;
   _Stop? _stop;
-  String? get holding => _stop?.prop != null
+  _Slot? _slot; // a place at a celebration
+  String? _cheer; // what they bring to it
+  double fx = 0, fy = 0; // the celebration place, from their own spot
+  String? get holding => _slot != null
+      ? _cheer
+      : _stop?.prop != null
       ? (_stop!.ground ? null : _stop!.prop)
       : switch (_stop?.activity) {
           Doing.trade => 'market-basket',
@@ -113,6 +120,9 @@ class Residents {
   var _paths = <int>[];
   var _stops = <_Stop>[];
   bool _snowy = false, _butterflies = false;
+  double _day = 0;
+  var _slots = <_Slot>[];
+  Celebrations? celebrations;
   Details? _details;
 
   Terrain get t => town.terrain;
@@ -185,6 +195,8 @@ class Residents {
 
     _season(day);
     _streetLife(details);
+    celebrations = Celebrations(details);
+    _gathering();
     final next = _syncPeople(day);
     _syncAnimals(details, grown);
     return next;
@@ -265,6 +277,7 @@ class Residents {
   void _leave(Person p) {
     p.leaving = true;
     p._stop = null;
+    p._slot = null;
     if (p.doing == Doing.inside) {
       p.gone = true; // already indoors
       return;
@@ -435,6 +448,7 @@ class Residents {
   void _stopWalking(Person p) {
     p
       .._stop = null
+      .._slot = null
       ..route = const []
       ..doing = Doing.linger
       ..wait = .3;
@@ -444,6 +458,13 @@ class Residents {
   void _choose(Person p) {
     p._stop = null;
     final from = _cellAt(p.x, p.y);
+    final fest = celebrations?.at(_day);
+    if (fest != null && _celebrate(p, fest, from)) return;
+    p
+      .._slot = null
+      .._cheer = null
+      ..fx = 0
+      ..fy = 0;
     final sleep = _asleep(p);
     if (sleep > 0) {
       final home = _homeDoor[p.home];
@@ -526,6 +547,8 @@ class Residents {
       return;
     }
     var plan = _plans[p] ?? Doing.linger;
+    final slot = p._slot;
+    if (plan == Doing.celebrate && slot != null) p.facing = slot.facing;
     if (plan == Doing.sit && _benches[cell] != null) {
       p.x = (cell % t.width) * _c + _benches[cell]!;
       p.y = _cy(cell) - 1;
@@ -594,8 +617,8 @@ class Residents {
       return;
     }
     final last = p.step == p.route.length - 1;
-    final tx = _cx(cell) + (last ? p.ox : p.ox * .5);
-    final ty = _cy(cell) + (last ? p.oy : p.oy * .5);
+    final tx = _cx(cell) + (last ? p.ox + p.fx : p.ox * .5);
+    final ty = _cy(cell) + (last ? p.oy + p.fy : p.oy * .5);
     final dx = tx - p.x, dy = ty - p.y, len = math.sqrt(dx * dx + dy * dy);
     final move = walkSpeed * dt;
     if (dx.abs() > .3) p.facing = dx > 0 ? 1 : -1;

@@ -20,12 +20,15 @@ typedef _Add = void Function(
   (double, double) when,
 ]);
 
+typedef _Slot = ({int cell, double ox, double oy, int facing});
+
 // morning, daytime and evening outings, as fractions of the day.
-const _morning = (.09, .35), _day = (.09, .66), _evening = (.55, .76);
+const _morning = (.09, .35), _daytime = (.09, .66), _evening = (.55, .76);
 
 extension on Residents {
   void _season(double day) {
     _f = day - day.floorToDouble();
+    _day = day;
     final season = Seasons(day, t.landscape);
     _snowy = season.snow >= .5;
     _butterflies = _f >= .09 && _f < .66 && season.index < 2 && !_snowy;
@@ -46,7 +49,7 @@ extension on Residents {
       int facing = 0,
       String? prop,
       bool ground = false,
-      (double, double) when = _day,
+      (double, double) when = _daytime,
     ]) {
       if (!t.inside(x, y)) return;
       final i = t.index(x, y);
@@ -321,5 +324,82 @@ extension on Residents {
       break;
     }
     a.wait = 1 + rng.nextDouble() * 4;
+  }
+
+  // up to 16 places in two rings around the heart of the celebration,
+  // nearest first, one to a cell, all facing in. The cells straight south
+  // stay clear so the centrepiece shows.
+  void _gathering() {
+    final a = celebrations?.anchor ?? -1;
+    final slots = <_Slot>[];
+    if (a >= 0) {
+      final w = t.width, ax = a % w, ay = a ~/ w;
+      for (var r = 1; r <= 2; r++) {
+        for (var dy = -r; dy <= r; dy++) {
+          for (var dx = -r; dx <= r; dx++) {
+            if (math.max(dx.abs(), dy.abs()) != r || slots.length >= 16) {
+              continue;
+            }
+            if (dx == 0 && dy > 0) continue;
+            if (!t.inside(ax + dx, ay + dy)) continue;
+            final j = t.index(ax + dx, ay + dy);
+            if (_cost[j].isInfinite || t.ground[j].water) continue;
+            final h = hash(t.seed, j, 35);
+            final facing = dx != 0 ? -dx.sign : (h.isEven ? 1 : -1);
+            slots.add((
+              cell: j,
+              ox: h % 5 - 2.0,
+              oy: (h >> 3) % 3 - 1.0,
+              facing: facing,
+            ));
+          }
+        }
+      }
+    }
+    _slots = slots;
+    final current = slots.toSet();
+    for (final p in people) {
+      if (p._slot != null && !current.contains(p._slot)) _stopWalking(p);
+    }
+  }
+
+  // join the gathering, or stay on at it, while it lasts.
+  bool _celebrate(Person p, Celebration fest, int from) {
+    final mine = p._slot;
+    if (mine != null && from == mine.cell) {
+      p
+        ..doing = Doing.celebrate
+        ..facing = mine.facing
+        ..wait = 3 + rng.nextDouble() * 3;
+      return true;
+    }
+    if (p.leaving || fest.phase > .85) return false;
+    if (!celebrations!.invites(p.home, p.slot, _day.floor())) return false;
+    final taken = {for (final q in people) ?q._slot};
+    final players = fest.kind == Festival.musicNight ? 4 : 2;
+    var tries = 0;
+    for (final (k, s) in _slots.indexed) {
+      if (taken.contains(s)) continue;
+      if (tries++ >= 3) break;
+      final route = _route(from, s.cell);
+      if (route == null) continue;
+      p
+        .._slot = s
+        ..fx = s.ox - p.ox
+        ..fy = s.oy - p.oy
+        .._cheer = k < players
+            ? (k.isEven ? 'workshop-lute' : 'workshop-harp')
+            : switch (fest.kind) {
+                Festival.harvestFeast ||
+                Festival.harbourNight => k % 3 == 0 ? 'workshop-mug' : null,
+                Festival.blossomFair => k % 4 == 0 ? 'season-flowers' : null,
+                _ => null,
+              };
+      _walk(p, route);
+      _plans[p] = Doing.celebrate;
+      p.wait = 3;
+      return true;
+    }
+    return false;
   }
 }

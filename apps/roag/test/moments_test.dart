@@ -47,6 +47,13 @@ void main() {
       expect(moments.at(e.value + .1, clear), isNull);
     }
     for (var d = 0; d < 40; d += 5) {
+      // a wet lantern evening sends the lanterns on to the next evening too.
+      final season = d ~/ 5, seed = moments.seed, land = moments.land;
+      bool movedInto(int s) =>
+          s >= 0 &&
+          Moments.festivalDay(seed, s, land) != Moments.lanternDay(seed, s) &&
+          Moments.festivalDay(seed, s, land) ~/ 5 == season;
+      final moved = movedInto(season) || movedInto(season - 1);
       final events = <Moment>[];
       for (var i = 0; i < 5; i++) {
         final active = <Moment>{};
@@ -54,10 +61,10 @@ void main() {
           final frame = moments.at(d + i + j / 100, clear);
           if (frame != null) active.add(frame.kind);
         }
-        expect(active.length, lessThanOrEqualTo(1));
+        expect(active.length, lessThanOrEqualTo(moved ? 2 : 1));
         events.addAll(active);
       }
-      expect(events, hasLength(4));
+      expect(events, hasLength(moved ? 5 : 4));
       expect(events, containsAll([Moment.lanterns, Moment.stars]));
     }
   });

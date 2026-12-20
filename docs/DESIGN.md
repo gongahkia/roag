@@ -170,7 +170,7 @@ Update it as work lands.
 | 12a | Multi-row buildings and connected wings | **Done** |
 | 12b | Neighbourhoods shaped by nearby buildings and terrain | **Done** |
 | 12c.1 | Local activities in each neighbourhood | **Done** |
-| 12c.2 | Occasional seasonal celebrations | Planned |
+| 12c.2 | Occasional seasonal celebrations | **Done** |
 | 12d | Undo and redo by stroke | Planned |
 
 ## Milestone 0 · Setup (done)
@@ -1111,4 +1111,38 @@ these by chance, like the 9c outings, one visitor per spot.
 - **Art.** Urizen supplies the barrels, crates, bread, logs, anvil, pot,
   books, scrolls, shields, lute, harp, mugs, grapes, hearth and sparkles.
   Code draws the anvil sparks, the fire's glow and the sparkle's blink.
+
+## Milestone 12c.2 · Celebrations
+
+- **When.** Once a season, on the evening of the 9d lanterns, from .6 to
+  .87 of the day. The lanterns become the finale. If rain, fog or snow is
+  due that evening, the celebration and its lanterns move to the next
+  evening, once. The seed and the saved day decide this, not the `?weather`
+  preview.
+- **Where.** The town needs room for 12 residents, counted from the homes,
+  and a venue. In order: a fountain square (the cell south of the
+  fountain), a park lawn, the front of a market hall, the front of a
+  castle, then a promenade. Ties go north, then west.
+- **Who.** About two in three residents are invited each evening. Up to 16
+  walk over and take one cell each in two rings, facing in. The cells
+  straight south stay clear so the centrepiece shows. Bedtime waits for
+  them. The first two places are musicians, four on a music night. Everyone
+  else dances on the spot. When the evening ends, or the venue is built
+  over, they walk home.
+
+| Season | Celebration | Centrepiece | Some guests bring |
+|---|---|---|---|
+| Spring | Blossom fair | Flowers and a potted plant | Flowers |
+| Summer | Harbour night with a harbour neighbourhood, otherwise a music night | Two banners | Mugs on a harbour night |
+| Autumn | Harvest feast | A table with bread, grapes and a mug | Mugs |
+| Winter | Bonfire | Logs and a flame with a warm glow | — |
+
+- **Bunting.** Two strings of pennants hang over every celebration in
+  the landscape's colours.
+- **Art.** Urizen supplies the flowers, pot, banners, bread, grapes, mugs,
+  logs, flame, lute and harp. Code draws the bunting, the table top and
+  the fire glow.
+- **Preview.** Seed 36 with a fountain square has its celebrations on days
+  1, 8, 11 and 18 (spring to winter). Save a town and set its day to
+  that value plus .6, since the `?time=` preview starts empty.
 

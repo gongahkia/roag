@@ -12,7 +12,9 @@ typedef MomentFrame = ({
 
 /// The town supplies launch sites. Only the seed and saved day set the timing.
 class Moments {
-  Moments(Details details) : seed = details.town.terrain.seed {
+  Moments(Details details)
+    : seed = details.town.terrain.seed,
+      land = details.town.terrain.landscape {
     final t = details.town.terrain;
     Offset centre(int i) =>
         Offset(i % t.width * 12.0 + 6, i ~/ t.width * 12.0 + 6);
@@ -33,7 +35,26 @@ class Moments {
   }
 
   final int seed;
+  final Landscape land;
   late final Offset _centre;
+
+  /// the whole day in a season whose evening has the lanterns.
+  static int lanternDay(int seed, int season) {
+    final h = hash(seed, season, 206);
+    for (var k = 0; k < 5; k++) {
+      final slot = ((season == 0 ? 0 : h % 5) + (h.isEven ? 2 : 3) * k) % 5;
+      if (slot == 2) return season * 5 + k;
+    }
+    return season * 5; // the stride visits every slot, so never reached
+  }
+
+  /// a wet lantern evening moves the season's celebration to the next day.
+  static int festivalDay(int seed, int season, Landscape land) {
+    final day = lanternDay(seed, season);
+    final sky = Weather(seed, day + .75, land);
+    return sky.rain + sky.fog + sky.snow >= .5 ? day + 1 : day;
+  }
+
   final _lanterns = <Offset>[], _balloons = <Offset>[];
 
   MomentFrame? at(double day, Weather sky) {
@@ -43,17 +64,26 @@ class Moments {
     // stride by two or three through five slots, visiting each once per season.
     final slot =
         ((season == 0 ? 0 : h % 5) + (h.isEven ? 2 : 3) * (whole % 5)) % 5;
-    if (slot == 4) return null;
-    final kind = switch (slot) {
-      2 => Moment.lanterns,
-      3 => Moment.stars,
-      _ => const [
-        Moment.petals,
-        Moment.balloons,
-        Moment.flock,
-        Moment.frost,
-      ][season % 4],
-    };
+    // the lanterns follow a celebration moved by the weather.
+    final before = (whole - 1) ~/ 5;
+    final moved =
+        whole > 0 &&
+        festivalDay(seed, before, land) == whole &&
+        lanternDay(seed, before) != whole &&
+        f >= .6;
+    if (slot == 4 && !moved) return null;
+    final kind = moved
+        ? Moment.lanterns
+        : switch (slot) {
+            2 => Moment.lanterns,
+            3 => Moment.stars,
+            _ => const [
+              Moment.petals,
+              Moment.balloons,
+              Moment.flock,
+              Moment.frost,
+            ][season % 4],
+          };
     final jitter = hash01(seed, whole, 207);
     final (start, duration) = switch (kind) {
       Moment.lanterns => (.70 + .04 * jitter, .13),
