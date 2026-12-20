@@ -1,4 +1,4 @@
-# ROAG handoff (updated 20 December 2026)
+# ROAG handoff (updated 20 December 2026, end of session)
 
 This is the briefing for a Claude Code session that is seeing ROAG for the
 first time. It covers milestones 0–19d. `docs/DESIGN.md` is the source of
@@ -158,11 +158,40 @@ systems: no needs, jobs, inventories, money or goals.
   `pages.yml` publishes only when run by hand
   (`gh workflow run pages.yml --ref main`), and only after `game.yml` has
   passed for that commit. Push and deploy only with the owner's go-ahead.
-- **State on 20 December 2026.** Milestones 0–19d and 16b are done, plus
-  a playtest fix, a performance pass (below) and a Space + drag fix. All 168
-  tests pass. `main` and `origin/main` are at `ab6de597`, deployed via
-  `game.yml` run 50598414993 and `pages.yml` run 50598627600. The owner
-  confirmed Space + drag panning works after that fix.
+- **State at the end of 20 December 2026.** Milestones 0–19d, 16b, 20a–c
+  and 21a–e are done and pushed to `origin/main`; all 175 tests passed at
+  21e (`8ab269e1`). The live site is still `ab6de597` (16b plus the
+  Space + drag fix): **20 and 21 are pushed but not deployed** — deploy
+  only when the owner asks (`game.yml` must pass, then run `pages.yml`).
+  The owner confirmed Space + drag panning works.
+- **20d (a gentler first minute) is NOT on main.** It is on the pushed
+  branch `wip/20d-gentler-first-minute`, for two reasons: the owner has not
+  listened to it yet (music and ambience changes need their ears), and
+  with it on top of milestone 21 the full `flutter test` run hung (no
+  result in 400 s; `music_test` and `polish_test` pass on their own).
+  Next session: check out that branch, find the hanging test (run the test
+  files one at a time with a timeout), fix it, serve the build, let the
+  owner listen at `/roag/?seed=4242` (a new, empty town), and merge only
+  after their approval. What it does is in that branch's `docs/DESIGN.md`
+  §20d: ambience fades in over 10 s on every load; an empty town starts
+  with a breeze and birdsong for a minute, waits 45 s for its first tune,
+  and its first six blocks settle over 0.5 s.
+- **Milestone 20** (owner's go-ahead): 20a speed buttons are pictures (and
+  pause always shows bars); 20b hamlets get a lantern by their first door
+  and fishing hamlets an evening mist on their water (trade now decided in
+  `Details.trades`, `Details.fishingWater`); 20c trails worn deep beside a
+  road become lanes, saved in a new optional `lanes` list (the first new
+  save field since 10b; old saves load with none).
+- **Milestone 21** (owner's go-ahead, five layers): 21a old roofs gather
+  moss (temperate and mushroom towns) and ivy climbs to the second floor;
+  21b spring ducklings, summer dragonflies and winter skaters on frozen
+  lakes (`seasonal_life.dart`, drawn from the clock); 21c rain sends people
+  home or under the eaves and fine evenings keep them out later
+  (`Residents.wet`, `Residents.fine`); 21d lantern boats fish by fishing
+  hamlets at night (`Harbour.nightBoats`, glow drawn in the night light
+  pass); 21e lanes need three worn days and grass over after eight unused
+  days. The performance check against 20c (DESIGN.md §21) found nothing
+  slower.
 - **16b** (owner's requests): the menu's Close, Save PNG, Pause, Mute,
   Controls, Back, New town and Open are pixel icons (`pixel_icons.dart`, no
   tooltips, screen-reader labels keep the words); Back is an arrow at the
@@ -304,10 +333,15 @@ button, a random opening village) and 17 (varied buildings, farms, nook
 gardens, carts) and 18a (separate hamlets) are finished and deployed; 19
 (hamlet trades, worn trails, landscape farms, gathering tunes) and 16b
 (picture buttons) are finished and deployed, with the
-playtest fix and performance pass above. The owner approved 13a and 13b by
+playtest fix and performance pass above. 20a–c and 21a–e are finished and
+pushed but not deployed; 20d waits on its own branch (see the state notes). The owner approved 13a and 13b by
 ear and played 15 once (reporting the zoom lag and reflections under
 boardwalks, both addressed); nothing since has been played on real devices.
 
+- **First, for a fresh session on a new machine:** read this file and
+  `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
+  repo root (expect 175 passing on `main`), then sort out 20d as described
+  in the state notes before anything else.
 - **Ask the owner what to do next.** Nothing further is planned. Offer to
   confirm the performance pass on their device first; cheaper edits (see
   "Not done" above) are the open optimisation. Offer a
@@ -322,12 +356,19 @@ boardwalks, both addressed); nothing since has been played on real devices.
     carry no lamps, signs or benches; boardwalks cost 5 to route through.
 - **The owner declined for now:** share links ("Copy link") and removing
   the first-play hint toast.
-- **Ideas the owner was offered and hasn't picked yet:** a gentler first
-  minute.
+- **Ideas the owner was offered and hasn't picked yet:** none open; 20d is
+  waiting as above. The owner's standing request is a playtest of 15–21 on
+  their own devices before more features.
 - A note recorded after milestone 9 about named towns and terrain
   exploration is covered by milestone 10.
 
 **Unverified so far:**
+
+- Milestones 20–21 on real devices and over long play: lane counts (67
+  lane cells in 11 game days in the 120-home test village, more than the
+  57 before 21e's slowdown, so the owner may want them slower still), how
+  often moss and night boats show, and rain shelter in motion (only tested
+  in unit tests; no screenshot)
 
 - Milestone 19 in ordinary play: how often hamlets get trades, how fast
   trails show at ×1, other landscapes' farms on real maps, and the harbour
