@@ -1,7 +1,7 @@
 # ROAG handoff (updated 20 December 2026)
 
 This is the briefing for a Claude Code session that is seeing ROAG for the
-first time. It covers milestones 0–16a. `docs/DESIGN.md` is the source of
+first time. It covers milestones 0–17d. `docs/DESIGN.md` is the source of
 truth for rules and art; this file explains how to work and what comes next.
 
 ## What ROAG is
@@ -158,10 +158,18 @@ systems: no needs, jobs, inventories, money or goals.
   `pages.yml` publishes only when run by hand
   (`gh workflow run pages.yml --ref main`), and only after `game.yml` has
   passed for that commit. Push and deploy only with the owner's go-ahead.
-- **State on 20 December 2026.** Milestones 0–16a are done, plus a
-  playtest fix and a performance pass (below). `main` and `origin/main` are
-  at `927da444` (16a), and all 152 tests pass. That commit is deployed via
-  `game.yml` run 50587891078 and `pages.yml` run 50588095780.
+- **State on 20 December 2026.** Milestones 0–17d are done, plus a
+  playtest fix and a performance pass (below). All 159 tests pass. `main`
+  is at `9294141a` (17's performance check) and is **not pushed**:
+  `origin/main` and the live site are at `927da444`/`90874677` (16a), deployed
+  via `game.yml` run 50587891078 and `pages.yml` run 50588095780.
+- **Milestone 17** (living edges and varied buildings) was built straight
+  from the owner's go-ahead, in four commits: 17a varied walls, windows and
+  doors by block shape; 17b farmland and paddocks at the temperate town's
+  quiet edge; 17c gardens growing in corner nooks; 17d horse carts on land
+  paths. A performance check against 16a is in `docs/DESIGN.md` (§17); no
+  regression in frame time. Pieces drawn in code: none new apart from the
+  existing field soil; every new piece is a Urizen sprite.
 - **The opening screen** has no Back or Create Town button (the owner's
   decision: people don't go back to the town they came from). One button in
   the name field is a die (rolls a random name) while the field is empty and
@@ -201,7 +209,7 @@ systems: no needs, jobs, inventories, money or goals.
   `District` have no equality to fingerprint). Zoomed-out images cost
   [Unverified] roughly 10–100 MB of GPU memory on a large town.
 
-## Code map (`apps/roag/lib`, about 14,500 lines)
+## Code map (`apps/roag/lib`, about 14,800 lines)
 
 **World and edits**
 
@@ -266,7 +274,8 @@ licence included).
 
 Milestones 13 (more musical variety), 14a (building on deep water), 15
 (water life and weather on water) and 16a (menu motion, the die/send name
-button, a random opening village) are finished and deployed, with the
+button, a random opening village) are finished and deployed; 17 (varied
+buildings, farms, nook gardens, carts) is committed but not yet pushed, with the
 playtest fix and performance pass above. The owner approved 13a and 13b by
 ear and played 15 once (reporting the zoom lag and reflections under
 boardwalks, both addressed); nothing since has been played on real devices.
@@ -283,14 +292,19 @@ boardwalks, both addressed); nothing since has been played on real devices.
   - No special celebration music.
   - 14a: shallows houses now get doors and boardwalks too; boardwalks
     carry no lamps, signs or benches; boardwalks cost 5 to route through.
-- **Ideas the owner was offered and hasn't picked yet:** expression without
-  UI (more roof and colour variety from block shapes, gardens that grow in
-  enclosed gaps), share links (one "Copy link" menu line), a gentler first
+- **Ideas the owner was offered and hasn't picked yet:** share links (one "Copy link" menu line), a gentler first
   minute, and seasonal-celebration music.
 - A note recorded after milestone 9 about named towns and terrain
   exploration is covered by milestone 10.
 
 **Unverified so far:**
+
+- Milestone 17 in motion and over a long session: farms only appear in
+  temperate towns 2–4 days after their homes, nooks over 1–9 days, carts
+  only once a town has 30+ land path cells
+- The first-play "Click to build · right click to remove" hint toast is
+  still shown; it may conflict with the owner's no-hints rule and has not
+  been raised with them
 
 - How 16a's motion feels on screen (the pane was hidden, so only start and
   end states were seen); every 16a animation is skipped under the system's
