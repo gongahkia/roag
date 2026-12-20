@@ -53,6 +53,7 @@ void main() {
         'Controls',
         'New town',
         'Open',
+        'Four times speed',
       };
       final target = glyphs.contains(text)
           ? find.bySemanticsLabel(text)
@@ -67,7 +68,7 @@ void main() {
       lessThanOrEqualTo(24),
     );
     expect(
-      tester.getCenter(find.text('4×')).dy,
+      tester.getCenter(find.bySemanticsLabel('Four times speed')).dy,
       tester.getCenter(find.bySemanticsLabel('Pause')).dy,
     );
     // the picture buttons have no words on them.
@@ -86,7 +87,7 @@ void main() {
     expect(captures, 1);
     await tap('Pause');
     expect(game.timePaused, isTrue);
-    await tap('4×');
+    await tap('Four times speed');
     expect(game.timePaused, isFalse);
     expect(game.speedIndex, 3);
     await tap('Mute');

@@ -4,7 +4,22 @@ import 'menu.dart' show cream, leaf, pine;
 
 /// the menu's small pictures, drawn on a 12-pixel grid at the UI's 2x scale,
 /// like the die beside the town name.
-enum Glyph { back, close, sound, mute, keys, pause, play, camera, plus, go }
+enum Glyph {
+  back,
+  close,
+  sound,
+  mute,
+  keys,
+  pause,
+  play,
+  camera,
+  plus,
+  go,
+  half, // speeds: a hollow arrow, then one, two and three arrows
+  normal,
+  twice,
+  fourTimes,
+}
 
 /// a square button showing a [Glyph], styled like the menu's word buttons;
 /// [label] is read out by screen readers.
@@ -81,6 +96,28 @@ class GlyphPainter extends CustomPainter {
         px(4, 5, 6, 2);
         for (var i = 0; i < 4; i++) {
           px(5 - i, 2 + i, 1, 8 - 2 * i);
+        }
+      case Glyph.half:
+        for (var i = 0; i < 5; i++) {
+          px(3 + i, 1 + i, 1, 1);
+          px(3 + i, 10 - i, 1, 1);
+        }
+        px(3, 1, 1, 10);
+      case Glyph.normal:
+        for (var i = 0; i < 5; i++) {
+          px(3 + i, 1 + i, 1, 10 - 2 * i);
+        }
+      case Glyph.twice:
+        for (final x in [1, 6]) {
+          for (var i = 0; i < 4; i++) {
+            px(x + i, 2 + i, 1, 8 - 2 * i);
+          }
+        }
+      case Glyph.fourTimes:
+        for (final x in [0, 4, 8]) {
+          for (var i = 0; i < 3; i++) {
+            px(x + i, 3 + i, 1, 6 - 2 * i);
+          }
         }
       case Glyph.plus:
         px(5, 2, 2, 8);

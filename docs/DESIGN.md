@@ -188,6 +188,7 @@ Update it as work lands.
 | 19c | Every landscape farms its own way | **Done** |
 | 19d | Each seasonal gathering gets a tune of its own | **Done** (approved by ear) |
 | 16b | Menu picture buttons and an instant die | **Done** |
+| 20a | Speed buttons as pictures | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -1639,3 +1640,13 @@ drag now turns the rest of the drag into a pan instead of building; a click
 pans whenever the keyboard reports Space held, even if the key press went to
 another element; and the cursor is an open hand while Space is held and a
 closed hand while dragging the view.
+
+## 20 · Finishing touches
+
+### 20a · Speed pictures
+
+The speed buttons became pictures like the rest of the menu: a hollow
+arrow for half speed, then one, two and three arrows. The pause button now
+always shows pause bars (highlighted while paused) so it is not mistaken
+for normal speed. Screen readers say "Half speed", "Normal speed", "Double
+speed" and "Four times speed".

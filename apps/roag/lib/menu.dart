@@ -216,14 +216,25 @@ class _TownMenuState extends State<TownMenu> {
                       Wrap(
                         children: [
                           GlyphButton(
-                            game.timePaused ? Glyph.play : Glyph.pause,
+                            Glyph.pause,
                             game.timePaused ? 'Resume' : 'Pause',
                             () => change(game.togglePause),
                             selected: game.timePaused,
                           ),
                           for (var i = 0; i < 4; i++)
-                            button(
-                              const ['½', '1×', '2×', '4×'][i],
+                            GlyphButton(
+                              const [
+                                Glyph.half,
+                                Glyph.normal,
+                                Glyph.twice,
+                                Glyph.fourTimes,
+                              ][i],
+                              const [
+                                'Half speed',
+                                'Normal speed',
+                                'Double speed',
+                                'Four times speed',
+                              ][i],
                               () => change(
                                 () => game.changeSpeed(i - game.speedIndex),
                               ),
