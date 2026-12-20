@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'architecture.dart';
@@ -574,34 +575,56 @@ class Details {
     }
     // one Dijkstra run (4 directions): cells that join the network drop to distance 0 and
     // spread again, so each doorstep is reached from the nearest network.
+    // Each doorstep's road is kept as a chain: its cells from the doorstep
+    // out to the cell where it met the network, and what it cost. Roads too
+    // long for the places they join are dropped afterwards, so a far group of
+    // buildings keeps its own lanes as a hamlet (see _hamlets).
+    final chains = <List<int>>[], costs = <double>[], meets = <int>[];
+    final owner = Int32List(n)..fillRange(0, n, -1);
+    final at = Int32List(n);
     final todo = Uint8List(n), tree = Uint8List(n);
     for (final s in steps.skip(1)) {
       todo[s] = 1;
     }
     var remaining = steps.length - 1;
     final dist = Float64List(n)..fillRange(0, n, double.infinity);
+    // what a road weighs against the hamlet limit: like its cost, except
+    // boardwalks count as plain distance (whether a boardwalk can reach at
+    // all is already settled by the layout's reach).
+    final span = Float64List(n);
     final prev = Int32List(n)..fillRange(0, n, -1);
     final heap = _Heap();
     void join(int i) {
       tree[i] = 1;
       dist[i] = 0;
+      span[i] = 0;
       heap.push(i, 0);
     }
 
     join(steps.first);
+    chains.add([steps.first]);
+    costs.add(0);
+    meets.add(-1);
+    owner[steps.first] = 0;
     while (remaining > 0 && heap.isNotEmpty) {
       final (i, di) = heap.pop();
       if (di > dist[i]) continue; // stale entry
       if (todo[i] == 1) {
         todo[i] = 0;
         remaining--;
-        for (var k = i; tree[k] == 0;) {
-          final p = prev[k];
+        final c = chains.length, cells = <int>[], weight = span[i];
+        var k = i;
+        while (tree[k] == 0) {
+          owner[k] = c;
+          at[k] = cells.length;
+          cells.add(k);
           join(k);
-          if (p < 0) break;
-          _link(k, p);
-          k = p;
+          if (prev[k] < 0) break;
+          k = prev[k];
         }
+        chains.add(cells);
+        costs.add(weight);
+        meets.add(tree[k] == 1 && owner[k] != c ? k : -1);
         continue;
       }
       final x = i % w, y = i ~/ w;
@@ -616,10 +639,74 @@ class Details {
         final nd = dist[i] + cost[j] + slope;
         if (nd < dist[j]) {
           dist[j] = nd;
+          span[j] =
+              span[i] +
+              (t.ground[j].water && cost[j] == 5 ? 1 : cost[j]) +
+              slope;
           prev[j] = i;
           heap.push(j, nd);
         }
       }
+    }
+    _hamlets(chains, costs, meets, owner, at);
+  }
+
+  /// lays the roads, keeping each one only if it is short enough for the
+  /// places it joins: up to 12 + 2√size in road cost, where size counts the
+  /// doors of the larger side, so a bigger town builds longer roads. A lone cottage joins within about 14 meadow
+  /// cells; a 25-door village reaches 22. Cheap links are taken first, so
+  /// clusters grow before their long roads are judged.
+  void _hamlets(
+    List<List<int>> chains,
+    List<double> costs,
+    List<int> meets,
+    Int32List owner,
+    Int32List at,
+  ) {
+    final m = chains.length;
+    final parent = List<int>.generate(m, (k) => k), size = List.filled(m, 1);
+    int find(int a) {
+      while (parent[a] != a) {
+        a = parent[a] = parent[parent[a]];
+      }
+      return a;
+    }
+
+    final keep = List.filled(m, false)..[0] = true;
+    final order =
+        [
+          for (var c = 1; c < m; c++)
+            if (meets[c] >= 0) c,
+        ]..sort((a, b) {
+          final byCost = costs[a].compareTo(costs[b]);
+          return byCost != 0 ? byCost : a.compareTo(b);
+        });
+    for (final c in order) {
+      final a = find(c), b = find(owner[meets[c]]);
+      if (a == b) continue;
+      final limit = 12 + 2 * math.sqrt(math.max(size[a], size[b]));
+      if (costs[c] > limit) continue;
+      keep[c] = true;
+      parent[a] = b;
+      size[b] += size[a];
+    }
+    // a dropped road still keeps the stretch that kept roads branch from.
+    final reach = List.filled(m, 0);
+    for (var c = 0; c < m; c++) {
+      reach[c] = keep[c] ? chains[c].length - 1 : 0;
+    }
+    for (var c = m - 1; c > 0; c--) {
+      final p = meets[c];
+      if (p < 0 || !keep[c]) continue;
+      final o = owner[p];
+      if (at[p] > reach[o]) reach[o] = at[p];
+    }
+    for (var c = 0; c < m; c++) {
+      final cells = chains[c];
+      for (var k = 0; k < reach[c]; k++) {
+        _link(cells[k], cells[k + 1]);
+      }
+      if (keep[c] && meets[c] >= 0) _link(cells.last, meets[c]);
     }
   }
 

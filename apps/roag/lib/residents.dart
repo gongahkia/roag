@@ -113,6 +113,8 @@ class Residents {
   Float32List _cost = Float32List(0);
   var _doors = <int>[]; // doorsteps
   var _homeDoor = <int, int>{}; // built cell -> its structure's doorstep
+  var _hamlet = <int, int>{}; // path cell -> which joined-up network
+  final _near = <int, int?>{}; // cell -> hamlet nearby, filled as asked
   var _benches = <int, double>{}; // cell -> seat x within the cell
   var _jettyEnds = <int, int>{}; // cell -> direction of the water
   var _tending = <int>[]; // gardens and yards
@@ -183,6 +185,27 @@ class Residents {
     }
 
     _paths = details.paths.keys.toList()..sort();
+    // number each joined-up stretch of road: a far hamlet keeps its own.
+    _hamlet = {};
+    _near.clear();
+    for (final start in _paths) {
+      if (_hamlet.containsKey(start)) continue;
+      final todo = [start];
+      _hamlet[start] = start;
+      while (todo.isNotEmpty) {
+        final i = todo.removeLast(), mask = details.paths[i]!;
+        for (var d = 0; d < 8; d += 2) {
+          if (mask & 1 << d == 0) continue;
+          final (dx, dy) = dirs[d];
+          if (!t.inside(i % w + dx, i ~/ w + dy)) continue;
+          final j = t.index(i % w + dx, i ~/ w + dy);
+          if (details.paths.containsKey(j) && !_hamlet.containsKey(j)) {
+            _hamlet[j] = start;
+            todo.add(j);
+          }
+        }
+      }
+    }
     _doors = [for (final d in details.layout.doors.toList()..sort()) d + w];
     final byStructure = <int, int>{};
     for (final d in details.layout.doors.toList()..sort()) {
@@ -436,6 +459,28 @@ class Residents {
     }
   }
 
+  // the hamlet of a cell: its own road's, or the nearest road's within 2.
+  int? _hamletNear(int c) {
+    if (c < 0) return null;
+    return _near.containsKey(c) ? _near[c] : _near[c] = _findHamlet(c);
+  }
+
+  int? _findHamlet(int c) {
+    final w = t.width;
+    for (var r = 0; r <= 2; r++) {
+      for (var dy = -r; dy <= r; dy++) {
+        for (var dx = -r; dx <= r; dx++) {
+          if (dx.abs() != r && dy.abs() != r) continue;
+          final x = c % w + dx, y = c ~/ w + dy;
+          if (!t.inside(x, y)) continue;
+          final h = _hamlet[t.index(x, y)];
+          if (h != null) return h;
+        }
+      }
+    }
+    return null;
+  }
+
   int _cellAt(double x, double y) {
     final cx = (x / _c).floor(), cy = ((y - 1) / _c).floor();
     return t.inside(cx, cy) ? t.index(cx, cy) : -1;
@@ -558,6 +603,13 @@ class Residents {
         pool = _paths;
       }
       pool = pool.where((c) => c >= 0).toList();
+      // most outings stay in the person's own hamlet; now and then someone
+      // walks across the open country to another.
+      final own = _hamletNear(_homeDoor[p.home] ?? from);
+      if (own != null && rng.nextDouble() < .9) {
+        final near = pool.where((c) => _hamletNear(c) == own).toList();
+        if (near.isNotEmpty) pool = near;
+      }
       if (pool.isEmpty) {
         then = Doing.linger;
         continue;

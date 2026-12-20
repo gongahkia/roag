@@ -182,6 +182,7 @@ Update it as work lands.
 | 17b | Farms and fields grow outward from the town's quiet edge | **Done** |
 | 17c | Corner nooks grow little gardens over the days | **Done** |
 | 17d | Horse carts roll along the land paths | **Done** |
+| 18a | Far groups of buildings keep their own lanes as hamlets | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -1492,3 +1493,37 @@ each frame. Nook search was limited to cells beside buildings and the
 farmland's homes count uses a summed-area table, which halved their first
 cost. Headless raster is software-rendered, so its absolute numbers are
 far above a real GPU; only the before/after comparison is meaningful.
+
+## 18 · Hamlets
+
+### 18a · Separate hamlets
+
+Roads used to join every door into one network however far apart. Now the
+road search records each doorstep's road (its cells and what it weighs)
+and keeps it only if it is short enough for the places it joins:
+
+- **Limit:** 12 + 2√size in road weight, where size counts the doors on the
+  larger side. Two lone cottages join within about 14 meadow cells; a lone
+  cottage joins a 25-door village within about 22. Cheap roads are judged
+  first, so clusters form before their long links are weighed.
+- **Weight:** the usual road cost (meadow 1, beach 1.4, forest 1.8,
+  wetland 2.5, river 8, slope), except boardwalks count as plain distance:
+  whether a boardwalk can reach a building is already settled by the
+  layout's reach, and islands beyond it already row to shore.
+- **A dropped road** keeps the stretch from its doorstep out to where other
+  kept roads branch from it, so a hamlet keeps its own lanes. Building
+  towards a hamlet joins it up when the gap closes.
+- **Residents** go out within their own hamlet nine times in ten and now
+  and then walk across open country to another. Carts stay on the network
+  they start on; each network still needs 30+ path cells for a cart.
+
+Departures from the proposal: the limit uses the larger side, not the
+smaller (the smaller would cap every lone cottage at 14, contradicting the
+agreed example); boardwalks count as distance, not their route cost of 5,
+because at 5 a short boardwalk to a sea house went over the limit.
+
+Checked: tests that a near cottage joins, a far one keeps only its
+doorstep, a far hamlet has lanes between its own doors, and a 25-home
+village reaches a cottage 20 cells away that a 4-home one does not; the
+existing boardwalk and harbour tests still pass; a screenshot of a lone far
+house with no road through the forest.
