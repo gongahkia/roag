@@ -44,7 +44,16 @@ void main() {
     );
     Future<void> tap(String text) async {
       // the picture buttons are found by their spoken labels.
-      const glyphs = {'Close', 'Save PNG, 2×', 'Pause', 'Mute', 'Controls'};
+      const glyphs = {
+        'Back',
+        'Close',
+        'Save PNG, 2×',
+        'Pause',
+        'Mute',
+        'Controls',
+        'New town',
+        'Open',
+      };
       final target = glyphs.contains(text)
           ? find.bySemanticsLabel(text)
           : find.text(text);
@@ -86,7 +95,9 @@ void main() {
     expect(changes, 3);
     await tap('Controls');
     expect(find.textContaining('WASD'), findsOneWidget);
+    expect(find.text('Back'), findsNothing); // a picture at the top
     await tap('Back');
+    expect(find.bySemanticsLabel('Back'), findsNothing);
     await tap('New town / recent towns');
     await tap('Willow Brook');
     expect(selected, 3384811745);

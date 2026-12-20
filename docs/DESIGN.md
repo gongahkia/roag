@@ -1627,3 +1627,8 @@ buttons keep their ½ 1× 2× 4× labels.
 
 The die beside the town name no longer tumbles: a click shows a new face
 and fills in a name at once.
+
+Then also: Back became a left arrow at the top left of the menu (shown on
+the Controls and towns pages), New town a plus, and Open a right arrow
+(greyed until a seed is typed). A named town's seed now sits in brackets
+after its name in the menu's title, instead of on its own line.

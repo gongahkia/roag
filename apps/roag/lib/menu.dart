@@ -103,9 +103,20 @@ class _TownMenuState extends State<TownMenu> {
           children: [
             Row(
               children: [
+                if (worlds || help)
+                  GlyphButton(
+                    Glyph.back,
+                    'Back',
+                    () => setState(() {
+                      worlds = help = false;
+                      seed = '';
+                    }),
+                  ),
                 Expanded(
                   child: Text(
-                    game.townName ?? 'World ${game.seed}',
+                    game.townName == null
+                        ? 'World ${game.seed}'
+                        : '${game.townName} (${game.seed})',
                     style: const TextStyle(color: leaf),
                   ),
                 ),
@@ -128,8 +139,11 @@ class _TownMenuState extends State<TownMenu> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     if (worlds) ...[
-                      button('New town', () => widget.open(null)),
-                      if (game.townName != null) Text('Seed ${game.seed}'),
+                      GlyphButton(
+                        Glyph.plus,
+                        'New town',
+                        () => widget.open(null),
+                      ),
                       Row(
                         children: [
                           Expanded(
@@ -144,11 +158,10 @@ class _TownMenuState extends State<TownMenu> {
                               },
                             ),
                           ),
-                          TextButton(
-                            onPressed: target == null
-                                ? null
-                                : () => widget.open(target),
-                            child: const Text('Open'),
+                          GlyphButton(
+                            Glyph.go,
+                            'Open',
+                            target == null ? null : () => widget.open(target),
                           ),
                         ],
                       ),
@@ -161,13 +174,6 @@ class _TownMenuState extends State<TownMenu> {
                               ? widget.close()
                               : widget.open(id),
                         ),
-                      button(
-                        'Back',
-                        () => setState(() {
-                          worlds = false;
-                          seed = '';
-                        }),
-                      ),
                     ] else if (help) ...[
                       const Text(
                         'Left click to build. Click a roof to add a floor. Right click to remove. Drag to paint or erase.\n\n'
@@ -191,7 +197,6 @@ class _TownMenuState extends State<TownMenu> {
                             Expanded(child: Text(action)),
                           ],
                         ),
-                      button('Back', () => setState(() => help = false)),
                     ] else ...[
                       button(
                         'New town / recent towns',

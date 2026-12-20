@@ -4,7 +4,7 @@ import 'menu.dart' show cream, leaf, pine;
 
 /// the menu's small pictures, drawn on a 12-pixel grid at the UI's 2x scale,
 /// like the die beside the town name.
-enum Glyph { close, sound, mute, keys, pause, play, camera }
+enum Glyph { back, close, sound, mute, keys, pause, play, camera, plus, go }
 
 /// a square button showing a [Glyph], styled like the menu's word buttons;
 /// [label] is read out by screen readers.
@@ -18,7 +18,7 @@ class GlyphButton extends StatelessWidget {
   });
   final Glyph glyph;
   final String label;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed; // null: greyed out
   final bool selected;
 
   @override
@@ -39,7 +39,14 @@ class GlyphButton extends StatelessWidget {
         width: 24,
         height: 24,
         child: CustomPaint(
-          painter: GlyphPainter(glyph, selected ? pine : cream),
+          painter: GlyphPainter(
+            glyph,
+            selected
+                ? pine
+                : onPressed == null
+                ? cream.withValues(alpha: .35)
+                : cream,
+          ),
         ),
       ),
     ),
@@ -69,6 +76,21 @@ class GlyphPainter extends CustomPainter {
     }
 
     switch (glyph) {
+      case Glyph.back:
+        // an arrow pointing left.
+        px(4, 5, 6, 2);
+        for (var i = 0; i < 4; i++) {
+          px(5 - i, 2 + i, 1, 8 - 2 * i);
+        }
+      case Glyph.plus:
+        px(5, 2, 2, 8);
+        px(2, 5, 8, 2);
+      case Glyph.go:
+        // an arrow pointing right, like the one beside the town name.
+        px(2, 5, 6, 2);
+        for (var i = 0; i < 4; i++) {
+          px(6 + i, 2 + i, 1, 8 - 2 * i);
+        }
       case Glyph.close:
         for (var i = 0; i < 8; i++) {
           px(2 + i, 2 + i, 1, 1);
