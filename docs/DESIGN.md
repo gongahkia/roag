@@ -195,6 +195,7 @@ Update it as work lands.
 | 21b | Seasonal life: ducklings, dragonflies, skaters | **Done** |
 | 21c | Residents react to the weather | **Done** |
 | 21d | Lantern fishing boats at night | **Done** |
+| 21e | Lanes form more slowly and grass over when unused | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -1734,3 +1735,14 @@ the seed. The hull is the Urizen rowing boat; the pole, the lantern and its
 light trembling on the water are code-drawn. The light is drawn in the
 night light pass, so it glows rather than being darkened. Boats stay in
 when their lake is frozen; open sea keeps them out in winter.
+
+### 21e · Lane tuning
+
+20c's lanes appeared quickly (57 cells in about 11 game days in the
+120-home test village), and never went away. Now:
+
+- a trail must stay deeply worn for three game days (was two) before it
+  becomes a lane;
+- a lane nobody walks on for eight game days grasses over, fading like any
+  unused path. Use is counted from when the town was loaded, since the save
+  keeps lanes but not when they were last walked.

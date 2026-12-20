@@ -63,7 +63,7 @@ void main() {
     );
     final trail = road + w, far = road + 3 * w; // beside the road, and not
     final revision = town.revision;
-    // one game day of steady walking keeps them worn: not yet a lane.
+    // two game days of steady walking keep them worn: not yet a lane.
     void walk(double seconds) {
       for (var k = 0; k < seconds * 10; k++) {
         if (k % 50 == 0) {
@@ -77,7 +77,7 @@ void main() {
       }
     }
 
-    walk(150);
+    walk(300);
     expect(town.lanes, isEmpty);
     walk(160);
     expect(town.lanes, {trail}); // the far cell touches no road
@@ -90,5 +90,16 @@ void main() {
     expect(Details(town).paths.containsKey(trail), isFalse);
     town.lower(trail % w, trail ~/ w);
     expect(Details(town).paths.containsKey(trail), isTrue);
+    // walked now and then, it stays; left alone for over a week, it grasses
+    // over (21e).
+    r.sync(Details(town), const [], 2.3);
+    r.tread(trail);
+    r.update(.1, .2, 9);
+    expect(town.lanes, {trail});
+    r.tread(trail);
+    r.update(.1, .2, 16);
+    expect(town.lanes, {trail});
+    r.update(.1, .2, 24.5);
+    expect(town.lanes, isEmpty);
   });
 }

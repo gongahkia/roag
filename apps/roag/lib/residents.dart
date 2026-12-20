@@ -121,9 +121,13 @@ class Residents {
 
   /// still water near the homes: ducks, dragonflies and skaters (21b).
   final pond = <int>[];
-  // seconds each cell has stayed deeply worn; after two game days beside a
-  // road or lane it becomes a lane itself (20c).
+  // seconds each cell has stayed deeply worn; after three game days beside
+  // a road or lane it becomes a lane itself (20c, slowed in 21e).
   final _deep = <int, double>{};
+  // the day each lane was last walked on (since this load). A lane unused
+  // for [laneRest] days grasses over (21e).
+  final _laneUsed = <int, double>{};
+  static const laneRest = 8.0, laneDays = 3.0;
   int wornVersion = 0; // bumps when any cell's trail level changes
   static int trail(double v) =>
       v >= .8 ? 3 : (v >= .4 ? 2 : (v >= .15 ? 1 : 0));
@@ -764,6 +768,7 @@ class Residents {
   /// wears a cell as one crossing does.
   void tread(int i) {
     final d = _details;
+    if (town.lanes.contains(i)) _laneUsed[i] = _day;
     if (i < 0 || d == null || d.paths.containsKey(i)) return;
     if (t.ground[i].water || town.storeys.containsKey(i)) return;
     final before = trail(wear[i]);
@@ -781,14 +786,28 @@ class Residents {
       if (wear[i] >= 1) {
         final held = (_deep[i] ?? 0) + dt;
         _deep[i] = held;
-        if (held >= 2 * secondsPerDay && _besideRoad(i)) lanes.add(i);
+        if (held >= laneDays * secondsPerDay && _besideRoad(i)) lanes.add(i);
       } else {
         _deep.remove(i);
       }
       return wear[i] == 0;
     });
     for (final i in lanes) {
-      if (town.addLane(i)) _deep.remove(i);
+      if (town.addLane(i)) {
+        _deep.remove(i);
+        _laneUsed[i] = _day;
+      }
+    }
+    // lanes nobody has walked for a while grass over again.
+    if (town.lanes.isEmpty) return;
+    final idle = <int>[];
+    for (final i in town.lanes) {
+      final used = _laneUsed.putIfAbsent(i, () => _day);
+      if (_day - used > laneRest) idle.add(i);
+    }
+    for (final i in idle..sort()) {
+      town.removeLane(i);
+      _laneUsed.remove(i);
     }
   }
 

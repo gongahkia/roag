@@ -16,6 +16,13 @@ class Town {
   // lane only shows on open land.
   final lanes = <int>{};
 
+  /// a lane nobody walks grasses over (21e).
+  bool removeLane(int i) {
+    if (!lanes.remove(i)) return false;
+    revision++;
+    return true;
+  }
+
   /// a worn trail becomes a lane. Returns whether anything changed.
   bool addLane(int i) {
     if (i < 0 || i >= terrain.ground.length || terrain.ground[i].water) {
