@@ -192,6 +192,7 @@ Update it as work lands.
 | 20b | Hamlet lanterns and evening mist by fishers | **Done** |
 | 20c | Well-worn trails become lanes | **Done** |
 | 21a | Old houses gather moss and taller ivy | **Done** |
+| 21b | Seasonal life: ducklings, dragonflies, skaters | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -1694,3 +1695,18 @@ Houses keep changing long after they are built:
   Desert, tundra and crystal towns stay free of moss.
 
 Both follow the blocks' build days like all growth, so nothing is saved.
+
+### 21b · Seasonal life
+
+Each season brings its own visitors to the water near the homes (the same
+still water ducks use). Autumn already had its passing flock.
+
+- **Spring:** about half the ducks lead two to four ducklings (the Urizen
+  duck at half size), fading out as spring ends.
+- **Summer:** on dry days, up to six dragonflies hover and dart over that
+  water. They are code-drawn: a dark body and two pale wings that flicker.
+- **Winter:** once a lake near the homes has frozen, up to three residents
+  skate slow loops on the ice by day. They are drawn from the clock, not
+  sent there, so no one's day changes.
+
+Everyone is indoors after dark, and nothing is saved (`seasonal_life.dart`).

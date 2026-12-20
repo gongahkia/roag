@@ -20,6 +20,7 @@ import 'residents.dart';
 import 'rng.dart';
 import 'save.dart';
 import 'scene.dart';
+import 'seasonal_life.dart';
 import 'seasons.dart';
 import 'snow.dart';
 import 'sound.dart';
@@ -957,6 +958,9 @@ class RoagGame extends Game {
     for (final a in residents.animals) {
       if (a.alpha > 0 && visible(a.x, a.y)) (rows[row(a.y)] ??= []).add(a);
     }
+    for (final v in _seasonalLife(season, night)) {
+      if (visible(v.x, v.y)) (rows[row(v.y)] ??= []).add(v);
+    }
     for (var y = 0; y < scene.rows.length; y++) {
       // allow for the tallest tower, stilts and drifting smoke.
       if ((y + 1) * cellPixels < view.top ||
@@ -994,13 +998,21 @@ class RoagGame extends Game {
       }
       final movers = rows[y];
       if (movers == null) continue;
-      movers.sort(
-        (a, b) => (a is Person ? a.y : (a as Animal).y).compareTo(
-          b is Person ? b.y : (b as Animal).y,
-        ),
-      );
+      double at(Object m) => switch (m) {
+        Person() => m.y,
+        Animal() => m.y,
+        _ => (m as Visitor).y,
+      };
+      movers.sort((a, b) => at(a).compareTo(at(b)));
       for (final m in movers) {
-        m is Person ? _drawPerson(canvas, m) : _drawAnimal(canvas, m as Animal);
+        switch (m) {
+          case Person():
+            _drawPerson(canvas, m);
+          case Animal():
+            _drawAnimal(canvas, m);
+          case Visitor():
+            _drawVisitor(canvas, m);
+        }
       }
     }
   }
@@ -1388,11 +1400,84 @@ class RoagGame extends Game {
     canvas.drawPicture(_trails!);
   }
 
+  List<Visitor> _seasonalLife(Seasons season, double night) => seasonalLife(
+    terrain: terrain,
+    pond: residents.pond,
+    people: residents.people,
+    season: season,
+    sky: _sky,
+    night: night,
+    clock: clock,
+    day: day,
+  );
+
+  void _drawVisitor(ui.Canvas canvas, Visitor v) {
+    final x = v.x.roundToDouble(), y = v.y.roundToDouble();
+    final skater = v.skater;
+    if (skater != null) {
+      _shadow.color = ui.Color.fromRGBO(0, 0, 0, .25 * v.alpha);
+      canvas.drawOval(ui.Rect.fromLTWH(x - 3.5, y - 1.5, 7, 2.5), _shadow);
+      _drawSprite(
+        canvas,
+        skater.sprite,
+        x,
+        y,
+        v.facing,
+        ui.Paint()
+          ..filterQuality = ui.FilterQuality.none
+          ..colorFilter = ui.ColorFilter.mode(
+            skater.tint.withValues(alpha: v.alpha),
+            ui.BlendMode.modulate,
+          ),
+        v.alpha,
+      );
+      return;
+    }
+    // a dragonfly: a dark body and two pale wings that flicker.
+    final body = ui.Paint()
+      ..color = ui.Color.fromRGBO(28, 52, 70, .95 * v.alpha);
+    canvas.drawRect(
+      ui.Rect.fromLTWH(x - (v.facing > 0 ? 2 : 1), y, 4, 1),
+      body,
+    );
+    body.color = ui.Color.fromRGBO(230, 245, 245, .7 * v.alpha);
+    canvas.drawRect(
+      ui.Rect.fromLTWH(x - 1, y - (v.wings ? 2 : 1), 1, v.wings ? 2 : 1),
+      body,
+    );
+    canvas.drawRect(
+      ui.Rect.fromLTWH(x + 1, y - (v.wings ? 1 : 2), 1, v.wings ? 1 : 2),
+      body,
+    );
+  }
+
   void _drawAnimal(ui.Canvas canvas, Animal a) {
     final x = a.x.roundToDouble();
     var y = a.y.roundToDouble();
     final butterfly = a.kind == Critter.butterfly;
-    if (a.kind == Critter.duck) y += math.sin(clock * 2 + x) > .6 ? -1 : 0;
+    if (a.kind == Critter.duck) {
+      y += math.sin(clock * 2 + x) > .6 ? -1 : 0;
+      // in spring some ducks lead a line of ducklings (21b).
+      final spring = Seasons(day, landscape).spring;
+      final brood = identityHashCode(a);
+      if (spring > .5 && brood.isEven && a.alpha > 0) {
+        for (var k = 0; k < 2 + brood % 3; k++) {
+          final bob = math.sin(clock * 3 + k * 1.7) > .5 ? -1.0 : 0.0;
+          _drawSprite(
+            canvas,
+            'habitat-duck',
+            x - a.facing * (6 + 4 * k),
+            y + 1 + bob + (k.isOdd ? 1 : 0),
+            a.facing,
+            ui.Paint()
+              ..filterQuality = ui.FilterQuality.none
+              ..color = ui.Color.fromRGBO(0, 0, 0, a.alpha * spring),
+            a.alpha * spring,
+            6,
+          );
+        }
+      }
+    }
     if (a.kind != Critter.duck && !butterfly) {
       _shadow.color = ui.Color.fromRGBO(0, 0, 0, .2 * a.alpha);
       canvas.drawOval(ui.Rect.fromLTWH(x - 3, y - 1.5, 6, 2), _shadow);

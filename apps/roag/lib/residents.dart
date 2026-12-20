@@ -115,6 +115,9 @@ class Residents {
   // the grass. Not saved: they wear in again as people walk.
   Float32List wear = Float32List(0);
   final _worn = <int>{};
+
+  /// still water near the homes: ducks, dragonflies and skaters (21b).
+  final pond = <int>[];
   // seconds each cell has stayed deeply worn; after two game days beside a
   // road or lane it becomes a lane itself (20c).
   final _deep = <int, double>{};
@@ -458,6 +461,9 @@ class Residents {
             )
             .toList()
           ..sort();
+    pond
+      ..clear()
+      ..addAll(water);
     _resize(Critter.duck, math.min(6, water.length ~/ 6), (_) {
       final cell = water[rng.nextInt(water.length)];
       return Animal(Critter.duck, 'habitat-duck', cell, _cx(cell), _cy(cell));
