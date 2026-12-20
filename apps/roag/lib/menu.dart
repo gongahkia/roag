@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'game.dart';
+import 'pixel_icons.dart';
 import 'seasons.dart';
 
 const cream = Color(0xfff4eedc),
@@ -108,7 +109,7 @@ class _TownMenuState extends State<TownMenu> {
                     style: const TextStyle(color: leaf),
                   ),
                 ),
-                button('Close', widget.close),
+                GlyphButton(Glyph.close, 'Close', widget.close),
               ],
             ),
             // sections cross-fade while the panel resizes to fit.
@@ -196,7 +197,11 @@ class _TownMenuState extends State<TownMenu> {
                         'New town / recent towns',
                         () => setState(() => worlds = true),
                       ),
-                      button('Save PNG · 2×', widget.screenshot),
+                      GlyphButton(
+                        Glyph.camera,
+                        'Save PNG, 2×',
+                        widget.screenshot,
+                      ),
                       const Divider(color: leaf),
                       Text(
                         game.landscape.label,
@@ -205,8 +210,9 @@ class _TownMenuState extends State<TownMenu> {
                       Text(Seasons(game.day).label),
                       Wrap(
                         children: [
-                          button(
-                            'Pause',
+                          GlyphButton(
+                            game.timePaused ? Glyph.play : Glyph.pause,
+                            game.timePaused ? 'Resume' : 'Pause',
                             () => change(game.togglePause),
                             selected: game.timePaused,
                           ),
@@ -234,11 +240,17 @@ class _TownMenuState extends State<TownMenu> {
                       ),
                       Wrap(
                         children: [
-                          button(
+                          GlyphButton(
+                            sound.muted ? Glyph.mute : Glyph.sound,
                             sound.muted ? 'Unmute' : 'Mute',
                             () => change(game.toggleMute),
+                            selected: sound.muted,
                           ),
-                          button('Controls', () => setState(() => help = true)),
+                          GlyphButton(
+                            Glyph.keys,
+                            'Controls',
+                            () => setState(() => help = true),
+                          ),
                         ],
                       ),
                     ],

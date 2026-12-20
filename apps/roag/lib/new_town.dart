@@ -260,8 +260,8 @@ class _NewTownState extends State<NewTown> with SingleTickerProviderStateMixin {
   }
 }
 
-/// beside the town name: a die that tumbles and rolls a random name while
-/// the field is empty, and an arrow that creates the town once it isn't.
+/// beside the town name: a die that rolls a random name while the field is
+/// empty, and an arrow that creates the town once it isn't.
 class NameButton extends StatefulWidget {
   const NameButton({
     super.key,
@@ -276,35 +276,17 @@ class NameButton extends StatefulWidget {
   State<NameButton> createState() => _NameButtonState();
 }
 
-class _NameButtonState extends State<NameButton>
-    with SingleTickerProviderStateMixin {
-  late final _tumble = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 400),
-  );
+class _NameButtonState extends State<NameButton> {
   var _face = 4, _hover = false;
 
-  @override
-  void dispose() {
-    _tumble.dispose();
-    super.dispose();
-  }
-
-  Future<void> _roll() async {
-    if (_tumble.isAnimating) return;
-    if (MediaQuery.disableAnimationsOf(context)) {
-      widget.roll();
-      return;
-    }
-    await _tumble.forward(from: 0);
-    if (!mounted) return;
-    _face = Random().nextInt(6) + 1;
+  void _roll() {
+    setState(() => _face = Random().nextInt(6) + 1);
     widget.roll();
   }
 
   @override
   Widget build(BuildContext context) {
-    final send = widget.send && !_tumble.isAnimating;
+    final send = widget.send;
     return Semantics(
       button: true,
       label: send ? 'Create town' : 'Random name',
@@ -318,28 +300,13 @@ class _NameButtonState extends State<NameButton>
           height: 48,
           child: AnimatedSwitcher(
             duration: const Duration(milliseconds: 120),
-            child: AnimatedBuilder(
+            child: CustomPaint(
               key: ValueKey(send),
-              animation: _tumble,
-              builder: (context, _) {
-                // a quick pixel flip through faces, no smooth rotation.
-                final t = _tumble.value;
-                final face = _tumble.isAnimating
-                    ? (_face + (t * 6).floor()) % 6 + 1
-                    : _face;
-                final lift = _tumble.isAnimating
-                    ? -(sin(t * pi) * 3).roundToDouble()
-                    : 0.0;
-                return CustomPaint(
-                  painter: _Glyph(
-                    send: send,
-                    face: face,
-                    tilt: _tumble.isAnimating && (t * 6).floor().isOdd,
-                    lift: lift,
-                    color: _hover ? cream : const Color(0xffd8e6c8),
-                  ),
-                );
-              },
+              painter: _Glyph(
+                send: send,
+                face: _face,
+                color: _hover ? cream : const Color(0xffd8e6c8),
+              ),
             ),
           ),
         ),
@@ -350,21 +317,14 @@ class _NameButtonState extends State<NameButton>
 
 // a 12-pixel die or arrow, drawn at the UI's 2x pixel scale.
 class _Glyph extends CustomPainter {
-  _Glyph({
-    required this.send,
-    required this.face,
-    required this.tilt,
-    required this.lift,
-    required this.color,
-  });
-  final bool send, tilt;
+  _Glyph({required this.send, required this.face, required this.color});
+  final bool send;
   final int face;
-  final double lift;
   final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.translate(size.width / 2 - 12, size.height / 2 - 12 + lift);
+    canvas.translate(size.width / 2 - 12, size.height / 2 - 12);
     canvas.scale(2);
     final ink = Paint()
       ..isAntiAlias = false
@@ -379,16 +339,6 @@ class _Glyph extends CustomPainter {
       for (var i = 0; i < 4; i++) {
         px(6 + i, 2 + i, 1, 8 - 2 * i);
       }
-      return;
-    }
-    if (tilt) {
-      // mid-tumble: a die turned on its corner.
-      for (var i = 0; i < 6; i++) {
-        px(5 - i, 1 + i, 2 + 2 * i, 1);
-        px(5 - i, 10 - i, 2 + 2 * i, 1);
-      }
-      ink.color = pine;
-      px(5, 5, 2, 2);
       return;
     }
     px(2, 1, 8, 1);
@@ -412,11 +362,7 @@ class _Glyph extends CustomPainter {
 
   @override
   bool shouldRepaint(_Glyph old) =>
-      send != old.send ||
-      face != old.face ||
-      tilt != old.tilt ||
-      lift != old.lift ||
-      color != old.color;
+      send != old.send || face != old.face || color != old.color;
 }
 
 class _Village extends CustomPainter {

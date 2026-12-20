@@ -43,7 +43,11 @@ void main() {
       ),
     );
     Future<void> tap(String text) async {
-      final target = find.text(text);
+      // the picture buttons are found by their spoken labels.
+      const glyphs = {'Close', 'Save PNG, 2×', 'Pause', 'Mute', 'Controls'};
+      final target = glyphs.contains(text)
+          ? find.bySemanticsLabel(text)
+          : find.text(text);
       await tester.ensureVisible(target);
       await tester.tap(target);
       await tester.pumpAndSettle();
@@ -55,11 +59,21 @@ void main() {
     );
     expect(
       tester.getCenter(find.text('4×')).dy,
-      tester.getCenter(find.text('Pause')).dy,
+      tester.getCenter(find.bySemanticsLabel('Pause')).dy,
     );
+    // the picture buttons have no words on them.
+    for (final word in [
+      'Close',
+      'Pause',
+      'Mute',
+      'Controls',
+      'Save PNG · 2×',
+    ]) {
+      expect(find.text(word), findsNothing);
+    }
     expect(find.text('Crystal highlands'), findsOneWidget);
     expect(find.text('Spring, day 1'), findsOneWidget);
-    await tap('Save PNG · 2×');
+    await tap('Save PNG, 2×');
     expect(captures, 1);
     await tap('Pause');
     expect(game.timePaused, isTrue);
@@ -68,6 +82,7 @@ void main() {
     expect(game.speedIndex, 3);
     await tap('Mute');
     expect(game.sound.muted, isTrue);
+    expect(find.bySemanticsLabel('Unmute'), findsOneWidget);
     expect(changes, 3);
     await tap('Controls');
     expect(find.textContaining('WASD'), findsOneWidget);

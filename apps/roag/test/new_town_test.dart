@@ -36,13 +36,12 @@ void main() {
     tester.view.viewInsets = const FakeViewPadding(bottom: 238);
     await tester.pumpAndSettle();
     final button = find.byType(NameButton);
-    // only spaces: still the die, which rolls a name after it tumbles.
+    // only spaces: still the die, which rolls a name at once.
     expect(find.bySemanticsLabel('Random name'), findsOneWidget);
     await tester.ensureVisible(button);
     await tester.tap(button);
-    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pump();
     expect(created, isNull);
-    await tester.pumpAndSettle();
     final name = tester
         .widget<TextField>(find.byType(TextField))
         .controller!

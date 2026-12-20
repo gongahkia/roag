@@ -187,6 +187,7 @@ Update it as work lands.
 | 19b | Trails wear into the grass where people walk | **Done** |
 | 19c | Every landscape farms its own way | **Done** |
 | 19d | Each seasonal gathering gets a tune of its own | **Done** (approved by ear) |
+| 16b | Menu picture buttons and an instant die | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -1613,3 +1614,16 @@ it, once per evening:
 Checked: tests of each gathering's tune and that it follows the previous
 piece without overlapping and plays once. Performance against 18a: same
 within noise (Dart benchmark, grid and village).
+
+### 16b · Picture buttons and an instant die
+
+At the owner's request, the menu's Close, Save PNG · 2×, Pause, Mute and
+Controls buttons became pictures drawn in code on the die's 12-pixel grid at
+2x (`pixel_icons.dart`): a cross, a camera, pause bars (a play triangle
+while paused, highlighted), a speaker (crossed out while muted,
+highlighted) and a keyboard. They keep the word buttons' size and spacing,
+show no tooltip, and screen readers read their old words. The speed
+buttons keep their ½ 1× 2× 4× labels.
+
+The die beside the town name no longer tumbles: a click shows a new face
+and fills in a name at once.
