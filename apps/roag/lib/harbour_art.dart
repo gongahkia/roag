@@ -30,6 +30,43 @@ void _pixel(
 final _scales = _ink(0xffd3e4ea);
 
 extension HarbourArt on Harbour {
+  // deep sea stays open, but ice rings the foundations in a hard winter.
+  void _collars(Canvas canvas, Rect view, double snow) {
+    final start = terrain.landscape == Landscape.tundra ? .35 : .5;
+    if (snow < start || collars.isEmpty) return;
+    final a = ((snow - start) / .25).clamp(0.0, 1.0);
+    final ice = Color.fromRGBO(207, 226, 234, .8 * a);
+    final rim = Color.fromRGBO(240, 248, 250, .7 * a);
+    final w = terrain.width;
+    for (final b in collars) {
+      final x = b % w, y = b ~/ w, left = x * 12.0, top = y * 12.0;
+      if (!view.overlaps(Rect.fromLTWH(left - 4, top - 4, 20, 22))) continue;
+      bool deep(int u, int v) =>
+          terrain.inside(u, v) && terrain.at(u, v) == Ground.deep;
+      if (deep(x, y + 1)) {
+        _pixel(canvas, left - 1, top + 12, 14, 3, ice);
+        _pixel(canvas, left, top + 15, 12, 1, rim);
+      }
+      if (deep(x - 1, y)) _pixel(canvas, left - 3, top + 4, 3, 9, ice);
+      if (deep(x + 1, y)) _pixel(canvas, left + 12, top + 4, 3, 9, ice);
+    }
+  }
+
+  /// boardwalks darken in the rain and dry slowly: [wet] is 0..1.
+  void wet(Canvas canvas, Rect view, double wet) {
+    if (wet <= 0 || decks.isEmpty) return;
+    final w = terrain.width;
+    final dark = Color.fromRGBO(30, 22, 18, .28 * wet);
+    final sheen = Color.fromRGBO(200, 225, 235, .35 * wet);
+    for (final i in decks) {
+      final left = i % w * 12.0, top = i ~/ w * 12.0;
+      if (!view.overlaps(Rect.fromLTWH(left, top, 12, 12))) continue;
+      _pixel(canvas, left + 2, top + 2, 8, 8, dark);
+      _pixel(canvas, left + 2, top + 2, 8, 1, sheen);
+      _pixel(canvas, left + 2, top + 9, 8, 1, sheen);
+    }
+  }
+
   // now and then a fish jumps near the town, by day, in open water.
   void _leap(
     Canvas canvas,
@@ -109,6 +146,7 @@ extension HarbourArt on Harbour {
   }) {
     final w = terrain.width;
     _leap(canvas, atlas, view, clock, night, snow, fog);
+    _collars(canvas, view, snow);
     if (night > 0) {
       for (final e in reflections.entries) {
         if (!lit.contains(e.key)) continue;

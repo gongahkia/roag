@@ -3,10 +3,13 @@ import 'package:roag/details.dart';
 import 'package:roag/growth.dart';
 import 'package:roag/harbour.dart';
 import 'package:roag/residents.dart';
+import 'package:roag/scene.dart';
+import 'package:roag/sprites.dart';
 import 'package:roag/terrain.dart';
 import 'package:roag/town.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   // meadow to the north, open sea from row 20 down.
   final t = Terrain(36);
   late Town town;
@@ -110,5 +113,48 @@ void main() {
         expect(d.paths.containsKey(a.cell), isFalse);
       }
     }
+  });
+
+  test('reflections, ice collars and wet decks follow the water', () async {
+    final d = Details(town);
+    final h = Harbour(d);
+    // the buildings in deep water get collars; land houses do not.
+    expect(h.collars.toSet(), {
+      t.index(22, 27),
+      t.index(23, 27),
+      t.index(22, 40),
+    });
+    expect(h.decks, isNotEmpty);
+    for (final i in h.decks) {
+      expect(t.ground[i].afloat, isTrue);
+      expect(d.paths.containsKey(i), isTrue);
+    }
+    // rowboats wait out the ice like skiffs.
+    for (final trip in h.trips) {
+      if (trip.boat == Boat.row) expect(trip.freezes, isTrue);
+    }
+    final atlas = await SpriteAtlas.load();
+    addTearDown(atlas.image.dispose);
+    final scene = recordScene(town, atlas, d);
+    addTearDown(scene.dispose);
+    expect(scene.mirror, isNotNull);
+    // only water below a building reflects, two cells at most.
+    final cells = {
+      for (final r in scene.mirrored) t.index(r.left ~/ 12, r.top ~/ 12),
+    };
+    for (final i in cells) {
+      expect(t.ground[i].water, isTrue);
+      expect(town.storeys.containsKey(i), isFalse);
+    }
+    expect(cells, contains(t.index(22, 41))); // below the island
+    expect(cells, isNot(contains(t.index(20, 17)))); // land houses: none
+    // a frozen lake shows no reflection.
+    for (var i = 0; i < t.ground.length; i++) {
+      if (t.ground[i] == Ground.deep) t.ground[i] = Ground.lake;
+    }
+    final frozen = recordScene(town, atlas, Details(town), snow: .8);
+    addTearDown(frozen.dispose);
+    expect(frozen.mirror, isNull);
+    expect(frozen.mirrored, isEmpty);
   });
 }

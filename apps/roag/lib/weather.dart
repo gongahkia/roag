@@ -130,6 +130,47 @@ class WeatherArt {
   }
 
   // small reflections below ice, jetties and boats.
+  /// bright sun glitter on open water around noon and in the afternoon.
+  void glitter(
+    Canvas canvas,
+    Rect view,
+    double t,
+    double amount, {
+    bool frozen = false,
+  }) {
+    if (amount <= 0) return;
+    final land = terrain.landscape;
+    final count = land == Landscape.desert ? 3 : 2;
+    final (r, g, b) = land == Landscape.crystalHighlands
+        ? (225, 215, 255)
+        : (255, 252, 230);
+    for (final (tx, ty, x, y) in _tiles(view, 24)) {
+      for (var k = 0; k < count; k++) {
+        final h = _h(tx, ty, 220 + k);
+        final px = x + h % 24, py = y + (h >> 8) % 24;
+        final cx = (px / 12).floor(), cy = (py / 12).floor();
+        if (!terrain.inside(cx, cy)) continue;
+        final ground = terrain.at(cx, cy);
+        if (ground != Ground.deep && (ground != Ground.lake || frozen)) {
+          continue;
+        }
+        final blink = math.sin(t * 3.1 + h % 23);
+        if (blink < .8) continue;
+        final a = (blink - .8) / .2 * amount;
+        _paint.color = Color.fromRGBO(r, g, b, .9 * a);
+        canvas.drawRect(
+          Rect.fromLTWH(px.floorToDouble(), py.floorToDouble(), 1, 1),
+          _paint,
+        );
+        _paint.color = Color.fromRGBO(r, g, b, .45 * a);
+        canvas.drawRect(
+          Rect.fromLTWH(px.floorToDouble() - 1, py.floorToDouble(), 3, 1),
+          _paint,
+        );
+      }
+    }
+  }
+
   void shimmer(Canvas canvas, Rect view, double t, double amount) {
     if (amount <= 0) return;
     for (final (tx, ty, _, _) in _tiles(view, 24)) {
@@ -387,24 +428,47 @@ class WeatherArt {
       final cx = (px / 12).floor(), cy = (py / 12).floor();
       if (!terrain.inside(cx, cy)) continue;
       final g = terrain.at(cx, cy);
-      if (g != Ground.meadow && g != Ground.forest && g != Ground.wetland) {
+      // over still water only near the shore, where reeds grow.
+      final shore =
+          (g == Ground.lake || g == Ground.shallows) &&
+          [(1, 0), (-1, 0), (0, 1), (0, -1)].any(
+            (d) =>
+                terrain.inside(cx + d.$1, cy + d.$2) &&
+                !terrain.at(cx + d.$1, cy + d.$2).water,
+          );
+      if (g != Ground.meadow &&
+          g != Ground.forest &&
+          g != Ground.wetland &&
+          !shore) {
         continue;
       }
       final blink = math.sin(t * 2.2 + h % 17);
       if (blink < .55) continue;
       final a = (blink - .55) / .45 * amount;
+      // mushroom forests glow towards the colour of their spores.
+      final (r, gr, b) = terrain.landscape == Landscape.mushroomForest
+          ? (215, 170, 255)
+          : (220, 255, 120);
       _paint.shader = Gradient.radial(Offset(px, py), 4, [
-        Color.fromRGBO(220, 255, 120, .35 * a),
-        const Color.fromRGBO(220, 255, 120, 0),
+        Color.fromRGBO(r, gr, b, .35 * a),
+        Color.fromRGBO(r, gr, b, 0),
       ]);
       canvas.drawCircle(Offset(px, py), 4, _paint);
       _paint
         ..shader = null
-        ..color = Color.fromRGBO(230, 255, 140, a);
+        ..color = Color.fromRGBO(r, gr, b, a);
       canvas.drawRect(
         Rect.fromLTWH(px.floorToDouble(), py.floorToDouble(), 1, 1),
         _paint,
       );
+      if (shore) {
+        // a faint dot reflected in the water below.
+        _paint.color = Color.fromRGBO(r, gr, b, .35 * a);
+        canvas.drawRect(
+          Rect.fromLTWH(px.floorToDouble(), py.floorToDouble() + 4, 1, 1),
+          _paint,
+        );
+      }
     }
   }
 }

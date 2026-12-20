@@ -685,7 +685,7 @@ class RoagGame extends Game {
     final air = clear * _weatherArt.groundStrength(light, season);
     if (air > 0) {
       if (landscape == Landscape.temperate) {
-        _weatherArt.mist(canvas, view, clock, air);
+        _weatherArt.mist(canvas, view, clock, air, _harbour.waters);
       } else if (landscape == Landscape.desert) {
         _weatherArt.heat(canvas, view, clock, air, ground, paint);
       }
@@ -730,6 +730,18 @@ class RoagGame extends Game {
         if (near.contains(beacon.lamp)) beacon.draw(canvas, clock, night);
       }
     }
+    _drawMirror(canvas, view, clock, night, weather);
+    // sun glitter, strongest at noon and in the afternoon.
+    final sun = light.f > .25 && light.f < .62
+        ? math.sin((light.f - .25) / .37 * math.pi)
+        : 0.0;
+    _weatherArt.glitter(
+      canvas,
+      view,
+      clock,
+      sun * (1 - weather.cloud) * (1 - weather.fog),
+      frozen: season.snow >= .5,
+    );
     _harbour.draw(
       canvas,
       atlas,
@@ -742,6 +754,7 @@ class RoagGame extends Game {
       fog: _sky.fog,
     );
     canvas.drawPicture(_scene!.base);
+    _harbour.wet(canvas, view, _wetness());
     canvas.drawPicture(_shadows!);
     final fest = residents.celebrations?.at(day);
     _drawLayers(canvas, _scene!, view, season, night, fest);
@@ -1047,6 +1060,56 @@ class RoagGame extends Game {
       fest.anchor % w * cellPixels + 6.0,
       (fest.anchor ~/ w + 1) * cellPixels - 2.0,
     );
+  }
+
+  // daytime reflections, faint and broken by moving ripples; dimmer at
+  // night, in rain and in fog.
+  void _drawMirror(
+    ui.Canvas canvas,
+    ui.Rect view,
+    double clock,
+    double night,
+    Weather weather,
+  ) {
+    final mirror = _scene!.mirror;
+    final a =
+        .32 * (1 - .75 * night) * (1 - .6 * weather.rain) * (1 - weather.fog);
+    if (mirror == null || a <= .01) return;
+    ui.Rect? bounds;
+    for (final r in _scene!.mirrored) {
+      if (!r.overlaps(view)) continue;
+      bounds = bounds == null ? r : bounds.expandToInclude(r);
+    }
+    if (bounds == null) return;
+    canvas.saveLayer(bounds, ui.Paint()..color = ui.Color.fromRGBO(0, 0, 0, a));
+    canvas.drawPicture(mirror);
+    final cut = ui.Paint()..blendMode = ui.BlendMode.dstOut;
+    for (final r in _scene!.mirrored) {
+      if (!r.overlaps(view)) continue;
+      for (var k = 0; k < 3; k++) {
+        final y = r.top + (clock * 3 + k * 4 + r.left / 7) % r.height;
+        final dx = math.sin(clock * 1.7 + k + r.left) * 2;
+        canvas.drawRect(
+          ui.Rect.fromLTWH(r.left + 2 + dx, y.floorToDouble(), 7, 1),
+          cut,
+        );
+      }
+    }
+    canvas.restore();
+  }
+
+  // rain soaks the boardwalks; they dry over a tenth of a day.
+  double _wetness() {
+    if (fixedWeather != null) return fixedWeather!.rain;
+    var wet = 0.0;
+    for (var k = 0; k < 6; k++) {
+      final back = k * .02;
+      wet = math.max(
+        wet,
+        Weather(seed, day - back, landscape).rain * (1 - back / .1),
+      );
+    }
+    return wet;
   }
 
   // the centrepiece: a bonfire, a laden table or spring flowers. The table

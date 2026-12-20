@@ -240,9 +240,12 @@ class SceneLayers {
   final List<Window> windows;
   final List<(Offset, int)> lamps; // lamp head, row
   final List<List<Rect>> occluders; // per row: what hides lights behind it
+  Picture? mirror; // daytime reflections, flipped at the waterline
+  final mirrored = <Rect>[]; // the water each reflection covers
 
   void dispose() {
     base.dispose();
+    mirror?.dispose();
     for (final r in rows) {
       r?.dispose();
     }
@@ -419,7 +422,59 @@ SceneLayers recordScene(
     }
     pictures[y] = recorder.endRecording();
   }
+  _recordMirror(scene, town, atlas, layout, moving, snow);
   return scene;
+}
+
+// the lowest two storeys of each building that stands over open water,
+// flipped at the waterline and clipped to the water below. Frozen lakes and
+// shallows show none.
+void _recordMirror(
+  SceneLayers scene,
+  Town town,
+  SpriteAtlas atlas,
+  TownLayout layout,
+  Map<int, BlockMotion> moving,
+  double snow,
+) {
+  final t = town.terrain;
+  bool open(int x, int y) {
+    if (!t.inside(x, y) || town.heightAt(x, y) > 0) return false;
+    final g = t.at(x, y);
+    if (!g.water) return false;
+    return g == Ground.deep || g == Ground.river || snow < .5;
+  }
+
+  final recorder = PictureRecorder();
+  final canvas = Canvas(recorder);
+  final fill = Paint();
+  var any = false;
+  for (final e
+      in (town.storeys.entries.toList()
+        ..sort((a, b) => a.key.compareTo(b.key)))) {
+    final i = e.key, x = i % t.width, y = i ~/ t.width;
+    if (moving.containsKey(i) || !open(x, y + 1)) continue;
+    final water = (y + 1) * _c;
+    final clip = Path();
+    for (var k = 1; k <= 2 && open(x, y + k); k++) {
+      final cell = Rect.fromLTWH(x * _c, (y + k) * _c, _c, _c);
+      clip.addRect(cell);
+      scene.mirrored.add(cell);
+    }
+    canvas.save();
+    canvas.clipPath(clip);
+    canvas.translate(0, 2 * water);
+    canvas.scale(1, -1);
+    _drawBuilding(canvas, atlas, town, layout, x, y, e.value, fill, [], snow);
+    canvas.restore();
+    any = true;
+  }
+  final picture = recorder.endRecording();
+  if (any) {
+    scene.mirror = picture;
+  } else {
+    picture.dispose();
+  }
 }
 
 /// building shadows for the sun's direction, length and strength (see

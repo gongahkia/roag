@@ -176,7 +176,7 @@ Update it as work lands.
 | 13b | More musical variety: groove, form, landscape flavour and no repeats | **Done** (owner approved by ear) |
 | 14a | Building on deep sea and lakes | **Done** |
 | 15a | Water life: fish, fishing, rowboats, ducks | **Done** |
-| 15b | Weather on water: reflections, glitter, ice collars, wet boardwalks, mist, fireflies | Planned |
+| 15b | Weather on water: reflections, glitter, ice collars, wet boardwalks, mist, fireflies | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -1305,4 +1305,35 @@ water; 15b adds weather on it.
   drinks on decks, ducks beside buildings). A muted screenshot of the seed 3
   lake town showed the island's south jetty and its rowboat at the shore.
   [Unverified] how a leaping fish looks in motion.
+
+## Milestone 15b · Weather on water
+
+- **Reflections.** Any building with open water directly south (standing in
+  water or at the waterline) reflects its lowest two storeys, flipped at the
+  waterline and clipped to at most two water cells below. They are recorded
+  once with the scene (`SceneLayers.mirror`), then drawn each frame in one
+  layer at 32% opacity, dimmer at night (to a quarter), in rain and in fog,
+  with three thin moving gaps per cell for ripples. Frozen lakes and
+  shallows (snow of .5 or more) reflect nothing; deep sea and rivers still do.
+- **Sun glitter.** Bright twinkling pixels on deep water and unfrozen lakes
+  from .25 to .62 of the day, peaking in between, fewer under cloud or fog.
+  Desert water glitters more; crystal highlands glitter lilac. The existing
+  general shimmer stays.
+- **Ice collars.** In a hard winter (snow from .5, from .35 in the tundra)
+  ice rings each foundation that stands beside open deep water. Rowboats
+  always wait out the ice.
+- **Wet boardwalks.** Planks darken with a pale sheen at the edges in rain,
+  drying over a tenth of a day (the last six weather samples, .02 apart).
+- **Mist and fireflies.** Dawn mist (temperate) also drifts over deep water
+  and lakes within 5 cells of the town. On summer nights fireflies also
+  hover over lake and shallows cells at the shore, with a faint dot
+  reflected 4 px below. Mushroom-forest fireflies glow lilac.
+- **Art.** All code-drawn except the reflections, which reuse the buildings'
+  own Urizen art, flipped.
+- **Checked.** 1 new test (collars and decks, rowboats freeze, reflections
+  only over open water, none on a frozen lake). Muted screenshots: midday on
+  the seed 3 lake (reflections, people fishing from boardwalks) and winter on
+  seed 2 deep sea (ice collar, open water, reflection). [Unverified] the
+  glitter, ripples, wet decks and firefly reflections in motion, and the
+  frame-rate cost of the reflection layer on a large water town.
 

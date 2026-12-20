@@ -76,6 +76,22 @@ class Harbour {
       if (open[i] != 0 && (g == Ground.deep || g == Ground.lake)) leaps.add(i);
     }
 
+    for (final b in town.storeys.keys.toList()..sort()) {
+      final bx = b % w, by = b ~/ w;
+      if (!t.ground[b].afloat) continue;
+      for (final (dx, dy) in const [(1, 0), (-1, 0), (0, 1), (0, -1)]) {
+        if (t.inside(bx + dx, by + dy) &&
+            t.at(bx + dx, by + dy) == Ground.deep &&
+            town.heightAt(bx + dx, by + dy) == 0) {
+          collars.add(b);
+          break;
+        }
+      }
+    }
+    for (final i in details.paths.keys.toList()..sort()) {
+      if (t.ground[i].afloat) decks.add(i);
+    }
+
     // prefer water directly below the facade, then either side or beyond the roof.
     for (final e in town.storeys.entries) {
       final x = e.key % w, y = e.key ~/ w;
@@ -115,6 +131,9 @@ class Harbour {
   final trips = <Voyage>[];
   final reflections = <int, int>{}; // building -> open water
   final leaps = <int>[]; // where a fish may jump
+  late final waters = leaps.toSet(); // deep water and lakes near the town
+  final collars = <int>[]; // buildings in deep water, ringed by ice in winter
+  final decks = <int>[]; // boardwalks, which darken in the rain
 
   void _fromDocks(Details details, List<int> tips, Uint8List open) {
     final t = terrain, w = t.width;
@@ -258,7 +277,8 @@ class Harbour {
     for (final i in route) {
       open[i] = 0;
     }
-    final freezes = route.any((i) => terrain.ground[i] != Ground.deep);
+    final freezes =
+        boat == Boat.row || route.any((i) => terrain.ground[i] != Ground.deep);
     trips.add(Voyage(boat, route, start, freezes));
   }
 
