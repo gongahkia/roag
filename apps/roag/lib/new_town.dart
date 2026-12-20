@@ -12,19 +12,22 @@ class NewTown extends StatefulWidget {
     required this.savedName,
     required this.create,
     required this.reopen,
-    this.back,
   });
 
   final String? Function(int) savedName;
   final ValueChanged<String> create;
   final ValueChanged<int> reopen;
-  final VoidCallback? back;
 
   @override
   State<NewTown> createState() => _NewTownState();
 }
 
-class _NewTownState extends State<NewTown> {
+class _NewTownState extends State<NewTown> with SingleTickerProviderStateMixin {
+  // the title, village and prompt fade in and rise, one after another.
+  late final _entrance = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 700),
+  );
   final _name = TextEditingController();
   final _focus = FocusNode();
   final _random = Random();
@@ -34,6 +37,7 @@ class _NewTownState extends State<NewTown> {
   @override
   void initState() {
     super.initState();
+    _entrance.forward();
     SpriteAtlas.load().then((atlas) {
       if (!mounted) {
         atlas.image.dispose();
@@ -45,6 +49,7 @@ class _NewTownState extends State<NewTown> {
 
   @override
   void dispose() {
+    _entrance.dispose();
     _name.dispose();
     _focus.dispose();
     _atlas?.image.dispose();
@@ -77,6 +82,26 @@ class _NewTownState extends State<NewTown> {
       borderRadius: BorderRadius.zero,
       borderSide: BorderSide(color: leaf, width: 2),
     );
+    if (MediaQuery.disableAnimationsOf(context)) _entrance.value = 1;
+    // step [i] of the entrance: fades in while rising 6 pixels.
+    Widget rise(int i, Widget child) {
+      final start = i * .12;
+      final t = CurvedAnimation(
+        parent: _entrance,
+        curve: Interval(start, min(1, start + .45), curve: Curves.easeOut),
+      );
+      return FadeTransition(
+        opacity: t,
+        child: SlideTransition(
+          position: Tween(
+            begin: const Offset(0, .1),
+            end: Offset.zero,
+          ).animate(t),
+          child: child,
+        ),
+      );
+    }
+
     Widget primary(String label, VoidCallback? action) => FilledButton(
       onPressed: action,
       style: FilledButton.styleFrom(
@@ -105,73 +130,82 @@ class _NewTownState extends State<NewTown> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       if (!compact) ...[
-                        const Text(
-                          'ROAG',
-                          style: TextStyle(
-                            fontSize: 45,
-                            height: 1.2,
-                            letterSpacing: 8,
-                            color: cream,
+                        rise(
+                          0,
+                          const Text(
+                            'ROAG',
+                            style: TextStyle(
+                              fontSize: 45,
+                              height: 1.2,
+                              letterSpacing: 8,
+                              color: cream,
+                            ),
                           ),
                         ),
-                        AspectRatio(
-                          aspectRatio: 128 / 42,
-                          child: CustomPaint(painter: _Village(_atlas)),
+                        rise(
+                          1,
+                          AspectRatio(
+                            aspectRatio: 128 / 42,
+                            child: CustomPaint(painter: _Village(_atlas)),
+                          ),
                         ),
                         const SizedBox(height: 18),
                       ],
                       if (existing == null) ...[
-                        const Text(
-                          'Name your town',
-                          style: TextStyle(
-                            fontSize: 27,
-                            height: 1.3,
-                            color: cream,
+                        rise(
+                          2,
+                          const Text(
+                            'Name your town',
+                            style: TextStyle(
+                              fontSize: 27,
+                              height: 1.3,
+                              color: cream,
+                            ),
                           ),
                         ),
                         const SizedBox(height: 4),
-                        const Text(
-                          'The name shapes the landscape.',
-                          style: subtitle,
-                          textAlign: TextAlign.center,
+                        rise(
+                          3,
+                          const Text(
+                            'The name shapes the landscape.',
+                            style: subtitle,
+                            textAlign: TextAlign.center,
+                          ),
                         ),
                         const SizedBox(height: 18),
-                        TextField(
-                          controller: _name,
-                          focusNode: _focus,
-                          autofocus: size.maxWidth > 600,
-                          maxLength: 24,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(color: cream),
-                          cursorColor: leaf,
-                          textCapitalization: TextCapitalization.words,
-                          decoration: const InputDecoration(
-                            hintText: 'Town name',
-                            counterText: '',
-                            enabledBorder: outline,
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.zero,
-                              borderSide: BorderSide(color: cream, width: 2),
+                        rise(
+                          4,
+                          TextField(
+                            controller: _name,
+                            focusNode: _focus,
+                            autofocus: size.maxWidth > 600,
+                            maxLength: 24,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(color: cream),
+                            cursorColor: leaf,
+                            textCapitalization: TextCapitalization.words,
+                            decoration: InputDecoration(
+                              hintText: 'Town name',
+                              counterText: '',
+                              enabledBorder: outline,
+                              focusedBorder: const OutlineInputBorder(
+                                borderRadius: BorderRadius.zero,
+                                borderSide: BorderSide(color: cream, width: 2),
+                              ),
+                              filled: true,
+                              fillColor: const Color(0xff162f2b),
+                              // balances the button so the name stays centred.
+                              prefixIcon: const SizedBox(width: 48),
+                              suffixIcon: NameButton(
+                                send: _name.text.trim().isNotEmpty,
+                                roll: _suggest,
+                                submit: _submit,
+                              ),
                             ),
-                            filled: true,
-                            fillColor: Color(0xff162f2b),
+                            onChanged: (_) => setState(() {}),
+                            onSubmitted: (_) => _submit(),
                           ),
-                          onChanged: (_) => setState(() {}),
-                          onSubmitted: (_) => _submit(),
                         ),
-                        TextButton(
-                          onPressed: _suggest,
-                          child: const Text('Random name', style: subtitle),
-                        ),
-                        primary(
-                          'Create Town',
-                          _name.text.trim().isEmpty ? null : _submit,
-                        ),
-                        if (widget.back != null)
-                          TextButton(
-                            onPressed: widget.back,
-                            child: const Text('Back', style: subtitle),
-                          ),
                       ] else ...[
                         Text(
                           existing,
@@ -221,6 +255,165 @@ class _NewTownState extends State<NewTown> {
       ),
     );
   }
+}
+
+/// beside the town name: a die that tumbles and rolls a random name while
+/// the field is empty, and an arrow that creates the town once it isn't.
+class NameButton extends StatefulWidget {
+  const NameButton({
+    super.key,
+    required this.send,
+    required this.roll,
+    required this.submit,
+  });
+  final bool send;
+  final VoidCallback roll, submit;
+
+  @override
+  State<NameButton> createState() => _NameButtonState();
+}
+
+class _NameButtonState extends State<NameButton>
+    with SingleTickerProviderStateMixin {
+  late final _tumble = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 400),
+  );
+  var _face = 4, _hover = false;
+
+  @override
+  void dispose() {
+    _tumble.dispose();
+    super.dispose();
+  }
+
+  Future<void> _roll() async {
+    if (_tumble.isAnimating) return;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      widget.roll();
+      return;
+    }
+    await _tumble.forward(from: 0);
+    if (!mounted) return;
+    _face = Random().nextInt(6) + 1;
+    widget.roll();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final send = widget.send && !_tumble.isAnimating;
+    return Semantics(
+      button: true,
+      label: send ? 'Create town' : 'Random name',
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: send ? widget.submit : _roll,
+        onHover: (h) => setState(() => _hover = h),
+        customBorder: const RoundedRectangleBorder(),
+        child: SizedBox(
+          width: 48,
+          height: 48,
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 120),
+            child: AnimatedBuilder(
+              key: ValueKey(send),
+              animation: _tumble,
+              builder: (context, _) {
+                // a quick pixel flip through faces, no smooth rotation.
+                final t = _tumble.value;
+                final face = _tumble.isAnimating
+                    ? (_face + (t * 6).floor()) % 6 + 1
+                    : _face;
+                final lift = _tumble.isAnimating
+                    ? -(sin(t * pi) * 3).roundToDouble()
+                    : 0.0;
+                return CustomPaint(
+                  painter: _Glyph(
+                    send: send,
+                    face: face,
+                    tilt: _tumble.isAnimating && (t * 6).floor().isOdd,
+                    lift: lift,
+                    color: _hover ? cream : const Color(0xffd8e6c8),
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// a 12-pixel die or arrow, drawn at the UI's 2x pixel scale.
+class _Glyph extends CustomPainter {
+  _Glyph({
+    required this.send,
+    required this.face,
+    required this.tilt,
+    required this.lift,
+    required this.color,
+  });
+  final bool send, tilt;
+  final int face;
+  final double lift;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.translate(size.width / 2 - 12, size.height / 2 - 12 + lift);
+    canvas.scale(2);
+    final ink = Paint()
+      ..isAntiAlias = false
+      ..color = color;
+    void px(num x, num y, [num w = 1, num h = 1]) => canvas.drawRect(
+      Rect.fromLTWH(x.toDouble(), y.toDouble(), w.toDouble(), h.toDouble()),
+      ink,
+    );
+    if (send) {
+      // an arrow pointing right.
+      px(2, 5, 6, 2);
+      for (var i = 0; i < 4; i++) {
+        px(6 + i, 2 + i, 1, 8 - 2 * i);
+      }
+      return;
+    }
+    if (tilt) {
+      // mid-tumble: a die turned on its corner.
+      for (var i = 0; i < 6; i++) {
+        px(5 - i, 1 + i, 2 + 2 * i, 1);
+        px(5 - i, 10 - i, 2 + 2 * i, 1);
+      }
+      ink.color = pine;
+      px(5, 5, 2, 2);
+      return;
+    }
+    px(2, 1, 8, 1);
+    px(2, 10, 8, 1);
+    px(1, 2, 1, 8);
+    px(10, 2, 1, 8);
+    px(2, 2, 8, 8);
+    ink.color = pine;
+    const spots = {
+      1: [(5, 5)],
+      2: [(3, 3), (7, 7)],
+      3: [(3, 3), (5, 5), (7, 7)],
+      4: [(3, 3), (7, 3), (3, 7), (7, 7)],
+      5: [(3, 3), (7, 3), (5, 5), (3, 7), (7, 7)],
+      6: [(3, 3), (7, 3), (3, 5), (7, 5), (3, 7), (7, 7)],
+    };
+    for (final (x, y) in spots[face]!) {
+      px(x, y, 2, 2);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Glyph old) =>
+      send != old.send ||
+      face != old.face ||
+      tilt != old.tilt ||
+      lift != old.lift ||
+      color != old.color;
 }
 
 class _Village extends CustomPainter {

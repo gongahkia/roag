@@ -177,6 +177,7 @@ Update it as work lands.
 | 14a | Building on deep sea and lakes | **Done** |
 | 15a | Water life: fish, fishing, rowboats, ducks | **Done** |
 | 15b | Weather on water: reflections, glitter, ice collars, wet boardwalks, mist, fireflies | **Done** |
+| 16a | Menu motion and a single dice/send button for naming towns | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -1346,3 +1347,34 @@ water; 15b adds weather on it.
   glitter, ripples, wet decks and firefly reflections in motion, and the
   frame-rate cost of the reflection layer on a large water town.
 
+## 16a · Menu motion and the name button
+
+The owner asked for animations on the menu and the opening screen, a die in
+place of "Random name", and no Back or Create Town buttons: people don't go
+back to the town they came from.
+
+- **Name button.** One 48 px button inside the right end of the name field.
+  With the field empty or only spaces it is a die: a click tumbles it for
+  0.4 s (a pixel flip through faces with a 3 px hop, no smooth rotation),
+  then fills in a random name and lands on a random face. With a name in it,
+  it is a send arrow that creates the town, as Enter does. Clearing the field
+  turns it back into the die. They swap over 120 ms. Screen readers hear
+  "Random name" or "Create town". Matching empty space on the left keeps the
+  name centred. The die and arrow are code-drawn at the UI's 2x scale;
+  Urizen has no dice sprite.
+- **No Back or Create Town.** The "already saved" screen keeps Reopen Town
+  and Choose another name.
+- **Opening screen.** The title, village, prompt, subtitle and field fade in
+  one after another, each rising a few pixels, over 700 ms. Naming a town
+  fades into it over 400 ms instead of cutting.
+- **In-game menu.** The panel fades in while sliding down slightly (180 ms,
+  ease-out) and out a little faster (140 ms). Its sections (main, Controls,
+  New town / recent towns) cross-fade while the panel resizes (150 ms).
+- **Reduced motion.** With the system's reduced-motion setting, every one of
+  these is instant.
+- No sound and no hints.
+
+Checked: tests for the die, the arrow, rolling, creating and clearing back to
+the die; screenshots of the opening screen with the die, with a name and the
+arrow, and the menu's sections. [Unverified] how the motion feels on screen:
+the Browser pane was hidden, so frames were throttled.

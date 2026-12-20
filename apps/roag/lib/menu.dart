@@ -61,6 +61,8 @@ class _TownMenuState extends State<TownMenu> {
   @override
   Widget build(BuildContext context) {
     final game = widget.game, sound = game.sound;
+    final still = MediaQuery.disableAnimationsOf(context);
+    Duration motion(int ms) => Duration(milliseconds: still ? 0 : ms);
     Widget button(String label, VoidCallback action, {bool selected = false}) =>
         TextButton(
           style: TextButton.styleFrom(
@@ -109,104 +111,141 @@ class _TownMenuState extends State<TownMenu> {
                 button('Close', widget.close),
               ],
             ),
-            if (worlds) ...[
-              button('New town', () => widget.open(null)),
-              if (game.townName != null) Text('Seed ${game.seed}'),
-              Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(hintText: 'Enter seed'),
-                      onChanged: (v) => setState(() => seed = v.trim()),
-                      onSubmitted: (_) {
-                        if (target != null) widget.open(target);
-                      },
-                    ),
-                  ),
-                  TextButton(
-                    onPressed: target == null
-                        ? null
-                        : () => widget.open(target),
-                    child: const Text('Open'),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 14),
-              const Text('Recent towns', style: TextStyle(color: leaf)),
-              for (final id in widget.recent)
-                button(
-                  '${widget.names[id] ?? id}${id == game.seed ? ' · here' : ''}',
-                  () => id == game.seed ? widget.close() : widget.open(id),
+            // sections cross-fade while the panel resizes to fit.
+            AnimatedSize(
+              duration: motion(150),
+              curve: Curves.easeOut,
+              alignment: Alignment.topCenter,
+              child: AnimatedSwitcher(
+                duration: motion(150),
+                layoutBuilder: (current, previous) => Stack(
+                  alignment: Alignment.topLeft,
+                  children: [...previous, ?current],
                 ),
-              button(
-                'Back',
-                () => setState(() {
-                  worlds = false;
-                  seed = '';
-                }),
-              ),
-            ] else if (help) ...[
-              const Text(
-                'Left click to build. Click a roof to add a floor. Right click to remove. Drag to paint or erase.\n\n'
-                'On touch, choose Build or Remove, then tap or drag. Undo and Redo step back and forth one stroke. Pan or pinch with two fingers.\n\n'
-                'Pan with WASD, arrows, middle drag or Space + drag. Zoom with the wheel or pinch.',
-                style: TextStyle(height: 1.5),
-              ),
-              const SizedBox(height: 20),
-              for (final (key, action) in const [
-                ('Ctrl Z', 'Undo a stroke (Cmd on a Mac)'),
-                ('Ctrl Y', 'Redo (or Ctrl Shift Z)'),
-                ('Space', 'Pause / resume'),
-                ('-  +', 'Change speed'),
-                ('M', 'Mute / unmute'),
-                ('P', 'Save PNG (2×)'),
-                ('Esc', 'Close menu'),
-              ])
-                Row(
+                child: Column(
+                  key: ValueKey((worlds, help)),
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SizedBox(width: 80, child: Text(key)),
-                    Expanded(child: Text(action)),
+                    if (worlds) ...[
+                      button('New town', () => widget.open(null)),
+                      if (game.townName != null) Text('Seed ${game.seed}'),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: TextField(
+                              keyboardType: TextInputType.number,
+                              decoration: const InputDecoration(
+                                hintText: 'Enter seed',
+                              ),
+                              onChanged: (v) => setState(() => seed = v.trim()),
+                              onSubmitted: (_) {
+                                if (target != null) widget.open(target);
+                              },
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: target == null
+                                ? null
+                                : () => widget.open(target),
+                            child: const Text('Open'),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 14),
+                      const Text('Recent towns', style: TextStyle(color: leaf)),
+                      for (final id in widget.recent)
+                        button(
+                          '${widget.names[id] ?? id}${id == game.seed ? ' · here' : ''}',
+                          () => id == game.seed
+                              ? widget.close()
+                              : widget.open(id),
+                        ),
+                      button(
+                        'Back',
+                        () => setState(() {
+                          worlds = false;
+                          seed = '';
+                        }),
+                      ),
+                    ] else if (help) ...[
+                      const Text(
+                        'Left click to build. Click a roof to add a floor. Right click to remove. Drag to paint or erase.\n\n'
+                        'On touch, choose Build or Remove, then tap or drag. Undo and Redo step back and forth one stroke. Pan or pinch with two fingers.\n\n'
+                        'Pan with WASD, arrows, middle drag or Space + drag. Zoom with the wheel or pinch.',
+                        style: TextStyle(height: 1.5),
+                      ),
+                      const SizedBox(height: 20),
+                      for (final (key, action) in const [
+                        ('Ctrl Z', 'Undo a stroke (Cmd on a Mac)'),
+                        ('Ctrl Y', 'Redo (or Ctrl Shift Z)'),
+                        ('Space', 'Pause / resume'),
+                        ('-  +', 'Change speed'),
+                        ('M', 'Mute / unmute'),
+                        ('P', 'Save PNG (2×)'),
+                        ('Esc', 'Close menu'),
+                      ])
+                        Row(
+                          children: [
+                            SizedBox(width: 80, child: Text(key)),
+                            Expanded(child: Text(action)),
+                          ],
+                        ),
+                      button('Back', () => setState(() => help = false)),
+                    ] else ...[
+                      button(
+                        'New town / recent towns',
+                        () => setState(() => worlds = true),
+                      ),
+                      button('Save PNG · 2×', widget.screenshot),
+                      const Divider(color: leaf),
+                      Text(
+                        game.landscape.label,
+                        style: const TextStyle(color: leaf),
+                      ),
+                      Text(Seasons(game.day).label),
+                      Wrap(
+                        children: [
+                          button(
+                            'Pause',
+                            () => change(game.togglePause),
+                            selected: game.timePaused,
+                          ),
+                          for (var i = 0; i < 4; i++)
+                            button(
+                              const ['½', '1×', '2×', '4×'][i],
+                              () => change(
+                                () => game.changeSpeed(i - game.speedIndex),
+                              ),
+                              selected:
+                                  !game.timePaused && game.speedIndex == i,
+                            ),
+                        ],
+                      ),
+                      const Divider(color: leaf),
+                      volume(
+                        'Music',
+                        sound.musicVolume,
+                        (v) => sound.musicVolume = v,
+                      ),
+                      volume(
+                        'Sound',
+                        sound.soundVolume,
+                        (v) => sound.soundVolume = v,
+                      ),
+                      Wrap(
+                        children: [
+                          button(
+                            sound.muted ? 'Unmute' : 'Mute',
+                            () => change(game.toggleMute),
+                          ),
+                          button('Controls', () => setState(() => help = true)),
+                        ],
+                      ),
+                    ],
                   ],
                 ),
-              button('Back', () => setState(() => help = false)),
-            ] else ...[
-              button(
-                'New town / recent towns',
-                () => setState(() => worlds = true),
               ),
-              button('Save PNG · 2×', widget.screenshot),
-              const Divider(color: leaf),
-              Text(game.landscape.label, style: const TextStyle(color: leaf)),
-              Text(Seasons(game.day).label),
-              Wrap(
-                children: [
-                  button(
-                    'Pause',
-                    () => change(game.togglePause),
-                    selected: game.timePaused,
-                  ),
-                  for (var i = 0; i < 4; i++)
-                    button(
-                      const ['½', '1×', '2×', '4×'][i],
-                      () => change(() => game.changeSpeed(i - game.speedIndex)),
-                      selected: !game.timePaused && game.speedIndex == i,
-                    ),
-                ],
-              ),
-              const Divider(color: leaf),
-              volume('Music', sound.musicVolume, (v) => sound.musicVolume = v),
-              volume('Sound', sound.soundVolume, (v) => sound.soundVolume = v),
-              Wrap(
-                children: [
-                  button(
-                    sound.muted ? 'Unmute' : 'Mute',
-                    () => change(game.toggleMute),
-                  ),
-                  button('Controls', () => setState(() => help = true)),
-                ],
-              ),
-            ],
+            ),
           ],
         ),
       ),

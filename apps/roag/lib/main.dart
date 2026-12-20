@@ -269,17 +269,22 @@ class _RoagAppState extends State<RoagApp> {
     super.dispose();
   }
 
+  Duration _motion(int ms) =>
+      Duration(milliseconds: MediaQuery.disableAnimationsOf(context) ? 0 : ms);
+
+  // naming a town fades into it rather than cutting.
   @override
-  Widget build(BuildContext context) => _naming
-      ? NewTown(
-          savedName: saves.savedName,
-          create: (name) => setState(() => _start(name)),
-          reopen: saves.open,
-          back: saves.recent.isEmpty
-              ? null
-              : () => saves.open(saves.recent.first),
-        )
-      : _play();
+  Widget build(BuildContext context) => AnimatedSwitcher(
+    duration: _motion(400),
+    child: _naming
+        ? NewTown(
+            key: const ValueKey('naming'),
+            savedName: saves.savedName,
+            create: (name) => setState(() => _start(name)),
+            reopen: saves.open,
+          )
+        : KeyedSubtree(key: const ValueKey('town'), child: _play()),
+  );
 
   Widget _play() => Directionality(
     textDirection: TextDirection.ltr,
@@ -362,31 +367,49 @@ class _RoagAppState extends State<RoagApp> {
                   ),
                 ),
               ),
-            if (_menu) ...[
+            if (_menu)
               GestureDetector(behavior: HitTestBehavior.opaque, onTap: _toggle),
-              SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Align(
-                    alignment: Alignment.topRight,
-                    child: TownMenu(
-                      game: game,
-                      recent: saves.recent,
-                      names: saves.names,
-                      changed: _changed,
-                      close: _toggle,
-                      screenshot: () {
-                        _toggle();
-                        _capture();
-                      },
-                      open: (seed) {
-                        if (_save()) saves.open(seed);
-                      },
+            SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Align(
+                  alignment: Alignment.topRight,
+                  // the panel slides down from the Menu button as it fades in.
+                  child: AnimatedSwitcher(
+                    duration: _motion(180),
+                    reverseDuration: _motion(140),
+                    switchInCurve: Curves.easeOut,
+                    switchOutCurve: Curves.easeIn,
+                    transitionBuilder: (child, t) => FadeTransition(
+                      opacity: t,
+                      child: SlideTransition(
+                        position: Tween(
+                          begin: const Offset(0, -.02),
+                          end: Offset.zero,
+                        ).animate(t),
+                        child: child,
+                      ),
                     ),
+                    child: !_menu
+                        ? const SizedBox.shrink()
+                        : TownMenu(
+                            game: game,
+                            recent: saves.recent,
+                            names: saves.names,
+                            changed: _changed,
+                            close: _toggle,
+                            screenshot: () {
+                              _toggle();
+                              _capture();
+                            },
+                            open: (seed) {
+                              if (_save()) saves.open(seed);
+                            },
+                          ),
                   ),
                 ),
               ),
-            ],
+            ),
             Positioned(
               left: 12,
               right: 12,

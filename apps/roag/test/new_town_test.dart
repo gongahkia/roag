@@ -28,24 +28,34 @@ void main() {
         ),
       ),
     );
+    // no Back, no Create Town: one button beside the name does both jobs.
     expect(find.text('Back'), findsNothing);
+    expect(find.text('Create Town'), findsNothing);
+    expect(find.text('Random name'), findsNothing);
     await tester.enterText(find.byType(TextField), '  ');
     tester.view.viewInsets = const FakeViewPadding(bottom: 238);
     await tester.pumpAndSettle();
-    final create = find.text('Create Town');
-    await tester.ensureVisible(create);
-    await tester.tap(create);
+    final button = find.byType(NameButton);
+    // only spaces: still the die, which rolls a name after it tumbles.
+    expect(find.bySemanticsLabel('Random name'), findsOneWidget);
+    await tester.ensureVisible(button);
+    await tester.tap(button);
+    await tester.pump(const Duration(milliseconds: 200));
     expect(created, isNull);
-    await tester.tap(find.text('Random name'));
     await tester.pumpAndSettle();
     final name = tester
         .widget<TextField>(find.byType(TextField))
         .controller!
         .text;
     expect(name.trim(), isNotEmpty);
-    await tester.ensureVisible(create);
-    await tester.tap(create);
+    // with a name, it is the send arrow.
+    expect(find.bySemanticsLabel('Create town'), findsOneWidget);
+    await tester.tap(button);
     expect(created, name);
+    // clearing the field turns it back into the die.
+    await tester.enterText(find.byType(TextField), '');
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Random name'), findsOneWidget);
   });
 
   testWidgets('duplicate offers reopening or choosing a different name', (
@@ -60,12 +70,10 @@ void main() {
           savedName: (seed) => seed == 3384811745 ? 'Willow Brook' : null,
           create: (name) => created = name,
           reopen: (seed) => opened = seed,
-          back: () => opened = 1,
         ),
       ),
     );
-    await tester.tap(find.text('Back'));
-    expect(opened, 1);
+    await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), ' willow    Brook ');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
@@ -76,8 +84,8 @@ void main() {
     await tester.tap(find.text('Choose another name'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), '  Alder   Wood  ');
-    await tester.pump();
-    await tester.tap(find.text('Create Town'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(NameButton));
     expect(created, 'Alder Wood');
   });
 }
