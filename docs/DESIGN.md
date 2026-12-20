@@ -183,6 +183,7 @@ Update it as work lands.
 | 17c | Corner nooks grow little gardens over the days | **Done** |
 | 17d | Horse carts roll along the land paths | **Done** |
 | 18a | Far groups of buildings keep their own lanes as hamlets | **Done** |
+| 19a | Hamlets take on a trade from the land around them | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -1527,3 +1528,22 @@ doorstep, a far hamlet has lanes between its own doors, and a 25-home
 village reaches a cottage 20 cells away that a 4-home one does not; the
 existing boardwalk and harbour tests still pass; a screenshot of a lone far
 house with no road through the forest.
+
+## 19 · Character of place
+
+### 19a · Hamlet trades
+
+Every hamlet apart from the biggest road network (18a) takes on a trade from
+the 9x9 cells around its first doorstep: fishing with 8+ water cells,
+woodcutting with 12+ forest cells, otherwise a farmstead. Each door gathers
+up to two tools of that trade, beside the door or a step out from the
+doorstep, 2–5 days after it was built:
+
+- fishing: a drying net, a barrel, a coil of rope;
+- woodcutting: a log pile, a saw, an axe;
+- farmstead: hay, a bucket, a sack.
+
+`Details` now records each doorstep's hamlet (`hamlets`, `mainHamlet`).
+New Urizen mappings: net, rope, saw, axe, bucket, sack. Checked: a test of
+the three trades and of the town staying as it is; a screenshot of a forest
+hamlet's axe.

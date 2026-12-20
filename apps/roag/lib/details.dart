@@ -531,6 +531,9 @@ class Details {
   final Town town;
   late final TownLayout layout;
   final paths = <int, int>{}; // cell -> link mask
+  // doorstep -> its hamlet (a group joined by roads), and the biggest one.
+  final hamlets = <int, int>{};
+  int mainHamlet = -1;
   final gardens = <int>{};
   final spaces = <int, Kind>{};
   final obstacles = <int>{}; // solid fittings off paths and doorsteps
@@ -689,6 +692,15 @@ class Details {
       keep[c] = true;
       parent[a] = b;
       size[b] += size[a];
+    }
+    final doors = <int, int>{};
+    for (var c = 0; c < m; c++) {
+      final h = find(c);
+      hamlets[chains[c].first] = h;
+      doors[h] = (doors[h] ?? 0) + 1;
+    }
+    for (final h in doors.keys.toList()..sort()) {
+      if (mainHamlet < 0 || doors[h]! > doors[mainHamlet]!) mainHamlet = h;
     }
     // a dropped road still keeps the stretch that kept roads branch from.
     final reach = List.filled(m, 0);

@@ -1192,6 +1192,30 @@
   "farm-trough": [
    32,
    3
+  ],
+  "hamlet-net": [
+   21,
+   27
+  ],
+  "hamlet-rope": [
+   48,
+   7
+  ],
+  "hamlet-saw": [
+   31,
+   11
+  ],
+  "hamlet-axe": [
+   9,
+   28
+  ],
+  "hamlet-bucket": [
+   47,
+   7
+  ],
+  "hamlet-sack": [
+   47,
+   5
   ]
  },
  "masks": [

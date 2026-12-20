@@ -59,6 +59,58 @@ class Growth {
       }
     }
 
+    // a hamlet apart from the town takes on a trade from the land around it:
+    // fishing by the water, woodcutting in the forest, otherwise a farmstead.
+    // Its doors gather the tools of that trade over the first days.
+    const trades = [
+      ['hamlet-net', 'ferry-barrel', 'hamlet-rope'], // fishing
+      ['works-logs', 'hamlet-saw', 'hamlet-axe'], // woodcutting
+      ['farm-hay', 'hamlet-bucket', 'hamlet-sack'], // farmstead
+    ];
+    final trade = <int, int>{};
+    for (final door in layout.doors.toList()..sort()) {
+      final step = door + w;
+      final h = details.hamlets[step] ?? step;
+      if (h == details.mainHamlet) continue;
+      final kind = trade.putIfAbsent(h, () {
+        var water = 0, wood = 0;
+        final hx = step % w, hy = step ~/ w;
+        for (var v = hy - 4; v <= hy + 4; v++) {
+          for (var u = hx - 4; u <= hx + 4; u++) {
+            if (!t.inside(u, v)) continue;
+            final g = t.at(u, v);
+            if (g.water) water++;
+            if (g == Ground.forest) wood++;
+          }
+        }
+        return water >= 8 ? 0 : (wood >= 12 ? 1 : 2);
+      });
+      final x = door % w, y = door ~/ w, age = town.age(door);
+      var placed = 0;
+      for (final (dx, dy) in const [(1, 0), (-1, 0), (2, 1), (-2, 1)]) {
+        if (placed == 2) break;
+        if (!open(x + dx, y + dy)) continue;
+        final i = t.index(x + dx, y + dy);
+        taken.add(i);
+        placed++;
+        if (!_after(age, 1 + placed + hash01(seed, i, 84) * 2, reached)) {
+          continue;
+        }
+        final pieces = trades[kind];
+        items.add(
+          Detail(
+            Kind.growth,
+            x + dx,
+            y + dy,
+            variant: 30 + kind,
+            sprite: pieces[hash(seed, i, 85) % pieces.length],
+            dx: dx.sign * -2.0,
+            dy: 1,
+          ),
+        );
+      }
+    }
+
     // a nook where two walls meet at a corner grows a little garden, tucked
     // into the corner: a flower bed after a day or two, then a shrub or pots,
     // and in some, after a week, a young tree or a well.
