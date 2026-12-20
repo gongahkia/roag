@@ -58,6 +58,54 @@ class Growth {
       }
     }
 
+    // a nook where two walls meet at a corner grows a little garden, tucked
+    // into the corner: a flower bed after a day or two, then a shrub or pots,
+    // and in some, after a week, a young tree or a well.
+    bool built(int x, int y) => town.heightAt(x, y) > 0;
+    for (var y = 0; y < t.height; y++) {
+      for (var x = 0; x < t.width; x++) {
+        if (!open(x, y)) continue;
+        final n = built(x, y - 1), s = built(x, y + 1);
+        final wst = built(x - 1, y), e = built(x + 1, y);
+        if ([n, s, wst, e].where((b) => b).length != 2) continue;
+        if (n == s || wst == e) continue; // an alley, not a corner
+        final i = t.index(x, y);
+        final side = wst ? -1 : 1, back = n ? -1 : 1;
+        final age = math.min(
+          town.age(t.index(x + side, y)),
+          town.age(t.index(x, y + back)),
+        );
+        final h = hash01(seed, i, 80);
+        if (!_after(age, 1 + h, reached)) continue;
+        taken.add(i);
+        Detail piece(int v, String sprite, double dx, double dy) => Detail(
+          Kind.growth,
+          x,
+          y,
+          variant: v,
+          sprite: sprite,
+          dx: dx,
+          dy: dy,
+        );
+        items.add(
+          piece(1, flowers[hash(seed, i, 81) % 3], side * 3.0, back * 2.0 + 1),
+        );
+        if (!_after(age, 3 + 2 * h, reached)) continue;
+        final tall = hash(seed, i, 82) % 3;
+        if (tall == 0 && _after(age, 6 + 3 * h, reached)) {
+          items.add(piece(25, 'oak', side * 2.0, -3));
+        } else if (tall == 1 && _after(age, 6 + 3 * h, reached)) {
+          items.add(piece(26, 'court-well', side * 1.0, back * 1.0));
+        } else {
+          items.add(
+            tall == 2
+                ? piece(24, 'flower-pot', side * 3.0, back * 2.0)
+                : piece(23, 'habitat-rounded-shrub', side * 2.0, back * 1.0),
+          );
+        }
+      }
+    }
+
     // more flowers in gardens; vegetable plots beside small houses.
     double oldestNear(int x, int y) {
       var a = 0.0;

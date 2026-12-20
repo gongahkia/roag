@@ -180,6 +180,7 @@ Update it as work lands.
 | 16a | Menu motion and a single dice/send button for naming towns | **Done** |
 | 17a | Varied buildings: the block's shape picks its walls, windows and doors | **Done** |
 | 17b | Farms and fields grow outward from the town's quiet edge | **Done** |
+| 17c | Corner nooks grow little gardens over the days | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -1436,3 +1437,20 @@ run reads as one street front, neighbouring runs differ).
 Checked: tests for the three stages, scarecrows and troughs, paddock animals
 walking, and no farmland outside temperate; a screenshot of a nine-day-old
 village edge (pig paddock, wheat, corn, cabbages).
+
+### 17c · Gardens in gaps
+
+Courtyards (open cells walled on three or four sides) already had gardens,
+and larger enclosures already became squares and parks, both fully formed
+the moment they appeared. The gap left without anything was the corner
+nook: an open cell with exactly two walls meeting at a right angle (two
+facing walls make an alley and stay clear).
+
+- A nook grows a garden tucked into its corner, timed from the younger of
+  its two walls: a flower bed after 1–2 days, then a shrub or flower pots
+  after 3–5 days, and in some, after 6–9 days, a young oak or a well.
+- Pieces reuse existing art and the landscape's planting looks (flowers and
+  trees change species and season like other gardens).
+- Nooks are laid out before vegetable plots and self-seeded trees.
+
+Checked: a test of the stages and of alleys staying clear.
