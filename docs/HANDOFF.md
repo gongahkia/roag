@@ -1,7 +1,7 @@
 # ROAG handoff (updated 20 December 2026)
 
 This is the briefing for a Claude Code session that is seeing ROAG for the
-first time. It covers milestones 0–14a. `docs/DESIGN.md` is the source of
+first time. It covers milestones 0–15b. `docs/DESIGN.md` is the source of
 truth for rules and art; this file explains how to work and what comes next.
 
 ## What ROAG is
@@ -31,7 +31,10 @@ Townscaper's look, names or content.
   Players discover them by experimenting.
 - **Water** can be built on: stilts in the shallows, stone foundations in
   deep sea and lakes, boardwalks within 8 cells of land, islands beyond
-  (14a). Rivers and rock stay clear.
+  (14a). Rivers and rock stay clear. The water has life and weather of its
+  own: leaping fish, island rowboats, fishing from boardwalks, ducks,
+  daytime reflections, sun glitter, ice collars, wet boardwalks, mist and
+  shore fireflies (15a, 15b).
 - **Towns are named.** The name hashes to a seed, and the seed picks one of
   five landscapes: temperate, tundra, desert, mushroom forest or crystal
   highlands. Each landscape has its own terrain, plants, materials, weather,
@@ -138,7 +141,8 @@ systems: no needs, jobs, inventories, money or goals.
   |---|---|
   | 36 | Temperate and inland (the test town) |
   | 1 | Temperate, with coast |
-  | 3 | Temperate, with a lake shore near the map's centre (the 14a screenshot) |
+  | 3 | Temperate, with a lake shore near the map's centre (the 14a and 15 screenshots) |
+  | 2 | Temperate, with deep sea off the east coast around cell (91, 62) (the 15b winter screenshot) |
   | 3793781010 | Frostfall (tundra) |
   | 3307111766 | Amber Dunes (desert) |
   | 2547446903 | Toadstool (mushroom forest) |
@@ -154,12 +158,12 @@ systems: no needs, jobs, inventories, money or goals.
   `pages.yml` publishes only when run by hand
   (`gh workflow run pages.yml --ref main`), and only after `game.yml` has
   passed for that commit. Push and deploy only with the owner's go-ahead.
-- **State on 20 December 2026.** Milestones 0–14a are done. `main` and
-  `origin/main` are at `7689bc8c` (14a), and all 147 tests pass. That
-  commit is deployed via `game.yml` run 50570999830 and `pages.yml` run
-  50571213005.
+- **State on 20 December 2026.** Milestones 0–15b are done. `main` and
+  `origin/main` are at `631d758b` (15b), and all 151 tests pass. That
+  commit is deployed via `game.yml` run 50579630488 and `pages.yml` run
+  50579880165; the live `main.dart.js` contains the rowboat sprite name.
 
-## Code map (`apps/roag/lib`, about 13,300 lines)
+## Code map (`apps/roag/lib`, about 13,800 lines)
 
 **World and edits**
 
@@ -170,6 +174,7 @@ systems: no needs, jobs, inventories, money or goals.
 | `town_name.dart`, `new_town.dart` | Hashing a name to a seed, and the new-town screen |
 | `town.dart` | The player's edits: storeys per cell and build dates; what is buildable, and stilt lift |
 | `boardwalks.dart` | `waterReach`: still water a boardwalk can reach (14a) |
+| `harbour.dart`, `harbour_art.dart` | Boats (ferry, skiff, sail, island rowboat), leaping fish, ice collars, wet boardwalks, night window reflections |
 
 **Emergent layout** (all pure, all rebuilt after edits)
 
@@ -221,9 +226,10 @@ licence included).
 
 ## Next work
 
-Milestones 13 (more musical variety) and 14a (building on deep water) are
-finished and deployed. The owner approved 13a and 13b by ear but has not
-playtested 14a or anything since 12 on real devices.
+Milestones 13 (more musical variety), 14a (building on deep water) and 15
+(water life and weather on water) are finished and deployed. The owner
+approved 13a and 13b by ear but has not playtested 14a, 15 or anything
+since 12 on real devices.
 
 - **Ask the owner what to do next.** Nothing further is planned. Offer a
   playtest pass first, then follow their direction, discussing any new
@@ -235,6 +241,10 @@ playtested 14a or anything since 12 on real devices.
   - No rowboat for island residents and no special celebration music.
   - 14a: shallows houses now get doors and boardwalks too; boardwalks
     carry no lamps, signs or benches; boardwalks cost 5 to route through.
+- **Ideas the owner was offered and hasn't picked yet:** expression without
+  UI (more roof and colour variety from block shapes, gardens that grow in
+  enclosed gaps), share links (one "Copy link" menu line), a gentler first
+  minute, and seasonal-celebration music.
 - A note recorded after milestone 9 about named towns and terrain
   exploration is covered by milestone 10.
 
@@ -250,8 +260,10 @@ playtested 14a or anything since 12 on real devices.
   crystals and tundra fires)
 - 12d's Undo and Redo buttons on real touch devices
 - 14a foundations in deep sea (only a lake was screenshotted) and in the
-  other landscapes; an island's jetty on screen; frame rate in a large
-  water town
+  other landscapes; frame rate in a large water town
+- 15's fish, glitter, ripples, wet decks and firefly reflections in motion,
+  and the reflection layer's frame-rate cost (one `saveLayer` per frame over
+  the reflected water in view)
 
 The 7c profile on an Apple M3 measured 59 fps with 1,509 blocks and 200
 residents.
