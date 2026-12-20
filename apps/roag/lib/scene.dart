@@ -34,15 +34,50 @@ class WallMaterial {
 }
 
 const plank = WallMaterial(
-  ['wall-r04-c000', 'wall-r04-c001', 'wall-r04-c002'],
-  ['wall-r04-c003', 'wall-r04-c004', 'wall-r04-c013'],
-  ['wall-r01-c004', 'wall-r01-c005', 'wall-r01-c010'],
+  [
+    'wall-r04-c000',
+    'wall-r04-c001',
+    'wall-r04-c002',
+    'wall-r04-c005',
+    'wall-r04-c006',
+    'wall-r04-c007',
+    'wall-r04-c010',
+  ],
+  [
+    'wall-r04-c003',
+    'wall-r04-c004',
+    'wall-r04-c013',
+    'wall-r04-c008',
+    'wall-r04-c009',
+  ],
+  [
+    'wall-r01-c004',
+    'wall-r01-c005',
+    'wall-r01-c010',
+    'wall-r01-c013',
+    'wall-r01-c014',
+    'wall-r01-c016',
+  ],
   Color(0xff3b2a1f),
   Color(0xff2a3038),
 );
 const brick = WallMaterial(
-  ['wall-r03-c000', 'wall-r03-c001', 'wall-r03-c008', 'wall-r03-c009'],
-  ['wall-r03-c003', 'wall-r03-c004', 'wall-r03-c015', 'wall-r03-c016'],
+  [
+    'wall-r03-c000',
+    'wall-r03-c001',
+    'wall-r03-c008',
+    'wall-r03-c009',
+    'wall-r03-c002',
+    'wall-r03-c010',
+    'wall-r03-c012',
+  ],
+  [
+    'wall-r03-c003',
+    'wall-r03-c004',
+    'wall-r03-c015',
+    'wall-r03-c016',
+    'wall-r03-c013',
+  ],
   ['wall-r03-c018'],
   Color(0xffc9b597),
   Color(0xff2a3038),
@@ -1057,7 +1092,23 @@ LandmarkMotion? _drawBuilding(
       BlendMode.srcATop,
     );
   }
-  final id = house.origin;
+  // the block's shape picks more of its look: a terrace shares one front
+  // along its run, a pair shares a double door, a lone cottage gets
+  // shutters, a lone tower arched windows, and tall houses an attic light.
+  bool level(int u) => town.heightAt(u, y) == h && town.lift(u, y) == lift;
+  var run = x;
+  if (house.terraced) {
+    while (level(run - 1)) {
+      run--;
+    }
+  }
+  final id = house.terraced ? t.index(run, y) : house.origin;
+  final alone =
+      !house.wide &&
+      !house.terraced &&
+      !house.deep &&
+      town.heightAt(x - 1, y) == 0 &&
+      town.heightAt(x + 1, y) == 0;
   final wall = m.walls[hash(seed, id, 1) % m.walls.length];
   final frontage = special?.frontage.isNotEmpty ?? false;
   final style = special == null || frontage || plan != null ? landscape : null;
@@ -1066,11 +1117,25 @@ LandmarkMotion? _drawBuilding(
     Landscape.desert => 'wall-r03-c016',
     Landscape.mushroomForest => 'wall-r04-c013',
     Landscape.crystalHighlands => 'wall-r02-c004',
+    _ when alone && h >= 4 && m == brick => 'wall-r03-c014',
+    _ when alone && h <= 2 && m == plank => 'wall-r04-c009',
     _ => m.windows[hash(seed, id, 3) % m.windows.length],
   };
+  // a tall house's top storey gets an attic light where it has a window.
+  final attic = style == Landscape.temperate && special == null && h >= 3
+      ? switch (m) {
+          plank => 'wall-r04-c014',
+          brick => 'wall-r03-c017',
+          _ => null,
+        }
+      : null;
   final door = switch (style) {
     Landscape.desert => 'wall-r03-c018',
     Landscape.mushroomForest => 'wall-r04-c015',
+    _ when house.wide && m == plank && special == null => 'wall-r01-c015',
+    // neighbours in a terrace alternate between two doors.
+    _ when house.terraced =>
+      m.doors[(hash(seed, id, 2) + (x - run)) % m.doors.length],
     _ => m.doors[hash(seed, id, 2) % m.doors.length],
   };
   final district = layout.districts[i];
@@ -1150,8 +1215,8 @@ LandmarkMotion? _drawBuilding(
     } else if (balcony ||
         k == 0 && (frontage || house.wide || house.terraced) ||
         hash01(seed, i, k + 10) < (k == 0 ? .35 : .6)) {
-      piece = window;
-      windows.add(Window(dst, window, y, i * Town.maxStoreys + k));
+      piece = attic != null && k == h - 1 && !balcony ? attic : window;
+      windows.add(Window(dst, piece, y, i * Town.maxStoreys + k));
     } else {
       piece = wall;
     }
@@ -1170,7 +1235,7 @@ LandmarkMotion? _drawBuilding(
         landscape,
         roof,
         door: piece == door,
-        window: piece == window,
+        window: piece == window || piece == attic,
         ground: k == 0,
       );
     }

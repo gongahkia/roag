@@ -178,6 +178,7 @@ Update it as work lands.
 | 15a | Water life: fish, fishing, rowboats, ducks | **Done** |
 | 15b | Weather on water: reflections, glitter, ice collars, wet boardwalks, mist, fireflies | **Done** |
 | 16a | Menu motion and a single dice/send button for naming towns | **Done** |
+| 17a | Varied buildings: the block's shape picks its walls, windows and doors | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -1384,3 +1385,31 @@ Checked: tests for the die, the arrow, rolling, creating and clearing back to
 the die; screenshots of the opening screen with the die, with a name and the
 arrow, and the menu's sections. [Unverified] how the motion feels on screen:
 the Browser pane was hidden, so frames were throttled.
+
+## 17 · Living edges and varied buildings
+
+The owner asked for all four suggestions after the sprite audit: varied
+buildings, farms and fields, gardens in gaps and horse carts, each its own
+layer, then a profiling pass. Everything is derived from the blocks, day and
+landscape: no save fields, controls, goals or hints.
+
+### 17a · Varied buildings
+
+- **More Urizen pieces.** Plank gains four wall variants, framed and
+  shuttered windows, and paneled and half-glazed doors; brick gains three
+  wall variants and a wide window. Broken, cracked and barred tiles stay
+  unused: they read as ruins.
+- **Shape picks the look** (temperate fronts; other landscapes keep their
+  regional windows and doors):
+  - a terrace (three or more in a row) shares one wall and window along the
+    whole run, and its doors alternate between two;
+  - a pair under one roof has a plank double door;
+  - a block with no neighbour east or west is a cottage with shutters when
+    low and plank, or a tower with arched windows when 4+ storeys and brick;
+  - houses of 3+ storeys light their top storey with an attic window (a
+    lattice in plank, an arch in brick) where it has one.
+- Saved towns change look: existing walls reshuffle across the larger sets.
+
+Checked: a test of towers, cottages and terraces; screenshots of a lake
+tower (arched windows, attic light) and the dense test grid (each terrace
+run reads as one street front, neighbouring runs differ).
