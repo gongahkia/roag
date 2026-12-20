@@ -1372,6 +1372,12 @@ back to the town they came from.
   New town / recent towns) cross-fade while the panel resizes (150 ms).
 - **Reduced motion.** With the system's reduced-motion setting, every one of
   these is instant.
+- **A new village each visit.** The little scene on the opening screen is
+  drawn from a fresh random seed every time the screen opens: the sun's
+  place, clouds, hill line, the two shores and the bay between them, 2–4
+  houses (Urizen cottages, sometimes the council house) in varied colours on
+  the wider shore, spruces and oaks on the other plots, and usually a skiff
+  or sailboat. Same palette and 12-pixel scale as before.
 - No sound and no hints.
 
 Checked: tests for the die, the arrow, rolling, creating and clearing back to

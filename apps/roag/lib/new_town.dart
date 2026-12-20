@@ -31,6 +31,7 @@ class _NewTownState extends State<NewTown> with SingleTickerProviderStateMixin {
   final _name = TextEditingController();
   final _focus = FocusNode();
   final _random = Random();
+  late final _village = _random.nextInt(1 << 31);
   String? _existing;
   SpriteAtlas? _atlas;
 
@@ -146,7 +147,9 @@ class _NewTownState extends State<NewTown> with SingleTickerProviderStateMixin {
                           1,
                           AspectRatio(
                             aspectRatio: 128 / 42,
-                            child: CustomPaint(painter: _Village(_atlas)),
+                            child: CustomPaint(
+                              painter: _Village(_atlas, _village),
+                            ),
                           ),
                         ),
                         const SizedBox(height: 18),
@@ -417,13 +420,18 @@ class _Glyph extends CustomPainter {
 }
 
 class _Village extends CustomPainter {
-  _Village(this.atlas);
+  _Village(this.atlas, this.seed);
   final SpriteAtlas? atlas;
+  final int seed; // a new village each time the screen opens
 
   @override
   void paint(Canvas canvas, Size size) {
     final sheet = atlas;
     if (sheet == null) return;
+    final r = Random(seed);
+    double between(num a, num b) =>
+        (a + r.nextDouble() * (b - a)).roundToDouble();
+    T pick<T>(List<T> items) => items[r.nextInt(items.length)];
     canvas.scale(size.width / 128);
     final ink = Paint()..isAntiAlias = false;
     void box(double x, double y, double w, double h, int color) =>
@@ -439,45 +447,89 @@ class _Village extends CustomPainter {
 
     // dusk over the water, in the same 12-pixel scale as the loading village.
     const sun = 0xffffcf7d, grass = 0xff96bf79, water = 0xff4d8988;
-    box(82, 5, 7, 13, sun);
-    box(80, 6, 11, 11, sun);
-    box(79, 8, 13, 7, sun);
-    box(76, 14, 20, 1, pine.toARGB32());
-    box(78, 16, 16, 2, pine.toARGB32());
-    for (final (x, y) in const [(18.0, 12.0), (52.0, 7.0), (103.0, 15.0)]) {
+    final sx = between(16, 104), sy = between(-2, 3);
+    box(sx + 2, 5 + sy, 7, 13, sun);
+    box(sx, 6 + sy, 11, 11, sun);
+    box(sx - 1, 8 + sy, 13, 7, sun);
+    box(sx - 4, 14, 20, 1, pine.toARGB32());
+    box(sx - 2, 16, 16, 2, pine.toARGB32());
+    for (var k = 0; k < 2 + r.nextInt(3); k++) {
+      final x = between(4, 112), y = between(5, 15);
       box(x, y, 12, 1, 0xff689382);
       box(x + 3, y - 1, 6, 1, 0xff689382);
     }
+    final a1 = 2 + r.nextDouble() * 2, a2 = 1 + r.nextDouble() * 2;
+    final f1 = .07 + r.nextDouble() * .08, f2 = .15 + r.nextDouble() * .1;
+    final p1 = r.nextDouble() * 2 * pi, p2 = r.nextDouble() * 2 * pi;
     for (var x = 4; x < 124; x += 2) {
-      final y = (21 + sin(x * .11) * 3 + sin(x * .18) * 2).roundToDouble();
+      final y = (21 + sin(x * f1 + p1) * a1 + sin(x * f2 + p2) * a2)
+          .roundToDouble()
+          .clamp(15.0, 26.0);
       box(x.toDouble(), y, 2, 28 - y, 0xff386653);
     }
     box(4, 28, 120, 4, water);
     box(10, 32, 108, 3, water);
     box(20, 35, 87, 2, water);
     box(35, 37, 54, 1, water);
-    for (final x in [10.0, 27.0, 48.0, 68.0, 99.0, 111.0]) {
+    for (var k = 0; k < 6; k++) {
+      final x = between(8, 112);
       box(x, 29 + x % 3, 6, 1, 0xff8dc1ab);
       box(x + 2, 33, 3, 1, 0xff8dc1ab);
     }
-    box(80, 29, 10, 1, sun);
-    box(83, 31, 5, 1, sun);
-    box(81, 34, 4, 1, sun);
-    box(1, 26, 69, 2, grass);
-    box(7, 28, 57, 2, 0xff46754e);
-    box(93, 26, 34, 2, grass);
-    box(98, 28, 26, 2, 0xff46754e);
-    for (final x in [5.0, 14.0, 55.0, 99.0, 111.0]) {
-      tile('spruce', x, 14, 0xff70a673);
+    final glint = sx.clamp(14.0, 106.0);
+    box(glint, 29, 10, 1, sun);
+    box(glint + 3, 31, 5, 1, sun);
+    box(glint + 1, 34, 4, 1, sun);
+
+    // two grassy shores with a bay between them.
+    final left = between(42, 78),
+        right = min(between(left + 18, left + 36), 112.0);
+    box(1, 26, left - 1, 2, grass);
+    box(7, 28, left - 13, 2, 0xff46754e);
+    box(right, 26, 127 - right, 2, grass);
+    box(right + 5, 28, 121 - right - 5, 2, 0xff46754e);
+    // 12-pixel plots along each shore; houses cluster on the wider one.
+    final plots = <double>[
+      for (var x = 2.0; x + 12 <= left; x += 12) x,
+      for (var x = right + 1; x + 12 <= 126; x += 12) x,
+    ];
+    final westWide = left - 1 > 127 - right;
+    final homes = plots.where((x) => westWide ? x < left : x >= right).toList();
+    final count = min(homes.length, 2 + r.nextInt(3));
+    final first = homes.isEmpty ? 0 : r.nextInt(homes.length - count + 1);
+    final built = homes.skip(first).take(count).toSet();
+    const roofs = [0xfff2a66e, sun, 0xfff4eedc, 0xffe39a8a, 0xffc9dbe6];
+    var hall = r.nextDouble() < .6;
+    for (final x in built) {
+      final sprite = hall && r.nextBool()
+          ? 'council-house'
+          : 'cottage${r.nextInt(7)}';
+      if (sprite == 'council-house') hall = false;
+      tile(sprite, x, 14, pick(roofs));
     }
-    tile('oak', 11, 15, grass);
-    tile('oak', 103, 15, grass);
-    tile('cottage1', 23, 14, 0xfff2a66e);
-    tile('council-house', 35, 14, sun);
-    tile('cottage3', 47, 14, 0xfff4eedc);
-    tile('fishing-skiff', 65, 22, 0xfff4eedc);
+    for (final x in plots) {
+      if (built.contains(x) || r.nextDouble() < .35) continue;
+      final oak = r.nextDouble() < .35;
+      tile(
+        oak ? 'oak' : 'spruce',
+        x + between(-2, 2),
+        oak ? 15 : 14,
+        oak ? grass : 0xff70a673,
+      );
+    }
+    if (r.nextDouble() < .8) {
+      final bay = right - left > 14;
+      final x = bay ? between(left, right - 12) : between(10, 106);
+      tile(
+        r.nextDouble() < .7 ? 'fishing-skiff' : 'village-sailboat',
+        x,
+        bay ? 22 : 24,
+        0xfff4eedc,
+      );
+    }
   }
 
   @override
-  bool shouldRepaint(_Village oldDelegate) => atlas != oldDelegate.atlas;
+  bool shouldRepaint(_Village oldDelegate) =>
+      atlas != oldDelegate.atlas || seed != oldDelegate.seed;
 }
