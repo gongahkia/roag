@@ -165,9 +165,17 @@ class _RoagAppState extends State<RoagApp> {
       return KeyEventResult.handled;
     }
     game.sound.start(); // browsers allow audio only after a gesture
+    final keys = HardwareKeyboard.instance;
+    final command = keys.isControlPressed || keys.isMetaPressed;
+    final z = event.logicalKey == LogicalKeyboardKey.keyZ;
+    if (command && (z || event.logicalKey == LogicalKeyboardKey.keyY)) {
+      if (event is! KeyUpEvent) {
+        z && !keys.isShiftPressed ? game.undo() : game.redo();
+      }
+      return KeyEventResult.handled;
+    }
     if (event.logicalKey == LogicalKeyboardKey.keyP) {
-      final keys = HardwareKeyboard.instance;
-      if (keys.isControlPressed || keys.isMetaPressed || keys.isAltPressed) {
+      if (command || keys.isAltPressed) {
         return KeyEventResult.ignored;
       }
       if (event is KeyDownEvent) _capture();
@@ -231,6 +239,25 @@ class _RoagAppState extends State<RoagApp> {
       ),
     );
   }
+
+  // touch undo and redo, dimmed when there is nothing to step to.
+  Widget _history(String label, bool enabled, bool Function() step) =>
+      TextButton(
+        style: TextButton.styleFrom(
+          backgroundColor: pine,
+          foregroundColor: cream,
+          disabledForegroundColor: cream.withValues(alpha: .35),
+          shape: const RoundedRectangleBorder(),
+        ),
+        onPressed: enabled
+            ? () {
+                game.sound.start();
+                step();
+                _focus.requestFocus();
+              }
+            : null,
+        child: Text(label),
+      );
 
   @override
   void dispose() {
@@ -310,8 +337,16 @@ class _RoagAppState extends State<RoagApp> {
                 top: 12,
                 child: DecoratedBox(
                   decoration: frame,
-                  child: Row(
-                    children: [_mode('Build', false), _mode('Remove', true)],
+                  child: ValueListenableBuilder(
+                    valueListenable: game.history,
+                    builder: (_, can, _) => Row(
+                      children: [
+                        _mode('Build', false),
+                        _mode('Remove', true),
+                        _history('Undo', can.$1, game.undo),
+                        _history('Redo', can.$2, game.redo),
+                      ],
+                    ),
                   ),
                 ),
               ),

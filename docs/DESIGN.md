@@ -171,7 +171,7 @@ Update it as work lands.
 | 12b | Neighbourhoods shaped by nearby buildings and terrain | **Done** |
 | 12c.1 | Local activities in each neighbourhood | **Done** |
 | 12c.2 | Occasional seasonal celebrations | **Done** |
-| 12d | Undo and redo by stroke | Planned |
+| 12d | Undo and redo by stroke | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -1145,4 +1145,29 @@ these by chance, like the 9c outings, one visitor per spot.
 - **Preview.** Seed 36 with a fountain square has its celebrations on days
   1, 8, 11 and 18 (spring to winter). Save a town and set its day to
   that value plus .6, since the `?time=` preview starts empty.
+
+## Milestone 12d · Undo and redo
+
+Owner decisions (20 December 2026): the recommendations were accepted.
+
+- **Steps.** One click-and-hold stroke is one step, and a click or tap is
+  a one-cell stroke. A stroke that changes nothing is not recorded. Each
+  step keeps the storeys and build date of every cell it changed, before
+  and after.
+- **Undo and redo** put those cells back exactly. Redo restores the
+  original build dates, so residents, growth and anything else that
+  depends on age return as they were. Paths that come back keep their
+  old dates, wear and stone. Everything else is derived again from the
+  blocks. The clock, weather and seasons do not rewind.
+- **Rules.** A new stroke clears redo. Nothing happens in the middle of a
+  stroke. The history keeps the last 100 strokes for this session only.
+  A reload or another town starts it empty. Undo saves like any edit, and
+  the save format is unchanged.
+- **Controls.** Ctrl+Z or Cmd+Z undoes. Ctrl+Shift+Z, Cmd+Shift+Z or
+  Ctrl+Y redoes. In touch mode, Undo and Redo buttons sit beside Build
+  and Remove and dim when there is nothing to step to. The help lists
+  the keys.
+- **Feedback.** Changed cells squash and stretch and play the usual
+  build or remove sound.
+- **Art.** None. The buttons are text in the menu's style.
 

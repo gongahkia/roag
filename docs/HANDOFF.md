@@ -1,7 +1,7 @@
 # ROAG handoff (updated 20 December 2026)
 
 This is the briefing for a Claude Code session that is seeing ROAG for the
-first time. It covers milestones 0–12c. `docs/DESIGN.md` is the source of
+first time. It covers milestones 0–12d. `docs/DESIGN.md` is the source of
 truth for rules and art; this file explains how to work and what comes next.
 
 ## What ROAG is
@@ -126,8 +126,8 @@ systems: no needs, jobs, inventories, money or goals.
   that commit. Pages was last published on 13 December, before the pivot, so
   ROAG itself has never been deployed. Deploy only with the owner's
   go-ahead.
-- **State on 20 December 2026.** `main` has 12c.1 and 12c.2 on top of
-  `079881be` (12b), and all 137 tests pass. Nothing is pushed yet.
+- **State on 20 December 2026.** `main` has 12c.1, 12c.2 and 12d on top
+  of `079881be` (12b), and all 140 tests pass. Nothing is pushed yet.
 
 ## Code map (`apps/roag/lib`, about 12,000 lines)
 
@@ -180,7 +180,7 @@ systems: no needs, jobs, inventories, money or goals.
 
 | File | What it holds |
 |---|---|
-| `game.dart` | `RoagGame`: camera, strokes, clock, refresh, render |
+| `game.dart` | `RoagGame`: camera, strokes, undo and redo (12d), clock, refresh, render |
 | `main.dart`, `browser.dart`, `controls.dart`, `menu.dart` | Input, URL params, touch and mouse, and the corner menu |
 | `save.dart` | Local-storage saves |
 
@@ -195,17 +195,10 @@ licence included).
 [Unverified] how the dancing, sparks, bunting and fire look in motion, and
 the frame rate with a full celebration on a large town.
 
-The remaining layer of milestone 12 is planned but not yet designed.
-Discuss it with the owner first.
+12d (undo and redo by stroke) is done too; the owner accepted the
+recommended design on 20 December 2026. [Unverified] the touch buttons
+on real devices.
 
-- **12d · Undo and redo by stroke.**
-  - One click-and-hold stroke is one step.
-  - Questions to raise:
-    - keys (for example Ctrl/Cmd+Z and Shift+Z)
-    - whether to add menu or touch buttons
-    - the history limit
-    - whether history survives a reload (it probably should not)
-    - what to restore: build dates (so growth isn't reset) and path dates
 - **After milestone 12:** offer a deploy (push, wait for `game.yml` to pass,
   run `pages.yml` by hand). Then ask the owner what to do next. A note
   recorded after milestone 9 about named towns and terrain exploration is now

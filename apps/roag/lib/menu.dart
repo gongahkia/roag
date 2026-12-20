@@ -149,12 +149,14 @@ class _TownMenuState extends State<TownMenu> {
             ] else if (help) ...[
               const Text(
                 'Left click to build. Click a roof to add a floor. Right click to remove. Drag to paint or erase.\n\n'
-                'On touch, choose Build or Remove, then tap or drag. Pan or pinch with two fingers.\n\n'
+                'On touch, choose Build or Remove, then tap or drag. Undo and Redo step back and forth one stroke. Pan or pinch with two fingers.\n\n'
                 'Pan with WASD, arrows, middle drag or Space + drag. Zoom with the wheel or pinch.',
                 style: TextStyle(height: 1.5),
               ),
               const SizedBox(height: 20),
               for (final (key, action) in const [
+                ('Ctrl Z', 'Undo a stroke (Cmd on a Mac)'),
+                ('Ctrl Y', 'Redo (or Ctrl Shift Z)'),
                 ('Space', 'Pause / resume'),
                 ('-  +', 'Change speed'),
                 ('M', 'Mute / unmute'),

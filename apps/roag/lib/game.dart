@@ -131,6 +131,15 @@ class RoagGame extends Game {
   int _plane = 0;
   final _touched = <int>{};
   Vector2? _last;
+
+  // undo and redo, one stroke a step, for this session only. Each step holds
+  // the cells it changed: storeys and build date before, then after.
+  static const historyLimit = 100;
+  final _undo = <List<_Change>>[], _redo = <List<_Change>>[];
+  final _before = <int, (int, double?)>{}; // the stroke so far
+  final history = ValueNotifier<(bool, bool)>((false, false));
+  final _lostPaths = <int, double>{}; // cell -> day a dropped path began
+  bool _restoring = false;
   Vector2? hover; // pointer position on screen, for the target outline
 
   Vector2 camera = Vector2.zero(); // world pixel at the screen centre
@@ -241,11 +250,63 @@ class RoagGame extends Game {
   void strokeEnd() {
     _raising = null;
     _last = null;
+    if (_before.isEmpty) return;
+    final step = [
+      for (final e in _before.entries)
+        if ((town.storeys[e.key] ?? 0) != e.value.$1)
+          (
+            cell: e.key,
+            before: e.value.$1,
+            builtBefore: e.value.$2,
+            after: town.storeys[e.key] ?? 0,
+            builtAfter: town.builtAt[e.key],
+          ),
+    ];
+    _before.clear();
+    if (step.isEmpty) return;
+    _undo.add(step);
+    if (_undo.length > historyLimit) _undo.removeAt(0);
+    _redo.clear();
+    history.value = (true, false);
+  }
+
+  /// steps back one stroke. Returns whether anything changed.
+  bool undo() => _step(_undo, _redo, back: true);
+
+  /// steps forward again. Returns whether anything changed.
+  bool redo() => _step(_redo, _undo, back: false);
+
+  bool _step(
+    List<List<_Change>> from,
+    List<List<_Change>> to, {
+    required bool back,
+  }) {
+    if (!_ready || _raising != null || from.isEmpty) return false;
+    final step = from.removeLast();
+    to.add(step);
+    var sound = 0;
+    for (final c in step) {
+      final h = back ? c.before : c.after, was = back ? c.after : c.before;
+      town.restore(c.cell, h, back ? c.builtBefore : c.builtAfter);
+      final x = c.cell % terrain.width, y = c.cell ~/ terrain.width;
+      _moving[c.cell] = BlockMotion(x, y, clock, h > was);
+      sound = h > was ? h : -1;
+    }
+    _effect(sound);
+    // paths that come back keep the dates they had.
+    _restoring = true;
+    _refresh();
+    _restoring = false;
+    history.value = (_undo.isNotEmpty, _redo.isNotEmpty);
+    onEdit?.call();
+    return true;
   }
 
   // each cell changes at most once per stroke.
   void _apply(int x, int y) {
-    if (!_touched.add(terrain.index(x, y))) return;
+    final i = terrain.index(x, y);
+    if (!_touched.add(i)) return;
+    _before.putIfAbsent(i, () => (town.storeys[i] ?? 0, town.builtAt[i]));
     final changed = _raising! ? town.raise(x, y) : town.lower(x, y);
     if (!changed) return;
     _moving[terrain.index(x, y)] = BlockMotion(x, y, clock, _raising!);
@@ -404,11 +465,18 @@ class RoagGame extends Game {
         }
         _ghosts[cell] = (d, day, wear(cell));
       }
-      _pathSince.removeWhere((c, _) => !next.paths.containsKey(c));
+      _pathSince.removeWhere((c, since) {
+        if (next.paths.containsKey(c)) return false;
+        _lostPaths[c] = since;
+        return true;
+      });
       var newPaths = 0;
       for (final c in next.paths.keys) {
-        if (!_pathSince.containsKey(c)) newPaths++;
-        _pathSince.putIfAbsent(c, () => day);
+        if (!_pathSince.containsKey(c)) {
+          final lost = _restoring ? _lostPaths[c] : null;
+          if (lost == null) newPaths++;
+          _pathSince[c] = lost ?? day;
+        }
         _ghosts.remove(c);
       }
       _ghosts.removeWhere(
@@ -1194,3 +1262,11 @@ class RoagGame extends Game {
     );
   }
 }
+
+typedef _Change = ({
+  int cell,
+  int before,
+  double? builtBefore,
+  int after,
+  double? builtAfter,
+});

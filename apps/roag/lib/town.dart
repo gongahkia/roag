@@ -46,6 +46,18 @@ class Town {
     return true;
   }
 
+  /// puts a cell back as it was: [h] storeys, first built on [built].
+  void restore(int i, int h, double? built) {
+    if (h == 0) {
+      storeys.remove(i);
+      builtAt.remove(i);
+    } else {
+      storeys[i] = h;
+      builtAt[i] = built!;
+    }
+    revision++;
+  }
+
   /// removes the top storey. Returns whether anything changed.
   bool lower(int x, int y) {
     if (!terrain.inside(x, y)) return false;
