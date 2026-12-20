@@ -103,6 +103,7 @@ class RoagGame extends Game {
   double _lightsAt = -1; // day the lights were last recorded
   bool _sceneDirty = true;
   final _sceneCache = SceneCache(); // unchanged rows carry over
+  final _rowPaint = ui.Paint()..filterQuality = ui.FilterQuality.none;
   int _detailsRevision = 0;
   double clock = 0; // seconds since load
   static const fadeTime = .4;
@@ -569,7 +570,7 @@ class RoagGame extends Game {
   /// dev only (?profile=1): milliseconds per frame for each part of
   /// update and render, averaged over [profileFrames] frames.
   void Function(Map<String, double>)? onProfile;
-  static const profileFrames = 60;
+  static const profileFrames = 10;
   final _laps = <String, int>{};
   final _lapWatch = Stopwatch();
   var _lapCount = 0, _runs = 0;
@@ -795,7 +796,17 @@ class RoagGame extends Game {
       fog: _sky.fog,
     );
     _lap('water');
-    canvas.drawPicture(_scene!.base);
+    final flat = zoom < 2
+        ? _sceneCache.groundImage(
+            terrain.width * cellPixels,
+            terrain.height * cellPixels,
+          )
+        : null;
+    if (flat != null) {
+      canvas.drawImage(flat, ui.Offset.zero, _rowPaint);
+    } else {
+      canvas.drawPicture(_scene!.base);
+    }
     _harbour.wet(canvas, view, _wetness());
     canvas.drawPicture(_shadows!);
     final fest = residents.celebrations?.at(day);
@@ -875,7 +886,9 @@ class RoagGame extends Game {
         'refreshes': _runs * 1.0,
         for (final e in sceneLaps.entries)
           'scene.${e.key}': e.value / profileFrames / 1000,
-        'nextIn': (_nextChange - day) * secondsPerDay,
+        'nextIn': _nextChange.isFinite
+            ? (_nextChange - day) * secondsPerDay
+            : -1,
       });
       _laps.clear();
       _lapCount = 0;
@@ -927,7 +940,16 @@ class RoagGame extends Game {
         continue;
       }
       final picture = scene.rows[y];
-      if (picture != null) canvas.drawPicture(picture);
+      // zoomed out, a row's hundreds of sprites cost more to replay than one
+      // baked image; zoomed in, few rows show and the picture stays sharp.
+      final baked = picture != null && zoom < 2
+          ? _sceneCache.rowImage(y)
+          : null;
+      if (baked != null) {
+        canvas.drawImage(baked.$1, baked.$2, _rowPaint);
+      } else if (picture != null) {
+        canvas.drawPicture(picture);
+      }
       for (final m in scene.motion[y] ?? const <LandmarkMotion>[]) {
         if (m.roof.dx >= view.left - 24 && m.roof.dx <= view.right + 12) {
           m.draw(canvas, atlas, clock, day);

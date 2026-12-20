@@ -69,6 +69,11 @@ void main() {
       );
     }
     expect(grown.windows.length, fresh.windows.length);
+    // zoomed out, built rows bake to images that hold the whole building.
+    final baked = cache.rowImage(16)!;
+    expect(baked.$2.dy, lessThanOrEqualTo((16 - 2) * 12.0));
+    expect(baked.$2.dy + baked.$1.height, greaterThanOrEqualTo(17 * 12.0));
+    expect(cache.groundImage(t.width * 12, t.height * 12), isNotNull);
     grown.dispose();
   });
 }

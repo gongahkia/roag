@@ -291,13 +291,33 @@ SceneLayers recordScene(
   final sprite = Paint()..filterQuality = FilterQuality.none;
   final shown = (items ?? details.items).where((d) => !hidden.contains(d.key));
   final detailLook = look ?? PlantLook(Seasons(town.now, t.landscape), t.seed);
-  drawGround(
-    canvas,
-    atlas,
-    shown.where((d) => groundLayer(d.kind)),
-    alpha,
-    detailLook,
+  final groundItems = shown.where((d) => groundLayer(d.kind)).toList();
+  final groundSig = Object.hash(
+    identityHashCode(atlas),
+    detailLook.season.lookKey,
+    Object.hashAll([
+      for (final d in groundItems)
+        Object.hash(d.key, d.sprite, d.mask, d.dx, d.dy, alpha[d.key]),
+    ]),
   );
+  if (cache != null && cache._groundSig == groundSig) {
+    canvas.drawPicture(cache._ground!);
+  } else {
+    final paths = PictureRecorder();
+    drawGround(Canvas(paths), atlas, groundItems, alpha, detailLook);
+    final ground = paths.endRecording();
+    canvas.drawPicture(ground);
+    if (cache == null) {
+      ground.dispose();
+    } else {
+      cache._ground?.dispose();
+      cache._groundImage?.dispose();
+      cache
+        .._ground = ground
+        .._groundImage = null
+        .._groundSig = groundSig;
+    }
+  }
   lap('ground');
   final rowItems = List.generate(t.height, (_) => <Detail>[]);
   for (final d in shown) {
@@ -469,9 +489,41 @@ SceneLayers recordScene(
     }
     pictures[y] = recorder.endRecording();
     if (cache != null) {
+      // generous bounds for baking the row into an image when zoomed out.
+      var area = Rect.zero;
+      void grow(Rect r) => area = area.isEmpty ? r : area.expandToInclude(r);
+      for (final p in row) {
+        grow(
+          Rect.fromLTRB(
+            p.x * _c + p.dx - 14,
+            p.y * _c + p.dy - 40,
+            p.x * _c + p.dx + 26,
+            p.y * _c + p.dy + 14,
+          ),
+        );
+      }
+      for (final r in occluders[y]) {
+        grow(r.inflate(4));
+      }
+      for (final d in rowItems[y]) {
+        grow(
+          Rect.fromLTRB(
+            d.x * _c - 14,
+            (y - 4) * _c,
+            (d.x + 1) * _c + 14,
+            (y + 2) * _c,
+          ),
+        );
+      }
       cache._drop(y);
       cache._rows[y] = _Row(
         sig,
+        Rect.fromLTRB(
+          area.left.floorToDouble(),
+          area.top.floorToDouble(),
+          area.right.ceilToDouble(),
+          area.bottom.ceilToDouble(),
+        ),
         pictures[y]!,
         windows.sublist(w0),
         lamps.sublist(l0),
@@ -531,17 +583,39 @@ void _recordMirror(
 /// keeps row pictures and the reflection image between recordings, so only
 /// what changed is drawn again. Owns them: call [dispose] when done.
 class SceneCache {
-  int? _context, _mirrorKey;
+  int? _context, _mirrorKey, _groundSig;
+  Picture? _ground; // paths, yards and squares
+  Image? _groundImage;
   final _rows = <int, _Row>{};
   Image? _mirror;
   Offset _mirrorAt = Offset.zero;
   var _mirrored = <Rect>[];
 
-  void _drop(int y) => _rows.remove(y)?.picture.dispose();
+  void _drop(int y) => _rows.remove(y)?.dispose();
+
+  /// row [y] baked into an image and where to draw it, for drawing a
+  /// zoomed-out view cheaply: one textured quad instead of every sprite.
+  (Image, Offset)? rowImage(int y) {
+    final r = _rows[y];
+    if (r == null || r.area.isEmpty) return null;
+    if (r.image == null) {
+      final recorder = PictureRecorder();
+      Canvas(recorder)
+        ..translate(-r.area.left, -r.area.top)
+        ..drawPicture(r.picture);
+      final picture = recorder.endRecording();
+      r.image = picture.toImageSync(
+        r.area.width.toInt(),
+        r.area.height.toInt(),
+      );
+      picture.dispose();
+    }
+    return (r.image!, r.area.topLeft);
+  }
 
   void _clear() {
     for (final r in _rows.values) {
-      r.picture.dispose();
+      r.dispose();
     }
     _rows.clear();
     _mirror?.dispose();
@@ -550,9 +624,19 @@ class SceneCache {
     _mirrored = [];
   }
 
+  /// the ground layer baked into one image, for zoomed-out views.
+  Image? groundImage(int width, int height) {
+    if (_ground == null) return null;
+    return _groundImage ??= _ground!.toImageSync(width, height);
+  }
+
   void dispose() {
     _clear();
     _context = null;
+    _ground?.dispose();
+    _groundImage?.dispose();
+    _ground = _groundImage = null;
+    _groundSig = null;
   }
 }
 
@@ -560,6 +644,7 @@ class SceneCache {
 class _Row {
   _Row(
     this.sig,
+    this.area,
     this.picture,
     this.windows,
     this.lamps,
@@ -571,7 +656,15 @@ class _Row {
     this.beacons,
   );
   final int sig;
+  final Rect area;
   final Picture picture;
+  Image? image; // baked on first zoomed-out draw
+
+  void dispose() {
+    picture.dispose();
+    image?.dispose();
+  }
+
   final List<Window> windows;
   final List<(Offset, int)> lamps;
   final List<Rect> occluders;
