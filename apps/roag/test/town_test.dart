@@ -38,8 +38,12 @@ void main() {
     for (var i = 0; i < terrain.ground.length; i++) {
       final g = terrain.ground[i];
       final x = i % terrain.width, y = i ~/ terrain.width;
-      if (g == Ground.deep || g == Ground.rock || g == Ground.river) {
+      if (g == Ground.rock || g == Ground.river) {
         expect(town.raise(x, y), isFalse, reason: '$g');
+      }
+      if (g == Ground.deep || g == Ground.lake) {
+        expect(town.buildable(x, y), isTrue, reason: '$g');
+        expect(town.lift(x, y), Town.stiltLift);
       }
     }
   });

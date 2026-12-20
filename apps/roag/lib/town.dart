@@ -19,7 +19,8 @@ class Town {
   int heightAt(int x, int y) =>
       terrain.inside(x, y) ? storeys[terrain.index(x, y)] ?? 0 : 0;
 
-  /// building is allowed on dry land and in coastal shallows (on stilts).
+  /// building is allowed on dry land and in still water: on stilts in the
+  /// shallows, on stone in deep sea and lakes. Rivers and rock stay clear.
   bool buildable(int x, int y) {
     if (!terrain.inside(x, y)) return false;
     return switch (terrain.at(x, y)) {
@@ -27,13 +28,14 @@ class Town {
       Ground.forest ||
       Ground.beach ||
       Ground.wetland ||
-      Ground.shallows => true,
+      Ground.shallows ||
+      Ground.deep ||
+      Ground.lake => true,
       _ => false,
     };
   }
 
-  double lift(int x, int y) =>
-      terrain.at(x, y) == Ground.shallows ? stiltLift : 0;
+  double lift(int x, int y) => terrain.at(x, y).afloat ? stiltLift : 0;
 
   /// adds one storey (or a first block). Returns whether anything changed.
   bool raise(int x, int y) {

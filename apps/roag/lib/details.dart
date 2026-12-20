@@ -98,7 +98,7 @@ class Details {
         t.inside(x, y) &&
         !built(x, y) &&
         town.buildable(x, y) &&
-        t.at(x, y) != Ground.shallows;
+        !t.at(x, y).afloat;
 
     // doorsteps: the open cell in front of each door.
     final steps = <int>[];
@@ -141,6 +141,7 @@ class Details {
     for (final e in paths.entries) {
       final i = e.key, x = i % w, y = i ~/ w;
       final river = t.at(x, y) == Ground.river;
+      final boardwalk = t.at(x, y).afloat;
       // count both approaches, including houses beyond the first riverbank.
       final radius = river ? 3 : 2;
       var busy = 0, tall = false;
@@ -157,10 +158,11 @@ class Details {
       }
       items.add(
         Detail(
-          river ? Kind.bridge : Kind.path,
+          river || boardwalk ? Kind.bridge : Kind.path,
           x,
           y,
-          variant: busyPath ? 1 : 0, // cobbles or stone
+          // cobbles or stone; a boardwalk over still water.
+          variant: boardwalk ? 2 : (busyPath ? 1 : 0),
           mask: e.value,
         ),
       );
@@ -180,7 +182,8 @@ class Details {
     );
     for (final i in (paths.keys.toList()..sort())) {
       final x = i % w, y = i ~/ w, mask = paths[i]!;
-      if (t.at(x, y) == Ground.river || spaces.containsKey(i)) continue;
+      // bridges and boardwalks stay bare.
+      if (t.at(x, y).water || spaces.containsKey(i)) continue;
       final links = _bits(mask);
       final corner = links == 2 && (mask & (mask >> 4 | mask << 4) & 255) == 0;
       final h = hash(seed, i, 21);
@@ -309,6 +312,7 @@ class Details {
           if (!t.inside(nx, ny) ||
               built(nx, ny) ||
               spans.contains(t.index(nx, ny)) ||
+              paths.containsKey(t.index(nx, ny)) ||
               !_water(t.at(nx, ny))) {
             break;
           }
@@ -415,7 +419,7 @@ class Details {
     for (final i in town.storeys.keys) {
       final x = i % w, y = i ~/ w;
       if (!built(x + 2, y) || !open(x + 1, y)) continue;
-      if (t.at(x, y) == Ground.shallows || t.at(x + 2, y) == Ground.shallows) {
+      if (t.at(x, y).afloat || t.at(x + 2, y).afloat) {
         continue;
       }
       final gap = t.index(x + 1, y);
@@ -557,6 +561,8 @@ class Details {
               Ground.forest => 1.8,
               Ground.wetland => 2.5,
               Ground.river => 8,
+              // boardwalks, only as far out as they reach.
+              _ when layout.reach[i] == 1 => 5,
               _ => double.infinity,
             };
       if (gardens.contains(i)) cost[i] = 6;

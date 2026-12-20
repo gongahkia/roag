@@ -238,6 +238,8 @@ void drawDetail(
     case Kind.path:
       _pathPass(canvas, atlas, d, street, edge: true);
       _pathPass(canvas, atlas, d, street, edge: false);
+    case Kind.bridge when d.variant == 2:
+      _boardwalk(canvas, atlas, d, left, top);
     case Kind.bridge:
       final ew = d.mask & (1 | 16) != 0;
       final stone = d.variant == 1;
@@ -646,5 +648,66 @@ void _publicArt(
       tile(d.sprite!, 1, 0, 10, _grain);
     default:
       break;
+  }
+}
+
+// a boardwalk over still water: the timber footbridge on straight runs,
+// plank arms on posts where it turns or meets another.
+void _boardwalk(
+  Canvas canvas,
+  SpriteAtlas atlas,
+  Detail d,
+  double left,
+  double top,
+) {
+  final ew = d.mask & (1 | 16) == (1 | 16) && d.mask & (4 | 64) == 0;
+  final ns = d.mask & (4 | 64) == (4 | 64) && d.mask & (1 | 16) == 0;
+  final dst = Rect.fromLTWH(left, top, _c, _c);
+  if (ew || ns) {
+    final deck = ew
+        ? Rect.fromLTWH(left, top + 2, 12, 8)
+        : Rect.fromLTWH(left + 2, top, 8, 12);
+    canvas.drawRect(
+      deck.shift(const Offset(1, 2)),
+      _fill..color = const Color(0x55000000),
+    );
+    canvas.drawRect(deck, _fill..color = _woodDark);
+    atlas.draw(
+      canvas,
+      ew ? 'footbridge-ew' : 'footbridge-ns',
+      dst,
+      paint: _timberBridge,
+    );
+    return;
+  }
+  final parts = [Rect.fromLTWH(left + 3, top + 3, 6, 6)];
+  if (d.mask & 1 != 0) parts.add(Rect.fromLTWH(left + 9, top + 3, 3, 6));
+  if (d.mask & 16 != 0) parts.add(Rect.fromLTWH(left, top + 3, 3, 6));
+  if (d.mask & 4 != 0) parts.add(Rect.fromLTWH(left + 3, top + 9, 6, 3));
+  if (d.mask & 64 != 0) parts.add(Rect.fromLTWH(left + 3, top, 6, 3));
+  for (final r in parts) {
+    canvas.drawRect(
+      r.shift(const Offset(1, 2)),
+      _fill..color = const Color(0x40000000),
+    );
+  }
+  for (final r in parts) {
+    canvas.drawRect(r, _fill..color = _wood);
+  }
+  _fill.color = _woodDark;
+  for (final r in parts) {
+    final across = r.width >= r.height;
+    for (var k = 1.0; k < (across ? r.width : r.height); k += 2) {
+      canvas.drawRect(
+        across
+            ? Rect.fromLTWH(r.left + k, r.top, .5, r.height)
+            : Rect.fromLTWH(r.left, r.top + k, r.width, .5),
+        _fill,
+      );
+    }
+  }
+  _fill.color = _post;
+  for (final p in [Offset(left + 3, top + 9), Offset(left + 8, top + 9)]) {
+    canvas.drawRect(Rect.fromLTWH(p.dx, p.dy, 1, 2), _fill);
   }
 }

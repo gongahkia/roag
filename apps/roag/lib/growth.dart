@@ -17,7 +17,7 @@ class Growth {
       final i = t.index(x, y);
       return town.heightAt(x, y) == 0 &&
           town.buildable(x, y) &&
-          t.at(x, y) != Ground.shallows &&
+          !t.at(x, y).afloat &&
           !details.clears(i) &&
           !props.contains(i) &&
           !taken.contains(i);
@@ -173,7 +173,7 @@ class Growth {
     // ivy creeps up the ground floor of some older houses.
     for (final b in town.storeys.keys) {
       final x = b % w, y = b ~/ w;
-      if (t.at(x, y) == Ground.shallows || hash(seed, b, 62) % 3 != 0) {
+      if (t.at(x, y).afloat || hash(seed, b, 62) % 3 != 0) {
         continue;
       }
       final start = 5 + 3 * hash01(seed, b, 63), age = town.age(b);

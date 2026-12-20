@@ -174,7 +174,7 @@ Update it as work lands.
 | 12d | Undo and redo by stroke | **Done** |
 | 13a | More musical variety: harmony, melody and instruments | **Done** (owner approved by ear) |
 | 13b | More musical variety: groove, form, landscape flavour and no repeats | **Done** (owner approved by ear) |
-| 14a | Building on deep sea and lakes | Planned |
+| 14a | Building on deep sea and lakes | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -1240,4 +1240,35 @@ added anywhere in the game. 13a covers harmony, melody and instruments;
   (brushes), 9 (waltz), 30 (drift) and 3307111766 (desert hand drums)
   one at a time for 95 seconds each, with no errors and output peaks of
   0.29–0.38. The owner listened and approved it on 20 December 2026.
+
+## Milestone 14a · Building on deep water
+
+Owner decisions (20 December 2026): deep sea and lakes become buildable;
+rivers and rock stay clear. No new save fields: everything below comes
+from the blocks.
+
+- **Where.** Shallows, deep sea and lakes all take buildings at stilt
+  height (5 px). The shallows keep their wooden posts; deep sea and lakes
+  stand on a stone foundation.
+- **Boardwalks.** Open still water within 8 cells of dry ground, or of a
+  building already reached that way, can carry a boardwalk
+  (`waterReach` in `boardwalks.dart`). A building standing in water gets a
+  door onto that water and walks home over a boardwalk; land buildings
+  still need dry ground in front of their door. Boardwalks cost 5 to route
+  through, so roads only cross water where the way round is much longer.
+  Boardwalks stay bare: no lamps, signs or benches.
+- **Islands.** A building in water beyond that reach has no door and no
+  boardwalk, only the jetty every waterside building already gets. Adding a
+  building between can bring it within reach.
+- **Boats and jetties.** Boats already keep to open water, so they route
+  round new buildings and boardwalks. Jetties never sit on a boardwalk.
+- **Stilt houses change too.** Houses in the shallows used to have no door;
+  now they get one, with a boardwalk, when the water in front is in reach.
+- **Art.** Straight boardwalks use the Urizen timber footbridge. Code-drawn:
+  the plank deck at corners and junctions, the foundation's wet band, top
+  edge and foam. The foundation face is cut from Urizen stone wall sprites.
+- **Checked.** 3 new tests (buildable water, reach and islands, a house
+  between reaching an island) plus the existing water-walking test. A muted
+  headless screenshot of a lake town (seed 3) showed foundations,
+  boardwalks with residents on them, and an island.
 

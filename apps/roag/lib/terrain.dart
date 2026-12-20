@@ -45,6 +45,10 @@ extension GroundInfo on Ground {
       this == Ground.shallows ||
       this == Ground.lake ||
       this == Ground.river;
+
+  /// still water a building can stand in: on stilts or a stone foundation.
+  bool get afloat =>
+      this == Ground.shallows || this == Ground.deep || this == Ground.lake;
 }
 
 /// A decorative sprite standing in a cell, offset in pixels from its centre.

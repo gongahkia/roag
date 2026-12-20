@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'architecture.dart';
+import 'boardwalks.dart';
 import 'daylight.dart';
 import 'detail_art.dart';
 import 'details.dart';
@@ -89,6 +90,7 @@ Color _shade(Color c, double k) => Color.from(
 class TownLayout {
   TownLayout(this.town) {
     final t = town.terrain;
+    reach = waterReach(town);
     for (final e in town.storeys.entries) {
       houses[e.key] = House.at(
         town,
@@ -118,13 +120,15 @@ class TownLayout {
         }
       }
       joinComplex(town, members, houses, complexes);
-      // doors on ground floors that face open land to the south.
+      // doors on ground floors that face open land to the south. One
+      // standing in water may open onto water a boardwalk can reach.
       final fronts = members.where((i) {
         final x = i % t.width, y = i ~/ t.width;
-        return t.at(x, y) != Ground.shallows &&
-            town.heightAt(x, y + 1) == 0 &&
-            town.buildable(x, y + 1) &&
-            t.at(x, y + 1) != Ground.shallows;
+        if (town.heightAt(x, y + 1) != 0 || !town.buildable(x, y + 1)) {
+          return false;
+        }
+        if (!t.at(x, y + 1).afloat) return true;
+        return t.at(x, y).afloat && reach[t.index(x, y + 1)] == 1;
       }).toList();
       if (fronts.isEmpty) continue;
       var any = false;
@@ -149,6 +153,9 @@ class TownLayout {
   final wheelSide = <int, int>{}; // -1 west, 0 south, 1 east
   final anchor = <int, int>{};
   final doors = <int>{};
+
+  /// still water a boardwalk can reach (see [waterReach]).
+  late final Uint8List reach;
 
   // keep one roof treatment across a group, even if only one cell has fittings.
   bool houseRoof(House house) {
@@ -772,13 +779,38 @@ LandmarkMotion? _drawBuilding(
       ? const Color(0xffefab57)
       : m.glass;
 
-  if (lift > 0) {
+  if (lift > 0 && t.at(x, y) == Ground.shallows) {
     // posts down into the water, and a deck edge.
     fill.color = const Color(0xff3b2a1f);
     canvas.drawRect(Rect.fromLTWH(left + 1, base, 2, lift + 1), fill);
     canvas.drawRect(Rect.fromLTWH(left + 9, base, 2, lift + 1), fill);
     fill.color = const Color(0xff7a5636);
     canvas.drawRect(Rect.fromLTWH(left, base, _c, 1), fill);
+  } else if (lift > 0) {
+    // a stone foundation out of deep water: the bottom courses of a stone
+    // wall, a darker wet band at the waterline and a little foam.
+    final src = atlas[stone.walls[hash(seed, i, 64) % stone.walls.length]];
+    final rise = lift + 1;
+    fill.color = stone.gap;
+    canvas.drawRect(Rect.fromLTWH(left, base, _c, rise), fill);
+    canvas.drawImageRect(
+      atlas.image,
+      Rect.fromLTWH(src.left, src.bottom - rise, src.width, rise),
+      Rect.fromLTWH(left, base, _c, rise),
+      Paint()..filterQuality = FilterQuality.none,
+    );
+    fill.color = const Color(0x59101820);
+    canvas.drawRect(Rect.fromLTWH(left, base + rise - 2, _c, 2), fill);
+    fill.color = const Color(0x40ffffff);
+    canvas.drawRect(Rect.fromLTWH(left, base, _c, 1), fill);
+    fill.color = const Color(0x8ce8f4f8);
+    final foam = hash(seed, i, 65);
+    for (var k = 0; k < 3; k++) {
+      canvas.drawRect(
+        Rect.fromLTWH(left + (foam >> (k * 4)) % 11, base + rise, 2, 1),
+        fill,
+      );
+    }
   }
 
   final hW = town.heightAt(x - 1, y), hE = town.heightAt(x + 1, y);

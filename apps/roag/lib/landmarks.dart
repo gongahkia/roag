@@ -110,8 +110,7 @@ Map<int, Landmark> landmarks(
 }) {
   final t = town.terrain, w = t.width;
   final result = {for (final i in spans) i: Landmark.aqueduct};
-  bool land(int x, int y) =>
-      town.heightAt(x, y) > 0 && t.at(x, y) != Ground.shallows;
+  bool land(int x, int y) => town.heightAt(x, y) > 0 && !t.at(x, y).afloat;
 
   // Read each unbroken row of land buildings once, west to east.
   for (final i in town.storeys.keys) {
