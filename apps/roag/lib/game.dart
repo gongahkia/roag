@@ -1348,6 +1348,26 @@ class RoagGame extends Game {
       _shadow.color = ui.Color.fromRGBO(0, 0, 0, .2 * a.alpha);
       canvas.drawOval(ui.Rect.fromLTWH(x - 3, y - 1.5, 6, 2), _shadow);
     }
+    if (a.kind == Critter.cart) {
+      // the wagon trails behind the horse, on the same shadow.
+      // along the road it is on: beside on east-west roads, above or below
+      // on north-south ones.
+      final (ox, oy) = a.heading < 0 ? (a.facing, 0) : dirs[a.heading];
+      final behind = x - ox * 10, back = y - oy * 7;
+      _shadow.color = ui.Color.fromRGBO(0, 0, 0, .2 * a.alpha);
+      canvas.drawOval(ui.Rect.fromLTWH(behind - 5, back - 1.5, 10, 2), _shadow);
+      _drawSprite(
+        canvas,
+        'works-wagon',
+        behind,
+        back,
+        a.facing,
+        ui.Paint()
+          ..filterQuality = ui.FilterQuality.none
+          ..color = ui.Color.fromRGBO(0, 0, 0, a.alpha),
+        a.alpha,
+      );
+    }
     final phase = day * secondsPerDay + a.cell;
     if (butterfly) y -= 5 + (math.sin(phase * 3) * 2).round();
     _drawSprite(
@@ -1355,7 +1375,8 @@ class RoagGame extends Game {
       a.sprite,
       x,
       y - a.hop.round(),
-      a.kind == Critter.rabbit ? -a.facing : a.facing,
+      // these sprites look left on the sheet.
+      a.kind == Critter.rabbit || a.kind == Critter.cart ? -a.facing : a.facing,
       ui.Paint()
         ..filterQuality = ui.FilterQuality.none
         ..colorFilter = butterfly

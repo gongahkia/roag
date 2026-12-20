@@ -68,7 +68,7 @@ class Person {
   bool get pitchfork => doing == Doing.tend || _stop?.activity == Doing.farm;
 }
 
-enum Critter { pet, duck, yard, rabbit, crab, butterfly }
+enum Critter { pet, duck, yard, rabbit, crab, butterfly, cart }
 
 /// an animal, anchored to a habitat or free to wander.
 class Animal {
@@ -81,6 +81,7 @@ class Animal {
   double alpha = 0;
   double hop = 0;
   bool gone = false;
+  int heading = -1, trip = 0; // carts: last direction, links left to go
 }
 
 const _tints = [
@@ -375,6 +376,18 @@ class Residents {
         _cx(cell),
         _cy(cell),
       );
+    });
+
+    // a horse and cart for every twenty structures, up to three, once the
+    // town has roads enough to travel: on land paths only, not over water.
+    final roads = [
+      for (final c in _paths)
+        if (!t.ground[c].water) c,
+    ];
+    final carts = roads.length < 30 ? 0 : math.min(3, structures ~/ 20);
+    _resize(Critter.cart, carts, (k) {
+      final cell = roads[hash(t.seed, k, 90) % roads.length];
+      return Animal(Critter.cart, 'yard-horse', cell, _cx(cell), _cy(cell));
     });
 
     // sample habitats around the town once for all the roaming animals.
@@ -698,6 +711,58 @@ class Residents {
     }
   }
 
+  // a cart rolls one link at a time along the land paths, mostly straight
+  // on, rarely turning back, and rests a while at the end of each trip.
+  void _cart(Animal a) {
+    final paths = _details?.paths ?? const {};
+    final w = t.width;
+    bool road(int c) => paths.containsKey(c) && !t.ground[c].water;
+    if (!road(a.cell)) {
+      final roads = [
+        for (final c in _paths)
+          if (!t.ground[c].water) c,
+      ];
+      if (roads.isEmpty) return;
+      a
+        ..cell = roads[rng.nextInt(roads.length)]
+        ..x = _cx(a.cell)
+        ..y = _cy(a.cell)
+        ..heading = -1;
+    }
+    if (a.trip <= 0) {
+      a.trip = 6 + rng.nextInt(10);
+    }
+    final mask = paths[a.cell]!;
+    final options =
+        [
+          for (var d = 0; d < 8; d += 2)
+            if (mask & 1 << d != 0) d,
+        ].where((d) {
+          final (ox, oy) = dirs[d];
+          return t.inside(a.cell % w + ox, a.cell ~/ w + oy) &&
+              road(t.index(a.cell % w + ox, a.cell ~/ w + oy));
+        }).toList();
+    final back = a.heading < 0 ? -1 : (a.heading + 4) % 8;
+    final ahead = options.where((d) => d != back).toList();
+    if (options.isEmpty) {
+      a.wait = 3;
+      return;
+    }
+    final d = ahead.contains(a.heading) && rng.nextDouble() < .7
+        ? a.heading
+        : ahead.isNotEmpty
+        ? ahead[rng.nextInt(ahead.length)]
+        : back;
+    final (ox, oy) = dirs[d];
+    a
+      ..heading = d
+      ..cell = t.index(a.cell % w + ox, a.cell ~/ w + oy)
+      ..tx = _cx(a.cell)
+      ..ty = _cy(a.cell)
+      ..trip -= 1
+      ..wait = a.trip <= 0 ? 4 + rng.nextDouble() * 8 : 0;
+  }
+
   void _animal(Animal a, double dt) {
     final speed = switch (a.kind) {
       Critter.pet => 11.0,
@@ -706,6 +771,7 @@ class Residents {
       Critter.rabbit => 19.0,
       Critter.crab => 9.0,
       Critter.butterfly => 4.0,
+      Critter.cart => 7.0,
     };
     final dx = a.tx - a.x, dy = a.ty - a.y, len = math.sqrt(dx * dx + dy * dy);
     if (len > .2) {
@@ -761,6 +827,8 @@ class Residents {
           ..tx = _cx(cell) + rng.nextDouble() * 4 - 2
           ..ty = _cy(cell) + rng.nextDouble() * 2 - 1
           ..wait = rng.nextDouble() < .4 ? 4 + rng.nextDouble() * 8 : .3;
+      case Critter.cart:
+        _cart(a);
       case Critter.duck:
         final x = a.cell % w + rng.nextInt(3) - 1;
         final y = a.cell ~/ w + rng.nextInt(3) - 1;

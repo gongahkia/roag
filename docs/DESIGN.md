@@ -181,6 +181,7 @@ Update it as work lands.
 | 17a | Varied buildings: the block's shape picks its walls, windows and doors | **Done** |
 | 17b | Farms and fields grow outward from the town's quiet edge | **Done** |
 | 17c | Corner nooks grow little gardens over the days | **Done** |
+| 17d | Horse carts roll along the land paths | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -1454,3 +1455,20 @@ facing walls make an alley and stay clear).
 - Nooks are laid out before vegetable plots and self-seeded trees.
 
 Checked: a test of the stages and of alleys staying clear.
+
+### 17d · Horse carts
+
+- One cart for every twenty structures, at most three, once the town has 30
+  or more land path cells. A small village has none.
+- A cart (the Urizen horse pulling the works wagon) rolls one path link at
+  a time at 7 px/s, keeps straight on 70% of the time where it can, turns
+  back only at a dead end, and rests 4–12 s after a trip of 6–15 links. It
+  stays on land paths: never over bridges, boardwalks or jetties.
+- The wagon sits behind the horse along the road it is on, sharing one long
+  shadow. Urizen's horse looks left on the sheet, so it is mirrored like
+  the rabbit.
+- Not saved: carts are part of the residents, placed from the seed.
+
+Checked: tests that carts appear only in larger towns, stay on land paths
+over 300 s and travel more than ten cells; a screenshot of a cart in the
+village (horse facing its way, wagon behind).
