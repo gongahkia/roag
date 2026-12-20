@@ -1,7 +1,7 @@
 # ROAG handoff (updated 20 December 2026)
 
 This is the briefing for a Claude Code session that is seeing ROAG for the
-first time. It covers milestones 0–15b. `docs/DESIGN.md` is the source of
+first time. It covers milestones 0–16a. `docs/DESIGN.md` is the source of
 truth for rules and art; this file explains how to work and what comes next.
 
 ## What ROAG is
@@ -158,11 +158,16 @@ systems: no needs, jobs, inventories, money or goals.
   `pages.yml` publishes only when run by hand
   (`gh workflow run pages.yml --ref main`), and only after `game.yml` has
   passed for that commit. Push and deploy only with the owner's go-ahead.
-- **State on 20 December 2026.** Milestones 0–15b are done, plus a
+- **State on 20 December 2026.** Milestones 0–16a are done, plus a
   playtest fix and a performance pass (below). `main` and `origin/main` are
-  at `4aba83e2`, and all 152 tests pass. That commit is deployed via
-  `game.yml` run 50586455579 and `pages.yml` run 50586661392; the live
-  `main.dart.js` contains `roagProfile`.
+  at `927da444` (16a), and all 152 tests pass. That commit is deployed via
+  `game.yml` run 50587891078 and `pages.yml` run 50588095780.
+- **The opening screen** has no Back or Create Town button (the owner's
+  decision: people don't go back to the town they came from). One button in
+  the name field is a die (rolls a random name) while the field is empty and
+  a send arrow once it holds a name; Enter also creates. To reach it from a
+  town, use Menu → New town / recent towns → New town (`?new=1`). Its
+  village picture is drawn from a fresh random seed each visit.
 - **Profiling.** Add `?profile=1` to the URL (dev only; no effect without
   it). Every 10 frames the game writes per-part CPU timings in ms per frame
   to `window.roagProfile` (JSON: update parts, `ground`, `scene`,
@@ -196,7 +201,7 @@ systems: no needs, jobs, inventories, money or goals.
   `District` have no equality to fingerprint). Zoomed-out images cost
   [Unverified] roughly 10–100 MB of GPU memory on a large town.
 
-## Code map (`apps/roag/lib`, about 14,000 lines)
+## Code map (`apps/roag/lib`, about 14,500 lines)
 
 **World and edits**
 
@@ -204,7 +209,7 @@ systems: no needs, jobs, inventories, money or goals.
 |---|---|
 | `rng.dart`, `noise.dart` | Deterministic 32-bit hashing (the same on the VM and the web) and value noise |
 | `terrain.dart`, `terrain_image.dart` | Landscape generation per landscape type, and the ground painted once |
-| `town_name.dart`, `new_town.dart` | Hashing a name to a seed, and the new-town screen |
+| `town_name.dart`, `new_town.dart` | Hashing a name to a seed, and the new-town screen (staggered entrance, `NameButton` die/arrow, random `_Village`) |
 | `town.dart` | The player's edits: storeys per cell and build dates; what is buildable, and stilt lift |
 | `boardwalks.dart` | `waterReach`: still water a boardwalk can reach (14a) |
 | `harbour.dart`, `harbour_art.dart` | Boats (ferry, skiff, sail, island rowboat), leaping fish, ice collars, wet boardwalks, night window reflections |
@@ -250,7 +255,7 @@ systems: no needs, jobs, inventories, money or goals.
 | File | What it holds |
 |---|---|
 | `game.dart` | `RoagGame`: camera, strokes, undo and redo (12d), clock, refresh, render |
-| `main.dart`, `browser.dart`, `controls.dart`, `menu.dart` | Input, URL params, touch and mouse, and the corner menu |
+| `main.dart`, `browser.dart`, `controls.dart`, `menu.dart` | Input, URL params (incl. `?profile=1`), touch and mouse, the corner menu (slides and fades; sections cross-fade), and the fade from naming into the town |
 | `save.dart` | Local-storage saves |
 
 Tests are in `apps/roag/test`, mostly one file per module. The web assets are
@@ -259,8 +264,9 @@ licence included).
 
 ## Next work
 
-Milestones 13 (more musical variety), 14a (building on deep water) and 15
-(water life and weather on water) are finished and deployed, with the
+Milestones 13 (more musical variety), 14a (building on deep water), 15
+(water life and weather on water) and 16a (menu motion, the die/send name
+button, a random opening village) are finished and deployed, with the
 playtest fix and performance pass above. The owner approved 13a and 13b by
 ear and played 15 once (reporting the zoom lag and reflections under
 boardwalks, both addressed); nothing since has been played on real devices.
@@ -285,6 +291,10 @@ boardwalks, both addressed); nothing since has been played on real devices.
   exploration is covered by milestone 10.
 
 **Unverified so far:**
+
+- How 16a's motion feels on screen (the pane was hidden, so only start and
+  end states were seen); every 16a animation is skipped under the system's
+  reduced-motion setting
 
 - Frame rate on low-end devices and on phones
 - Touch on real devices
