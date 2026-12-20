@@ -894,6 +894,7 @@ class RoagGame extends Game {
         clear,
         _scene!.wildLights,
       );
+      _harbour.lanternLights(canvas, view, clock, season.snow);
       canvas.drawPicture(_lights!);
       canvas.restore();
     }

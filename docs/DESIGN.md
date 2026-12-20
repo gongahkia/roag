@@ -194,6 +194,7 @@ Update it as work lands.
 | 21a | Old houses gather moss and taller ivy | **Done** |
 | 21b | Seasonal life: ducklings, dragonflies, skaters | **Done** |
 | 21c | Residents react to the weather | **Done** |
+| 21d | Lantern fishing boats at night | **Done** |
 
 ## Milestone 0 · Setup (done)
 
@@ -1723,3 +1724,13 @@ The game tells the residents how wet it is and how fine the evening is.
 - **Fine evenings** (clear, no rain, fog, snow or cloud): from 0.6 of the
   day, three in ten outings are to a bench, and bedtimes move up to 0.05 of
   a day later.
+
+### 21d · Night fishing
+
+After dark, up to three rowing boats with a lantern on a pole drift in slow
+loops on the water by fishing hamlets (20b's fishers' water). Their
+moorings are open water cells with water all around, one in five picked by
+the seed. The hull is the Urizen rowing boat; the pole, the lantern and its
+light trembling on the water are code-drawn. The light is drawn in the
+night light pass, so it glows rather than being darkened. Boats stay in
+when their lake is frozen; open sea keeps them out in winter.

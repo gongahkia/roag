@@ -45,6 +45,8 @@ class Voyage {
 
 /// Rebuilt on edits. Each vessel gets its own stretch of open water.
 class Harbour {
+  /// where lantern boats fish after dark (21d).
+  late final List<int> nightBoats;
   Harbour(Details details) : terrain = details.town.terrain {
     final town = details.town, t = terrain, w = t.width;
     final open = Uint8List(t.ground.length);
@@ -60,6 +62,22 @@ class Harbour {
         if (g == Ground.deep) sea = true;
       }
     }
+
+    // 21d: a lantern boat or two drift out from each fishing hamlet after
+    // dark, on open water with room around it (not beside the shore).
+    final moorings = <int>[];
+    for (final i in details.fishingWater.toList()..sort()) {
+      if (open[i] == 0 || hash(t.seed, i, 930) % 5 != 0) continue;
+      final x = i % w, y = i ~/ w;
+      var room = true;
+      for (var dy = -1; dy <= 1 && room; dy++) {
+        for (var dx = -1; dx <= 1 && room; dx++) {
+          room = t.inside(x + dx, y + dy) && open[t.index(x + dx, y + dy)] == 1;
+        }
+      }
+      if (room) moorings.add(i);
+    }
+    nightBoats = moorings.take(3).toList();
 
     // open deep water and lakes near the town, where fish leap now and then.
     final close = <int>{};

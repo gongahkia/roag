@@ -146,6 +146,7 @@ extension HarbourArt on Harbour {
   }) {
     final w = terrain.width;
     _leap(canvas, atlas, view, clock, night, snow, fog);
+    _lanternBoats(canvas, atlas, view, clock, night, snow);
     _collars(canvas, view, snow);
     if (night > 0) {
       for (final e in reflections.entries) {
@@ -241,6 +242,89 @@ extension HarbourArt on Harbour {
           paint: wing,
         );
         canvas.restore();
+      }
+    }
+  }
+}
+
+extension on Harbour {
+  // where a lantern boat is: drifting slowly round its mooring.
+  (double, double, bool)? _boat(int i, double clock, double snow) {
+    if (terrain.ground[i] != Ground.deep && snow >= .5) return null; // ice
+    final w = terrain.width, turn = clock * .06 + i;
+    return (
+      (i % w * 12.0 + 6 + 7 * cos(turn)).roundToDouble(),
+      (i ~/ w * 12.0 + 6 + 3 * sin(turn)).roundToDouble(),
+      cos(turn) < 0,
+    );
+  }
+
+  // after dark a rowing boat with a lantern on a pole drifts on its water
+  // (21d). Frozen lakes keep them in. The light itself is in lanternLights.
+  void _lanternBoats(
+    Canvas canvas,
+    SpriteAtlas atlas,
+    Rect view,
+    double clock,
+    double night,
+    double snow,
+  ) {
+    final a = ((night - .3) / .3).clamp(0.0, 1.0);
+    if (a <= 0) return;
+    for (final i in nightBoats) {
+      final at = _boat(i, clock, snow);
+      if (at == null) continue;
+      final (x, y, back) = at;
+      if (!view.inflate(20).contains(Offset(x, y))) continue;
+      canvas.save();
+      canvas.translate(x, y + (.6 * sin(clock * 1.7 + i)).roundToDouble());
+      if (back) canvas.scale(-1, 1);
+      _hull(canvas, atlas, Boat.row);
+      canvas.restore();
+      final lx = x + (back ? 4 : -4), ly = y - 9;
+      _pixel(canvas, lx, ly + 2, 1, 4, Color.fromRGBO(70, 40, 28, a));
+    }
+  }
+}
+
+extension LanternLights on Harbour {
+  /// the boat lanterns and their light on the water, for the additive night
+  /// pass, so they glow instead of being darkened.
+  void lanternLights(Canvas canvas, Rect view, double clock, double snow) {
+    for (final i in nightBoats) {
+      final at = _boat(i, clock, snow);
+      if (at == null) continue;
+      final (x, y, back) = at;
+      if (!view.inflate(20).contains(Offset(x, y))) continue;
+      final lx = x + (back ? 4 : -4), ly = y - 9;
+      _pixel(
+        canvas,
+        lx - 3,
+        ly - 3,
+        7,
+        7,
+        const Color.fromRGBO(255, 170, 70, .16),
+      );
+      _pixel(
+        canvas,
+        lx - 1,
+        ly - 1,
+        3,
+        3,
+        const Color.fromRGBO(255, 190, 100, .45),
+      );
+      _pixel(canvas, lx, ly, 1, 2, const Color.fromRGBO(255, 240, 180, 1));
+      // broken by the ripples, under the boat.
+      for (var j = 0; j < 4; j++) {
+        final wobble = sin(clock * 2.4 + j * 1.9 + i);
+        _pixel(
+          canvas,
+          x - 1 - (3 - j) / 2 + wobble,
+          y + 4 + j * 2,
+          (4 - j).toDouble() + 1,
+          1,
+          Color.fromRGBO(255, 190, 100, .5 - j * .1),
+        );
       }
     }
   }
