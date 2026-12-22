@@ -352,7 +352,8 @@ boardwalks, both addressed); nothing since has been played on real devices.
 - **First, for a fresh session on a new machine:** read this file and
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
   repo root (expect 185 passing).
-- **Ask the owner what to do next.** Nothing further is planned. Offer to
+- **Milestone 23 is under way** (DESIGN.md §23): get the owner's look at each
+  layer before starting the next. Offer to
   confirm the performance pass on their phone first (the owner approved the
   feel of milestone 22 on 22 December 2026, and it is deployed). Offer a
   playtest pass first, then follow their direction, discussing any new
