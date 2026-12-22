@@ -160,8 +160,8 @@ systems: no needs, jobs, inventories, money or goals.
   passed for that commit. Push and deploy only with the owner's go-ahead.
 - **State at the end of 20 December 2026.** Milestones 0–19d, 16b, 20a–c
   and 21a–e are done and pushed to `origin/main`; all 175 tests passed at
-  21e (`8ab269e1`). On 22 December 2026 the owner had 20, 21 and
-  20d deployed: **the live site is `0e9f2c5b`**. Deploy only when the owner asks (`game.yml` must pass, then run `pages.yml`).
+  21e (`8ab269e1`). On 22 December 2026 the owner had 20, 21,
+  20d and then 22 deployed: **the live site is `b264ae0e`**. Deploy only when the owner asks (`game.yml` must pass, then run `pages.yml`).
   The owner confirmed Space + drag panning works.
 - **20d (a gentler first minute) is on `main`**, approved by the owner on
   22 December 2026 and deployed the same day. Ambience fades in over 10 s on every
@@ -340,7 +340,7 @@ boardwalks, both addressed); nothing since has been played on real devices.
   repo root (expect 181 passing on `main`).
 - **Ask the owner what to do next.** Nothing further is planned. Offer to
   confirm the performance pass on their phone first (the owner approved the
-  feel of milestone 22 on 22 December 2026; it is not deployed). Offer a
+  feel of milestone 22 on 22 December 2026, and it is deployed). Offer a
   playtest pass first, then follow their direction, discussing any new
   milestone before building it. Don't propose guides or discovery features.
 - **Choices made without an owner recommendation** (any can be revisited):
