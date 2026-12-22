@@ -161,11 +161,10 @@ systems: no needs, jobs, inventories, money or goals.
 - **State at the end of 20 December 2026.** Milestones 0–19d, 16b, 20a–c
   and 21a–e are done and pushed to `origin/main`; all 175 tests passed at
   21e (`8ab269e1`). On 22 December 2026 the owner had 20, 21,
-  20d and then 22 deployed: **the live site is `0cec9381`** (22, plus
+  20d and then 22 deployed: **the live site is `0892fbf5`** (22, plus
   Undo and Redo kept clear of Menu on phones, plus early downloads in
-  `web/index.html`). Safari can't decode Ogg Vorbis, so the live site has no
-  recorded sounds on iPhones. The fix is on `fix/safari-sound`, not deployed:
-  Safari loads the `.m4a` copies, and any new clip needs both files
+  `web/index.html`, plus recorded sounds in Safari). Safari can't decode Ogg
+  Vorbis, so it loads the `.m4a` copies, and any new clip needs both files
   (`CREDITS.txt` says how to make them). Controls, menu and layout were
   checked in the iPhone Simulator; nobody has heard the sound on a real
   iPhone. After a Flutter
