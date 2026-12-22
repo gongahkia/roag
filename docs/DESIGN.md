@@ -197,7 +197,7 @@ Update it as work lands.
 | 21c | Residents react to the weather | **Done** |
 | 21d | Lantern fishing boats at night | **Done** |
 | 21e | Lanes form more slowly and grass over when unused | **Done** |
-| 22 | Building stays smooth in large towns | Built, waiting for the owner to try it |
+| 22 | Building stays smooth in large towns | **Done** (owner approved the feel) |
 
 ## Milestone 0 · Setup (done)
 
