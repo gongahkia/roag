@@ -163,7 +163,12 @@ systems: no needs, jobs, inventories, money or goals.
   21e (`8ab269e1`). On 22 December 2026 the owner had 20, 21,
   20d and then 22 deployed: **the live site is `0cec9381`** (22, plus
   Undo and Redo kept clear of Menu on phones, plus early downloads in
-  `web/index.html`; iPhone Safari is still unchecked). After a Flutter
+  `web/index.html`). Safari can't decode Ogg Vorbis, so the live site has no
+  recorded sounds on iPhones. The fix is on `fix/safari-sound`, not deployed:
+  Safari loads the `.m4a` copies, and any new clip needs both files
+  (`CREDITS.txt` says how to make them). Controls, menu and layout were
+  checked in the iPhone Simulator; nobody has heard the sound on a real
+  iPhone. After a Flutter
   upgrade, check that the engine choice in `index.html` still matches
   `flutter_bootstrap.js`, or first visits download the engine twice. Deploy only when the owner asks (`game.yml` must pass, then run `pages.yml`).
   The owner confirmed Space + drag panning works.
@@ -390,7 +395,8 @@ boardwalks, both addressed); nothing since has been played on real devices.
 
 - Frame rate on low-end devices and on phones
 - Touch on real devices
-- Safari's Ogg decoding
+- How the sound comes across on a real iPhone. In the simulator, a drag as
+  the very first touch stayed silent and sound began on the next touch
 - Whether the buzz the owner heard in the audio is fully gone (7c)
 - How 12c's dancing, anvil sparks, bunting and fires look in motion
 - Frame rate with a full celebration (16 guests) on a large town

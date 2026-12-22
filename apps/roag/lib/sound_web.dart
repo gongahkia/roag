@@ -14,6 +14,8 @@ const _clips = [
   'build', 'remove', 'path', // effects
 ];
 const _loops = {'birds', 'night', 'rain', 'wind', 'river'};
+// Safari, and every browser on an iPhone, can't decode Ogg Vorbis.
+final _format = web.window.navigator.vendor.startsWith('Apple') ? 'm4a' : 'ogg';
 
 class _Loop {
   _Loop(this.gain);
@@ -61,7 +63,8 @@ class _WebSound implements Sound {
   void start() {
     prepare();
     final ctx = _ctx!;
-    if (ctx.state == 'suspended') ctx.resume();
+    // an iPhone also reports 'interrupted', after a call or before a tap.
+    if (ctx.state != 'running') ctx.resume();
   }
 
   @override
@@ -84,7 +87,9 @@ class _WebSound implements Sound {
 
   Future<void> _load(web.AudioContext ctx, String name) async {
     try {
-      final response = await web.window.fetch('audio/$name.ogg'.toJS).toDart;
+      final response = await web.window
+          .fetch('audio/$name.$_format'.toJS)
+          .toDart;
       if (!response.ok) return;
       final bytes = await response.arrayBuffer().toDart;
       final buffer = await ctx.decodeAudioData(bytes).toDart;

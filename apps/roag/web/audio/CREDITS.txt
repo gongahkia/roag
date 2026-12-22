@@ -1,6 +1,8 @@
 ROAG audio
 The following OpenGameArt sources are offered under CC0 1.0.
 Samples were trimmed where needed and converted to mono Ogg Vorbis.
+The .m4a files are AAC copies of the .ogg files for Safari (made with
+ffmpeg to WAV, then afconvert -f m4af -d aac -b 64000).
 
 build — rubberduck, 100 CC0 metal and wood SFX
 https://opengameart.org/content/100-cc0-metal-and-wood-sfx

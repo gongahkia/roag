@@ -479,7 +479,8 @@ and day (5b).
 - **Engine** (`lib/sound.dart`). Web Audio through the official `web` package,
   behind a conditional import, so tests on the VM get a silent stub. It starts
   on the first click or key press, because browsers block audio before that.
-  The clips in `web/audio/` (CC0, Ogg; see `CREDITS.txt`) are fetched and
+  The clips in `web/audio/` (CC0, Ogg, with AAC copies
+  for Safari; see `CREDITS.txt`) are fetched and
   decoded then. Very first clicks can be silent while the clips load.
 - **Ambience** (`lib/ambience.dart`, pure and tested). About 400 cells in view
   are sampled four times a second, and each loop eases to its new level
@@ -497,7 +498,7 @@ and day (5b).
   every 1.5 s). At most two effects per quarter second during strokes.
 - **Controls.** M mutes and unmutes everything (with a toast). Dev aid:
   `?audio=ambient|music|off` (`off` starts muted).
-- [Unverified] Safari decoding Ogg; how the mix sounds (not heard by the
+- [Unverified] How the mix sounds (not heard by the
   builder of this step).
 
 ## Milestone 6b · Generated lo-fi music (done)
