@@ -161,7 +161,9 @@ systems: no needs, jobs, inventories, money or goals.
 - **State at the end of 20 December 2026.** Milestones 0–19d, 16b, 20a–c
   and 21a–e are done and pushed to `origin/main`; all 175 tests passed at
   21e (`8ab269e1`). On 22 December 2026 the owner had 20, 21,
-  20d and then 22 deployed: **the live site is `b264ae0e`**. Deploy only when the owner asks (`game.yml` must pass, then run `pages.yml`).
+  20d and then 22 deployed: **the live site is `e6830005`** (22 plus a
+  fix that keeps Undo and Redo clear of Menu on phones; iPhone Safari is
+  still unchecked). Deploy only when the owner asks (`game.yml` must pass, then run `pages.yml`).
   The owner confirmed Space + drag panning works.
 - **20d (a gentler first minute) is on `main`**, approved by the owner on
   22 December 2026 and deployed the same day. Ambience fades in over 10 s on every
