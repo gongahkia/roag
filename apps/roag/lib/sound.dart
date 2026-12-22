@@ -6,6 +6,10 @@ import 'sound_stub.dart' if (dart.library.js_interop) 'sound_web.dart' as impl;
 abstract class Sound {
   factory Sound() => impl.create();
 
+  /// builds everything ahead of the first gesture, silent and suspended:
+  /// opening the audio device takes long enough to stall a first click.
+  void prepare();
+
   /// call from a user gesture: browsers only allow audio to start then.
   void start();
   double get musicVolume;

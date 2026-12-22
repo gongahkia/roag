@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'terrain.dart';
 import 'terrain_image.dart' show cellPixels;
 
@@ -9,6 +11,8 @@ class Town {
   static const maxStoreys = 8;
   static const stiltLift = 5.0; // buildings in shallows stand on posts
   final storeys = <int, int>{}; // cell index -> 1..maxStoreys, insertion order
+  // the same storeys as a grid: layouts read heights many thousand times.
+  late final _heights = Uint8List(terrain.ground.length);
   final builtAt = <int, double>{}; // cell index -> game day it was first built
   double now = 0; // current game day, set by the game each frame
   int revision = 0;
@@ -37,7 +41,7 @@ class Town {
   double age(int i) => builtAt.containsKey(i) ? now - builtAt[i]! : 0;
 
   int heightAt(int x, int y) =>
-      terrain.inside(x, y) ? storeys[terrain.index(x, y)] ?? 0 : 0;
+      terrain.inside(x, y) ? _heights[terrain.index(x, y)] : 0;
 
   /// building is allowed on dry land and in still water: on stilts in the
   /// shallows, on stone in deep sea and lakes. Rivers and rock stay clear.
@@ -62,7 +66,7 @@ class Town {
     if (!buildable(x, y)) return false;
     final i = terrain.index(x, y), h = storeys[i] ?? 0;
     if (h >= maxStoreys) return false;
-    storeys[i] = h + 1;
+    storeys[i] = _heights[i] = h + 1;
     if (h == 0) builtAt[i] = now;
     revision++;
     return true;
@@ -70,6 +74,7 @@ class Town {
 
   /// puts a cell back as it was: [h] storeys, first built on [built].
   void restore(int i, int h, double? built) {
+    _heights[i] = h;
     if (h == 0) {
       storeys.remove(i);
       builtAt.remove(i);
@@ -85,6 +90,7 @@ class Town {
     if (!terrain.inside(x, y)) return false;
     final i = terrain.index(x, y), h = storeys[i] ?? 0;
     if (h == 0) return false;
+    _heights[i] = h - 1;
     if (h == 1) {
       storeys.remove(i);
       builtAt.remove(i);

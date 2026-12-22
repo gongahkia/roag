@@ -1,6 +1,11 @@
+import 'dart:math';
+import 'dart:ui';
+
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roag/details.dart';
 import 'package:roag/scene.dart';
+import 'package:roag/seasons.dart';
 import 'package:roag/sprites.dart';
 import 'package:roag/terrain.dart';
 import 'package:roag/town.dart';
@@ -76,4 +81,81 @@ void main() {
     expect(cache.groundImage(t.width * 12, t.height * 12), isNotNull);
     grown.dispose();
   });
+
+  // the cache keeps a row unless something its drawing reads has changed. If
+  // the drawing ever reads something new, this finds the stale row.
+  test(
+    'after any edit, the cached town looks the same as a fresh one',
+    () async {
+      final atlas = await SpriteAtlas.load();
+      addTearDown(atlas.image.dispose);
+      for (final land in Landscape.values) {
+        final rnd = Random(land.index);
+        final t = Terrain(1, width: 40, height: 30, landscape: land);
+        // half land, half lake and sea, so docks and reflections change too.
+        for (var i = 0; i < t.ground.length; i++) {
+          final x = i % t.width;
+          t.ground[i] = x < 22
+              ? Ground.meadow
+              : x < 25
+              ? Ground.river
+              : x < 32
+              ? Ground.meadow
+              : x < 34
+              ? Ground.shallows
+              : Ground.deep;
+        }
+        final town = Town(t)..now = 2.3;
+        final cache = SceneCache();
+        addTearDown(cache.dispose);
+        final snow = land.index.isEven ? 0.0 : .6;
+        final look = PlantLook(
+          Seasons(land.index.isEven ? 2.3 : 17.3, land),
+          1,
+        );
+        Future<List<int>> draw(Details d, SceneCache? cache) async {
+          final scene = recordScene(
+            town,
+            atlas,
+            d,
+            cache: cache,
+            look: look,
+            snow: snow,
+          );
+          final recorder = PictureRecorder(), canvas = Canvas(recorder);
+          final mirror = scene.mirror;
+          if (mirror != null) canvas.drawImage(mirror, scene.mirrorAt, Paint());
+          canvas.drawPicture(scene.base);
+          // each row in a band of its own, so none can hide a stale one behind.
+          for (var y = 0; y < t.height; y++) {
+            final row = scene.rows[y];
+            if (row == null) continue;
+            canvas
+              ..save()
+              ..translate(0, (t.height + y * 10 + 10 - y) * 12)
+              ..drawPicture(row)
+              ..restore();
+          }
+          final picture = recorder.endRecording();
+          final image = await picture.toImage(t.width * 12, t.height * 11 * 12);
+          final bytes = await image.toByteData();
+          image.dispose();
+          picture.dispose();
+          scene.dispose();
+          return bytes!.buffer.asUint8List();
+        }
+
+        for (var step = 0; step < 30; step++) {
+          // edits crowd together, so houses join, split and become landmarks.
+          for (var k = 0; k < (step < 10 ? 12 : 2); k++) {
+            final x = 4 + rnd.nextInt(34), y = 4 + rnd.nextInt(18);
+            rnd.nextInt(4) == 0 ? town.lower(x, y) : town.raise(x, y);
+          }
+          final d = Details(town);
+          final same = listEquals(await draw(d, cache), await draw(d, null));
+          expect(same, isTrue, reason: '${land.name}, step $step');
+        }
+      }
+    },
+  );
 }

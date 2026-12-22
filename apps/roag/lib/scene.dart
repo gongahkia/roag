@@ -192,6 +192,34 @@ class TownLayout {
   /// still water a boardwalk can reach (see [waterReach]).
   late final Uint8List reach;
 
+  /// reshapes the houses around an edited cell straight away, so a new block
+  /// joins its neighbours before the whole layout is worked out again. Wings,
+  /// landmarks and most doors wait for that.
+  void touch(int x, int y) {
+    final t = town.terrain;
+    for (var v = y - 3; v <= y + 3; v++) {
+      for (var u = x - 3; u <= x + 3; u++) {
+        if (!t.inside(u, v)) continue;
+        final i = t.index(u, v), h = town.heightAt(u, v);
+        if (h == 0) {
+          houses.remove(i);
+        } else if (!complexes.containsKey(i)) {
+          houses[i] = House.at(town, u, v, h);
+        }
+      }
+    }
+    // a house on its own always has its door to the south.
+    if (town.heightAt(x, y) == 1 &&
+        town.heightAt(x - 1, y) == 0 &&
+        town.heightAt(x + 1, y) == 0 &&
+        town.heightAt(x, y - 1) == 0 &&
+        town.heightAt(x, y + 1) == 0 &&
+        town.buildable(x, y + 1) &&
+        !t.at(x, y + 1).afloat) {
+      doors.add(t.index(x, y));
+    }
+  }
+
   // keep one roof treatment across a group, even if only one cell has fittings.
   bool houseRoof(House house) {
     if (complexes.containsKey(house.origin)) return true;
@@ -305,6 +333,52 @@ class Window {
   final int row, key;
 }
 
+// a fingerprint of the buildings in each row: everything [_drawBuilding] reads
+// about a cell from the town and its layout, including what it asks of the
+// rows beside it. 0 for a row without any. Keep the two in step.
+Uint32List _rowLooks(Town town, TownLayout layout) {
+  final w = town.terrain.width, out = Uint32List(town.terrain.height);
+  for (final MapEntry(key: i, value: h) in town.storeys.entries) {
+    final y = i ~/ w;
+    // blocks added since the layout was made: drawn as they stand.
+    final a = layout.houses[i] ?? House.at(town, i % w, y, h);
+    final plan = layout.complexes[i];
+    final look = Object.hash(
+      i,
+      h,
+      a.origin,
+      a.column * 2 + a.row,
+      a.span,
+      a.colour,
+      a.roof,
+      a.area,
+      a.deep,
+      a.terraced,
+      layout.landmarks[i],
+      layout.landmarks[i - 1], // may be open water under an aqueduct
+      layout.wheelSide[i],
+      layout.districts[i],
+      layout.doors.contains(i),
+      layout.houseRoof(a),
+      plan == null
+          ? null
+          : Object.hash(
+              plan.form,
+              plan.left,
+              plan.top,
+              plan.width,
+              plan.depth,
+              // a wing carries on behind this cell's roof.
+              layout.complexes.containsKey(i - w) &&
+                  town.heightAt(i % w, y - 1) == h,
+            ),
+    );
+    // summed, so the order blocks were placed in does not matter.
+    out[y] = (out[y] + look) & 0x3fffffff | 0x40000000;
+  }
+  return out;
+}
+
 /// [items] defaults to the layout's details; [alpha] fades some paths.
 SceneLayers recordScene(
   Town town,
@@ -334,31 +408,10 @@ SceneLayers recordScene(
   final shown = (items ?? details.items).where((d) => !hidden.contains(d.key));
   final detailLook = look ?? PlantLook(Seasons(town.now, t.landscape), t.seed);
   final groundItems = shown.where((d) => groundLayer(d.kind)).toList();
-  final groundSig = Object.hash(
-    identityHashCode(atlas),
-    detailLook.season.lookKey,
-    Object.hashAll([
-      for (final d in groundItems)
-        Object.hash(d.key, d.sprite, d.mask, d.dx, d.dy, alpha[d.key]),
-    ]),
-  );
-  if (cache != null && cache._groundSig == groundSig) {
-    canvas.drawPicture(cache._ground!);
+  if (cache == null) {
+    drawGround(canvas, atlas, groundItems, alpha, detailLook);
   } else {
-    final paths = PictureRecorder();
-    drawGround(Canvas(paths), atlas, groundItems, alpha, detailLook);
-    final ground = paths.endRecording();
-    canvas.drawPicture(ground);
-    if (cache == null) {
-      ground.dispose();
-    } else {
-      cache._ground?.dispose();
-      cache._groundImage?.dispose();
-      cache
-        .._ground = ground
-        .._groundImage = null
-        .._groundSig = groundSig;
-    }
+    canvas.drawPicture(cache._groundOf(atlas, groundItems, alpha, detailLook));
   }
   lap('ground');
   final rowItems = List.generate(t.height, (_) => <Detail>[]);
@@ -416,10 +469,11 @@ SceneLayers recordScene(
   final windows = <Window>[], lamps = <(Offset, int)>[];
   final occluders = List.generate(t.height, (_) => <Rect>[]);
   final scene = SceneLayers(base, pictures, windows, lamps, occluders);
-  // rows only change with the town, the snow, the season's look and their
-  // own details; a growth tick re-records just the rows it touched.
+  // rows only change with the buildings in them, the snow, the season's look and their own props and details; an edit or a growth tick
+  // re-records just the rows it touched.
+  final looks = _rowLooks(town, layout);
   final context = Object.hash(
-    identityHashCode(details),
+    identityHashCode(town),
     identityHashCode(atlas),
     snow,
     detailLook.season.lookKey,
@@ -431,15 +485,17 @@ SceneLayers recordScene(
   }
   for (var y = 0; y < t.height; y++) {
     final row = rows[y]..sort((a, b) => a.dy.compareTo(b.dy));
-    var built = false;
-    for (var x = 0; x < t.width && !built; x++) {
-      built = town.heightAt(x, y) > 0;
-    }
+    final built = looks[y] != 0;
     if (row.isEmpty && !built && rowItems[y].isEmpty) {
       cache?._drop(y);
       continue;
     }
     final sig = Object.hash(
+      looks[y],
+      Object.hashAll([
+        // a cell's props differ only in being there and in stepping aside.
+        for (final p in row) Object.hash(p.x, p.dx, p.dy, p.scale),
+      ]),
       Object.hashAll([
         for (final d in rowItems[y])
           Object.hash(d.key, d.sprite, d.mask, d.dx, d.dy),
@@ -579,22 +635,24 @@ SceneLayers recordScene(
     }
   }
   lap('rows');
+  final reflected = _reflections(scene, town, details, moving, snow);
   final mirrorKey = Object.hash(
     context,
-    Object.hashAll(moving.keys.toList()..sort()),
+    Object.hashAll([
+      for (final (x, y, h, depth) in reflected)
+        Object.hash(x, h, depth, looks[y]),
+    ]),
   );
   if (cache != null && cache._mirrorKey == mirrorKey) {
     scene.mirror = cache._mirror;
     scene.mirrorAt = cache._mirrorAt;
-    scene.mirrored.addAll(cache._mirrored);
   } else {
-    _recordMirror(scene, town, atlas, details, moving, snow);
+    _recordMirror(scene, town, atlas, details, reflected, snow);
     if (cache != null) {
       cache._mirror?.dispose();
       cache
         .._mirror = scene.mirror
         .._mirrorAt = scene.mirrorAt
-        .._mirrored = [...scene.mirrored]
         .._mirrorKey = mirrorKey;
     }
   }
@@ -611,12 +669,12 @@ void _recordMirror(
   Town town,
   SpriteAtlas atlas,
   Details details,
-  Map<int, BlockMotion> moving,
+  List<(int, int, int, int)> reflected,
   double snow,
 ) {
   mirrorWatch.start();
   try {
-    _bakeMirror(scene, town, atlas, details, moving, snow);
+    _bakeMirror(scene, town, atlas, details, reflected, snow);
   } finally {
     mirrorWatch.stop();
   }
@@ -627,13 +685,49 @@ void _recordMirror(
 class SceneCache {
   int? _context, _mirrorKey, _groundSig;
   Picture? _ground; // paths, yards and squares
+  // the ground in the order it is laid: road edges, then surfaces, by row,
+  // then everything else. Only the parts that changed are drawn again.
+  final _groundParts = <int, (int, Picture)>{};
   Image? _groundImage;
   final _rows = <int, _Row>{};
   Image? _mirror;
   Offset _mirrorAt = Offset.zero;
-  var _mirrored = <Rect>[];
 
   void _drop(int y) => _rows.remove(y)?.dispose();
+
+  Picture _groundOf(
+    SpriteAtlas atlas,
+    List<Detail> items,
+    Map<int, double> alpha,
+    PlantLook look,
+  ) {
+    final parts = groundParts(atlas, items, alpha, look);
+    final sig = Object.hashAll([
+      for (final MapEntry(:key, :value) in parts.entries) ...[key, value.sig],
+    ]);
+    if (_ground != null && _groundSig == sig) return _ground!;
+    _groundParts.removeWhere((k, old) {
+      if (parts.containsKey(k)) return false;
+      old.$2.dispose();
+      return true;
+    });
+    final recorder = PictureRecorder(), canvas = Canvas(recorder);
+    for (final MapEntry(:key, :value) in parts.entries) {
+      var kept = _groundParts[key];
+      if (kept == null || kept.$1 != value.sig) {
+        kept?.$2.dispose();
+        final part = PictureRecorder();
+        value.draw(Canvas(part));
+        kept = _groundParts[key] = (value.sig, part.endRecording());
+      }
+      canvas.drawPicture(kept.$2);
+    }
+    _ground?.dispose();
+    _groundImage?.dispose();
+    _groundImage = null;
+    _groundSig = sig;
+    return _ground = recorder.endRecording();
+  }
 
   /// row [y] baked into an image and where to draw it, for drawing a
   /// zoomed-out view cheaply: one textured quad instead of every sprite.
@@ -663,7 +757,6 @@ class SceneCache {
     _mirror?.dispose();
     _mirror = null;
     _mirrorKey = null;
-    _mirrored = [];
   }
 
   /// the ground layer baked into one image, for zoomed-out views.
@@ -677,6 +770,10 @@ class SceneCache {
     _context = null;
     _ground?.dispose();
     _groundImage?.dispose();
+    for (final (_, p) in _groundParts.values) {
+      p.dispose();
+    }
+    _groundParts.clear();
     _ground = _groundImage = null;
     _groundSig = null;
   }
@@ -734,15 +831,16 @@ final mirrorWatch = Stopwatch();
 /// dev only: microseconds spent in each stage of [recordScene].
 final sceneLaps = <String, int>{};
 
-void _bakeMirror(
+// which settled buildings stand over open water: (x, y, storeys, how many
+// cells of water below show the reflection). Notes the cells on the scene.
+List<(int, int, int, int)> _reflections(
   SceneLayers scene,
   Town town,
-  SpriteAtlas atlas,
   Details details,
   Map<int, BlockMotion> moving,
   double snow,
 ) {
-  final t = town.terrain, layout = details.layout;
+  final t = town.terrain;
   bool open(int x, int y) {
     if (!t.inside(x, y) || town.heightAt(x, y) > 0) return false;
     final i = t.index(x, y), g = t.ground[i];
@@ -752,30 +850,37 @@ void _bakeMirror(
     return g == Ground.deep || g == Ground.river || snow < .5;
   }
 
-  final shown = <(int, int, int, Path)>[];
-  Rect? bounds;
-  for (final e
-      in (town.storeys.entries.toList()
-        ..sort((a, b) => a.key.compareTo(b.key)))) {
-    final i = e.key, x = i % t.width, y = i ~/ t.width;
+  final shown = <(int, int, int, int)>[];
+  for (final i in town.storeys.keys.toList()..sort()) {
+    final x = i % t.width, y = i ~/ t.width;
     if (moving.containsKey(i) || !open(x, y + 1)) continue;
-    final clip = Path();
-    for (var k = 1; k <= 2 && open(x, y + k); k++) {
-      final cell = Rect.fromLTWH(x * _c, (y + k) * _c, _c, _c);
-      clip.addRect(cell);
-      scene.mirrored.add(cell);
-      bounds = bounds == null ? cell : bounds.expandToInclude(cell);
+    final depth = open(x, y + 2) ? 2 : 1;
+    for (var k = 1; k <= depth; k++) {
+      scene.mirrored.add(Rect.fromLTWH(x * _c, (y + k) * _c, _c, _c));
     }
-    shown.add((x, y, e.value, clip));
+    shown.add((x, y, town.storeys[i]!, depth));
   }
-  if (bounds == null) return;
+  return shown;
+}
+
+void _bakeMirror(
+  SceneLayers scene,
+  Town town,
+  SpriteAtlas atlas,
+  Details details,
+  List<(int, int, int, int)> reflected,
+  double snow,
+) {
+  if (reflected.isEmpty) return;
+  final layout = details.layout;
+  final bounds = scene.mirrored.reduce((a, b) => a.expandToInclude(b));
   final recorder = PictureRecorder();
   final canvas = Canvas(recorder)..translate(-bounds.left, -bounds.top);
   final fill = Paint();
-  for (final (x, y, h, clip) in shown) {
+  for (final (x, y, h, depth) in reflected) {
     final water = (y + 1) * _c;
     canvas.save();
-    canvas.clipPath(clip);
+    canvas.clipRect(Rect.fromLTWH(x * _c, water, _c, depth * _c));
     canvas.translate(0, 2 * water);
     canvas.scale(1, -1);
     _drawBuilding(canvas, atlas, town, layout, x, y, h, fill, [], snow);
@@ -789,7 +894,13 @@ void _bakeMirror(
 
 /// building shadows for the sun's direction, length and strength (see
 /// [Daylight.sun]), plus a contact shadow below each front wall.
-Picture recordShadows(Town town, (double, double, double) sun) {
+///
+/// [cache] keeps a picture per row, so an edit redraws one row's shadows.
+Picture recordShadows(
+  Town town,
+  (double, double, double) sun, [
+  Map<int, (int, Picture)>? cache,
+]) {
   final t = town.terrain;
   final (dir, length, strength) = sun;
   final recorder = PictureRecorder();
@@ -800,17 +911,51 @@ Picture recordShadows(Town town, (double, double, double) sun) {
     null,
     Paint()..color = Color.fromRGBO(0, 0, 0, .28 * strength),
   );
-  for (final e in town.storeys.entries) {
-    final x = e.key % t.width, y = e.key ~/ t.width, h = e.value;
-    final reach = ((2 + h * 3.0) * length * dir.abs()).clamp(0, 26).toDouble();
-    final top = y * _c + 3 - town.lift(x, y);
-    canvas.drawRect(
-      dir >= 0
-          ? Rect.fromLTWH((x + 1) * _c, top, reach, _c - 3)
-          : Rect.fromLTWH(x * _c - reach, top, reach, _c - 3),
-      fill,
+  final rows = <int, List<int>>{}; // row -> cells
+  for (final i in town.storeys.keys) {
+    (rows[i ~/ t.width] ??= []).add(i);
+  }
+  void row(Canvas canvas, List<int> cells) {
+    for (final i in cells) {
+      final x = i % t.width, y = i ~/ t.width, h = town.storeys[i]!;
+      final reach = ((2 + h * 3.0) * length * dir.abs())
+          .clamp(0, 26)
+          .toDouble();
+      final top = y * _c + 3 - town.lift(x, y);
+      canvas.drawRect(
+        dir >= 0
+            ? Rect.fromLTWH((x + 1) * _c, top, reach, _c - 3)
+            : Rect.fromLTWH(x * _c - reach, top, reach, _c - 3),
+        fill,
+      );
+      canvas.drawRect(Rect.fromLTWH(x * _c, (y + 1) * _c, _c, 2), fill);
+    }
+  }
+
+  cache?.removeWhere((y, old) {
+    if (rows.containsKey(y)) return false;
+    old.$2.dispose();
+    return true;
+  });
+  for (final MapEntry(key: y, value: cells) in rows.entries) {
+    if (cache == null) {
+      row(canvas, cells);
+      continue;
+    }
+    cells.sort();
+    final sig = Object.hash(
+      dir,
+      length,
+      Object.hashAll([for (final i in cells) i * 16 + town.storeys[i]!]),
     );
-    canvas.drawRect(Rect.fromLTWH(x * _c, (y + 1) * _c, _c, 2), fill);
+    var kept = cache[y];
+    if (kept == null || kept.$1 != sig) {
+      kept?.$2.dispose();
+      final part = PictureRecorder();
+      row(Canvas(part), cells);
+      kept = cache[y] = (sig, part.endRecording());
+    }
+    canvas.drawPicture(kept.$2);
   }
   canvas.restore();
   return recorder.endRecording();

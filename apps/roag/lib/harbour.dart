@@ -80,16 +80,17 @@ class Harbour {
     nightBoats = moorings.take(3).toList();
 
     // open deep water and lakes near the town, where fish leap now and then.
-    final close = <int>{};
+    final close = Uint8List(open.length);
     for (final b in town.storeys.keys) {
       final bx = b % w, by = b ~/ w;
       for (var dy = -5; dy <= 5; dy++) {
         for (var dx = -5; dx <= 5; dx++) {
-          if (t.inside(bx + dx, by + dy)) close.add(t.index(bx + dx, by + dy));
+          if (t.inside(bx + dx, by + dy)) close[t.index(bx + dx, by + dy)] = 1;
         }
       }
     }
-    for (final i in close.toList()..sort()) {
+    for (var i = 0; i < close.length; i++) {
+      if (close[i] == 0) continue;
       final g = t.ground[i];
       if (open[i] != 0 && (g == Ground.deep || g == Ground.lake)) leaps.add(i);
     }

@@ -136,8 +136,7 @@ class WorldSave {
   void restore(Town town) {
     town.now = day;
     for (final e in blocks.entries) {
-      town.storeys[e.key] = e.value.$1;
-      town.builtAt[e.key] = e.value.$2;
+      town.restore(e.key, e.value.$1, e.value.$2);
     }
     town.lanes
       ..clear()

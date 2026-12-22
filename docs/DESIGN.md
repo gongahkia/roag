@@ -197,6 +197,7 @@ Update it as work lands.
 | 21c | Residents react to the weather | **Done** |
 | 21d | Lantern fishing boats at night | **Done** |
 | 21e | Lanes form more slowly and grass over when unused | **Done** |
+| 22 | Building stays smooth in large towns | Built, waiting for the owner to try it |
 
 ## Milestone 0 · Setup (done)
 
@@ -1782,3 +1783,41 @@ town and the 120-home village:
 Nothing got slower; the differences are within run-to-run noise. The
 largest remaining cost is still rebuilding the scene rows after an edit
 in a very large town.
+
+## 22 · Smooth building in large towns
+
+In a large town every placed block used to stop the game for about 300 ms,
+and again when its bounce ended, because the whole town was worked out and
+drawn again. Now:
+
+- **The block comes first.** It shows, bounces and joins its neighbours in
+  the next frame. Paths, lamps, gardens, shopfronts and residents follow once
+  the hand has rested for 0.16 s, one part a frame. During a long stroke they
+  catch up about every 0.6 s, so a road trails a drag by a few houses. Saves,
+  screenshots, undo and redo always catch up first.
+- **Only what changed is drawn again.** Each row of buildings, shadows and
+  roads keeps its picture with a fingerprint of everything its drawing reads.
+  `_rowLooks` in `scene.dart` must list anything new `_drawBuilding` starts to
+  read; `scene_cache_test.dart` compares cached and fresh rows after random
+  edits to catch most omissions.
+- **Working the town out is cheaper**: flat grids replace maps for heights,
+  neighbourhood themes, the distance to homes and fishing water.
+- **The first click no longer stalls.** The audio device is opened, silent,
+  behind the loading screen; sound still starts with the first click.
+
+The settled town looks the same as before.
+
+Measured on a 1,070-block town, headless Chrome with the M3's GPU, replaying
+eight clicks and a 25-cell drag (three runs after):
+
+| | before | after |
+|---|---|---|
+| Drag: time lost to frames over 34 ms | 3,449 ms | 33–67 ms |
+| Drag: longest frame | 367 ms | 50 ms |
+| Clicks: time lost | 2,533 ms | 0–250 ms |
+| Clicks: longest frame, first click included | 833 ms | 33–83 ms |
+| Work for each block, all parts (Dart) | 211 ms | 26 ms |
+
+Checked: 42 whole-map pictures (seven towns, all landscapes, with shadows and
+lights) match the build before pixel for pixel; tests of the new timing and
+of random building while drawing. Not tried on a phone.

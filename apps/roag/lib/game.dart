@@ -98,7 +98,8 @@ class RoagGame extends Game {
   ui.Picture? _shadows, _lights; // re-recorded as the sun and lights change
   ui.Picture? _trails; // worn trails, re-recorded when a level changes
   var _trailsKey = -1;
-  int _sunStep = -1;
+  int _sunStep = -1, _shadowsOf = -1; // sun step and town revision they show
+  final _shadowRows = <int, (int, ui.Picture)>{};
   int _lookKey = -1; // seasonal look the scene was recorded with
   ui.Image? _snow; // snow and ice layer, re-painted as the level changes
   Uint8List? _snowPixels;
@@ -110,6 +111,13 @@ class RoagGame extends Game {
   final _sceneCache = SceneCache(); // unchanged rows carry over
   final _rowPaint = ui.Paint()..filterQuality = ui.FilterQuality.none;
   int _detailsRevision = 0;
+  // an edit shows at once. What the town makes of it (paths, gardens,
+  // residents) follows once the hand rests, one part a frame, so building
+  // never waits for it. A long stroke is caught up with now and then.
+  static const _rest = .16, _longest = .6, _overdue = 1.2; // seconds
+  final _edited = <int>{}; // cells changed since the layout was made
+  double _firstEdit = 0, _lastEdit = -9;
+  _Derived? _next;
   double clock = 0; // seconds since load
   // an empty town at load: its first minute is gentler (20d).
   bool _fresh = false;
@@ -331,6 +339,11 @@ class RoagGame extends Game {
       _raising!,
       duration: gentle ? BlockMotion.gentle : BlockMotion.standard,
     );
+    if (_edited.isEmpty) _firstEdit = clock;
+    _edited.add(i);
+    _lastEdit = clock;
+    details.layout.touch(x, y);
+    _sceneDirty = true;
     onEdit?.call();
     _effect(_raising! ? town.heightAt(x, y) : -1);
   }
@@ -470,6 +483,27 @@ class RoagGame extends Game {
 
   static const _wearDays = 1.0, _cobbleDays = 3.0, _grassDays = .5;
 
+  // brings the layout up to date when it is time, a part a frame.
+  void _follow() {
+    if (_detailsRevision == town.revision) return _refresh();
+    final waited = _edited.isEmpty ? 0 : clock - _firstEdit;
+    if (clock - _lastEdit < _rest && waited < _longest) return;
+    if (waited < _overdue) {
+      final next = _next;
+      if (next == null || next.revision != town.revision) {
+        _next = _Derived(town);
+        _lap('refresh.details');
+        return;
+      }
+      if (next.growth == null) {
+        next.grow(day);
+        _lap('refresh.growth');
+        return;
+      }
+    }
+    _refresh();
+  }
+
   // re-derives what is shown after edits, or when the day reaches the next
   // change, then notes what came and went so it can pop in or fade out.
   void _refresh() {
@@ -486,8 +520,11 @@ class RoagGame extends Game {
       return .35 + .65 * step / 8;
     }
 
-    if (edited) {
-      final next = Details(town);
+    final ahead = _next?.revision == town.revision ? _next : null;
+    _next = null;
+    final derived = edited ? ahead ?? _Derived(town) : null;
+    if (derived != null) {
+      final next = derived.details;
       final w = terrain.width;
       for (final d in details.items) {
         final cell = d.y * w + d.x;
@@ -516,9 +553,11 @@ class RoagGame extends Game {
         (c, _) => town.storeys.containsKey(c) || next.spaces.containsKey(c),
       );
       details = next;
-      _harbour = Harbour(next);
-      _moments = Moments(next);
+      derived.grow(day);
+      _harbour = derived.harbour!;
+      _moments = derived.moments!;
       _detailsRevision = town.revision;
+      _edited.clear();
       if (newPaths > 0 && clock - _pathSoundAt > 1.5) {
         _pathSoundAt = clock;
         sound.play('path', gain: .18);
@@ -526,7 +565,7 @@ class RoagGame extends Game {
     }
 
     _lap('refresh.details');
-    final growth = Growth(details, day);
+    final growth = derived?.growth ?? Growth(details, day);
     _lap('refresh.growth');
     nextChange = math.min(nextChange, growth.next);
     final items = <Detail>[], alpha = <int, double>{}, ghostKeys = <int>{};
@@ -625,7 +664,7 @@ class RoagGame extends Game {
     clock += dt;
     if (!timePaused) day += dt * speeds[speedIndex] / secondsPerDay;
     town.now = day;
-    _refresh();
+    _follow();
     _lap('refresh');
     _mix();
     _playMusic();
@@ -669,6 +708,7 @@ class RoagGame extends Game {
   }
 
   Future<Uint8List> screenshot() async {
+    if (_detailsRevision != town.revision) _refresh();
     final recorder = ui.PictureRecorder();
     final canvas = ui.Canvas(recorder)..scale(2);
     _drawWorld(canvas, target: false);
@@ -789,7 +829,14 @@ class RoagGame extends Game {
         town,
         atlas,
         details,
-        items: _items,
+        // fittings of a cell just edited wait for the new layout.
+        items: _edited.isEmpty
+            ? _items
+            : _items.where(
+                (d) =>
+                    groundLayer(d.kind) ||
+                    !_edited.contains(d.y * terrain.width + d.x),
+              ),
         hidden: _born.keys.toSet(),
         moving: _moving,
         alpha: _alpha,
@@ -797,15 +844,15 @@ class RoagGame extends Game {
         snow: season.snow,
       );
       _sceneDirty = false;
-      _sunStep = -1;
       _lightsAt = -1;
     }
     _lap('scene');
     final sunStep = (day * 24).floor();
-    if (sunStep != _sunStep) {
+    if (sunStep != _sunStep || _shadowsOf != town.revision) {
       _shadows?.dispose();
-      _shadows = recordShadows(town, light.sun);
+      _shadows = recordShadows(town, light.sun, _shadowRows);
       _sunStep = sunStep;
+      _shadowsOf = town.revision;
     }
     // lit windows change a little at a time; re-record every 1/96 of a day.
     final night = light.night;
@@ -1608,6 +1655,24 @@ class RoagGame extends Game {
         ..strokeWidth = 1
         ..color = const ui.Color(0x99fff6dc),
     );
+  }
+}
+
+/// a new layout and what follows from it, worked out ahead in two parts.
+class _Derived {
+  _Derived(this.town) : revision = town.revision, details = Details(town);
+  final Town town;
+  final int revision;
+  final Details details;
+  Harbour? harbour;
+  Moments? moments;
+  Growth? growth;
+
+  void grow(double day) {
+    if (growth != null) return;
+    harbour = Harbour(details);
+    moments = Moments(details);
+    growth = Growth(details, day);
   }
 }
 

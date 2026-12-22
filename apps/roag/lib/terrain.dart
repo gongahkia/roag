@@ -61,6 +61,15 @@ class Prop {
 
 /// Seeded landscape: elevation, water and ground types for a bounded map.
 class Terrain {
+  /// 1 where a wild prop stands.
+  late final propCells = () {
+    final out = Uint8List(ground.length);
+    for (final p in props) {
+      out[index(p.x, p.y)] = 1;
+    }
+    return out;
+  }();
+
   Terrain(this.seed, {this.width = 128, this.height = 96, Landscape? landscape})
     : landscape = landscape ?? Landscape.forSeed(seed) {
     _generate();

@@ -255,10 +255,10 @@ systems: no needs, jobs, inventories, money or goals.
 - **Zooming out** was GPU-bound (about 41 ms raster per frame, up to 73).
   Below zoom 2, rows and ground draw from images baked on first use
   (`SceneCache.rowImage`, `groundImage`): about 13 ms.
-- **Not done:** edits still clear the cache and redraw everything, because a
-  building's look depends on its district, complex and doors, which can
-  change far from the edited cell (`TownLayout`'s `House`, `Complex` and
-  `District` have no equality to fingerprint). Zoomed-out images cost
+- **Edits** (milestone 22, DESIGN.md §22): a block shows at once and the
+  layout follows (`RoagGame._follow`, `_Derived`), so `game.details` can lag
+  the town for a moment; call `_refresh` before relying on it. Anything new
+  that `_drawBuilding` reads must go into `_rowLooks`. Zoomed-out images cost
   [Unverified] roughly 10–100 MB of GPU memory on a large town.
 
 ## Code map (`apps/roag/lib`, about 15,300 lines)
@@ -337,10 +337,10 @@ boardwalks, both addressed); nothing since has been played on real devices.
 
 - **First, for a fresh session on a new machine:** read this file and
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
-  repo root (expect 176 passing on `main`).
+  repo root (expect 181 passing with milestone 22).
 - **Ask the owner what to do next.** Nothing further is planned. Offer to
-  confirm the performance pass on their device first; cheaper edits (see
-  "Not done" above) are the open optimisation. Offer a
+  confirm the performance pass on their device first (milestone 22 waits on
+  the branch `perf/faster-edits` for them to try it). Offer a
   playtest pass first, then follow their direction, discussing any new
   milestone before building it. Don't propose guides or discovery features.
 - **Choices made without an owner recommendation** (any can be revisited):

@@ -11,7 +11,7 @@ class Growth {
   Growth(Details details, this.day) {
     final town = details.town, t = town.terrain, seed = t.seed, w = t.width;
     final layout = details.layout;
-    final props = {for (final p in t.props) t.index(p.x, p.y)};
+    final props = t.propCells;
     final taken = <int>{};
     bool open(int x, int y) {
       if (!t.inside(x, y)) return false;
@@ -20,7 +20,7 @@ class Growth {
           town.buildable(x, y) &&
           !t.at(x, y).afloat &&
           !details.clears(i) &&
-          !props.contains(i) &&
+          props[i] == 0 &&
           !taken.contains(i);
     }
 
@@ -206,7 +206,9 @@ class Growth {
     }
 
     // how far each cell is from the nearest home, and the oldest home near.
-    final near = <int, (int, double)>{}; // cell -> (distance, oldest age)
+    const far = 255;
+    final near = Uint8List(t.ground.length)..fillRange(0, w * t.height, far);
+    final oldest = Float64List(near.length);
     for (final b in town.storeys.keys) {
       final bx = b % w, by = b ~/ w, age = town.age(b);
       for (var dy = -4; dy <= 4; dy++) {
@@ -214,10 +216,8 @@ class Growth {
           if (!t.inside(bx + dx, by + dy)) continue;
           final c = t.index(bx + dx, by + dy);
           final d = math.max(dx.abs(), dy.abs());
-          final prev = near[c];
-          near[c] = prev == null
-              ? (d, age)
-              : (math.min(prev.$1, d), math.max(prev.$2, age));
+          if (near[c] == far || age > oldest[c]) oldest[c] = age;
+          if (d < near[c]) near[c] = d;
         }
       }
     }
@@ -245,7 +245,7 @@ class Growth {
       for (var y = 0; y < t.height; y++) {
         var row = 0;
         for (var x = 0; x < w; x++) {
-          if (town.storeys.containsKey(y * w + x)) row++;
+          if (town.heightAt(x, y) > 0) row++;
           sums[(y + 1) * (w + 1) + x + 1] = sums[y * (w + 1) + x + 1] + row;
         }
       }
@@ -259,10 +259,11 @@ class Growth {
       }
 
       final blocks = <int, List<int>>{};
-      for (final c in near.keys) {
-        final (d, _) = near[c]!;
+      for (var c = 0; c < near.length; c++) {
+        final d = near[c];
+        if (d < 2 || d > 3) continue;
         final x = c % w, y = c ~/ w;
-        if (d < 2 || d > 3 || t.at(x, y) != Ground.meadow) continue;
+        if (t.at(x, y) != Ground.meadow) continue;
         if (!open(x, y) || byPath(x, y)) continue;
         if (homes(x, y) > 8) continue;
         blocks.putIfAbsent((y ~/ 3) * w + x ~/ 3, () => []).add(c);
@@ -273,7 +274,7 @@ class Growth {
         final pick = hash(seed, b, 70) % 10;
         if (pick >= 7) continue;
         final grove = farm.groves && pick >= 3 && pick < 5;
-        final age = cells.map((c) => near[c]!.$2).reduce(math.max);
+        final age = cells.map((c) => oldest[c]).reduce(math.max);
         final start = 2 + 2 * hash01(seed, b, 71);
         if (!_after(age, start, reached)) continue;
         taken.addAll(cells);
@@ -341,8 +342,9 @@ class Growth {
 
     // trees seed themselves 2-4 cells from homes: shoot, shrub, then tree.
     const chance = [0.0, 0.0, .14, .1, .06];
-    for (final c in (near.keys.toList()..sort())) {
-      final (d, age) = near[c]!;
+    for (var c = 0; c < near.length; c++) {
+      final d = near[c], age = oldest[c];
+      if (d == far) continue;
       final x = c % w, y = c ~/ w, g = t.at(x, y);
       if (d < 2 || hash01(seed, c, 58) >= chance[d]) continue;
       if (g != Ground.meadow && g != Ground.forest && g != Ground.wetland) {

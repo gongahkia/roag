@@ -57,6 +57,7 @@ class _RoagAppState extends State<RoagApp> {
       () {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (!mounted) return;
+          game.sound.prepare(); // while the loading screen still shows
           setState(() => _ready = true);
           _save();
           revealWorld();

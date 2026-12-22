@@ -11,6 +11,8 @@ class _Silent implements Sound {
   @override
   bool muted = false;
   @override
+  void prepare() {}
+  @override
   void start() {}
   @override
   void loop(String name, double gain) {}

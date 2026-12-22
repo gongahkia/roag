@@ -93,6 +93,19 @@ void drawGround(
   Map<int, double> alpha,
   PlantLook look,
 ) {
+  for (final part in groundParts(atlas, items, alpha, look).values) {
+    part.draw(canvas);
+  }
+}
+
+/// the ground layer in the parts it is laid in, each with a fingerprint of
+/// what it shows. Draw them in order.
+Map<int, ({int sig, void Function(Canvas) draw})> groundParts(
+  SpriteAtlas atlas,
+  Iterable<Detail> items,
+  Map<int, double> alpha,
+  PlantLook look,
+) {
   final street = _street(look.season.landscape);
   final paths = items.where((d) => d.kind == Kind.path).toList();
   // a rerouted tile loses the return arm before the old path has faded.
@@ -117,17 +130,77 @@ void drawGround(
       }
     }
   }
+  // by row, keeping the order within one: nothing in a pass reaches into the
+  // same pass of another row.
+  final byRow = <int, List<Detail>>{}, joinRows = <int, List<int>>{};
+  for (final d in paths) {
+    (byRow[d.y] ??= []).add(d);
+  }
+  for (final (k, j) in joins.indexed) {
+    (joinRows[j.$1.y] ??= []).add(k);
+  }
+  int look1(Detail d) =>
+      Object.hash(d.key, d.sprite, d.mask, d.dx, d.dy, alpha[d.key]);
+  final context = Object.hash(identityHashCode(atlas), look.season.lookKey);
+  final out = <int, ({int sig, void Function(Canvas) draw})>{};
+  final rows = byRow.keys.toList()..sort();
+  final sigs = {
+    for (final y in rows)
+      y: Object.hash(
+        context,
+        Object.hashAll([for (final d in byRow[y]!) look1(d)]),
+        Object.hashAll([
+          for (final k in joinRows[y] ?? const <int>[])
+            Object.hash(joins[k].$1.key, joins[k].$2, joins[k].$3),
+        ]),
+      ),
+  };
   for (final edge in const [true, false]) {
-    for (final (d, arm, opacity) in joins) {
-      _pathPass(canvas, atlas, d, street, edge: edge, alpha: opacity, arm: arm);
-    }
-    for (final d in paths) {
-      _pathPass(canvas, atlas, d, street, edge: edge, alpha: alpha[d.key] ?? 1);
+    for (final y in rows) {
+      out[y * 2 + (edge ? 0 : 1)] = (
+        sig: sigs[y]!,
+        draw: (canvas) {
+          for (final k in joinRows[y] ?? const <int>[]) {
+            final (d, arm, opacity) = joins[k];
+            _pathPass(
+              canvas,
+              atlas,
+              d,
+              street,
+              edge: edge,
+              alpha: opacity,
+              arm: arm,
+            );
+          }
+          for (final d in byRow[y]!) {
+            _pathPass(
+              canvas,
+              atlas,
+              d,
+              street,
+              edge: edge,
+              alpha: alpha[d.key] ?? 1,
+            );
+          }
+        },
+      );
     }
   }
-  for (final d in items) {
-    if (d.kind != Kind.path) drawDetail(canvas, atlas, null, d, look);
+  final rest = items.where((d) => d.kind != Kind.path).toList();
+  if (rest.isNotEmpty) {
+    out[-1] = (
+      sig: Object.hash(
+        context,
+        Object.hashAll([for (final d in rest) look1(d)]),
+      ),
+      draw: (canvas) {
+        for (final d in rest) {
+          drawDetail(canvas, atlas, null, d, look);
+        }
+      },
+    );
   }
+  return out;
 }
 
 // Urizen road tile for a set of links (E=1, S=4, W=16, N=64).

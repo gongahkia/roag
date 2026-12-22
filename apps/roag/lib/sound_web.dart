@@ -59,11 +59,14 @@ class _WebSound implements Sound {
 
   @override
   void start() {
-    final existing = _ctx;
-    if (existing != null) {
-      if (existing.state == 'suspended') existing.resume();
-      return;
-    }
+    prepare();
+    final ctx = _ctx!;
+    if (ctx.state == 'suspended') ctx.resume();
+  }
+
+  @override
+  void prepare() {
+    if (_ctx != null) return;
     final ctx = web.AudioContext();
     _ctx = ctx;
     final master = ctx.createGain()..connect(ctx.destination);
