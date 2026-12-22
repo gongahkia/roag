@@ -13,7 +13,8 @@ const _foam = 0xffe6f0e8, _wetSand = 0xffbfac7e;
 // 4x4 ordered dither thresholds in [0, 1).
 const _bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
-int _channel(int a, int b, double t) => (a + (b - a) * t).round();
+// colours are never negative, so cutting after adding a half rounds them.
+int _channel(int a, int b, double t) => (a + (b - a) * t + .5).toInt();
 
 int _lerp(int a, int b, double t) => a == b
     ? a
@@ -22,12 +23,16 @@ int _lerp(int a, int b, double t) => a == b
           _channel((a >>> 8) & 255, (b >>> 8) & 255, t) << 8 |
           _channel(a & 255, b & 255, t);
 
-int _shade(int c, double k) => k == 1
-    ? c
-    : 0xff000000 |
-          math.min(255, (((c >>> 16) & 255) * k).round()) << 16 |
-          math.min(255, (((c >>> 8) & 255) * k).round()) << 8 |
-          math.min(255, ((c & 255) * k).round());
+int _shade(int c, double k) {
+  if (k == 1) return c;
+  final r = (((c >>> 16) & 255) * k + .5).toInt();
+  final g = (((c >>> 8) & 255) * k + .5).toInt();
+  final b = ((c & 255) * k + .5).toInt();
+  return 0xff000000 |
+      (r > 255 ? 255 : r) << 16 |
+      (g > 255 ? 255 : g) << 8 |
+      (b > 255 ? 255 : b);
+}
 
 /// 12x12 one-bit masks of Urizen ground textures, from atlas.json.
 Map<String, Uint8List> parseMasks(String atlasJson) {
@@ -67,8 +72,21 @@ int _blend(Uint32List f, int a, int b, int c, int d, double u, double v) {
 /// RGBA pixels for the whole map, one 12x12 block per cell. With [masks], the
 /// Urizen ground textures are stamped over the painted colours.
 Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
+  final (out, paintRow) = terrainRows(t, masks);
+  for (var py = 0; py < t.height * cellPixels; py++) {
+    paintRow(py);
+  }
+  return out;
+}
+
+/// the same pixels in plain cell colours, and a function that paints one row
+/// of them properly, in any order: the town can open before all are done.
+(Uint8List, void Function(int)) terrainRows(
+  Terrain t, [
+  Map<String, Uint8List> masks = const {},
+]) {
   final w = t.width * cellPixels, h = t.height * cellPixels;
-  final out = Uint8List(w * h * 4);
+  final out = Uint8List(w * h * 4), pixels = Uint32List.sublistView(out);
   final jitter = ValueNoise(hash(t.seed, 21)),
       patch = ValueNoise(hash(t.seed, 22));
   final warpX = ValueNoise(hash(t.seed, 23)),
@@ -186,6 +204,9 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
   final pairs = [for (final g in Ground.values) _texturePair[g] ?? -1];
   final shades = [for (final g in Ground.values) textures[g]?.$3 ?? 1.0];
   final depth = t.depth, width = t.width, height = t.height;
+  // red and blue swap places: pixels are stored little-endian.
+  int swap(int c) =>
+      0xff000000 | (c & 255) << 16 | c & 0xff00 | (c >>> 16) & 255;
   void paintRow(int py) {
     final dx = x14.row(py),
         dy = y14.row(py),
@@ -286,18 +307,19 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
         }
         color = _shade(color, _sample(light, a, b, c, e, u, v));
       }
-      final o = (py * w + px) * 4;
-      out[o] = (color >>> 16) & 255;
-      out[o + 1] = (color >>> 8) & 255;
-      out[o + 2] = color & 255;
-      out[o + 3] = 255;
+      pixels[py * w + px] = swap(color);
     }
   }
 
   for (var py = 0; py < h; py++) {
-    paintRow(py);
+    final row = py ~/ cellPixels * width;
+    for (var x = 0; x < width; x++) {
+      final i = row + x, at = py * w + x * cellPixels;
+      final color = t.ground[i].water ? shallow : cellColor[i];
+      pixels.fillRange(at, at + cellPixels, swap(color));
+    }
   }
-  return out;
+  return (out, paintRow);
 }
 
 // river channels as smoothed, meandering lines; values are water depth (<0 dry).

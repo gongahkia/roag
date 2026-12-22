@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -112,5 +113,16 @@ void main() {
         ...Terrain(seed).props.map((p) => p.sprite),
     };
     expect(used.difference(frames.keys.toSet()), isEmpty);
+  });
+
+  test('the ground comes out the same painted in any order', () {
+    final t = Terrain(42, width: 24, height: 18), whole = paintTerrain(t);
+    final (pixels, paintRow) = terrainRows(t);
+    for (var i = 3; i < pixels.length; i += 4) {
+      if (pixels[i] != 255) fail('a hole at $i before painting');
+    }
+    final rows = [for (var y = 0; y < 18 * cellPixels; y++) y];
+    (rows..shuffle(math.Random(3))).forEach(paintRow);
+    expect(pixels, whole);
   });
 }

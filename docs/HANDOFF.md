@@ -168,7 +168,9 @@ systems: no needs, jobs, inventories, money or goals.
   Vorbis, so it loads the `.m4a` copies, and any new clip needs both files
   (`CREDITS.txt` says how to make them). Controls, menu and layout were
   checked in the iPhone Simulator; nobody has heard the sound on a real
-  iPhone. After a Flutter
+  iPhone. The town opens once
+  the rows of ground in view are painted; the rest follow a few milliseconds
+  a frame (`_finishGround` in `game.dart`). After a Flutter
   upgrade, check that the engine choice in `index.html` still matches
   `flutter_bootstrap.js`, or first visits download the engine twice. Deploy only when the owner asks (`game.yml` must pass, then run `pages.yml`).
   The owner confirmed Space + drag panning works.
@@ -346,7 +348,7 @@ boardwalks, both addressed); nothing since has been played on real devices.
 
 - **First, for a fresh session on a new machine:** read this file and
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
-  repo root (expect 182 passing).
+  repo root (expect 184 passing).
 - **Ask the owner what to do next.** Nothing further is planned. Offer to
   confirm the performance pass on their phone first (the owner approved the
   feel of milestone 22 on 22 December 2026, and it is deployed). Offer a

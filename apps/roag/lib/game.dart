@@ -88,7 +88,12 @@ class RoagGame extends Game {
 
   late final SpriteAtlas atlas;
   late final Terrain terrain;
-  late final ui.Image ground;
+  late ui.Image ground;
+  // the ground is painted a row at a time, outwards from the opening view.
+  late final Uint8List _groundPixels;
+  late final void Function(int) _paintRow;
+  int _above = 0, _below = 0; // next rows to paint; none left at -1 and height
+  bool _groundDone = false;
   late final Town town;
   late Details details;
   late Harbour _harbour = Harbour(details);
@@ -176,7 +181,14 @@ class RoagGame extends Game {
     final masks = parseMasks(
       await rootBundle.loadString('assets/sprites/atlas.json'),
     );
-    ground = await _image(paintTerrain(terrain, masks), size.x, size.y);
+    final (pixels, paintRow) = terrainRows(terrain, masks);
+    _groundPixels = pixels;
+    _paintRow = paintRow;
+    final seen = screen.y > 0 ? screen.y / zoom + 48 : size.y;
+    _above = size.y ~/ 2;
+    _below = _above + 1;
+    while (_below - _above < seen && _nextRows()) {}
+    ground = await _image(_groundPixels, size.x, size.y);
     town = Town(terrain);
     details = Details(town);
     if (saved != null) {
@@ -201,6 +213,28 @@ class RoagGame extends Game {
     camera = Vector2(size.x / 2, size.y / 2);
     _ready = true;
     _clamp();
+  }
+
+  // paints the next row on each side. Returns whether there was one.
+  bool _nextRows() {
+    final height = terrain.height * cellPixels;
+    if (_above < 0 && _below >= height) return false;
+    if (_above >= 0) _paintRow(_above--);
+    if (_below < height) _paintRow(_below++);
+    return true;
+  }
+
+  // paints more of the ground for a few milliseconds a frame, then shows it.
+  Future<void> _finishGround() async {
+    final watch = Stopwatch()..start();
+    while (_nextRows()) {
+      if (watch.elapsedMilliseconds >= 4) return;
+    }
+    _groundDone = true;
+    final size = terrainPixels(terrain);
+    final whole = await _image(_groundPixels, size.x, size.y);
+    ground.dispose();
+    ground = whole;
   }
 
   static Future<ui.Image> _image(Uint8List rgba, int w, int h) async {
@@ -661,6 +695,7 @@ class RoagGame extends Game {
         ..reset()
         ..start(); // not the idle time since the last frame
     }
+    if (!_groundDone) _finishGround();
     clock += dt;
     if (!timePaused) day += dt * speeds[speedIndex] / secondsPerDay;
     town.now = day;
