@@ -349,7 +349,7 @@ class _RoagAppState extends State<RoagApp> {
                 right: 100, // clear of the Menu button
                 child: Align(
                   alignment: Alignment.topLeft,
-                  child: DecoratedBox(
+                  child: Container(
                     decoration: frame,
                     child: ValueListenableBuilder(
                       valueListenable: game.history,
