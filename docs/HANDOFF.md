@@ -160,12 +160,11 @@ systems: no needs, jobs, inventories, money or goals.
   passed for that commit. Push and deploy only with the owner's go-ahead.
 - **State at the end of 20 December 2026.** Milestones 0–19d, 16b, 20a–c
   and 21a–e are done and pushed to `origin/main`; all 175 tests passed at
-  21e (`8ab269e1`). The live site is still `ab6de597` (16b plus the
-  Space + drag fix): **20 and 21 are pushed but not deployed** — deploy
-  only when the owner asks (`game.yml` must pass, then run `pages.yml`).
+  21e (`8ab269e1`). On 22 December 2026 the owner had 20, 21 and
+  20d deployed: **the live site is `0e9f2c5b`**. Deploy only when the owner asks (`game.yml` must pass, then run `pages.yml`).
   The owner confirmed Space + drag panning works.
 - **20d (a gentler first minute) is on `main`**, approved by the owner on
-  22 December 2026 (not deployed). Ambience fades in over 10 s on every
+  22 December 2026 and deployed the same day. Ambience fades in over 10 s on every
   load; an empty town starts with a breeze and birdsong for a minute, waits
   45 s for its first tune, and its first six blocks settle over 0.5 s.
   An earlier full `flutter test` run on the old Linux machine hung with it.
@@ -332,8 +331,7 @@ button, a random opening village) and 17 (varied buildings, farms, nook
 gardens, carts) and 18a (separate hamlets) are finished and deployed; 19
 (hamlet trades, worn trails, landscape farms, gathering tunes) and 16b
 (picture buttons) are finished and deployed, with the
-playtest fix and performance pass above. 20a–c and 21a–e are finished and
-pushed but not deployed; 20d is on `main` too, also not deployed. The owner approved 13a and 13b by
+playtest fix and performance pass above. 20a–d and 21a–e are finished and deployed. The owner approved 13a and 13b by
 ear and played 15 once (reporting the zoom lag and reflections under
 boardwalks, both addressed); nothing since has been played on real devices.
 
