@@ -65,9 +65,9 @@ class Harbour {
 
     // 21d: a lantern boat or two drift out from each fishing hamlet after
     // dark, on open water with room around it (not beside the shore).
-    final moorings = <int>[];
+    final moorings = <int>[], roomy = <int>[];
     for (final i in details.fishingWater.toList()..sort()) {
-      if (open[i] == 0 || hash(t.seed, i, 930) % 5 != 0) continue;
+      if (open[i] == 0) continue;
       final x = i % w, y = i ~/ w;
       var room = true;
       for (var dy = -1; dy <= 1 && room; dy++) {
@@ -75,7 +75,13 @@ class Harbour {
           room = t.inside(x + dx, y + dy) && open[t.index(x + dx, y + dy)] == 1;
         }
       }
-      if (room) moorings.add(i);
+      if (!room) continue;
+      roomy.add(i);
+      if (hash(t.seed, i, 930) % 5 == 0) moorings.add(i);
+    }
+    // a small lake can miss every pick: it still gets one boat.
+    if (moorings.isEmpty && roomy.isNotEmpty) {
+      moorings.add(roomy[hash(t.seed, 931) % roomy.length]);
     }
     nightBoats = moorings.take(3).toList();
 

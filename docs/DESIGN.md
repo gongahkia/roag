@@ -1748,7 +1748,8 @@ After dark, up to three rowing boats with a lantern on a pole drift in slow
 loops on the water by fishing hamlets (20b's fishers' water). Their
 moorings are open water cells with water all around, one in five picked by
 the seed. The hull is the Urizen rowing boat; the pole, the lantern and its
-light trembling on the water are code-drawn. The light is drawn in the
+light trembling on the water are code-drawn. If the one in five misses every
+spot with room, as on small lakes, one boat still goes out. The light is drawn in the
 night light pass, so it glows rather than being darkened. Boats stay in
 when their lake is frozen; open sea keeps them out in winter.
 

@@ -34,4 +34,27 @@ void main() {
       }
     }
   });
+
+  test('a fishing hamlet on a small lake still gets a boat', () {
+    // a lake just big enough for a few boats, over many seeds.
+    for (var seed = 1; seed <= 12; seed++) {
+      final t = Terrain(seed);
+      t.ground.fillRange(0, t.ground.length, Ground.meadow);
+      for (var y = 20; y < 24; y++) {
+        for (var x = 30; x < 34; x++) {
+          t.ground[t.index(x, y)] = Ground.lake;
+        }
+      }
+      final town = Town(t);
+      for (var x = 60; x < 72; x += 3) {
+        town.raise(x, 60);
+      }
+      town
+        ..raise(30, 18)
+        ..raise(32, 18);
+      final d = Details(town);
+      expect(d.trades.values, contains(0));
+      expect(Harbour(d).nightBoats, isNotEmpty, reason: 'seed $seed');
+    }
+  });
 }
