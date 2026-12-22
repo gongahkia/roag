@@ -346,17 +346,32 @@ class _RoagAppState extends State<RoagApp> {
               Positioned(
                 left: 12,
                 top: 12,
-                child: DecoratedBox(
-                  decoration: frame,
-                  child: ValueListenableBuilder(
-                    valueListenable: game.history,
-                    builder: (_, can, _) => Row(
-                      children: [
-                        _mode('Build', false),
-                        _mode('Remove', true),
-                        _history('Undo', can.$1, game.undo),
-                        _history('Redo', can.$2, game.redo),
-                      ],
+                right: 100, // clear of the Menu button
+                child: Align(
+                  alignment: Alignment.topLeft,
+                  child: DecoratedBox(
+                    decoration: frame,
+                    child: ValueListenableBuilder(
+                      valueListenable: game.history,
+                      // narrow phones get undo and redo on a second line.
+                      builder: (_, can, _) => Wrap(
+                        children: [
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              _mode('Build', false),
+                              _mode('Remove', true),
+                            ],
+                          ),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              _history('Undo', can.$1, game.undo),
+                              _history('Redo', can.$2, game.redo),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
