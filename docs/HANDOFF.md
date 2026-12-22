@@ -193,7 +193,9 @@ systems: no needs, jobs, inventories, money or goals.
   road become lanes, saved in a new optional `lanes` list (the first new
   save field since 10b; old saves load with none).
 - **Milestone 23** (more variety, DESIGN.md §23, six layers with the
-  owner's go-ahead): 23a ageing in every landscape is deployed; next is 23b, seasonal life on land.
+  owner's go-ahead): 23a ageing in every landscape is deployed; 23b seasonal life on land is
+  built on `feat/seasonal-land`, not merged or deployed; next is 23c, more
+  people.
 - **Milestone 21** (owner's go-ahead, five layers): 21a old roofs gather
   moss (temperate and mushroom towns) and ivy climbs to the second floor;
   21b spring ducklings, summer dragonflies and winter skaters on frozen
@@ -351,7 +353,7 @@ boardwalks, both addressed); nothing since has been played on real devices.
 
 - **First, for a fresh session on a new machine:** read this file and
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
-  repo root (expect 185 passing).
+  repo root (expect 188 passing).
 - **Milestone 23 is under way** (DESIGN.md §23): get the owner's look at each
   layer before starting the next. Offer to
   confirm the performance pass on their phone first (the owner approved the

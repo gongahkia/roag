@@ -7,7 +7,8 @@ import 'terrain.dart';
 import 'terrain_image.dart' show cellPixels;
 import 'weather.dart';
 
-/// a seasonal visitor drawn from the clock (21b): a skater or a dragonfly.
+/// a seasonal visitor drawn from the clock (21b, 23b): a skater, a snowman, a
+/// bee, a tinted [sprite], or else a dragonfly.
 class Visitor {
   Visitor(
     this.x,
@@ -16,11 +17,22 @@ class Visitor {
     required this.facing,
     required this.alpha,
     this.wings = false,
+    this.sprite,
+    this.tint = 0xffffffff,
+    this.size = 12,
+    this.antlers = false,
+    this.bee = false,
+    this.shadow = false,
+    this.snowman,
   });
   final double x, y, alpha;
   final Person? skater;
   final int facing;
-  final bool wings;
+  final bool wings, antlers, bee, shadow;
+  final String? sprite;
+  final int tint;
+  final double size;
+  final int? snowman; // a hash that picks its scarf and hat
 }
 
 /// skaters glide on frozen lakes near the homes on winter days; dragonflies

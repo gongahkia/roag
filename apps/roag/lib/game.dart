@@ -14,6 +14,7 @@ import 'details.dart';
 import 'growth.dart';
 import 'harbour.dart';
 import 'harbour_art.dart';
+import 'land_life.dart';
 import 'landmark_art.dart';
 import 'music.dart';
 import 'residents.dart';
@@ -1071,6 +1072,21 @@ class RoagGame extends Game {
     for (final v in _seasonalLife(season, night)) {
       if (visible(v.x, v.y)) (rows[row(v.y)] ??= []).add(v);
     }
+    final sites = residents.land;
+    if (sites != null) {
+      for (final v in landLife(
+        terrain: terrain,
+        sites: sites,
+        season: season,
+        sky: _sky,
+        night: night,
+        clock: clock,
+        day: day,
+        visible: visible,
+      )) {
+        (rows[row(v.y)] ??= []).add(v);
+      }
+    }
     for (var y = 0; y < scene.rows.length; y++) {
       // allow for the tallest tower, stilts and drifting smoke.
       if ((y + 1) * cellPixels < view.top ||
@@ -1523,6 +1539,58 @@ class RoagGame extends Game {
 
   void _drawVisitor(ui.Canvas canvas, Visitor v) {
     final x = v.x.roundToDouble(), y = v.y.roundToDouble();
+    if (v.snowman != null) return _drawSnowman(canvas, x, y, v);
+    if (v.bee) {
+      // drawn in code: the pack's bee is lost at this size.
+      final p = ui.Paint();
+      void dot(double dx, double dy, double w, int rgb) {
+        p.color = ui.Color(rgb).withValues(alpha: v.alpha);
+        canvas.drawRect(
+          ui.Rect.fromLTWH(v.facing > 0 ? x + dx : x - dx - w, y + dy, w, 1),
+          p,
+        );
+      }
+
+      dot(-2, 0, 1, 0xff3a2c1c);
+      dot(-1, 0, 1, 0xffffd34d);
+      dot(0, 0, 1, 0xff3a2c1c);
+      dot(1, 0, 1, 0xffffd34d);
+      dot(-1, v.wings ? -1 : -2, 2, 0xffeef8ff);
+      return;
+    }
+    final sprite = v.sprite;
+    if (sprite != null) {
+      if (v.shadow) {
+        _shadow.color = ui.Color.fromRGBO(0, 0, 0, .2 * v.alpha);
+        final r = v.size * .3;
+        canvas.drawOval(ui.Rect.fromLTWH(x - r, y - 1.5, r * 2, 2), _shadow);
+      }
+      final tint = ui.Color(v.tint).withValues(alpha: v.alpha);
+      _drawSprite(
+        canvas,
+        sprite,
+        x,
+        y,
+        v.facing,
+        ui.Paint()
+          ..filterQuality = ui.FilterQuality.none
+          ..colorFilter = ui.ColorFilter.mode(tint, ui.BlendMode.srcIn),
+        v.size > 8 ? v.alpha : 0,
+        v.size,
+      );
+      if (v.antlers) {
+        // drawn in code: the pack has no deer with antlers.
+        final horn = ui.Paint()..color = ui.Color.fromRGBO(92, 62, 38, v.alpha);
+        final hx = v.facing > 0 ? x - 4 : x + 2;
+        for (final (dx, dy) in const [(0, 0), (-1, -1), (1, -1), (1, -2)]) {
+          canvas.drawRect(
+            ui.Rect.fromLTWH(hx + dx * v.facing, y - 13 + dy, 1, 1),
+            horn,
+          );
+        }
+      }
+      return;
+    }
     final skater = v.skater;
     if (skater != null) {
       _shadow.color = ui.Color.fromRGBO(0, 0, 0, .25 * v.alpha);
@@ -1559,6 +1627,41 @@ class RoagGame extends Game {
       ui.Rect.fromLTWH(x + 1, y - (v.wings ? 1 : 2), 1, v.wings ? 1 : 2),
       body,
     );
+  }
+
+  // drawn in code: the pack has no snowman.
+  void _drawSnowman(ui.Canvas canvas, double x, double y, Visitor v) {
+    final p = ui.Paint();
+    void box(double dx, double dy, double w, double h, int rgb) {
+      p.color = ui.Color(rgb).withValues(alpha: v.alpha);
+      final left = v.facing > 0 ? x + dx : x - dx - w;
+      canvas.drawRect(ui.Rect.fromLTWH(left, y + dy, w, h), p);
+    }
+
+    _shadow.color = ui.Color.fromRGBO(0, 0, 0, .2 * v.alpha);
+    canvas.drawOval(ui.Rect.fromLTWH(x - 4, y - 1.5, 8, 2.5), _shadow);
+    const edge = 0xff8fa3bb, white = 0xfffbfdff, shade = 0xffcfdbe8;
+    // an outline, so it reads against the snow.
+    box(-3, -6, 6, 6, edge);
+    box(-4, -5, 8, 4, edge);
+    box(-3, -10, 6, 5, edge);
+    box(-3, -5, 6, 4, white);
+    box(-2, -1, 4, 1, shade);
+    box(-3, -5, 1, 4, shade);
+    box(-2, -10, 4, 4, white);
+    box(0, -9, 1, 1, 0xff2b2f3a); // eyes, looking ahead
+    box(2, -9, 1, 1, 0xff2b2f3a);
+    box(2, -8, 2, 1, 0xfff08a3c); // a carrot nose
+    const wool = [0xffc8453c, 0xff3f7fa8, 0xff5a8a42, 0xffd79b34];
+    final h = v.snowman!;
+    box(-3, -6, 6, 1, wool[h % 4]);
+    box(-3, -5, 1, 2, wool[h % 4]);
+    if ((h >> 3) % 3 > 0) {
+      box(-3, -11, 6, 1, 0xff33303a); // a hat, on most of them
+      box(-2, -13, 4, 2, 0xff33303a);
+    }
+    box(-6, -5, 2, 1, 0xff6b4a30); // stick arms
+    box(4, -5, 2, 1, 0xff6b4a30);
   }
 
   void _drawAnimal(ui.Canvas canvas, Animal a) {

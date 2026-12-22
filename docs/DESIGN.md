@@ -1839,6 +1839,7 @@ any of it. Pack sprites come first; what is drawn in code is named here.
 | Layer | What | State |
 |---|---|---|
 | 23a | Old houses age in every landscape | **Done** |
+| 23b | Seasonal life on land | Built, waiting for the owner's look |
 
 **23a.** The same half of the old houses that gather moss in temperate and
 mushroom towns now age elsewhere too, from day 14–22, with a fuller stage ten
@@ -1852,3 +1853,24 @@ days later. `_patina` in `detail_art.dart` draws it; nothing new is saved.
   first later. These are the pack's crystals, recoloured.
 
 Temperate and mushroom towns look as before.
+
+**23b.** `land_life.dart` works everything out from the clock, like the
+skaters of 21b: nothing is simulated or saved. `LandSites` picks the places
+when the town changes. Each cell is chosen by its own hash, so building in one
+part of town never moves what is already in another.
+
+- **Spring:** bees over flowers and orchards, indoors when it rains (drawn in
+  code). Snails cross the grass by the homes in temperate and mushroom towns,
+  and more come out in the rain.
+- **Autumn:** fallen fruit under trees near the homes: apples and acorns,
+  just acorns in the tundra, oranges in the desert, pumpkins in the mushroom
+  forest and grapes in the crystal highlands.
+- **Winter:** snowmen near the homes wherever snow lies, so not in the desert
+  or the mushroom forest (drawn in code).
+- **All year, by day:** shy animals five to eight cells beyond the last house:
+  deer in the temperate and mushroom lands (the pack's llama recoloured, some
+  with antlers drawn in code), white bears in the tundra, tortoises in the
+  desert and unicorns in the crystal highlands. Each spot is empty about two
+  thirds of the time.
+
+The pack has no fox, snowman or antlered deer.

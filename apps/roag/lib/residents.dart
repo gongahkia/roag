@@ -4,6 +4,7 @@ import 'dart:ui';
 
 import 'celebrations.dart';
 import 'details.dart';
+import 'land_life.dart';
 import 'landmarks.dart';
 import 'rng.dart';
 import 'scene.dart' show TownLayout;
@@ -121,6 +122,7 @@ class Residents {
 
   /// still water near the homes: ducks, dragonflies and skaters (21b).
   final pond = <int>[];
+  LandSites? land; // seasonal life on land (23b)
   // seconds each cell has stayed deeply worn; after three game days beside
   // a road or lane it becomes a lane itself (20c, slowed in 21e).
   final _deep = <int, double>{};
@@ -457,6 +459,7 @@ class Residents {
       }
     }
     _wildlife(details, grown, near);
+    land = LandSites(town, details, grown);
     final water =
         near
             .where(
