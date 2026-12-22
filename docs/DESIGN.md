@@ -1838,7 +1838,7 @@ any of it. Pack sprites come first; what is drawn in code is named here.
 
 | Layer | What | State |
 |---|---|---|
-| 23a | Old houses age in every landscape | Built, waiting for the owner's look |
+| 23a | Old houses age in every landscape | **Done** |
 
 **23a.** The same half of the old houses that gather moss in temperate and
 mushroom towns now age elsewhere too, from day 14–22, with a fuller stage ten
