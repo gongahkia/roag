@@ -102,4 +102,49 @@ void main() {
     r.update(.1, .2, 24.5);
     expect(town.lanes, isEmpty);
   });
+
+  test('lanes stay narrow, but still close a gap', () {
+    final t = Terrain(36);
+    t.ground.fillRange(0, t.ground.length, Ground.meadow);
+    t.elevation.fillRange(0, t.elevation.length, 0);
+    t.props.clear();
+    final w = t.width;
+    // wears two cells side by side along a road, with [lanes] there already.
+    Set<int> worn(Set<int> Function(int trail) lanes) {
+      final town = Town(t)..now = 0;
+      for (final x in [30, 34]) {
+        town
+          ..raise(x, 30)
+          ..raise(x, 30);
+      }
+      town.now = 2.3;
+      final d = Details(town);
+      bool open(int i) =>
+          !d.paths.containsKey(i) && !town.storeys.containsKey(i);
+      final trail =
+          w +
+          d.paths.keys.firstWhere(
+            (i) => d.paths.containsKey(i + 1) && open(i + w) && open(i + 1 + w),
+          );
+      final r = Residents(town)..sync(d, const [], 2.3);
+      r.people.clear();
+      town.lanes.addAll(lanes(trail));
+      for (var k = 0; k < 4600; k++) {
+        if (k % 50 == 0) {
+          for (var n = 0; n < 20; n++) {
+            r
+              ..tread(trail)
+              ..tread(trail + 1);
+          }
+        }
+        r.update(.1, .2, 2.3);
+      }
+      return {for (final i in town.lanes) i - trail};
+    }
+
+    // beside the road, both would make a slab: neither or one, never both.
+    expect(worn((_) => {}).length, lessThan(2));
+    // a lane waiting below is joined to the road.
+    expect(worn((trail) => {trail + 1 + w}), contains(1));
+  });
 }

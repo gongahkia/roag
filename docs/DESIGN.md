@@ -1768,6 +1768,10 @@ Checked in the browser with the same village and run: 67 lane cells by day
 count over eleven days, since the busiest routes stay worn regardless; the
 grassing-over only shows once routes change.
 
+A trail does not become a lane when that would only fill a two by two patch,
+so lanes stay narrow. It still does when it joins roads that do not yet meet
+(added after the long-session check, 22 December 2026).
+
 ### 21 · Performance check
 
 Compared in headless Chromium (software rendering, so absolute frame times

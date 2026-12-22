@@ -793,6 +793,7 @@ class Residents {
       return wear[i] == 0;
     });
     for (final i in lanes) {
+      if (_thickens(i)) continue;
       if (town.addLane(i)) {
         _deep.remove(i);
         _laneUsed[i] = _day;
@@ -821,6 +822,30 @@ class Residents {
       if (paths.containsKey(j) || town.lanes.contains(j)) return true;
     }
     return false;
+  }
+
+  // whether a lane at [i] would only widen the roads into a slab: it fills a
+  // two by two patch, and the roads it touches already meet around it.
+  bool _thickens(int i) {
+    final paths = _details!.paths, w = t.width, x = i % w, y = i ~/ w;
+    // the eight cells around it in a ring; even ones share an edge with it.
+    const ring = [
+      (0, -1), (1, -1), (1, 0), (1, 1), //
+      (0, 1), (-1, 1), (-1, 0), (-1, -1),
+    ];
+    final road = [
+      for (final (dx, dy) in ring)
+        t.inside(x + dx, y + dy) &&
+            (paths.containsKey(i + dy * w + dx) ||
+                town.lanes.contains(i + dy * w + dx)),
+    ];
+    var sides = 0, joined = 0; // joined: neighbours linked by a corner
+    for (var k = 0; k < 8; k += 2) {
+      if (!road[k]) continue;
+      sides++;
+      if (road[k + 1] && road[(k + 2) % 8]) joined++;
+    }
+    return joined > 0 && joined >= sides - 1;
   }
 
   /// the cells with a visible trail, and how worn: 1 to 3.
