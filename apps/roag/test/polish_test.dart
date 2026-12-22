@@ -382,7 +382,7 @@ void main() {
         canvas.translate(50 - 63 * 12, 60 - 48 * 12);
         motion.draw(canvas, atlas, town, layout, t, 0);
       });
-      final settled = await frame(building, BlockMotion.duration);
+      final settled = await frame(building, BlockMotion.standard);
       expect(await frame(building, 0), isNot(settled));
       expect(await frame(building, .5), settled);
       expect(town.lower(63, 48), isTrue);

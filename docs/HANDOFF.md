@@ -1,7 +1,7 @@
-# ROAG handoff (updated 20 December 2026, end of session)
+# ROAG handoff (updated 22 December 2026)
 
 This is the briefing for a Claude Code session that is seeing ROAG for the
-first time. It covers milestones 0–19d. `docs/DESIGN.md` is the source of
+first time. It covers milestones 0–21e. `docs/DESIGN.md` is the source of
 truth for rules and art; this file explains how to work and what comes next.
 
 ## What ROAG is
@@ -164,18 +164,17 @@ systems: no needs, jobs, inventories, money or goals.
   Space + drag fix): **20 and 21 are pushed but not deployed** — deploy
   only when the owner asks (`game.yml` must pass, then run `pages.yml`).
   The owner confirmed Space + drag panning works.
-- **20d (a gentler first minute) is NOT on main.** It is on the pushed
-  branch `wip/20d-gentler-first-minute`, for two reasons: the owner has not
-  listened to it yet (music and ambience changes need their ears), and
-  with it on top of milestone 21 the full `flutter test` run hung (no
-  result in 400 s; `music_test` and `polish_test` pass on their own).
-  Next session: check out that branch, find the hanging test (run the test
-  files one at a time with a timeout), fix it, serve the build, let the
-  owner listen at `/roag/?seed=4242` (a new, empty town), and merge only
-  after their approval. What it does is in that branch's `docs/DESIGN.md`
-  §20d: ambience fades in over 10 s on every load; an empty town starts
-  with a breeze and birdsong for a minute, waits 45 s for its first tune,
-  and its first six blocks settle over 0.5 s.
+- **20d (a gentler first minute) is on `main`**, approved by the owner on
+  22 December 2026 (not deployed). Ambience fades in over 10 s on every
+  load; an empty town starts with a breeze and birdsong for a minute, waits
+  45 s for its first tune, and its first six blocks settle over 0.5 s.
+  An earlier full `flutter test` run on the old Linux machine hung with it.
+  That was not reproduced: the suite (176 tests) passed repeatedly on the
+  owner's Mac and once on Linux CI, and the cause is unknown. If it comes
+  back, start from the last test named in the output.
+- **Test order:** two tests in `controls_test.dart` fail under
+  `--test-randomize-ordering-seed=1`, because the file's tests share one
+  game. The normal order is fine.
 - **Milestone 20** (owner's go-ahead): 20a speed buttons are pictures (and
   pause always shows bars); 20b hamlets get a lantern by their first door
   and fishing hamlets an evening mist on their water (trade now decided in
@@ -334,14 +333,13 @@ gardens, carts) and 18a (separate hamlets) are finished and deployed; 19
 (hamlet trades, worn trails, landscape farms, gathering tunes) and 16b
 (picture buttons) are finished and deployed, with the
 playtest fix and performance pass above. 20a–c and 21a–e are finished and
-pushed but not deployed; 20d waits on its own branch (see the state notes). The owner approved 13a and 13b by
+pushed but not deployed; 20d is on `main` too, also not deployed. The owner approved 13a and 13b by
 ear and played 15 once (reporting the zoom lag and reflections under
 boardwalks, both addressed); nothing since has been played on real devices.
 
 - **First, for a fresh session on a new machine:** read this file and
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
-  repo root (expect 175 passing on `main`), then sort out 20d as described
-  in the state notes before anything else.
+  repo root (expect 176 passing on `main`).
 - **Ask the owner what to do next.** Nothing further is planned. Offer to
   confirm the performance pass on their device first; cheaper edits (see
   "Not done" above) are the open optimisation. Offer a
@@ -356,8 +354,8 @@ boardwalks, both addressed); nothing since has been played on real devices.
     carry no lamps, signs or benches; boardwalks cost 5 to route through.
 - **The owner declined for now:** share links ("Copy link") and removing
   the first-play hint toast.
-- **Ideas the owner was offered and hasn't picked yet:** none open; 20d is
-  waiting as above. The owner's standing request is a playtest of 15–21 on
+- **Ideas the owner was offered and hasn't picked yet:** none open.
+  The owner's standing request is a playtest of 15–21 on
   their own devices before more features.
 - A note recorded after milestone 9 about named towns and terrain
   exploration is covered by milestone 10.

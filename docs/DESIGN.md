@@ -191,6 +191,7 @@ Update it as work lands.
 | 20a | Speed buttons as pictures | **Done** |
 | 20b | Hamlet lanterns and evening mist by fishers | **Done** |
 | 20c | Well-worn trails become lanes | **Done** |
+| 20d | A gentler first minute | **Done** (owner approved by ear) |
 | 21a | Old houses gather moss and taller ivy | **Done** |
 | 21b | Seasonal life: ducklings, dragonflies, skaters | **Done** |
 | 21c | Residents react to the weather | **Done** |
@@ -1683,6 +1684,19 @@ never removed otherwise.
 
 Checked in the browser: the 120-home test village run at four times speed
 from day 9.3 to day 20.5 kept 57 lane cells in its save.
+
+### 20d · A gentler first minute
+
+Every load fades the ambience in over ten seconds instead of starting at
+full volume. A town that is empty when it loads (a new town) also:
+
+- starts with a soft breeze and, in daylight, birdsong, held for a minute
+  and easing back to the usual mix over the next twenty seconds;
+- waits 45 seconds before its first tune instead of 4;
+- lets its first six raised blocks settle in over half a second instead of
+  a quarter.
+
+There are no prompts or hints.
 
 ## 21 · Towns that live longer
 

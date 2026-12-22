@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roag/celebrations.dart';
 import 'package:roag/music.dart';
@@ -169,7 +171,7 @@ void main() {
       }
     }
     times.sort();
-    expect(times.first, closeTo(MusicPlayer.firstDelay, .5));
+    expect(times.first, closeTo(4, .5));
     final gaps = [
       for (var i = 1; i < times.length; i++)
         if (times[i] - times[i - 1] > 20) times[i] - times[i - 1],
@@ -240,5 +242,17 @@ void main() {
       if (festive[i] - festive[i - 1] > 20) spans.add(festive[i]);
     }
     expect(spans, isEmpty);
+  });
+
+  test('a new town waits longer before its first tune', () {
+    final player = MusicPlayer(7)..firstDelay = 45;
+    final mood = Mood.at(1.3, Weather(7, 1.3));
+    var first = double.infinity;
+    for (var t = 0.0; t < 120 && first.isInfinite; t += .25) {
+      for (final (_, at, _) in player.due(t, () => mood)) {
+        first = math.min(first, at);
+      }
+    }
+    expect(first, closeTo(45, .5));
   });
 }

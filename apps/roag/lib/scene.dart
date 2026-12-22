@@ -214,11 +214,18 @@ class TownLayout {
 
 /// short, foot-anchored deformation of an edited cell.
 class BlockMotion {
-  BlockMotion(this.x, this.y, this.start, this.raising);
+  BlockMotion(
+    this.x,
+    this.y,
+    this.start,
+    this.raising, {
+    this.duration = standard,
+  });
   final int x, y;
   final double start;
   final bool raising;
-  static const duration = .24;
+  final double duration;
+  static const standard = .24, gentle = .5; // the first blocks of a new town
 
   void draw(
     Canvas canvas,

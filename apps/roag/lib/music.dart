@@ -760,7 +760,9 @@ class MusicPlayer {
   final int seed;
   final Landscape land;
   Piece? _last; // the one before, so the next can avoid it
-  static const lookahead = .6, firstDelay = 4.0;
+  static const lookahead = .6;
+  // seconds of quiet before the first piece; a new town waits longer (20d).
+  double firstDelay = 4;
 
   Piece? piece;
   int _index = 0, _bar = 0;

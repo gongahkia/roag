@@ -111,6 +111,9 @@ class RoagGame extends Game {
   final _rowPaint = ui.Paint()..filterQuality = ui.FilterQuality.none;
   int _detailsRevision = 0;
   double clock = 0; // seconds since load
+  // an empty town at load: its first minute is gentler (20d).
+  bool _fresh = false;
+  int _gentleLeft = 6;
   static const fadeTime = .4;
   final _moving = <int, BlockMotion>{};
   final _born = <int, double>{}; // detail key -> when it appeared
@@ -183,6 +186,8 @@ class RoagGame extends Game {
       }
     }
     town.now = day;
+    _fresh = town.storeys.isEmpty;
+    if (_fresh) _player.firstDelay = 45; // let the land be heard first
     residents = Residents(town, secondsPerDay: secondsPerDay);
     _weatherArt = WeatherArt(terrain);
     camera = Vector2(size.x / 2, size.y / 2);
@@ -316,7 +321,16 @@ class RoagGame extends Game {
     _before.putIfAbsent(i, () => (town.storeys[i] ?? 0, town.builtAt[i]));
     final changed = _raising! ? town.raise(x, y) : town.lower(x, y);
     if (!changed) return;
-    _moving[terrain.index(x, y)] = BlockMotion(x, y, clock, _raising!);
+    // a new town's first few blocks settle in slowly.
+    final gentle = _fresh && _gentleLeft > 0 && _raising!;
+    if (gentle) _gentleLeft--;
+    _moving[terrain.index(x, y)] = BlockMotion(
+      x,
+      y,
+      clock,
+      _raising!,
+      duration: gentle ? BlockMotion.gentle : BlockMotion.standard,
+    );
     onEdit?.call();
     _effect(_raising! ? town.heightAt(x, y) : -1);
   }
@@ -383,8 +397,17 @@ class RoagGame extends Game {
       zoom: zoom,
     );
     final duck = playing ? .7 : 1.0; // ambience steps back under the music
+    // the land fades in over ten seconds; a new town also starts with a
+    // soft breeze and birdsong for its first minute, then eases off.
+    final rise = math.min(1.0, clock / 10);
+    final early = _fresh ? (1 - (clock - 60) / 20).clamp(0.0, 1.0) : 0.0;
+    final daylight = 1 - Daylight(day, landscape).night;
     for (final e in mix.entries) {
-      if (e.key != 'shore') sound.loop(e.key, e.value * duck);
+      if (e.key == 'shore') continue;
+      var v = e.value;
+      if (e.key == 'wind') v = math.max(v, .14 * early);
+      if (e.key == 'birds') v = math.max(v, .16 * early * daylight);
+      sound.loop(e.key, v * duck * rise);
     }
     final shore = mix['shore'] ?? 0;
     if (clock >= _waveAt) {
@@ -618,7 +641,7 @@ class RoagGame extends Game {
     );
     _lap('residents');
     final moving = _moving.length;
-    _moving.removeWhere((_, m) => clock - m.start >= BlockMotion.duration);
+    _moving.removeWhere((_, m) => clock - m.start >= m.duration);
     if (_moving.length != moving) _sceneDirty = true;
     final before = _born.length;
     _born.removeWhere((_, t) => clock - t >= fadeTime);
