@@ -1711,7 +1711,8 @@ Houses keep changing long after they are built:
 - **Moss** gathers on about half the visible house roofs in temperate and
   mushroom-forest towns, from day 14 to 22 after building, thickening ten
   days later. It is code-drawn speckles on the roof and hides under snow.
-  Desert, tundra and crystal towns stay free of moss.
+  Desert, tundra and crystal towns stay free of moss; they age in their own
+  ways since 23a.
 
 Both follow the blocks' build days like all growth, so nothing is saved.
 
@@ -1827,3 +1828,27 @@ eight clicks and a 25-cell drag (three runs after):
 Checked: 42 whole-map pictures (seven towns, all landscapes, with shadows and
 lights) match the build before pixel for pixel; tests of the new timing and
 of random building while drawing. Not tried on a phone.
+
+## 23 · More variety
+
+The owner's go-ahead (22 December 2026) covers six layers, built one at a
+time: ageing in every landscape, seasonal life on land, more people, things
+people do together, weather, then new landscapes. No hints or lists announce
+any of it. Pack sprites come first; what is drawn in code is named here.
+
+| Layer | What | State |
+|---|---|---|
+| 23a | Old houses age in every landscape | Built, waiting for the owner's look |
+
+**23a.** The same half of the old houses that gather moss in temperate and
+mushroom towns now age elsewhere too, from day 14–22, with a fuller stage ten
+days later. `_patina` in `detail_art.dart` draws it; nothing new is saved.
+
+- **Desert:** sun-bleached speckles on the roof and sand drifted against one
+  side of the wall. Drawn in code.
+- **Tundra:** pale and orange lichen on the roof when it is clear of snow, and
+  icicles under the eaves when it is not. Drawn in code.
+- **Crystal highlands:** small crystals on the roof, a violet one joining the
+  first later. These are the pack's crystals, recoloured.
+
+Temperate and mushroom towns look as before.

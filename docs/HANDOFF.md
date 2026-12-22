@@ -191,6 +191,9 @@ systems: no needs, jobs, inventories, money or goals.
   `Details.trades`, `Details.fishingWater`); 20c trails worn deep beside a
   road become lanes, saved in a new optional `lanes` list (the first new
   save field since 10b; old saves load with none).
+- **Milestone 23** (more variety, DESIGN.md §23, six layers with the
+  owner's go-ahead): 23a ageing in every landscape is built on `feat/ageing`,
+  not merged or deployed; next is 23b, seasonal life on land.
 - **Milestone 21** (owner's go-ahead, five layers): 21a old roofs gather
   moss (temperate and mushroom towns) and ivy climbs to the second floor;
   21b spring ducklings, summer dragonflies and winter skaters on frozen
@@ -348,7 +351,7 @@ boardwalks, both addressed); nothing since has been played on real devices.
 
 - **First, for a fresh session on a new machine:** read this file and
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
-  repo root (expect 184 passing).
+  repo root (expect 185 passing).
 - **Ask the owner what to do next.** Nothing further is planned. Offer to
   confirm the performance pass on their phone first (the owner approved the
   feel of milestone 22 on 22 December 2026, and it is deployed). Offer a

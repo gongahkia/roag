@@ -531,28 +531,20 @@ void drawDetail(
               : flowers.$2,
         );
       }
-    case Kind.moss:
-      // soft green speckles on the roof, hidden under snow.
-      if (look.season.snow > .3) return;
+    case Kind.patina:
       final h = town?.heightAt(d.x, d.y) ?? 0;
       if (h == 0) return;
-      final roof = (d.y - h) * _c - (town?.lift(d.x, d.y) ?? 0);
-      final seedBits = hash(d.x, d.y, 36);
-      for (var k = 0; k < (d.variant == 1 ? 7 : 16); k++) {
-        final r = hash(seedBits, k);
-        _fill.color = r.isEven
-            ? const Color(0xcc5f7d3a)
-            : const Color(0xcc7d9a48);
-        canvas.drawRect(
-          Rect.fromLTWH(
-            left + 2 + (r >> 2) % 8,
-            roof + 4 + (r >> 6) % 5,
-            1 + (r >> 10) % 2,
-            1,
-          ),
-          _fill,
-        );
-      }
+      final base = top + _c - (town?.lift(d.x, d.y) ?? 0);
+      _patina(
+        canvas,
+        atlas,
+        land,
+        Offset(left, base - (h + 1) * _c), // the roof tile's corner
+        base,
+        hash(d.x, d.y, 36),
+        old: d.variant == 2,
+        snow: look.season.snow,
+      );
     case Kind.ivy:
       // leaves climbing the ground floor from the bottom, column by column;
       // on old houses, on up the next floor.
@@ -588,6 +580,81 @@ void drawDetail(
       final inset = planted && seen.$1 != s && s != 'oak' ? 2.0 : 0.0;
       final dst = Rect.fromLTWH(left + d.dx, top + d.dy, _c, _c).deflate(inset);
       atlas.draw(canvas, seen.$1, dst, paint: seen.$2);
+  }
+}
+
+// how an old house shows its age (21a, 23a). All drawn in code, apart from the
+// crystals, which are the pack's.
+void _patina(
+  Canvas canvas,
+  SpriteAtlas atlas,
+  Landscape land,
+  Offset roof,
+  double base,
+  int seed, {
+  required bool old,
+  required double snow,
+}) {
+  final left = roof.dx, top = roof.dy;
+  void dot(double x, double y, double w, double h, Color c) =>
+      canvas.drawRect(Rect.fromLTWH(x, y, w, h), _fill..color = c);
+  // soft speckles over the roof.
+  void speckle(int count, Color a, Color b) {
+    for (var k = 0; k < count; k++) {
+      final r = hash(seed, k);
+      dot(
+        left + 2 + (r >> 2) % 8,
+        top + 4 + (r >> 6) % 5,
+        1.0 + (r >> 10) % 2,
+        1,
+        r.isEven ? a : b,
+      );
+    }
+  }
+
+  final snowy = snow > .3;
+  switch (land) {
+    case Landscape.temperate || Landscape.mushroomForest:
+      if (snowy) return; // moss hides under snow
+      speckle(old ? 16 : 7, const Color(0xcc5f7d3a), const Color(0xcc7d9a48));
+    case Landscape.desert:
+      // sun-bleached roofs, and sand drifted against one side of the wall.
+      speckle(old ? 16 : 8, const Color(0xb3f3dcae), const Color(0x99e2c08a));
+      final right = seed.isEven, reach = old ? 9 : 5;
+      for (var k = 0; k < reach; k++) {
+        final tall = ((reach - k) * .5).ceilToDouble();
+        final x = left + (right ? 11 - k : k);
+        dot(x, base - tall, 1, tall, const Color(0xffd0904f));
+        dot(x, base - tall, 1, 1, const Color(0xffffdda0));
+      }
+    case Landscape.tundra:
+      if (!snowy) {
+        speckle(old ? 14 : 6, const Color(0xccc3c98a), const Color(0xccd19a4e));
+        return;
+      }
+      // icicles along the eaves.
+      for (var k = 0; k < (old ? 5 : 3); k++) {
+        final r = hash(seed, k, 1), x = left + 1 + k * 2 + (old ? 0 : r % 5);
+        final long = 1.0 + (r >> 5) % (old ? 3 : 2);
+        dot(x, top + _c, 1, long, const Color(0xffd9f1fa));
+        dot(x, top + _c + long, 1, 1, const Color(0xb39fd0e6));
+      }
+    case Landscape.crystalHighlands:
+      final at = 1.0 + seed % 4;
+      atlas.draw(
+        canvas,
+        'wild-crystal',
+        Rect.fromLTWH(left + at, top + 1, 6, 6),
+        paint: _tint(const Color(0xff68d8d2)),
+      );
+      if (old) {
+        atlas.draw(
+          canvas,
+          'wild-crystal-edge',
+          Rect.fromLTWH(left + (at < 3 ? 7 : 0), top + 4, 5, 5),
+          paint: _tint(const Color(0xffb98af0)),
+        );
+      }
   }
 }
 

@@ -84,27 +84,35 @@ void main() {
       for (final d in Growth(Details(tall(day)), day).items)
         if (d.kind == kind) d,
     ];
-    expect(grown(13, Kind.moss), isEmpty); // not before two weeks
-    final some = grown(23, Kind.moss), more = grown(40, Kind.moss);
+    expect(grown(13, Kind.patina), isEmpty); // not before two weeks
+    final some = grown(23, Kind.patina), more = grown(40, Kind.patina);
     expect(some, isNotEmpty);
     expect(more.length, greaterThan(some.length ~/ 2));
     expect(more.where((d) => d.variant == 2), isNotEmpty);
     expect(more.length, lessThan(21)); // about half the roofs
     expect(grown(12, Kind.ivy).where((d) => d.variant == 3), isEmpty);
     expect(grown(30, Kind.ivy).where((d) => d.variant == 3), isNotEmpty);
-    // the dry and snowy lands stay free of moss.
-    final desert = Terrain(0x80000001);
-    final dry = Town(desert)..now = 0;
-    for (var k = 0; k < desert.ground.length; k += 97) {
-      if (dry.storeys.length > 30) break;
-      final x = k % desert.width, y = k ~/ desert.width;
-      if (desert.at(x, y) == Ground.meadow) dry.raise(x, y);
+  });
+
+  test('old houses show their age in every landscape', () {
+    for (final land in Landscape.values) {
+      final t = Terrain(36, landscape: land), town = Town(t)..now = 0;
+      for (var k = 0; k < t.ground.length; k += 97) {
+        if (town.storeys.length > 30) break;
+        final x = k % t.width, y = k ~/ t.width;
+        if (t.at(x, y) == Ground.meadow) town.raise(x, y);
+      }
+      Iterable<Detail> aged(double day) {
+        town.now = day;
+        return Growth(
+          Details(town),
+          day,
+        ).items.where((d) => d.kind == Kind.patina);
+      }
+
+      expect(aged(13), isEmpty, reason: land.label);
+      expect(aged(60), isNotEmpty, reason: land.label);
     }
-    dry.now = 60;
-    expect(
-      Growth(Details(dry), 60).items.where((d) => d.kind == Kind.moss),
-      isEmpty,
-    );
   });
 
   test('the next change is exactly when something new appears', () {
