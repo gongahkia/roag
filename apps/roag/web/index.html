@@ -8,6 +8,27 @@
   <meta name="description" content="A calm town that grows where you build.">
   <title>ROAG</title>
   <link rel="icon" href="data:,">
+  <script>
+    // start the two big downloads now, not once Flutter's loader has run.
+    // the engine choice mirrors flutter_bootstrap.js; a wrong guess only costs a download.
+    {
+      const blink = navigator.vendor === 'Google Inc.' || navigator.userAgent.includes('Edg/');
+      const lean = blink && window.ImageDecoder && Intl.v8BreakIterator && Intl.Segmenter;
+      const kit = lean ? 'canvaskit/chromium/canvaskit' : 'canvaskit/canvaskit';
+      for (const [rel, as, href] of [
+        ['preload', 'fetch', kit + '.wasm'],
+        ['modulepreload', '', kit + '.js'],
+        ['preload', 'script', 'main.dart.js'],
+      ]) {
+        const link = document.createElement('link');
+        link.rel = rel;
+        if (as) link.as = as;
+        if (as !== 'script') link.crossOrigin = 'anonymous';
+        link.href = href;
+        document.head.append(link);
+      }
+    }
+  </script>
   <style>
     html,body{margin:0;height:100%;background:#2f4a3a;overflow:hidden}
     @font-face{font-family:PixeloidSans;src:url(assets/assets/fonts/PixeloidSans.ttf)}
