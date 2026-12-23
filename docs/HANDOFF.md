@@ -166,7 +166,7 @@ systems: no needs, jobs, inventories, money or goals.
 - **State at the end of 20 December 2026.** Milestones 0–19d, 16b, 20a–c
   and 21a–e are done and pushed to `origin/main`; all 175 tests passed at
   21e (`8ab269e1`). On 22 December 2026 the owner had 20, 21,
-  20d and then 22 deployed: **the live site is `009d9d91`** (22, plus all of 23, smoother big towns, the trackpad fix,
+  20d and then 22 deployed: **the live site is `73cc328a`** (22, plus all of 23 and 24, smoother big towns, the trackpad fix,
   night boats on small lakes and opening before the whole map is painted, plus
   Undo and Redo kept clear of Menu on phones, plus early downloads in
   `web/index.html`, plus recorded sounds in Safari and narrow
@@ -385,7 +385,7 @@ boardwalks, both addressed); nothing since has been played on real devices.
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
   repo root (expect 218 passing).
 - **Milestone 24 is built** (DESIGN.md §24: street music, sea life, ten new
-  landmarks) and waits for the owner's look. Milestone 23 is finished. In general: get the owner's look at each
+  landmarks) and live. Nobody has judged its sounds by ear yet. Milestone 23 is finished. In general: get the owner's look at each
   layer before starting the next. Offer to
   confirm the performance pass on their phone first (the owner approved the
   feel of milestone 22 on 22 December 2026, and it is deployed). Offer a
