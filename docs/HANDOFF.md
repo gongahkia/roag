@@ -132,7 +132,7 @@ systems: no needs, jobs, inventories, money or goals.
   - `?time=DAY`: an unsaved, empty preview. The fraction is the time of day
     (0 dawn, .375 noon, .7 dusk, .86 night). Days 0–5 are spring, 5–10 summer,
     10–15 autumn and 15–20 winter.
-  - `?weather=clear|cloudy|rain|snow|fog|dust|spores|glints`
+  - `?weather=clear|cloudy|rain|snow|fog|dust|spores|glints|storm|windy|rainbow`
   - `?daylen=SECONDS`
   - `?audio=ambient|music|off`
 - **Preview seeds:**
@@ -195,7 +195,7 @@ systems: no needs, jobs, inventories, money or goals.
 - **Milestone 23** (more variety, DESIGN.md §23, six layers with the
   owner's go-ahead): 23a ageing in every landscape is deployed; so are 23b,
   seasonal life on land, 23c, more people, and 23d, things people do
-  together; next is 23e, weather.
+  together. 23e, weather, is built and waits for the owner's look.
 - **Milestone 21** (owner's go-ahead, five layers): 21a old roofs gather
   moss (temperate and mushroom towns) and ivy climbs to the second floor;
   21b spring ducklings, summer dragonflies and winter skaters on frozen
@@ -353,7 +353,7 @@ boardwalks, both addressed); nothing since has been played on real devices.
 
 - **First, for a fresh session on a new machine:** read this file and
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
-  repo root (expect 192 passing).
+  repo root (expect 196 passing).
 - **Milestone 23 is under way** (DESIGN.md §23): get the owner's look at each
   layer before starting the next. Offer to
   confirm the performance pass on their phone first (the owner approved the

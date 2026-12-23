@@ -22,6 +22,10 @@ class Moments {
     _centre = blocks.isEmpty
         ? Offset(t.width * 6.0, t.height * 6.0)
         : centre(blocks.keys.first);
+    middle = blocks.isEmpty
+        ? _centre
+        : blocks.keys.fold(Offset.zero, (a, i) => a + centre(i)) /
+              blocks.length.toDouble();
     for (final d in details.items) {
       if (d.kind == Kind.fountain ||
           d.kind == Kind.stall ||
@@ -37,6 +41,9 @@ class Moments {
   final int seed;
   final Landscape land;
   late final Offset _centre;
+
+  /// the middle of the town, or of the map before there is one.
+  late final Offset middle;
 
   /// the whole day in a season whose evening has the lanterns.
   static int lanternDay(int seed, int season) {

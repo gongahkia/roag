@@ -1842,6 +1842,7 @@ any of it. Pack sprites come first; what is drawn in code is named here.
 | 23b | Seasonal life on land | **Done** |
 | 23c | People | **Done** |
 | 23d | Things people do together | **Done** |
+| 23e | Weather | **Built, waiting for the owner's look** |
 
 **23a.** The same half of the old houses that gather moss in temperate and
 mushroom towns now age elsewhere too, from day 14–22, with a fuller stage ten
@@ -1905,3 +1906,21 @@ up. Nothing is saved.
 The tables, food, basket, book and campfire are pack sprites. The picnic
 blanket, the cards, the fire's glow and the umbrellas are drawn in code: the
 pack's umbrella lies on its side and its cards fill a whole tile.
+
+**23e.** `skies.dart` adds four kinds of sky on top of the ones already picked.
+The seed and the day decide them, so nothing is saved and no old sky changes.
+
+- **Rainbow:** when rain gives way to a dry half-day, a faint bow stands over
+  the middle of the town for a while, by day only.
+- **Distant lightning:** some rain (most of all in summer) has a soft glow at
+  the edge of the view about every thirteen seconds. It swells once and fades,
+  and never flickers. There is no thunder.
+- **Windy days:** some dry half-days (most of all in autumn). Leaves, petals,
+  sand or snow blow past in gusts, with curls of air. Windmills and clouds go
+  faster, smoke leans, and the wind is a little louder. Dry bushes bowl over
+  open desert.
+- **Great northern lights:** the tundra already had an aurora on clear nights.
+  About one night in three it is now taller and brighter, in rays.
+
+All of it is drawn in code. `?weather=` also takes `storm`, `windy` and
+`rainbow`.

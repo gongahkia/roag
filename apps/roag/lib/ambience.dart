@@ -67,6 +67,7 @@ Map<String, double> ambientMix(
       .45,
       .06 +
           .2 * weather.cloud +
+          .2 * weather.wind +
           .15 * weather.fog +
           .12 * winter +
           .1 * weather.snow,

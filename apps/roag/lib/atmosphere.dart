@@ -57,11 +57,12 @@ extension RegionalArt on WeatherArt {
     Rect view,
     double t,
     double amount,
-    Map<int, List<Offset>> sources,
-  ) {
+    Map<int, List<Offset>> sources, [
+    double show = 0,
+  ]) {
     if (amount <= 0 || view.isEmpty) return;
     if (terrain.landscape == Landscape.tundra) {
-      _aurora(canvas, view, t, amount);
+      _aurora(canvas, view, t, amount, show);
     } else if (sources.isNotEmpty) {
       final near = view.inflate(48);
       for (final row in sources.values) {
@@ -73,7 +74,9 @@ extension RegionalArt on WeatherArt {
   }
 
   // a curtain of light across the snow, with a bright folded lower edge.
-  void _aurora(Canvas canvas, Rect view, double t, double amount) {
+  // On the great nights ([show]) it is brighter and taller, in rays, with a
+  // rose fringe (23e).
+  void _aurora(Canvas canvas, Rect view, double t, double amount, double show) {
     const gap = 210.0;
     final paint = Paint();
     // including folds and colour falloff, each band extends from -14 to 159.
@@ -90,7 +93,13 @@ extension RegionalArt on WeatherArt {
         final y =
             base + 20 * math.sin(phase) + 7 * math.sin(phase * 3 - t * .25);
         final a = amount * (.65 + .35 * math.sin(phase * 2 + t * .37));
-        final height = 42 + 15 * math.cos(phase * 2) + _h(i, band, 213) % 11;
+        final ray =
+            show * (.5 + .5 * math.sin(i * .9 + t * .5 + 3 * math.sin(phase)));
+        final height =
+            42 +
+            15 * math.cos(phase * 2) +
+            _h(i, band, 213) % 11 +
+            show * (22 + 26 * ray);
         final n = points.length;
         points.addAll([
           Offset(x, y - height),
@@ -100,8 +109,13 @@ extension RegionalArt on WeatherArt {
         ]);
         colours.addAll([
           const Color(0x00000000),
-          Color.fromRGBO(158, 103, 255, a * (.08 + .04 * math.sin(i + phase))),
-          Color.fromRGBO(68, 255, 173, a * .29),
+          Color.fromRGBO(
+            158 + (70 * show).round(),
+            103,
+            255 - (45 * show).round(),
+            a * (.08 + .04 * math.sin(i + phase) + show * (.10 + .16 * ray)),
+          ),
+          Color.fromRGBO(68, 255, 173, a * (.29 + show * (.16 + .14 * ray))),
           const Color(0x00000000),
         ]);
         if (n == 0) continue;

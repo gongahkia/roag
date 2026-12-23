@@ -11,6 +11,7 @@ import 'terrain.dart';
 import 'terrain_image.dart' show cellPixels;
 
 part 'atmosphere.dart';
+part 'skies.dart';
 part 'moments.dart';
 
 /// the sky for a half-day slot, picked by seed and season, blending in from
@@ -24,8 +25,10 @@ class Weather {
     final slot = (day * 2).floor();
     final now = _pick(seed, slot, landscape);
     final into = day * 2 - slot, blend = (into / .16).clamp(0.0, 1.0);
-    if (blend >= 1 || slot <= 0) return now;
+    if (slot <= 0) return now;
     final before = _pick(seed, slot - 1, landscape);
+    final bow = _bowAfter(before, now, slot, into);
+    if (blend >= 1) return bow > 0 ? now._with(bow: bow) : now;
     double mix(double a, double b) => a + (b - a) * blend;
     return Weather._(
       mix(before.cloud, now.cloud),
@@ -36,6 +39,9 @@ class Weather {
       dust: mix(before.dust, now.dust),
       spores: mix(before.spores, now.spores),
       glints: mix(before.glints, now.glints),
+      storm: mix(before.storm, now.storm),
+      wind: mix(before.wind, now.wind),
+      bow: bow,
     );
   }
 
@@ -48,7 +54,24 @@ class Weather {
     this.dust = 0,
     this.spores = 0,
     this.glints = 0,
+    this.storm = 0,
+    this.wind = 0,
+    this.bow = 0,
   });
+
+  Weather _with({double? storm, double? wind, double? bow}) => Weather._(
+    cloud,
+    rain,
+    snow,
+    fog,
+    name,
+    dust: dust,
+    spores: spores,
+    glints: glints,
+    storm: storm ?? this.storm,
+    wind: wind ?? this.wind,
+    bow: bow ?? this.bow,
+  );
 
   /// a fixed sky by name for dev previews.
   static Weather? named(String? name) => switch (name) {
@@ -60,13 +83,40 @@ class Weather {
     'spores' => Weather._(.35, 0, 0, 0, 'spores', spores: 1),
     'glints' => Weather._(.1, 0, 0, 0, 'glints', glints: 1),
     'fog' => Weather._(.4, 0, 0, 1, 'fog'),
+    'storm' => Weather._(1, 1, 0, 0, 'storm', storm: 1),
+    'windy' => Weather._(.3, 0, 0, 0, 'windy', wind: 1),
+    'rainbow' => Weather._(.3, 0, 0, 0, 'rainbow', bow: 1),
     _ => null,
   };
 
   final double cloud, rain, snow, fog, dust, spores, glints; // 0..1 each
+  /// distant lightning, a windy day, and a rainbow after rain (23e).
+  final double storm, wind, bow;
   final String name;
 
+  // some rain brings a far-off storm, most of all in summer, and some dry
+  // half-days are windy, most of all in autumn. Neither changes the sky that
+  // was picked.
   static Weather _pick(int seed, int slot, Landscape landscape) {
+    final sky = _pickSky(seed, slot, landscape);
+    if (slot <= 1) return sky;
+    final season = Seasons(slot / 2).index, r = hash01(seed, slot, 98);
+    if (sky.rain > 0) {
+      return r < (season == 1 ? .6 : .3) ? sky._with(storm: 1) : sky;
+    }
+    if (sky.fog + sky.snow + sky.dust + sky.spores > 0) return sky;
+    return r < (season == 2 ? .4 : .22) ? sky._with(wind: 1) : sky;
+  }
+
+  // the sun comes out after rain: by day, for about half a minute.
+  static double _bowAfter(Weather before, Weather now, int slot, double into) {
+    if (before.rain == 0 || now.rain + now.fog + now.snow > 0) return 0;
+    final (from, to) = slot.isEven ? (.14, .52) : (.08, .36);
+    final p = (into - from) / (to - from);
+    return p <= 0 || p >= 1 ? 0 : math.min(1.0, math.min(p, 1 - p) * 5);
+  }
+
+  static Weather _pickSky(int seed, int slot, Landscape landscape) {
     if (slot <= 0) return named('clear')!; // a fair start
     final r = hash01(seed, slot, 97);
     final season = Seasons(slot / 2).index;
@@ -196,17 +246,24 @@ class WeatherArt {
     }
   }
 
-  void smoke(Canvas canvas, Offset tip, double t, Color color) {
+  void smoke(
+    Canvas canvas,
+    Offset tip,
+    double t,
+    Color color, [
+    double wind = 0,
+  ]) {
     final phase = t * .27 + tip.dx * .23 + tip.dy * .11;
     for (var i = 0; i < 3; i++) {
       final p = (phase + i / 3) % 1;
       final size = 1 + (p * 4).floorToDouble();
-      final x = tip.dx + p * (6 + math.sin(t * 2 + p * 5) * 2) - size / 2;
+      final x =
+          tip.dx + p * (6 + 14 * wind + math.sin(t * 2 + p * 5) * 2) - size / 2;
       _paint.color = color.withValues(alpha: color.a * (1 - p));
       canvas.drawRect(
         Rect.fromLTWH(
           x.roundToDouble(),
-          (tip.dy - p * 19 - size).roundToDouble(),
+          (tip.dy - p * (19 - 8 * wind) - size).roundToDouble(),
           size,
           size,
         ),

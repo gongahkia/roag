@@ -16,6 +16,7 @@ import 'harbour.dart';
 import 'harbour_art.dart';
 import 'land_life.dart';
 import 'landmark_art.dart';
+import 'landmarks.dart';
 import 'music.dart';
 import 'residents.dart';
 import 'rng.dart';
@@ -125,6 +126,7 @@ class RoagGame extends Game {
   double _firstEdit = 0, _lastEdit = -9;
   _Derived? _next;
   double clock = 0; // seconds since load
+  double _blown = 0; // extra seconds for sails and clouds on windy days
   // an empty town at load: its first minute is gentler (20d).
   bool _fresh = false;
   int _gentleLeft = 6;
@@ -706,6 +708,7 @@ class RoagGame extends Game {
     _playMusic();
     _lap('audio');
     final sky = _sky;
+    _blown += dt * sky.wind * 1.6;
     residents
       ..wet = sky.rain
       ..fine = (1 - sky.rain - sky.fog - sky.snow - sky.cloud).clamp(0.0, 1.0);
@@ -962,12 +965,23 @@ class RoagGame extends Game {
       (1 - night) * (1 - weather.rain) * (1 - weather.snow) * (1 - flock),
     );
     _weatherArt
-      ..clouds(canvas, view, t, weather.cloud)
+      ..clouds(canvas, view, t + _blown, weather.cloud)
       ..rain(canvas, view, t, weather.rain)
       ..snowfall(canvas, view, t, weather.snow)
       ..dust(canvas, view, t, weather.dust)
       ..leaves(canvas, view, t, weather.rain > 0 ? 0 : season.autumn)
-      ..fog(canvas, view, t, weather.fog);
+      ..fog(canvas, view, t, weather.fog)
+      ..wind(
+        canvas,
+        view,
+        t,
+        weather.wind,
+        season,
+        (x, y) =>
+            terrain.inside(x, y) &&
+            !terrain.at(x, y).water &&
+            town.heightAt(x, y) == 0,
+      );
     final dim = weather.dim;
     final day0 = light.tint;
     final tint = ui.Color.from(
@@ -999,6 +1013,8 @@ class RoagGame extends Game {
         t,
         clear,
         _scene!.wildLights,
+        // about one night in three is a great one for northern lights.
+        hash(seed, (day - .5).floor(), 233) % 3 == 0 ? 1 : 0,
       );
       _harbour.lanternLights(canvas, view, clock, season.snow);
       canvas.drawPicture(_lights!);
@@ -1018,6 +1034,9 @@ class RoagGame extends Game {
         _fireGlow(canvas, ui.Offset(o.x, o.y), 24, o.alpha, night);
       }
     }
+    _weatherArt
+      ..rainbow(canvas, _moments.middle, weather.bow * (1 - night))
+      ..lightning(canvas, view, t, weather.storm);
     if (moment != null) _weatherArt.overhead(canvas, atlas, view, moment);
     if (target) _drawTarget(canvas);
     canvas.restore();
@@ -1064,6 +1083,7 @@ class RoagGame extends Game {
         x <= view.right + 6 &&
         y >= view.top &&
         y <= view.bottom + 4;
+    final wind = _sky.wind;
     final edits = <int, List<BlockMotion>>{};
     for (final m in _moving.values) {
       (edits[m.y] ??= []).add(m);
@@ -1116,7 +1136,9 @@ class RoagGame extends Game {
       }
       for (final m in scene.motion[y] ?? const <LandmarkMotion>[]) {
         if (m.roof.dx >= view.left - 24 && m.roof.dx <= view.right + 12) {
-          m.draw(canvas, atlas, clock, day);
+          // sails spin faster in the wind.
+          final t = m.kind == Landmark.windmill ? clock + _blown : clock;
+          m.draw(canvas, atlas, t, day);
         }
       }
       for (final m in edits[y] ?? const <BlockMotion>[]) {
@@ -1125,7 +1147,7 @@ class RoagGame extends Game {
       if (smokeColor.a > 0) {
         for (final tip in scene.chimneys[y] ?? const <ui.Offset>[]) {
           if (tip.dx >= view.left - 12 && tip.dx <= view.right) {
-            _weatherArt.smoke(canvas, tip, clock, smokeColor);
+            _weatherArt.smoke(canvas, tip, clock, smokeColor, wind);
           }
         }
       }
