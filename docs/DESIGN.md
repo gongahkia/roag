@@ -1840,6 +1840,7 @@ any of it. Pack sprites come first; what is drawn in code is named here.
 |---|---|---|
 | 23a | Old houses age in every landscape | **Done** |
 | 23b | Seasonal life on land | **Done** |
+| 23c | People | **Built, waiting for the owner's look** |
 
 **23a.** The same half of the old houses that gather moss in temperate and
 mushroom towns now age elsewhere too, from day 14–22, with a fuller stage ten
@@ -1874,3 +1875,15 @@ part of town never moves what is already in another.
   thirds of the time.
 
 The pack has no fox, snowman or antlered deer.
+
+**23c.** `company.dart` adds five kinds of people. About one home in four has
+a child or two from its second day (at most 40). They are extra residents, so
+the adults stay as they were. They run about near home, go in when it rains
+and to bed early, and wear no trails. Now and then someone fetches a
+neighbour for a stroll, side by side. Painters set up an easel facing water
+or plants, up to four in a town. Lute and harp players stand near corners,
+and passers-by stop to listen. In towns with long enough roads, one or two
+riders pass by day. The child (cut from a family tile), easel, instruments
+and rider are pack sprites. The music notes and the picture filling in on the
+canvas are drawn in code, and the rider is recoloured to stand out from the
+horse.

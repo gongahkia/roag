@@ -48,7 +48,8 @@ void main() {
       final (_, none) = settle(.2);
       expect(none.people, isEmpty);
       final (_, some) = settle(2);
-      expect(some.people, hasLength(4 + 1 + 2)); // the tall one houses three
+      final adults = some.people.where((p) => !p.child);
+      expect(adults, hasLength(4 + 1 + 2)); // the tall one houses three
     },
   );
 

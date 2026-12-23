@@ -12,6 +12,7 @@ import 'seasons.dart';
 import 'terrain.dart';
 import 'town.dart';
 
+part 'company.dart';
 part 'street_life.dart';
 
 const _c = 12.0;
@@ -30,16 +31,33 @@ enum Doing {
   haul,
   work, // bends over a pot, an anvil or a crystal
   celebrate, // dances or plays at the season's gathering
+  paint, // at an easel (23c)
+  play, // music in the street
+  listen, // to them
 }
 
 /// someone who lives in the town. Positions are world pixels at the feet.
 class Person {
-  Person(this.home, this.slot, this.sprite, this.tint, this.item);
+  Person(
+    this.home,
+    this.slot,
+    this.sprite,
+    this.tint,
+    this.item, {
+    this.child = false,
+  });
   int home; // the built cell they belong to
   final int slot; // which of that home's residents
   final String sprite;
   final Color tint;
   final bool item; // carries their own item rather than empty-handed
+  final bool child;
+  Person? _lead, _mate; // who they stroll beside, and who strolls beside them
+
+  /// walking or resting beside someone else (counted once per pair).
+  bool get strolling => _lead != null && _met;
+  int _side = 1; // which side of the leader they keep to
+  bool _met = false; // the leader has come to fetch them
   double x = 0, y = 0, ox = 0, oy = 0; // ox, oy: own spot within a cell
   List<int> route = const [];
   int step = 0;
@@ -69,7 +87,7 @@ class Person {
   bool get pitchfork => doing == Doing.tend || _stop?.activity == Doing.farm;
 }
 
-enum Critter { pet, duck, yard, rabbit, crab, butterfly, cart }
+enum Critter { pet, duck, yard, rabbit, crab, butterfly, cart, rider }
 
 /// an animal, anchored to a habitat or free to wander.
 class Animal {
@@ -316,6 +334,7 @@ class Residents {
       }
     }
     if (want.length > maxPeople) want.length = maxPeople;
+    next = math.min(next, _addChildren(want, day));
     final wanted = want.toSet();
     final present = <(int, int)>{};
     for (final p in people) {
@@ -337,6 +356,7 @@ class Residents {
         'folk-r0$body-c${col.toString().padLeft(3, '0')}',
         _tints[(h >> 11) % _tints.length],
         col != 104,
+        child: slot >= _firstChild,
       );
       final door = _homeDoor[home]!;
       p
@@ -364,6 +384,7 @@ class Residents {
   }
 
   void _leave(Person p) {
+    _part(p);
     p.leaving = true;
     p._stop = null;
     p._slot = null;
@@ -443,6 +464,13 @@ class Residents {
     _resize(Critter.cart, carts, (k) {
       final cell = roads[hash(t.seed, k, 90) % roads.length];
       return Animal(Critter.cart, 'yard-horse', cell, _cx(cell), _cy(cell));
+    });
+
+    // travellers on horseback pass along the same roads by day (23c).
+    final riders = roads.length < 30 ? 0 : math.min(2, structures ~/ 15);
+    _resize(Critter.rider, riders, (k) {
+      final cell = roads[hash(t.seed, k, 960) % roads.length];
+      return Animal(Critter.rider, 'rider', cell, _cx(cell), _cy(cell));
     });
 
     // sample habitats around the town once for all the roaming animals.
@@ -580,6 +608,7 @@ class Residents {
   }
 
   void _stopWalking(Person p) {
+    _part(p);
     p
       .._stop = null
       .._slot = null
@@ -590,8 +619,10 @@ class Residents {
 
   // somewhere to go next, by chance; no schedules. At night, home to bed.
   void _choose(Person p) {
+    _part(p);
     p._stop = null;
     final from = _cellAt(p.x, p.y);
+    if (p.child) return _playOut(p, from);
     final fest = celebrations?.at(_day);
     if (fest != null && _celebrate(p, fest, from)) return;
     p
@@ -613,7 +644,14 @@ class Residents {
     if (_siesta(p, from)) return;
     // in the rain, people hurry home or wait it out under the eaves.
     final raining = wet > .4;
-    if (!raining && _f >= .09 && _f < .76 && _visit(p, from)) return;
+    if (!raining && _f >= .09 && _f < .76) {
+      if (_perform(p, from) ||
+          _listen(p, from) ||
+          _stroll(p, from) ||
+          _visit(p, from)) {
+        return;
+      }
+    }
     final evening = fine > .5 && _f >= .6;
     int? to;
     Doing then = Doing.linger;
@@ -699,9 +737,15 @@ class Residents {
     if (stop != null) {
       p.doing = stop.activity;
       if (stop.facing != 0) p.facing = stop.facing;
-      p.wait = 6 + rng.nextDouble() * 7;
+      p.wait = switch (stop.activity) {
+        Doing.paint || Doing.play => 25 + rng.nextDouble() * 20,
+        Doing.listen => 10 + rng.nextDouble() * 10,
+        _ => 6 + rng.nextDouble() * 7,
+      };
       return;
     }
+    final mate = p._mate;
+    if (mate != null) p.facing = mate.x >= p.x ? 1 : -1;
     var plan = _plans[p] ?? Doing.linger;
     final slot = p._slot;
     if (plan == Doing.celebrate && slot != null) p.facing = slot.facing;
@@ -721,9 +765,9 @@ class Residents {
   // one in ten are night walkers. Returns game seconds until they wake.
   double _asleep(Person p) {
     final h = hash(t.seed, p.home, p.slot, 91);
-    if (h % 10 == 0) return 0;
+    if (h % 10 == 0 && !p.child) return 0;
     // fine evenings keep people out a little later.
-    final bed = .66 + (h >> 4) % 100 / 1000 + .05 * fine,
+    final bed = (p.child ? .58 : .66) + (h >> 4) % 100 / 1000 + .05 * fine,
         wake = .03 + (h >> 12) % 80 / 1000;
     if (_f < bed && _f >= wake) return 0;
     return ((wake - _f) % 1) * secondsPerDay;
@@ -739,6 +783,10 @@ class Residents {
       p.alpha = (p.alpha + (hidden ? -fade : fade)).clamp(0, 1);
       if (p._stop?.activity == Doing.farm && _snowy) _stopWalking(p);
       if (dt == 0) continue;
+      if (p._lead != null) {
+        _keepPace(p, dt);
+        continue;
+      }
       if (p.doing == Doing.walk) {
         _step(p, dt);
         continue;
@@ -758,7 +806,10 @@ class Residents {
       _wearAway(dt);
     }
     for (final a in animals) {
-      final hidden = a.gone || (a.kind == Critter.butterfly && !_butterflies);
+      final hidden =
+          a.gone ||
+          (a.kind == Critter.butterfly && !_butterflies) ||
+          (a.kind == Critter.rider && (_f < .08 || _f >= .7));
       a.alpha = (a.alpha + (hidden ? -fade : fade)).clamp(0, 1);
       if (dt > 0 && !hidden) _animal(a, dt);
     }
@@ -875,7 +926,12 @@ class Residents {
     final tx = _cx(cell) + (last ? p.ox + p.fx : p.ox * .5);
     final ty = _cy(cell) + (last ? p.oy + p.fy : p.oy * .5);
     final dx = tx - p.x, dy = ty - p.y, len = math.sqrt(dx * dx + dy * dy);
-    final move = walkSpeed * dt * (1 + .6 * wet.clamp(0, 1)); // hurrying
+    final pace = p.child
+        ? 1.7
+        : p._mate != null
+        ? .75
+        : 1.0;
+    final move = walkSpeed * pace * dt * (1 + .6 * wet.clamp(0, 1)); // hurrying
     if (dx.abs() > .3) p.facing = dx > 0 ? 1 : -1;
     p.stride += move;
     if (len <= move) {
@@ -883,7 +939,7 @@ class Residents {
         ..x = tx
         ..y = ty
         ..step = p.step + 1;
-      tread(cell);
+      if (!p.child) tread(cell); // light feet leave no trails
     } else {
       p
         ..x += dx / len * move
@@ -893,7 +949,14 @@ class Residents {
 
   // two walkers who meet sometimes stop to talk.
   void _chats() {
-    final walking = people.where((p) => p.doing == Doing.walk && !p.leaving);
+    final walking = people.where(
+      (p) =>
+          p.doing == Doing.walk &&
+          !p.leaving &&
+          !p.child &&
+          p._lead == null &&
+          p._mate == null,
+    );
     final byCell = <int, Person>{};
     for (final p in walking) {
       final c = _cellAt(p.x, p.y);
@@ -975,6 +1038,7 @@ class Residents {
       Critter.crab => 9.0,
       Critter.butterfly => 4.0,
       Critter.cart => 7.0,
+      Critter.rider => 14.0,
     };
     final dx = a.tx - a.x, dy = a.ty - a.y, len = math.sqrt(dx * dx + dy * dy);
     if (len > .2) {
@@ -1030,7 +1094,7 @@ class Residents {
           ..tx = _cx(cell) + rng.nextDouble() * 4 - 2
           ..ty = _cy(cell) + rng.nextDouble() * 2 - 1
           ..wait = rng.nextDouble() < .4 ? 4 + rng.nextDouble() * 8 : .3;
-      case Critter.cart:
+      case Critter.cart || Critter.rider:
         _cart(a);
       case Critter.duck:
         final x = a.cell % w + rng.nextInt(3) - 1;

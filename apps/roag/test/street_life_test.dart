@@ -202,7 +202,7 @@ void main() {
       ..raise(14, 12)
       ..raise(14, 12);
     final d = settle();
-    final p = residents.people.single;
+    final p = residents.people.where((p) => !p.child).single;
     void reachField() {
       for (var k = 0; k < 1500 && p.doing != Doing.farm; k++) {
         residents.update(.1, .2, 2.3);
@@ -281,7 +281,7 @@ void main() {
       (a) => a.kind == Critter.butterfly,
     );
     expect(butterfly.alpha, 1);
-    final p = residents.people.single;
+    final p = residents.people.where((p) => !p.child).single;
     List<Record> snapshot() => [
       (p.x, p.y, p.wait, p.doing, p.holding),
       for (final a in residents.animals) (a.x, a.y, a.tx, a.ty, a.hop, a.wait),

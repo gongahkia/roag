@@ -1191,6 +1191,7 @@ class RoagGame extends Game {
 
   void _drawPerson(ui.Canvas canvas, Person p) {
     final x = p.x.roundToDouble(), y = p.y.roundToDouble();
+    if (p.child) return _drawChild(canvas, p, x, y);
     final dance =
         p.doing == Doing.celebrate &&
         p.holding == null &&
@@ -1239,6 +1240,58 @@ class RoagGame extends Game {
         rod ? 0 : p.alpha,
         rod ? 12 : 8,
       );
+      if (p.doing != Doing.walk &&
+          (held == 'workshop-lute' || held == 'workshop-harp')) {
+        _drawNotes(canvas, p, x, y);
+      }
+    }
+  }
+
+  // the small figure out of the pack's family tile, at its own size.
+  void _drawChild(ui.Canvas canvas, Person p, double x, double y) {
+    final hop = p.doing == Doing.walk && (p.stride / 3).floor().isOdd ? 1 : 0;
+    _shadow.color = ui.Color.fromRGBO(0, 0, 0, .22 * p.alpha);
+    canvas.drawOval(ui.Rect.fromLTWH(x - 2.5, y - 1.5, 5, 2), _shadow);
+    final tile = atlas['folk-family'];
+    final src = ui.Rect.fromLTWH(tile.left + 7, tile.top + 6, 5, 6);
+    final dst = ui.Rect.fromLTWH(x - 2.5, y - 6 - hop, 5, 6);
+    _outline.colorFilter = ui.ColorFilter.mode(
+      ui.Color.fromRGBO(27, 23, 22, .75 * p.alpha),
+      ui.BlendMode.srcIn,
+    );
+    for (final o in const [(1.0, 0.0), (-1.0, 0.0), (0.0, 1.0), (0.0, -1.0)]) {
+      canvas.drawImageRect(
+        atlas.image,
+        src,
+        dst.shift(ui.Offset(o.$1, o.$2)),
+        _outline,
+      );
+    }
+    canvas.drawImageRect(
+      atlas.image,
+      src,
+      dst,
+      ui.Paint()
+        ..filterQuality = ui.FilterQuality.none
+        ..colorFilter = ui.ColorFilter.mode(
+          p.tint.withValues(alpha: p.alpha),
+          ui.BlendMode.srcIn,
+        ),
+    );
+  }
+
+  // two notes drift up from a lute or harp; drawn in code.
+  void _drawNotes(ui.Canvas canvas, Person p, double x, double y) {
+    for (var k = 0; k < 2; k++) {
+      final t = (clock * .45 + k * .5 + p.home % 11 / 11) % 1;
+      final paint = ui.Paint()
+        ..color = ui.Color.fromRGBO(255, 226, 150, (1 - t) * p.alpha);
+      final nx = (x + p.facing * 5 + math.sin(t * 6 + k * 2) * 2)
+          .roundToDouble();
+      final ny = (y - 12 - t * 10).roundToDouble();
+      canvas.drawRect(ui.Rect.fromLTWH(nx, ny, 2, 1), paint); // head
+      canvas.drawRect(ui.Rect.fromLTWH(nx + 1, ny - 3, 1, 3), paint); // stem
+      canvas.drawRect(ui.Rect.fromLTWH(nx + 2, ny - 3, 1, 1), paint); // flag
     }
   }
 
@@ -1252,7 +1305,8 @@ class RoagGame extends Game {
     double y,
     bool bend,
   ) {
-    final bx = x + p.facing * 7, a = p.alpha;
+    final easel = name == 'easel';
+    final bx = x + p.facing * (easel ? 10 : 7), a = p.alpha;
     final paint = ui.Paint()
       ..filterQuality = ui.FilterQuality.none
       ..color = ui.Color.fromRGBO(0, 0, 0, a);
@@ -1284,8 +1338,22 @@ class RoagGame extends Game {
       p.facing,
       paint,
       name == 'winter-sparkles' ? 0 : a,
-      8,
+      easel ? 12 : 8,
     );
+    if (easel) {
+      // the picture fills in, dab by dab, while they stand there; in code.
+      const colours = [0xff5f9e4a, 0xff4f8fb8, 0xffd9785a, 0xffe2b64e];
+      final h = hash(p.home, p.slot, x.toInt());
+      final n = ((40 - p.wait) / 3).floor().clamp(1, 12);
+      for (var k = 0; k < n; k++) {
+        final r = hash(h, k);
+        _shadow.color = ui.Color(colours[(r >> 6) % 4]).withValues(alpha: a);
+        canvas.drawRect(
+          ui.Rect.fromLTWH(bx - 3 + k % 4 * 1.5, y - 9 + k ~/ 4, 1.5, 1),
+          _shadow,
+        );
+      }
+    }
     if (name == 'workshop-anvil' && bend) {
       // a few sparks as the hammer lands.
       final h = (clock * 6).floor() * 31 + x.toInt();
@@ -1717,13 +1785,20 @@ class RoagGame extends Game {
     }
     final phase = day * secondsPerDay + a.cell;
     if (butterfly) y -= 5 + (math.sin(phase * 3) * 2).round();
+    if (a.kind == Critter.rider &&
+        (a.x - a.tx).abs() + (a.y - a.ty).abs() > 1) {
+      y -= math.sin(clock * 11) > 0 ? 1 : 0; // a gentle trot
+    }
     _drawSprite(
       canvas,
       a.sprite,
       x,
       y - a.hop.round(),
       // these sprites look left on the sheet.
-      a.kind == Critter.rabbit || a.kind == Critter.cart ? -a.facing : a.facing,
+      switch (a.kind) {
+        Critter.rabbit || Critter.cart || Critter.rider => -a.facing,
+        _ => a.facing,
+      },
       ui.Paint()
         ..filterQuality = ui.FilterQuality.none
         ..colorFilter = butterfly
@@ -1741,6 +1816,30 @@ class RoagGame extends Game {
           : 12,
       butterfly && math.sin(phase * 15) < 0 ? 2 : null,
     );
+    if (a.kind == Critter.rider) {
+      // the rider's own part of the tile, so they stand out from the horse.
+      final tile = atlas[a.sprite], right = a.facing > 0;
+      canvas.save();
+      if (right) {
+        canvas.translate(x * 2, 0);
+        canvas.scale(-1, 1);
+      }
+      canvas.drawImageRect(
+        atlas.image,
+        ui.Rect.fromLTWH(tile.left + 6, tile.top + 1, 4, 6),
+        ui.Rect.fromLTWH(x, y - 11, 4, 6),
+        ui.Paint()
+          ..filterQuality = ui.FilterQuality.none
+          ..colorFilter = ui.ColorFilter.mode(
+            (identityHashCode(a).isEven
+                    ? const ui.Color(0xff5a9ac8)
+                    : const ui.Color(0xffeee6d4))
+                .withValues(alpha: a.alpha),
+            ui.BlendMode.srcIn,
+          ),
+      );
+      canvas.restore();
+    }
   }
 
   // details that just appeared pop up; ones that just went fade away.

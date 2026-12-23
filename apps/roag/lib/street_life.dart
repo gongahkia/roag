@@ -119,11 +119,16 @@ extension on Residents {
     keep = true;
     _neighbourhoods(details.layout, add);
     _wildSites(details, add);
+    _artists(details, add);
     _stops = stops.values.toList();
     final current = _stops.toSet();
     for (final p in people) {
       final stop = p._stop;
-      if (stop != null && !current.contains(stop)) _stopWalking(p);
+      if (stop != null &&
+          stop.activity != Doing.listen &&
+          !current.contains(stop)) {
+        _stopWalking(p);
+      }
     }
   }
 
