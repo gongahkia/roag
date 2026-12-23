@@ -23,7 +23,8 @@ void main() {
 
     final seen = <Doing>{};
     var pairs = 0, furthest = 0.0;
-    for (var k = 0; k < 1500 * 2; k++) {
+    // three days, as a market morning can take one over.
+    for (var k = 0; k < 1500 * 3; k++) {
       final day = 5 + k / 1500;
       town.now = day;
       r.update(.1, .1, day);
@@ -47,7 +48,7 @@ void main() {
 
     // everyone is indoors deep in the night, children included.
     for (var k = 0; k < 540; k++) {
-      r.update(.1, .1, 7.6 + k / 1500);
+      r.update(.1, .1, 8.6 + k / 1500);
     }
     expect(r.people.where((p) => p.child && p.doing != Doing.inside), isEmpty);
     expect(r.people.where((p) => p.strolling), isEmpty);

@@ -17,6 +17,7 @@ import 'harbour_art.dart';
 import 'land_life.dart';
 import 'landmark_art.dart';
 import 'landmarks.dart';
+import 'markets.dart';
 import 'music.dart';
 import 'residents.dart';
 import 'rng.dart';
@@ -32,6 +33,8 @@ import 'terrain.dart';
 import 'terrain_image.dart';
 import 'town.dart';
 import 'weather.dart';
+
+part 'festival_art.dart';
 
 /// The calm builder's world view. Input arrives from the widget layer.
 class RoagGame extends Game {
@@ -1129,6 +1132,10 @@ class RoagGame extends Game {
     if (night > 0 && summer > 0 && weather.rain == 0) {
       _weatherArt.fireflies(canvas, view, t, night * summer);
     }
+    if (fest != null) {
+      _daylightNight = night;
+      _festivalLights(canvas, view, fest);
+    }
     if (fest?.kind == Festival.bonfire) {
       _fireGlow(canvas, _heart(fest!), 30, fest.strength, night);
     }
@@ -1202,6 +1209,9 @@ class RoagGame extends Game {
     for (final o in residents.tables) {
       if (o.alpha > 0 && visible(o.x, o.y)) (rows[row(o.y)] ??= []).add(o);
     }
+    for (final b in _booths(fest)) {
+      if (visible(b.x, b.y)) (rows[row(b.y)] ??= []).add(b);
+    }
     for (final v in _seasonalLife(season, night)) {
       if (visible(v.x, v.y)) (rows[row(v.y)] ??= []).add(v);
     }
@@ -1259,12 +1269,16 @@ class RoagGame extends Game {
         _drawFeast(canvas, fest);
       }
       final movers = rows[y];
-      if (movers == null) continue;
+      if (movers == null) {
+        if (fest != null) _drawGarlands(canvas, y, fest.strength);
+        continue;
+      }
       double at(Object m) => switch (m) {
         Person() => m.y,
         Animal() => m.y,
         // a blanket lies under everyone.
         Table() => m.kind == Share.picnic ? m.y - 9 : m.y - 1,
+        _Booth() => m.y - .5,
         _ => (m as Visitor).y,
       };
       movers.sort((a, b) => at(a).compareTo(at(b)));
@@ -1276,13 +1290,18 @@ class RoagGame extends Game {
             _drawAnimal(canvas, m);
           case Table():
             _drawTable(canvas, m);
+          case _Booth():
+            _drawBooth(canvas, m);
           case Visitor():
             _drawVisitor(canvas, m);
         }
       }
+      if (fest != null) _drawGarlands(canvas, y, fest.strength);
     }
   }
 
+  final _plain = ui.Paint();
+  double _daylightNight = 0; // how dark it is, for the festival lights
   final _shadow = ui.Paint()..color = const ui.Color(0x40000000);
   final _outline = SpriteAtlas.outlinePaint(1);
   ui.Paint _outlineFor(double alpha) =>
@@ -1792,6 +1811,8 @@ class RoagGame extends Game {
             10,
           );
         }
+      default:
+        _drawLocalFeast(canvas, fest);
     }
   }
 

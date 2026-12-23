@@ -123,7 +123,8 @@ void main() {
     town.now = 2.3;
     final after = Details(town);
     residents.sync(after, Growth(after, town.now).items, evening);
-    expect(Celebrations(after).anchor, -1);
+    // it moves to the nearest green instead, once people have walked over.
+    expect(Celebrations(after).anchor, isNot(Celebrations(d).anchor));
     expect(residents.people.where((p) => p.doing == Doing.celebrate), isEmpty);
     expect(
       residents.people.where((p) => p.holding == 'workshop-lute'),

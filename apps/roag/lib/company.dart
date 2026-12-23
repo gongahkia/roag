@@ -199,6 +199,67 @@ extension on Residents {
     return true;
   }
 
+  // places at the market: one behind each stall, two in front (25b).
+  void _pitch() {
+    final m = markets!, w = t.width, out = <int, _Stop>{};
+    void add(int i, Doing activity, int facing) {
+      if (i < 0 || i >= _cost.length || _cost[i].isInfinite) return;
+      if (t.ground[i].water) return;
+      out[i] ??= (
+        cell: i,
+        activity: activity,
+        facing: facing,
+        prop: null,
+        ground: false,
+        from: Markets.start,
+        to: Markets.end,
+      );
+    }
+
+    for (final s in m.stands) {
+      add(s.cell, Doing.sell, s.hue.isEven ? 1 : -1);
+    }
+    for (final (k, s) in m.stands.indexed) {
+      final i = m.buyers[k], side = s.cell % w - i % w;
+      add(i, Doing.shop, side == 0 ? 1 : side);
+      add(side == 0 ? i + 1 : i + w, Doing.shop, side == 0 ? -1 : side);
+    }
+    _pitches = out.values.toList();
+    final current = _pitches.toSet();
+    for (final p in people) {
+      final stop = p._stop;
+      if ((stop?.activity == Doing.sell || stop?.activity == Doing.shop) &&
+          !current.contains(stop)) {
+        _stopWalking(p);
+      }
+    }
+  }
+
+  // on a market morning many people sell or look round; stalls fill first.
+  bool _market(Person p, int from) {
+    final open = markets?.at(_day) ?? 0;
+    if (open < .3 || _pitches.isEmpty || _luck.nextDouble() >= .55) {
+      return false;
+    }
+    final w = t.width, taken = {for (final q in people) ?q._stop?.cell};
+    final free = [
+      for (final s in _pitches)
+        if (!taken.contains(s.cell) &&
+            (s.cell % w - from % w).abs() + (s.cell ~/ w - from ~/ w).abs() <
+                40)
+          s,
+    ];
+    final sell = free.where((s) => s.activity == Doing.sell).toList();
+    final pool = sell.isNotEmpty ? sell : free;
+    if (pool.isEmpty) return false;
+    final stop = pool[_luck.nextInt(pool.length)];
+    final route = _route(from, stop.cell);
+    if (route == null) return false;
+    _walk(p, route);
+    p._stop = stop;
+    return true;
+  }
+
   // on a warm, fine day the beach calls to a few people at a time (24b).
   bool _sunny(Person p, int from) {
     if (beach < .5 || _luck.nextDouble() >= .3) return false;

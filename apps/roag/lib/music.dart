@@ -766,7 +766,32 @@ const _festivals = <Festival, _Flavour>{
     leads: {'marimba': 2, 'guitar': 2},
     pad: 0,
   ),
+  Festival.maypole: _reel,
+  Festival.pumpkinNight: _reel,
+  Festival.pearlNight: _reel,
+  Festival.frostLights: _glimmer,
+  Festival.starNight: _glimmer,
+  Festival.sporeNight: _glimmer,
+  Festival.singingStones: _glimmer,
 };
+
+// the landscapes' own nights (25a): some dance, some only glow.
+const _Flavour _reel = (
+  modes: {Mode.major: 3, Mode.mixolydian: 1},
+  forms: {Form.drift: 0},
+  grooves: {Groove.waltz: 12, Groove.none: 0},
+  keys: {'guitar': 3},
+  leads: {'flute': 3, 'marimba': 2},
+  pad: 0,
+);
+const _Flavour _glimmer = (
+  modes: {Mode.lydian: 3, Mode.major: 1},
+  forms: {Form.drift: 0},
+  grooves: {Groove.brushes: 2, Groove.none: 0},
+  keys: {'vibes': 2, 'guitar': 2},
+  leads: {'bell': 2, 'flute': 2},
+  pad: .1,
+);
 
 /// plays pieces with quiet gaps between them, a little ahead of the audio
 /// clock. Feed it the clock; it hands back notes with start times and

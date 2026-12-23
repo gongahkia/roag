@@ -6,6 +6,7 @@ import 'celebrations.dart';
 import 'details.dart';
 import 'land_life.dart';
 import 'landmarks.dart';
+import 'markets.dart';
 import 'rng.dart';
 import 'scene.dart' show TownLayout;
 import 'seasons.dart';
@@ -37,6 +38,8 @@ enum Doing {
   listen, // to them
   share, // a picnic, a meal, a game or a story (23d)
   bask, // under a parasol on the beach (24b)
+  sell, // behind a market stall (25b)
+  shop, // in front of one
 }
 
 /// someone who lives in the town. Positions are world pixels at the feet.
@@ -83,7 +86,7 @@ class Person {
       : _stop?.prop != null
       ? (_stop!.ground ? null : _stop!.prop)
       : switch (_stop?.activity) {
-          Doing.trade => 'market-basket',
+          Doing.trade || Doing.shop => 'market-basket',
           Doing.haul => 'ferry-crate',
           _ => doing == Doing.fish ? 'fishing-rod' : null,
         };
@@ -191,6 +194,8 @@ class Residents {
   double _day = 0;
   var _slots = <_Slot>[];
   Celebrations? celebrations;
+  Markets? markets;
+  var _pitches = <_Stop>[]; // places to sell or shop on a market morning
   Details? _details;
 
   Terrain get t => town.terrain;
@@ -332,6 +337,8 @@ class Residents {
     _season(day);
     _streetLife(details);
     celebrations = Celebrations(details);
+    markets = Markets(details);
+    _pitch();
     _gathering();
     _clearTables();
     final next = _syncPeople(day);
@@ -675,7 +682,8 @@ class Residents {
     // in the rain, people hurry home or wait it out under the eaves.
     final raining = wet > .4;
     if (!raining && _f >= .09 && _f < .76) {
-      if (_sunny(p, from) ||
+      if (_market(p, from) ||
+          _sunny(p, from) ||
           _perform(p, from) ||
           _listen(p, from) ||
           _stroll(p, from) ||
@@ -782,6 +790,8 @@ class Residents {
       p.wait = switch (stop.activity) {
         Doing.paint || Doing.play => 25 + rng.nextDouble() * 20,
         Doing.listen => 10 + rng.nextDouble() * 10,
+        Doing.sell => 900, // until it packs up
+        Doing.shop => 5 + _luck.nextDouble() * 8,
         Doing.bask => 40 + _luck.nextDouble() * 40,
         _ => 6 + rng.nextDouble() * 7,
       };
@@ -820,12 +830,18 @@ class Residents {
   void update(double dt, double fade, [double? day]) {
     if (_details == null) return;
     if (day != null) _season(day);
+    final closed = (markets?.at(_day) ?? 0) == 0;
     for (final p in people) {
       p.chatCooldown = math.max(0, p.chatCooldown - dt);
       final hidden = p.doing == Doing.inside || p.gone;
       p.alpha = (p.alpha + (hidden ? -fade : fade)).clamp(0, 1);
       if (p._stop?.activity == Doing.farm && _snowy) _stopWalking(p);
       if (p._stop?.activity == Doing.bask && beach == 0) _stopWalking(p);
+      if (closed &&
+          (p._stop?.activity == Doing.sell ||
+              p._stop?.activity == Doing.shop)) {
+        _stopWalking(p);
+      }
       if (dt == 0) continue;
       if (p._mate != null && _f >= .8) _stopWalking(p); // time to turn in
       if (p._lead != null) {

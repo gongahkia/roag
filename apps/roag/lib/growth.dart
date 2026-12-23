@@ -432,6 +432,9 @@ class _Farm {
   final bool groves;
 }
 
+/// what a landscape grows, for its market stalls (25b).
+List<String> cropsOf(Landscape land) => _farms[land]!.crops;
+
 const _farms = {
   Landscape.temperate: _Farm(
     ['village-wheat', 'farm-corn', 'farm-cabbage', 'vegetables'],

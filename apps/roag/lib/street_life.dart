@@ -128,6 +128,8 @@ extension on Residents {
       final stop = p._stop;
       if (stop != null &&
           stop.activity != Doing.listen &&
+          stop.activity != Doing.sell &&
+          stop.activity != Doing.shop &&
           !current.contains(stop)) {
         _stopWalking(p);
       }
@@ -337,7 +339,7 @@ extension on Residents {
     a.wait = 1 + rng.nextDouble() * 4;
   }
 
-  // up to 16 places in two rings around the heart of the celebration,
+  // up to 32 places in rings around the heart of the celebration,
   // nearest first, one to a cell, all facing in. The cells straight south
   // stay clear so the centrepiece shows.
   void _gathering() {
@@ -345,10 +347,11 @@ extension on Residents {
     final slots = <_Slot>[];
     if (a >= 0) {
       final w = t.width, ax = a % w, ay = a ~/ w;
-      for (var r = 1; r <= 2; r++) {
+      final places = celebrations!.places;
+      for (var r = 1; r <= (places > 16 ? 3 : 2); r++) {
         for (var dy = -r; dy <= r; dy++) {
           for (var dx = -r; dx <= r; dx++) {
-            if (math.max(dx.abs(), dy.abs()) != r || slots.length >= 16) {
+            if (math.max(dx.abs(), dy.abs()) != r || slots.length >= places) {
               continue;
             }
             if (dx == 0 && dy > 0) continue;
@@ -366,6 +369,13 @@ extension on Residents {
           }
         }
       }
+    }
+    // and someone behind each food stall, once the first few have come.
+    for (final s in celebrations?.stands ?? const <Stand>[]) {
+      if (slots.length < 6 || _cost[s.cell].isInfinite) continue;
+      slots
+        ..removeWhere((o) => o.cell == s.cell)
+        ..insert(5, (cell: s.cell, ox: 0, oy: -1, facing: 1));
     }
     _slots = slots;
     final current = slots.toSet();
@@ -402,7 +412,10 @@ extension on Residents {
             ? (k.isEven ? 'workshop-lute' : 'workshop-harp')
             : switch (fest.kind) {
                 Festival.harvestFeast ||
+                Festival.pumpkinNight ||
+                Festival.pearlNight ||
                 Festival.harbourNight => k % 3 == 0 ? 'workshop-mug' : null,
+                Festival.maypole ||
                 Festival.blossomFair => k % 4 == 0 ? 'season-flowers' : null,
                 _ => null,
               };
