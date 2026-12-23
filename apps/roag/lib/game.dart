@@ -1040,6 +1040,9 @@ class RoagGame extends Game {
           ..color = ui.Color.fromRGBO(0, 0, 0, night),
       );
       // the recorded lights erase the parts hidden behind buildings.
+      if (landscape == Landscape.tropicalCoast) {
+        _weatherArt.seaGlow(canvas, view.intersect(world), t, clear);
+      }
       _weatherArt.nightLights(
         canvas,
         atlas,
@@ -1677,6 +1680,7 @@ class RoagGame extends Game {
     final c = _heart(fest), a = fest.strength;
     final colours = switch (landscape) {
       Landscape.tundra => const [0xffd04848, 0xfff2f2ee, 0xff3a9a9a],
+      Landscape.tropicalCoast => const [0xffff6f7f, 0xffffd24a, 0xff2fb3a8],
       Landscape.autumnWoodland => const [0xffd8742c, 0xff8a2f3a, 0xffe8b848],
       Landscape.desert => const [0xffe07a2a, 0xff3a3a8a, 0xffe8c048],
       Landscape.mushroomForest => const [0xffe8a040, 0xff8a3a7a, 0xff6aa84a],

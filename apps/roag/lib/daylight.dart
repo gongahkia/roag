@@ -22,6 +22,12 @@ class Daylight {
         0xff9890c0,
         0xff6c7cb0,
       ),
+      Landscape.tropicalCoast => const (
+        0xffffdcc0,
+        0xffff9f86,
+        0xffa583c4,
+        0xff6f82ba,
+      ),
       Landscape.autumnWoodland => const (
         0xffffd9a8,
         0xffffb27a,

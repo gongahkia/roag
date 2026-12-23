@@ -84,6 +84,8 @@ void drawLandmark(
 
   const jade = Color(0xff327773), aqua = Color(0xff70cecb);
   const sand = Color(0xffffd494), clay = Color(0xffa95738);
+  const straw = Color(0xffd3a75c), coral = Color(0xffe0665c);
+  const lagoon = Color(0xff2f9f9a), dusky = Color(0xffa67a3e);
   const russet = Color(0xffb5542c), amber = Color(0xffc98a30);
   const moss = Color(0xff6b7a3e);
   const frost = Color(0xffa5d4ed), pine = Color(0xff365a55);
@@ -104,6 +106,21 @@ void drawLandmark(
       ledge(x, j * 2.0, 2);
     }
     box(0, 11, 12, 1, _ink);
+  }
+
+  // thatch over the whole cell, or over one half of a pair.
+  void thatch(double y, double depth, {bool pair = false}) {
+    for (var x = 0.0; x < 12; x++) {
+      final far = pair ? (west ? 11.5 - x : x + .5) / 12 : (x - 5.5).abs() / 6;
+      final top = y + (pair ? 1 - far : far) * (pair ? -4 : 5);
+      final from = top.roundToDouble();
+      box(x, from, 1, y + depth - from, dusky);
+      for (var v = from + 1; v < y + depth - 1; v++) {
+        if (hash(x.toInt(), v ~/ 3, 9) % 3 > 0) box(x, v, 1, 1, straw);
+      }
+      box(x, from, 1, 1, coral);
+      box(x, y + depth - 1, 1, 1, x % 3 == 0 ? _cream : dusky);
+    }
   }
 
   void pool() {
@@ -154,6 +171,89 @@ void drawLandmark(
   }
 
   switch (kind) {
+    case Landmark.fruitPavilion:
+      if (height == 2) {
+        thatch(2, 11, pair: true);
+        box(0, 13, 12, 11, _wood);
+        tile(
+          west ? 'coast-banana' : 'land-orange',
+          0,
+          12,
+          12,
+          west ? const Color(0xffffd84a) : const Color(0xffff9a3c),
+        );
+      } else {
+        thatch(0, 7);
+        box(0, 7, 12, 5, _ink);
+        for (var x = 1.0; x < 11; x += 3) {
+          box(x, 9, 2, 2, x % 2 == 0 ? coral : _gold);
+        }
+      }
+      band(base - 13, lagoon);
+    case Landmark.islandHall:
+      if (height == 4) {
+        thatch(3, 10, pair: true);
+      } else {
+        thatch(0, 12);
+      }
+      box(0, 12, 12, 12, height == 4 ? lagoon : coral);
+      tile(height == 4 ? 'coast-pearl' : 'season-flowers', 0, 12, 12, _cream);
+      for (final x in [0.0, 10.0]) {
+        box(x, 24, 2, base - 24, _cream);
+        box(x + 1, 24, 1, base - 24, dusky);
+      }
+      band(23, _cream);
+    case Landmark.netLoft:
+      if (height == 2) {
+        thatch(0, 12);
+        box(0, 12, 12, 12, _wood);
+        tile('habitat-dolphin-fish', 0, 12, 12, aqua);
+      } else {
+        // nets drying on a frame.
+        box(0, 1, 12, 11, const Color(0xff4c3a30));
+        tile('hamlet-net', 0, 0, 12, _cream);
+        box(0, 1, 12, 1, _timber);
+        box(0, 1, 1, 11, _timber);
+        box(11, 1, 1, 11, _timber);
+      }
+      band(base - 13, dusky);
+    case Landmark.lagoonBaths:
+      if (height == 1) {
+        pool();
+        tile(
+          west ? 'habitat-palm-a' : 'season-flowers',
+          west ? -2 : 5,
+          west ? -5 : 1,
+          west ? 12 : 8,
+          west ? const Color(0xff2f8d4a) : const Color(0xffff6f8f),
+        );
+      } else {
+        thatch(0, 12);
+        box(0, 12, 12, 12, lagoon);
+        tile('works-tub', 0, 12, 12, _cream);
+      }
+      band(base - 13, _cream);
+    case Landmark.pearlTower:
+      if (height == 4) {
+        // a tall shell winding to a point, over a lantern room.
+        for (final (j, w) in const [2.0, 4.0, 6.0, 8.0, 10.0].indexed) {
+          final y = -4 + j * 3.2;
+          box(6 - w / 2, y.roundToDouble(), w, 4, const Color(0xffffd9c4));
+          box(6, y.roundToDouble(), w / 2, 4, const Color(0xffe9a595));
+          box(6 - w / 2, y.roundToDouble() + 3, w, 1, coral);
+        }
+        box(0, 12, 12, 12, _ink);
+        tile('coast-pearl', 0, 12, 12, _cream);
+        box(5, 16, 3, 3, const Color(0xfffff3cf));
+        band(23, _cream);
+        for (final x in [0.0, 10.0]) {
+          box(x, 26, 2, base - 26, _cream);
+        }
+      } else {
+        box(0, 6, 12, 6, dusky);
+        tile('habitat-broad-leaf', 0, -1, 12, const Color(0xff2f8d4a));
+      }
+      band(base - 13, coral);
     case Landmark.ciderMill:
       if (height == 2) {
         pitch(russet);

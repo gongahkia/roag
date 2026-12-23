@@ -16,6 +16,7 @@ District? _districtSite(Landmark? site) => switch (site) {
   Landmark.inn ||
   Landmark.caravanserai ||
   Landmark.hollowStumpInn ||
+  Landmark.fruitPavilion ||
   Landmark.ciderMill => District.market,
   Landmark.blacksmith ||
   Landmark.clockworkWorkshop ||
@@ -24,6 +25,7 @@ District? _districtSite(Landmark? site) => switch (site) {
   Landmark.icehouse ||
   Landmark.timberLonghouse ||
   Landmark.woodcuttersYard ||
+  Landmark.netLoft ||
   Landmark.windcatcher ||
   Landmark.sporeTower ||
   Landmark.geodeHall => District.craft,
@@ -35,6 +37,7 @@ District? _districtSite(Landmark? site) => switch (site) {
   Landmark.oasisPavilion ||
   Landmark.lanternTree ||
   Landmark.orchardCourt ||
+  Landmark.lagoonBaths ||
   Landmark.treetopLookout ||
   Landmark.glowcapNursery => District.garden,
   Landmark.castle || Landmark.watchtower => District.castle,
@@ -49,6 +52,8 @@ District? _districtSite(Landmark? site) => switch (site) {
   Landmark.bathhouse ||
   Landmark.mountainLodge ||
   Landmark.harvestHall ||
+  Landmark.islandHall ||
+  Landmark.pearlTower ||
   Landmark.hearthHall ||
   Landmark.domedPalace ||
   Landmark.minaret ||

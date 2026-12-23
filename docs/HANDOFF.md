@@ -148,6 +148,7 @@ systems: no needs, jobs, inventories, money or goals.
   | 2547446903 | Toadstool (mushroom forest) |
   | 3929933799 | Quartz Peak (crystal highlands) |
   | 3007690079 | Maplewood (autumn woodland) |
+  | 2532348604 | Coral Cove (tropical coast) |
 
 - **Keys:**
   - WASD or the arrows pan; so do middle-drag, Space-drag, two fingers and the
@@ -199,7 +200,8 @@ systems: no needs, jobs, inventories, money or goals.
   owner's go-ahead): 23a ageing in every landscape is deployed; so are 23b,
   seasonal life on land, 23c, more people, and 23d, things people do
   together, and 23e, weather. 23f, new landscapes, is half built: the autumn
-  woodland is deployed (23 December 2026), and the tropical coast is next.
+  woodland is deployed (23 December 2026), and the
+  tropical coast is on `feat/tropical-coast`, waiting for the owner to see it.
 - **Milestone 21** (owner's go-ahead, five layers): 21a old roofs gather
   moss (temperate and mushroom towns) and ivy climbs to the second floor;
   21b spring ducklings, summer dragonflies and winter skaters on frozen
@@ -357,7 +359,7 @@ boardwalks, both addressed); nothing since has been played on real devices.
 
 - **First, for a fresh session on a new machine:** read this file and
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
-  repo root (expect 206 passing).
+  repo root (expect 208 passing).
 - **Milestone 23 is under way** (DESIGN.md §23): get the owner's look at each
   layer before starting the next. Offer to
   confirm the performance pass on their phone first (the owner approved the

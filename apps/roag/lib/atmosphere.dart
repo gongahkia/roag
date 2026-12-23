@@ -53,6 +53,28 @@ extension RegionalArt on WeatherArt {
     }
   }
 
+  /// the shallows glimmer blue where small waves break on warm nights (23f).
+  void seaGlow(Canvas canvas, Rect view, double t, double amount) {
+    if (amount <= 0) return;
+    for (final (tx, ty, x, y) in _tiles(view, 16)) {
+      final h = _h(tx, ty, 247);
+      if (h % 3 == 0) continue;
+      final px = x + h % 14, py = y + (h >> 5) % 14;
+      final u = (px / 12).floor(), v = (py / 12).floor();
+      if (!terrain.inside(u, v) || terrain.at(u, v) != Ground.shallows) {
+        continue;
+      }
+      final a =
+          math.max(0.0, math.sin(t * .5 + tx * .5 - ty * .8 + h % 3)) * amount;
+      if (a <= .05) continue;
+      final wide = 2.0 + (h >> 9) % 4;
+      _momentPaint.color = Color.fromRGBO(70, 190, 255, .28 * a);
+      canvas.drawRect(Rect.fromLTWH(px - 1, py - 1, wide + 2, 3), _momentPaint);
+      _momentPaint.color = Color.fromRGBO(150, 240, 255, .8 * a);
+      canvas.drawRect(Rect.fromLTWH(px, py, wide, 1), _momentPaint);
+    }
+  }
+
   /// low sun slanting between the trees, morning and late afternoon (23f).
   void sunbeams(Canvas canvas, Rect view, double t, double amount) {
     const size = 54.0;

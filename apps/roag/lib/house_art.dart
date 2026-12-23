@@ -28,6 +28,32 @@ void _front(
           }
         }
       }
+    case Landscape.tropicalCoast:
+      // pale posts and a woven panel; the ground floor stands on short stilts.
+      const post = Color(0xfffaf0d6), cane = Color(0xffb98d54);
+      if (!door && !window) {
+        for (var y = 3.0; y < 10; y += 2) {
+          for (var x = y % 4 == 3 ? 2.0 : 4.0; x < 10; x += 4) {
+            box(x, y, 2, 1, cane);
+          }
+        }
+      }
+      box(0, 0, 12, 1, cane);
+      for (final x in [0.0, 11.0]) {
+        box(x, 1, 1, 11, post);
+      }
+      if (window) {
+        // shutters in the roof's colour.
+        box(1, 3, 1, 7, roof);
+        box(10, 3, 1, 7, roof);
+      }
+      if (ground && !door) {
+        box(0, 10, 12, 2, const Color(0xff3a2c26));
+        box(0, 9, 12, 1, cane);
+        for (final x in [1.0, 5.0, 9.0]) {
+          box(x, 10, 2, 2, const Color(0xff8a6238));
+        }
+      }
     case Landscape.autumnWoodland:
       // half-timbered: dark beams over cream plaster.
       const beam = Color(0xff4b2f24);
@@ -111,6 +137,40 @@ void _regionalRoof(
   switch (land) {
     case Landscape.temperate:
       throw StateError('temperate roofs use the tile sheet');
+    case Landscape.tropicalCoast:
+      // thatch whose ridge dips in the middle and rises to a point at each
+      // end, bound along the top with cloth in the house's colour.
+      const straw = Color(0xffd3a75c), thick = Color(0xffa67a3e);
+      const pale = Color(0xffecc981);
+      for (var x = 0.0; x < width; x++) {
+        final far = ((x + .5) - mid).abs() / mid;
+        final y0 = (4 * (1 - far * far)).roundToDouble();
+        box(x, y0, 1, depth - y0, thick);
+        for (var y = y0; y < depth - 1; y++) {
+          final h = hash(x.toInt(), y ~/ 3, house.origin) % 7;
+          box(
+            x,
+            y,
+            1,
+            1,
+            h == 0
+                ? pale
+                : h < 3
+                ? thick
+                : straw,
+          );
+        }
+        box(x, y0, 1, 2, roof);
+        box(x, y0, 1, 1, light);
+      }
+      // layers of straw, and a ragged edge.
+      for (var y = 8.0; y < depth - 2; y += 5) {
+        box(1, y, width - 2, 1, const Color(0x50402a18));
+      }
+      for (var x = 0.0; x < width; x++) {
+        final long = hash(x.toInt(), house.origin, 7).isEven;
+        box(x, depth - 1, 1, 1, long ? pale : dark);
+      }
     case Landscape.autumnWoodland:
       // a hipped roof of shingles in the colours of turning leaves.
       double inset(double y) =>
@@ -254,6 +314,7 @@ void _regionalRoof(
 (Color, String) _regionalTrim(Landscape land) => switch (land) {
   Landscape.temperate => (const Color(0xffffd589), 'works-buckler'),
   Landscape.autumnWoodland => (const Color(0xfff2b54a), 'autumn-leaf'),
+  Landscape.tropicalCoast => (const Color(0xfffff0cf), 'coast-pearl'),
   Landscape.tundra => (const Color(0xffcce9ff), 'works-mountain'),
   Landscape.desert => (const Color(0xffffdc93), 'world-star'),
   Landscape.mushroomForest => (const Color(0xffffbe72), 'mushroom'),
@@ -302,12 +363,18 @@ void _districtEaves(
       box(0, -2, 12, 2, const Color(0xff3c6241));
       box(0, -1, 12, 1, dark);
       // one pumpkin every other cell is plenty.
-      final bare = land == Landscape.autumnWoodland && (x / _c).round().isOdd;
+      final sparse =
+          land == Landscape.autumnWoodland || land == Landscape.tropicalCoast;
+      final bare = sparse && (x / _c).round().isOdd;
       if (snow < .5 && !bare) {
         final (plant, leaves) = switch (land) {
           Landscape.temperate => (
             'habitat-leafy-shoot',
             const Color(0xff76a953),
+          ),
+          Landscape.tropicalCoast => (
+            'season-flowers',
+            const Color(0xffff6f8f),
           ),
           Landscape.autumnWoodland => ('land-pumpkin', const Color(0xffee8236)),
           Landscape.tundra => ('polar-pines', const Color(0xff63a89a)),

@@ -222,6 +222,13 @@ void main() {
       Landmark.orchardCourt,
       Landmark.treetopLookout,
     ],
+    Landscape.tropicalCoast: [
+      Landmark.fruitPavilion,
+      Landmark.islandHall,
+      Landmark.netLoft,
+      Landmark.lagoonBaths,
+      Landmark.pearlTower,
+    ],
   };
 
   test(

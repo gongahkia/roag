@@ -130,6 +130,13 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
       Ground.beach: 0xffd9c58f,
       Ground.rock: 0xff8e8d85,
     },
+    Landscape.tropicalCoast => const {
+      Ground.meadow: 0xff93bd5c,
+      Ground.forest: 0xff3f8049,
+      Ground.wetland: 0xff63a06a,
+      Ground.beach: 0xfff8e6bd,
+      Ground.rock: 0xffa8957f,
+    },
     Landscape.autumnWoodland => const {
       Ground.meadow: 0xffa59a54,
       Ground.forest: 0xffa0763f,
@@ -152,12 +159,17 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
       Ground.rock: 0xffbd6949,
     },
   };
+  // the open sea, from the beach outwards.
+  final (near, middle, far) = t.landscape == Landscape.tropicalCoast
+      ? (0xff8ff0dc, 0xff3cbccb, 0xff1f7fb0)
+      : (0xff74bcbc, 0xff3f7c98, 0xff28507a);
   final (shallow, deep) = switch (t.landscape) {
     Landscape.mushroomForest => (0xff6cc5ba, 0xff265078),
     Landscape.crystalHighlands => (0xff91eaeb, 0xff4e75bf),
     Landscape.tundra => (0xff99d6e3, 0xff447596),
     Landscape.desert => (0xff6ed9bd, 0xff2b9293),
     Landscape.temperate => (0xff69aab3, 0xff3f7f96),
+    Landscape.tropicalCoast => (0xff86f6de, 0xff1fa6cc),
     Landscape.autumnWoodland => (0xff74aaa0, 0xff3d6f7d),
   };
   // per-cell ground colour, blended between cells for soft borders.
@@ -274,8 +286,8 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
         } else {
           final k = ((d - .07) * 1.3).clamp(0.0, 1.0);
           color = k < .5
-              ? _lerp(0xff74bcbc, 0xff3f7c98, k * 2)
-              : _lerp(0xff3f7c98, 0xff28507a, (k - .5) * 2);
+              ? _lerp(near, middle, k * 2)
+              : _lerp(middle, far, (k - .5) * 2);
         }
         // the sheet's ripple marks, faintly, on some open water cells.
         if (d > .14 && !(river > 0) && g.water && th % 5 == 0) {

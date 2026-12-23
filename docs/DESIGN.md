@@ -1845,7 +1845,7 @@ any of it. Pack sprites come first; what is drawn in code is named here.
 | 23c | People | **Done** |
 | 23d | Things people do together | **Done** |
 | 23e | Weather | **Done** |
-| 23f | New landscapes: autumn woodland, then a tropical coast | Woodland **done**; coast next |
+| 23f | New landscapes: autumn woodland, then a tropical coast | Woodland **done**; coast built, waiting for the owner |
 
 **23a.** The same half of the old houses that gather moss in temperate and
 mushroom towns now age elsewhere too, from day 14–22, with a fuller stage ten
@@ -1953,3 +1953,27 @@ had, and saved towns keep theirs whatever the name says. Try **Maplewood**
 - **Pack sprites:** all trees, stumps, mushrooms, pumpkins, the boar, planks,
   and the emblems on the landmarks. **Drawn in code:** the roofs, beams and
   plaster, the landmarks' frames, falling leaves, mist and sunbeams.
+
+**23f, second half: tropical coast.** A seventh landscape. One in six of the
+names that aren't woodlands opens one. Try **Coral Cove** (2532348604), **Palm
+Cove** (2927216141), **Pearl Bay** (4141011508) or **Lagoon** (3631164414).
+
+- **Land:** an island set to one side of the map, so a beach lies near the
+  opening view. Wide pale sand, shallows that slope gently and stay turquoise,
+  coral under the water, small rivers and jungle inland.
+- **Seasons:** green and in flower all year, and never any snow. Summers are
+  dry; warm rain comes more often the rest of the year.
+- **Night:** small waves glimmer blue in the shallows.
+- **Houses:** pale posts, woven cane, shutters in the roof's colour and short
+  stilts. Thatched roofs dip in the middle and rise at each end, bound with
+  coral, lagoon or mango cloth. Lanes are paved with shell stones.
+- **Landmarks,** for the five regional shapes: fruit pavilion (1-2-2-1),
+  island hall (2-4-4-2), net loft (1-1-2), lagoon baths (2-1-1-2) and pearl
+  tower (1-4-1).
+- **Life:** bananas, rice and palm groves, pigs and hens, fallen
+  coconuts, crabs on the sand, and shy elephants past the last houses. The
+  music leans to guitar, marimba and flute in bright, lazy pieces.
+- **Pack sprites:** palms, trees, flowers, coral, fruit, shells, elephants,
+  paving and the emblems on the landmarks, many recoloured. **Drawn in code:**
+  the thatch, posts and stilts, the landmarks' frames, the shell spire, and the
+  night glimmer.

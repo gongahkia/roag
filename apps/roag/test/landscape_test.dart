@@ -103,6 +103,53 @@ void main() {
     expect(Seasons(17, t.landscape).snow, 1);
   });
 
+  test('some names open a tropical island, green and warm all year', () {
+    final seed = townSeed('Coral Cove');
+    expect(Landscape.forSeed(seed), Landscape.tropicalCoast);
+    final share = [
+      for (var i = 0; i < 1200; i++)
+        if (Landscape.forSeed(townSeed('Town $i')) == Landscape.tropicalCoast)
+          i,
+    ];
+    expect(share.length, inInclusiveRange(120, 220));
+    final frames = SpriteAtlas.parseFrames(
+      File('assets/sprites/atlas.json').readAsStringSync(),
+    );
+    for (final name in ['Coral Cove', 'Palm Cove', 'Pearl Bay', 'Lagoon']) {
+      final t = Terrain(townSeed(name));
+      expect(t.landscape, Landscape.tropicalCoast, reason: name);
+      expect(t.coastal, isTrue);
+      expect(t.ground, Terrain(t.seed).ground);
+      expect(t.at(64, 48).water, isFalse, reason: 'dry ground to start on');
+      expect(t.count(Ground.beach), greaterThan(400));
+      expect(t.count(Ground.shallows), greaterThan(900));
+      // the sea is in or near the opening view.
+      var sea = false;
+      for (var y = 30; y < 66; y++) {
+        for (var x = 38; x < 90; x++) {
+          if (t.at(x, y) == Ground.shallows) sea = true;
+        }
+      }
+      expect(sea, isTrue, reason: name);
+      final plants = t.props.map((p) => p.sprite).toSet();
+      expect(plants, containsAll(['habitat-palm-a', 'coast-coral']));
+      expect(plants.difference(frames.keys.toSet()), isEmpty);
+    }
+    for (final day in [2.0, 7.0, 12.0, 17.0]) {
+      final season = Seasons(day, Landscape.tropicalCoast);
+      final look = PlantLook(season, seed);
+      expect(season.snow, 0);
+      for (var k = 0; k < 40; k++) {
+        expect(look('oak', k)!.$1, 'oak');
+        expect(look('season-flowers', k), isNotNull);
+      }
+    }
+    for (var slot = 0; slot < 200; slot++) {
+      final sky = Weather(seed, slot / 2 + .25, Landscape.tropicalCoast);
+      expect(sky.name, isNot('snow'));
+    }
+  });
+
   test(
     'wooded hollows and crystal shelves have distinct plants and terrain',
     () {

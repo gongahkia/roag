@@ -53,7 +53,12 @@ enum Landmark {
   harvestHall([2, 4, 4, 2], Landscape.autumnWoodland),
   woodcuttersYard([1, 1, 2], Landscape.autumnWoodland),
   orchardCourt([2, 1, 1, 2], Landscape.autumnWoodland),
-  treetopLookout([1, 4, 1], Landscape.autumnWoodland);
+  treetopLookout([1, 4, 1], Landscape.autumnWoodland),
+  fruitPavilion([1, 2, 2, 1], Landscape.tropicalCoast),
+  islandHall([2, 4, 4, 2], Landscape.tropicalCoast),
+  netLoft([1, 1, 2], Landscape.tropicalCoast),
+  lagoonBaths([2, 1, 1, 2], Landscape.tropicalCoast),
+  pearlTower([1, 4, 1], Landscape.tropicalCoast);
 
   const Landmark([this.frontage = const [], this.landscape]);
   final List<int> frontage;

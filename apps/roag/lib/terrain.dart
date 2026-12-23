@@ -10,7 +10,8 @@ enum Landscape {
   desert('Desert'),
   mushroomForest('Mushroom forest'),
   crystalHighlands('Crystal highlands'),
-  autumnWoodland('Autumn woodland');
+  autumnWoodland('Autumn woodland'),
+  tropicalCoast('Tropical coast');
 
   const Landscape(this.label);
   final String label;
@@ -18,8 +19,10 @@ enum Landscape {
   static Landscape forSeed(int seed) {
     // named towns occupy the upper half of the 32-bit range.
     if (seed < 0x80000000 || seed > 0xffffffff) return temperate;
-    // one name in six is a woodland; the rest keep the land they always had.
+    // one name in six is a woodland, and one in six of the rest a coast; all
+    // others keep the land they always had.
     if (hash(seed, 269) % 6 == 0) return autumnWoodland;
+    if (hash(seed, 314) % 6 == 0) return tropicalCoast;
     return switch (seed % 5) {
       0 => tundra,
       1 => desert,
@@ -107,12 +110,14 @@ class Terrain {
         cold = landscape == Landscape.tundra,
         forest = landscape == Landscape.mushroomForest,
         peaks = landscape == Landscape.crystalHighlands,
-        wood = landscape == Landscape.autumnWoodland;
+        wood = landscape == Landscape.autumnWoodland,
+        isle = landscape == Landscape.tropicalCoast;
     final coastChance = switch (landscape) {
       Landscape.desert => .22,
       Landscape.mushroomForest => .38,
       Landscape.crystalHighlands => .32,
       Landscape.autumnWoodland => .3,
+      Landscape.tropicalCoast => 1.0,
       _ => .75,
     };
     coastal = rng.nextDouble() < coastChance;
@@ -156,7 +161,16 @@ class Terrain {
           final slope = ((level - step - .36) / .28).clamp(0.0, 1.0);
           e = e * .2 + (step + slope) * .8 / 9;
         }
-        if (coastal) {
+        if (isle) {
+          // an island set to one side, so a beach lies near the opening view,
+          // with bays, spits and a few islets.
+          final ox = (u - .5 + dx * .26) * 1.05 + wx * .22;
+          final oy = (v - .5 + dy * .26) * 1.1 + wy * .22;
+          final far = math.sqrt(ox * ox + oy * oy);
+          final s = ((far - .2) / .32).clamp(0.0, 1.0);
+          e = e * .8 + (rough.fbm(u * 7, v * 7, octaves: 3) - .5) * .16;
+          e -= s * s * (3 - 2 * s) * .42;
+        } else if (coastal) {
           // signed distance towards the sea side, roughened by noise.
           final t = (u - .5) * dx + (v - .5) * dy;
           final edge =
@@ -173,7 +187,7 @@ class Terrain {
     // sea level from a target share of ocean.
     final sorted = Float64List.fromList(elevation)..sort();
     seaLevel = coastal
-        ? sorted[(n * (.16 + rng.nextDouble() * .14)).floor()]
+        ? sorted[(n * ((isle ? .42 : .16) + rng.nextDouble() * .14)).floor()]
         : -1.0;
     // flatten the land so gentle meadows dominate.
     for (var i = 0; i < n; i++) {
@@ -278,6 +292,7 @@ class Terrain {
       Landscape.crystalHighlands => .055,
       Landscape.temperate => .012,
       Landscape.autumnWoodland => .014,
+      Landscape.tropicalCoast => .012,
     };
     for (var i = 0; i < n; i++) {
       if (ocean[i] == 0 && filled[i] - elevation[i] > basinDepth) lake[i] = 1;
@@ -319,7 +334,7 @@ class Terrain {
     depth = Float64List(n);
     for (var i = 0; i < n; i++) {
       depth[i] = ocean[i] == 1
-          ? (seaLevel - elevation[i]) * 6 + .15
+          ? (seaLevel - elevation[i]) * (isle ? 1.5 : 6) + .15
           : lake[i] == 1
           ? (filled[i] - elevation[i]) * 6 + .15
           : flow[i] > 0
@@ -336,6 +351,7 @@ class Terrain {
     final rockLine = switch (landscape) {
       Landscape.tundra => .84,
       Landscape.crystalHighlands => .78,
+      Landscape.tropicalCoast => .965,
       _ => .9,
     };
     final high = landRank.isEmpty
@@ -347,14 +363,15 @@ class Terrain {
       final jitter = hash01(seed, x, y, 7);
       Ground g;
       if (ocean[i] == 1) {
-        g = toLand[i] <= 2 + (jitter < .4 ? 1 : 0)
+        g = toLand[i] <= (isle ? 4 : 2) + (jitter < .4 ? 1 : 0)
             ? Ground.shallows
             : Ground.deep;
       } else if (lake[i] == 1) {
         g = Ground.lake;
       } else if (flow[i] > 0) {
         g = Ground.river;
-      } else if (toSea[i] <= 1 || toSea[i] == 2 && jitter < .45) {
+      } else if (toSea[i] <= (isle ? 2 : 1) ||
+          toSea[i] == (isle ? 3 : 2) && jitter < .45) {
         g = Ground.beach;
       } else if (elevation[i] >= high &&
           rough.fbm(x * .3, y * .3, octaves: 2) > .48) {
@@ -516,6 +533,31 @@ class Terrain {
               Ground.meadow || Ground.wetland when r < .14 =>
                 pick.isEven ? 'habitat-rounded-shrub' : 'habitat-grass-a',
               Ground.rock || Ground.beach when r < .35 => 'boulder',
+              _ => null,
+            };
+          case final ground when landscape == Landscape.tropicalCoast:
+            sprite = switch (ground) {
+              Ground.shallows when r < .07 => 'coast-coral',
+              Ground.beach when r < .09 =>
+                pick.isEven ? 'habitat-palm-a' : 'habitat-palm-b',
+              Ground.beach when r < .1 => 'coast-pearl',
+              Ground.forest when r < .5 => const [
+                'habitat-palm-a',
+                'habitat-palm-b',
+                'habitat-tree',
+                'habitat-palm-a',
+                'oak',
+              ][pick % 5],
+              Ground.forest when r < .68 => 'habitat-broad-leaf',
+              Ground.forest when r < .74 => 'habitat-leafy-flower',
+              Ground.meadow when r < .055 =>
+                pick.isEven ? 'habitat-palm-a' : 'habitat-palm-b',
+              Ground.meadow when r < .1 => 'habitat-broad-leaf',
+              Ground.meadow when r < .2 =>
+                _meadowFlora[pick % _meadowFlora.length],
+              Ground.wetland when r < .3 => 'shore-cane',
+              Ground.lake when r < .1 => 'shore-waterlily',
+              Ground.rock when r < .35 => 'boulder',
               _ => null,
             };
           case final ground when landscape == Landscape.autumnWoodland:

@@ -65,22 +65,33 @@ void main() {
 
   test('each landscape farms its own way', () {
     const expected = {
-      0x80000000: ({'mushroom', 'wild-mushrooms'}, {'yard-pig', 'yard-hen'}),
-      0x80000001: (
+      Landscape.mushroomForest: (
+        {'mushroom', 'wild-mushrooms'},
+        {'yard-pig', 'yard-hen'},
+      ),
+      Landscape.crystalHighlands: (
         {'farm-carrot', 'farm-cabbage', 'vegetables'},
         {'yard-llama', 'yard-goat'},
       ),
-      0x80000002: (
+      Landscape.tundra: (
         {'farm-cabbage', 'farm-carrot'},
         {'yard-goat', 'yard-horse'},
       ),
-      0x80000003: (
+      Landscape.desert: (
         {'works-grapes', 'farm-carrot'},
         {'yard-goat', 'yard-llama'},
       ),
+      Landscape.autumnWoodland: (
+        {'land-pumpkin', 'farm-corn'},
+        {'yard-pig', 'yard-goat'},
+      ),
+      Landscape.tropicalCoast: (
+        {'coast-banana', 'village-wheat'},
+        {'yard-pig', 'yard-hen'},
+      ),
     };
-    for (final MapEntry(key: seed, value: (crops, herds)) in expected.entries) {
-      final t = Terrain(seed);
+    for (final MapEntry(key: land, value: (crops, herds)) in expected.entries) {
+      final t = Terrain(0x80000003, landscape: land);
       t.ground.fillRange(0, t.ground.length, Ground.meadow);
       t.props.clear();
       final town = Town(t)..now = 1;
@@ -101,7 +112,7 @@ void main() {
       expect(fields, isNotEmpty, reason: t.landscape.name);
       expect(crops.containsAll(fields), isTrue, reason: '$fields');
       expect(herds.containsAll(animals), isTrue, reason: '$animals');
-      if (t.landscape == Landscape.desert) {
+      if (land == Landscape.desert || land == Landscape.tropicalCoast) {
         expect(grown.where((i) => i.variant == 27), isNotEmpty); // palms
       }
     }

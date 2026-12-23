@@ -50,6 +50,14 @@ _Street _street(Landscape land) => switch (land) {
     Color(0xff6f6a62),
     Color(0xffdcaa69),
   ),
+  Landscape.tropicalCoast => const _Street(
+    Color(0xffe0c48a),
+    Color(0xffb08f5c),
+    Color(0xfff2e2be),
+    Color(0xffb39a74),
+    Color(0xff2fb3a8),
+    'yard-paving-shell',
+  ),
   Landscape.autumnWoodland => const _Street(
     Color(0xffa3744a),
     Color(0xff6b4a2e),
@@ -426,7 +434,9 @@ void drawDetail(
       atlas.draw(canvas, d.sprite!, dst, paint: paint);
     case Kind.lamp:
       final post = switch (land) {
-        Landscape.temperate || Landscape.autumnWoodland => _woodDark,
+        Landscape.temperate ||
+        Landscape.autumnWoodland ||
+        Landscape.tropicalCoast => _woodDark,
         Landscape.tundra => const Color(0xff453c43),
         Landscape.desert => street.trim,
         Landscape.mushroomForest => const Color(0xff8b3946),
@@ -624,7 +634,8 @@ void _patina(
   switch (land) {
     case Landscape.temperate ||
         Landscape.mushroomForest ||
-        Landscape.autumnWoodland:
+        Landscape.autumnWoodland ||
+        Landscape.tropicalCoast:
       if (snowy) return; // moss hides under snow
       speckle(old ? 16 : 7, const Color(0xcc5f7d3a), const Color(0xcc7d9a48));
     case Landscape.desert:
@@ -711,6 +722,9 @@ void _walkway(
   switch (land) {
     case Landscape.temperate:
       if (snow < .5) tile('season-flowers', -10, 6, const Color(0xffff9a8d));
+    case Landscape.tropicalCoast:
+      tile('season-flowers', -11, 7, const Color(0xffff6f8f));
+      box(0, -7, 12, 1, street.trim);
     case Landscape.autumnWoodland:
       tile('autumn-leaf', -11, 7, street.trim);
     case Landscape.tundra:

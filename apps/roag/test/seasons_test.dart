@@ -49,6 +49,7 @@ void main() {
       expect(look(shrub, 5)!.$1, shrub);
       expect(look.garden(shrub, 5)!.$1, switch (land) {
         Landscape.temperate || Landscape.autumnWoodland => shrub,
+        Landscape.tropicalCoast => 'habitat-broad-leaf',
         Landscape.tundra => 'polar-pines',
         Landscape.desert => 'wild-cactus',
         Landscape.mushroomForest => 'mushroom',

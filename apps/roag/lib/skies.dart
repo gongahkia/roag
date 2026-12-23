@@ -100,6 +100,11 @@ extension SkyArt on WeatherArt {
               0xffa9e8ff,
               0xffd0b8ff,
             ],
+            Landscape.tropicalCoast => const [
+              0xffff8fa8,
+              0xffffd870,
+              0xff5fbf62,
+            ],
             Landscape.autumnWoodland => const [
               0xffd8742c,
               0xffc23c28,

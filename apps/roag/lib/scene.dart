@@ -115,6 +115,9 @@ const roofColors = [
   Color(0xffb5542c), // russet
   Color(0xffc98a30), // amber
   Color(0xff84363d), // wine
+  Color(0xffe0665c), // coral
+  Color(0xff2f9f9a), // lagoon
+  Color(0xffe3a83c), // mango
 ];
 
 Color _shade(Color c, double k) => Color.from(
@@ -549,6 +552,7 @@ SceneLayers recordScene(
           Landmark.blacksmith when h == 3 => light(4, 15, 3, 2),
           Landmark.hearthHall when h == 4 => light(4, 18, 4, 3),
           Landmark.lanternTree => light(4, 16, 4, 5),
+          Landmark.pearlTower when h == 4 => light(4, 16, 4, 4),
           Landmark.treetopLookout when h == 4 => light(4, 16, 4, 5),
           Landmark.inn when h == 2 => light(4, 16, 4, 5),
           Landmark.glowcapNursery => Rect.fromLTWH(left + 4, base - 21, 4, 2),
@@ -1210,6 +1214,7 @@ LandmarkMotion? _drawBuilding(
     Landscape.mushroomForest => h <= 4 ? plank : brick,
     Landscape.crystalHighlands => stone,
     Landscape.autumnWoodland => h <= 4 ? plank : brick,
+    Landscape.tropicalCoast => h <= 3 ? plank : stone,
     Landscape.tundra => h <= 2 ? plank : stone,
     Landscape.desert => h <= 3 ? brick : stone,
     Landscape.temperate => switch (house.area) {
@@ -1226,6 +1231,11 @@ LandmarkMotion? _drawBuilding(
   } else if (landscape == Landscape.crystalHighlands) {
     sprite.colorFilter = const ColorFilter.mode(
       Color(0xc5c6c4f2),
+      BlendMode.srcATop,
+    );
+  } else if (landscape == Landscape.tropicalCoast) {
+    sprite.colorFilter = ColorFilter.mode(
+      m == plank ? const Color(0xb0ecd3a0) : const Color(0xc0f3e8d2),
       BlendMode.srcATop,
     );
   } else if (landscape == Landscape.autumnWoodland) {
@@ -1321,6 +1331,7 @@ LandmarkMotion? _drawBuilding(
       Landscape.crystalHighlands => const [12, 13, 7, 13, 12, 7][hue],
       Landscape.tundra => const [6, 7, 1, 7, 6, 3][hue],
       Landscape.desert => const [8, 9, 0, 9, 5, 8][hue],
+      Landscape.tropicalCoast => const [17, 18, 2, 18, 17, 19][hue],
       Landscape.autumnWoodland => const [14, 16, 2, 15, 16, 15][hue],
       Landscape.temperate => hue,
     },
@@ -1622,6 +1633,7 @@ void _tiledRoof(
         Landscape.crystalHighlands => 'wild-crystal',
         Landscape.desert => 'wild-cactus',
         Landscape.tundra => 'polar-pines',
+        Landscape.tropicalCoast => 'habitat-broad-leaf',
         Landscape.temperate || Landscape.autumnWoodland =>
           snow > .5 ? 'oak-winter' : 'habitat-rounded-shrub',
       };

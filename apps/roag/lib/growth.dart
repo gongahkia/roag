@@ -457,6 +457,13 @@ const _farms = {
     ['yard-pig', 'yard-hen'],
     'hamlet-sack',
   ),
+  // bananas, rice and palm groves; pigs and hens.
+  Landscape.tropicalCoast: _Farm(
+    ['coast-banana', 'village-wheat'],
+    ['yard-pig', 'yard-hen'],
+    'hamlet-net',
+    groves: true,
+  ),
   // pumpkins and corn; pigs and goats.
   Landscape.autumnWoodland: _Farm(
     ['land-pumpkin', 'farm-corn'],

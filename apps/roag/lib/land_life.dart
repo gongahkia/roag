@@ -59,7 +59,10 @@ class LandSites {
     }
     for (final p in t.props) {
       final i = t.index(p.x, p.y);
-      if (_trees.contains(p.sprite) &&
+      final palm =
+          t.landscape == Landscape.tropicalCoast &&
+          p.sprite.startsWith('habitat-palm');
+      if ((palm || _trees.contains(p.sprite)) &&
           near[i] > 0 &&
           near[i] <= 5 &&
           !details.clears(i) &&
@@ -165,6 +168,7 @@ List<Visitor> landLife({
       Landscape.tundra ||
       Landscape.autumnWoodland => ('land-acorn', 0xffa8683e),
       Landscape.desert => ('land-orange', 0xfff08c2c),
+      Landscape.tropicalCoast => ('coast-coconut', 0xff8f5f3a),
       Landscape.mushroomForest => ('land-pumpkin', 0xffee8236),
       Landscape.crystalHighlands => ('works-grapes', 0xffb77cf0),
     };
@@ -209,6 +213,7 @@ List<Visitor> landLife({
       Landscape.temperate => ('yard-llama', 0xffa9713f),
       Landscape.mushroomForest => ('yard-llama', 0xffd9b98c),
       Landscape.autumnWoodland => ('wood-boar', 0xff6b4a38),
+      Landscape.tropicalCoast => ('coast-elephant', 0xff8d8c9c),
       Landscape.tundra => ('land-bear', 0xfff3f1e6),
       Landscape.desert => ('land-tortoise', 0xff7d8a4a),
       Landscape.crystalHighlands => ('land-unicorn', 0xfff3d9ff),

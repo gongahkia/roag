@@ -132,6 +132,12 @@ class Weather {
       if (r < .82) return named('cloudy')!;
       return named(season == 3 ? 'snow' : 'rain')!;
     }
+    if (landscape == Landscape.tropicalCoast) {
+      // a dry summer, and warm rain at the turn of the year.
+      if (r < .5) return named('clear')!;
+      if (r < .7) return named('cloudy')!;
+      return named(season == 1 && r < .88 ? 'clear' : 'rain')!;
+    }
     if (landscape == Landscape.autumnWoodland) {
       if (r < .44) return named('clear')!;
       if (r < .62) return named('cloudy')!;
@@ -196,7 +202,8 @@ class WeatherArt {
   }) {
     if (amount <= 0) return;
     final land = terrain.landscape;
-    final count = land == Landscape.desert ? 3 : 2;
+    final bright = land == Landscape.desert || land == Landscape.tropicalCoast;
+    final count = bright ? 3 : 2;
     final (r, g, b) = land == Landscape.crystalHighlands
         ? (225, 215, 255)
         : (255, 252, 230);

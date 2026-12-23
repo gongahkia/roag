@@ -123,7 +123,7 @@ void main() {
       final d = Details(town);
       expect(d.layout.districts[t.index(5, 7)], switch (l) {
         Landscape.temperate || Landscape.desert => District.garden,
-        Landscape.autumnWoodland => District.market,
+        Landscape.autumnWoodland || Landscape.tropicalCoast => District.market,
         _ => District.civic,
       }, reason: l.name);
     }
