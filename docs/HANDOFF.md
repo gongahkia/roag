@@ -1,4 +1,4 @@
-# ROAG handoff (updated 23 December 2026)
+# ROAG handoff (updated 24 December 2026)
 
 This is the briefing for a Claude Code session that is seeing ROAG for the
 first time. It covers milestones 0–25. `docs/DESIGN.md` is the source of
@@ -167,7 +167,7 @@ systems: no needs, jobs, inventories, money or goals.
 - **State at the end of 20 December 2026.** Milestones 0–19d, 16b, 20a–c
   and 21a–e are done and pushed to `origin/main`; all 175 tests passed at
   21e (`8ab269e1`). On 22 December 2026 the owner had 20, 21,
-  20d and then 22 deployed: **the live site is `73cc328a`** (22, plus all of 23 and 24, smoother big towns, the trackpad fix,
+  20d and then 22 deployed: **the live site is `d5c44041`** (22, plus all of 23, 24 and 25, smoother big towns, the trackpad fix,
   night boats on small lakes and opening before the whole map is painted, plus
   Undo and Redo kept clear of Menu on phones, plus early downloads in
   `web/index.html`, plus recorded sounds in Safari and narrow
@@ -387,10 +387,9 @@ boardwalks, both addressed); nothing since has been played on real devices.
 - **First, for a fresh session on a new machine:** read this file and
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
   repo root (expect 228 passing).
-- **Milestone 25 is built, not merged** (DESIGN.md §25, branch
-  `feat/festivals-markets`): festivals, market mornings, and the marsh,
-  terraced hills and volcanic island. The owner chose all of these and has not
-  seen them yet. A new landscape needs an entry in every `switch` on
+- **Milestone 25 is built** (DESIGN.md §25: festivals, market mornings, and the
+  marsh, terraced hills and volcanic island) and live since 24 December 2026.
+  Nobody has judged its music by ear, or tried it on a real phone. A new landscape needs an entry in every `switch` on
   `Landscape` (the analyser finds them) and in five maps it does not check:
   `_farms`, `_flavours`, `localFestivals`, `_lanternHues` and the landmarks.
 - **Milestone 24 is built** (DESIGN.md §24: street music, sea life, ten new
@@ -434,8 +433,7 @@ boardwalks, both addressed); nothing since has been played on real devices.
   temperate towns 2–4 days after their homes, nooks over 1–9 days, carts
   only once a town has 30+ land path cells
 - The first-play "Click to build · right click to remove" hint toast is
-  still shown; it may conflict with the owner's no-hints rule and has not
-  been raised with them
+  still shown; the owner declined removing it
 
 - How 16a's motion feels on screen (the pane was hidden, so only start and
   end states were seen); every 16a animation is skipped under the system's
