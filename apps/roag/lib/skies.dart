@@ -152,7 +152,7 @@ extension SkyArt on WeatherArt {
       if (p < .45) {
         _curl(canvas, x + (h >> 8) % 150, y + (h >> 16) % 150, p / .45, amount);
       }
-      if (terrain.landscape == Landscape.desert && h % 3 == 0) {
+      if (terrain.landscape == Landscape.desert) {
         _tumble(canvas, tx, ty, t, amount, open);
       }
     }
@@ -196,16 +196,26 @@ extension SkyArt on WeatherArt {
     double amount,
     bool Function(int x, int y) open,
   ) {
-    const run = 260.0;
-    final pass = t / 9 + _h(tx, ty, 237) % 100 / 100;
-    final h = _h(tx * 37 + pass.floor(), ty, 238), p = pass % 1;
-    final x0 = tx * 150.0 + h % 60, y = ty * 150.0 + (h >> 8) % 150;
-    final row = (y / 12).floor();
-    for (var x = (x0 / 12).floor() - 1; x <= ((x0 + run) / 12).ceil(); x++) {
-      for (var dy = -1; dy <= 1; dy++) {
-        if (!open(x, row + dy)) return;
+    const run = 170.0;
+    final pass = t / 7 + _h(tx, ty, 237) % 100 / 100, p = pass % 1;
+    final h = _h(tx * 37 + pass.floor(), ty, 238);
+    if (h % 5 > 1) return; // most passes stay empty
+    final x0 = tx * 150.0 + (h >> 4) % 60;
+    bool clear(double y) {
+      final row = (y / 12).floor();
+      for (var x = (x0 / 12).floor() - 1; x <= ((x0 + run) / 12).ceil(); x++) {
+        for (var dy = -1; dy <= 1; dy++) {
+          if (!open(x, row + dy)) return false;
+        }
       }
+      return true;
     }
+
+    // the first of a few lanes with nothing in the way.
+    final y = [
+      for (var k = 0; k < 4; k++) ty * 150.0 + ((h >> 8) + k * 37) % 150,
+    ].where(clear).firstOrNull;
+    if (y == null) return;
     final x = x0 + p * run, hop = (math.sin(p * 40).abs() * 5).roundToDouble();
     final a = amount * math.min(1.0, math.min(p, 1 - p) * 8);
     _paint.color = Color.fromRGBO(60, 30, 10, .25 * a);
