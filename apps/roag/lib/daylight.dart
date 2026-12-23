@@ -28,6 +28,24 @@ class Daylight {
         0xffa583c4,
         0xff6f82ba,
       ),
+      Landscape.mistyMarsh => const (
+        0xffe6d8c8,
+        0xffe8b0a4,
+        0xff8f8fb4,
+        0xff667fa0,
+      ),
+      Landscape.terracedHills => const (
+        0xffffd8c4,
+        0xffffb49a,
+        0xffa08cc0,
+        0xff7080b4,
+      ),
+      Landscape.volcanicIsland => const (
+        0xffffd0b4,
+        0xffff8f70,
+        0xff9c78ac,
+        0xff7672a8,
+      ),
       Landscape.autumnWoodland => const (
         0xffffd9a8,
         0xffffb27a,

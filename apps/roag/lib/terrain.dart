@@ -11,7 +11,10 @@ enum Landscape {
   mushroomForest('Mushroom forest'),
   crystalHighlands('Crystal highlands'),
   autumnWoodland('Autumn woodland'),
-  tropicalCoast('Tropical coast');
+  tropicalCoast('Tropical coast'),
+  mistyMarsh('Misty marsh'),
+  terracedHills('Terraced hills'),
+  volcanicIsland('Volcanic island');
 
   const Landscape(this.label);
   final String label;
@@ -19,10 +22,18 @@ enum Landscape {
   static Landscape forSeed(int seed) {
     // named towns occupy the upper half of the 32-bit range.
     if (seed < 0x80000000 || seed > 0xffffffff) return temperate;
-    // one name in six is a woodland, and one in six of the rest a coast; all
-    // others keep the land they always had.
+    // one name in six is a woodland, one in six of the rest a coast, and three
+    // in seven of what remains the newest lands (25c); all others keep theirs.
     if (hash(seed, 269) % 6 == 0) return autumnWoodland;
     if (hash(seed, 314) % 6 == 0) return tropicalCoast;
+    switch (hash(seed, 388) % 7) {
+      case 0:
+        return mistyMarsh;
+      case 1:
+        return terracedHills;
+      case 2:
+        return volcanicIsland;
+    }
     return switch (seed % 5) {
       0 => tundra,
       1 => desert,
@@ -111,13 +122,18 @@ class Terrain {
         forest = landscape == Landscape.mushroomForest,
         peaks = landscape == Landscape.crystalHighlands,
         wood = landscape == Landscape.autumnWoodland,
-        isle = landscape == Landscape.tropicalCoast;
+        fiery = landscape == Landscape.volcanicIsland,
+        isle = landscape == Landscape.tropicalCoast || fiery,
+        marsh = landscape == Landscape.mistyMarsh,
+        hills = landscape == Landscape.terracedHills;
     final coastChance = switch (landscape) {
       Landscape.desert => .22,
       Landscape.mushroomForest => .38,
       Landscape.crystalHighlands => .32,
       Landscape.autumnWoodland => .3,
-      Landscape.tropicalCoast => 1.0,
+      Landscape.tropicalCoast || Landscape.volcanicIsland => 1.0,
+      Landscape.mistyMarsh => .25,
+      Landscape.terracedHills => .2,
       _ => .75,
     };
     coastal = rng.nextDouble() < coastChance;
@@ -151,6 +167,18 @@ class Terrain {
           // round hollows catch water beneath the canopy.
           final hollow = rough.at(px * 1.5, py * 1.5);
           e = e * .7 - hollow * hollow * .21;
+        } else if (marsh) {
+          // low, level ground, dimpled with small still pools.
+          final hollow = rough.fbm(px * 2.6 + wx, py * 2.6 + wy, octaves: 3);
+          e = e * .5 - ((hollow - .55) / .16).clamp(0.0, 1.0) * .2;
+          // firmer ground where the town opens.
+          final ox = u - .5, oy = v - .5;
+          final far = math.sqrt(ox * ox + oy * oy);
+          e += .16 * (1 - far / .16).clamp(0.0, 1.0);
+        } else if (hills) {
+          // long rounded hills, whose terraces are painted on.
+          final fold = (rough.at(px * .55 + wx, py * .7 + wy) - .5).abs();
+          e = e * .7 + fold * .5;
         } else if (wood) {
           // long folds in the hills gather many small brooks.
           final fold = (rough.at(px * .8 + wx, py * .8 + wy) - .5).abs();
@@ -170,6 +198,14 @@ class Terrain {
           final s = ((far - .2) / .32).clamp(0.0, 1.0);
           e = e * .8 + (rough.fbm(u * 7, v * 7, octaves: 3) - .5) * .16;
           e -= s * s * (3 - 2 * s) * .42;
+          // one old mountain stands on the far side of the island.
+          if (fiery) {
+            final mx = ox + dx * .1, my = oy + dy * .1;
+            e += .5 * (1 - math.sqrt(mx * mx + my * my) / .2).clamp(0.0, 1.0);
+            // hot springs well up in small hollows.
+            final hollow = rough.fbm(px * 2.8 + 9, py * 2.8, octaves: 3);
+            e -= ((hollow - .6) / .1).clamp(0.0, 1.0) * .22;
+          }
         } else if (coastal) {
           // signed distance towards the sea side, roughened by noise.
           final t = (u - .5) * dx + (v - .5) * dy;
@@ -293,6 +329,9 @@ class Terrain {
       Landscape.temperate => .012,
       Landscape.autumnWoodland => .014,
       Landscape.tropicalCoast => .012,
+      Landscape.mistyMarsh => .006,
+      Landscape.terracedHills => .02,
+      Landscape.volcanicIsland => .008,
     };
     for (var i = 0; i < n; i++) {
       if (ocean[i] == 0 && filled[i] - elevation[i] > basinDepth) lake[i] = 1;
@@ -306,7 +345,7 @@ class Terrain {
       for (var i = 0; i < n; i++)
         if (ocean[i] == 0 && lake[i] == 0) i,
     ]..sort((a, b) => elevation[b].compareTo(elevation[a]));
-    final wanted = dry ? 1 : (wood ? 5 : 2) + rng.nextInt(4);
+    final wanted = dry ? 1 : (wood ? 5 : (marsh ? 3 : 2)) + rng.nextInt(4);
     for (final i in land.take(land.length ~/ 3)) {
       if (springs.length == wanted) break;
       if (hash01(seed, i, 99) > .35) continue;
@@ -352,6 +391,9 @@ class Terrain {
       Landscape.tundra => .84,
       Landscape.crystalHighlands => .78,
       Landscape.tropicalCoast => .965,
+      Landscape.volcanicIsland => .86,
+      Landscape.mistyMarsh => .985,
+      Landscape.terracedHills => .95,
       _ => .9,
     };
     final high = landRank.isEmpty
@@ -374,7 +416,7 @@ class Terrain {
           toSea[i] == (isle ? 3 : 2) && jitter < .45) {
         g = Ground.beach;
       } else if (elevation[i] >= high &&
-          rough.fbm(x * .3, y * .3, octaves: 2) > .48) {
+          rough.fbm(x * .3, y * .3, octaves: 2) > (fiery ? .4 : .48)) {
         g = Ground.rock;
       } else if (dry) {
         g = toFresh[i] <= 1
@@ -386,6 +428,12 @@ class Terrain {
         g = toFresh[i] <= 2
             ? Ground.wetland
             : moisture[i] > .49
+            ? Ground.forest
+            : Ground.meadow;
+      } else if (marsh) {
+        g = toFresh[i] <= 1 || toFresh[i] <= 3 && moisture[i] > .5
+            ? Ground.wetland
+            : moisture[i] > .56 + (jitter - .5) * .05
             ? Ground.forest
             : Ground.meadow;
       } else if (wood) {
@@ -560,6 +608,59 @@ class Terrain {
               Ground.rock when r < .35 => 'boulder',
               _ => null,
             };
+          case final ground when landscape == Landscape.mistyMarsh:
+            sprite = switch (ground) {
+              Ground.forest when r < .34 => 'shore-willow',
+              Ground.forest when r < .42 => 'habitat-bent-tree',
+              Ground.forest when r < .56 => 'habitat-broad-leaf',
+              Ground.forest when r < .6 => 'wild-mushrooms',
+              Ground.wetland when r < .46 => 'shore-cane',
+              Ground.wetland when r < .52 => 'shore-willow',
+              Ground.wetland when r < .62 => 'habitat-wild-grass',
+              Ground.meadow when r < .03 => 'shore-willow',
+              Ground.meadow when r < .1 => 'shore-cane',
+              Ground.meadow when r < .19 =>
+                _meadowFlora[pick % _meadowFlora.length],
+              Ground.lake when r < .24 => 'shore-waterlily',
+              Ground.lake when r < .3 => 'shore-cane',
+              Ground.beach when r < .2 => 'shore-cane',
+              Ground.rock when r < .3 => 'boulder',
+              _ => null,
+            };
+          case final ground when landscape == Landscape.terracedHills:
+            sprite = switch (ground) {
+              // groves of bamboo, with other trees between them.
+              Ground.forest when r < .5 => 'shore-cane',
+              Ground.forest when r < .66 => 'habitat-tree',
+              Ground.forest when r < .74 => 'spruce',
+              Ground.meadow when r < .03 =>
+                pick % 3 == 0 ? 'habitat-bent-tree' : 'habitat-tree',
+              Ground.meadow when r < .045 => 'shore-cane',
+              Ground.meadow when r < .1 =>
+                _meadowFlora[pick % _meadowFlora.length],
+              Ground.wetland when r < .2 => 'shore-cane',
+              Ground.lake when r < .14 => 'shore-waterlily',
+              Ground.rock when r < .4 => 'boulder',
+              Ground.rock when r < .48 => 'spruce',
+              _ => null,
+            };
+          case final ground when landscape == Landscape.volcanicIsland:
+            sprite = switch (ground) {
+              Ground.forest when r < .2 =>
+                pick.isEven ? 'habitat-palm-a' : 'habitat-palm-b',
+              Ground.forest when r < .34 => 'habitat-tree',
+              Ground.forest when r < .58 => 'habitat-broad-leaf',
+              Ground.meadow when r < .02 => 'habitat-palm-a',
+              Ground.meadow when r < .06 => 'boulder',
+              Ground.meadow when r < .13 => 'habitat-broad-leaf',
+              Ground.meadow when r < .18 =>
+                _meadowFlora[pick % _meadowFlora.length],
+              Ground.beach when r < .05 => 'boulder',
+              Ground.beach when r < .08 => 'habitat-palm-b',
+              Ground.wetland when r < .25 => 'habitat-broad-leaf',
+              Ground.rock when r < .3 => 'boulder',
+              _ => null,
+            };
           case final ground when landscape == Landscape.autumnWoodland:
             sprite = switch (ground) {
               Ground.forest when r < .6 => const [
@@ -621,10 +722,17 @@ class Terrain {
           default:
         }
         if (sprite == null) continue;
+        // some rocks near the mountain are large, and glow at night (25f).
+        final vent =
+            landscape == Landscape.volcanicIsland &&
+            sprite == 'boulder' &&
+            at(x, y) == Ground.rock &&
+            pick % 3 == 0;
         final tall =
+            vent ||
             (landscape == Landscape.mushroomForest && sprite == 'mushroom' ||
-                sprite == 'wild-crystal') &&
-            pick % 6 == 0;
+                    sprite == 'wild-crystal') &&
+                pick % 6 == 0;
         props.add(Prop(x, y, sprite, ox, oy, scale: tall ? 2 : 1));
       }
     }

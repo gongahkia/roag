@@ -414,6 +414,7 @@ extension on Residents {
                 Festival.harvestFeast ||
                 Festival.pumpkinNight ||
                 Festival.pearlNight ||
+                Festival.lanternFeast ||
                 Festival.harbourNight => k % 3 == 0 ? 'workshop-mug' : null,
                 Festival.maypole ||
                 Festival.blossomFair => k % 4 == 0 ? 'season-flowers' : null,

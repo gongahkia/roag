@@ -144,6 +144,24 @@ class Weather {
       if (r < .8) return named(season == 3 ? 'snow' : 'rain')!;
       return named('fog')!;
     }
+    if (landscape == Landscape.mistyMarsh) {
+      if (r < .34) return named('clear')!;
+      if (r < .54) return named('cloudy')!;
+      if (r < .7) return named(season == 3 ? 'snow' : 'rain')!;
+      return named('fog')!;
+    }
+    if (landscape == Landscape.terracedHills) {
+      // a rainy early summer, and mist in the valleys.
+      if (r < .46) return named('clear')!;
+      if (r < .66) return named('cloudy')!;
+      if (r < .86) return named(season == 3 ? 'snow' : 'rain')!;
+      return named('fog')!;
+    }
+    if (landscape == Landscape.volcanicIsland) {
+      if (r < .5) return named('clear')!;
+      if (r < .76) return named('cloudy')!;
+      return named('rain')!;
+    }
     if (landscape == Landscape.desert) {
       if (r < .68) return named('clear')!;
       if (r < .81) return named('cloudy')!;

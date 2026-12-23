@@ -69,6 +69,57 @@ void _front(
         box(x, 1, 1, 11, beam);
       }
       if (window) box(1, 10, 10, 1, beam);
+    case Landscape.mistyMarsh:
+      // weathered boards; the ground floor stands on stilts over dark water.
+      const board = Color(0xff9a8e6c), damp = Color(0xff57543f);
+      if (!door && !window) {
+        for (var y = 2.0; y < 12; y += 3) {
+          box(1, y, 10, 1, damp);
+        }
+      }
+      box(0, 0, 12, 1, damp);
+      for (final x in [0.0, 11.0]) {
+        box(x, 1, 1, 11, board);
+      }
+      if (window) box(1, 10, 10, 1, roof);
+      if (ground && !door) {
+        box(0, 8, 12, 1, board);
+        box(0, 9, 12, 3, const Color(0xff26332f));
+        for (final x in [1.0, 5.0, 9.0]) {
+          box(x, 9, 2, 3, const Color(0xff6f6044));
+        }
+        box(3, 11, 2, 1, const Color(0xff6f9a90));
+        box(7, 11, 2, 1, const Color(0xff6f9a90));
+      }
+    case Landscape.terracedHills:
+      // white plaster in a dark frame, with a red rail under the windows.
+      const beam = Color(0xff43302c);
+      if (!door && !window) {
+        box(0, 0, 12, 12, const Color(0xfff0e6d2));
+        box(0, 11, 12, 1, const Color(0xffcdbfa4));
+        box(0, 5, 12, 1, beam);
+      }
+      box(0, 0, 12, 1, beam);
+      for (final x in [0.0, 11.0]) {
+        box(x, 1, 1, 11, beam);
+      }
+      if (window) {
+        box(0, 10, 12, 2, const Color(0xffb8402e));
+        for (final x in [2.0, 5.0, 8.0]) {
+          box(x, 11, 2, 1, const Color(0xfff0e6d2));
+        }
+      }
+    case Landscape.volcanicIsland:
+      // dark blocks of lava stone, with a warm sill.
+      const ash = Color(0xffaaa2ae), soot = Color(0xff2f2a35);
+      box(0, 0, 12, 1, soot);
+      for (final (k, y) in const [0.0, 3.0, 6.0, 9.0].indexed) {
+        final wide = k.isEven ? 2.0 : 1.0;
+        box(0, y + 1, wide, 2, ash);
+        box(12 - wide, y + 1, wide, 2, ash);
+      }
+      if (window) box(2, 10, 8, 1, const Color(0xffe8883c));
+      if (ground && !door) box(0, 10, 12, 2, soot);
     case Landscape.tundra:
       box(0, 0, 12, 2, wood);
       for (final x in [1.0, 10.0]) {
@@ -203,6 +254,119 @@ void _regionalRoof(
         }
       }
       box(0, depth - 1, width, 1, dark);
+    case Landscape.mistyMarsh:
+      // a deep, rounded roof of cut reeds under a ridge of the house's colour.
+      const reed = Color(0xff9c8c56), old = Color(0xff6f6440);
+      const pale = Color(0xffc4b47a);
+      double inset(double y) =>
+          y > 4 ? 0 : const [4.0, 2.0, 1.0, 1.0, 0.0][y.toInt()];
+      for (var y = 0.0; y < depth; y++) {
+        final l = inset(y);
+        for (var x = l; x < width - l; x++) {
+          final h = hash(x.toInt(), y ~/ 4, house.origin) % 8;
+          box(
+            x,
+            y,
+            1,
+            1,
+            h == 0
+                ? pale
+                : h < 3
+                ? old
+                : reed,
+          );
+        }
+      }
+      box(3, 1, width - 6, 3, shade);
+      box(3, 1, width - 6, 1, light);
+      for (var x = 4.0; x < width - 4; x += 3) {
+        box(x, 2, 1, 2, light); // stitches along the ridge
+      }
+      for (var y = 9.0; y < depth - 2; y += 6) {
+        box(0, y, width, 1, const Color(0x44302818));
+      }
+      if (snow > 0) {
+        for (var y = 0.0; y < (snow * (depth - 3)).ceil(); y++) {
+          final l = inset(y);
+          box(l, y, width - l * 2, 1, const Color(0xffeef3f6));
+        }
+      }
+      for (var x = 0.0; x < width; x++) {
+        final long = hash(x.toInt(), house.origin, 7).isEven;
+        box(x, depth - 1, 1, 1, long ? old : dark);
+      }
+    case Landscape.terracedHills:
+      // rows of round tiles, sweeping out to raised corners.
+      double inset(double y) => y < 3
+          ? 2
+          : y < 6
+          ? 3
+          : y < 8
+          ? 1
+          : 0; // solid from there on, so joined roofs leave no gaps
+      for (var y = 0.0; y < depth; y++) {
+        final l = inset(y);
+        for (var x = l; x < width - l; x++) {
+          final rib = x.toInt() % 3;
+          box(
+            x,
+            y,
+            1,
+            1,
+            rib == 0
+                ? shade
+                : rib == 1
+                ? roof
+                : light,
+          );
+        }
+      }
+      if (snow > 0) {
+        // the tiles' ribs and dark sides show, so it stands out on snowy ground.
+        for (var y = 1.0; y < (snow * (depth - 5)).ceil(); y++) {
+          final l = inset(y);
+          box(l, y, width - l * 2, 1, const Color(0xffeef3f6));
+          for (var x = l; x < width - l; x++) {
+            if (x.toInt() % 3 == 0) box(x, y, 1, 1, const Color(0xffc5d0dc));
+          }
+          box(l, y, 1, 1, dark);
+          box(width - l - 1, y, 1, 1, dark);
+        }
+      }
+      // the ridge, its raised ends, and the lifted eaves.
+      box(2, 1, width - 4, 2, dark);
+      box(2, 1, width - 4, 1, light);
+      box(1, 0, 2, 2, dark);
+      box(width - 3, 0, 2, 2, dark);
+      box(0, depth - 5, 1, 3, dark);
+      box(width - 1, depth - 5, 1, 3, dark);
+      box(0, depth - 2, width, 2, dark);
+      for (var x = 1.0; x < width; x += 3) {
+        box(x, depth - 2, 1, 1, cream);
+      }
+    case Landscape.volcanicIsland:
+      // a low vault of dark slabs, with a glowing vent along the top.
+      const slab = Color(0xff57505f), seam = Color(0xff37313d);
+      double inset(double y) => y > 2 ? 0 : const [2.0, 2.0, 1.0][y.toInt()];
+      for (var y = 0.0; y < depth; y++) {
+        final l = inset(y), course = y ~/ 4;
+        box(l, y, width - l * 2, 1, y % 4 == 3 ? seam : slab);
+        if (y % 4 == 3) continue;
+        for (var x = course.isOdd ? 0.0 : 3.0; x < width; x += 6) {
+          if (x >= l && x < width - l) box(x, y, 1, 1, seam);
+          final tone = hash(course, x.toInt(), house.origin) % 3;
+          if (tone > 0) continue;
+          for (var u = x + 1; u < x + 6; u++) {
+            if (u >= l && u < width - l) box(u, y, 1, 1, roof);
+          }
+        }
+      }
+      box(3, 0, width - 6, 1, light);
+      box(mid - 3, 2, 6, 3, dark);
+      box(mid - 2, 3, 4, 1, const Color(0xffffa648));
+      box(0, depth - 3, width, 2, roof);
+      box(0, depth - 3, width, 1, light);
+      box(0, depth - 1, width, 1, dark);
     case Landscape.tundra:
       // a steep timber gable, with snow on both slopes.
       for (var k = 0; k < mid; k++) {
@@ -315,6 +479,9 @@ void _regionalRoof(
   Landscape.temperate => (const Color(0xffffd589), 'works-buckler'),
   Landscape.autumnWoodland => (const Color(0xfff2b54a), 'autumn-leaf'),
   Landscape.tropicalCoast => (const Color(0xfffff0cf), 'coast-pearl'),
+  Landscape.mistyMarsh => (const Color(0xffc8d89a), 'shore-waterlily'),
+  Landscape.terracedHills => (const Color(0xffffd9a0), 'season-flowers'),
+  Landscape.volcanicIsland => (const Color(0xffffb060), 'ember-peak'),
   Landscape.tundra => (const Color(0xffcce9ff), 'works-mountain'),
   Landscape.desert => (const Color(0xffffdc93), 'world-star'),
   Landscape.mushroomForest => (const Color(0xffffbe72), 'mushroom'),
@@ -377,6 +544,15 @@ void _districtEaves(
             const Color(0xffff6f8f),
           ),
           Landscape.autumnWoodland => ('land-pumpkin', const Color(0xffee8236)),
+          Landscape.mistyMarsh => ('shore-cane', const Color(0xffa8b86a)),
+          Landscape.terracedHills => (
+            'season-flowers',
+            const Color(0xffffa8c8),
+          ),
+          Landscape.volcanicIsland => (
+            'habitat-broad-leaf',
+            const Color(0xff6fa84e),
+          ),
           Landscape.tundra => ('polar-pines', const Color(0xff63a89a)),
           Landscape.desert => ('wild-cactus', const Color(0xff548357)),
           Landscape.mushroomForest => (

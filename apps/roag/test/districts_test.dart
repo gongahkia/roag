@@ -122,7 +122,11 @@ void main() {
       row(5, 7, '11');
       final d = Details(town);
       expect(d.layout.districts[t.index(5, 7)], switch (l) {
-        Landscape.temperate || Landscape.desert => District.garden,
+        Landscape.temperate ||
+        Landscape.terracedHills ||
+        Landscape.desert => District.garden,
+        Landscape.mistyMarsh => District.harbour,
+        Landscape.volcanicIsland => District.craft,
         Landscape.autumnWoodland || Landscape.tropicalCoast => District.market,
         _ => District.civic,
       }, reason: l.name);

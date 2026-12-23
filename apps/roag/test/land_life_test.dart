@@ -89,7 +89,7 @@ void main() {
         }
       }
     }
-    expect(seen.length, 6);
+    expect(seen.length, 9);
   });
 
   test('building elsewhere moves nothing that is already there', () {

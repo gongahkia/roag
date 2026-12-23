@@ -118,6 +118,14 @@ const roofColors = [
   Color(0xffe0665c), // coral
   Color(0xff2f9f9a), // lagoon
   Color(0xffe3a83c), // mango
+  Color(0xff5f7f56), // sedge
+  Color(0xff4f7078), // peat blue
+  Color(0xff8a5f4a), // bog oak
+  Color(0xff3f7f72), // jade
+  Color(0xff3f5686), // indigo
+  Color(0xffb8442f), // vermilion
+  Color(0xffb0502f), // ember
+  Color(0xff7a7488), // ash
 ];
 
 Color _shade(Color c, double k) => Color.from(
@@ -1145,6 +1153,7 @@ Picture recordLights(
     ..color = switch (terrain.landscape) {
       Landscape.crystalHighlands => const Color(0xff81ebff),
       Landscape.mushroomForest => const Color(0xffff9e45),
+      Landscape.volcanicIsland => const Color(0xffff9a4a),
       _ => pane.color,
     };
   final frame = Paint()
@@ -1154,6 +1163,8 @@ Picture recordLights(
     for (final c in scene.wildLights[y] ?? const <Offset>[]) {
       final glow = terrain.landscape == Landscape.mushroomForest
           ? const Color(0x9cff9752)
+          : terrain.landscape == Landscape.volcanicIsland
+          ? const Color(0xb0ff6a30)
           : const Color(0xad50eaff);
       canvas.drawCircle(
         c,
@@ -1363,6 +1374,9 @@ LandmarkMotion? _drawBuilding(
     Landscape.crystalHighlands => stone,
     Landscape.autumnWoodland => h <= 4 ? plank : brick,
     Landscape.tropicalCoast => h <= 3 ? plank : stone,
+    Landscape.mistyMarsh => h <= 4 ? plank : brick,
+    Landscape.terracedHills => h <= 5 ? plank : stone,
+    Landscape.volcanicIsland => stone,
     Landscape.tundra => h <= 2 ? plank : stone,
     Landscape.desert => h <= 3 ? brick : stone,
     Landscape.temperate => switch (house.area) {
@@ -1384,6 +1398,21 @@ LandmarkMotion? _drawBuilding(
   } else if (landscape == Landscape.tropicalCoast) {
     sprite.colorFilter = ColorFilter.mode(
       m == plank ? const Color(0xb0ecd3a0) : const Color(0xc0f3e8d2),
+      BlendMode.srcATop,
+    );
+  } else if (landscape == Landscape.mistyMarsh) {
+    sprite.colorFilter = ColorFilter.mode(
+      m == plank ? const Color(0x9c8a8468) : const Color(0x906f7464),
+      BlendMode.srcATop,
+    );
+  } else if (landscape == Landscape.terracedHills) {
+    sprite.colorFilter = const ColorFilter.mode(
+      Color(0xb8ead9bc),
+      BlendMode.srcATop,
+    );
+  } else if (landscape == Landscape.volcanicIsland) {
+    sprite.colorFilter = const ColorFilter.mode(
+      Color(0xb0645d6c),
       BlendMode.srcATop,
     );
   } else if (landscape == Landscape.autumnWoodland) {
@@ -1481,6 +1510,9 @@ LandmarkMotion? _drawBuilding(
       Landscape.desert => const [8, 9, 0, 9, 5, 8][hue],
       Landscape.tropicalCoast => const [17, 18, 2, 18, 17, 19][hue],
       Landscape.autumnWoodland => const [14, 16, 2, 15, 16, 15][hue],
+      Landscape.mistyMarsh => const [22, 21, 20, 21, 4, 20][hue],
+      Landscape.terracedHills => const [25, 24, 23, 24, 25, 23][hue],
+      Landscape.volcanicIsland => const [26, 27, 11, 27, 26, 26][hue],
       Landscape.temperate => hue,
     },
   };
@@ -1782,7 +1814,11 @@ void _tiledRoof(
         Landscape.desert => 'wild-cactus',
         Landscape.tundra => 'polar-pines',
         Landscape.tropicalCoast => 'habitat-broad-leaf',
-        Landscape.temperate || Landscape.autumnWoodland =>
+        Landscape.volcanicIsland => 'habitat-broad-leaf',
+        Landscape.mistyMarsh => 'shore-cane',
+        Landscape.temperate ||
+        Landscape.autumnWoodland ||
+        Landscape.terracedHills =>
           snow > .5 ? 'oak-winter' : 'habitat-rounded-shrub',
       };
       atlas.draw(canvas, plant, Rect.fromLTWH(left, top, 8, 9));

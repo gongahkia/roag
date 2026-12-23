@@ -21,6 +21,9 @@ enum Festival {
   singingStones,
   pumpkinNight,
   pearlNight,
+  fireflyNight,
+  lanternFeast,
+  emberDance,
 }
 
 const localFestivals = {
@@ -31,6 +34,9 @@ const localFestivals = {
   Landscape.crystalHighlands: Festival.singingStones,
   Landscape.autumnWoodland: Festival.pumpkinNight,
   Landscape.tropicalCoast: Festival.pearlNight,
+  Landscape.mistyMarsh: Festival.fireflyNight,
+  Landscape.terracedHills: Festival.lanternFeast,
+  Landscape.volcanicIsland: Festival.emberDance,
 };
 
 typedef Celebration = ({

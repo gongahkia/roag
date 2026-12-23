@@ -240,6 +240,30 @@ void main() {
       Landmark.pearlTower,
       Landmark.boatHall,
     ],
+    Landscape.mistyMarsh: [
+      Landmark.ferryInn,
+      Landmark.lilyHall,
+      Landmark.reedYard,
+      Landmark.frogPond,
+      Landmark.heronTower,
+      Landmark.lanternMaker,
+    ],
+    Landscape.terracedHills: [
+      Landmark.riceBarn,
+      Landmark.hillTemple,
+      Landmark.bambooWorkshop,
+      Landmark.blossomCourt,
+      Landmark.pagoda,
+      Landmark.noodleHouse,
+    ],
+    Landscape.volcanicIsland: [
+      Landmark.glassworks,
+      Landmark.emberHall,
+      Landmark.obsidianYard,
+      Landmark.hotSprings,
+      Landmark.beaconTower,
+      Landmark.foundry,
+    ],
   };
 
   test(

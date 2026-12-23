@@ -170,7 +170,369 @@ void drawLandmark(
     tile('wild-crystal-edge', 0, y, 12, _cyan);
   }
 
+  const reed = Color(0xff9c8c56), sedge = Color(0xff5f7f56);
+  const bog = Color(0xff3f5a52), lily = Color(0xffc8d89a);
+  const vermilion = Color(0xffc0452f), jadeTile = Color(0xff3f7f72);
+  const plaster = Color(0xfff0e6d2), beam = Color(0xff43302c);
+  const basalt = Color(0xff57505f), soot = Color(0xff2f2a35);
+  const ember = Color(0xffe8883c), glow = Color(0xffffc860);
+
+  // a rounded reed roof, over one cell or half of a pair.
+  void reeds(double y, double depth, Color ridge, {bool pair = false}) {
+    for (var x = 0.0; x < 12; x++) {
+      final far = pair ? (west ? 11.5 - x : x + .5) / 12 : (x - 5.5).abs() / 6;
+      final from = y + (far * far * 5).roundToDouble();
+      box(x, from, 1, y + depth - from, dusky);
+      for (var v = from + 2; v < y + depth - 1; v++) {
+        if (hash(x.toInt(), v ~/ 3, 11) % 4 > 0) box(x, v, 1, 1, reed);
+      }
+      box(x, from, 1, 2, ridge);
+      if (x % 3 == 0) box(x, from + 1, 1, 1, lily);
+    }
+    ledge(0, y + 3, 12);
+  }
+
+  // a tiled roof with raised corners, over one cell or half of a pair.
+  void tiled(double y, double depth, Color c, {bool pair = false}) {
+    for (var v = 0.0; v < depth; v++) {
+      final slope = v >= depth - 2
+          ? 0.0
+          : v < 2
+          ? 3.0
+          : 2.0;
+      final l = pair && !west ? 0.0 : slope, r = pair && west ? 0.0 : slope;
+      for (var x = l; x < 12 - r; x++) {
+        box(x, y + v, 1, 1, x.toInt() % 3 == 0 ? _ink : c);
+      }
+    }
+    box(pair && !west ? 0 : 2, y, pair ? 10 : 8, 1, _cream);
+    for (final x in [if (!pair || west) 0.0, if (!pair || !west) 11.0]) {
+      box(x, y + depth - 4, 1, 3, _ink);
+    }
+    box(0, y + depth - 1, 12, 1, _ink);
+    for (var x = 1.0; x < 12; x += 3) {
+      box(x, y + depth - 1, 1, 1, _gold);
+    }
+    ledge(3, y, 6);
+    ledge(1, y + depth - 3, 10);
+  }
+
+  // a low vault of dark slabs, over one cell or half of a pair.
+  void vault(double y, double depth, {bool pair = false}) {
+    for (var v = 0.0; v < depth; v++) {
+      final slope = v > 2 ? 0.0 : const [3.0, 2.0, 1.0][v.toInt()];
+      final l = pair && !west ? 0.0 : slope, r = pair && west ? 0.0 : slope;
+      box(l, y + v, 12 - l - r, 1, v % 4 == 3 ? soot : basalt);
+    }
+    box(pair && !west ? 0 : 3, y, pair ? 9 : 6, 1, ember);
+    box(0, y + depth - 1, 12, 1, _ink);
+  }
+
+  // a sign on a dark board fills the top storey.
+  void board(String name, Color back, Color tint) {
+    box(0, 12, 12, 12, back);
+    tile(name, 0, 12, 12, tint);
+  }
+
+  void posts(Color c, Color side) {
+    for (final x in [0.0, 10.0]) {
+      box(x, 24, 2, base - 24, c);
+      box(x + 1, 24, 1, base - 24, side);
+    }
+  }
+
   switch (kind) {
+    case Landmark.ferryInn:
+      if (height == 2) {
+        reeds(1, 12, sedge, pair: true);
+        board(
+          west ? 'initiative-pilot-boat' : 'reading-lantern',
+          bog,
+          west ? _cream : glow,
+        );
+      } else {
+        reeds(0, 12, sedge);
+      }
+      band(base - 13, _timber);
+    case Landmark.lilyHall:
+      if (height == 4) {
+        reeds(0, 13, _violet, pair: true);
+        board('shore-waterlily', bog, lily);
+        posts(_timber, _wood);
+      } else {
+        reeds(0, 12, _violet);
+        board('season-flowers', bog, const Color(0xffe8a8c8));
+      }
+      band(23, _cream);
+    case Landmark.reedYard:
+      if (height == 2) {
+        reeds(0, 12, _timber);
+        board('hamlet-axe', bog, _cream);
+      } else {
+        // sheaves of cut reeds, stood up to dry.
+        box(0, 2, 12, 10, const Color(0xff4a4634));
+        for (final x in [0.0, 4.0, 8.0]) {
+          box(x, 2, 4, 9, _ink);
+          box(x, 3, 3, 8, reed);
+          box(x + 1, 1, 1, 10, const Color(0xffc4b47a));
+          box(x, 6, 3, 1, _wood);
+        }
+        ledge(0, 1, 12);
+      }
+      band(base - 13, _timber);
+    case Landmark.frogPond:
+      if (height == 1) {
+        box(0, 3, 12, 9, _timber);
+        box(0, 4, 12, 7, bog);
+        box(0, 5, 12, 5, const Color(0xff5f9a90));
+        tile('shore-waterlily', west ? 0 : 5, 3, 7, lily);
+        if (west) {
+          // a stone frog, with water from its mouth.
+          box(7, 1, 4, 4, _stone);
+          box(7, 0, 1, 1, _stone);
+          box(10, 0, 1, 1, _stone);
+          box(8, 5, 2, 3, _ice);
+        } else {
+          tile('shore-cane', 1, -5, 9, sedge);
+        }
+        ledge(0, 3, 12);
+      } else {
+        reeds(0, 12, sedge);
+        board('shore-cane', bog, lily);
+      }
+      band(base - 13, _timber);
+    case Landmark.heronTower:
+      if (height == 4) {
+        // a lookout under a small reed hat, with a heron on top.
+        reeds(3, 9, sedge);
+        box(5, -4, 1, 8, _slate);
+        box(6, -5, 2, 2, _ice);
+        box(8, -4, 2, 1, _gold);
+        box(4, -1, 5, 3, _ice);
+        box(3, 0, 1, 2, _slate);
+        board('works-buckler', _ink, _ink);
+        box(2, 15, 8, 5, glow);
+        box(5, 15, 2, 5, _wood);
+        band(23, _timber);
+        posts(_wood, _timber);
+        for (var y = 27.0; y < base - 12; y += 4) {
+          box(2, y, 8, 1, _timber);
+        }
+      } else {
+        reeds(0, 12, sedge);
+      }
+      band(base - 13, bog);
+    case Landmark.lanternMaker:
+      if (height == 3) {
+        reeds(1, 12, _gold, pair: true);
+        board('site-jar', bog, west ? lily : glow);
+        band(23, _timber);
+      } else {
+        // lanterns hung out to dry on a line.
+        box(0, 1, 12, 11, const Color(0xff3a4640));
+        box(0, 2, 12, 1, _timber);
+        for (final (x, c) in [(1.0, glow), (5.0, lily), (9.0, coral)]) {
+          box(x, 3, 1, 1, _ink);
+          box(x - 1, 4, 3, 4, c);
+          box(x, 5, 1, 2, _ice);
+        }
+        ledge(0, 1, 12);
+      }
+      band(base - 13, _timber);
+    case Landmark.riceBarn:
+      if (height == 2) {
+        tiled(1, 12, jadeTile, pair: true);
+        board(west ? 'hills-rice' : 'village-wheat', _wood, _cream);
+      } else {
+        box(0, 2, 12, 10, _ink);
+        tile('hamlet-sack', 1, 2, 10, const Color(0xffd9bf8a));
+        tiled(-1, 5, jadeTile);
+      }
+      band(base - 13, vermilion);
+    case Landmark.hillTemple:
+      if (height == 4) {
+        tiled(-2, 7, vermilion, pair: true);
+        box(1, 5, 10, 3, plaster);
+        tiled(6, 7, vermilion, pair: true);
+        board(west ? 'music-bellhouse' : 'hills-temple', beam, _gold);
+        posts(vermilion, const Color(0xff8a2f24));
+      } else {
+        tiled(0, 12, vermilion);
+        board('hills-gate', beam, vermilion);
+      }
+      band(23, _gold);
+    case Landmark.bambooWorkshop:
+      if (height == 2) {
+        tiled(0, 12, jadeTile);
+        board('hamlet-axe', _wood, _cream);
+      } else {
+        // cut bamboo leaning on a rack.
+        box(0, 2, 12, 10, beam);
+        for (var x = 0.0; x < 12; x += 2) {
+          final tall = x % 4 == 0 ? 11.0 : 9.0;
+          box(x, 12 - tall, 1, tall, const Color(0xff8fc458));
+          box(x + 1, 12 - tall, 1, tall, const Color(0xff4f8a40));
+          box(x, 6 + x % 3, 2, 1, _cream);
+        }
+        ledge(0, 1, 12);
+      }
+      band(base - 13, vermilion);
+    case Landmark.blossomCourt:
+      if (height == 1) {
+        // one blossom tree spreads over both halves of the court.
+        box(0, 4, 12, 8, const Color(0xff7fa858));
+        box(west ? 10 : 0, 6, 2, 5, _wood);
+        if (snow > .5) {
+          canopy('oak-winter', _wood, -8, 18);
+        } else {
+          canopy('oak', const Color(0xffd8688f), -6, 17);
+          canopy('oak', const Color(0xffffb8d0), -8, 17);
+        }
+        box(0, 11, 12, 1, _stone);
+      } else {
+        tiled(0, 12, jadeTile);
+        board('season-flowers', beam, const Color(0xffffa8c8));
+      }
+      band(base - 13, vermilion);
+    case Landmark.pagoda:
+      if (height == 4) {
+        // three roofs, each a little wider, under a gilded spire.
+        box(5, -11, 2, 6, _gold);
+        box(4, -8, 4, 1, _gold);
+        box(3, -2, 6, 3, plaster);
+        for (final (y, inset) in const [(-5.0, 2.0), (1.0, 1.0), (7.0, 0.0)]) {
+          box(inset + 1, y, 10 - inset * 2, 2, jadeTile);
+          box(inset, y + 2, 12 - inset * 2, 2, jadeTile);
+          box(inset, y + 1, 1, 1, _gold);
+          box(11 - inset, y + 1, 1, 1, _gold);
+          box(inset, y + 4, 12 - inset * 2, 1, _ink);
+          ledge(inset + 1, y, 10 - inset.toInt() * 2);
+        }
+        box(2, 6, 8, 1, plaster);
+        box(1, 12, 10, 12, plaster);
+        box(4, 14, 4, 6, _ink);
+        box(5, 15, 2, 4, glow);
+        for (final y in [22.0, 34.0]) {
+          box(0, y, 12, 3, jadeTile);
+          box(0, y + 3, 12, 1, _ink);
+          ledge(0, y, 12);
+        }
+        for (final x in [0.0, 11.0]) {
+          box(x, 12, 1, base - 12, vermilion);
+        }
+      } else {
+        tiled(0, 12, jadeTile);
+      }
+      band(base - 13, vermilion);
+    case Landmark.noodleHouse:
+      if (height == 3) {
+        tiled(1, 12, _indigo, pair: true);
+        board(west ? 'hills-noodles' : 'site-teapot', vermilion, _cream);
+        band(23, _gold);
+      } else {
+        // short cloth curtains over an open counter.
+        box(0, 2, 12, 10, _ink);
+        tiled(-2, 5, _indigo);
+        for (var x = 0.0; x < 12; x += 4) {
+          box(x, 3, 3, 4, vermilion);
+          box(x + 1, 4, 1, 2, _cream);
+        }
+        box(0, 9, 12, 2, _timber);
+      }
+      band(base - 13, vermilion);
+    case Landmark.glassworks:
+      if (height == 2) {
+        vault(1, 12, pair: true);
+        board(west ? 'site-vase' : 'workshop-flame', soot, west ? aqua : ember);
+      } else {
+        // finished glass set out in the sun.
+        box(0, 3, 12, 9, soot);
+        tile('site-bottle', -1, 3, 8, aqua);
+        tile('site-flask', 5, 3, 8, coral);
+        box(0, 10, 12, 1, _timber);
+      }
+      band(base - 13, ember);
+    case Landmark.emberHall:
+      if (height == 4) {
+        vault(0, 13, pair: true);
+        board('ember-peak', soot, west ? ember : glow);
+        posts(_stone, basalt);
+      } else {
+        vault(0, 12);
+        board('ember-torch', soot, ember);
+      }
+      band(23, ember);
+    case Landmark.obsidianYard:
+      if (height == 2) {
+        vault(0, 12);
+        board('hamlet-axe', soot, _cream);
+      } else {
+        // blocks of black glass.
+        box(0, 3, 12, 9, const Color(0xff6a6070));
+        for (final (x, y, w) in const [
+          (0.0, 6.0, 5.0),
+          (6.0, 7.0, 5.0),
+          (3.0, 2.0, 5.0),
+        ]) {
+          box(x, y, w, 5, _ink);
+          box(x + 1, y + 1, w - 2, 1, _violet);
+          box(x + 1, y + 1, 1, 3, _ice);
+        }
+      }
+      band(base - 13, ember);
+    case Landmark.hotSprings:
+      if (height == 1) {
+        box(0, 2, 12, 10, basalt);
+        box(0, 4, 12, 6, const Color(0xff5cc0c2));
+        box(west ? 1 : 0, 5, 11, 4, const Color(0xffc4f0e4));
+        box(west ? 3 : 5, 6, 4, 1, _ice);
+        for (var x = west ? 0.0 : 2.0; x < 12; x += 4) {
+          box(x, 2, 3, 2, _stone);
+          box(x + 1, 10, 3, 2, soot);
+        }
+        // steam stands over the pool.
+        for (final (x, y) in const [(3.0, -3.0), (5.0, -6.0), (8.0, -2.0)]) {
+          box(x, y, 1, 3, const Color(0x99ffffff));
+        }
+      } else {
+        vault(0, 12);
+        board('works-tub', jade, _cream);
+      }
+      band(base - 13, ember);
+    case Landmark.beaconTower:
+      if (height == 4) {
+        // an open fire in a stone crown.
+        tile('ember-brazier', -1, -6, 14, ember);
+        box(4, -1, 4, 3, glow);
+        box(0, 7, 12, 5, basalt);
+        for (final x in [0.0, 5.0, 10.0]) {
+          box(x, 4, 2, 4, basalt);
+          box(x, 4, 2, 1, _stone);
+        }
+        box(0, 11, 12, 1, _ink);
+        board('ember-torch', soot, ember);
+        band(23, ember);
+        posts(_stone, basalt);
+      } else {
+        vault(0, 12);
+      }
+      band(base - 13, ember);
+    case Landmark.foundry:
+      if (height == 3) {
+        vault(1, 12, pair: true);
+        if (west) {
+          box(3, -5, 5, 8, soot);
+          box(3, -5, 5, 1, _stone);
+          box(4, -4, 3, 1, ember);
+        }
+        board(west ? 'works-hearth' : 'works-cog', soot, west ? ember : _stone);
+        band(23, ember);
+      } else {
+        box(0, 3, 12, 9, soot);
+        tile('music-bellhouse', 0, 1, 11, _gold);
+        box(0, 1, 12, 2, basalt);
+      }
+      band(base - 13, ember);
     case Landmark.fruitPavilion:
       if (height == 2) {
         thatch(2, 11, pair: true);

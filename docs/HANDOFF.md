@@ -1,7 +1,7 @@
-# ROAG handoff (updated 22 December 2026)
+# ROAG handoff (updated 23 December 2026)
 
 This is the briefing for a Claude Code session that is seeing ROAG for the
-first time. It covers milestones 0–24. `docs/DESIGN.md` is the source of
+first time. It covers milestones 0–25. `docs/DESIGN.md` is the source of
 truth for rules and art; this file explains how to work and what comes next.
 
 ## What ROAG is
@@ -25,7 +25,7 @@ Townscaper's look, names or content.
   - neighbourhood character
   - paths, squares, parks, promenades, docks, boats, crops, residents,
     wildlife and occasional moments
-  - small neighbourhood activities and a celebration each season
+  - small neighbourhood activities, two festivals a season and market mornings
 
   None of these has a control, unlock, placement preview or in-game guide.
   Players discover them by experimenting.
@@ -36,8 +36,9 @@ Townscaper's look, names or content.
   daytime reflections, sun glitter, ice collars, wet boardwalks, mist and
   shore fireflies (15a, 15b).
 - **Towns are named.** The name hashes to a seed, and the seed picks one of
-  five landscapes: temperate, tundra, desert, mushroom forest or crystal
-  highlands. Each landscape has its own terrain, plants, materials, weather,
+  ten landscapes: temperate, tundra, desert, mushroom forest, crystal
+  highlands, autumn woodland, tropical coast, misty marsh, terraced hills or
+  volcanic island. Each landscape has its own terrain, plants, materials, weather,
   architecture, paving and night light.
 - **Time is visual only.** Day and night, five-day seasons and half-day
   weather change how things look and nothing else. A day lasts 2.5 minutes at
@@ -345,7 +346,9 @@ systems: no needs, jobs, inventories, money or goals.
 |---|---|
 | `residents.dart` | People, pets, ducks and yard animals |
 | `street_life.dart` | Visits, visual occupations, neighbourhood outings (12c.1), places at a celebration (12c.2) and wildlife |
-| `celebrations.dart` | The season's celebration: its evening, venue and kind (12c.2) |
+| `celebrations.dart`, `festival_art.dart` | The season's celebration and the land's own night: evening, venue, kind, lights and stalls (12c.2, 25a) |
+| `markets.dart` | Market mornings: days, stalls and buyers' places (25b) |
+| `wader_art.dart` | Code-drawn herons, cranes, frogs and salamanders (25d-25f) |
 
 **Audio**
 
@@ -383,7 +386,13 @@ boardwalks, both addressed); nothing since has been played on real devices.
 
 - **First, for a fresh session on a new machine:** read this file and
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
-  repo root (expect 218 passing).
+  repo root (expect 228 passing).
+- **Milestone 25 is built, not merged** (DESIGN.md §25, branch
+  `feat/festivals-markets`): festivals, market mornings, and the marsh,
+  terraced hills and volcanic island. The owner chose all of these and has not
+  seen them yet. A new landscape needs an entry in every `switch` on
+  `Landscape` (the analyser finds them) and in five maps it does not check:
+  `_farms`, `_flavours`, `localFestivals`, `_lanternHues` and the landmarks.
 - **Milestone 24 is built** (DESIGN.md §24: street music, sea life, ten new
   landmarks) and live. Nobody has judged its sounds by ear yet. Milestone 23 is finished. In general: get the owner's look at each
   layer before starting the next. Offer to

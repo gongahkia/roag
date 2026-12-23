@@ -38,9 +38,12 @@ class Seasons {
     final cover = switch (landscape) {
       Landscape.temperate ||
       Landscape.crystalHighlands ||
+      Landscape.mistyMarsh ||
+      Landscape.terracedHills ||
       Landscape.autumnWoodland => s,
       Landscape.desert ||
       Landscape.mushroomForest ||
+      Landscape.volcanicIsland ||
       Landscape.tropicalCoast => 0.0,
       Landscape.tundra => .75 * s + .25 * (1 - weights[1]),
     };
@@ -49,7 +52,7 @@ class Seasons {
 
   /// how warm it is for the beach, 0 to 1 (24b).
   double get warmth => switch (landscape) {
-    Landscape.tropicalCoast => 1,
+    Landscape.tropicalCoast || Landscape.volcanicIsland => 1,
     Landscape.desert => 1 - winter,
     Landscape.tundra => 0,
     _ => weights[1],
@@ -182,6 +185,13 @@ final _shell = _tinted(0xffffb9a8);
 final _reefs = [_tinted(0xb3ff7f8a), _tinted(0xb3ffb067), _tinted(0xb3c98af0)];
 final _bracken = _tinted(0xffc06a2c), _olive = _tinted(0xff8f9a3a);
 final _yew = _tinted(0xff2f5a40), _bark = _tinted(0xff5a3d2a);
+final _willow = _tinted(0xff7f9a56), _sedge = _tinted(0xffa99b5c);
+final _bog = _tinted(0xff4f7050), _lily = _tinted(0xff5f8f5a);
+final _bamboo = _tinted(0xff6fae48), _bambooDeep = _tinted(0xff3f8248);
+final _sakura = _tinted(0xffffa8c8), _petal = _tinted(0xffffd0e0);
+final _maple = _tinted(0xffd8482f), _cedar = _tinted(0xff2f6a4c);
+final _fern = _tinted(0xff5f9a48), _fernDeep = _tinted(0xff35703f);
+final _basalt = _tinted(0xff37323e);
 final _straw = _tinted(0xffa06838), _sandstone = _tinted(0xff8f4938);
 
 /// how plants look on a given day: which sprite, drawn with which paint, or
@@ -197,7 +207,11 @@ class PlantLook {
         sprite == 'habitat-rounded-shrub' || sprite == 'habitat-leafy-shoot';
     if (shrub) {
       return call(switch (season.landscape) {
-        Landscape.temperate || Landscape.autumnWoodland => sprite,
+        Landscape.temperate ||
+        Landscape.autumnWoodland ||
+        Landscape.terracedHills => sprite,
+        Landscape.mistyMarsh => 'shore-cane',
+        Landscape.volcanicIsland => 'habitat-broad-leaf',
         Landscape.tropicalCoast => 'habitat-broad-leaf',
         Landscape.tundra => 'polar-pines',
         Landscape.desert => 'wild-cactus',
@@ -295,6 +309,56 @@ class PlantLook {
       }
       if (_greens.contains(sprite) || sprite == 'habitat-broad-leaf') {
         return (sprite, h < .5 ? _frond : _jungle);
+      }
+    }
+    if (season.landscape == Landscape.mistyMarsh) {
+      if (sprite == 'shore-waterlily' && season.winter <= .3) {
+        return (sprite, _lily);
+      }
+      if (sprite == 'shore-cane' || sprite == 'habitat-wild-grass') {
+        if (season.snow > h) return (sprite, _frost);
+        return (sprite, h < .5 + .4 * season.autumn ? _sedge : _willow);
+      }
+      if (_deciduous.contains(sprite)) {
+        if (season.winter > h) return ('oak-winter', _plain);
+        return (sprite, season.autumn > h ? _gold : (h < .5 ? _willow : _bog));
+      }
+      if (sprite == 'boulder') return (sprite, _granite);
+      if (sprite == 'habitat-broad-leaf' || _greens.contains(sprite)) {
+        return (sprite, season.snow > h ? _frost : (h < .5 ? _bog : _lily));
+      }
+    } else if (season.landscape == Landscape.terracedHills) {
+      if (sprite == 'shore-waterlily' && season.winter <= .3) {
+        return (sprite, _sage);
+      }
+      if (sprite == 'shore-cane') {
+        if (season.snow > h) return (sprite, _frost);
+        return (sprite, h < .5 ? _bamboo : _bambooDeep);
+      }
+      if (sprite == 'spruce') {
+        return (sprite, season.snow > h ? _frost : _cedar);
+      }
+      if (_deciduous.contains(sprite)) {
+        // blossom in spring, and a few trees that flower long after it.
+        if (season.winter > h) return ('oak-winter', _plain);
+        if (season.autumn > h * .8) return (sprite, h < .7 ? _maple : _gold);
+        if (h < .75 * season.spring || h < .16) {
+          return (sprite, hash(seed, key, 96).isEven ? _sakura : _petal);
+        }
+        return (sprite, _cedar);
+      }
+    } else if (season.landscape == Landscape.volcanicIsland) {
+      // green all year, on dark ground.
+      if (sprite == 'boulder') return (sprite, _basalt);
+      if (sprite == 'spruce') sprite = 'habitat-palm-b';
+      if (sprite.startsWith('habitat-palm') || _deciduous.contains(sprite)) {
+        return (sprite, h < .5 ? _fern : _fernDeep);
+      }
+      if (_flowers.contains(sprite)) {
+        return (sprite, h < .6 ? _hibiscus : _apricot);
+      }
+      if (_greens.contains(sprite) || sprite == 'habitat-broad-leaf') {
+        return (sprite, h < .5 ? _fern : _fernDeep);
       }
     }
     if (season.landscape == Landscape.autumnWoodland) {

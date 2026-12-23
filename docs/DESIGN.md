@@ -2030,3 +2030,75 @@ Mac, each measured against the version live that day). Milliseconds a frame:
 | Coral Cove, 109 homes, 1500×1000 | 9.5 | 9.5 |
 | Coral Cove, phone size (375×812) | 8.2 | 4.2 (noise: nothing here got faster) |
 | Lagoon, processor at quarter speed, headless | 34–40 | 30–33 |
+
+## 25 · Festivals, markets and three new lands
+
+**25a · Festivals.** Four seasonal gatherings already existed (12c.2), but most
+towns never held one: they lacked a square, park or hall.
+
+- **Any town can gather.** Without one of those venues, people meet on the
+  liveliest open green.
+- **The four are bigger.** Lanterns hang over nearby streets and food stalls
+  stand around the gathering. Up to 16, 24 or 32 people come, by the size of
+  the town.
+- **Each land has a night of its own**, on a dry day at least two days from the
+  season's gathering. A season with no such day goes without.
+
+| Land | Its night |
+|---|---|
+| Temperate | Maypole |
+| Tundra | Lights in ice |
+| Desert | Star night |
+| Mushroom forest | Spore night |
+| Crystal highlands | Singing stones |
+| Autumn woodland | Pumpkin night |
+| Tropical coast | Pearl night, with floating lanterns |
+| Misty marsh | Firefly night, with floating lanterns |
+| Terraced hills | Lantern feast |
+| Volcanic island | Ember dance |
+
+- Nothing announces any of them. **Drawn in code:** lantern strings, stalls,
+  the maypole, ice lights, jars and floating lanterns. The rest are pack
+  sprites.
+
+**25b · Market mornings.** Up to twice a season, on dry days, three to eight
+stalls stand along the busiest street from early morning until midday
+(`markets.dart`). They sell the land's crops, bread, flowers and pots. People
+keep the stalls and look round. A town needs eight buildings. The seed and the
+day decide, so nothing is saved.
+
+**25c · Which names open them.** Names that were already temperate, tundra,
+desert, mushroom or crystal are split again: three in seven now open one of the
+new lands. Woodland and coast names are unchanged. Saved towns keep their land.
+Examples: Mistmere (marsh), Kettle Isle (hills), Ember Isle (island).
+
+**25d · Misty marsh.** Low ground with winding pools, reeds, willows and lily
+pads. Mist lies on it at dawn and dusk, and fog is common. Houses are weathered
+boards on short stilts under deep reed roofs, along boardwalks. Fields grow
+cranberries and cress. Frogs hop in the wet ground and herons stand further out.
+
+**25e · Terraced hills.** Hillsides are cut into steps, and the wider ones are
+flooded and planted with rice. The steps are painted on: building works as
+anywhere else. Bamboo groves, spring blossom and red autumn maples grow there.
+Houses are white plaster in dark frames under tiled roofs with raised corners.
+Fields grow rice and radishes. Cranes walk beyond the last houses.
+
+**25f · Volcanic island.** An island of dark soil and black sand, green all
+year. Warm cracks split the rock, large rocks glow and spark at night, and
+steam rises from pale hot springs. Houses are lava stone under low slab roofs
+with a glowing vent. Fields grow berries and peppers. Fire salamanders wander.
+
+| Row | Marsh | Hills | Island |
+|---|---|---|---|
+| 1-2-2-1 | Ferry inn | Rice barn | Glassworks |
+| 2-4-4-2 | Lily hall | Hill temple | Ember hall |
+| 1-1-2 | Reed yard | Bamboo workshop | Obsidian yard |
+| 2-1-1-2 | Frog pond | Blossom court | Hot springs |
+| 1-4-1 | Heron tower | Pagoda | Beacon tower |
+| 1-3-3-1 | Lantern maker | Noodle house | Foundry |
+
+- **Pack sprites:** plants, crops, farm animals, paving, the red gate,
+  braziers, and the emblems on the landmarks, many recoloured. **Drawn in
+  code:** the terraces, rice, cracks and steam; walls, stilts and roofs; the
+  landmarks' frames; and the herons, cranes, frogs and salamanders, which the
+  pack does not have (`wader_art.dart`).

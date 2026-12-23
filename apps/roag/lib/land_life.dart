@@ -60,7 +60,8 @@ class LandSites {
     for (final p in t.props) {
       final i = t.index(p.x, p.y);
       final palm =
-          t.landscape == Landscape.tropicalCoast &&
+          (t.landscape == Landscape.tropicalCoast ||
+              t.landscape == Landscape.volcanicIsland) &&
           p.sprite.startsWith('habitat-palm');
       if ((palm || _trees.contains(p.sprite)) &&
           near[i] > 0 &&
@@ -73,11 +74,20 @@ class LandSites {
     final damp =
         t.landscape == Landscape.temperate ||
         t.landscape == Landscape.autumnWoodland ||
+        t.landscape == Landscape.mistyMarsh ||
+        t.landscape == Landscape.terracedHills ||
         t.landscape == Landscape.mushroomForest;
+    final marsh = t.landscape == Landscape.mistyMarsh;
     for (var i = 0; i < near.length; i++) {
       final d = near[i];
       if (d == 0 || d > 8 || d > 2 && d < 5) continue;
       final g = t.ground[i];
+      if (marsh && g == Ground.wetland && !details.clears(i)) {
+        if (t.propCells[i] == 1 || used.contains(i)) continue;
+        if (hash(seed, i, 956) % 14 == 0) frogs.add(i);
+        if (d >= 5 && hash(seed, i, 944) % 24 == 0) edge.add(i);
+        continue;
+      }
       if (g != Ground.meadow && g != Ground.forest) continue;
       if (t.propCells[i] == 1 || used.contains(i) || details.clears(i)) {
         continue;
@@ -99,6 +109,7 @@ class LandSites {
   };
 
   final bees = <int>{}, fruit = <int>{};
+  final frogs = <int>[];
   final snails = <int>[], snowmen = <int>[], edge = <int>[];
 }
 
@@ -161,6 +172,27 @@ List<Visitor> landLife({
       );
     });
   }
+  if (season.winter < .5) {
+    // frogs sit in the wet ground by day and night, and hop now and then.
+    each(sites.frogs, (i, x, y) {
+      final t = (clock + hash(seed, i, 957) % 60) / 6, n = t.floor();
+      double spot(int k) => hash(seed, i, k) % 9 - 4.0;
+      final go = ((t - n) * 10).clamp(0.0, 1.0);
+      final from = spot(958 + n), to = spot(959 + n);
+      out.add(
+        Visitor(
+          x + from + (to - from) * go,
+          y - math.sin(go * math.pi) * 4,
+          sprite: 'frog',
+          size: 6,
+          tint: hash(seed, i, 958) % 3 == 0 ? 0xffa8b848 : 0xff5f9a48,
+          facing: to >= from ? 1 : -1,
+          alpha: 1 - season.winter * 2,
+          wings: (clock + i % 7) % 5 < .6, // puffs up its throat
+        ),
+      );
+    });
+  }
   final autumn = ((season.autumn - .3) / .7).clamp(0.0, 1.0);
   if (autumn > 0) {
     final (sprite, tint) = switch (land) {
@@ -168,7 +200,10 @@ List<Visitor> landLife({
       Landscape.tundra ||
       Landscape.autumnWoodland => ('land-acorn', 0xffa8683e),
       Landscape.desert => ('land-orange', 0xfff08c2c),
-      Landscape.tropicalCoast => ('coast-coconut', 0xff8f5f3a),
+      Landscape.tropicalCoast ||
+      Landscape.volcanicIsland => ('coast-coconut', 0xff8f5f3a),
+      Landscape.mistyMarsh => ('marsh-cranberry', 0xffc8384a),
+      Landscape.terracedHills => ('land-orange', 0xfff08c2c),
       Landscape.mushroomForest => ('land-pumpkin', 0xffee8236),
       Landscape.crystalHighlands => ('works-grapes', 0xffb77cf0),
     };
@@ -214,6 +249,10 @@ List<Visitor> landLife({
       Landscape.mushroomForest => ('yard-llama', 0xffd9b98c),
       Landscape.autumnWoodland => ('wood-boar', 0xff6b4a38),
       Landscape.tropicalCoast => ('coast-elephant', 0xff8d8c9c),
+      // these three are drawn in code: the pack has none of them (25c-25f).
+      Landscape.mistyMarsh => ('heron', 0xff8fa4b8),
+      Landscape.terracedHills => ('crane', 0xfff6f2ea),
+      Landscape.volcanicIsland => ('salamander', 0xffe8762c),
       Landscape.tundra => ('land-bear', 0xfff3f1e6),
       Landscape.desert => ('land-tortoise', 0xff7d8a4a),
       Landscape.crystalHighlands => ('land-unicorn', 0xfff3d9ff),

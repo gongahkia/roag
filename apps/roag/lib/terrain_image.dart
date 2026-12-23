@@ -137,6 +137,27 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
       Ground.beach: 0xfff8e6bd,
       Ground.rock: 0xffa8957f,
     },
+    Landscape.mistyMarsh => const {
+      Ground.meadow: 0xff84976a,
+      Ground.forest: 0xff57755a,
+      Ground.wetland: 0xff6c7f58,
+      Ground.beach: 0xffb8ad84,
+      Ground.rock: 0xff777a74,
+    },
+    Landscape.terracedHills => const {
+      Ground.meadow: 0xff96bf5e,
+      Ground.forest: 0xff5a8f4e,
+      Ground.wetland: 0xff7fb487,
+      Ground.beach: 0xffdccb98,
+      Ground.rock: 0xff908c80,
+    },
+    Landscape.volcanicIsland => const {
+      Ground.meadow: 0xff757a55,
+      Ground.forest: 0xff41683f,
+      Ground.wetland: 0xff6c8f78,
+      Ground.beach: 0xff625c66,
+      Ground.rock: 0xff4a4450,
+    },
     Landscape.autumnWoodland => const {
       Ground.meadow: 0xffa59a54,
       Ground.forest: 0xffa0763f,
@@ -160,9 +181,12 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
     },
   };
   // the open sea, from the beach outwards.
-  final (near, middle, far) = t.landscape == Landscape.tropicalCoast
-      ? (0xff8ff0dc, 0xff3cbccb, 0xff1f7fb0)
-      : (0xff74bcbc, 0xff3f7c98, 0xff28507a);
+  final (near, middle, far) = switch (t.landscape) {
+    Landscape.tropicalCoast => (0xff8ff0dc, 0xff3cbccb, 0xff1f7fb0),
+    Landscape.volcanicIsland => (0xff6cc4bd, 0xff2f87a0, 0xff1f5784),
+    Landscape.mistyMarsh => (0xff8fb8a8, 0xff557f86, 0xff375a6e),
+    _ => (0xff74bcbc, 0xff3f7c98, 0xff28507a),
+  };
   final (shallow, deep) = switch (t.landscape) {
     Landscape.mushroomForest => (0xff6cc5ba, 0xff265078),
     Landscape.crystalHighlands => (0xff91eaeb, 0xff4e75bf),
@@ -171,6 +195,10 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
     Landscape.temperate => (0xff69aab3, 0xff3f7f96),
     Landscape.tropicalCoast => (0xff86f6de, 0xff1fa6cc),
     Landscape.autumnWoodland => (0xff74aaa0, 0xff3d6f7d),
+    Landscape.mistyMarsh => (0xff86ab98, 0xff3f6a68),
+    Landscape.terracedHills => (0xff8fd0c0, 0xff4590a0),
+    // hot springs: milky and pale.
+    Landscape.volcanicIsland => (0xffc4f0e4, 0xff5cc0c2),
   };
   // per-cell ground colour, blended between cells for soft borders.
   final cellColor = Uint32List(t.width * t.height);
@@ -206,6 +234,10 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
     if (t.landscape == Landscape.crystalHighlands)
       Ground.meadow: ('tex-stones', 'tex-grit', .94),
     if (dry) Ground.meadow: ('tex-desert', 'tex-dune', .93),
+    if (t.landscape == Landscape.mistyMarsh)
+      Ground.meadow: ('tex-grass-a', 'swamp-ground', .9),
+    if (t.landscape == Landscape.volcanicIsland)
+      Ground.meadow: ('tex-grit', 'tex-grass-b', .88),
     if (cold) Ground.meadow: ('tex-grit', 'tex-gravel', .93),
   };
   final resolved = <Uint8List?>[
@@ -226,6 +258,9 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
   final pairs = [for (final g in Ground.values) _texturePair[g] ?? -1];
   final shades = [for (final g in Ground.values) textures[g]?.$3 ?? 1.0];
   final depth = t.depth, width = t.width, height = t.height;
+  final terraced = t.landscape == Landscape.terracedHills;
+  final fiery = t.landscape == Landscape.volcanicIsland;
+  final elevation = t.elevation;
   // red and blue swap places: pixels are stored little-endian.
   int swap(int c) =>
       0xff000000 | (c & 255) << 16 | c & 0xff00 | (c >>> 16) & 255;
@@ -301,7 +336,7 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
         }
       } else {
         if (g == Ground.beach && d > -.1) {
-          color = cold ? 0xff92acbb : _wetSand;
+          color = cold ? 0xff92acbb : (fiery ? 0xff4c4852 : _wetSand);
           if (resolved[_wetSandTex * 2 + variant]?[pixel] == 1) {
             color = _shade(color, .92);
           }
@@ -325,6 +360,34 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
               dense > .42 &&
               resolved[pair * 2 + variant]?[pixel] == 1) {
             color = _shade(color, shades[g.index]);
+          }
+        }
+        if (terraced && (g == Ground.meadow || g == Ground.forest)) {
+          // steps cut into the hill, with flooded rice on the wider ones (25e).
+          double step(double du, double dv) =>
+              _sample(elevation, a, b, c, e, u + du, v + dv) * 13;
+          final here = step(0, 0), level = here.floor();
+          if (step(0, .17).floor() != level || step(.09, 0).floor() != level) {
+            color = _shade(color, .7);
+          } else if (step(0, -.1).floor() != level) {
+            color = _shade(color, 1.14);
+          } else if (g == Ground.meadow) {
+            final wet = p0[px] + (level.isEven ? .07 : -.07);
+            if (wet > .56) {
+              color = wet < .575
+                  ? _shade(color, .82) // the bank round the field
+                  : px % 4 == 0 && py % 3 != 0
+                  ? 0xff6fa84e // rice in rows
+                  : _lerp(color, 0xff9cd0c4, .72);
+            }
+          }
+        } else if (fiery && g == Ground.rock) {
+          // cooled rock, split by thin warm cracks (25f).
+          final crack = (p1[px] + .3 * p2[px] - .65).abs();
+          if (crack < .012) {
+            color = 0xffd8602c;
+          } else if (crack < .04) {
+            color = 0xff352f3a;
           }
         }
         color = _shade(color, _sample(light, a, b, c, e, u, v));

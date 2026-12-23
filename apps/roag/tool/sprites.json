@@ -1,6 +1,70 @@
 {
  "source": "assets/urizen/urizen_onebit_tileset__v2d0.png",
  "tiles": {
+  "marsh-cranberry": [
+   17,
+   18
+  ],
+  "marsh-cress": [
+   18,
+   6
+  ],
+  "marsh-shrimp": [
+   18,
+   14
+  ],
+  "hills-temple": [
+   2,
+   39
+  ],
+  "hills-gate": [
+   3,
+   31
+  ],
+  "hills-noodles": [
+   19,
+   13
+  ],
+  "hills-rice": [
+   18,
+   15
+  ],
+  "hills-radish": [
+   17,
+   23
+  ],
+  "ember-brazier": [
+   22,
+   27
+  ],
+  "ember-peak": [
+   34,
+   16
+  ],
+  "ember-berries": [
+   17,
+   12
+  ],
+  "yard-paving-boards": [
+   1,
+   59
+  ],
+  "yard-paving-slabs": [
+   1,
+   57
+  ],
+  "yard-paving-blocks": [
+   1,
+   60
+  ],
+  "ember-pepper": [
+   17,
+   5
+  ],
+  "ember-torch": [
+   42,
+   10
+  ],
   "world-globe": [
    24,
    30

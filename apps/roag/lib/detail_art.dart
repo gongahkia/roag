@@ -58,6 +58,31 @@ _Street _street(Landscape land) => switch (land) {
     Color(0xff2fb3a8),
     'yard-paving-shell',
   ),
+  // boardwalks over the wet ground.
+  Landscape.mistyMarsh => const _Street(
+    Color(0xff8d7a58),
+    Color(0xff5c5140),
+    Color(0xffb09c78),
+    Color(0xff665842),
+    Color(0xff9fc08a),
+    'yard-paving-boards',
+  ),
+  Landscape.terracedHills => const _Street(
+    Color(0xffc2a878),
+    Color(0xff8d7850),
+    Color(0xffc9c4b4),
+    Color(0xff837d72),
+    Color(0xffc8442f),
+    'yard-paving-slabs',
+  ),
+  Landscape.volcanicIsland => const _Street(
+    Color(0xff97806a),
+    Color(0xff5f5150),
+    Color(0xff8a8290),
+    Color(0xff453f4c),
+    Color(0xffe8883c),
+    'yard-paving-blocks',
+  ),
   Landscape.autumnWoodland => const _Street(
     Color(0xffa3744a),
     Color(0xff6b4a2e),
@@ -436,7 +461,10 @@ void drawDetail(
       final post = switch (land) {
         Landscape.temperate ||
         Landscape.autumnWoodland ||
+        Landscape.mistyMarsh ||
+        Landscape.terracedHills ||
         Landscape.tropicalCoast => _woodDark,
+        Landscape.volcanicIsland => const Color(0xff3b3540),
         Landscape.tundra => const Color(0xff453c43),
         Landscape.desert => street.trim,
         Landscape.mushroomForest => const Color(0xff8b3946),
@@ -635,9 +663,14 @@ void _patina(
     case Landscape.temperate ||
         Landscape.mushroomForest ||
         Landscape.autumnWoodland ||
+        Landscape.mistyMarsh ||
+        Landscape.terracedHills ||
         Landscape.tropicalCoast:
       if (snowy) return; // moss hides under snow
       speckle(old ? 16 : 7, const Color(0xcc5f7d3a), const Color(0xcc7d9a48));
+    case Landscape.volcanicIsland:
+      // fine ash, and ferns taking root in it.
+      speckle(old ? 14 : 6, const Color(0xb3a8a0ae), const Color(0xcc6f9a58));
     case Landscape.desert:
       // sun-bleached roofs, and sand drifted against one side of the wall.
       speckle(old ? 16 : 8, const Color(0xb3f3dcae), const Color(0x99e2c08a));
@@ -727,6 +760,16 @@ void _walkway(
       box(0, -7, 12, 1, street.trim);
     case Landscape.autumnWoodland:
       tile('autumn-leaf', -11, 7, street.trim);
+    case Landscape.mistyMarsh:
+      tile('shore-cane', -12, 7, street.trim, 7);
+    case Landscape.terracedHills:
+      // a small tiled roof with raised corners.
+      box(0, -12, 12, 2, const Color(0xff2f5f5a));
+      box(0, -13, 2, 1, street.trim);
+      box(10, -13, 2, 1, street.trim);
+      box(0, -10, 12, 1, street.trim);
+    case Landscape.volcanicIsland:
+      tile('ember-brazier', -12, 8, street.trim, 8);
     case Landscape.tundra:
       for (final dx in [1.0, 9.0]) {
         box(dx, -11, 2, 6, _woodDark);

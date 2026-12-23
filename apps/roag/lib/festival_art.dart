@@ -16,6 +16,9 @@ const _lanternHues = {
   Landscape.crystalHighlands: [0xff7ae8ff, 0xffc09aff, 0xffff9ae0],
   Landscape.autumnWoodland: [0xffff9a3a, 0xffffc85a, 0xffe8604a],
   Landscape.tropicalCoast: [0xffff8f8f, 0xffffe07a, 0xff7af0dc],
+  Landscape.mistyMarsh: [0xffd8f08a, 0xffffe6a0, 0xffa8e8c0],
+  Landscape.terracedHills: [0xffff6a4a, 0xffffb060, 0xffff8a70],
+  Landscape.volcanicIsland: [0xffff8a3a, 0xffffc060, 0xffff5a3a],
 };
 
 extension on RoagGame {
@@ -179,6 +182,9 @@ extension on RoagGame {
       Festival.singingStones => (0xff80f0ff, 38.0),
       Festival.pumpkinNight => (0xffff9a3a, 32.0),
       Festival.pearlNight => (0xffffe0c0, 28.0),
+      Festival.fireflyNight => (0xffd8f08a, 34.0),
+      Festival.lanternFeast => (0xffff8a60, 36.0),
+      Festival.emberDance => (0xffff8a3a, 38.0),
       _ => (0xffffc070, 22.0),
     };
     if (fest.kind != Festival.bonfire) {
@@ -186,6 +192,7 @@ extension on RoagGame {
       _glow(canvas, heart.translate(0, -5), reach * beat, hue, .34 * lit);
     }
     if (fest.kind == Festival.pearlNight ||
+        fest.kind == Festival.fireflyNight ||
         fest.kind == Festival.harbourNight) {
       _drawFloats(canvas, near, fest, lit);
     }
@@ -297,6 +304,47 @@ extension on RoagGame {
         put('coast-pearl', 0, 0, 13);
         for (final dx in const [-10.0, 10.0]) {
           put('season-flowers', dx, 0, 8);
+        }
+      case Festival.fireflyNight:
+        // jars that the fireflies drift in and out of.
+        for (final (k, dx) in const [-9.0, 0.0, 9.0].indexed) {
+          bar(dx - 3, -9, 6, 9, 0xff2a3a34);
+          bar(dx - 2, -8, 4, 7, 0xffa8c8b0);
+          bar(dx - 2, -10, 4, 1, 0xff9a6a42);
+          for (var j = 0; j < 3; j++) {
+            final t = clock * (.5 + j * .13) + k * 2 + j * 2.1;
+            bar(
+              dx - .5 + math.sin(t) * (2 + j * 3),
+              -5 - j * 4 + math.cos(t * 1.4) * 2,
+              1,
+              1,
+              0xfff4ffa0,
+            );
+          }
+        }
+      case Festival.lanternFeast:
+        // a red gate hung with round paper lanterns.
+        put('hills-gate', 0, 0, 24);
+        for (final (dx, dy) in const [(-16.0, 0.0), (16.0, 0.0), (0.0, -6.0)]) {
+          final sway = math.sin(clock * 1.2 + dx) * .6;
+          bar(dx - 3 + sway, dy - 8, 6, 6, 0xff2a201c);
+          bar(dx - 2 + sway, dy - 8, 4, 6, 0xffd8402c);
+          bar(dx - 1 + sway, dy - 7, 2, 4, 0xffffc860);
+        }
+      case Festival.emberDance:
+        // three braziers, and sparks that rise from them.
+        for (final (k, dx) in const [-12.0, 0.0, 12.0].indexed) {
+          put('ember-brazier', dx, 0, k == 1 ? 14 : 11);
+          for (var j = 0; j < 3; j++) {
+            final p = (clock * .4 + j / 3 + k * .21) % 1;
+            bar(
+              dx + math.sin(p * 7 + j) * 3,
+              -10 - p * 18,
+              1,
+              1,
+              p < .6 ? 0xffffc860 : 0xffd8602c,
+            );
+          }
         }
       default:
         break;

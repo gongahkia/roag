@@ -105,6 +105,17 @@ extension SkyArt on WeatherArt {
               0xffffd870,
               0xff5fbf62,
             ],
+            Landscape.mistyMarsh => const [0xffc8c890, 0xff8aa868, 0xffe8e4c8],
+            Landscape.terracedHills => const [
+              0xffffb8d8,
+              0xffffe0ec,
+              0xff9ac858,
+            ],
+            Landscape.volcanicIsland => const [
+              0xffb8b0bc,
+              0xff8a8290,
+              0xff7aa85a,
+            ],
             Landscape.autumnWoodland => const [
               0xffd8742c,
               0xffc23c28,

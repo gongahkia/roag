@@ -89,6 +89,18 @@ void main() {
         {'coast-banana', 'village-wheat'},
         {'yard-pig', 'yard-hen'},
       ),
+      Landscape.mistyMarsh: (
+        {'marsh-cranberry', 'marsh-cress'},
+        {'yard-goat', 'yard-hen'},
+      ),
+      Landscape.terracedHills: (
+        {'village-wheat', 'hills-radish'},
+        {'yard-cow', 'yard-hen'},
+      ),
+      Landscape.volcanicIsland: (
+        {'ember-berries', 'ember-pepper'},
+        {'yard-goat', 'yard-pig'},
+      ),
     };
     for (final MapEntry(key: land, value: (crops, herds)) in expected.entries) {
       final t = Terrain(0x80000003, landscape: land);

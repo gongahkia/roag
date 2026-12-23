@@ -35,6 +35,7 @@ import 'town.dart';
 import 'weather.dart';
 
 part 'festival_art.dart';
+part 'wader_art.dart';
 
 /// The calm builder's world view. Input arrives from the widget layer.
 class RoagGame extends Game {
@@ -536,7 +537,9 @@ class RoagGame extends Game {
     if (clock >= _waveAt) {
       final rnd = math.Random();
       // the coast has a long ocean swell: slower, deeper waves (24a).
-      final swell = landscape == Landscape.tropicalCoast;
+      final swell =
+          landscape == Landscape.tropicalCoast ||
+          landscape == Landscape.volcanicIsland;
       if (shore > .02) {
         sound.play(
           'shore',
@@ -926,6 +929,9 @@ class RoagGame extends Game {
         _weatherArt.mist(canvas, view, clock, air, _harbour.waters);
       } else if (landscape == Landscape.autumnWoodland) {
         if (light.f < .3) _weatherArt.mist(canvas, view, clock, air);
+      } else if (landscape == Landscape.mistyMarsh ||
+          landscape == Landscape.terracedHills) {
+        _weatherArt.mist(canvas, view, clock, air);
       } else if (landscape == Landscape.desert) {
         _weatherArt.heat(canvas, view, clock, air, ground, paint);
       }
@@ -1125,6 +1131,9 @@ class RoagGame extends Game {
       _harbour.lanternLights(canvas, view, clock, season.snow);
       canvas.drawPicture(_lights!);
       canvas.restore();
+    }
+    if (landscape == Landscape.volcanicIsland) {
+      _weatherArt.steam(canvas, view, t, 1 - .45 * night);
     }
     _weatherArt.motes(canvas, atlas, view, t, weather);
     // fireflies glow on clear summer nights.
@@ -1824,6 +1833,9 @@ class RoagGame extends Game {
       Landscape.tropicalCoast => const [0xffff6f7f, 0xffffd24a, 0xff2fb3a8],
       Landscape.autumnWoodland => const [0xffd8742c, 0xff8a2f3a, 0xffe8b848],
       Landscape.desert => const [0xffe07a2a, 0xff3a3a8a, 0xffe8c048],
+      Landscape.mistyMarsh => const [0xff6a9a5a, 0xffe8d88a, 0xff8a6ab0],
+      Landscape.terracedHills => const [0xffd8402c, 0xffffd9a0, 0xff3f7f72],
+      Landscape.volcanicIsland => const [0xffe8762c, 0xff4a4450, 0xffffc860],
       Landscape.mushroomForest => const [0xffe8a040, 0xff8a3a7a, 0xff6aa84a],
       Landscape.crystalHighlands => const [0xff40d8e8, 0xff8a6ae0, 0xffe870c8],
       _ => const [0xffd04a3a, 0xffe8c048, 0xff4a7ac0],
@@ -1942,6 +1954,7 @@ class RoagGame extends Game {
       return;
     }
     final sprite = v.sprite;
+    if (_drawWader(canvas, v, x, y)) return;
     if (sprite != null) {
       if (v.shadow) {
         _shadow.color = ui.Color.fromRGBO(0, 0, 0, .2 * v.alpha);

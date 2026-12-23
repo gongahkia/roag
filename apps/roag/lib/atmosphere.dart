@@ -10,6 +10,11 @@ extension RegionalArt on WeatherArt {
       Landscape.autumnWoodland =>
         math.max(peak(.09, .1), peak(.6, .12)) * (1 - season.snow),
       Landscape.desert => peak(.38, .22),
+      // mist lies on the marsh till mid-morning and comes back at dusk, and in
+      // the hills' valleys at dawn.
+      Landscape.mistyMarsh =>
+        math.max(peak(.1, .16), peak(.68, .14)) * (1 - season.snow),
+      Landscape.terracedHills => peak(.09, .1) * (1 - season.snow),
       _ => 0,
     };
   }
@@ -72,6 +77,37 @@ extension RegionalArt on WeatherArt {
       canvas.drawRect(Rect.fromLTWH(px - 1, py - 1, wide + 2, 3), _momentPaint);
       _momentPaint.color = Color.fromRGBO(150, 240, 255, .8 * a);
       canvas.drawRect(Rect.fromLTWH(px, py, wide, 1), _momentPaint);
+    }
+  }
+
+  /// steam rising from the island's hot springs (25f).
+  void steam(Canvas canvas, Rect view, double t, double amount) {
+    for (final (tx, ty, x, y) in _tiles(view.inflate(24), 20)) {
+      final h = _h(tx, ty, 248);
+      final px = x + h % 18, py = y + (h >> 5) % 18;
+      final u = (px / 12).floor(), v = (py / 12).floor();
+      if (!terrain.inside(u, v) || terrain.at(u, v) != Ground.lake) continue;
+      final p = (t * (.1 + h % 4 * .02) + (h >> 9) % 100 / 100) % 1;
+      final a = math.sin(p * math.pi) * amount;
+      final wide = 4.0 + 7 * p;
+      _momentPaint.color = Color.fromRGBO(240, 250, 248, .2 * a);
+      for (final (dx, dy, k) in const [
+        (0, 0, 1.0),
+        (3, -3, .7),
+        (-2, -5, .5),
+      ]) {
+        canvas.drawOval(
+          Rect.fromCenter(
+            center: Offset(
+              px + dx + 3 * math.sin(t * .5 + h % 7 + p * 3),
+              py + dy - 20 * p,
+            ),
+            width: wide * k,
+            height: wide * k * .7,
+          ),
+          _momentPaint,
+        );
+      }
     }
   }
 
@@ -241,6 +277,23 @@ extension RegionalArt on WeatherArt {
         );
         _glow(canvas, o, 5, 0xffffb055, .4 * a);
         _momentPaint.color = Color.fromRGBO(255, 209, 129, a * .86);
+        canvas.drawRect(
+          Rect.fromLTWH(o.dx.roundToDouble(), o.dy.roundToDouble(), 1, 1),
+          _momentPaint,
+        );
+      }
+    } else if (terrain.landscape == Landscape.volcanicIsland) {
+      // sparks climb slowly from the warm cracks.
+      _glow(canvas, c, 9, 0xffff6a30, amount * (.3 + .1 * math.sin(t + h % 9)));
+      for (var k = 0; k < 2; k++) {
+        final p = (phase + k / 2) % 1;
+        final o = c.translate(math.sin(9 * p + h % 7) * 4, -2 - 20 * p);
+        _momentPaint.color = Color.fromRGBO(
+          255,
+          170,
+          80,
+          math.sin(p * math.pi) * amount * .9,
+        );
         canvas.drawRect(
           Rect.fromLTWH(o.dx.roundToDouble(), o.dy.roundToDouble(), 1, 1),
           _momentPaint,

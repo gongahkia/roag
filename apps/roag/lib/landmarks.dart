@@ -68,7 +68,25 @@ enum Landmark {
   potionBrewery([1, 3, 3, 1], Landscape.mushroomForest),
   jeweller([1, 3, 3, 1], Landscape.crystalHighlands),
   weaversMill([1, 3, 3, 1], Landscape.autumnWoodland),
-  boatHall([1, 3, 3, 1], Landscape.tropicalCoast);
+  boatHall([1, 3, 3, 1], Landscape.tropicalCoast),
+  ferryInn([1, 2, 2, 1], Landscape.mistyMarsh),
+  lilyHall([2, 4, 4, 2], Landscape.mistyMarsh),
+  reedYard([1, 1, 2], Landscape.mistyMarsh),
+  frogPond([2, 1, 1, 2], Landscape.mistyMarsh),
+  heronTower([1, 4, 1], Landscape.mistyMarsh),
+  lanternMaker([1, 3, 3, 1], Landscape.mistyMarsh),
+  riceBarn([1, 2, 2, 1], Landscape.terracedHills),
+  hillTemple([2, 4, 4, 2], Landscape.terracedHills),
+  bambooWorkshop([1, 1, 2], Landscape.terracedHills),
+  blossomCourt([2, 1, 1, 2], Landscape.terracedHills),
+  pagoda([1, 4, 1], Landscape.terracedHills),
+  noodleHouse([1, 3, 3, 1], Landscape.terracedHills),
+  glassworks([1, 2, 2, 1], Landscape.volcanicIsland),
+  emberHall([2, 4, 4, 2], Landscape.volcanicIsland),
+  obsidianYard([1, 1, 2], Landscape.volcanicIsland),
+  hotSprings([2, 1, 1, 2], Landscape.volcanicIsland),
+  beaconTower([1, 4, 1], Landscape.volcanicIsland),
+  foundry([1, 3, 3, 1], Landscape.volcanicIsland);
 
   const Landmark([this.frontage = const [], this.landscape]);
   final List<int> frontage;

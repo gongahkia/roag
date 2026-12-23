@@ -454,6 +454,24 @@ const _farms = {
     ['yard-goat', 'yard-horse'],
     'hamlet-net',
   ),
+  // cranberries and cress in the wet ground; goats and hens.
+  Landscape.mistyMarsh: _Farm(
+    ['marsh-cranberry', 'marsh-cress'],
+    ['yard-goat', 'yard-hen'],
+    'hamlet-net',
+  ),
+  // rice and radishes on the terraces; cows and hens.
+  Landscape.terracedHills: _Farm(
+    ['village-wheat', 'hills-radish'],
+    ['yard-cow', 'yard-hen'],
+    'farm-scarecrow',
+  ),
+  // berries and peppers do well on old ash; goats and pigs.
+  Landscape.volcanicIsland: _Farm(
+    ['ember-berries', 'ember-pepper'],
+    ['yard-goat', 'yard-pig'],
+    'hamlet-bucket',
+  ),
   // mushroom beds; pigs and hens.
   Landscape.mushroomForest: _Farm(
     ['mushroom', 'wild-mushrooms'],
