@@ -517,11 +517,15 @@ SceneLayers recordScene(
       continue;
     }
     final w0 = windows.length, l0 = lamps.length, b0 = scene.beacons.length;
-    recorder = PictureRecorder();
-    canvas = Canvas(recorder);
+    // buildings are kept as images (see [SceneCache.drawRow]); the plants
+    // behind and the fittings in front are cheap and stay pictures.
+    Picture? wild, walls, fittings;
     if (row.isNotEmpty) {
-      _drawProps(canvas, atlas, row, sprite, look, t, scene);
+      recorder = PictureRecorder();
+      _drawProps(Canvas(recorder), atlas, row, sprite, look, t, scene);
+      wild = recorder.endRecording();
     }
+    if (built) canvas = Canvas(recorder = PictureRecorder());
     for (var x = 0; x < t.width; x++) {
       final h = town.heightAt(x, y);
       if (h == 0) continue;
@@ -578,6 +582,8 @@ SceneLayers recordScene(
         Rect.fromLTWH(x * _c, (y - h) * _c - lift, _c, (h + 1) * _c + lift),
       );
     }
+    if (built) walls = recorder.endRecording();
+    if (rowItems[y].isNotEmpty) canvas = Canvas(recorder = PictureRecorder());
     for (final d in rowItems[y]) {
       drawDetail(canvas, atlas, town, d, detailLook);
       if (d.kind == Kind.aqueduct) {
@@ -593,21 +599,21 @@ SceneLayers recordScene(
       }
       if (d.kind == Kind.lamp) lamps.add((lampHead(d), y));
     }
+    if (rowItems[y].isNotEmpty) fittings = recorder.endRecording();
+    recorder = PictureRecorder();
+    canvas = Canvas(recorder);
+    for (final p in [wild, walls, fittings]) {
+      if (p != null) canvas.drawPicture(p);
+    }
     pictures[y] = recorder.endRecording();
-    if (cache != null) {
+    if (cache == null) {
+      wild?.dispose();
+      walls?.dispose();
+      fittings?.dispose();
+    } else {
       // generous bounds for baking the row into an image when zoomed out.
       var area = Rect.zero;
       void grow(Rect r) => area = area.isEmpty ? r : area.expandToInclude(r);
-      for (final p in row) {
-        grow(
-          Rect.fromLTRB(
-            p.x * _c + p.dx - 14,
-            p.y * _c + p.dy - 40,
-            p.x * _c + p.dx + 26,
-            p.y * _c + p.dy + 14,
-          ),
-        );
-      }
       for (final r in occluders[y]) {
         grow(r.inflate(4));
       }
@@ -621,16 +627,24 @@ SceneLayers recordScene(
           ),
         );
       }
+      for (final p in row) {
+        grow(
+          Rect.fromLTRB(
+            p.x * _c + p.dx - 14,
+            p.y * _c + p.dy - 40,
+            p.x * _c + p.dx + 26,
+            p.y * _c + p.dy + 14,
+          ),
+        );
+      }
       cache._drop(y);
       cache._rows[y] = _Row(
         sig,
-        Rect.fromLTRB(
-          area.left.floorToDouble(),
-          area.top.floorToDouble(),
-          area.right.ceilToDouble(),
-          area.bottom.ceilToDouble(),
-        ),
+        _whole(area),
         pictures[y]!,
+        wild,
+        walls,
+        fittings,
         windows.sublist(w0),
         lamps.sublist(l0),
         [...occluders[y]],
@@ -668,6 +682,28 @@ SceneLayers recordScene(
   return scene;
 }
 
+Rect _whole(Rect r) => Rect.fromLTRB(
+  r.left.floorToDouble(),
+  r.top.floorToDouble(),
+  r.right.ceilToDouble(),
+  r.bottom.ceilToDouble(),
+);
+
+Image _bake(Picture source, Rect area, [int scale = 1]) {
+  final recorder = PictureRecorder();
+  Canvas(recorder)
+    ..scale(scale * 1.0)
+    ..translate(-area.left, -area.top)
+    ..drawPicture(source);
+  final picture = recorder.endRecording();
+  final image = picture.toImageSync(
+    area.width.toInt() * scale,
+    area.height.toInt() * scale,
+  );
+  picture.dispose();
+  return image;
+}
+
 // the lowest two storeys of each building that stands over open water,
 // flipped at the waterline and clipped to the open water below: never under
 // a boardwalk or bridge. Frozen lakes and shallows show none. Baked
@@ -691,6 +727,8 @@ void _recordMirror(
 /// keeps row pictures and the reflection image between recordings, so only
 /// what changed is drawn again. Owns them: call [dispose] when done.
 class SceneCache {
+  SceneCache({this.tileBytes = 96 << 20});
+
   int? _context, _mirrorKey, _groundSig;
   Picture? _ground; // paths, yards and squares
   // the ground in the order it is laid: road edges, then surfaces, by row,
@@ -742,20 +780,87 @@ class SceneCache {
   (Image, Offset)? rowImage(int y) {
     final r = _rows[y];
     if (r == null || r.area.isEmpty) return null;
-    if (r.image == null) {
-      final recorder = PictureRecorder();
-      Canvas(recorder)
-        ..translate(-r.area.left, -r.area.top)
-        ..drawPicture(r.picture);
-      final picture = recorder.endRecording();
-      r.image = picture.toImageSync(
-        r.area.width.toInt(),
-        r.area.height.toInt(),
-      );
-      picture.dispose();
-    }
-    return (r.image!, r.area.topLeft);
+    return (r.image ??= _bake(r.picture, r.area), r.area.topLeft);
   }
+
+  // a house is dozens of small draws, so replaying a big town's every frame
+  // was most of its cost. Zoomed in, buildings are drawn from tiles instead,
+  // baked three times over so sprites drawn small keep every pixel.
+  static const detail = 3, _tileWidth = 16 * cellPixels;
+  static const _bakesPerFrame = 16;
+  final int tileBytes; // roughly how much memory tiles may keep
+  int _frame = 0, _bakes = 0;
+
+  int get tilesHeld =>
+      _rows.values.fold(0, (n, r) => n + r.tiles.values.nonNulls.length);
+
+  /// starts a zoomed-in frame, and lets go of the tiles longest out of view
+  /// once they take too much memory.
+  void beginFrame() {
+    _frame++;
+    _bakes = 0;
+    if (_frame % 60 != 0) return;
+    final held = [
+      for (final r in _rows.values)
+        for (final MapEntry(:key, :value) in r.tiles.entries)
+          if (value != null) (r, key, value),
+    ];
+    var bytes = held.fold(0, (sum, h) => sum + h.$3.bytes);
+    if (bytes <= tileBytes) return;
+    held.sort((a, b) => a.$3.used.compareTo(b.$3.used));
+    for (final (r, k, tile) in held) {
+      if (bytes <= tileBytes || tile.used >= _frame - 1) break;
+      bytes -= tile.bytes;
+      r.tiles.remove(k);
+      tile.image.dispose();
+    }
+  }
+
+  /// draws row [y] where it crosses [view], zoomed in. Only a few tiles are
+  /// baked each frame; until a row has all it needs, it replays its picture.
+  void drawRow(Canvas canvas, int y, Rect view) {
+    final r = _rows[y];
+    if (r == null) return;
+    if (r.plants != null) canvas.drawPicture(r.plants!);
+    if (r.walls != null) {
+      final from = (view.left / _tileWidth).floor();
+      final to = (view.right / _tileWidth).floor();
+      var ready = true;
+      for (var k = from; k <= to && ready; k++) {
+        if (r.tiles.containsKey(k)) continue;
+        final area = r.standing(k * _tileWidth * 1.0, _tileWidth * 1.0);
+        if (area == null) {
+          r.tiles[k] = null;
+        } else if (_bakes < _bakesPerFrame) {
+          _bakes++;
+          r.tiles[k] = _Tile(_bake(r.walls!, area, detail), area);
+        } else {
+          ready = false;
+        }
+      }
+      if (ready) {
+        for (var k = from; k <= to; k++) {
+          final tile = r.tiles[k];
+          if (tile == null) continue;
+          tile.used = _frame;
+          canvas.drawImageRect(
+            tile.image,
+            Offset.zero & Size(tile.image.width * 1.0, tile.image.height * 1.0),
+            tile.area,
+            _tilePaint,
+          );
+        }
+      } else {
+        canvas.drawPicture(r.walls!);
+      }
+    }
+    if (r.fittings != null) canvas.drawPicture(r.fittings!);
+  }
+
+  // hard edges, so neighbouring tiles meet without a seam.
+  static final _tilePaint = Paint()
+    ..filterQuality = FilterQuality.none
+    ..isAntiAlias = false;
 
   void _clear() {
     for (final r in _rows.values) {
@@ -787,12 +892,24 @@ class SceneCache {
   }
 }
 
+// a stretch of a row's buildings baked at [SceneCache.detail].
+class _Tile {
+  _Tile(this.image, this.area);
+  final Image image;
+  final Rect area;
+  int used = 0;
+  int get bytes => image.width * image.height * 4;
+}
+
 // one recorded row and everything it added to the scene.
 class _Row {
   _Row(
     this.sig,
     this.area,
     this.picture,
+    this.plants,
+    this.walls,
+    this.fittings,
     this.windows,
     this.lamps,
     this.occluders,
@@ -804,12 +921,20 @@ class _Row {
   );
   final int sig;
   final Rect area;
-  final Picture picture;
+  final Picture picture; // the three below together
+  final Picture? plants, walls, fittings;
   Image? image; // baked on first zoomed-out draw
+  final tiles = <int, _Tile?>{}; // the buildings, for zoomed-in views
 
   void dispose() {
     picture.dispose();
+    plants?.dispose();
+    walls?.dispose();
+    fittings?.dispose();
     image?.dispose();
+    for (final t in tiles.values) {
+      t?.image.dispose();
+    }
   }
 
   final List<Window> windows;
@@ -819,6 +944,21 @@ class _Row {
   final List<LandmarkGlow>? glows;
   final List<Offset>? chimneys, wild;
   final List<Beacon> beacons;
+
+  // whole-pixel bounds of the buildings between [left] and [left] + [width].
+  Rect? standing(double left, double width) {
+    Rect? area;
+    for (final o in occluders) {
+      final r = o.inflate(4);
+      if (r.right > left && r.left < left + width) {
+        area = area?.expandToInclude(r) ?? r;
+      }
+    }
+    if (area == null) return null;
+    return _whole(
+      area.intersect(Rect.fromLTRB(left, area.top, left + width, area.bottom)),
+    );
+  }
 
   void restore(SceneLayers scene, int y) {
     scene.rows[y] = picture;

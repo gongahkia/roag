@@ -1154,6 +1154,7 @@ class RoagGame extends Game {
         (rows[row(v.y)] ??= []).add(v);
       }
     }
+    if (zoom >= 2) _sceneCache.beginFrame();
     for (var y = 0; y < scene.rows.length; y++) {
       // allow for the tallest tower, stilts and drifting smoke.
       if ((y + 1) * cellPixels < view.top ||
@@ -1161,15 +1162,15 @@ class RoagGame extends Game {
         continue;
       }
       final picture = scene.rows[y];
-      // zoomed out, a row's hundreds of sprites cost more to replay than one
-      // baked image; zoomed in, few rows show and the picture stays sharp.
+      // zoomed out, a whole row is one image; zoomed in, its buildings are
+      // sharper tiles and its plants keep their exact places.
       final baked = picture != null && zoom < 2
           ? _sceneCache.rowImage(y)
           : null;
       if (baked != null) {
         canvas.drawImage(baked.$1, baked.$2, _rowPaint);
       } else if (picture != null) {
-        canvas.drawPicture(picture);
+        _sceneCache.drawRow(canvas, y, view);
       }
       for (final m in scene.motion[y] ?? const <LandmarkMotion>[]) {
         if (m.roof.dx >= view.left - 24 && m.roof.dx <= view.right + 12) {
@@ -1217,7 +1218,18 @@ class RoagGame extends Game {
   }
 
   final _shadow = ui.Paint()..color = const ui.Color(0x40000000);
-  final _outline = ui.Paint()..filterQuality = ui.FilterQuality.none;
+  final _outline = SpriteAtlas.outlinePaint(1);
+  ui.Paint _outlineFor(double alpha) =>
+      alpha == 1 ? _outline : SpriteAtlas.outlinePaint(alpha);
+
+  // people keep their colours, so each colour's paint is made once.
+  final _tints = <(ui.Color, ui.BlendMode), ui.Paint>{};
+  ui.Paint _tinted(ui.Color tint, double alpha, ui.BlendMode mode) {
+    ui.Paint make() => ui.Paint()
+      ..filterQuality = ui.FilterQuality.none
+      ..colorFilter = ui.ColorFilter.mode(tint.withValues(alpha: alpha), mode);
+    return alpha == 1 ? _tints[(tint, mode)] ??= make() : make();
+  }
 
   void _drawSprite(
     ui.Canvas canvas,
@@ -1239,23 +1251,11 @@ class RoagGame extends Game {
       canvas.scale(-1, 1);
     }
     if (outline > 0) {
-      // a 1px dark outline so small figures read against any ground.
-      _outline.colorFilter = ui.ColorFilter.mode(
-        ui.Color.fromRGBO(27, 23, 22, .75 * outline),
-        ui.BlendMode.srcIn,
-      );
-      for (final o in const [
-        (1.0, 0.0),
-        (-1.0, 0.0),
-        (0.0, 1.0),
-        (0.0, -1.0),
-      ]) {
-        canvas.drawImageRect(
-          atlas.image,
-          src,
-          dst.shift(ui.Offset(o.$1, o.$2)),
-          _outline,
-        );
+      if (outline == 1 && size == 12 && w == 12) {
+        final (sheet, at) = atlas.outline(name);
+        canvas.drawImageRect(sheet, at, dst.inflate(1), _rowPaint);
+      } else {
+        atlas.drawOutline(canvas, src, dst, _outlineFor(outline));
       }
     }
     canvas.drawImageRect(atlas.image, src, dst, paint);
@@ -1278,12 +1278,7 @@ class RoagGame extends Game {
         ((p.doing == Doing.farm || p.doing == Doing.work) && p.wait % 2 < .55);
     _shadow.color = ui.Color.fromRGBO(0, 0, 0, .25 * p.alpha);
     canvas.drawOval(ui.Rect.fromLTWH(x - 3.5, y - 1.5, 7, 2.5), _shadow);
-    final paint = ui.Paint()
-      ..filterQuality = ui.FilterQuality.none
-      ..colorFilter = ui.ColorFilter.mode(
-        p.tint.withValues(alpha: p.alpha),
-        ui.BlendMode.modulate,
-      );
+    final paint = _tinted(p.tint, p.alpha, ui.BlendMode.modulate);
     final held = p.holding, beside = p.beside;
     if (beside != null) _drawBeside(canvas, p, beside, x, y, bend);
     final sprite = p.pitchfork
@@ -1421,28 +1416,12 @@ class RoagGame extends Game {
     final tile = atlas['folk-family'];
     final src = ui.Rect.fromLTWH(tile.left + 7, tile.top + 6, 5, 6);
     final dst = ui.Rect.fromLTWH(x - 2.5, y - 6 - hop, 5, 6);
-    _outline.colorFilter = ui.ColorFilter.mode(
-      ui.Color.fromRGBO(27, 23, 22, .75 * p.alpha),
-      ui.BlendMode.srcIn,
-    );
-    for (final o in const [(1.0, 0.0), (-1.0, 0.0), (0.0, 1.0), (0.0, -1.0)]) {
-      canvas.drawImageRect(
-        atlas.image,
-        src,
-        dst.shift(ui.Offset(o.$1, o.$2)),
-        _outline,
-      );
-    }
+    atlas.drawOutline(canvas, src, dst, _outlineFor(p.alpha));
     canvas.drawImageRect(
       atlas.image,
       src,
       dst,
-      ui.Paint()
-        ..filterQuality = ui.FilterQuality.none
-        ..colorFilter = ui.ColorFilter.mode(
-          p.tint.withValues(alpha: p.alpha),
-          ui.BlendMode.srcIn,
-        ),
+      _tinted(p.tint, p.alpha, ui.BlendMode.srcIn),
     );
   }
 

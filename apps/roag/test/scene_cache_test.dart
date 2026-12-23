@@ -158,4 +158,115 @@ void main() {
       },
     );
   }
+
+  // zoomed in, buildings come from baked tiles: they must look just like the
+  // drawing they stand in for, also after old tiles were let go.
+  test('building tiles match the drawing they replace', () async {
+    final atlas = await SpriteAtlas.load();
+    addTearDown(atlas.image.dispose);
+    for (final land in Landscape.values) {
+      final t = Terrain(1, width: 60, height: 24, landscape: land);
+      t.ground.fillRange(0, t.ground.length, Ground.meadow);
+      final town = Town(t)..now = 7.4;
+      final rnd = Random(3);
+      for (var k = 0; k < 260; k++) {
+        town.raise(4 + rnd.nextInt(52), 9 + rnd.nextInt(4) * 3);
+      }
+      final cache = SceneCache(tileBytes: 0);
+      final scene = recordScene(
+        town,
+        atlas,
+        Details(town),
+        cache: cache,
+        look: PlantLook(Seasons(7.4, land), 1),
+      );
+      const west = Rect.fromLTWH(0, 0, 330, 288);
+      const east = Rect.fromLTWH(400, 0, 320, 288);
+      void frames(int n, Rect view) {
+        for (var i = 0; i < n; i++) {
+          cache.beginFrame();
+          final recorder = PictureRecorder(), canvas = Canvas(recorder);
+          for (var y = 0; y < t.height; y++) {
+            cache.drawRow(canvas, y, view);
+          }
+          recorder.endRecording().dispose();
+        }
+      }
+
+      Future<List<int>> shot(void Function(Canvas, int) row) async {
+        final recorder = PictureRecorder();
+        final canvas = Canvas(recorder)..scale(3);
+        for (var y = 0; y < t.height; y++) {
+          if (scene.rows[y] != null) row(canvas, y);
+        }
+        final picture = recorder.endRecording();
+        final image = await picture.toImage(330 * 3, 288 * 3);
+        final bytes = await image.toByteData();
+        image.dispose();
+        picture.dispose();
+        return bytes!.buffer.asUint8List();
+      }
+
+      frames(10, west);
+      expect(cache.tilesHeld, greaterThan(0));
+      final near = cache.tilesHeld;
+      frames(120, east); // the west is long out of view
+      frames(10, west);
+      expect(cache.tilesHeld, lessThan(near * 3));
+      frames(60, west);
+      expect(cache.tilesHeld, near, reason: 'only what is in view is kept');
+      final a = await shot((c, y) => c.drawPicture(scene.rows[y]!));
+      final b = await shot((c, y) => cache.drawRow(c, y, west));
+      var off = 0;
+      for (var i = 0; i < a.length; i += 4) {
+        for (var k = 0; k < 4; k++) {
+          if ((a[i + k] - b[i + k]).abs() > 2) {
+            off++;
+            break;
+          }
+        }
+      }
+      // sprites drawn at odd sizes may round a pixel the other way.
+      expect(off / (a.length / 4), lessThan(.002), reason: land.name);
+      scene.dispose();
+      cache.dispose();
+    }
+  });
+
+  test('the outline sheet matches outlines drawn one by one', () async {
+    final atlas = await SpriteAtlas.load();
+    addTearDown(atlas.image.dispose);
+    Future<List<int>> shot(void Function(Canvas) draw) async {
+      final recorder = PictureRecorder();
+      final canvas = Canvas(recorder)
+        ..drawColor(const Color(0xff77aa55), BlendMode.src)
+        ..scale(3);
+      draw(canvas);
+      final picture = recorder.endRecording();
+      final image = await picture.toImage(54, 54);
+      final bytes = await image.toByteData();
+      image.dispose();
+      picture.dispose();
+      return bytes!.buffer.asUint8List();
+    }
+
+    const dst = Rect.fromLTWH(3, 3, 12, 12);
+    for (final MapEntry(key: name, value: src) in atlas.frames.entries) {
+      final a = await shot(
+        (c) => atlas.drawOutline(c, src, dst, SpriteAtlas.outlinePaint(1)),
+      );
+      final (sheet, at) = atlas.outline(name);
+      final b = await shot(
+        (c) => c.drawImageRect(
+          sheet,
+          at,
+          dst.inflate(1),
+          Paint()..filterQuality = FilterQuality.none,
+        ),
+      );
+      for (var i = 0; i < a.length; i++) {
+        if ((a[i] - b[i]).abs() > 2) fail('$name differs at $i');
+      }
+    }
+  });
 }

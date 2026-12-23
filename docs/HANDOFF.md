@@ -206,7 +206,24 @@ systems: no needs, jobs, inventories, money or goals.
   1500×1000, median frame): the same 92-home temperate town took 17 ms on
   milestone 22 and on 23, so 23 did not slow it. Bigger or newer towns do
   drop: 33 ms for a 101-home coast and a 149-home woodland, 50 ms for a
-  154-home coast. The cause has not been looked into.
+  154-home coast. Fixed on `perf/big-towns`, see the next point.
+- **Big towns** (`perf/big-towns`, waiting for the owner). Zoomed in, every
+  wall, window and shutter in view was replayed each frame, and every person
+  took five draws. Now buildings come from tiles baked at 3x
+  (`SceneCache.drawRow`, at most 16 new ones a frame, about 96 MB kept) and
+  outlines from one sheet (`SpriteAtlas.outline`). Build + raster, median ms
+  per frame, 1500×1000, headless Chrome on the owner's Mac when quiet:
+
+  | Town | Before | After |
+  |---|---|---|
+  | 154-home coast | 15.5 | 6.3 |
+  | 149-home woodland | 11.0 | 6.0 |
+  | 92-home temperate | 7.6 | 4.9 |
+  | 154-home coast, CPU slowed 4x | 66 | 25 |
+  | 154-home coast, panning | 12.8 | 5.4 |
+
+  Buildings match the old drawing except for a few rounding pixels in
+  sprites drawn at odd sizes; tests in `scene_cache_test.dart` hold this.
 - **Milestone 21** (owner's go-ahead, five layers): 21a old roofs gather
   moss (temperate and mushroom towns) and ivy climbs to the second floor;
   21b spring ducklings, summer dragonflies and winter skaters on frozen
@@ -317,7 +334,7 @@ systems: no needs, jobs, inventories, money or goals.
 
 | File | What it holds |
 |---|---|
-| `scene.dart` | Rows recorded into pictures: buildings, shadows, lights; `SceneCache` keeps unchanged rows, ground and reflections, and bakes images for zoomed-out views |
+| `scene.dart` | Rows recorded into pictures: buildings, shadows, lights; `SceneCache` keeps unchanged rows, ground and reflections, and bakes images for zoomed-out views and building tiles for zoomed-in ones |
 | `house_art.dart`, `landmark_art.dart`, `harbour_art.dart`, `detail_art.dart` | Code-drawn art on top of the sprites |
 | `daylight.dart`, `seasons.dart`, `snow.dart`, `weather.dart`, `atmosphere.dart`, `moments.dart` | Light, season, snow, sky and occasional moments, each driven by the day |
 
@@ -364,7 +381,7 @@ boardwalks, both addressed); nothing since has been played on real devices.
 
 - **First, for a fresh session on a new machine:** read this file and
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
-  repo root (expect 208 passing).
+  repo root (expect 210 passing).
 - **Milestone 23 is under way** (DESIGN.md §23): get the owner's look at each
   layer before starting the next. Offer to
   confirm the performance pass on their phone first (the owner approved the
