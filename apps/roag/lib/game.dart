@@ -448,7 +448,12 @@ class RoagGame extends Game {
       _street.stop(now);
       return;
     }
-    for (final (n, at, seconds) in _street.due(now, _busker, _player.last)) {
+    for (final (n, at, seconds) in _street.due(
+      now,
+      _busker,
+      last: _player.last,
+      quiet: _player.quiet(now),
+    )) {
       sound.note(n, at, seconds);
     }
   }

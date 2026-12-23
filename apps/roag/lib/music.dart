@@ -790,6 +790,10 @@ class MusicPlayer {
   double _endedAt = -1e9;
   Festival? _played; // the gathering whose tune has been played
 
+  /// seconds of quiet left before the next piece; none while one plays.
+  double quiet(double now) =>
+      playingAt(now) ? 0 : math.max(0, (_nextAt ?? now) - now);
+
   /// true while a piece plays, and a moment after.
   bool playingAt(double now) => piece != null || now - _endedAt < 3;
 

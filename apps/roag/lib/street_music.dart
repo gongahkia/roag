@@ -14,6 +14,7 @@ class StreetMusic {
   final int seed;
 
   static const lookahead = .6, rest = 9.0; // seconds between tunes
+  static const longest = 30.0; // seconds a tune may take, with its last ring
   int? _who; // who the tune belongs to
   int _tune = 0, _next = 0; // tunes begun; the next note of this one
   double _start = 0, _end = -1e9;
@@ -30,7 +31,13 @@ class StreetMusic {
     _end = math.min(_end, now);
   }
 
-  List<(Note, double, double)> due(double now, Busker? who, [Piece? last]) {
+  /// [quiet] is how long the music rests: a tune only starts if it can end.
+  List<(Note, double, double)> due(
+    double now,
+    Busker? who, {
+    Piece? last,
+    double quiet = double.infinity,
+  }) {
     if (who == null) {
       stop(now);
       return const [];
@@ -38,6 +45,7 @@ class StreetMusic {
     if (_who != who.key || _next >= _notes.length) {
       // a tune ends before anyone else takes over, then there is a rest.
       if (now < _end + (_who == who.key ? rest : 3)) return const [];
+      if (quiet < longest) return const [];
       _who = who.key;
       _notes = tune(hash(seed, who.key, _tune++), who.harp, last);
       _next = 0;

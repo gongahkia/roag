@@ -1987,7 +1987,7 @@ Cove** (2927216141), **Pearl Bay** (4141011508) or **Lagoon** (3631164414).
   rest. Only one is heard at a time, the nearest to the middle of the view, and
   softer from further off or zoomed out.
 - **Never over the music.** Tunes play only in the quiet between pieces, and
-  stop when the next piece starts. They keep the key of the piece before. They
+  only start if there is time to finish before the next piece. They keep the key of the piece before. They
   follow the music volume.
 - **The coast has its own sound.** Waves there are slower, deeper and further
   apart. By day in dry weather a jungle bird calls every 7 to 19 seconds when
@@ -2020,3 +2020,13 @@ shape:
 As with earlier landmarks, a finished town with one of these exact rows shows
 the new building when it is next opened. The emblems are pack sprites. The
 roofs, frames, hives, spice heaps, hanging cloth and canoes are drawn in code.
+
+**24 · Performance check** (23 December 2026, Claude's built-in browser, a busy
+Mac, each measured against the version live that day). Milliseconds a frame:
+
+| Town | Before | After |
+|---|---|---|
+| Lagoon, 154 homes, 1500×1000 | 11.9 | 11.9 |
+| Coral Cove, 109 homes, 1500×1000 | 9.5 | 9.5 |
+| Coral Cove, phone size (375×812) | 8.2 | 4.2 (noise: nothing here got faster) |
+| Lagoon, processor at quarter speed, headless | 34–40 | 30–33 |

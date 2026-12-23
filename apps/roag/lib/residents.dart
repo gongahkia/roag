@@ -782,7 +782,7 @@ class Residents {
       p.wait = switch (stop.activity) {
         Doing.paint || Doing.play => 25 + rng.nextDouble() * 20,
         Doing.listen => 10 + rng.nextDouble() * 10,
-        Doing.bask => 25 + _luck.nextDouble() * 30,
+        Doing.bask => 40 + _luck.nextDouble() * 40,
         _ => 6 + rng.nextDouble() * 7,
       };
       return;

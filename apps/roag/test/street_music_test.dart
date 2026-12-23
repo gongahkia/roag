@@ -25,7 +25,7 @@ void main() {
       for (var seed = 0; seed < 40; seed++) {
         final tune = StreetMusic.tune(seed, h);
         expect(tune, isNotEmpty);
-        expect(tune.last.beat, lessThanOrEqualTo(32));
+        expect(tune.last.beat * 60 / 70 + 2, lessThan(StreetMusic.longest));
         for (final n in tune) {
           expect(n.inst, h ? 'harp' : 'lute');
           expect(n.midi, inInclusiveRange(40, 90));
@@ -62,6 +62,9 @@ void main() {
     expect(s.playingAt(66), isTrue);
     s.stop(66);
     expect(s.playingAt(66), isFalse);
+    // no room for a whole tune before the next piece: better none.
+    expect(StreetMusic(3).due(1, lute, quiet: 5), isEmpty);
+    expect(StreetMusic(3).due(1, lute, quiet: 40), isNotEmpty);
     // a tab that slept picks up without a burst of late notes.
     play(s, (_) => lute, 70, 76);
     expect(s.due(500, lute).length, lessThan(6));

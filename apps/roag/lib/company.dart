@@ -201,7 +201,7 @@ extension on Residents {
 
   // on a warm, fine day the beach calls to a few people at a time (24b).
   bool _sunny(Person p, int from) {
-    if (beach < .5 || _luck.nextDouble() >= .22) return false;
+    if (beach < .5 || _luck.nextDouble() >= .3) return false;
     final w = t.width;
     int far(int i) => (i % w - from % w).abs() + (i ~/ w - from ~/ w).abs();
     final spots = [
