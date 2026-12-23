@@ -2102,3 +2102,20 @@ with a glowing vent. Fields grow berries and peppers. Fire salamanders wander.
   code:** the terraces, rice, cracks and steam; walls, stilts and roofs; the
   landmarks' frames; and the herons, cranes, frogs and salamanders, which the
   pack does not have (`wader_art.dart`).
+
+**25 · Performance check** (23 December 2026, headless Chrome at 1500×1000 on
+the owner's Mac, against the version live that day). Milliseconds a frame:
+
+| Town | Before | After |
+|---|---|---|
+| Lagoon, 154 homes | 10.7 | 10.7 |
+| Coral Cove, 109 homes | 7.8 | 8.4 |
+| Coral Cove, processor at quarter speed | 38.1 | 29.6 (noise) |
+| Misty marsh, 99 homes, misty morning | – | 11.1 |
+| Terraced hills, 109 homes | – | 8.3 |
+| Volcanic island, 103 homes | – | 8.7 |
+| The three on a festival night | – | 10–11 |
+| Marsh and island at quarter speed | – | 28–31 |
+
+All mist now shares one gradient. That took a festival night in the marsh from
+14.5 to 10 ms.

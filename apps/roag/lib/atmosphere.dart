@@ -19,6 +19,13 @@ extension RegionalArt on WeatherArt {
     };
   }
 
+  // one gradient for every patch of mist; the paint's alpha sets its strength.
+  static final _mistPaint = Paint()
+    ..shader = Gradient.radial(Offset.zero, 1, const [
+      Color(0xffe6fbff),
+      Color(0x00e6fbff),
+    ]);
+
   // draw against the terrain before paths, boats and buildings.
   /// [harbour] adds deep water near the town to the misty ground; with
   /// [only], the mist lies over those cells alone.
@@ -46,14 +53,15 @@ extension RegionalArt on WeatherArt {
       final p = (t / 13 + (h >> 4) % 100 / 100) % 1;
       canvas.save();
       canvas.translate(x + 24 * p, y + (h >> 14) % 20 - p * 6);
-      canvas.scale(1, .23);
-      _glow(
-        canvas,
-        Offset.zero,
-        30 + h % 16.0,
-        0xffe6fbff,
+      final r = 30 + h % 16.0;
+      canvas.scale(r, r * .23);
+      _mistPaint.color = Color.fromRGBO(
+        255,
+        255,
+        255,
         .47 * amount * math.sin(p * math.pi),
       );
+      canvas.drawCircle(Offset.zero, 1, _mistPaint);
       canvas.restore();
     }
   }
