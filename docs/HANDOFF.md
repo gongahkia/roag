@@ -165,7 +165,7 @@ systems: no needs, jobs, inventories, money or goals.
 - **State at the end of 20 December 2026.** Milestones 0–19d, 16b, 20a–c
   and 21a–e are done and pushed to `origin/main`; all 175 tests passed at
   21e (`8ab269e1`). On 22 December 2026 the owner had 20, 21,
-  20d and then 22 deployed: **the live site is `06126dc4`** (22, plus 23a–e, the autumn woodland, the trackpad fix,
+  20d and then 22 deployed: **the live site is `1611b2f5`** (22, plus all of 23, the trackpad fix,
   night boats on small lakes and opening before the whole map is painted, plus
   Undo and Redo kept clear of Menu on phones, plus early downloads in
   `web/index.html`, plus recorded sounds in Safari and narrow
@@ -200,8 +200,13 @@ systems: no needs, jobs, inventories, money or goals.
   owner's go-ahead): 23a ageing in every landscape is deployed; so are 23b,
   seasonal life on land, 23c, more people, and 23d, things people do
   together, and 23e, weather. 23f, new landscapes, is half built: the autumn
-  woodland is deployed (23 December 2026), and the
-  tropical coast is on `feat/tropical-coast`, waiting for the owner to see it.
+  woodland is deployed (23 December 2026), and so
+  is the tropical coast. That completes milestone 23.
+- **Smoothness, 23 December 2026** (headless Chrome on the owner's busy Mac,
+  1500×1000, median frame): the same 92-home temperate town took 17 ms on
+  milestone 22 and on 23, so 23 did not slow it. Bigger or newer towns do
+  drop: 33 ms for a 101-home coast and a 149-home woodland, 50 ms for a
+  154-home coast. The cause has not been looked into.
 - **Milestone 21** (owner's go-ahead, five layers): 21a old roofs gather
   moss (temperate and mushroom towns) and ivy climbs to the second floor;
   21b spring ducklings, summer dragonflies and winter skaters on frozen
