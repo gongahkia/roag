@@ -1845,7 +1845,7 @@ any of it. Pack sprites come first; what is drawn in code is named here.
 | 23c | People | **Done** |
 | 23d | Things people do together | **Done** |
 | 23e | Weather | **Done** |
-| 23f | New landscapes: autumn woodland, then a tropical coast | Woodland built, waiting for the owner; coast next |
+| 23f | New landscapes: autumn woodland, then a tropical coast | Woodland **done**; coast next |
 
 **23a.** The same half of the old houses that gather moss in temperate and
 mushroom towns now age elsewhere too, from day 14–22, with a fuller stage ten
