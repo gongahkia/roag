@@ -130,6 +130,13 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
       Ground.beach: 0xffd9c58f,
       Ground.rock: 0xff8e8d85,
     },
+    Landscape.autumnWoodland => const {
+      Ground.meadow: 0xffa59a54,
+      Ground.forest: 0xffa0763f,
+      Ground.wetland: 0xff878a4e,
+      Ground.beach: 0xffdcc08a,
+      Ground.rock: 0xff8a7f76,
+    },
     Landscape.tundra => const {
       Ground.meadow: 0xffb5c8c7,
       Ground.forest: 0xff789b9c,
@@ -151,6 +158,7 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
     Landscape.tundra => (0xff99d6e3, 0xff447596),
     Landscape.desert => (0xff6ed9bd, 0xff2b9293),
     Landscape.temperate => (0xff69aab3, 0xff3f7f96),
+    Landscape.autumnWoodland => (0xff74aaa0, 0xff3d6f7d),
   };
   // per-cell ground colour, blended between cells for soft borders.
   final cellColor = Uint32List(t.width * t.height);
@@ -181,6 +189,8 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
     ..._textures,
     if (t.landscape == Landscape.mushroomForest)
       Ground.meadow: ('tex-leaves', 'tex-grass-a', .9),
+    if (t.landscape == Landscape.autumnWoodland)
+      Ground.meadow: ('tex-grass-a', 'tex-leaves', .9),
     if (t.landscape == Landscape.crystalHighlands)
       Ground.meadow: ('tex-stones', 'tex-grit', .94),
     if (dry) Ground.meadow: ('tex-desert', 'tex-dune', .93),

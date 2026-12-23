@@ -84,6 +84,8 @@ void drawLandmark(
 
   const jade = Color(0xff327773), aqua = Color(0xff70cecb);
   const sand = Color(0xffffd494), clay = Color(0xffa95738);
+  const russet = Color(0xffb5542c), amber = Color(0xffc98a30);
+  const moss = Color(0xff6b7a3e);
   const frost = Color(0xffa5d4ed), pine = Color(0xff365a55);
 
   void band(double y, Color c) {
@@ -152,6 +154,105 @@ void drawLandmark(
   }
 
   switch (kind) {
+    case Landmark.ciderMill:
+      if (height == 2) {
+        pitch(russet);
+        box(0, 12, 12, 12, _ink);
+        tile(
+          west ? 'ferry-barrel' : 'land-apple',
+          0,
+          12,
+          12,
+          west ? _timber : const Color(0xffe0573a),
+        );
+      } else {
+        // a lean-to with a barrel under it.
+        box(0, 3, 12, 9, _ink);
+        tile('ferry-barrel', 1, 3, 9, _timber);
+        box(0, 0, 12, 4, russet);
+        box(0, 3, 12, 1, _wood);
+        ledge(0, 0, 12);
+      }
+      band(base - 13, _timber);
+    case Landmark.harvestHall:
+      if (height == 4) {
+        pitch(amber);
+      } else {
+        peak(0, russet);
+      }
+      box(0, 12, 12, 12, _wood);
+      tile(
+        height < 4
+            ? 'land-pumpkin'
+            : west
+            ? 'autumn-leaf'
+            : 'farm-hay',
+        0,
+        12,
+        12,
+        height < 4 ? const Color(0xffee8236) : _gold,
+      );
+      for (final x in [0.0, 10.0]) {
+        box(x, 24, 2, base - 24, _wood);
+        box(x, 24, 1, base - 24, _timber);
+      }
+      band(22, _gold);
+    case Landmark.woodcuttersYard:
+      if (height == 2) {
+        peak(0, moss);
+        box(0, 12, 12, 12, _wood);
+        tile('hamlet-axe', 0, 12, 12, _cream);
+      } else {
+        box(0, 3, 12, 9, _ink);
+        tile('works-logs', 0, 2, 11, _timber);
+        box(0, 0, 12, 3, moss);
+        box(0, 0, 1, 12, _wood);
+        ledge(0, 0, 12);
+      }
+      band(base - 13, _timber);
+    case Landmark.orchardCourt:
+      if (height == 1) {
+        // one tree spreads over both halves of the court.
+        box(0, 4, 12, 8, const Color(0xff6f7a3c));
+        box(west ? 10 : 0, 6, 2, 5, _wood);
+        if (snow > .5) {
+          canopy('oak-winter', _wood, -8, 18);
+        } else {
+          canopy('oak', const Color(0xff8f3f22), -6, 17);
+          canopy('oak', const Color(0xffdd8a2e), -8, 17);
+          for (final (x, y) in const [(3.0, -3.0), (8.0, 1.0), (5.0, 4.0)]) {
+            box(x, y, 1, 1, const Color(0xffd8382e));
+          }
+        }
+        box(0, 11, 12, 1, _stone);
+      } else {
+        peak(0, russet);
+        box(0, 12, 12, 12, _wood);
+        tile('land-apple', 0, 12, 12, const Color(0xffe0573a));
+      }
+      band(base - 13, _timber);
+    case Landmark.treetopLookout:
+      if (height == 4) {
+        box(0, 12, 12, 12, _ink);
+        box(4, 4, 4, 9, _wood);
+        if (snow > .5) {
+          tile('oak-winter', -4, -9, 20, _wood);
+        } else {
+          tile('oak', -4, -8, 20, const Color(0xff8f3f22));
+          tile('oak', -4, -10, 20, const Color(0xffd9702a));
+        }
+        box(4, 16, 4, 5, _gold);
+        tile('reading-lantern', 0, 12, 12, _cream);
+        band(23, _timber);
+        for (final x in [0.0, 10.0]) {
+          box(x, 26, 2, base - 26, _wood);
+          box(x, 26, 1, base - 26, _timber);
+        }
+      } else {
+        box(0, 7, 12, 5, _wood);
+        tile('court-shrub', 0, -1, 12, _timber);
+      }
+      band(base - 13, moss);
     case Landmark.mushroomLibrary:
       if (height == 2) {
         box(0, 6, 12, 6, _wood);

@@ -22,6 +22,12 @@ class Daylight {
         0xff9890c0,
         0xff6c7cb0,
       ),
+      Landscape.autumnWoodland => const (
+        0xffffd9a8,
+        0xffffb27a,
+        0xffa98bb0,
+        0xff7678a6,
+      ),
       Landscape.tundra => const (
         0xffd0e2ff,
         0xffedbedb,

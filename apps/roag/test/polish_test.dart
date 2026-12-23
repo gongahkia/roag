@@ -33,7 +33,7 @@ void main() {
   tearDownAll(() => atlas.image.dispose());
 
   test(
-    'ordinary roofs have five silhouettes and snow follows their edges',
+    'ordinary roofs have their own silhouettes and snow follows their edges',
     () async {
       final shapes = <String>{};
       for (final land in Landscape.values) {
@@ -143,7 +143,7 @@ void main() {
   });
 
   test(
-    'five paving patterns and five walkways keep the same footprint',
+    'regional paving patterns and walkways keep the same footprint',
     () async {
       final patterns = <String>{}, spans = <String>{};
       for (final land in Landscape.values) {

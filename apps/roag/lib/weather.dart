@@ -132,6 +132,12 @@ class Weather {
       if (r < .82) return named('cloudy')!;
       return named(season == 3 ? 'snow' : 'rain')!;
     }
+    if (landscape == Landscape.autumnWoodland) {
+      if (r < .44) return named('clear')!;
+      if (r < .62) return named('cloudy')!;
+      if (r < .8) return named(season == 3 ? 'snow' : 'rain')!;
+      return named('fog')!;
+    }
     if (landscape == Landscape.desert) {
       if (r < .68) return named('clear')!;
       if (r < .81) return named('cloudy')!;
@@ -437,9 +443,13 @@ class WeatherArt {
     }
   }
 
-  /// leaves drifting down in autumn.
+  /// leaves drifting down in autumn, and all year in the woodland.
   void leaves(Canvas canvas, Rect view, double t, double amount) {
-    if (amount <= 0 || terrain.landscape != Landscape.temperate) return;
+    if (amount <= 0 ||
+        terrain.landscape != Landscape.temperate &&
+            terrain.landscape != Landscape.autumnWoodland) {
+      return;
+    }
     const size = 64.0;
     for (final (tx, ty, x, y) in _tiles(view, size)) {
       final h = _h(tx, ty, 60);

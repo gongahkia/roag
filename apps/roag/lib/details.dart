@@ -425,7 +425,7 @@ class Details {
       final landmark = layout.landmarks[i];
       final chimney = switch (landmark) {
         Landmark.bakery || Landmark.bathhouse => h == 2,
-        Landmark.hearthHall => h == 4,
+        Landmark.hearthHall || Landmark.harvestHall => h == 4,
         Landmark.blacksmith => h == 3,
         null =>
           !layout.complexes.containsKey(i) &&

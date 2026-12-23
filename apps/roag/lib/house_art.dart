@@ -28,6 +28,21 @@ void _front(
           }
         }
       }
+    case Landscape.autumnWoodland:
+      // half-timbered: dark beams over cream plaster.
+      const beam = Color(0xff4b2f24);
+      if (!door && !window) {
+        box(0, 0, 12, 12, const Color(0xffdfc391));
+        box(0, 11, 12, 1, const Color(0xffbd9a68));
+        for (var k = 0; k < 9; k++) {
+          box(2.0 + k, 10.0 - k, 1, 2, beam);
+        }
+      }
+      box(0, 0, 12, 2, beam);
+      for (final x in [0.0, 11.0]) {
+        box(x, 1, 1, 11, beam);
+      }
+      if (window) box(1, 10, 10, 1, beam);
     case Landscape.tundra:
       box(0, 0, 12, 2, wood);
       for (final x in [1.0, 10.0]) {
@@ -96,6 +111,38 @@ void _regionalRoof(
   switch (land) {
     case Landscape.temperate:
       throw StateError('temperate roofs use the tile sheet');
+    case Landscape.autumnWoodland:
+      // a hipped roof of shingles in the colours of turning leaves.
+      double inset(double y) =>
+          y > 6 ? 0 : const [4.0, 3.0, 3.0, 2.0, 2.0, 1.0, 1.0][y.toInt()];
+      final gold = Color.lerp(roof, const Color(0xffe8a63c), .45)!;
+      for (var y = 0.0; y < depth; y++) {
+        final l = inset(y);
+        box(l, y, width - l * 2, 1, shade);
+        final course = y ~/ 3;
+        if (y % 3 == 2) continue; // the shadow under each course
+        for (var x = course.isOdd ? -2.0 : 0.0; x < width; x += 3) {
+          final a = max(x, l), b = min(x + 2, width - l - 1);
+          if (b < a) continue;
+          final h = hash(course, x.toInt(), house.origin) % 6;
+          final c = h == 0
+              ? gold
+              : h == 1
+              ? shade
+              : y % 3 == 0
+              ? light
+              : roof;
+          box(a, y, b - a + 1, 1, c);
+        }
+      }
+      if (snow > 0) {
+        for (var y = 0.0; y < (snow * (depth - 3)).ceil(); y++) {
+          final l = inset(y);
+          box(l, y, width - l * 2, 1, const Color(0xffeef3f6));
+          box(width - l - 2, y, 2, 1, const Color(0xffc5d0dc));
+        }
+      }
+      box(0, depth - 1, width, 1, dark);
     case Landscape.tundra:
       // a steep timber gable, with snow on both slopes.
       for (var k = 0; k < mid; k++) {
@@ -206,6 +253,7 @@ void _regionalRoof(
 
 (Color, String) _regionalTrim(Landscape land) => switch (land) {
   Landscape.temperate => (const Color(0xffffd589), 'works-buckler'),
+  Landscape.autumnWoodland => (const Color(0xfff2b54a), 'autumn-leaf'),
   Landscape.tundra => (const Color(0xffcce9ff), 'works-mountain'),
   Landscape.desert => (const Color(0xffffdc93), 'world-star'),
   Landscape.mushroomForest => (const Color(0xffffbe72), 'mushroom'),
@@ -253,12 +301,15 @@ void _districtEaves(
     case District.garden:
       box(0, -2, 12, 2, const Color(0xff3c6241));
       box(0, -1, 12, 1, dark);
-      if (snow < .5) {
+      // one pumpkin every other cell is plenty.
+      final bare = land == Landscape.autumnWoodland && (x / _c).round().isOdd;
+      if (snow < .5 && !bare) {
         final (plant, leaves) = switch (land) {
           Landscape.temperate => (
             'habitat-leafy-shoot',
             const Color(0xff76a953),
           ),
+          Landscape.autumnWoodland => ('land-pumpkin', const Color(0xffee8236)),
           Landscape.tundra => ('polar-pines', const Color(0xff63a89a)),
           Landscape.desert => ('wild-cactus', const Color(0xff548357)),
           Landscape.mushroomForest => (

@@ -857,6 +857,8 @@ class RoagGame extends Game {
     if (air > 0) {
       if (landscape == Landscape.temperate) {
         _weatherArt.mist(canvas, view, clock, air, _harbour.waters);
+      } else if (landscape == Landscape.autumnWoodland) {
+        if (light.f < .3) _weatherArt.mist(canvas, view, clock, air);
       } else if (landscape == Landscape.desert) {
         _weatherArt.heat(canvas, view, clock, air, ground, paint);
       }
@@ -989,7 +991,16 @@ class RoagGame extends Game {
       ..rain(canvas, view, t, weather.rain)
       ..snowfall(canvas, view, t, weather.snow)
       ..dust(canvas, view, t, weather.dust)
-      ..leaves(canvas, view, t, weather.rain > 0 ? 0 : season.autumn)
+      ..leaves(
+        canvas,
+        view,
+        t,
+        weather.rain > 0
+            ? 0
+            : landscape == Landscape.autumnWoodland
+            ? .4 + .6 * season.autumn - .4 * season.winter
+            : season.autumn,
+      )
       ..fog(canvas, view, t, weather.fog)
       ..wind(
         canvas,
@@ -1002,6 +1013,9 @@ class RoagGame extends Game {
             !terrain.at(x, y).water &&
             town.heightAt(x, y) == 0,
       );
+    if (air > 0 && landscape == Landscape.autumnWoodland) {
+      _weatherArt.sunbeams(canvas, view, t, air);
+    }
     final dim = weather.dim;
     final day0 = light.tint;
     final tint = ui.Color.from(
@@ -1663,6 +1677,7 @@ class RoagGame extends Game {
     final c = _heart(fest), a = fest.strength;
     final colours = switch (landscape) {
       Landscape.tundra => const [0xffd04848, 0xfff2f2ee, 0xff3a9a9a],
+      Landscape.autumnWoodland => const [0xffd8742c, 0xff8a2f3a, 0xffe8b848],
       Landscape.desert => const [0xffe07a2a, 0xff3a3a8a, 0xffe8c048],
       Landscape.mushroomForest => const [0xffe8a040, 0xff8a3a7a, 0xff6aa84a],
       Landscape.crystalHighlands => const [0xff40d8e8, 0xff8a6ae0, 0xffe870c8],

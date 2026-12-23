@@ -121,13 +121,11 @@ void main() {
       row(4, 4, '1221');
       row(5, 7, '11');
       final d = Details(town);
-      expect(
-        d.layout.districts[t.index(5, 7)],
-        l == Landscape.temperate || l == Landscape.desert
-            ? District.garden
-            : District.civic,
-        reason: l.name,
-      );
+      expect(d.layout.districts[t.index(5, 7)], switch (l) {
+        Landscape.temperate || Landscape.desert => District.garden,
+        Landscape.autumnWoodland => District.market,
+        _ => District.civic,
+      }, reason: l.name);
     }
   });
 

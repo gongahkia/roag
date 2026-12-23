@@ -15,13 +15,15 @@ District? _districtSite(Landmark? site) => switch (site) {
   Landmark.bakery ||
   Landmark.inn ||
   Landmark.caravanserai ||
-  Landmark.hollowStumpInn => District.market,
+  Landmark.hollowStumpInn ||
+  Landmark.ciderMill => District.market,
   Landmark.blacksmith ||
   Landmark.clockworkWorkshop ||
   Landmark.guildHall ||
   Landmark.watermill ||
   Landmark.icehouse ||
   Landmark.timberLonghouse ||
+  Landmark.woodcuttersYard ||
   Landmark.windcatcher ||
   Landmark.sporeTower ||
   Landmark.geodeHall => District.craft,
@@ -32,6 +34,8 @@ District? _districtSite(Landmark? site) => switch (site) {
   Landmark.waterGarden ||
   Landmark.oasisPavilion ||
   Landmark.lanternTree ||
+  Landmark.orchardCourt ||
+  Landmark.treetopLookout ||
   Landmark.glowcapNursery => District.garden,
   Landmark.castle || Landmark.watchtower => District.castle,
   Landmark.clock ||
@@ -44,6 +48,7 @@ District? _districtSite(Landmark? site) => switch (site) {
   Landmark.townHall ||
   Landmark.bathhouse ||
   Landmark.mountainLodge ||
+  Landmark.harvestHall ||
   Landmark.hearthHall ||
   Landmark.domedPalace ||
   Landmark.minaret ||

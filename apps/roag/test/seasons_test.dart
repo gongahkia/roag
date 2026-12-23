@@ -48,7 +48,7 @@ void main() {
       final look = PlantLook(Seasons(17, land), 36);
       expect(look(shrub, 5)!.$1, shrub);
       expect(look.garden(shrub, 5)!.$1, switch (land) {
-        Landscape.temperate => shrub,
+        Landscape.temperate || Landscape.autumnWoodland => shrub,
         Landscape.tundra => 'polar-pines',
         Landscape.desert => 'wild-cactus',
         Landscape.mushroomForest => 'mushroom',
@@ -56,7 +56,9 @@ void main() {
       });
       expect(
         look.garden('season-flowers', 5) == null,
-        land == Landscape.tundra || land == Landscape.temperate,
+        land == Landscape.tundra ||
+            land == Landscape.temperate ||
+            land == Landscape.autumnWoodland,
       );
     }
   });

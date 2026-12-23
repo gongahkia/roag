@@ -7,6 +7,8 @@ extension RegionalArt on WeatherArt {
         (1 - (light.f - centre).abs() / radius).clamp(0.0, 1.0);
     return switch (terrain.landscape) {
       Landscape.temperate => peak(.09, .09) * (1 - season.snow),
+      Landscape.autumnWoodland =>
+        math.max(peak(.09, .1), peak(.6, .12)) * (1 - season.snow),
       Landscape.desert => peak(.38, .22),
       _ => 0,
     };
@@ -48,6 +50,40 @@ extension RegionalArt on WeatherArt {
         .47 * amount * math.sin(p * math.pi),
       );
       canvas.restore();
+    }
+  }
+
+  /// low sun slanting between the trees, morning and late afternoon (23f).
+  void sunbeams(Canvas canvas, Rect view, double t, double amount) {
+    const size = 54.0;
+    for (final (tx, ty, x, y) in _tiles(view.inflate(60), size)) {
+      final h = _h(tx, ty, 246);
+      final px = x + h % 54, py = y + (h >> 8) % 54;
+      final u = (px / 12).floor(), v = (py / 12).floor();
+      if (!terrain.inside(u, v) || terrain.at(u, v) != Ground.forest) continue;
+      final a = amount * (.6 + .4 * math.sin(t * .35 + h % 9));
+      final wide = 7.0 + h % 6;
+      final top = Offset(px + 22, py - 46), foot = Offset(px - 14, py + 14);
+      final beam = Path()
+        ..moveTo(top.dx, top.dy)
+        ..lineTo(top.dx + wide * .6, top.dy)
+        ..lineTo(foot.dx + wide * 1.5, foot.dy)
+        ..lineTo(foot.dx, foot.dy)
+        ..close();
+      canvas.drawPath(
+        beam,
+        Paint()
+          ..shader = Gradient.linear(
+            top,
+            foot,
+            [
+              const Color(0x00ffdf9a),
+              Color.fromRGBO(255, 223, 154, .26 * a),
+              const Color(0x00ffdf9a),
+            ],
+            const [0, .55, 1],
+          ),
+      );
     }
   }
 

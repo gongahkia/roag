@@ -329,6 +329,14 @@
    8,
    3
   ],
+  "wood-poplar": [
+   8,
+   4
+  ],
+  "wood-boar": [
+   14,
+   4
+  ],
   "habitat-tree": [
    8,
    0
@@ -1152,6 +1160,10 @@
   "yard-paving-flags": [
    5,
    5
+  ],
+  "yard-paving-planks": [
+   6,
+   14
   ],
   "yard-paving-brick": [
    5,

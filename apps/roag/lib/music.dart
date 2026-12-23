@@ -674,6 +674,14 @@ const _flavours = <Landscape, _Flavour>{
     leads: {},
     pad: 0,
   ),
+  Landscape.autumnWoodland: (
+    modes: {Mode.dorian: 2.5},
+    forms: {},
+    grooves: {Groove.waltz: 2, Groove.brushes: 1.8},
+    keys: {'guitar': 2.5},
+    leads: {'flute': 2},
+    pad: .1,
+  ),
   Landscape.tundra: (
     modes: {},
     forms: {Form.drift: 2.5},

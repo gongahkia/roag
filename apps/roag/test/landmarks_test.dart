@@ -215,6 +215,13 @@ void main() {
       Landmark.geodeHall,
       Landmark.prismTower,
     ],
+    Landscape.autumnWoodland: [
+      Landmark.ciderMill,
+      Landmark.harvestHall,
+      Landmark.woodcuttersYard,
+      Landmark.orchardCourt,
+      Landmark.treetopLookout,
+    ],
   };
 
   test(

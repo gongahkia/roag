@@ -9,7 +9,8 @@ enum Landscape {
   tundra('Tundra'),
   desert('Desert'),
   mushroomForest('Mushroom forest'),
-  crystalHighlands('Crystal highlands');
+  crystalHighlands('Crystal highlands'),
+  autumnWoodland('Autumn woodland');
 
   const Landscape(this.label);
   final String label;
@@ -17,6 +18,8 @@ enum Landscape {
   static Landscape forSeed(int seed) {
     // named towns occupy the upper half of the 32-bit range.
     if (seed < 0x80000000 || seed > 0xffffffff) return temperate;
+    // one name in six is a woodland; the rest keep the land they always had.
+    if (hash(seed, 269) % 6 == 0) return autumnWoodland;
     return switch (seed % 5) {
       0 => tundra,
       1 => desert,
@@ -103,11 +106,13 @@ class Terrain {
     final dry = landscape == Landscape.desert,
         cold = landscape == Landscape.tundra,
         forest = landscape == Landscape.mushroomForest,
-        peaks = landscape == Landscape.crystalHighlands;
+        peaks = landscape == Landscape.crystalHighlands,
+        wood = landscape == Landscape.autumnWoodland;
     final coastChance = switch (landscape) {
       Landscape.desert => .22,
       Landscape.mushroomForest => .38,
       Landscape.crystalHighlands => .32,
+      Landscape.autumnWoodland => .3,
       _ => .75,
     };
     coastal = rng.nextDouble() < coastChance;
@@ -141,6 +146,10 @@ class Terrain {
           // round hollows catch water beneath the canopy.
           final hollow = rough.at(px * 1.5, py * 1.5);
           e = e * .7 - hollow * hollow * .21;
+        } else if (wood) {
+          // long folds in the hills gather many small brooks.
+          final fold = (rough.at(px * .8 + wx, py * .8 + wy) - .5).abs();
+          e = e * .8 + fold * .34;
         } else if (peaks) {
           // compress slopes into shelves separated by steep faces.
           final level = e * 9, step = level.floor();
@@ -268,6 +277,7 @@ class Terrain {
       Landscape.mushroomForest => .007,
       Landscape.crystalHighlands => .055,
       Landscape.temperate => .012,
+      Landscape.autumnWoodland => .014,
     };
     for (var i = 0; i < n; i++) {
       if (ocean[i] == 0 && filled[i] - elevation[i] > basinDepth) lake[i] = 1;
@@ -281,7 +291,7 @@ class Terrain {
       for (var i = 0; i < n; i++)
         if (ocean[i] == 0 && lake[i] == 0) i,
     ]..sort((a, b) => elevation[b].compareTo(elevation[a]));
-    final wanted = dry ? 1 : 2 + rng.nextInt(4);
+    final wanted = dry ? 1 : (wood ? 5 : 2) + rng.nextInt(4);
     for (final i in land.take(land.length ~/ 3)) {
       if (springs.length == wanted) break;
       if (hash01(seed, i, 99) > .35) continue;
@@ -289,7 +299,7 @@ class Terrain {
       if (x < 4 || y < 4 || x >= width - 4 || y >= height - 4) continue;
       final spaced = springs.every((s) {
         final sx = s % width - x, sy = s ~/ width - y;
-        return sx * sx + sy * sy > 24 * 24;
+        return sx * sx + sy * sy > (wood ? 17 * 17 : 24 * 24);
       });
       if (spaced) springs.add(i);
     }
@@ -359,6 +369,12 @@ class Terrain {
         g = toFresh[i] <= 2
             ? Ground.wetland
             : moisture[i] > .49
+            ? Ground.forest
+            : Ground.meadow;
+      } else if (wood) {
+        g = toFresh[i] <= 1 && moisture[i] > .46
+            ? Ground.wetland
+            : moisture[i] > .475 + (jitter - .5) * .05
             ? Ground.forest
             : Ground.meadow;
       } else if (toFresh[i] <= 2 && moisture[i] > .5) {
@@ -500,6 +516,34 @@ class Terrain {
               Ground.meadow || Ground.wetland when r < .14 =>
                 pick.isEven ? 'habitat-rounded-shrub' : 'habitat-grass-a',
               Ground.rock || Ground.beach when r < .35 => 'boulder',
+              _ => null,
+            };
+          case final ground when landscape == Landscape.autumnWoodland:
+            sprite = switch (ground) {
+              Ground.forest when r < .6 => const [
+                'oak',
+                'habitat-tree',
+                'wood-poplar',
+                'oak',
+                'spruce',
+                'wood-poplar',
+                'habitat-tree',
+              ][pick % 7],
+              Ground.forest when r < .64 => 'court-shrub', // a stump
+              Ground.forest when r < .67 => 'wild-mushrooms',
+              Ground.forest when r < .75 => 'habitat-broad-leaf',
+              Ground.meadow when r < .06 => const [
+                'oak',
+                'habitat-tree',
+                'wood-poplar',
+              ][pick % 3],
+              Ground.meadow when r < .1 => 'habitat-broad-leaf',
+              Ground.meadow when r < .16 =>
+                _meadowFlora[pick % _meadowFlora.length],
+              Ground.wetland when r < .22 => 'shore-cane',
+              Ground.wetland when r < .32 => 'shore-willow',
+              Ground.lake when r < .06 => 'shore-waterlily',
+              Ground.rock when r < .4 => 'boulder',
               _ => null,
             };
           case Ground.forest:

@@ -84,12 +84,12 @@ void main() {
 
   // the cache keeps a row unless something its drawing reads has changed. If
   // the drawing ever reads something new, this finds the stale row.
-  test(
-    'after any edit, the cached town looks the same as a fresh one',
-    () async {
-      final atlas = await SpriteAtlas.load();
-      addTearDown(atlas.image.dispose);
-      for (final land in Landscape.values) {
+  for (final land in Landscape.values) {
+    test(
+      'after any edit, the cached ${land.name} looks the same as a fresh one',
+      () async {
+        final atlas = await SpriteAtlas.load();
+        addTearDown(atlas.image.dispose);
         final rnd = Random(land.index);
         final t = Terrain(1, width: 40, height: 30, landscape: land);
         // half land, half lake and sea, so docks and reflections change too.
@@ -155,7 +155,7 @@ void main() {
           final same = listEquals(await draw(d, cache), await draw(d, null));
           expect(same, isTrue, reason: '${land.name}, step $step');
         }
-      }
-    },
-  );
+      },
+    );
+  }
 }

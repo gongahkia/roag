@@ -69,6 +69,7 @@ class LandSites {
     }
     final damp =
         t.landscape == Landscape.temperate ||
+        t.landscape == Landscape.autumnWoodland ||
         t.landscape == Landscape.mushroomForest;
     for (var i = 0; i < near.length; i++) {
       final d = near[i];
@@ -87,7 +88,12 @@ class LandSites {
     }
   }
 
-  static const _trees = {'oak', 'habitat-tree', 'habitat-bent-tree'};
+  static const _trees = {
+    'oak',
+    'habitat-tree',
+    'habitat-bent-tree',
+    'wood-poplar',
+  };
 
   final bees = <int>{}, fruit = <int>{};
   final snails = <int>[], snowmen = <int>[], edge = <int>[];
@@ -156,7 +162,8 @@ List<Visitor> landLife({
   if (autumn > 0) {
     final (sprite, tint) = switch (land) {
       Landscape.temperate => ('land-apple', 0xffd8433a),
-      Landscape.tundra => ('land-acorn', 0xffa8683e),
+      Landscape.tundra ||
+      Landscape.autumnWoodland => ('land-acorn', 0xffa8683e),
       Landscape.desert => ('land-orange', 0xfff08c2c),
       Landscape.mushroomForest => ('land-pumpkin', 0xffee8236),
       Landscape.crystalHighlands => ('works-grapes', 0xffb77cf0),
@@ -201,6 +208,7 @@ List<Visitor> landLife({
     final (sprite, tint) = switch (land) {
       Landscape.temperate => ('yard-llama', 0xffa9713f),
       Landscape.mushroomForest => ('yard-llama', 0xffd9b98c),
+      Landscape.autumnWoodland => ('wood-boar', 0xff6b4a38),
       Landscape.tundra => ('land-bear', 0xfff3f1e6),
       Landscape.desert => ('land-tortoise', 0xff7d8a4a),
       Landscape.crystalHighlands => ('land-unicorn', 0xfff3d9ff),

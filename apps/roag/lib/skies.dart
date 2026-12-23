@@ -100,6 +100,11 @@ extension SkyArt on WeatherArt {
               0xffa9e8ff,
               0xffd0b8ff,
             ],
+            Landscape.autumnWoodland => const [
+              0xffd8742c,
+              0xffc23c28,
+              0xffe2a83a,
+            ],
             _ => switch (season.index) {
               0 => const [0xffffb5dc, 0xffffe0f0, 0xff8ccf5a],
               1 => const [0xff7cc24a, 0xff5da83c, 0xffa8d860],

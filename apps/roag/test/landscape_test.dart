@@ -68,6 +68,41 @@ void main() {
     },
   );
 
+  test('some names open an autumn woodland, turning all year', () {
+    final seed = townSeed('Maplewood');
+    expect(Landscape.forSeed(seed), Landscape.autumnWoodland);
+    final share = [
+      for (var i = 0; i < 1200; i++)
+        if (Landscape.forSeed(townSeed('Town $i')) == Landscape.autumnWoodland)
+          i,
+    ];
+    expect(share.length, inInclusiveRange(150, 250));
+    final t = Terrain(seed);
+    expect(t.ground, Terrain(seed).ground);
+    expect(t.rivers.length, greaterThan(2));
+    final open = t.count(Ground.meadow), wood = t.count(Ground.forest);
+    expect(wood, greaterThan(t.ground.length * .2));
+    expect(open + wood, greaterThan(t.ground.length * .5));
+    final frames = SpriteAtlas.parseFrames(
+      File('assets/sprites/atlas.json').readAsStringSync(),
+    );
+    final plants = t.props.map((p) => p.sprite).toSet();
+    expect(plants, containsAll(['wood-poplar', 'court-shrub', 'oak']));
+    expect(plants.difference(frames.keys.toSet()), isEmpty);
+    // bare trees only in winter, and snow with them.
+    int bare(double day) {
+      final look = PlantLook(Seasons(day, t.landscape), seed);
+      return [
+        for (var k = 0; k < 100; k++)
+          if (look('oak', k)!.$1 == 'oak-winter') k,
+      ].length;
+    }
+
+    expect([bare(2), bare(7), bare(12)], [0, 0, 0]);
+    expect(bare(17), inInclusiveRange(60, 95));
+    expect(Seasons(17, t.landscape).snow, 1);
+  });
+
   test(
     'wooded hollows and crystal shelves have distinct plants and terrain',
     () {

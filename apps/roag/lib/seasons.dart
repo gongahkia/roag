@@ -36,7 +36,9 @@ class Seasons {
   double get snow {
     final s = index == 3 ? (into / 1).clamp(0.0, 1.0) : winter;
     final cover = switch (landscape) {
-      Landscape.temperate || Landscape.crystalHighlands => s,
+      Landscape.temperate ||
+      Landscape.crystalHighlands ||
+      Landscape.autumnWoodland => s,
       Landscape.desert || Landscape.mushroomForest => 0.0,
       Landscape.tundra => .75 * s + .25 * (1 - weights[1]),
     };
@@ -98,7 +100,13 @@ class Seasons {
   }
 }
 
-const _deciduous = {'oak', 'habitat-tree', 'habitat-bent-tree', 'shore-willow'};
+const _deciduous = {
+  'oak',
+  'habitat-tree',
+  'habitat-bent-tree',
+  'shore-willow',
+  'wood-poplar',
+};
 const _flowers = {
   'habitat-red-flower',
   'habitat-violet-flower',
@@ -156,6 +164,8 @@ final _granite = _tinted(0xff4d536b);
 final _pine = _tinted(0xff295960), _fir = _tinted(0xff457779);
 final _heather = _tinted(0xff925976), _lichen = _tinted(0xff657751);
 final _sage = _tinted(0xff42754c), _palm = _tinted(0xff28634d);
+final _bracken = _tinted(0xffc06a2c), _olive = _tinted(0xff8f9a3a);
+final _yew = _tinted(0xff2f5a40), _bark = _tinted(0xff5a3d2a);
 final _straw = _tinted(0xffa06838), _sandstone = _tinted(0xff8f4938);
 
 /// how plants look on a given day: which sprite, drawn with which paint, or
@@ -171,7 +181,7 @@ class PlantLook {
         sprite == 'habitat-rounded-shrub' || sprite == 'habitat-leafy-shoot';
     if (shrub) {
       return call(switch (season.landscape) {
-        Landscape.temperate => sprite,
+        Landscape.temperate || Landscape.autumnWoodland => sprite,
         Landscape.tundra => 'polar-pines',
         Landscape.desert => 'wild-cactus',
         Landscape.mushroomForest => 'mushroom',
@@ -241,6 +251,27 @@ class PlantLook {
       if (_greens.contains(sprite)) {
         if (season.snow > h) return (sprite, _frost);
         return (sprite, h < .35 + season.autumn * .4 ? _heather : _lichen);
+      }
+    }
+    if (season.landscape == Landscape.autumnWoodland) {
+      if (sprite == 'court-shrub' && season.snow <= h) return (sprite, _bark);
+      if (sprite == 'spruce') return (sprite, season.snow > h ? _frost : _yew);
+      if (sprite == 'wild-mushrooms') return (sprite, _apricot);
+      if (sprite == 'shore-waterlily' && season.winter <= .3) {
+        return (sprite, _sage);
+      }
+      if (_deciduous.contains(sprite)) {
+        // the leaves are always turning; a few last through the winter.
+        if (season.winter > h * 1.3) return ('oak-winter', _plain);
+        if (h < .5 * season.spring + .3 * season.weights[1]) {
+          return (sprite, _olive);
+        }
+        final k = hash(seed, key, 96) % 3;
+        return (sprite, k == 0 ? _orange : (k == 1 ? _gold : _red));
+      }
+      if (_greens.contains(sprite) || sprite == 'habitat-broad-leaf') {
+        if (season.snow > h) return (sprite, _frost);
+        return (sprite, h < .6 ? _bracken : _olive);
       }
     }
     if (_deciduous.contains(sprite)) {

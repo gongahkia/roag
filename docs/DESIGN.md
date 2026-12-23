@@ -1845,6 +1845,7 @@ any of it. Pack sprites come first; what is drawn in code is named here.
 | 23c | People | **Done** |
 | 23d | Things people do together | **Done** |
 | 23e | Weather | **Done** |
+| 23f | New landscapes: autumn woodland, then a tropical coast | Woodland built, waiting for the owner; coast next |
 
 **23a.** The same half of the old houses that gather moss in temperate and
 mushroom towns now age elsewhere too, from day 14–22, with a fuller stage ten
@@ -1926,3 +1927,29 @@ The seed and the day decide them, so nothing is saved and no old sky changes.
 
 All of it is drawn in code. `?weather=` also takes `storm`, `windy` and
 `rainbow`.
+
+**23f, first half: autumn woodland.** A sixth landscape. About one new name in
+six opens one (`Landscape.forSeed`). The rest keep the landscape they always
+had, and saved towns keep theirs whatever the name says. Try **Maplewood**
+(3007690079), **Amberwood** (3884931446) or **Copperwood** (3905461218).
+
+- **Land:** folded hills with many brooks and ponds, deep woods and golden
+  clearings, rarely the sea. Tree stumps, bracken and pale mushrooms stand
+  among oaks, tall poplars and a few dark yews.
+- **Seasons:** the leaves are always turning. Spring and summer bring some
+  olive green, autumn is the fullest, and in winter most trees are bare under
+  snow while a few keep their leaves.
+- **Air:** leaves drift down all year, mist lies in the hollows at dawn, and
+  low sun slants between the trees morning and late afternoon. More fog than
+  elsewhere.
+- **Houses:** half-timbered walls with cream plaster, and hipped shingle roofs
+  in russet, amber, wine and moss. Lanes are paved with planks.
+- **Landmarks,** for the five regional shapes: cider mill (1-2-2-1), harvest
+  hall (2-4-4-2), woodcutters' yard (1-1-2), orchard court (2-1-1-2) and
+  treetop lookout (1-4-1).
+- **Life:** pumpkin and corn fields, pigs and goats, fallen acorns, shy wild
+  boar past the last houses, moss on old roofs. The music leans to guitar,
+  flute and slow waltzes in a dorian mode.
+- **Pack sprites:** all trees, stumps, mushrooms, pumpkins, the boar, planks,
+  and the emblems on the landmarks. **Drawn in code:** the roofs, beams and
+  plaster, the landmarks' frames, falling leaves, mist and sunbeams.

@@ -457,6 +457,12 @@ const _farms = {
     ['yard-pig', 'yard-hen'],
     'hamlet-sack',
   ),
+  // pumpkins and corn; pigs and goats.
+  Landscape.autumnWoodland: _Farm(
+    ['land-pumpkin', 'farm-corn'],
+    ['yard-pig', 'yard-goat'],
+    'farm-scarecrow',
+  ),
   // terraced roots and greens; llamas and goats.
   Landscape.crystalHighlands: _Farm(
     ['farm-carrot', 'farm-cabbage', 'vegetables'],

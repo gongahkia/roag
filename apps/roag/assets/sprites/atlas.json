@@ -1108,173 +1108,185 @@
    281,
    113
   ],
-  "works-boiler": [
+  "wood-boar": [
    295,
+   113
+  ],
+  "wood-poplar": [
+   309,
+   113
+  ],
+  "works-boiler": [
+   323,
    113
   ],
   "works-buckler": [
-   309,
+   337,
    113
   ],
   "works-bust": [
-   323,
+   351,
    113
   ],
   "works-cog": [
-   337,
+   365,
    113
   ],
   "works-grapes": [
-   351,
+   379,
    113
   ],
   "works-hearth": [
-   365,
+   393,
    113
   ],
   "works-logs": [
-   379,
+   407,
    113
   ],
   "works-mountain": [
-   393,
+   421,
    113
   ],
   "works-tub": [
-   407,
-   113
-  ],
-  "works-wagon": [
-   421,
-   113
-  ],
-  "workshop-anvil": [
    435,
    113
   ],
-  "workshop-banner": [
+  "works-wagon": [
    1,
    127
   ],
-  "workshop-bookcase": [
+  "workshop-anvil": [
    15,
    127
   ],
-  "workshop-bread": [
+  "workshop-banner": [
    29,
    127
   ],
-  "workshop-flame": [
+  "workshop-bookcase": [
    43,
    127
   ],
-  "workshop-harp": [
+  "workshop-bread": [
    57,
    127
   ],
-  "workshop-lute": [
+  "workshop-flame": [
    71,
    127
   ],
-  "workshop-mug": [
+  "workshop-harp": [
    85,
    127
   ],
-  "workshop-open-book": [
+  "workshop-lute": [
    99,
    127
   ],
-  "workshop-scroll": [
+  "workshop-mug": [
    113,
    127
   ],
-  "workshop-shield": [
+  "workshop-open-book": [
    127,
    127
   ],
-  "world-cave": [
+  "workshop-scroll": [
    141,
    127
   ],
-  "world-gem": [
+  "workshop-shield": [
    155,
    127
   ],
-  "world-globe": [
+  "world-cave": [
    169,
    127
   ],
-  "world-prism": [
+  "world-gem": [
    183,
    127
   ],
-  "world-star": [
+  "world-globe": [
    197,
    127
   ],
-  "world-stars": [
+  "world-prism": [
    211,
    127
   ],
-  "world-telescope": [
+  "world-star": [
    225,
    127
   ],
-  "yard-arch": [
+  "world-stars": [
    239,
    127
   ],
-  "yard-chicken": [
+  "world-telescope": [
    253,
    127
   ],
-  "yard-cow": [
+  "yard-arch": [
    267,
    127
   ],
-  "yard-dog": [
+  "yard-chicken": [
    281,
    127
   ],
-  "yard-fence": [
+  "yard-cow": [
    295,
    127
   ],
-  "yard-goat": [
+  "yard-dog": [
    309,
    127
   ],
-  "yard-hen": [
+  "yard-fence": [
    323,
    127
   ],
-  "yard-horse": [
+  "yard-goat": [
    337,
    127
   ],
-  "yard-llama": [
+  "yard-hen": [
    351,
    127
   ],
-  "yard-paving-brick": [
+  "yard-horse": [
    365,
    127
   ],
-  "yard-paving-diamond": [
+  "yard-llama": [
    379,
    127
   ],
-  "yard-paving-flags": [
+  "yard-paving-brick": [
    393,
    127
   ],
-  "yard-paving-weave": [
+  "yard-paving-diamond": [
    407,
    127
   ],
-  "yard-pig": [
+  "yard-paving-flags": [
    421,
    127
+  ],
+  "yard-paving-planks": [
+   435,
+   127
+  ],
+  "yard-paving-weave": [
+   1,
+   141
+  ],
+  "yard-pig": [
+   15,
+   141
   ]
  },
  "masks": {
