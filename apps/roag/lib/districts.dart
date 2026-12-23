@@ -10,6 +10,7 @@ District? districtAt(TownLayout layout, int i) =>
 District? _districtSite(Landmark? site) => switch (site) {
   Landmark.boathouse ||
   Landmark.warehouse ||
+  Landmark.boatHall ||
   Landmark.lighthouse => District.harbour,
   Landmark.market ||
   Landmark.bakery ||
@@ -17,6 +18,8 @@ District? _districtSite(Landmark? site) => switch (site) {
   Landmark.caravanserai ||
   Landmark.hollowStumpInn ||
   Landmark.fruitPavilion ||
+  Landmark.teaHouse ||
+  Landmark.spiceHouse ||
   Landmark.ciderMill => District.market,
   Landmark.blacksmith ||
   Landmark.clockworkWorkshop ||
@@ -28,6 +31,11 @@ District? _districtSite(Landmark? site) => switch (site) {
   Landmark.netLoft ||
   Landmark.windcatcher ||
   Landmark.sporeTower ||
+  Landmark.pottery ||
+  Landmark.smokehouse ||
+  Landmark.potionBrewery ||
+  Landmark.jeweller ||
+  Landmark.weaversMill ||
   Landmark.geodeHall => District.craft,
   Landmark.farmhouse ||
   Landmark.windmill ||
@@ -39,6 +47,7 @@ District? _districtSite(Landmark? site) => switch (site) {
   Landmark.orchardCourt ||
   Landmark.lagoonBaths ||
   Landmark.treetopLookout ||
+  Landmark.honeyHouse ||
   Landmark.glowcapNursery => District.garden,
   Landmark.castle || Landmark.watchtower => District.castle,
   Landmark.clock ||
@@ -48,6 +57,7 @@ District? _districtSite(Landmark? site) => switch (site) {
   Landmark.schoolhouse ||
   Landmark.theatre ||
   Landmark.courthouse ||
+  Landmark.museum ||
   Landmark.townHall ||
   Landmark.bathhouse ||
   Landmark.mountainLodge ||

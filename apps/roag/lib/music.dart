@@ -780,6 +780,9 @@ class MusicPlayer {
   // seconds of quiet before the first piece; a new town waits longer (20d).
   double firstDelay = 4;
 
+  /// the piece before, whose key street musicians keep to (24a).
+  Piece? get last => _last;
+
   Piece? piece;
   int _index = 0, _bar = 0;
   double _start = 0; // audio time of the current piece's first beat

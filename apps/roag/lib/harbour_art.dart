@@ -1,4 +1,4 @@
-import 'dart:math' show sin, cos, pi;
+import 'dart:math' show sin, cos, min, pi;
 import 'dart:ui';
 
 import 'harbour.dart';
@@ -133,6 +133,134 @@ extension HarbourArt on Harbour {
     }
   }
 
+  // every so often a whale comes up far from shore, blows twice and dives
+  // (24b). The whale is a pack sprite; the spray and ripples are code-drawn.
+  void _whales(
+    Canvas canvas,
+    SpriteAtlas atlas,
+    Rect view,
+    double clock,
+    double clear,
+  ) {
+    if (clear <= 0) return;
+    const every = 70.0, length = 16.0;
+    final w = terrain.width;
+    for (final i in whales) {
+      final x0 = i % w * 12.0 + 6, y = i ~/ w * 12.0 + 8;
+      if (!view.inflate(24).contains(Offset(x0, y))) continue;
+      final t = clock + hash(terrain.seed, i, 982) % 70;
+      final turn = (t / every).floor(), h = hash(terrain.seed, i, turn);
+      if (h % 3 != 0) continue;
+      final p = (t - turn * every) / length;
+      if (p >= 1) continue;
+      final dir = h & 8 == 0 ? 1.0 : -1.0;
+      final x = (x0 + dir * (p - .5) * 14).roundToDouble();
+      // how much of it is out of the water, easing up and then under.
+      final up = min(1.0, min(p / .14, (1 - p) / .16));
+      final sunk =
+          ((1 - up) * 20).roundToDouble() + (sin(clock * 1.3) > 0 ? 1 : 0);
+      final foam = Color.fromRGBO(222, 242, 246, .75 * clear * up);
+      canvas.save();
+      canvas.clipRect(Rect.fromLTRB(x - 16, y - 34, x + 16, y));
+      canvas.translate(x, y + 3 + sunk);
+      if (dir > 0) canvas.scale(-1, 1); // it looks left on the sheet
+      // just its back and tail: the sheet's own drops can't rise and fall.
+      canvas.clipRect(const Rect.fromLTWH(-12, -14, 24, 14));
+      const body = Rect.fromLTWH(-12, -24, 24, 24);
+      for (final (dy, tone) in const [(0.0, 0xff27445f), (1.0, 0xff4f7ea0)]) {
+        atlas.draw(
+          canvas,
+          'sea-whale',
+          body.translate(0, dy),
+          paint: _ink(Color(tone).withValues(alpha: clear).toARGB32()),
+        );
+      }
+      canvas.restore();
+      for (var k = 0; k < 3; k++) {
+        final sway = (sin(clock * 1.8 + k * 2) * 2).roundToDouble();
+        _pixel(
+          canvas,
+          x - 12 + k * 7 + sway,
+          y + (k.isEven ? 0 : 2),
+          9,
+          1,
+          foam,
+        );
+      }
+      for (final from in const [.2, .52]) {
+        final q = (p - from) / .13;
+        if (q <= 0 || q >= 1) continue;
+        final mist = Color.fromRGBO(236, 248, 250, .9 * clear * (1 - q * q));
+        final top = 13 + 12 * sin(min(1.0, q * 1.6) * pi / 2);
+        final hx = x + dir * 5;
+        for (var j = 0; j < 7; j++) {
+          final rise = 10 + (top - 10) * j / 6;
+          final wide = (j * .7 * (.4 + q)).roundToDouble();
+          if (j < 4) _pixel(canvas, hx, y - rise, 1, 2, mist);
+          _pixel(canvas, hx - wide, y - rise, 1, 2, mist);
+          _pixel(canvas, hx + wide, y - rise, 1, 2, mist);
+        }
+      }
+    }
+  }
+
+  // on warm, fine days a few people swim off the beach (24b): the top of a
+  // pack figure, with code-drawn arms and ripples.
+  void _swimmers(
+    Canvas canvas,
+    SpriteAtlas atlas,
+    Rect view,
+    double clock,
+    double beach,
+  ) {
+    if (beach <= 0) return;
+    final w = terrain.width;
+    for (final (k, i) in swims.indexed) {
+      final x0 = i % w * 12.0 + 6, y0 = i ~/ w * 12.0 + 7;
+      if (!view.inflate(20).contains(Offset(x0, y0))) continue;
+      final h = hash(terrain.seed, i, 983);
+      // the last few wait for the best of the day.
+      final a = (beach * 2 - k * .12).clamp(0.0, 1.0);
+      if (a <= 0) continue;
+      // swim a slow length, then float a while at the end of it.
+      final t = clock / 9 + h % 100 / 50, leg = t % 2;
+      final go = ((leg % 1) * 1.6).clamp(0.0, 1.0);
+      final right = leg < 1, moving = go < 1;
+      final x = (x0 + (right ? go * 16 - 8 : 8 - go * 16)).roundToDouble();
+      final y = y0 + (sin(clock * 2 + i) > .3 ? 1 : 0);
+      final ring = Color.fromRGBO(226, 246, 246, .6 * a);
+      _pixel(canvas, x - 5, y + 1, 10, 1, ring);
+      _pixel(canvas, x - 3, y + 2, 6, 1, ring);
+      if (moving) {
+        // a wake behind, and one arm over at a time.
+        _pixel(canvas, x + (right ? -10 : 6), y + 1, 4, 1, ring);
+        if ((clock * 1.6 + h % 7).floor().isEven) {
+          final skin = Color.fromRGBO(226, 176, 138, a);
+          _pixel(canvas, x + (right ? 4 : -6), y - 2, 2, 1, skin);
+          _pixel(canvas, x + (right ? 6 : -7), y - 1, 1, 1, skin);
+        }
+      }
+      final src = atlas['folk-r0${h % 2}-c104'];
+      final dst = Rect.fromLTWH(x - 6, y - 6, 12, 7);
+      const suits = [0xffe0705a, 0xff4a8fc0, 0xffe6b450, 0xffeee6d4];
+      final paint = Paint()
+        ..filterQuality = FilterQuality.none
+        ..colorFilter = ColorFilter.mode(
+          Color(suits[(h >> 4) % 4]).withValues(alpha: a),
+          BlendMode.modulate,
+        );
+      canvas.save();
+      if (!right) {
+        canvas.translate(x * 2, 0);
+        canvas.scale(-1, 1);
+      }
+      final top = Rect.fromLTWH(src.left, src.top, 12, 7);
+      atlas.drawOutline(canvas, top, dst, SpriteAtlas.outlinePaint(a));
+      canvas.drawImageRect(atlas.image, top, dst, paint);
+      canvas.restore();
+    }
+  }
+
   void draw(
     Canvas canvas,
     SpriteAtlas atlas,
@@ -143,8 +271,11 @@ extension HarbourArt on Harbour {
     double night,
     double snow, {
     double fog = 0,
+    double beach = 0,
   }) {
     final w = terrain.width;
+    _whales(canvas, atlas, view, clock, (1 - fog) * (1 - night / .7));
+    _swimmers(canvas, atlas, view, clock, beach);
     _leap(canvas, atlas, view, clock, night, snow, fog);
     _lanternBoats(canvas, atlas, view, clock, night, snow);
     _collars(canvas, view, snow);

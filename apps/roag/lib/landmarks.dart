@@ -24,6 +24,9 @@ enum Landmark {
   theatre([2, 3, 3, 2]),
   courthouse([3, 4, 3]),
   guildHall([4, 3, 4]),
+  teaHouse([1, 2, 3]),
+  pottery([3, 1, 1, 3]),
+  museum([2, 3, 4, 3, 2]),
   greenhouse([1, 2, 2, 1], Landscape.temperate),
   townHall([2, 4, 4, 2], Landscape.temperate),
   vineyard([1, 1, 2], Landscape.temperate),
@@ -58,7 +61,14 @@ enum Landmark {
   islandHall([2, 4, 4, 2], Landscape.tropicalCoast),
   netLoft([1, 1, 2], Landscape.tropicalCoast),
   lagoonBaths([2, 1, 1, 2], Landscape.tropicalCoast),
-  pearlTower([1, 4, 1], Landscape.tropicalCoast);
+  pearlTower([1, 4, 1], Landscape.tropicalCoast),
+  honeyHouse([1, 3, 3, 1], Landscape.temperate),
+  smokehouse([1, 3, 3, 1], Landscape.tundra),
+  spiceHouse([1, 3, 3, 1], Landscape.desert),
+  potionBrewery([1, 3, 3, 1], Landscape.mushroomForest),
+  jeweller([1, 3, 3, 1], Landscape.crystalHighlands),
+  weaversMill([1, 3, 3, 1], Landscape.autumnWoodland),
+  boatHall([1, 3, 3, 1], Landscape.tropicalCoast);
 
   const Landmark([this.frontage = const [], this.landscape]);
   final List<int> frontage;
@@ -83,7 +93,13 @@ enum Landmark {
   };
 
   bool get masonry => switch (this) {
-    castle || church || aqueduct || clock || bell || courthouse => true,
+    castle ||
+    church ||
+    aqueduct ||
+    clock ||
+    bell ||
+    courthouse ||
+    museum => true,
     _ => false,
   };
 }

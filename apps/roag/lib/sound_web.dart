@@ -132,6 +132,7 @@ class _WebSound implements Sound {
     final ctx = _ctx, buffer = _buffers[name];
     if (ctx == null || _muted) return;
     final now = ctx.currentTime;
+    if (name == 'jungle') return _call(now, gain, rate);
     if (name == 'build') {
       // a short wooden resonance also gives feedback while the clip loads.
       final body = _gain(_sounds!);
@@ -161,6 +162,39 @@ class _WebSound implements Sound {
     }
     source.playbackRate.value = rate;
     source.start();
+  }
+
+  // a far-off jungle bird (24a): a falling whistle, a rising trill or a
+  // low, slow coo. Made here, so there is nothing more to download.
+  void _call(double now, double gain, double rate) {
+    void whistle(double at, double from, double to, double len, double level) {
+      final amp = _gain(_sounds!);
+      amp.gain
+        ..setValueAtTime(0, at)
+        ..linearRampToValueAtTime(level * gain, at + len * .25)
+        ..linearRampToValueAtTime(0, at + len);
+      final o = _osc('sine', from * rate, amp);
+      o.frequency
+        ..setValueAtTime(from * rate, at)
+        ..exponentialRampToValueAtTime(to * rate, at + len);
+      o
+        ..start(at)
+        ..stop(at + len + .05);
+    }
+
+    switch (_random.nextInt(3)) {
+      case 0:
+        whistle(now, 2100, 1750, .28, .1);
+        whistle(now + .36, 1700, 1250, .5, .1);
+      case 1:
+        for (var k = 0; k < 6; k++) {
+          whistle(now + k * .1, 1500 + k * 110, 1750 + k * 110, .08, .06);
+        }
+      case _:
+        for (var k = 0; k < 3; k++) {
+          whistle(now + k * .55, 520, 440, .38, .13);
+        }
+    }
   }
 
   // music bus: notes -> low-pass -> (dry + small room) -> soft compressor.
@@ -343,6 +377,25 @@ class _WebSound implements Sound {
           o
             ..start(at)
             ..stop(at + dur + 1.5);
+        }
+      case 'lute' || 'harp':
+        // street music: a small dry pluck, or a round one with a long ring.
+        final harp = n.inst == 'harp';
+        final hz = _hz(n.midi), amp = _gain(input);
+        amp.gain
+          ..setValueAtTime(0, at)
+          ..linearRampToValueAtTime(v * (harp ? .085 : .07), at + .004)
+          ..setTargetAtTime(0, at + .005, harp ? .8 : .32);
+        final string = _osc(harp ? 'sine' : 'triangle', hz, amp);
+        final over = _gain(amp);
+        over.gain
+          ..setValueAtTime(harp ? .3 : .22, at)
+          ..setTargetAtTime(0, at, harp ? .3 : .09);
+        final edge = _osc('triangle', hz * 2, over);
+        for (final o in [string, edge]) {
+          o
+            ..start(at)
+            ..stop(at + (harp ? 4 : 2));
         }
       case 'flute':
         // a breathy sine with a gentle vibrato.

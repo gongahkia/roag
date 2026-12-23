@@ -117,19 +117,22 @@ void main() {
     Landmark.theatre: [2, 3, 3, 2],
     Landmark.courthouse: [3, 4, 3],
     Landmark.guildHall: [4, 3, 4],
+    Landmark.teaHouse: [1, 2, 3],
+    Landmark.pottery: [3, 1, 1, 3],
+    Landmark.museum: [2, 3, 4, 3, 2],
   };
 
   test('shared buildings form and split in every landscape', () async {
     final atlas = await SpriteAtlas.load();
     addTearDown(atlas.image.dispose);
     for (final landscape in Landscape.values) {
-      final land = Terrain(42, width: 44, height: 16, landscape: landscape);
+      final land = Terrain(42, width: 68, height: 16, landscape: landscape);
       land.ground.fillRange(0, land.ground.length, Ground.meadow);
       land.props.clear();
       town = Town(land);
       final expected = <int, Landmark>{};
       for (final (j, e) in frontages.entries.indexed) {
-        final x = j * 5;
+        final x = j * 6;
         row(x, 7, e.value);
         for (var dx = 0; dx < e.value.length; dx++) {
           expected[land.index(x + dx, 7)] = e.key;
@@ -142,9 +145,9 @@ void main() {
       expect(details.layout.landmarks, expected, reason: landscape.name);
       final scene = recordScene(town, atlas, details);
       addTearDown(scene.dispose);
-      expect(scene.chimneys[7], hasLength(2));
+      expect(scene.chimneys[7], hasLength(4)); // two of them the potters'
       expect(scene.motion[7]!.single.kind, Landmark.schoolhouse);
-      expect(scene.glows[7], hasLength(7));
+      expect(scene.glows[7], hasLength(8));
       for (final i in expected.keys) {
         final height = town.storeys[i]!;
         final keys = scene.windows.map((w) => w.key);
@@ -178,6 +181,7 @@ void main() {
     [1, 1, 2],
     [2, 1, 1, 2],
     [1, 4, 1],
+    [1, 3, 3, 1],
   ];
   const regional = {
     Landscape.temperate: [
@@ -186,6 +190,7 @@ void main() {
       Landmark.vineyard,
       Landmark.waterGarden,
       Landmark.clockworkWorkshop,
+      Landmark.honeyHouse,
     ],
     Landscape.tundra: [
       Landmark.bathhouse,
@@ -193,6 +198,7 @@ void main() {
       Landmark.icehouse,
       Landmark.timberLonghouse,
       Landmark.hearthHall,
+      Landmark.smokehouse,
     ],
     Landscape.desert: [
       Landmark.oasisPavilion,
@@ -200,6 +206,7 @@ void main() {
       Landmark.windcatcher,
       Landmark.caravanserai,
       Landmark.minaret,
+      Landmark.spiceHouse,
     ],
     Landscape.mushroomForest: [
       Landmark.mushroomLibrary,
@@ -207,6 +214,7 @@ void main() {
       Landmark.hollowStumpInn,
       Landmark.glowcapNursery,
       Landmark.sporeTower,
+      Landmark.potionBrewery,
     ],
     Landscape.crystalHighlands: [
       Landmark.crystalObservatory,
@@ -214,6 +222,7 @@ void main() {
       Landmark.floatingShrine,
       Landmark.geodeHall,
       Landmark.prismTower,
+      Landmark.jeweller,
     ],
     Landscape.autumnWoodland: [
       Landmark.ciderMill,
@@ -221,6 +230,7 @@ void main() {
       Landmark.woodcuttersYard,
       Landmark.orchardCourt,
       Landmark.treetopLookout,
+      Landmark.weaversMill,
     ],
     Landscape.tropicalCoast: [
       Landmark.fruitPavilion,
@@ -228,6 +238,7 @@ void main() {
       Landmark.netLoft,
       Landmark.lagoonBaths,
       Landmark.pearlTower,
+      Landmark.boatHall,
     ],
   };
 
@@ -238,7 +249,7 @@ void main() {
       addTearDown(atlas.image.dispose);
       for (final landscape in Landscape.values) {
         // override the seed's default as when restoring an older town.
-        final land = Terrain(42, width: 32, height: 16, landscape: landscape);
+        final land = Terrain(42, width: 37, height: 16, landscape: landscape);
         land.ground.fillRange(0, land.ground.length, Ground.meadow);
         land.props.clear();
         town = Town(land);
@@ -251,8 +262,8 @@ void main() {
             expected[land.index(x + dx, 7)] = kinds[j];
           }
         }
-        row(29, 7, [2, 1, 1]);
-        for (var x = 29; x < 32; x++) {
+        row(34, 7, [2, 1, 1]);
+        for (var x = 34; x < 37; x++) {
           expected[land.index(x, 7)] = kinds[2];
         }
         final raw = WorldSave(
@@ -283,12 +294,12 @@ void main() {
           ]);
         }
         if (landscape == Landscape.tundra) {
-          expect(scene.chimneys[7], hasLength(3));
-          expect(scene.glows[7], hasLength(1));
+          expect(scene.chimneys[7], hasLength(4));
+          expect(scene.glows[7], hasLength(3));
         }
         if (landscape == Landscape.mushroomForest) {
           expect(scene.motion[7]!.single.kind, Landmark.sporeTower);
-          expect(scene.glows[7], hasLength(9));
+          expect(scene.glows[7], hasLength(11));
           expect(scene.glows[7]!.every((g) => !g.cool), isTrue);
         }
         if (landscape == Landscape.crystalHighlands) {
@@ -300,9 +311,9 @@ void main() {
           expect(scene.glows[7], hasLength(11));
           expect(scene.glows[7]!.every((g) => g.cool), isTrue);
         }
-        restored.lower(30, 7);
+        restored.lower(35, 7);
         expect(
-          Details(restored).layout.landmarks[land.index(29, 7)]?.landscape,
+          Details(restored).layout.landmarks[land.index(34, 7)]?.landscape,
           isNull,
         );
       }
@@ -334,7 +345,7 @@ void main() {
     row(80, 55, [2]);
     t.ground[t.index(81, 55)] = Ground.river;
     for (final (j, heights) in frontages.values.indexed) {
-      row(40 + 5 * j, 65, heights);
+      row(20 + 6 * j, 65, heights);
     }
     final before = Details(town).layout.landmarks;
     expect(

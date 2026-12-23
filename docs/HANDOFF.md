@@ -1,7 +1,7 @@
 # ROAG handoff (updated 22 December 2026)
 
 This is the briefing for a Claude Code session that is seeing ROAG for the
-first time. It covers milestones 0–21e. `docs/DESIGN.md` is the source of
+first time. It covers milestones 0–24. `docs/DESIGN.md` is the source of
 truth for rules and art; this file explains how to work and what comes next.
 
 ## What ROAG is
@@ -20,7 +20,7 @@ Townscaper's look, names or content.
 - **Everything else emerges** from where blocks sit, how tall they are and what
   surrounds them:
   - house shapes, terraces, multi-row wings and castles
-  - more than 40 landmarks, each recognised from a row of storey heights
+  - more than 60 landmarks, each recognised from a row of storey heights
     (for example 1–3–1 makes a blacksmith)
   - neighbourhood character
   - paths, squares, parks, promenades, docks, boats, crops, residents,
@@ -47,6 +47,7 @@ Townscaper's look, names or content.
 - **Audio** uses Web Audio:
   - ambient loops mixed from what is in view
   - sound effects
+  - a street musician's lute or harp, only between pieces (24a)
   - generated lo-fi music, which the owner approved, varying in mode,
     band, groove, form and landscape flavour (13a, 13b)
 - **Saves** go to browser local storage: one record per seed, plus the eight
@@ -350,6 +351,7 @@ systems: no needs, jobs, inventories, money or goals.
 
 | File | What it holds |
 |---|---|
+| `street_music.dart` | The lute or harp of one street musician, between pieces |
 | `sound.dart`, `sound_web.dart`, `sound_stub.dart` | Web Audio behind a conditional import; the stub is silent for VM tests |
 | `ambience.dart` | The ambient mix |
 | `music.dart` | Seeded composer and scheduler: modes, bands, tunes, grooves, forms, landscape flavour (13a, 13b) |
@@ -381,8 +383,9 @@ boardwalks, both addressed); nothing since has been played on real devices.
 
 - **First, for a fresh session on a new machine:** read this file and
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
-  repo root (expect 210 passing).
-- **Milestone 23 is under way** (DESIGN.md §23): get the owner's look at each
+  repo root (expect 218 passing).
+- **Milestone 24 is built** (DESIGN.md §24: street music, sea life, ten new
+  landmarks) and waits for the owner's look. Milestone 23 is finished. In general: get the owner's look at each
   layer before starting the next. Offer to
   confirm the performance pass on their phone first (the owner approved the
   feel of milestone 22 on 22 December 2026, and it is deployed). Offer a

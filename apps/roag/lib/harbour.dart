@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui';
 
@@ -150,6 +151,85 @@ class Harbour {
         tips.isEmpty ? t.index(w ~/ 2, t.height ~/ 2) : tips.first,
       );
     }
+    _seaLife(details, open, close);
+  }
+
+  // after the boats have their lanes: where people swim, and far from any
+  // home, where whales come up (24b).
+  void _seaLife(Details details, Uint8List open, Uint8List close) {
+    final town = details.town, t = terrain, w = t.width;
+    bool free(int x, int y, Ground g) =>
+        t.inside(x, y) && t.at(x, y) == g && open[t.index(x, y)] == 1;
+    if (town.storeys.isNotEmpty && t.landscape != Landscape.tundra) {
+      final near = <int>{};
+      for (final b in town.storeys.keys) {
+        for (var dy = -9; dy <= 9; dy++) {
+          for (var dx = -9; dx <= 9; dx++) {
+            final x = b % w + dx, y = b ~/ w + dy;
+            if (!free(x, y, Ground.shallows)) continue;
+            near.add(y * w + x);
+          }
+        }
+      }
+      final bays = <int>[];
+      for (final i in near) {
+        final x = i % w, y = i ~/ w;
+        if (!free(x - 1, y, Ground.shallows) ||
+            !free(x + 1, y, Ground.shallows)) {
+          continue;
+        }
+        var sand = false;
+        for (var dy = -2; dy <= 2 && !sand; dy++) {
+          for (var dx = -2; dx <= 2 && !sand; dx++) {
+            sand =
+                t.inside(x + dx, y + dy) &&
+                t.at(x + dx, y + dy) == Ground.beach;
+          }
+        }
+        if (sand) bays.add(i);
+      }
+      // each cell has its own rank, so building elsewhere moves nobody.
+      int rank(int i) => hash(t.seed, i, 980);
+      bays.sort((a, b) => rank(a).compareTo(rank(b)));
+      final most = 2 + town.storeys.length ~/ 12;
+      for (final i in bays) {
+        if (swims.length >= math.min(8, most)) break;
+        if (swims.any(
+          (j) => (i % w - j % w).abs() < 4 && (i ~/ w - j ~/ w).abs() < 2,
+        )) {
+          continue;
+        }
+        swims.add(i);
+      }
+    }
+
+    // one place in each wide patch of sea, with deep water all round.
+    const across = 18, down = 14;
+    for (var top = 0; top < t.height; top += down) {
+      for (var left = 0; left < w; left += across) {
+        var best = -1, least = 1 << 62;
+        for (var y = top + 1; y < math.min(top + down, t.height - 1); y++) {
+          for (var x = left + 2; x < math.min(left + across, w - 2); x++) {
+            final i = y * w + x;
+            if (close[i] == 1 || open[i] == 0 || t.ground[i] != Ground.deep) {
+              continue;
+            }
+            final h = hash(t.seed, i, 981);
+            if (h >= least) continue;
+            var room = true;
+            for (var dy = -1; dy <= 1 && room; dy++) {
+              for (var dx = -2; dx <= 2 && room; dx++) {
+                room = free(x + dx, y + dy, Ground.deep);
+              }
+            }
+            if (!room) continue;
+            least = h;
+            best = i;
+          }
+        }
+        if (best >= 0) whales.add(best);
+      }
+    }
   }
 
   final Terrain terrain;
@@ -159,6 +239,8 @@ class Harbour {
   late final waters = leaps.toSet(); // deep water and lakes near the town
   final collars = <int>[]; // buildings in deep water, ringed by ice in winter
   final decks = <int>[]; // boardwalks, which darken in the rain
+  final swims = <int>[]; // shallows off a beach, for warm days
+  final whales = <int>[]; // open sea, far from the homes
 
   void _fromDocks(Details details, List<int> tips, Uint8List open) {
     final t = terrain, w = t.width;

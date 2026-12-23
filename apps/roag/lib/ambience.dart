@@ -6,7 +6,7 @@ import 'terrain.dart';
 import 'weather.dart';
 
 /// how loud each ambience bed should be for what is on screen, the time of
-/// day, the season and the sky. 'shore' drives spaced wave one-shots.
+/// day, the season and the sky. 'shore' and 'jungle' drive spaced one-shots.
 Map<String, double> ambientMix(
   Terrain t, {
   required int left,
@@ -61,6 +61,10 @@ Map<String, double> ambientMix(
           .4 *
           near,
     ),
+    // jungle birds call among the coast's trees (24a).
+    'jungle': t.landscape == Landscape.tropicalCoast
+        ? math.min(1.0, (1 - night) * frac(trees, 4) * dry * near)
+        : 0,
     'night': math.min(.35, night * (1 - winter) * frac(land, 1.5) * dry * .35),
     'rain': weather.rain * .5,
     'wind': math.min(

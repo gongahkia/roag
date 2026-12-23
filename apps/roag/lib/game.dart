@@ -27,6 +27,7 @@ import 'seasons.dart';
 import 'snow.dart';
 import 'sound.dart';
 import 'sprites.dart';
+import 'street_music.dart';
 import 'terrain.dart';
 import 'terrain_image.dart';
 import 'town.dart';
@@ -57,7 +58,9 @@ class RoagGame extends Game {
   final bool ambient; // dev aid: ?audio=music|off leaves ambience out
   final bool music; // dev aid: ?audio=ambient|off leaves music out
   final MusicPlayer _player;
-  double _mixAt = 0, _pathSoundAt = -9, _waveAt = 2, _sfxAt = 0;
+  double _mixAt = 0, _pathSoundAt = -9, _waveAt = 2, _birdAt = 9, _sfxAt = 0;
+  late final _street = StreetMusic(seed);
+  Busker? _busker; // the street musician in earshot
   int _sfxCount = 0;
   final _random = math.Random();
 
@@ -440,6 +443,42 @@ class RoagGame extends Game {
     for (final (n, at, seconds) in _player.due(now, mood, fest)) {
       sound.note(n, at, seconds);
     }
+    // street musicians fill the quiet between pieces, never over one (24a).
+    if (_player.playingAt(now)) {
+      _street.stop(now);
+      return;
+    }
+    for (final (n, at, seconds) in _street.due(now, _busker, _player.last)) {
+      sound.note(n, at, seconds);
+    }
+  }
+
+  // the musician nearest the middle of the view. Whoever is already playing
+  // is kept while in sight, so the tune doesn't jump about.
+  Busker? _findBusker(double halfWidth, double halfHeight) {
+    if (zoom < 2) return null; // too far off to hear
+    Busker? best;
+    var nearest = double.infinity;
+    for (final p in residents.people) {
+      final held = p.holding;
+      if (held != 'workshop-lute' && held != 'workshop-harp') continue;
+      if (p.doing == Doing.walk || p.doing == Doing.inside || p.alpha < 1) {
+        continue;
+      }
+      final dx = (p.x - camera.x).abs() / halfWidth;
+      final dy = (p.y - camera.y).abs() / halfHeight;
+      final away = math.max(dx, dy), key = hash(p.home, p.slot);
+      if (away > 1) continue;
+      final d = key == _busker?.key ? -1.0 : away;
+      if (d >= nearest) continue;
+      nearest = d;
+      best = (
+        key: key,
+        harp: held == 'workshop-harp',
+        level: (1 - .6 * away) * (.55 + .45 * ((zoom - 2) / 3).clamp(0, 1)),
+      );
+    }
+    return best;
   }
 
   // re-mixes the ambience a few times a second, and spaces out the waves.
@@ -449,12 +488,16 @@ class RoagGame extends Game {
     final sky = _sky;
     final now = sound.time;
     final playing = music && now >= 0 && _player.playingAt(now);
+    final half = screen / (2 * zoom * cellPixels);
+    _busker = music && now >= 0
+        ? _findBusker(half.x * cellPixels, half.y * cellPixels)
+        : null;
+    final street = !playing && _street.playingAt(now);
     if (music) {
       final mood = Mood.at(day, sky);
-      sound.tone(mood.brightness, playing);
+      sound.tone(mood.brightness, playing || street);
     }
     if (!ambient) return;
-    final half = screen / (2 * zoom * cellPixels);
     final cx = camera.x / cellPixels, cy = camera.y / cellPixels;
     final mix = ambientMix(
       terrain,
@@ -466,14 +509,16 @@ class RoagGame extends Game {
       weather: sky,
       zoom: zoom,
     );
-    final duck = playing ? .7 : 1.0; // ambience steps back under the music
+    final duck = playing || street
+        ? .7
+        : 1.0; // ambience steps back under the music
     // the land fades in over ten seconds; a new town also starts with a
     // soft breeze and birdsong for its first minute, then eases off.
     final rise = math.min(1.0, clock / 10);
     final early = _fresh ? (1 - (clock - 60) / 20).clamp(0.0, 1.0) : 0.0;
     final daylight = 1 - Daylight(day, landscape).night;
     for (final e in mix.entries) {
-      if (e.key == 'shore') continue;
+      if (e.key == 'shore' || e.key == 'jungle') continue;
       var v = e.value;
       if (e.key == 'wind') v = math.max(v, .14 * early);
       if (e.key == 'birds') v = math.max(v, .16 * early * daylight);
@@ -482,14 +527,28 @@ class RoagGame extends Game {
     final shore = mix['shore'] ?? 0;
     if (clock >= _waveAt) {
       final rnd = math.Random();
+      // the coast has a long ocean swell: slower, deeper waves (24a).
+      final swell = landscape == Landscape.tropicalCoast;
       if (shore > .02) {
         sound.play(
           'shore',
-          gain: .15 + .45 * shore,
-          rate: .85 + .2 * rnd.nextDouble(),
+          gain: (.15 + .45 * shore) * (swell ? 1.15 : 1) * duck,
+          rate: (swell ? .68 : .85) + .2 * rnd.nextDouble(),
         );
       }
-      _waveAt = clock + 2.5 + 2.5 * rnd.nextDouble();
+      _waveAt = clock + (swell ? 4 : 2.5) + 2.5 * rnd.nextDouble();
+    }
+    final jungle = mix['jungle'] ?? 0;
+    if (clock >= _birdAt) {
+      final rnd = math.Random();
+      if (jungle > .05) {
+        sound.play(
+          'jungle',
+          gain: (.2 + .3 * jungle) * duck * rise,
+          rate: .85 + .35 * rnd.nextDouble(),
+        );
+      }
+      _birdAt = clock + 7 + 12 * rnd.nextDouble();
     }
   }
 
@@ -953,6 +1012,7 @@ class RoagGame extends Game {
       night,
       season.snow,
       fog: _sky.fog,
+      beach: residents.beach,
     );
     _lap('water');
     final flat = zoom < 2
@@ -968,6 +1028,7 @@ class RoagGame extends Game {
     }
     _drawTrails(canvas, season.snow);
     _harbour.wet(canvas, view, _wetness());
+    _drawCastles(canvas, view);
     canvas.drawPicture(_shadows!);
     final fest = residents.celebrations?.at(day);
     _lap('base');
@@ -1274,6 +1335,7 @@ class RoagGame extends Game {
         : 0;
     final bend =
         p.doing == Doing.sit ||
+        p.doing == Doing.bask ||
         p.doing == Doing.share ||
         ((p.doing == Doing.farm || p.doing == Doing.work) && p.wait % 2 < .55);
     _shadow.color = ui.Color.fromRGBO(0, 0, 0, .25 * p.alpha);
@@ -1349,6 +1411,79 @@ class RoagGame extends Game {
     bar(-6, -16, 13, 2, cloth);
     bar(-3, -17, 3, 1, light);
     bar(-5, -16, 3, 1, light);
+  }
+
+  // a towel and a parasol on the sand (24b), drawn in code: the pack has
+  // neither.
+  void _drawParasol(ui.Canvas canvas, Person p, double x, double y) {
+    const colours = [
+      0xffe0584a,
+      0xff3f8fc4,
+      0xffe9b23c,
+      0xff4fa38a,
+      0xffd9709a,
+    ];
+    final h = hash(p.home, p.slot, 987), c = colours[h % 5];
+    final flat = ui.Paint();
+    void bar(
+      double dx,
+      double dy,
+      double w,
+      double h,
+      int rgb, [
+      double k = 1,
+    ]) => canvas.drawRect(
+      ui.Rect.fromLTWH(x + dx, y + dy, w, h),
+      flat..color = ui.Color(rgb).withValues(alpha: k * p.alpha),
+    );
+    const cream = 0xfffff3da, dark = 0xff2c2220;
+    // the towel, striped, under them.
+    bar(-8, -3, 16, 6, dark, .35);
+    bar(-8, -4, 16, 6, colours[(h ~/ 5) % 5]);
+    for (var k = -6.0; k < 8; k += 4) {
+      bar(k, -4, 2, 6, cream);
+    }
+    // the parasol, planted beside them; its shade falls on the sand.
+    final side = p.facing * 7.0;
+    bar(side - 6, 1, 12, 2, dark, .2);
+    bar(side, -13, 1, 14, 0xff7a5636);
+    const rows = [2.0, 5.0, 7.0, 8.0];
+    for (final (j, r) in rows.indexed) {
+      bar(side - r, -18.0 + j, r * 2 + 1, 1, dark);
+      if (j == 0) continue;
+      for (var u = -r + 1; u < r; u++) {
+        final stripe = ((u + 20) ~/ 3).isEven;
+        bar(side + u, -18.0 + j, 1, 1, stripe ? c : cream);
+      }
+    }
+    bar(side - 7, -14, 15, 1, dark);
+    bar(side, -19, 1, 1, cream);
+  }
+
+  // sandcastles left on the beach on a warm day; drawn in code.
+  void _drawCastles(ui.Canvas canvas, ui.Rect view) {
+    final beach = residents.beach;
+    if (beach <= 0) return;
+    final p = ui.Paint(), w = terrain.width;
+    for (final i in residents.castles) {
+      final x = i % w * 12.0 - 1, y = (i ~/ w + 1) * 12.0 - 1;
+      if (!view.inflate(12).contains(ui.Offset(x, y))) continue;
+      void box(double dx, double dy, double bw, double bh, int rgb) =>
+          canvas.drawRect(
+            ui.Rect.fromLTWH(x + dx, y + dy, bw, bh),
+            p..color = ui.Color(rgb).withValues(alpha: beach),
+          );
+      box(-5, -1, 10, 2, 0x99a9793f);
+      box(-4, -4, 8, 4, 0xffb98a4c);
+      box(-3, -4, 6, 3, 0xffe2b876);
+      for (final dx in const [-4.0, 2.0]) {
+        box(dx, -6, 3, 5, 0xffb98a4c);
+        box(dx, -6, 2, 4, 0xffecc688);
+      }
+      box(-1, -2, 2, 2, 0xff8c6334);
+      box(0, -9, 1, 5, 0xff7a5636);
+      box(1, -9, 3, 2, 0xffe0584a);
+    }
   }
 
   // what a few people share: the tables and the fire are pack sprites; the
@@ -1450,6 +1585,7 @@ class RoagGame extends Game {
     double y,
     bool bend,
   ) {
+    if (name == 'beach-parasol') return _drawParasol(canvas, p, x, y);
     final easel = name == 'easel';
     final bx = x + p.facing * (easel ? 10 : 7), a = p.alpha;
     final paint = ui.Paint()

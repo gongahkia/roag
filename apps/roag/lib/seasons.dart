@@ -47,6 +47,14 @@ class Seasons {
     return (cover * 8).floorToDouble() / 8;
   }
 
+  /// how warm it is for the beach, 0 to 1 (24b).
+  double get warmth => switch (landscape) {
+    Landscape.tropicalCoast => 1,
+    Landscape.desert => 1 - winter,
+    Landscape.tundra => 0,
+    _ => weights[1],
+  };
+
   /// a key that changes whenever the look of plants or snow changes, so the
   /// scene is re-recorded only then.
   int get lookKey =>

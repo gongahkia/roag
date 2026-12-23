@@ -1977,3 +1977,46 @@ Cove** (2927216141), **Pearl Bay** (4141011508) or **Lagoon** (3631164414).
   paving and the emblems on the landmarks, many recoloured. **Drawn in code:**
   the thatch, posts and stilts, the landmarks' frames, the shell spire, and the
   night glimmer.
+
+## 24 · Sounds, sea and new landmarks
+
+**24a · Sounds of the town.**
+
+- **Street musicians are heard.** Someone playing a lute or harp in view gets
+  a small tune of their own: four phrases, the first coming back round, then a
+  rest. Only one is heard at a time, the nearest to the middle of the view, and
+  softer from further off or zoomed out.
+- **Never over the music.** Tunes play only in the quiet between pieces, and
+  stop when the next piece starts. They keep the key of the piece before. They
+  follow the music volume.
+- **The coast has its own sound.** Waves there are slower, deeper and further
+  apart. By day in dry weather a jungle bird calls every 7 to 19 seconds when
+  jungle is in view: a falling whistle, a rising trill or a low coo.
+- Everything new is made with Web Audio, so there is nothing more to download.
+
+**24b · Life on the water.**
+
+- **Whales** come up in open sea away from the homes, in every landscape that
+  has some. Each spot has a one in three chance every 70 seconds. A whale rises,
+  blows twice and dives in 16 seconds. None at night or in fog.
+- **Beach days** need warmth, daylight and a fine sky: all year on the coast,
+  summer in most places, all but winter in the desert, never in the tundra
+  (`Seasons.warmth`, `Residents.beach`). A few people walk down to a towel and
+  parasol, others swim in the shallows, and sandcastles stand on the sand.
+  Everyone packs up when it rains.
+- **Pack sprites:** the whale's back and tail, and the people. **Drawn in
+  code:** the spray, ripples, towels, parasols, sandcastles and swimming arms.
+
+**24c · New landmarks.** Three for every landscape, and one more regional
+shape:
+
+| Row | Landmark |
+|---|---|
+| 1-2-3 | Tea house, everywhere |
+| 3-1-1-3 | Pottery, everywhere |
+| 2-3-4-3-2 | Museum, everywhere |
+| 1-3-3-1 | Honey house (temperate), smokehouse (tundra), spice house (desert), potion brewery (mushroom forest), jeweller (crystal highlands), weavers' mill (woodland), boat hall (coast) |
+
+As with earlier landmarks, a finished town with one of these exact rows shows
+the new building when it is next opened. The emblems are pack sprites. The
+roofs, frames, hives, spice heaps, hanging cloth and canoes are drawn in code.

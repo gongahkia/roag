@@ -426,7 +426,9 @@ class Details {
       final chimney = switch (landmark) {
         Landmark.bakery || Landmark.bathhouse => h == 2,
         Landmark.hearthHall || Landmark.harvestHall => h == 4,
-        Landmark.blacksmith => h == 3,
+        Landmark.blacksmith || Landmark.pottery => h == 3,
+        // one flue over the pair of tall halves.
+        Landmark.smokehouse => h == 3 && town.heightAt(x - 1, y) == 3,
         null =>
           !layout.complexes.containsKey(i) &&
               layout.houses[i]!.roof != Roof.garden &&

@@ -31,6 +31,7 @@ extension on Residents {
     _day = day;
     final season = Seasons(day, t.landscape);
     _snowy = season.snow >= .5;
+    _warmth = season.warmth;
     _butterflies = _f >= .09 && _f < .66 && season.index < 2 && !_snowy;
   }
 
@@ -120,6 +121,7 @@ extension on Residents {
     _neighbourhoods(details.layout, add);
     _wildSites(details, add);
     _artists(details, add);
+    _beaches(details, add);
     _stops = stops.values.toList();
     final current = _stops.toSet();
     for (final p in people) {
@@ -226,6 +228,7 @@ extension on Residents {
     for (var k = 0; k < 5; k++) {
       final stop = _stops[rng.nextInt(_stops.length)];
       if (_snowy && stop.activity == Doing.farm) continue;
+      if (stop.activity == Doing.bask) continue; // see _sunny
       if (_f < stop.from || _f >= stop.to) continue;
       final i = stop.cell;
       final d = (i % w - from % w).abs() + (i ~/ w - from ~/ w).abs();

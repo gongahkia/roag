@@ -36,6 +36,7 @@ enum Doing {
   play, // music in the street
   listen, // to them
   share, // a picnic, a meal, a game or a story (23d)
+  bask, // under a parasol on the beach (24b)
 }
 
 /// someone who lives in the town. Positions are world pixels at the feet.
@@ -149,6 +150,9 @@ class Residents {
   Float32List wear = Float32List(0);
   final _worn = <int>{};
 
+  /// where children leave a sandcastle on a beach day (24b).
+  var castles = <int>[];
+
   /// still water near the homes: ducks, dragonflies and skaters (21b).
   final pond = <int>[];
   LandSites? land; // seasonal life on land (23b)
@@ -174,6 +178,15 @@ class Residents {
   var _paths = <int>[];
   var _stops = <_Stop>[];
   var _planted = <int>{}; // fields, paddocks and whatever stands in them
+  double _warmth = 0; // for the beach
+
+  /// how good a day it is for the beach, 0 to 1.
+  double get beach => _f < .14 || _f >= .62
+      ? 0
+      : ((_warmth - .5) * 4).clamp(0.0, 1.0) *
+            (1 - 3 * wet).clamp(0.0, 1.0) *
+            ((fine - .15) * 4).clamp(0.0, 1.0) *
+            math.min(1.0, math.min(_f - .14, .62 - _f) * 20);
   bool _snowy = false, _butterflies = false;
   double _day = 0;
   var _slots = <_Slot>[];
@@ -662,7 +675,8 @@ class Residents {
     // in the rain, people hurry home or wait it out under the eaves.
     final raining = wet > .4;
     if (!raining && _f >= .09 && _f < .76) {
-      if (_perform(p, from) ||
+      if (_sunny(p, from) ||
+          _perform(p, from) ||
           _listen(p, from) ||
           _stroll(p, from) ||
           _visit(p, from)) {
@@ -768,6 +782,7 @@ class Residents {
       p.wait = switch (stop.activity) {
         Doing.paint || Doing.play => 25 + rng.nextDouble() * 20,
         Doing.listen => 10 + rng.nextDouble() * 10,
+        Doing.bask => 25 + _luck.nextDouble() * 30,
         _ => 6 + rng.nextDouble() * 7,
       };
       return;
@@ -810,6 +825,7 @@ class Residents {
       final hidden = p.doing == Doing.inside || p.gone;
       p.alpha = (p.alpha + (hidden ? -fade : fade)).clamp(0, 1);
       if (p._stop?.activity == Doing.farm && _snowy) _stopWalking(p);
+      if (p._stop?.activity == Doing.bask && beach == 0) _stopWalking(p);
       if (dt == 0) continue;
       if (p._mate != null && _f >= .8) _stopWalking(p); // time to turn in
       if (p._lead != null) {

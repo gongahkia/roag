@@ -199,6 +199,76 @@ extension on Residents {
     return true;
   }
 
+  // on a warm, fine day the beach calls to a few people at a time (24b).
+  bool _sunny(Person p, int from) {
+    if (beach < .5 || _luck.nextDouble() >= .22) return false;
+    final w = t.width;
+    int far(int i) => (i % w - from % w).abs() + (i ~/ w - from ~/ w).abs();
+    final spots = [
+      for (final s in _stops)
+        if (s.activity == Doing.bask && far(s.cell) < 34) s,
+    ];
+    if (spots.isEmpty) return false;
+    final stop = spots[_luck.nextInt(spots.length)];
+    if (people.any((q) => q._stop?.cell == stop.cell)) return false;
+    final route = _route(from, stop.cell);
+    if (route == null) return false;
+    _walk(p, route);
+    p._stop = stop;
+    return true;
+  }
+
+  // places for a parasol: open sand by the sea, a short walk from the homes.
+  void _beaches(Details details, _Add add) {
+    if (t.landscape == Landscape.tundra) return;
+    final w = t.width, sand = <int>{};
+    for (final b in town.storeys.keys) {
+      for (var dy = -9; dy <= 9; dy++) {
+        for (var dx = -9; dx <= 9; dx++) {
+          final x = b % w + dx, y = b ~/ w + dy;
+          if (!t.inside(x, y) || t.at(x, y) != Ground.beach) continue;
+          sand.add(y * w + x);
+        }
+      }
+    }
+    bool open(int x, int y) {
+      if (!t.inside(x, y)) return false;
+      final i = t.index(x, y);
+      return t.ground[i] == Ground.beach &&
+          _cost[i] <= 3 &&
+          !details.clears(i) &&
+          t.propCells[i] == 0;
+    }
+
+    final spots = sand.toList()
+      ..sort((a, b) => hash(t.seed, a, 984).compareTo(hash(t.seed, b, 984)));
+    final most = math.min(12, 2 + town.storeys.length ~/ 8), used = <int>[];
+    for (final i in spots) {
+      if (used.length >= most) break;
+      final x = i % w, y = i ~/ w, side = hash(t.seed, i, 985).isEven ? 1 : -1;
+      if (!open(x, y) || !open(x + side, y)) continue;
+      var sea = false;
+      for (var dy = -3; dy <= 3; dy++) {
+        for (var dx = -3; dx <= 3; dx++) {
+          sea |=
+              t.inside(x + dx, y + dy) &&
+              t.at(x + dx, y + dy) == Ground.shallows;
+        }
+      }
+      if (!sea) continue;
+      if (used.any((j) => (x - j % w).abs() < 4 && (y - j ~/ w).abs() < 2)) {
+        continue;
+      }
+      used.add(i);
+      add(x, y, Doing.bask, side, 'beach-parasol', true);
+    }
+    castles = [
+      for (final i in used)
+        for (final j in [hash(t.seed, i, 985).isEven ? i - 1 : i + 1])
+          if (hash(t.seed, i, 986).isEven && open(j % w, i ~/ w)) j,
+    ];
+  }
+
   // passers-by gather in front of someone playing.
   bool _listen(Person p, int from) {
     final w = t.width;

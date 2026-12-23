@@ -1312,6 +1312,70 @@
   "farm-carrot": [
    17,
    2
+  ],
+  "sea-whale": [
+   14,
+   10
+  ],
+  "site-teapot": [
+   21,
+   13
+  ],
+  "site-teacup": [
+   21,
+   11
+  ],
+  "site-jar": [
+   47,
+   3
+  ],
+  "site-pot": [
+   47,
+   4
+  ],
+  "site-vase": [
+   47,
+   6
+  ],
+  "site-frame": [
+   37,
+   4
+  ],
+  "site-honey": [
+   20,
+   9
+  ],
+  "site-bee": [
+   15,
+   4
+  ],
+  "site-flask": [
+   21,
+   3
+  ],
+  "site-bottle": [
+   21,
+   2
+  ],
+  "site-yarn": [
+   23,
+   3
+  ],
+  "site-wool": [
+   23,
+   4
+  ],
+  "site-necklace": [
+   43,
+   4
+  ],
+  "site-ring": [
+   43,
+   12
+  ],
+  "site-anchor": [
+   40,
+   19
   ]
  },
  "masks": [

@@ -689,6 +689,205 @@ void drawLandmark(
         tile('wall-r03-c016', 0, 2, 12, clay);
         band(10, jade);
       }
+    case Landmark.honeyHouse:
+      // a skep of a roof, with comb showing in the gable.
+      const honey = Color(0xffe8a532);
+      if (height == 3) {
+        pitch(honey);
+        box(0, 12, 12, 12, _wood);
+        // a jar on one side, a sunlit comb on the other.
+        if (west) {
+          tile('site-honey', 0, 12, 12, _gold);
+        } else {
+          for (var r = 0; r < 3; r++) {
+            for (var k = 0; k < 3; k++) {
+              final hx = 1.0 + k * 3 + (r.isOdd ? 1 : 0);
+              box(hx, 13 + r * 3.0, 2, 2, r == 1 && k == 1 ? _cream : honey);
+            }
+          }
+        }
+        band(23, _cream);
+      } else {
+        // two straw hives on a bench among flowers.
+        box(0, 5, 12, 7, const Color(0xff5c7f43));
+        for (final x in [1.0, 7.0]) {
+          box(x + 1, 1, 2, 1, honey);
+          box(x, 2, 4, 5, honey);
+          box(x, 4, 4, 1, _timber);
+          box(x + 1, 5, 2, 2, _ink);
+        }
+        box(0, 7, 12, 1, _wood);
+        tile('season-flowers', 0, 5, 7, _cream);
+        tile('season-flowers', 6, 5, 7, _red);
+      }
+      band(base - 13, honey);
+    case Landmark.smokehouse:
+      if (height == 3) {
+        pitch(_slate);
+        box(0, 12, 12, 12, _ink);
+        // fish on a rail over the embers.
+        box(0, 13, 12, 1, _timber);
+        tile('habitat-dolphin-fish', 0, 12, 10, frost);
+        box(2, 21, 8, 2, const Color(0xffff803c));
+        band(23, _timber);
+      } else {
+        box(0, 3, 12, 9, _ink);
+        tile('works-logs', 0, 2, 11, _timber);
+        box(0, 0, 12, 3, _slate);
+        ledge(0, 0, 12);
+      }
+      band(base - 13, frost);
+    case Landmark.spiceHouse:
+      if (height == 3) {
+        dome(true);
+        box(0, 13, 12, 11, clay);
+        tile(west ? 'site-jar' : 'site-vase', 0, 12, 12, sand);
+        band(23, aqua);
+      } else {
+        // heaps of spice in trays under a cloth.
+        box(0, 3, 12, 9, _wood);
+        const heaps = [_red, _gold, Color(0xff7d9a48), coral];
+        for (var k = 0; k < 4; k++) {
+          final hx = (k % 2) * 6.0, hy = 4.0 + (k ~/ 2) * 4;
+          final c = heaps[west ? k : 3 - k];
+          box(hx + 2, hy, 2, 1, c);
+          box(hx + 1, hy + 1, 4, 2, c);
+        }
+        for (var x = 0.0; x < 12; x += 3) {
+          box(x, 0, 3, 3, x % 6 == 0 ? jade : sand);
+        }
+        ledge(0, 0, 12);
+      }
+      band(base - 13, sand);
+    case Landmark.potionBrewery:
+      if (height == 3) {
+        box(0, 6, 12, 6, _wood);
+        box(west ? 4 : 0, 3, 8, 4, _cream);
+        canopy('mushroom', const Color(0xff7a5fb0), -2, 24);
+        box(0, 12, 12, 12, _ink);
+        tile(
+          west ? 'site-flask' : 'site-bottle',
+          0,
+          12,
+          12,
+          west ? aqua : const Color(0xffef83d9),
+        );
+        band(23, jade);
+      } else {
+        box(0, 3, 12, 9, _ink);
+        tile('ferry-barrel', 1, 2, 10, _timber);
+        tile('wild-mushrooms', 0, -4, 8, _cream);
+      }
+      band(base - 13, const Color(0xff7a5fb0));
+    case Landmark.jeweller:
+      if (height == 3) {
+        pitch(_violet);
+        box(0, 12, 12, 12, _indigo);
+        tile(west ? 'site-necklace' : 'site-ring', 0, 12, 12, _gold);
+        band(23, _cyan);
+      } else {
+        box(0, 4, 12, 8, _indigo);
+        tile('world-gem', 1, 1, 10, west ? _cyan : const Color(0xffef83d9));
+        ledge(0, 4, 12);
+      }
+      band(base - 13, _violet);
+    case Landmark.weaversMill:
+      if (height == 3) {
+        pitch(moss);
+        box(0, 12, 12, 12, _wood);
+        tile(
+          west ? 'site-yarn' : 'site-wool',
+          0,
+          12,
+          12,
+          west ? _cream : const Color(0xffe0906a),
+        );
+        band(23, amber);
+      } else {
+        // dyed cloth drying on a line.
+        box(0, 1, 12, 11, const Color(0xff4c3a30));
+        const dyes = [russet, _gold, Color(0xff5f8f8a)];
+        for (var k = 0; k < 3; k++) {
+          final c = dyes[west ? k : 2 - k];
+          box(1 + k * 4.0 - (k == 2 ? 1 : 0), 2, 3, 7 + (k % 2) * 2, c);
+        }
+        box(0, 1, 12, 1, _timber);
+        box(0, 1, 1, 11, _timber);
+        box(11, 1, 1, 11, _timber);
+        ledge(0, 1, 12);
+      }
+      band(base - 13, russet);
+    case Landmark.boatHall:
+      if (height == 3) {
+        thatch(2, 11, pair: true);
+        box(0, 13, 12, 11, lagoon);
+        tile(
+          west ? 'site-anchor' : 'initiative-pilot-boat',
+          0,
+          12,
+          12,
+          west ? _cream : _gold,
+        );
+        band(23, _cream);
+      } else {
+        // a painted canoe up on trestles.
+        box(0, 1, 12, 11, const Color(0xff4c3a30));
+        for (final x in [2.0, 9.0]) {
+          box(x, 6, 1, 6, _timber);
+        }
+        final hull = west ? coral : _gold;
+        box(0, 4, 2, 1, hull);
+        box(10, 4, 2, 1, hull);
+        box(1, 5, 10, 2, hull);
+        box(2, 7, 8, 1, dusky);
+        box(3, 5, 6, 1, _cream);
+        ledge(0, 1, 12);
+      }
+      band(base - 13, dusky);
+    case Landmark.teaHouse:
+      if (height > 1) {
+        box(0, 12, 12, 12, height == 3 ? pine : _wood);
+        tile(height == 3 ? 'site-teapot' : 'site-teacup', 0, 12, 12, _cream);
+      } else {
+        // a round paper lantern by the door.
+        box(5, base - 12, 1, 2, _ink);
+        box(3, base - 10, 5, 5, _red);
+        box(4, base - 11, 3, 7, _red);
+        box(4, base - 9, 3, 3, _gold);
+      }
+      box(0, base - 13, 12, 2, pine);
+      box(0, base - 11, 12, 1, _gold);
+      ledge(0, base - 13, 12);
+    case Landmark.pottery:
+      if (height == 3) {
+        box(0, 12, 12, 12, _wood);
+        tile(west ? 'site-jar' : 'site-vase', 0, 12, 12, sand);
+        box(0, 23, 12, 1, sand);
+      } else {
+        // pots set out along the yard to dry.
+        box(0, base - 3, 12, 2, _timber);
+        tile('site-pot', west ? 0 : 4, base - 10, 8, clay);
+        tile('site-vase', west ? 6 : -1, base - 9, 7, sand);
+      }
+      box(0, base - 13, 12, 2, clay);
+      ledge(0, base - 13, 12);
+    case Landmark.museum:
+      if (height == 4) {
+        box(0, 12, 12, 12, _slate);
+        tile('world-globe', 0, 12, 12, _gold);
+      } else {
+        box(0, 12, 12, 12, _stone);
+        box(1, 13, 10, 10, _ink);
+        tile(height == 3 ? 'site-frame' : 'site-vase', 1, 13, 10, _gold);
+      }
+      box(0, 23, 12, 2, _cream);
+      ledge(0, 23, 12);
+      if (height > 2) {
+        for (final x in [1.0, 10.0]) {
+          box(x, 25, 1, base - 25, _cream);
+          box(x - 1, base - 2, 3, 2, _cream);
+        }
+      }
     case Landmark.bakery:
       if (height == 2) {
         box(0, 12, 12, 12, _wood);
