@@ -1841,6 +1841,7 @@ any of it. Pack sprites come first; what is drawn in code is named here.
 | 23a | Old houses age in every landscape | **Done** |
 | 23b | Seasonal life on land | **Done** |
 | 23c | People | **Done** |
+| 23d | Things people do together | **Built, waiting for the owner's look** |
 
 **23a.** The same half of the old houses that gather moss in temperate and
 mushroom towns now age elsewhere too, from day 14–22, with a fuller stage ten
@@ -1887,3 +1888,20 @@ riders pass by day. The child (cut from a family tile), easel, instruments
 and rider are pack sprites. The music notes and the picture filling in on the
 canvas are drawn in code, and the rider is recoloured to stand out from the
 horse.
+
+**23d.** `together.dart` has someone with nothing on ask a few neighbours over
+every so often, on its own timer and its own random numbers. They walk to a
+clear spot in plain view, off paths and farmland, stay for half a minute or so
+once everyone is there, then go their ways. Rain or building there breaks it
+up. Nothing is saved.
+
+- **By day, unless snow lies:** picnics (children come too), meals at a long
+  table and card games.
+- **From dusk:** stories by a small fire. Children stay up for them, then walk
+  home to bed. Fires are out, and strolling pairs turn in, by late evening.
+- **In the rain:** about half the adults have an umbrella. They don't hurry,
+  and are out more than the rest.
+
+The tables, food, basket, book and campfire are pack sprites. The picnic
+blanket, the cards, the fire's glow and the umbrellas are drawn in code: the
+pack's umbrella lies on its side and its cards fill a whole tile.

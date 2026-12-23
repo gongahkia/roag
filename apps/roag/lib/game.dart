@@ -1010,7 +1010,14 @@ class RoagGame extends Game {
     if (night > 0 && summer > 0 && weather.rain == 0) {
       _weatherArt.fireflies(canvas, view, t, night * summer);
     }
-    if (fest?.kind == Festival.bonfire) _fireGlow(canvas, fest!, night);
+    if (fest?.kind == Festival.bonfire) {
+      _fireGlow(canvas, _heart(fest!), 30, fest.strength, night);
+    }
+    for (final o in residents.tables) {
+      if (o.kind == Share.story && o.alpha > 0) {
+        _fireGlow(canvas, ui.Offset(o.x, o.y), 24, o.alpha, night);
+      }
+    }
     if (moment != null) _weatherArt.overhead(canvas, atlas, view, moment);
     if (target) _drawTarget(canvas);
     canvas.restore();
@@ -1068,6 +1075,9 @@ class RoagGame extends Game {
     }
     for (final a in residents.animals) {
       if (a.alpha > 0 && visible(a.x, a.y)) (rows[row(a.y)] ??= []).add(a);
+    }
+    for (final o in residents.tables) {
+      if (o.alpha > 0 && visible(o.x, o.y)) (rows[row(o.y)] ??= []).add(o);
     }
     for (final v in _seasonalLife(season, night)) {
       if (visible(v.x, v.y)) (rows[row(v.y)] ??= []).add(v);
@@ -1127,6 +1137,8 @@ class RoagGame extends Game {
       double at(Object m) => switch (m) {
         Person() => m.y,
         Animal() => m.y,
+        // a blanket lies under everyone.
+        Table() => m.kind == Share.picnic ? m.y - 9 : m.y - 1,
         _ => (m as Visitor).y,
       };
       movers.sort((a, b) => at(a).compareTo(at(b)));
@@ -1136,6 +1148,8 @@ class RoagGame extends Game {
             _drawPerson(canvas, m);
           case Animal():
             _drawAnimal(canvas, m);
+          case Table():
+            _drawTable(canvas, m);
           case Visitor():
             _drawVisitor(canvas, m);
         }
@@ -1201,6 +1215,7 @@ class RoagGame extends Game {
         : 0;
     final bend =
         p.doing == Doing.sit ||
+        p.doing == Doing.share ||
         ((p.doing == Doing.farm || p.doing == Doing.work) && p.wait % 2 < .55);
     _shadow.color = ui.Color.fromRGBO(0, 0, 0, .25 * p.alpha);
     canvas.drawOval(ui.Rect.fromLTWH(x - 3.5, y - 1.5, 7, 2.5), _shadow);
@@ -1244,6 +1259,98 @@ class RoagGame extends Game {
           (held == 'workshop-lute' || held == 'workshop-harp')) {
         _drawNotes(canvas, p, x, y);
       }
+    }
+    if (p.umbrella && residents.wet > .25 && p.doing != Doing.share) {
+      _drawUmbrella(canvas, p, x, y + bob);
+    }
+  }
+
+  // an umbrella, up while it rains; drawn in code, as the pack's is folded
+  // over on its side.
+  void _drawUmbrella(ui.Canvas canvas, Person p, double x, double y) {
+    const colours = [
+      0xffc8503c,
+      0xff3f78a8,
+      0xffd9a53c,
+      0xff5c8a4c,
+      0xff8a5a9c,
+    ];
+    final a = p.alpha * ((residents.wet - .25) * 5).clamp(0, 1);
+    final base = ui.Color(colours[hash(p.home, p.slot, 972) % colours.length]);
+    final dark = ui.Paint()..color = ui.Color.fromRGBO(27, 23, 22, .8 * a);
+    final cloth = ui.Paint()..color = base.withValues(alpha: a);
+    final light = ui.Paint()
+      ..color = ui.Color.lerp(
+        base,
+        const ui.Color(0xffffffff),
+        .35,
+      )!.withValues(alpha: a);
+    void bar(double dx, double dy, double w, double h, ui.Paint c) =>
+        canvas.drawRect(ui.Rect.fromLTWH(x + dx, y + dy, w, h), c);
+    bar(p.facing * 4.0, -13, 1, 8, dark); // the handle
+    bar(-4, -18, 9, 1, dark);
+    bar(-6, -17, 13, 1, dark);
+    bar(-7, -16, 15, 3, dark);
+    bar(-4, -17, 9, 1, cloth);
+    bar(-6, -16, 13, 2, cloth);
+    bar(-3, -17, 3, 1, light);
+    bar(-5, -16, 3, 1, light);
+  }
+
+  // what a few people share: the tables and the fire are pack sprites; the
+  // blanket, the cards and the glow are drawn in code.
+  void _drawTable(ui.Canvas canvas, Table o) {
+    final x = o.x, y = o.y, a = o.alpha;
+    final paint = ui.Paint()
+      ..filterQuality = ui.FilterQuality.none
+      ..color = ui.Color.fromRGBO(0, 0, 0, a);
+    final flat = ui.Paint();
+    void bar(double dx, double dy, double w, double h, int rgb) =>
+        canvas.drawRect(
+          ui.Rect.fromLTWH(x + dx, y + dy, w, h),
+          flat..color = ui.Color(rgb).withValues(alpha: a),
+        );
+    switch (o.kind) {
+      case Share.picnic:
+        final cloth = o.cell.isEven ? 0xffc9503f : 0xff4a7fb0;
+        bar(-10, -8, 20, 12, 0xff2a221e);
+        for (var v = 0; v < 5; v++) {
+          for (var u = 0; u < 9; u++) {
+            bar(
+              u * 2 - 9,
+              v * 2 - 7,
+              2,
+              2,
+              (u + v).isEven ? cloth : 0xffefe6d2,
+            );
+          }
+        }
+        for (final (dx, dy, name) in const [
+          (-4.0, 0.0, 'market-basket'),
+          (4.0, -1.0, 'workshop-bread'),
+          (1.0, 3.0, 'works-grapes'),
+        ]) {
+          _drawSprite(canvas, name, x + dx, y + dy, 1, paint, a, 6);
+        }
+      case Share.meal:
+        _drawSprite(canvas, 'long-table', x - 6, y + 2, 1, paint, a);
+        _drawSprite(canvas, 'long-table', x + 6, y + 2, 1, paint, a);
+        bar(-1, -4, 2, 3, 0xff774009); // no outline where they join
+        for (final (dx, name) in const [
+          (-8.0, 'workshop-bread'),
+          (-2.0, 'works-grapes'),
+          (3.0, 'workshop-mug'),
+          (8.0, 'vegetables'),
+        ]) {
+          _drawSprite(canvas, name, x + dx, y - 4, 1, paint, 0, 6);
+        }
+      case Share.cards:
+        _drawSprite(canvas, 'garden-table', x, y + 2, 1, paint, a, 10);
+        for (final (dx, dy) in const [(-3.0, -5.0), (0.0, -6.0), (2.0, -4.0)]) {
+          bar(dx, dy, 2, 2, 0xfff4ecd8);
+        }
+      case Share.story:
+        _drawSprite(canvas, 'campfire', x, y + 1, 1, paint, a, 10);
     }
   }
 
@@ -1550,17 +1657,23 @@ class RoagGame extends Game {
     }
   }
 
-  // the bonfire lights the faces around it, most of all after dark.
-  void _fireGlow(ui.Canvas canvas, Celebration fest, double night) {
-    final c = _heart(fest).translate(0, -6);
-    final r = 30 + 2 * math.sin(clock * 7);
+  // a fire lights the faces around it, most of all after dark.
+  void _fireGlow(
+    ui.Canvas canvas,
+    ui.Offset foot,
+    double size,
+    double strength,
+    double night,
+  ) {
+    final c = foot.translate(0, -6);
+    final r = size + 2 * math.sin(clock * 7);
     canvas.drawCircle(
       c,
       r,
       ui.Paint()
         ..blendMode = ui.BlendMode.plus
         ..shader = ui.Gradient.radial(c, r, [
-          ui.Color.fromRGBO(255, 150, 60, (.18 + .3 * night) * fest.strength),
+          ui.Color.fromRGBO(255, 150, 60, (.18 + .3 * night) * strength),
           const ui.Color(0x00ff9640),
         ]),
     );

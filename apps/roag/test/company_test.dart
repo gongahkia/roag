@@ -46,8 +46,8 @@ void main() {
     expect(furthest, lessThan(20)); // children stay near home
 
     // everyone is indoors deep in the night, children included.
-    for (var k = 0; k < 600; k++) {
-      r.update(.1, .1, 7.75 + k / 6000);
+    for (var k = 0; k < 540; k++) {
+      r.update(.1, .1, 7.6 + k / 1500);
     }
     expect(r.people.where((p) => p.child && p.doing != Doing.inside), isEmpty);
     expect(r.people.where((p) => p.strolling), isEmpty);

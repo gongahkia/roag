@@ -14,6 +14,7 @@ import 'town.dart';
 
 part 'company.dart';
 part 'street_life.dart';
+part 'together.dart';
 
 const _c = 12.0;
 
@@ -34,6 +35,7 @@ enum Doing {
   paint, // at an easel (23c)
   play, // music in the street
   listen, // to them
+  share, // a picnic, a meal, a game or a story (23d)
 }
 
 /// someone who lives in the town. Positions are world pixels at the feet.
@@ -56,6 +58,10 @@ class Person {
 
   /// walking or resting beside someone else (counted once per pair).
   bool get strolling => _lead != null && _met;
+  Table? _table; // who they are sharing something with
+
+  /// some have an umbrella for rainy days.
+  late final bool umbrella = !child && hash(home, slot, 971).isEven;
   int _side = 1; // which side of the leader they keep to
   bool _met = false; // the leader has come to fetch them
   double x = 0, y = 0, ox = 0, oy = 0; // ox, oy: own spot within a cell
@@ -71,6 +77,8 @@ class Person {
   double fx = 0, fy = 0; // the celebration place, from their own spot
   String? get holding => _slot != null
       ? _cheer
+      : _table != null
+      ? (doing == Doing.share ? _table!._held(this) : null)
       : _stop?.prop != null
       ? (_stop!.ground ? null : _stop!.prop)
       : switch (_stop?.activity) {
@@ -129,6 +137,9 @@ class Residents {
   final Town town;
   final Rng rng;
   final people = <Person>[];
+  final tables = <Table>[]; // things being shared just now
+  late final _luck = Rng(hash(t.seed, 973)); // decides who hosts, and where
+  double _nextHost = 5; // seconds until someone thinks of it
   final animals = <Animal>[];
   static const maxPeople = 200, walkSpeed = 9.0; // pixels per game second
 
@@ -162,6 +173,7 @@ class Residents {
   var _greens = <int>[]; // grown trees and flowers
   var _paths = <int>[];
   var _stops = <_Stop>[];
+  var _planted = <int>{}; // fields, paddocks and whatever stands in them
   bool _snowy = false, _butterflies = false;
   double _day = 0;
   var _slots = <_Slot>[];
@@ -191,6 +203,10 @@ class Residents {
   /// Returns the next day on which someone new is due to move in.
   double sync(Details details, List<Detail> grown, double day) {
     _details = details;
+    _planted = {
+      for (final d in grown)
+        if (d.kind == Kind.field || d.kind == Kind.growth) d.y * t.width + d.x,
+    };
     final n = t.ground.length, w = t.width;
     _cost = Float32List(n);
     if (wear.length != n) wear = Float32List(n);
@@ -304,6 +320,7 @@ class Residents {
     _streetLife(details);
     celebrations = Celebrations(details);
     _gathering();
+    _clearTables();
     final next = _syncPeople(day);
     _syncAnimals(details, grown);
     return next;
@@ -659,9 +676,12 @@ class Residents {
       final r = rng.nextDouble();
       List<int> pool;
       if (raining) {
-        if (r < .55) {
+        if (r < (p.umbrella ? .25 : .55)) {
           pool = [_homeDoor[p.home] ?? -1];
           then = Doing.inside;
+        } else if (p.umbrella && r < .7) {
+          pool = _junctions; // out in it, quite dry
+          then = Doing.linger;
         } else {
           pool = _doors; // a doorstep: under the eaves
           then = Doing.linger;
@@ -733,6 +753,14 @@ class Residents {
       p.gone = true;
       return;
     }
+    final table = p._table;
+    if (table != null) {
+      p
+        ..doing = Doing.share
+        ..facing = table.x >= p.x ? 1 : -1
+        ..wait = 999; // until it breaks up
+      return;
+    }
     final stop = p._stop;
     if (stop != null) {
       p.doing = stop.activity;
@@ -783,6 +811,7 @@ class Residents {
       p.alpha = (p.alpha + (hidden ? -fade : fade)).clamp(0, 1);
       if (p._stop?.activity == Doing.farm && _snowy) _stopWalking(p);
       if (dt == 0) continue;
+      if (p._mate != null && _f >= .8) _stopWalking(p); // time to turn in
       if (p._lead != null) {
         _keepPace(p, dt);
         continue;
@@ -801,6 +830,7 @@ class Residents {
       _choose(p);
     }
     people.removeWhere((p) => p.gone && p.alpha <= 0);
+    _share(dt, fade);
     if (dt > 0) {
       _chats();
       _wearAway(dt);
@@ -931,7 +961,9 @@ class Residents {
         : p._mate != null
         ? .75
         : 1.0;
-    final move = walkSpeed * pace * dt * (1 + .6 * wet.clamp(0, 1)); // hurrying
+    // hurrying, unless they have an umbrella.
+    final hurry = p.umbrella ? 1 : 1 + .6 * wet.clamp(0, 1);
+    final move = walkSpeed * pace * dt * hurry;
     if (dx.abs() > .3) p.facing = dx > 0 ? 1 : -1;
     p.stride += move;
     if (len <= move) {

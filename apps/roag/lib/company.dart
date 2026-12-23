@@ -68,6 +68,7 @@ extension on Residents {
 
   // now and then someone asks a neighbour standing nearby along for a walk.
   bool _stroll(Person p, int from) {
+    if (_f >= .66) return false; // too late to set out
     if (rng.nextDouble() >= (fine > .5 && _f >= .55 ? .5 : .3)) return false;
     Person? mate;
     var best = 144.0;
@@ -155,6 +156,12 @@ extension on Residents {
 
   // a pair goes its separate ways.
   void _part(Person p) {
+    if (p._table != null) {
+      p
+        .._table = null
+        ..fx = 0
+        ..fy = 0;
+    }
     final mate = p._mate, lead = p._lead;
     p
       .._mate = null
@@ -235,6 +242,7 @@ extension on Residents {
       return _cost[i] <= 3 &&
           !t.ground[i].water &&
           !details.clears(i) &&
+          !_planted.contains(i) &&
           t.propCells[i] == 0;
     }
 

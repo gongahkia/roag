@@ -94,6 +94,7 @@ void main() {
       residents.update(.1, .2, day);
       if (k < settle) continue;
       for (final p in residents.people) {
+        if (p.doing == Doing.share) continue; // picnics bring their own
         if (p.beside != null) props.add(p.beside!);
         if (p.holding != null) props.add(p.holding!);
       }
@@ -109,6 +110,7 @@ void main() {
     final props = watch(2.3);
     expect(props, containsAll(['workshop-anvil', 'works-logs']));
     for (final p in residents.people.where((p) => p.beside != null)) {
+      if (p.beside == 'easel') continue; // a painter passing the time
       expect(p.doing, Doing.work);
     }
     // nothing set down or carried for the forge after dark.
