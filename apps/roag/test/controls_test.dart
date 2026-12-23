@@ -1,8 +1,7 @@
-import 'dart:typed_data';
-
 import 'package:flame/game.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roag/controls.dart';
 import 'package:roag/game.dart';
@@ -94,6 +93,88 @@ void main() {
     expect(game.town.storeys.values, [1, 1, 1]);
     drag(-36, kSecondaryButton);
     expect(game.town.storeys, isEmpty);
+  });
+
+  void click(Offset p, {int button = kPrimaryButton, double slide = 0}) {
+    const mouse = PointerDeviceKind.mouse;
+    input.down(PointerDownEvent(kind: mouse, position: p, buttons: button));
+    if (slide > 0) {
+      input.move(
+        PointerMoveEvent(
+          kind: mouse,
+          position: p + Offset(slide, 0),
+          buttons: button,
+        ),
+      );
+    }
+    input.end(PointerUpEvent(kind: mouse, position: p));
+  }
+
+  test('clicking a roof again and again clears the building, and only it', () {
+    const behind = Offset(382, 186); // two cells up the screen
+    click(behind);
+    for (var k = 0; k < 4; k++) {
+      click(start);
+    }
+    expect(game.town.storeys.values, unorderedEquals([1, 4]));
+    const roof = Offset(382, 114);
+    for (var k = 0; k < 6; k++) {
+      click(roof, button: kSecondaryButton);
+    }
+    expect(game.town.storeys.values, [1]); // the one behind still stands
+    game.clock += 2;
+    click(behind, button: kSecondaryButton);
+    expect(game.town.storeys, isEmpty);
+  });
+
+  test('Control-click and Remove mode remove with the main button', () async {
+    click(start);
+    click(start);
+    await simulateKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    click(start);
+    await simulateKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    expect(game.town.storeys.values, [1]);
+    input.remove = true;
+    click(start);
+    expect(game.town.storeys, isEmpty);
+  });
+
+  test('a click that slides a little is still one click', () {
+    const edge = Offset(400, 258);
+    click(edge, slide: 4);
+    expect(game.town.storeys.values, [1]);
+    click(edge, button: kSecondaryButton, slide: 4);
+    expect(game.town.storeys, isEmpty);
+  });
+
+  test('two trackpad fingers pan, a pinch and the wheel zoom', () {
+    const pad = PointerDeviceKind.trackpad, down = Offset(0, 30);
+    final x = game.camera.x, y = game.camera.y;
+    PointerScrollEvent scroll(PointerDeviceKind kind, Offset by) =>
+        PointerScrollEvent(kind: kind, position: start, scrollDelta: by);
+    input.signal(scroll(pad, const Offset(60, 30)));
+    expect(game.camera.x, closeTo(x + 20, 1e-6));
+    expect(game.camera.y, closeTo(y + 10, 1e-6));
+    game.update(.1);
+    expect(game.zoom, closeTo(3, 1e-6));
+    // fingers slipping during a click leave the view alone.
+    input.down(
+      const PointerDownEvent(
+        kind: PointerDeviceKind.mouse,
+        position: start,
+        buttons: kSecondaryButton,
+      ),
+    );
+    input.signal(scroll(pad, down));
+    expect(game.camera.y, closeTo(y + 10, 1e-6));
+    input.end(const PointerUpEvent(kind: PointerDeviceKind.mouse));
+    input.signal(const PointerScaleEvent(position: start, scale: 1.2));
+    game.update(.1);
+    expect(game.zoom, greaterThan(3));
+    final near = game.zoom;
+    input.signal(scroll(PointerDeviceKind.mouse, const Offset(0, 240)));
+    game.update(.3);
+    expect(game.zoom, lessThan(near));
   });
 
   test('two fingers move the focal point without editing on either lift', () {

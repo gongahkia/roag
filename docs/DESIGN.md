@@ -15,7 +15,8 @@ Update it as work lands.
   Everything else in Settlement is removed.
 - **Controls.**
   - Left click places one block.
-  - Right click removes one block.
+  - Right click removes one block. So does a two-finger click or a
+    Control-click on a trackpad.
   - Click and hold places blocks, or removes them, along the drag.
   - The game decides what grows from the surroundings.
 - **Emergence.** The player only adds or removes blocks. Paths, gardens, trees,
@@ -264,7 +265,8 @@ Update it as work lands.
   Buildable on meadow, forest, wetland, beach and shallows (on stilts, lifted
   5 px). Not on deep water, lakes, rivers or rock.
 - **Controls.** Left click adds a block, or a storey when the pointer is on a
-  building. Right click removes the top storey. Holding either paints: each cell
+  building. Right click removes the top storey; clicking on in the same place
+  clears that building to the ground, and nothing behind it. Holding either paints: each cell
   changes at most once per stroke, and the stroke stays on the roof level where
   it started, so dragging across roofs raises them all by one. Pointer movement is
   interpolated in 3 px steps so fast drags skip no cells. The browser context

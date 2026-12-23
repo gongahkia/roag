@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flame/game.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -308,13 +307,8 @@ class _RoagAppState extends State<RoagApp> {
             onPointerHover: controls.hover,
             onPointerUp: controls.end,
             onPointerCancel: controls.end,
-            onPointerSignal: (e) {
-              if (e is PointerScrollEvent) {
-                final k = math.pow(1.0015, -e.scrollDelta.dy).toDouble();
-                game.zoomAt(_v(e.localPosition), k);
-              }
-            },
-            // trackpads: two-finger drag pans, pinch zooms.
+            onPointerSignal: controls.signal,
+            // trackpads outside browsers: two-finger drag pans, pinch zooms.
             onPointerPanZoomStart: (_) => _pinch = 1,
             onPointerPanZoomUpdate: (e) {
               game.panBy(_v(e.panDelta));

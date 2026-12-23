@@ -280,9 +280,28 @@ class RoagGame extends Game {
   Vector2 toWorld(Vector2 screenPoint) =>
       camera + (screenPoint - screen / 2) / zoom;
 
+  ({int x, int y, Vector2 from, double at})? _clearing; // the last removal
+
   void strokeStart(Vector2 screenPoint, {required bool raise}) {
     if (!_ready) return;
-    final w = toWorld(screenPoint), hit = town.pick(w.x, w.y);
+    final w = toWorld(screenPoint);
+    // clicking on in one place clears a building to the ground: its roof drops
+    // away from the pointer, but the clicks stay with it.
+    final again = _clearing;
+    ({int x, int y})? hit;
+    if (!raise &&
+        again != null &&
+        clock - again.at < 1.5 &&
+        w.distanceTo(again.from) * zoom < 12) {
+      hit = (x: again.x, y: again.y);
+    } else if (town.pick(w.x, w.y) case final p?) {
+      hit = (x: p.x, y: p.y);
+    }
+    if (raise) {
+      _clearing = null;
+    } else if (hit != null && town.heightAt(hit.x, hit.y) > 0) {
+      _clearing = (x: hit.x, y: hit.y, from: w, at: clock);
+    }
     _raising = raise;
     _touched.clear();
     _last = w;
@@ -294,6 +313,7 @@ class RoagGame extends Game {
   void strokeTo(Vector2 screenPoint) {
     final from = _last;
     if (_raising == null || from == null) return;
+    _clearing = null; // a drag, not a click
     final to = toWorld(screenPoint), d = to - from;
     final steps = (d.length / 3).ceil().clamp(1, 400);
     for (var s = 1; s <= steps; s++) {

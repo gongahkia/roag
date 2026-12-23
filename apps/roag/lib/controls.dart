@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flame/game.dart';
 import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:flutter/gestures.dart';
@@ -13,6 +15,8 @@ class TownControls {
   bool remove = false;
   bool _space = false, _panned = false;
   Offset? _panFrom, _tap, _mouse;
+  Offset? _slip; // where a click began, until it moves enough to be a drag
+  bool _dragging = false;
   bool _pressed = false; // the primary mouse button is down
   /// a hand while Space is held, a closed hand while dragging the view.
   final cursor = ValueNotifier<MouseCursor>(MouseCursor.defer);
@@ -57,8 +61,8 @@ class TownControls {
 
   void reset() {
     _space = false;
-    _panFrom = _tap = null;
-    _pressed = false;
+    _panFrom = _tap = _slip = null;
+    _pressed = _dragging = false;
     _fingers.clear();
     _cursor();
     _navigating = false;
@@ -97,10 +101,32 @@ class TownControls {
       _panFrom = p;
       game.hover = null;
       _cursor();
-    } else if (e.buttons & kSecondaryMouseButton != 0) {
-      game.strokeStart(_v(p), raise: false);
-    } else if (e.buttons & kPrimaryButton != 0) {
-      game.strokeStart(_v(p), raise: true);
+    } else if (e.buttons & (kPrimaryButton | kSecondaryMouseButton) != 0) {
+      // Control-click is a right click on a Mac, but browsers report it as a
+      // left one. Remove mode shows on touchscreen laptops too.
+      final erase =
+          remove ||
+          e.buttons & kSecondaryMouseButton != 0 ||
+          HardwareKeyboard.instance.isControlPressed;
+      _slip = p;
+      game.strokeStart(_v(p), raise: !erase);
+    }
+  }
+
+  /// the wheel zooms. On a trackpad two fingers pan and a pinch zooms: browsers
+  /// send both as wheel events.
+  void signal(PointerSignalEvent e) {
+    if (e is PointerScaleEvent) {
+      game.zoomAt(_v(e.localPosition), e.scale);
+    } else if (e is PointerScrollEvent) {
+      if (e.kind == PointerDeviceKind.trackpad &&
+          !HardwareKeyboard.instance.isControlPressed) {
+        // fingers that slip during a click don't move the view.
+        if (_slip == null) game.panBy(_v(-e.scrollDelta));
+      } else {
+        final k = math.pow(1.0015, -e.scrollDelta.dy).toDouble();
+        game.zoomAt(_v(e.localPosition), k);
+      }
     }
   }
 
@@ -140,6 +166,10 @@ class TownControls {
       _panFrom = p;
     } else {
       game.hover = _v(p);
+      // a trackpad click often slides a little; that isn't a drag yet.
+      final slip = _slip;
+      if (slip != null && !_dragging && (p - slip).distance < 5) return;
+      _dragging = true;
       game.strokeTo(_v(p));
     }
   }
@@ -155,8 +185,8 @@ class TownControls {
       _tap = null;
       _navigating = false;
     } else {
-      _panFrom = null;
-      _pressed = false;
+      _panFrom = _slip = null;
+      _pressed = _dragging = false;
       _cursor();
     }
     game.strokeEnd();

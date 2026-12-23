@@ -13,7 +13,7 @@ is live at https://gabrielongzm.com/roag/ (GitHub Pages, path `/roag/`;
 Townscaper's look, names or content.
 
 - **The only actions** are adding a block (left click or tap) and removing one
-  (right click, or the touch Remove switch). Click-and-hold paints or erases.
+  (right click, Control-click, or the touch Remove switch). Click-and-hold paints or erases.
   Clicking a building adds a storey, up to eight. Ctrl/Cmd+Z and
   Ctrl/Cmd+Shift+Z (or Ctrl+Y) undo and redo whole strokes; touch has Undo
   and Redo buttons.
@@ -151,7 +151,9 @@ systems: no needs, jobs, inventories, money or goals.
 - **Keys:**
   - WASD or the arrows pan; so do middle-drag, Space-drag, two fingers and the
     trackpad.
-  - The wheel or a pinch zooms.
+  - The wheel or a pinch zooms. In browsers a trackpad arrives as wheel events
+    (`TownControls.signal`). Firefox can't tell the two apart, so there two
+    fingers still zoom.
   - Space pauses (a tap without a drag); `-` and `+` change the speed.
   - M mutes, P saves a 2× PNG, Escape closes the menu.
 - **CI and deploys.** Pushing to `main` runs `.github/workflows/game.yml`.
@@ -353,7 +355,7 @@ boardwalks, both addressed); nothing since has been played on real devices.
 
 - **First, for a fresh session on a new machine:** read this file and
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
-  repo root (expect 196 passing).
+  repo root (expect 200 passing).
 - **Milestone 23 is under way** (DESIGN.md §23): get the owner's look at each
   layer before starting the next. Offer to
   confirm the performance pass on their phone first (the owner approved the
