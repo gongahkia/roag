@@ -165,7 +165,7 @@ systems: no needs, jobs, inventories, money or goals.
 - **State at the end of 20 December 2026.** Milestones 0–19d, 16b, 20a–c
   and 21a–e are done and pushed to `origin/main`; all 175 tests passed at
   21e (`8ab269e1`). On 22 December 2026 the owner had 20, 21,
-  20d and then 22 deployed: **the live site is `1611b2f5`** (22, plus all of 23, the trackpad fix,
+  20d and then 22 deployed: **the live site is `009d9d91`** (22, plus all of 23, smoother big towns, the trackpad fix,
   night boats on small lakes and opening before the whole map is painted, plus
   Undo and Redo kept clear of Menu on phones, plus early downloads in
   `web/index.html`, plus recorded sounds in Safari and narrow
@@ -206,8 +206,8 @@ systems: no needs, jobs, inventories, money or goals.
   1500×1000, median frame): the same 92-home temperate town took 17 ms on
   milestone 22 and on 23, so 23 did not slow it. Bigger or newer towns do
   drop: 33 ms for a 101-home coast and a 149-home woodland, 50 ms for a
-  154-home coast. Fixed on `perf/big-towns`, see the next point.
-- **Big towns** (`perf/big-towns`, waiting for the owner). Zoomed in, every
+  154-home coast. Since fixed, see the next point.
+- **Big towns** (deployed 23 December 2026). Zoomed in, every
   wall, window and shutter in view was replayed each frame, and every person
   took five draws. Now buildings come from tiles baked at 3x
   (`SceneCache.drawRow`, at most 16 new ones a frame, about 96 MB kept) and
