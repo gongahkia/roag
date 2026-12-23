@@ -1844,7 +1844,7 @@ any of it. Pack sprites come first; what is drawn in code is named here.
 | 23b | Seasonal life on land | **Done** |
 | 23c | People | **Done** |
 | 23d | Things people do together | **Done** |
-| 23e | Weather | **Built, waiting for the owner's look** |
+| 23e | Weather | **Done** |
 
 **23a.** The same half of the old houses that gather moss in temperate and
 mushroom towns now age elsewhere too, from day 14–22, with a fuller stage ten

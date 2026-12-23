@@ -163,7 +163,7 @@ systems: no needs, jobs, inventories, money or goals.
 - **State at the end of 20 December 2026.** Milestones 0–19d, 16b, 20a–c
   and 21a–e are done and pushed to `origin/main`; all 175 tests passed at
   21e (`8ab269e1`). On 22 December 2026 the owner had 20, 21,
-  20d and then 22 deployed: **the live site is `3c0584b5`** (22, plus 23a–d,
+  20d and then 22 deployed: **the live site is `9a229578`** (22, plus 23a–e, the trackpad fix,
   night boats on small lakes and opening before the whole map is painted, plus
   Undo and Redo kept clear of Menu on phones, plus early downloads in
   `web/index.html`, plus recorded sounds in Safari and narrow
@@ -197,7 +197,7 @@ systems: no needs, jobs, inventories, money or goals.
 - **Milestone 23** (more variety, DESIGN.md §23, six layers with the
   owner's go-ahead): 23a ageing in every landscape is deployed; so are 23b,
   seasonal life on land, 23c, more people, and 23d, things people do
-  together. 23e, weather, is built and waits for the owner's look.
+  together, and 23e, weather; next is 23f, new landscapes.
 - **Milestone 21** (owner's go-ahead, five layers): 21a old roofs gather
   moss (temperate and mushroom towns) and ivy climbs to the second floor;
   21b spring ducklings, summer dragonflies and winter skaters on frozen
