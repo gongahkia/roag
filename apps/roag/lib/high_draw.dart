@@ -55,26 +55,59 @@ extension on RoagGame {
     ),
   };
 
+  ui.Image _bakeBirds() {
+    final (body, wing) = _plumage;
+    final recorder = ui.PictureRecorder(), canvas = ui.Canvas(recorder);
+    void box(int pose, double dx, double dy, double w, double h, ui.Color c) =>
+        canvas.drawRect(
+          ui.Rect.fromLTWH(pose * 8 + 4 + dx, 4 + dy, w, h),
+          ui.Paint()..color = c,
+        );
+    for (final pose in const [0, 1]) {
+      final dy = pose == 0 ? -2.0 : 0.0;
+      box(pose, -1, -1, 3, 1, body);
+      box(pose, -3, dy, 2, 1, wing);
+      box(pose, 2, dy, 2, 1, wing);
+    }
+    box(2, -1, -3, 4, 3, const ui.Color(0x9929252a));
+    box(2, -1, -2, 3, 2, body);
+    box(2, -1, -2, 1, 1, wing);
+    box(2, 1, -3, 1, 1, body);
+    box(2, 2, -2, 1, 1, const ui.Color(0xffe58a3c));
+    final picture = recorder.endRecording();
+    final image = picture.toImageSync(24, 6);
+    picture.dispose();
+    return image;
+  }
+
   void _drawHigh(ui.Canvas canvas, High m) {
     final x = m.x.roundToDouble(), y = m.y.roundToDouble();
     switch (m.kind) {
       case HighKind.bird:
-        final (body, wing) = _plumage;
-        void box(double dx, double dy, double w, double h, ui.Color c) =>
-            canvas.drawRect(
-              ui.Rect.fromLTWH(x + (m.facing > 0 ? dx : -dx - w), y + dy, w, h),
-              _plain..color = c,
-            );
-        if (m.flying) {
-          box(-1, -1, 3, 1, body);
-          box(-3, m.flap ? -2 : 0, 2, 1, wing);
-          box(2, m.flap ? -2 : 0, 2, 1, wing);
+        // three poses facing right, each eight pixels wide: wings up, wings
+        // down, and sitting.
+        final pose = !m.flying ? 2 : (m.flap ? 0 : 1);
+        final sheet = _birds[landscape] ??= _bakeBirds();
+        final src = ui.Rect.fromLTWH(pose * 8, 0, 8, 6);
+        if (m.facing > 0) {
+          canvas.drawImageRect(
+            sheet,
+            src,
+            ui.Rect.fromLTWH(x - 4, y - 4, 8, 6),
+            _rowPaint,
+          );
         } else {
-          box(-1, -3, 4, 3, const ui.Color(0x9929252a));
-          box(-1, -2, 3, 2, body);
-          box(-1, -2, 1, 1, wing);
-          box(1, -3, 1, 1, body);
-          box(2, -2, 1, 1, const ui.Color(0xffe58a3c));
+          canvas
+            ..save()
+            ..translate(x, y)
+            ..scale(-1, 1)
+            ..drawImageRect(
+              sheet,
+              src,
+              const ui.Rect.fromLTWH(-4, -4, 8, 6),
+              _rowPaint,
+            )
+            ..restore();
         }
       case HighKind.cat:
         _drawSprite(
@@ -144,3 +177,5 @@ extension on RoagGame {
 final _dimmed = ui.Paint()
   ..color = const ui.Color(0xb3000000)
   ..blendMode = ui.BlendMode.dstOut;
+
+final _birds = <Landscape, ui.Image>{};
