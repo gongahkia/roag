@@ -232,6 +232,8 @@ extension RareArt on WeatherArt {
   ) {
     if (amount <= 0) return;
     const colours = [0xff38e0c0, 0xff6a8cff, 0xffc070ff];
+    // soft patches, baked once, drawn for the whole forest in one call.
+    final at = <double>[], src = <double>[], tints = <int>[];
     for (final (tx, ty, x, y) in _tiles(view.inflate(36), 60)) {
       final h = _h(tx, ty, 1120), px = x + h % 60, py = y + (h >> 6) % 60;
       final u = (px / 12).floor(), v = (py / 12).floor();
@@ -241,15 +243,32 @@ extension RareArt on WeatherArt {
       final deep = g == Ground.forest ? 1.0 : .55;
       final wave = .5 + .5 * math.sin(t * .35 + px * .012 - py * .017);
       final c = colours[((px + py * .6) / 170 + h % 3 * .3).floor() % 3];
-      _orb(canvas, px, py, 45, 28, c, (.14 + .32 * wave) * deep * amount);
+      final alpha = (.14 + .32 * wave) * deep * amount;
+      at.addAll([1, 0, px - 45, py - 28]);
+      src.addAll(const [0, 0, 90, 56]);
+      tints.add((alpha * 255).round() << 24 | c & 0xffffff);
     }
     for (final row in caps.values) {
       for (final c in row) {
         if (!view.inflate(20).contains(c)) continue;
         final h = _h(c.dx.round(), c.dy.round(), 1121);
         final wave = .6 + .4 * math.sin(t * .7 + h % 13);
-        _orb(canvas, c.dx, c.dy, 22, 22, colours[h % 3], .42 * wave * amount);
+        final alpha = .42 * wave * amount;
+        at.addAll([1, 0, c.dx - 22, c.dy - 22]);
+        src.addAll(const [92, 0, 136, 44]);
+        tints.add((alpha * 255).round() << 24 | colours[h % 3] & 0xffffff);
       }
+    }
+    if (tints.isNotEmpty) {
+      canvas.drawRawAtlas(
+        _patch,
+        Float32List.fromList(at),
+        Float32List.fromList(src),
+        Int32List.fromList(tints),
+        BlendMode.modulate,
+        null,
+        _patchPaint,
+      );
     }
     // specks of light drifting up between the stems.
     for (final (tx, ty, x, y) in _tiles(view.inflate(12), 26)) {
@@ -335,3 +354,31 @@ extension RareArt on WeatherArt {
     }
   }
 }
+
+// a white oval and a round fading to nothing, tinted as they are drawn.
+final _patchPaint = Paint()
+  ..blendMode = BlendMode.plus
+  ..filterQuality = FilterQuality.low;
+final _patch = () {
+  final recorder = PictureRecorder(), canvas = Canvas(recorder);
+  final white = Paint()
+    ..shader = Gradient.radial(Offset.zero, 1, const [
+      Color(0xffffffff),
+      Color(0x00ffffff),
+    ]);
+  for (final (x, y, rx, ry) in const [
+    (45.0, 28.0, 45.0, 28.0),
+    (114.0, 22.0, 22.0, 22.0),
+  ]) {
+    canvas
+      ..save()
+      ..translate(x, y)
+      ..scale(rx, ry)
+      ..drawCircle(Offset.zero, 1, white)
+      ..restore();
+  }
+  final picture = recorder.endRecording();
+  final image = picture.toImageSync(136, 56);
+  picture.dispose();
+  return image;
+}();
