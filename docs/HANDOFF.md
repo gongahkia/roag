@@ -1,7 +1,7 @@
 # ROAG handoff (updated 24 December 2026)
 
 This is the briefing for a Claude Code session that is seeing ROAG for the
-first time. It covers milestones 0–25. `docs/DESIGN.md` is the source of
+first time. It covers milestones 0–26. `docs/DESIGN.md` is the source of
 truth for rules and art; this file explains how to work and what comes next.
 
 ## What ROAG is
@@ -386,7 +386,12 @@ boardwalks, both addressed); nothing since has been played on real devices.
 
 - **First, for a fresh session on a new machine:** read this file and
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
-  repo root (expect 228 passing).
+  repo root (expect 231 passing).
+- **Milestone 26 is built, not merged** (DESIGN.md §26, branch
+  `feat/calmer-towns`): fewer people out in big towns, better spread, fuller
+  festivals, and no
+  market on a festival day. With fewer walkers, trails and lanes also form more
+  slowly there.
 - **Milestone 25 is built** (DESIGN.md §25: festivals, market mornings, and the
   marsh, terraced hills and volcanic island) and live since 24 December 2026.
   Nobody has judged its music by ear, or tried it on a real phone. A new landscape needs an entry in every `switch` on

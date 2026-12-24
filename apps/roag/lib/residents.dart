@@ -147,6 +147,11 @@ class Residents {
   final animals = <Animal>[];
   static const maxPeople = 200, walkSpeed = 9.0; // pixels per game second
 
+  /// how many can be out before the streets feel full; the rest stay in and
+  /// take turns (26). Small towns never reach it.
+  int get room => math.max(24, 12 + (_paths.length * .28).round());
+  int _out = 0; // how many are out, or not on their way in
+
   Float32List _cost = Float32List(0);
   // how worn each open cell is by feet: trails show where people cut across
   // the grass. Not saved: they wear in again as people walk.
@@ -402,6 +407,12 @@ class Residents {
         ..x = _cx(door)
         ..y = _cy(door) - 3
         ..wait = rng.nextDouble() * 2;
+      // a big town doesn't step out all at once.
+      if (want.length > room && _luck.nextDouble() > room / want.length) {
+        p
+          ..doing = Doing.inside
+          ..wait = 4 + _luck.nextDouble() * 16;
+      }
       people.add(p);
     }
     // anyone standing somewhere newly built steps to the nearest open cell.
@@ -660,7 +671,8 @@ class Residents {
     p._stop = null;
     final from = _cellAt(p.x, p.y);
     if (p.child) return _playOut(p, from);
-    final fest = celebrations?.at(_day);
+    // guests set out a little early, to be there for most of it (26).
+    final fest = celebrations?.at(_day) ?? celebrations?.at(_day + .07);
     if (fest != null && _celebrate(p, fest, from)) return;
     p
       .._slot = null
@@ -679,6 +691,7 @@ class Residents {
       }
     }
     if (_siesta(p, from)) return;
+    if (_stayIn(p, from)) return;
     // in the rain, people hurry home or wait it out under the eaves.
     final raining = wet > .4;
     if (!raining && _f >= .09 && _f < .76) {
@@ -744,7 +757,18 @@ class Residents {
         then = Doing.linger;
         continue;
       }
-      to = pool[rng.nextInt(pool.length)];
+      // the nearest of a few, where nobody else is standing.
+      var best = 1 << 30;
+      for (var k = 0; k < 4; k++) {
+        final i = pool[rng.nextInt(pool.length)];
+        if (then != Doing.inside && _standing.contains(i)) continue;
+        final far =
+            (i % t.width - from % t.width).abs() +
+            (i ~/ t.width - from ~/ t.width).abs();
+        if (far >= best || (far == 0 && then != Doing.inside)) continue;
+        best = far;
+        to = i;
+      }
     }
     final route = to == null ? null : _route(from, to);
     if (route == null) {
@@ -755,14 +779,67 @@ class Residents {
     }
     _walk(p, route);
     p.wait = switch (then) {
-      Doing.sit => 8 + rng.nextDouble() * 12,
+      Doing.sit => 14 + rng.nextDouble() * 16,
       Doing.fish => 12 + rng.nextDouble() * 18,
-      Doing.tend => 6 + rng.nextDouble() * 8,
+      Doing.tend => 12 + rng.nextDouble() * 12,
       Doing.inside => 6 + rng.nextDouble() * (raining ? 40 : 20),
       _ when raining => 10 + rng.nextDouble() * 15, // waiting it out
-      _ => 3 + rng.nextDouble() * 6,
+      _ => 8 + rng.nextDouble() * 12,
     };
     _plans[p] = then;
+    if (then != Doing.inside) _standing.add(to!);
+  }
+
+  // cells where someone stands, or is about to.
+  final _standing = <int>{};
+
+  bool _invited(Person p) =>
+      !p.child &&
+      p._slot == null &&
+      p._table == null &&
+      celebrations!.invites(p.home, p.slot, _day.floor());
+
+  bool _headingIn(Person p) =>
+      p.doing == Doing.inside ||
+      (p.doing == Doing.walk &&
+          p._stop == null &&
+          p._table == null &&
+          p._slot == null &&
+          _plans[p] == Doing.inside);
+
+  void _countOut() {
+    _out = 0;
+    _standing.clear();
+    for (final p in people) {
+      if (p.gone || p.leaving || _headingIn(p)) continue;
+      _out++;
+      _standing.add(
+        p.doing == Doing.walk && p.route.isNotEmpty
+            ? p.route.last
+            : _cellAt(p.x, p.y),
+      );
+    }
+  }
+
+  // when the streets are full, go home, or stay there a little longer.
+  bool _stayIn(Person p, int from) {
+    final indoors = p.doing == Doing.inside;
+    if (_out + (indoors ? 1 : 0) <= room) {
+      if (indoors) _out++;
+      return false;
+    }
+    if (indoors) {
+      p.wait = 6 + _luck.nextDouble() * 12;
+      return true;
+    }
+    final home = _homeDoor[p.home];
+    final route = home == null ? null : _route(from, home);
+    if (route == null) return false;
+    _out--;
+    _walk(p, route);
+    _plans[p] = Doing.inside;
+    p.wait = 15 + _luck.nextDouble() * 25;
+    return true;
   }
 
   final _plans = Expando<Doing>();
@@ -793,7 +870,7 @@ class Residents {
         Doing.sell => 900, // until it packs up
         Doing.shop => 5 + _luck.nextDouble() * 8,
         Doing.bask => 40 + _luck.nextDouble() * 40,
-        _ => 6 + rng.nextDouble() * 7,
+        _ => 14 + rng.nextDouble() * 14,
       };
       return;
     }
@@ -831,6 +908,13 @@ class Residents {
     if (_details == null) return;
     if (day != null) _season(day);
     final closed = (markets?.at(_day) ?? 0) == 0;
+    if (dt > 0) _countOut();
+    // a festival has begun, or will soon, and has places left.
+    final calling =
+        _f >= .54 &&
+        _f < .8 &&
+        (celebrations?.at(_day) ?? celebrations?.at(_day + .07)) != null &&
+        people.where((p) => p._slot != null).length < _slots.length;
     for (final p in people) {
       p.chatCooldown = math.max(0, p.chatCooldown - dt);
       final hidden = p.doing == Doing.inside || p.gone;
@@ -854,6 +938,10 @@ class Residents {
       }
       if (p.gone) continue;
       p.wait -= dt;
+      // nobody sits through the start of a festival.
+      if (calling && p.wait > 8 && _invited(p)) {
+        p.wait = 8 * _luck.nextDouble();
+      }
       if (p.wait > 0) continue;
       if (p.doing == Doing.chat && p.route.isNotEmpty) {
         p.doing = Doing.walk;
@@ -985,13 +1073,25 @@ class Residents {
       return;
     }
     final last = p.step == p.route.length - 1;
-    final tx = _cx(cell) + (last ? p.ox + p.fx : p.ox * .5);
-    final ty = _cy(cell) + (last ? p.oy + p.fy : p.oy * .5);
+    // keep to one side of the way, so people pass each other.
+    var kx = 0.0, ky = 0.0;
+    if (!last) {
+      final on = p.route[p.step + 1] - cell;
+      if (on.abs() == 1) {
+        ky = on * 2.0 - .5;
+      } else {
+        kx = -on.sign * 3.0;
+      }
+    }
+    final tx = _cx(cell) + (last ? p.ox + p.fx : p.ox * .5 + kx);
+    final ty = _cy(cell) + (last ? p.oy + p.fy : p.oy * .5 + ky);
     final dx = tx - p.x, dy = ty - p.y, len = math.sqrt(dx * dx + dy * dy);
     final pace = p.child
         ? 1.7
         : p._mate != null
         ? .75
+        : p._slot != null
+        ? 1.6
         : 1.0;
     // hurrying, unless they have an umbrella.
     final hurry = p.umbrella ? 1 : 1 + .6 * wet.clamp(0, 1);

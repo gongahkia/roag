@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roag/celebrations.dart';
 import 'package:roag/details.dart';
@@ -55,6 +57,20 @@ void main() {
     }
   });
 
+  test('most places fill before the evening is over', () {
+    final town = street(Landscape.temperate), t = town.terrain;
+    final day = Celebrations.localDay(t.seed, 1, t.landscape)!;
+    town.now = day + .4;
+    final d = Details(town), r = Residents(town);
+    r.sync(d, Growth(d, day + .4).items, day + .4);
+    for (var k = 0; k < 270; k++) {
+      r.update(.2, .2, day + .4 + k * .2 / 150);
+    }
+    final places = r.celebrations!.places;
+    final here = r.people.where((p) => p.doing == Doing.celebrate).length;
+    expect(here, greaterThan(math.min(places, r.people.length * 2 / 3) * .6));
+  });
+
   test('markets are dry, apart, and at most two a season', () {
     for (final land in Landscape.values) {
       var count = 0;
@@ -65,6 +81,8 @@ void main() {
           expect(days.length, lessThanOrEqualTo(2));
           expect(days.every((d) => d ~/ 5 == s && d > 0), isTrue);
           if (days.length == 2) expect(days[1] - days[0], greaterThan(1));
+          expect(days, isNot(contains(Celebrations.localDay(seed, s, land))));
+          expect(days, isNot(contains(Moments.festivalDay(seed, s, land))));
         }
       }
       expect(count, greaterThan(40), reason: land.name); // of 96

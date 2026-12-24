@@ -29,12 +29,19 @@ extension on Residents {
   // and early to bed.
   void _playOut(Person p, int from) {
     final home = _homeDoor[p.home], w = t.width;
+    final indoors = p.doing == Doing.inside;
     p
       ..doing = Doing.linger
       ..wait = .4 + rng.nextDouble() * 2;
     if (home == null) return;
     final sleep = _asleep(p);
-    if (sleep > 0 || wet > .4 || rng.nextDouble() < .1) {
+    if (indoors && sleep <= 0 && _out >= room) {
+      p
+        ..doing = Doing.inside
+        ..wait = 6 + _luck.nextDouble() * 12;
+      return;
+    }
+    if (sleep > 0 || wet > .4 || rng.nextDouble() < .1 || _out > room) {
       final route = _route(from, home);
       if (route == null) return;
       _walk(p, route);

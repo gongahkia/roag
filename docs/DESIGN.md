@@ -2061,7 +2061,7 @@ towns never held one: they lacked a square, park or hall.
   the maypole, ice lights, jars and floating lanterns. The rest are pack
   sprites.
 
-**25b · Market mornings.** Up to twice a season, on dry days, three to eight
+**25b · Market mornings.** Up to twice a season, on dry days with no festival, three to eight
 stalls stand along the busiest street from early morning until midday
 (`markets.dart`). They sell the land's crops, bread, flowers and pots. People
 keep the stalls and look round. A town needs eight buildings. The seed and the
@@ -2119,3 +2119,34 @@ the owner's Mac, against the version live that day). Milliseconds a frame:
 
 All mist now shares one gradient. That took a festival night in the marsh from
 14.5 to 10 ms.
+
+## 26 · Calmer big towns
+
+In towns of 100 homes or more, 150 to 220 people were out at once, nearly one
+for every road cell. Three in four were only walking, and about half
+overlapped someone.
+
+- **Room on the streets.** About 12 people plus 28 for every 100 path cells can
+  be out, and never fewer than 24 (`Residents.room`). The rest stay in and take
+  turns. Small towns don't reach the limit.
+- **Closer outings.** People pick the nearest of a few places, skip any where
+  somebody already stands, and stay longer once there.
+- **Keeping to one side.** Walkers keep to the right, so people going opposite
+  ways pass each other.
+- **Festivals fill up.** Guests set out a little before the start and walk
+  briskly. Six test towns with room for 32 now have 25 to 30 at the peak. They
+  had 5 to 13, as most were still on their way.
+- **One event a day.** Market mornings no longer fall on the day of a festival.
+  About four in ten did.
+
+Daytime averages over three game days, before and after:
+
+| Town | Out | Overlapping |
+|---|---|---|
+| Lagoon, 154 homes | 217 → 96 | 43% → 24% |
+| Maplewood, 146 homes | 220 → 86 | 51% → 22% |
+| Kettle Isle, 123 homes | 184 → 85 | 54% → 28% |
+| Mistmere, 111 homes | 166 → 83 | 46% → 28% |
+| Coral Cove, 109 homes | 155 → 75 | 44% → 23% |
+| Frostfall, 103 homes | 150 → 69 | 50% → 22% |
+| Small, 14 homes | 19 → 19 | 22% → 19% |

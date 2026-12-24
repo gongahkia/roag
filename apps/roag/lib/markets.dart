@@ -1,3 +1,4 @@
+import 'celebrations.dart';
 import 'details.dart';
 import 'growth.dart' show cropsOf;
 import 'rng.dart';
@@ -124,13 +125,20 @@ class Markets {
   final stands = <Stand>[];
   final buyers = <int>[]; // the road cell each stall faces
 
-  /// the market days of a season: up to two, dry and not next to each other.
+  /// the market days of a season: up to two, dry, not next to each other, and
+  /// never on the day of a festival (26).
   static List<int> days(int seed, int season, Landscape land) {
     final first = season * Seasons.length.toInt(), out = <int>[];
     final h = hash(seed, season, 990);
+    final festive = {
+      if (season > 0) Moments.festivalDay(seed, season - 1, land),
+      Moments.festivalDay(seed, season, land),
+      Celebrations.localDay(seed, season, land),
+    };
     for (var k = 0; k < 5 && out.length < 2; k++) {
       final day = first + (h + k * 2) % 5;
       if (day == 0) continue; // nobody lives here yet
+      if (festive.contains(day)) continue;
       if (out.any((d) => (d - day).abs() < 2)) continue;
       final dry = [.15, .28, .41].every((f) {
         final sky = Weather(seed, day + f, land);
