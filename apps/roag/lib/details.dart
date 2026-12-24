@@ -7,6 +7,7 @@ import 'rng.dart';
 import 'scene.dart' show TownLayout;
 import 'terrain.dart';
 import 'town.dart';
+import 'wild_places.dart';
 
 part 'districts.dart';
 part 'public_spaces.dart';
@@ -570,6 +571,9 @@ class Details {
   final jetties = <int, int>{}; // cell -> direction from the house
   final items = <Detail>[];
   final byKey = <int, Detail>{};
+
+  /// what the town has left standing out in the wild (32).
+  late final wild = standingWild(this);
 
   /// cells whose wild props (trees, flowers) make way for the town.
   bool clears(int i) =>

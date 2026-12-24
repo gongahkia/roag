@@ -1220,224 +1220,300 @@
    225,
    127
   ],
-  "wild-crystal": [
+  "wild-column": [
    239,
+   127
+  ],
+  "wild-column-broken": [
+   253,
+   127
+  ],
+  "wild-column-foot": [
+   267,
+   127
+  ],
+  "wild-column-shaft": [
+   281,
+   127
+  ],
+  "wild-column-top": [
+   295,
+   127
+  ],
+  "wild-crystal": [
+   309,
    127
   ],
   "wild-crystal-edge": [
-   253,
+   323,
+   127
+  ],
+  "wild-geode": [
+   337,
    127
   ],
   "wild-hawk": [
-   267,
+   351,
+   127
+  ],
+  "wild-iron-broken": [
+   365,
+   127
+  ],
+  "wild-iron-fence": [
+   379,
+   127
+  ],
+  "wild-jaw": [
+   393,
+   127
+  ],
+  "wild-monolith": [
+   407,
    127
   ],
   "wild-mushrooms": [
-   281,
+   421,
    127
   ],
   "wild-rabbit": [
-   295,
-   127
-  ],
-  "winter-sparkles": [
-   309,
-   127
-  ],
-  "wood-boar": [
-   323,
-   127
-  ],
-  "wood-poplar": [
-   337,
-   127
-  ],
-  "works-boiler": [
-   351,
-   127
-  ],
-  "works-buckler": [
-   365,
-   127
-  ],
-  "works-bust": [
-   379,
-   127
-  ],
-  "works-cog": [
-   393,
-   127
-  ],
-  "works-grapes": [
-   407,
-   127
-  ],
-  "works-hearth": [
-   421,
-   127
-  ],
-  "works-logs": [
    435,
    127
   ],
-  "works-mountain": [
+  "wild-ribs": [
    1,
    141
   ],
-  "works-tub": [
+  "wild-ship-stern": [
    15,
    141
   ],
-  "works-wagon": [
+  "wild-statue": [
    29,
    141
   ],
-  "workshop-anvil": [
+  "wild-tower-foot": [
    43,
    141
   ],
-  "workshop-banner": [
+  "wild-tower-top": [
    57,
    141
   ],
-  "workshop-bookcase": [
+  "wild-tower-wall": [
    71,
    141
   ],
-  "workshop-bread": [
+  "wild-tusk": [
    85,
    141
   ],
-  "workshop-flame": [
+  "wild-vine-a": [
    99,
    141
   ],
-  "workshop-harp": [
+  "wild-vine-b": [
    113,
    141
   ],
-  "workshop-lute": [
+  "winter-sparkles": [
    127,
    141
   ],
-  "workshop-mug": [
+  "wood-boar": [
    141,
    141
   ],
-  "workshop-open-book": [
+  "wood-poplar": [
    155,
    141
   ],
-  "workshop-scroll": [
+  "works-boiler": [
    169,
    141
   ],
-  "workshop-shield": [
+  "works-buckler": [
    183,
    141
   ],
-  "world-cave": [
+  "works-bust": [
    197,
    141
   ],
-  "world-gem": [
+  "works-cog": [
    211,
    141
   ],
-  "world-globe": [
+  "works-grapes": [
    225,
    141
   ],
-  "world-prism": [
+  "works-hearth": [
    239,
    141
   ],
-  "world-star": [
+  "works-logs": [
    253,
    141
   ],
-  "world-stars": [
+  "works-mountain": [
    267,
    141
   ],
-  "world-telescope": [
+  "works-tub": [
    281,
    141
   ],
-  "yard-arch": [
+  "works-wagon": [
    295,
    141
   ],
-  "yard-chicken": [
+  "workshop-anvil": [
    309,
    141
   ],
-  "yard-cow": [
+  "workshop-banner": [
    323,
    141
   ],
-  "yard-dog": [
+  "workshop-bookcase": [
    337,
    141
   ],
-  "yard-fence": [
+  "workshop-bread": [
    351,
    141
   ],
-  "yard-goat": [
+  "workshop-flame": [
    365,
    141
   ],
-  "yard-hen": [
+  "workshop-harp": [
    379,
    141
   ],
-  "yard-horse": [
+  "workshop-lute": [
    393,
    141
   ],
-  "yard-llama": [
+  "workshop-mug": [
    407,
    141
   ],
-  "yard-paving-blocks": [
+  "workshop-open-book": [
    421,
    141
   ],
-  "yard-paving-boards": [
+  "workshop-scroll": [
    435,
    141
   ],
-  "yard-paving-brick": [
+  "workshop-shield": [
    1,
    155
   ],
-  "yard-paving-diamond": [
+  "world-cave": [
    15,
    155
   ],
-  "yard-paving-flags": [
+  "world-gem": [
    29,
    155
   ],
-  "yard-paving-planks": [
+  "world-globe": [
    43,
    155
   ],
-  "yard-paving-shell": [
+  "world-prism": [
    57,
    155
   ],
-  "yard-paving-slabs": [
+  "world-star": [
    71,
    155
   ],
-  "yard-paving-weave": [
+  "world-stars": [
    85,
    155
   ],
-  "yard-pig": [
+  "world-telescope": [
    99,
+   155
+  ],
+  "yard-arch": [
+   113,
+   155
+  ],
+  "yard-chicken": [
+   127,
+   155
+  ],
+  "yard-cow": [
+   141,
+   155
+  ],
+  "yard-dog": [
+   155,
+   155
+  ],
+  "yard-fence": [
+   169,
+   155
+  ],
+  "yard-goat": [
+   183,
+   155
+  ],
+  "yard-hen": [
+   197,
+   155
+  ],
+  "yard-horse": [
+   211,
+   155
+  ],
+  "yard-llama": [
+   225,
+   155
+  ],
+  "yard-paving-blocks": [
+   239,
+   155
+  ],
+  "yard-paving-boards": [
+   253,
+   155
+  ],
+  "yard-paving-brick": [
+   267,
+   155
+  ],
+  "yard-paving-diamond": [
+   281,
+   155
+  ],
+  "yard-paving-flags": [
+   295,
+   155
+  ],
+  "yard-paving-planks": [
+   309,
+   155
+  ],
+  "yard-paving-shell": [
+   323,
+   155
+  ],
+  "yard-paving-slabs": [
+   337,
+   155
+  ],
+  "yard-paving-weave": [
+   351,
+   155
+  ],
+  "yard-pig": [
+   365,
    155
   ]
  },

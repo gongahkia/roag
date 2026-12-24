@@ -15,6 +15,8 @@ import 'sprites.dart';
 import 'terrain.dart';
 import 'terrain_image.dart' show cellPixels;
 import 'town.dart';
+import 'wild_art.dart';
+import 'wild_places.dart';
 
 part 'house_art.dart';
 
@@ -318,6 +320,7 @@ class SceneLayers {
   final motion = <int, List<LandmarkMotion>>{};
   final beacons = <Beacon>[];
   final wildLights = <int, List<Offset>>{};
+  Map<int, List<WildPlace>> wild = const {}; // by row, for what moves (32)
   final glows = <int, List<LandmarkGlow>>{};
   final lit = <int>{}; // building cells reflected in the water
   final List<Picture?> rows; // null for empty rows
@@ -428,9 +431,22 @@ SceneLayers recordScene(
     canvas.drawPicture(cache._groundOf(atlas, groundItems, alpha, detailLook));
   }
   lap('ground');
+  // wild places the town leaves alone (32); one just built on makes way.
+  final places = <int, List<WildPlace>>{};
+  for (final p in details.wild) {
+    if (p.cover.any((c) => town.heightAt(c.$1, c.$2) > 0)) continue;
+    (places[p.y] ??= []).add(p);
+  }
+  final kept = {
+    for (final p in places.values.expand((r) => r))
+      for (final (x, y) in p.cover)
+        if (p.stands(x, y)) t.index(x, y),
+  };
   final rowItems = List.generate(t.height, (_) => <Detail>[]);
   for (final d in shown) {
-    if (!groundLayer(d.kind)) rowItems[d.y].add(d);
+    if (!groundLayer(d.kind) && !kept.contains(t.index(d.x, d.y))) {
+      rowItems[d.y].add(d);
+    }
   }
 
   // props grouped by row so buildings can overlap them properly.
@@ -440,7 +456,7 @@ SceneLayers recordScene(
       (town.heightAt(x, y) > 0 || details.clears(t.index(x, y)));
 
   for (final p in t.props) {
-    if (!occupied(p.x, p.y)) {
+    if (!occupied(p.x, p.y) && !kept.contains(t.index(p.x, p.y))) {
       // double-sized caps and crystals can hide a door or a path to the north.
       final crowded =
           p.scale > 1 &&
@@ -457,6 +473,7 @@ SceneLayers recordScene(
   if (spring > 0 && t.landscape == Landscape.temperate) {
     for (var i = 0; i < t.ground.length; i++) {
       if (t.ground[i] != Ground.meadow || details.clears(i)) continue;
+      if (kept.contains(i)) continue;
       final x = i % t.width, y = i ~/ t.width;
       if (town.heightAt(x, y) > 0) continue;
       final h = hash01(t.seed, i, 98);
@@ -482,7 +499,8 @@ SceneLayers recordScene(
   final pictures = List<Picture?>.filled(t.height, null);
   final windows = <Window>[], lamps = <(Offset, int)>[];
   final occluders = List.generate(t.height, (_) => <Rect>[]);
-  final scene = SceneLayers(base, pictures, windows, lamps, occluders);
+  final scene = SceneLayers(base, pictures, windows, lamps, occluders)
+    ..wild = places;
   // rows only change with the buildings in them, the snow, the season's look and their own props and details; an edit or a growth tick
   // re-records just the rows it touched.
   final looks = _rowLooks(town, layout);
@@ -500,7 +518,8 @@ SceneLayers recordScene(
   for (var y = 0; y < t.height; y++) {
     final row = rows[y]..sort((a, b) => a.dy.compareTo(b.dy));
     final built = looks[y] != 0;
-    if (row.isEmpty && !built && rowItems[y].isEmpty) {
+    final wilds = places[y] ?? const <WildPlace>[];
+    if (row.isEmpty && !built && rowItems[y].isEmpty && wilds.isEmpty) {
       cache?._drop(y);
       continue;
     }
@@ -518,6 +537,7 @@ SceneLayers recordScene(
         for (var x = 0; x < t.width; x++)
           if (moving.containsKey(t.index(x, y))) x,
       ]),
+      Object.hashAll([for (final p in wilds) p.x]),
     );
     final old = cache?._rows[y];
     if (old != null && old.sig == sig) {
@@ -528,9 +548,14 @@ SceneLayers recordScene(
     // buildings are kept as images (see [SceneCache.drawRow]); the plants
     // behind and the fittings in front are cheap and stay pictures.
     Picture? wild, walls, fittings;
-    if (row.isNotEmpty) {
-      recorder = PictureRecorder();
-      _drawProps(Canvas(recorder), atlas, row, sprite, look, t, scene);
+    if (row.isNotEmpty || wilds.isNotEmpty) {
+      final c = Canvas(recorder = PictureRecorder());
+      for (final p in wilds) {
+        drawWildPlace(c, atlas, p, snow);
+        final glow = wildGlow(p);
+        if (glow != null) (scene.wildLights[y] ??= []).add(glow);
+      }
+      _drawProps(c, atlas, row, sprite, look, t, scene);
       wild = recorder.endRecording();
     }
     if (built) canvas = Canvas(recorder = PictureRecorder());
@@ -642,6 +667,9 @@ SceneLayers recordScene(
             (y + 2) * _c,
           ),
         );
+      }
+      for (final p in wilds) {
+        grow(wildBounds(p));
       }
       for (final p in row) {
         grow(

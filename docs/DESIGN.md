@@ -2303,3 +2303,30 @@ Three quiet sounds for the local pastimes (30). The owner approved them by ear.
 - **Only the nearest is heard,** softer from further off and silent when zoomed
   far out. They follow the sound volume, not the music volume.
 - Made with Web Audio (`Sound.hit`), so there is nothing more to download.
+
+## 32 · Wild places
+
+Rare things to come across in the empty land. First of three tranches the owner
+picked together, with 33 and 34.
+
+- **Three for each landscape**, thirty in all: a ruin, standing stones and a
+  barrow in the meadows; a frozen fall, an ice cave and whale bones in the
+  tundra; a buried statue, a rock arch and broken columns in the desert; a hollow
+  stump, a mushroom ring and a fallen log in the forest; a geode cave, floating
+  stones and a crystal spire in the highlands; an ancient oak, a forgotten well
+  and a lost gate in the woodland; a sea arch, a wreck and rock pools on the
+  coast; a sunken tower, a great willow and a lost punt in the marsh; a
+  waterfall, a hillside shrine and a bamboo grove in the hills; a lava tube, rock
+  pillars and mineral pools on the island.
+- **Up to five on a map**, at least 24 cells apart and 16 from the middle, where
+  towns begin. They follow from the terrain alone, so nothing is saved.
+- **Never announced.** There is no name, sound or marker.
+- **They give way.** Building or running a path where one stands, or right behind
+  it, removes it; clearing the cells brings it back. Building beside it leaves it.
+- **Old towns gain them** in land they left empty. The owner chose this.
+- **Cheap.** Each is drawn once into an image and baked with its row. Only
+  falling water and sea foam move. Caves, spires and rings share the night glow
+  their land's big plants already have.
+- **Art.** Columns, vines, gates, corals, mushrooms, reeds and the shrine's hall
+  are Urizen sprites. Rocks, stonework, trunks, crowns, the hull, bones,
+  bamboo and water are drawn in code.

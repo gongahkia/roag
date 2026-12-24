@@ -286,44 +286,44 @@
    3
   ],
   "land-snail": [
-    15,
-    6
+   15,
+   6
   ],
   "land-apple": [
-    17,
-    3
+   17,
+   3
   ],
   "land-acorn": [
-    17,
-    14
+   17,
+   14
   ],
   "land-orange": [
-    17,
-    15
+   17,
+   15
   ],
   "land-pumpkin": [
-    17,
-    10
+   17,
+   10
   ],
   "land-bear": [
-    14,
-    14
+   14,
+   14
   ],
   "land-tortoise": [
-    14,
-    13
+   14,
+   13
   ],
   "land-unicorn": [
-    42,
-    113
+   42,
+   113
   ],
   "folk-family": [
-    38,
-    104
+   38,
+   104
   ],
   "rider": [
-    39,
-    108
+   39,
+   108
   ],
   "long-table": [
    35,
@@ -334,8 +334,8 @@
    0
   ],
   "easel": [
-    26,
-    30
+   26,
+   30
   ],
   "wild-butterfly": [
    15,
@@ -1440,6 +1440,82 @@
   "site-anchor": [
    40,
    19
+  ],
+  "wild-column": [
+   3,
+   26
+  ],
+  "wild-column-broken": [
+   3,
+   27
+  ],
+  "wild-column-top": [
+   1,
+   47
+  ],
+  "wild-column-shaft": [
+   2,
+   47
+  ],
+  "wild-column-foot": [
+   3,
+   47
+  ],
+  "wild-ribs": [
+   38,
+   3
+  ],
+  "wild-jaw": [
+   38,
+   6
+  ],
+  "wild-tusk": [
+   38,
+   7
+  ],
+  "wild-statue": [
+   24,
+   27
+  ],
+  "wild-monolith": [
+   39,
+   6
+  ],
+  "wild-iron-fence": [
+   21,
+   26
+  ],
+  "wild-iron-broken": [
+   21,
+   30
+  ],
+  "wild-tower-top": [
+   1,
+   50
+  ],
+  "wild-tower-wall": [
+   2,
+   50
+  ],
+  "wild-tower-foot": [
+   3,
+   50
+  ],
+  "wild-vine-a": [
+   8,
+   23
+  ],
+  "wild-vine-b": [
+   9,
+   24
+  ],
+  "wild-ship-stern": [
+   24,
+   33
+  ],
+  "wild-geode": [
+   22,
+   0
   ]
  },
  "masks": [

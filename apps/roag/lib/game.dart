@@ -35,6 +35,8 @@ import 'terrain.dart';
 import 'terrain_image.dart';
 import 'town.dart';
 import 'weather.dart';
+import 'wild_art.dart';
+import 'wild_places.dart';
 
 part 'festival_art.dart';
 part 'pastime_art.dart';
@@ -1409,6 +1411,9 @@ class RoagGame extends Game {
         canvas.drawImage(baked.$1, baked.$2, _rowPaint);
       } else if (picture != null) {
         _sceneCache.drawRow(canvas, y, view);
+      }
+      for (final p in scene.wild[y] ?? const <WildPlace>[]) {
+        if (wildBounds(p).overlaps(view)) drawWildMotion(canvas, p, clock);
       }
       for (final m in scene.motion[y] ?? const <LandmarkMotion>[]) {
         if (m.roof.dx >= view.left - 24 && m.roof.dx <= view.right + 12) {
