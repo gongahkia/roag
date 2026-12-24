@@ -167,7 +167,7 @@ systems: no needs, jobs, inventories, money or goals.
 - **State at the end of 20 December 2026.** Milestones 0–19d, 16b, 20a–c
   and 21a–e are done and pushed to `origin/main`; all 175 tests passed at
   21e (`8ab269e1`). On 22 December 2026 the owner had 20, 21,
-  20d and then 22 deployed: **the live site is `d5c44041`** (22, plus all of 23, 24 and 25, smoother big towns, the trackpad fix,
+  20d and then 22 deployed: **the live site is `e217e062`** (22, plus all of 23 to 26, smoother big towns, the trackpad fix,
   night boats on small lakes and opening before the whole map is painted, plus
   Undo and Redo kept clear of Menu on phones, plus early downloads in
   `web/index.html`, plus recorded sounds in Safari and narrow
@@ -387,10 +387,9 @@ boardwalks, both addressed); nothing since has been played on real devices.
 - **First, for a fresh session on a new machine:** read this file and
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
   repo root (expect 231 passing).
-- **Milestone 26 is built, not merged** (DESIGN.md §26, branch
-  `feat/calmer-towns`): fewer people out in big towns, better spread, fuller
-  festivals, and no
-  market on a festival day. With fewer walkers, trails and lanes also form more
+- **Milestone 26 is built** (DESIGN.md §26) and live since 24 December 2026:
+  fewer people out in big towns, better spread, fuller festivals, and no market
+  on a festival day. With fewer walkers, trails and lanes also form more
   slowly there.
 - **Milestone 25 is built** (DESIGN.md §25: festivals, market mornings, and the
   marsh, terraced hills and volcanic island) and live since 24 December 2026.
