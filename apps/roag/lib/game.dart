@@ -20,6 +20,7 @@ import 'landmarks.dart';
 import 'markets.dart';
 import 'music.dart';
 import 'residents.dart';
+import 'rice.dart';
 import 'rng.dart';
 import 'save.dart';
 import 'scene.dart';
@@ -120,6 +121,12 @@ class RoagGame extends Game {
   double _snowLevel = 0, _snowWanted = 0;
   bool _snowBusy = false;
   late final WeatherArt _weatherArt;
+  late final _landMoments = LandMoments(seed, landscape);
+  // the hills' rice: its marks, their picture, and the fields (27a).
+  Uint8List? _riceMarks;
+  ui.Image? _rice;
+  RiceFields? _fields;
+  int _fieldsOf = -1;
   double _lightsAt = -1; // day the lights were last recorded
   bool _sceneDirty = true;
   final _sceneCache = SceneCache(); // unchanged rows carry over
@@ -191,7 +198,10 @@ class RoagGame extends Game {
     final masks = parseMasks(
       await rootBundle.loadString('assets/sprites/atlas.json'),
     );
-    final (pixels, paintRow) = terrainRows(terrain, masks);
+    if (landscape == Landscape.terracedHills) {
+      _riceMarks = Uint8List(size.x * size.y * 4);
+    }
+    final (pixels, paintRow) = terrainRows(terrain, masks, _riceMarks);
     _groundPixels = pixels;
     _paintRow = paintRow;
     final seen = screen.y > 0 ? screen.y / zoom + 48 : size.y;
@@ -199,6 +209,9 @@ class RoagGame extends Game {
     _below = _above + 1;
     while (_below - _above < seen && _nextRows()) {}
     ground = await _image(_groundPixels, size.x, size.y);
+    if (_riceMarks case final marks?) {
+      _rice = await _image(marks, size.x, size.y);
+    }
     town = Town(terrain);
     details = Details(town);
     if (saved != null) {
@@ -243,6 +256,13 @@ class RoagGame extends Game {
     _groundDone = true;
     final size = terrainPixels(terrain);
     final whole = await _image(_groundPixels, size.x, size.y);
+    if (_riceMarks case final marks?) {
+      final rice = await _image(marks, size.x, size.y);
+      _rice?.dispose();
+      _rice = rice;
+      _fields = RiceFields(town, marks);
+      _riceMarks = null;
+    }
     ground.dispose();
     ground = whole;
   }
@@ -888,6 +908,15 @@ class RoagGame extends Game {
         ..start();
     }
     canvas.drawImage(ground, ui.Offset.zero, paint);
+    if (_rice case final rice?) {
+      canvas.drawImage(
+        rice,
+        ui.Offset.zero,
+        ui.Paint()
+          ..filterQuality = ui.FilterQuality.none
+          ..colorFilter = riceFilter(season),
+      );
+    }
     final world = ui.Rect.fromLTWH(
       0,
       0,
@@ -908,6 +937,13 @@ class RoagGame extends Game {
       view,
       clock,
       (1 - light.night * .8) * (1 - weather.rain),
+    );
+    _fields?.glint(
+      canvas,
+      view,
+      season,
+      clock,
+      (1 - light.night) * (1 - weather.rain) * (1 - weather.cloud),
     );
     _snowWanted = season.snow;
     if (_snowWanted != _snowLevel && !_snowBusy) _paintSnow(_snowWanted);
@@ -1091,8 +1127,20 @@ class RoagGame extends Game {
     if (air > 0 && landscape == Landscape.autumnWoodland) {
       _weatherArt.sunbeams(canvas, view, t, air);
     }
+    if (landscape == Landscape.volcanicIsland) {
+      // warm rain steams, and stops with it.
+      _weatherArt.rainSteam(canvas, view, t, weather.rain);
+    }
+    if (_landMoments.bank(day, weather) case final bank?) {
+      _weatherArt.fogBank(canvas, view, t, _moments.middle, bank);
+    }
     final dim = weather.dim;
-    final day0 = light.tint;
+    final pink = _landMoments.sunset(day, weather);
+    final day0 = ui.Color.lerp(
+      light.tint,
+      const ui.Color(0xfff0a8bc),
+      pink * .5,
+    )!;
     final tint = ui.Color.from(
       alpha: 1,
       red: day0.r * dim,
@@ -1132,6 +1180,16 @@ class RoagGame extends Game {
       canvas.drawPicture(_lights!);
       canvas.restore();
     }
+    _weatherArt
+      ..ashSunset(canvas, view.intersect(world), t, pink)
+      ..wisps(canvas, view, t, _landMoments.wisps(day, weather))
+      ..glowingPools(canvas, view, t, _landMoments.pools(day, weather))
+      ..mountainGlow(
+        canvas,
+        view.intersect(world),
+        t,
+        _landMoments.mountain(day, weather),
+      );
     if (landscape == Landscape.volcanicIsland) {
       _weatherArt.steam(canvas, view, t, 1 - .45 * night);
     }
@@ -1157,6 +1215,9 @@ class RoagGame extends Game {
       ..rainbow(canvas, _moments.middle, weather.bow * (1 - night))
       ..lightning(canvas, view, t, weather.storm);
     if (moment != null) _weatherArt.overhead(canvas, atlas, view, moment);
+    if (_landMoments.cranes(day, weather) case final flock?) {
+      _weatherArt.craneFlock(canvas, view, _moments.middle, flock);
+    }
     if (target) _drawTarget(canvas);
     canvas.restore();
     _lap('weather');
@@ -1238,6 +1299,9 @@ class RoagGame extends Game {
       )) {
         (rows[row(v.y)] ??= []).add(v);
       }
+    }
+    for (final v in _fieldLife(season)) {
+      if (visible(v.x, v.y)) (rows[row(v.y)] ??= []).add(v);
     }
     if (zoom >= 2) _sceneCache.beginFrame();
     for (var y = 0; y < scene.rows.length; y++) {
@@ -1921,6 +1985,24 @@ class RoagGame extends Game {
     canvas.drawPicture(_trails!);
   }
 
+  List<Visitor> _fieldLife(Seasons season) {
+    final fields = _fields, land = residents.land;
+    if (fields == null || land == null || land.near.isEmpty) return const [];
+    // what grows or is built may take a field; the rest stay where they are.
+    final key = Object.hash(_detailsRevision, _items.length);
+    if (key != _fieldsOf) {
+      _fieldsOf = key;
+      fields.settle(details, land, _items);
+    }
+    return fields.life(
+      people: residents.people,
+      season: season,
+      sky: _sky,
+      day: day,
+      clock: clock,
+    );
+  }
+
   List<Visitor> _seasonalLife(Seasons season, double night) => seasonalLife(
     terrain: terrain,
     pond: residents.pond,
@@ -1995,7 +2077,7 @@ class RoagGame extends Game {
         canvas,
         skater.sprite,
         x,
-        y,
+        y + (v.straw && v.wings ? 1 : 0),
         v.facing,
         ui.Paint()
           ..filterQuality = ui.FilterQuality.none
@@ -2005,6 +2087,13 @@ class RoagGame extends Game {
           ),
         v.alpha,
       );
+      if (v.straw) {
+        // a wide straw hat, drawn in code.
+        final low = v.wings ? 1.0 : 0.0;
+        _bar(canvas, x - 4, y - 11 + low, 8, 2, 0xff5a4424, v.alpha);
+        _bar(canvas, x - 4, y - 11 + low, 8, 1, 0xfff0d890, v.alpha);
+        _bar(canvas, x - 2, y - 12 + low, 4, 1, 0xffd9b860, v.alpha);
+      }
       return;
     }
     // a dragonfly: a dark body and two pale wings that flicker.

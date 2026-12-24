@@ -2150,3 +2150,41 @@ Daytime averages over three game days, before and after:
 | Coral Cove, 109 homes | 155 → 75 | 44% → 23% |
 | Frostfall, 103 homes | 150 → 69 | 50% → 22% |
 | Small, 14 homes | 19 → 19 | 22% → 19% |
+
+## 27 · More for the new lands
+
+Agreed with the owner on 24 December 2026: two new moments for each of the
+marsh, hills and island, plus one rare sight a year. The seed, the day and the
+clock decide all of it. Nothing is simulated or saved.
+
+| Land | Moments | Once a year |
+|---|---|---|
+| Misty marsh | Pale lights over wet ground, about every other night. A bank of fog rolls across, about one morning in three | A night when still water glows |
+| Terraced hills | Rice that follows the seasons. People plant it in spring and cut it in autumn | An afternoon when a great flock of cranes passes |
+| Volcanic island | Ash-pink sunsets, about one in three. Steam off the ground when it rains | A night when the mountain glows, far off |
+
+- **27a · Rice.** Flooded in early spring, planted, green by summer, gold in
+  autumn, then stubble under the snow. The terrain painter marks the rice
+  pixels once, in a second image the size of the map. One colour matrix turns
+  the marks into the season's colours each frame (`rice.dart`). The owner agreed
+  to this change to how existing hills towns look.
+- **27b · Field work.** Up to three groups of three, in straw hats, on open
+  fields near the homes where nothing tall hides them. They are drawn like the
+  skaters of 21b, so they borrow residents' looks but aren't residents. They work
+  dry mornings on two days of each season. Sheaves stay out until the snow.
+- **27c · Rare sights.** `LandMoments.rareDay` picks a dry day that isn't a
+  festival. It tries another season if the first has none, so about one year in
+  a hundred goes without. Rain hides all of these moments except the steam.
+- **Drawn in code:** all of it but the people and the sheaves, which are pack
+  sprites. The hats and the flying cranes are drawn in code too.
+
+**Performance** (24 December 2026, headless Chrome at 1500×1000 on the owner's
+Mac while it was busy; median milliseconds a frame):
+
+| Town | Live version | With 27 |
+|---|---|---|
+| Kettle Isle, 123 homes, summer | 13.2 | 13.6 |
+| Mistmere, 111 homes, fog bank | 13.7 | 13.6 |
+| Ember Isle, 88 homes, rain | 17.5 | 18.4 |
+| The rare sights | – | 14–16 |
+| Phone-sized screen, fog or sunset | – | 8–9 |

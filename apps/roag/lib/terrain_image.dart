@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'noise.dart';
+import 'rice.dart' show riceShade;
 import 'rng.dart';
 import 'terrain.dart';
 
@@ -81,12 +82,15 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
 
 /// the same pixels in plain cell colours, and a function that paints one row
 /// of them properly, in any order: the town can open before all are done.
+/// [rice], as large as the map, takes the marks of the hills' fields (27a).
 (Uint8List, void Function(int)) terrainRows(
   Terrain t, [
   Map<String, Uint8List> masks = const {},
+  Uint8List? rice,
 ]) {
   final w = t.width * cellPixels, h = t.height * cellPixels;
   final out = Uint8List(w * h * 4), pixels = Uint32List.sublistView(out);
+  final marks = rice == null ? null : Uint32List.sublistView(rice);
   final jitter = ValueNoise(hash(t.seed, 21)),
       patch = ValueNoise(hash(t.seed, 22));
   final warpX = ValueNoise(hash(t.seed, 23)),
@@ -379,6 +383,18 @@ Uint8List paintTerrain(Terrain t, [Map<String, Uint8List> masks = const {}]) {
                   : px % 4 == 0 && py % 3 != 0
                   ? 0xff6fa84e // rice in rows
                   : _lerp(color, 0xff9cd0c4, .72);
+              if (wet >= .575) {
+                marks?[py * w + px] = swap(
+                  _shade(
+                    px % 4 == 0 && py % 3 != 0
+                        ? 0xff000000 | riceShade << 16
+                        : px.isEven
+                        ? 0xff000000 | riceShade
+                        : 0xff000000 | riceShade << 8,
+                    _sample(light, a, b, c, e, u, v),
+                  ),
+                );
+              }
             }
           }
         } else if (fiery && g == Ground.rock) {

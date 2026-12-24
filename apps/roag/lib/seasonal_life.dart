@@ -24,11 +24,13 @@ class Visitor {
     this.bee = false,
     this.shadow = false,
     this.snowman,
+    this.straw = false,
   });
   final double x, y, alpha;
   final Person? skater;
   final int facing;
   final bool wings, antlers, bee, shadow;
+  final bool straw; // at work in the rice, in a straw hat (27b)
   final String? sprite;
   final int tint;
   final double size;

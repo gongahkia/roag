@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'celebrations.dart' show Celebrations;
 import 'daylight.dart';
 import 'details.dart';
 import 'rng.dart';
@@ -13,6 +14,7 @@ import 'terrain_image.dart' show cellPixels;
 part 'atmosphere.dart';
 part 'skies.dart';
 part 'moments.dart';
+part 'land_moments.dart';
 
 /// the sky for a half-day slot, picked by seed and season, blending in from
 /// the previous slot over its first part. All drawn in code.

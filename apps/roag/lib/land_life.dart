@@ -14,11 +14,11 @@ import 'weather.dart';
 class LandSites {
   LandSites(Town town, Details details, List<Detail> grown) {
     final t = town.terrain, w = t.width, h = t.height, seed = t.seed;
+    const far = 99;
     if (town.storeys.isEmpty) return;
 
     // steps to the nearest home, diagonals included, in two sweeps.
-    const far = 99;
-    final near = List.filled(w * h, far);
+    near = List.filled(w * h, far);
     for (final b in town.storeys.keys) {
       near[b] = 0;
     }
@@ -108,6 +108,7 @@ class LandSites {
     'wood-poplar',
   };
 
+  List<int> near = const []; // steps from each cell to the nearest home
   final bees = <int>{}, fruit = <int>{};
   final frogs = <int>[];
   final snails = <int>[], snowmen = <int>[], edge = <int>[];
