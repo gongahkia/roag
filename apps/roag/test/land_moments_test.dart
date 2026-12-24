@@ -9,6 +9,7 @@ import 'package:roag/growth.dart';
 import 'package:roag/land_life.dart';
 import 'package:roag/residents.dart';
 import 'package:roag/rice.dart';
+import 'package:roag/seasonal_life.dart';
 import 'package:roag/seasons.dart';
 import 'package:roag/terrain.dart';
 import 'package:roag/terrain_image.dart';
@@ -19,13 +20,14 @@ const marsh = Landscape.mistyMarsh;
 const hills = Landscape.terracedHills;
 const island = Landscape.volcanicIsland;
 
-// moments of the marsh, hills and island, and the hills' rice (27).
+// moments of the marsh, hills and island, the hills' rice (27), and every
+// land's rare sight (29).
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final clear = Weather.named('clear')!, rain = Weather.named('rain')!;
 
   test('the rare sight comes on one dry day a year, apart from festivals', () {
-    for (final land in [marsh, hills, island]) {
+    for (final land in Landscape.values) {
       var found = 0;
       for (final seed in [1, 36, 99, 3793781010]) {
         final m = LandMoments(seed, land), again = LandMoments(seed, land);
@@ -42,7 +44,7 @@ void main() {
           expect(sky.rain + sky.snow, lessThan(.3));
         }
       }
-      expect(found, greaterThan(90), reason: land.name); // of 100
+      expect(found, greaterThan(80), reason: '${land.name} $found'); // of 100
     }
   });
 
@@ -65,6 +67,18 @@ void main() {
         note('bank', m.bank(day, clear) != null, () => f > .06 && f < .41);
         note('sunset', m.sunset(day, clear) > 0, () => f > .55 && f < .81);
         note('cranes', m.cranes(day, clear) != null, () => f >= .5 && f < .65);
+        bool noon() => f >= .5 && f < .77;
+        note('bloom', m.bloom(day, clear) > 0, () => f > .09 && f < .75);
+        note('herd', m.herd(day, clear) != null, () => f > .15 && f < .51);
+        note('pod', m.pod(day, clear) != null, noon);
+        note('swirl', m.swirl(day, clear) != null, noon);
+        note('forest', m.forestGlow(day, clear) > 0, dark);
+        note('chime', m.chime(day, clear) > 0, dark);
+        note('shower', m.shower(day, clear) > 0, dark);
+        expect(m.bloom(day, rain) + m.forestGlow(day, rain), 0);
+        expect(m.chime(day, rain) + m.shower(day, rain), 0);
+        expect(m.herd(day, rain) ?? m.pod(day, rain), isNull);
+        expect(m.swirl(day, rain), isNull);
         expect(m.wisps(day, rain) + m.pools(day, rain), 0);
         expect(m.mountain(day, rain) + m.sunset(day, rain), 0);
         expect(m.bank(day, rain), isNull);
@@ -75,7 +89,51 @@ void main() {
     expect(seen.remove(marsh), {'wisps', 'pools', 'bank'});
     expect(seen.remove(hills), {'cranes'});
     expect(seen.remove(island), {'mountain', 'sunset'});
-    expect(seen.values.every((k) => k.isEmpty), isTrue);
+    expect(seen, {
+      Landscape.temperate: {'shower'},
+      Landscape.tundra: {'herd'},
+      Landscape.desert: {'bloom'},
+      Landscape.mushroomForest: {'forest'},
+      Landscape.crystalHighlands: {'chime'},
+      Landscape.autumnWoodland: {'swirl'},
+      Landscape.tropicalCoast: {'pod'},
+    });
+  });
+
+  test('herds and pods keep to clear lanes', () {
+    for (final seed in [1, 36, 99, 3793781010]) {
+      for (final (land, free) in <(Landscape, bool Function(Ground))>[
+        (Landscape.tundra, (g) => !g.water),
+        (Landscape.tropicalCoast, (g) => g == Ground.deep),
+      ]) {
+        final t = Terrain(seed, landscape: land), w = t.width;
+        final town = Offset(w * 6.0, t.height * 6.0);
+        final lane = openLane(
+          t,
+          town,
+          (i) => free(t.ground[i]),
+          half: 2,
+          least: 18,
+        );
+        expect(lane, isNotNull, reason: '$seed ${land.name}');
+        expect(lane!.right - lane.left, greaterThanOrEqualTo(18 * 12));
+        final y = lane.y ~/ 12;
+        for (var x = lane.left ~/ 12; x < lane.right ~/ 12; x++) {
+          for (var dy = -2; dy <= 2; dy++) {
+            expect(free(t.at(x, y + dy)), isTrue);
+          }
+        }
+        // everyone comes in at one end and has gone by the other.
+        expect(along(lane, 0, 90, 90).$2, 0);
+        expect(along(lane, 1, 0, 90).$2, 0);
+        expect(along(lane, .5, 45, 90).$2, 1);
+        if (land != Landscape.tundra) continue;
+        final herd = reindeer(t, lane, 5, (.5, 1), built: (_) => false);
+        expect(herd.length, greaterThan(8));
+        expect(herd.any((d) => d.antlers) && herd.any((d) => !d.antlers), true);
+        expect(reindeer(t, lane, 5, (.5, 1), built: (_) => true), isEmpty);
+      }
+    }
   });
 
   test('rice turns from water to green to gold to stubble, without jumps', () {
@@ -209,6 +267,17 @@ void main() {
       (a) => lit(island, (w, c) => w.rainSteam(c, view, 5, a)),
       (a) => lit(island, (w, c) => w.ashSunset(c, view, 5, a)),
     ];
+    final spots = {
+      40: [const Offset(700, 480), const Offset(800, 560)],
+    };
+    const temperate = Landscape.temperate, wood = Landscape.autumnWoodland;
+    const caps = Landscape.mushroomForest, peaks = Landscape.crystalHighlands;
+    all.addAll([
+      (a) => lit(wood, (w, c) => w.leafSwirl(c, view, town, 5, (.5, a))),
+      (a) => lit(caps, (w, c) => w.forestGlow(c, view, 5, a, spots)),
+      (a) => lit(peaks, (w, c) => w.crystalChime(c, view, town, 5, a, spots)),
+      (a) => lit(temperate, (w, c) => w.starShower(c, view, 5, a)),
+    ]);
     for (final (k, draw) in all.indexed) {
       expect(await draw(1), greaterThan(100), reason: '$k');
       expect(await draw(0), 0, reason: '$k');

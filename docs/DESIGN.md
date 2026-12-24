@@ -2218,3 +2218,31 @@ the owner's Mac while it was busy; one run each, so rough):
 
 Still slow when zoomed right out: rain on the island (steam) and marsh nights.
 Both draw many soft shapes that each have their own size and strength.
+
+## 29 · Rare sights everywhere
+
+The seven older lands each get a sight that comes about once a year, like the
+marsh, hills and island in 27. The seed and the clock decide them all, so
+nothing is simulated or saved. `LandMoments.rareDay` picks the day.
+
+| Land | Sight | When |
+|---|---|---|
+| Temperate | Dozens of falling stars, for most of a night | Summer, or autumn |
+| Tundra | 22 reindeer, calves among them, cross near the town | A winter morning, or spring or autumn |
+| Desert | Flowers cover the sand from morning to dusk | Spring, or summer |
+| Mushroom forest | The forest floor and giant caps glow in drifting colours | An autumn night, or summer or spring |
+| Crystal highlands | Giant crystals light up one after another, outwards from the town | A winter night, or spring or autumn |
+| Autumn woodland | Leaves rise into one great slow turn over the town | An autumn afternoon |
+| Tropical coast | Seven whales pass along the coast | A summer afternoon, or spring or autumn |
+
+- The later seasons are tried only if the first has no dry day free of
+  festivals. Some years still go without.
+- Two of these grew from things the game already had: single whales (24b) and
+  three shooting stars a season (9d).
+- `openLane` finds the clear stretch nearest the town for the herd (land with no
+  homes) and the pod (deep sea). It runs once, on the day.
+- The desert's flowers are painted into one image the size of the map when they
+  open. It is dropped when they close.
+- **Pack sprites:** the whales, the reindeer (the recoloured llama of 23b) and
+  some of the flowers. **Drawn in code:** antlers, spray, small blossoms,
+  leaves, stars and all the glows.

@@ -5,6 +5,7 @@ import 'harbour.dart';
 import 'rng.dart';
 import 'sprites.dart';
 import 'terrain.dart';
+import 'weather.dart' show Lane, along;
 
 Paint _ink(int colour) => Paint()
   ..filterQuality = FilterQuality.none
@@ -157,49 +158,83 @@ extension HarbourArt on Harbour {
       final x = (x0 + dir * (p - .5) * 14).roundToDouble();
       // how much of it is out of the water, easing up and then under.
       final up = min(1.0, min(p / .14, (1 - p) / .16));
-      final sunk =
-          ((1 - up) * 20).roundToDouble() + (sin(clock * 1.3) > 0 ? 1 : 0);
-      final foam = Color.fromRGBO(222, 242, 246, .75 * clear * up);
-      canvas.save();
-      canvas.clipRect(Rect.fromLTRB(x - 16, y - 34, x + 16, y));
-      canvas.translate(x, y + 3 + sunk);
-      if (dir > 0) canvas.scale(-1, 1); // it looks left on the sheet
-      // just its back and tail: the sheet's own drops can't rise and fall.
-      canvas.clipRect(const Rect.fromLTWH(-12, -14, 24, 14));
-      const body = Rect.fromLTWH(-12, -24, 24, 24);
-      for (final (dy, tone) in const [(0.0, 0xff27445f), (1.0, 0xff4f7ea0)]) {
-        atlas.draw(
-          canvas,
-          'sea-whale',
-          body.translate(0, dy),
-          paint: _ink(Color(tone).withValues(alpha: clear).toARGB32()),
-        );
-      }
-      canvas.restore();
-      for (var k = 0; k < 3; k++) {
-        final sway = (sin(clock * 1.8 + k * 2) * 2).roundToDouble();
-        _pixel(
-          canvas,
-          x - 12 + k * 7 + sway,
-          y + (k.isEven ? 0 : 2),
-          9,
-          1,
-          foam,
-        );
-      }
-      for (final from in const [.2, .52]) {
-        final q = (p - from) / .13;
-        if (q <= 0 || q >= 1) continue;
-        final mist = Color.fromRGBO(236, 248, 250, .9 * clear * (1 - q * q));
-        final top = 13 + 12 * sin(min(1.0, q * 1.6) * pi / 2);
-        final hx = x + dir * 5;
-        for (var j = 0; j < 7; j++) {
-          final rise = 10 + (top - 10) * j / 6;
-          final wide = (j * .7 * (.4 + q)).roundToDouble();
-          if (j < 4) _pixel(canvas, hx, y - rise, 1, 2, mist);
-          _pixel(canvas, hx - wide, y - rise, 1, 2, mist);
-          _pixel(canvas, hx + wide, y - rise, 1, 2, mist);
-        }
+      _whale(canvas, atlas, x, y, dir, up, clock, clear, [
+        for (final from in const [.2, .52]) (p - from) / .13,
+      ]);
+    }
+  }
+
+  /// a pod passing along a [lane] of deep sea (29), each up in its turn.
+  void pod(
+    Canvas canvas,
+    SpriteAtlas atlas,
+    Rect view,
+    Lane lane,
+    double clock,
+    (double, double) m,
+  ) {
+    const count = 7, gap = 30.0;
+    for (var k = 0; k < count; k++) {
+      final (x, edge) = along(lane, m.$1, k * gap, gap * (count - 1));
+      final h = hash(terrain.seed, k, 984);
+      final y = lane.y + (k.isEven ? -10 : 12) + h % 7;
+      if (edge <= 0 || !view.inflate(24).contains(Offset(x, y))) continue;
+      // up for most of nine seconds, then under for the rest.
+      final q = (clock / 9 + k * .37) % 1 / .72;
+      if (q >= 1) continue;
+      final up = min(1.0, min(q / .14, (1 - q) / .16));
+      final clear = m.$2 * edge;
+      _whale(canvas, atlas, x.roundToDouble(), y, 1, up, clock, clear, [
+        (q - .24) / .2,
+      ]);
+    }
+  }
+
+  void _whale(
+    Canvas canvas,
+    SpriteAtlas atlas,
+    double x,
+    double y,
+    double dir,
+    double up,
+    double clock,
+    double clear,
+    List<double> blows,
+  ) {
+    final sunk =
+        ((1 - up) * 20).roundToDouble() + (sin(clock * 1.3) > 0 ? 1 : 0);
+    final foam = Color.fromRGBO(222, 242, 246, .75 * clear * up);
+    canvas.save();
+    canvas.clipRect(Rect.fromLTRB(x - 16, y - 34, x + 16, y));
+    canvas.translate(x, y + 3 + sunk);
+    if (dir > 0) canvas.scale(-1, 1); // it looks left on the sheet
+    // just its back and tail: the sheet's own drops can't rise and fall.
+    canvas.clipRect(const Rect.fromLTWH(-12, -14, 24, 14));
+    const body = Rect.fromLTWH(-12, -24, 24, 24);
+    for (final (dy, tone) in const [(0.0, 0xff27445f), (1.0, 0xff4f7ea0)]) {
+      atlas.draw(
+        canvas,
+        'sea-whale',
+        body.translate(0, dy),
+        paint: _ink(Color(tone).withValues(alpha: clear).toARGB32()),
+      );
+    }
+    canvas.restore();
+    for (var k = 0; k < 3; k++) {
+      final sway = (sin(clock * 1.8 + k * 2) * 2).roundToDouble();
+      _pixel(canvas, x - 12 + k * 7 + sway, y + (k.isEven ? 0 : 2), 9, 1, foam);
+    }
+    for (final q in blows) {
+      if (q <= 0 || q >= 1) continue;
+      final mist = Color.fromRGBO(236, 248, 250, .9 * clear * (1 - q * q));
+      final top = 13 + 12 * sin(min(1.0, q * 1.6) * pi / 2);
+      final hx = x + dir * 5;
+      for (var j = 0; j < 7; j++) {
+        final rise = 10 + (top - 10) * j / 6;
+        final wide = (j * .7 * (.4 + q)).roundToDouble();
+        if (j < 4) _pixel(canvas, hx, y - rise, 1, 2, mist);
+        _pixel(canvas, hx - wide, y - rise, 1, 2, mist);
+        _pixel(canvas, hx + wide, y - rise, 1, 2, mist);
       }
     }
   }

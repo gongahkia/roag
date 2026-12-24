@@ -959,6 +959,7 @@ class RoagGame extends Game {
         _weatherArt.frost(canvas, atlas, view, moment, _snowPixels!);
       }
     }
+    _drawBloom(canvas, _landMoments.bloom(day, weather));
     final air = clear * _weatherArt.groundStrength(light, season);
     if (air > 0) {
       if (landscape == Landscape.temperate) {
@@ -1077,6 +1078,10 @@ class RoagGame extends Game {
       canvas.drawPicture(_scene!.base);
     }
     _drawTrails(canvas, season.snow);
+    if (_landMoments.pod(day, weather) case final pod?) {
+      final lane = _sightLane(2, (i) => terrain.ground[i] == Ground.deep);
+      if (lane != null) _harbour.pod(canvas, atlas, view, lane, clock, pod);
+    }
     _harbour.wet(canvas, view, _wetness());
     _drawCastles(canvas, view);
     canvas.drawPicture(_shadows!);
@@ -1190,6 +1195,18 @@ class RoagGame extends Game {
         t,
         _landMoments.mountain(day, weather),
       );
+    final wild = _scene!.wildLights, middle = _moments.middle;
+    _weatherArt
+      ..forestGlow(canvas, view, t, _landMoments.forestGlow(day, weather), wild)
+      ..crystalChime(
+        canvas,
+        view,
+        middle,
+        t,
+        _landMoments.chime(day, weather),
+        wild,
+      )
+      ..starShower(canvas, view, t, _landMoments.shower(day, weather));
     if (landscape == Landscape.volcanicIsland) {
       _weatherArt.steam(canvas, view, t, 1 - .45 * night);
     }
@@ -1215,6 +1232,9 @@ class RoagGame extends Game {
       ..rainbow(canvas, _moments.middle, weather.bow * (1 - night))
       ..lightning(canvas, view, t, weather.storm);
     if (moment != null) _weatherArt.overhead(canvas, atlas, view, moment);
+    if (_landMoments.swirl(day, weather) case final leaves?) {
+      _weatherArt.leafSwirl(canvas, view, _moments.middle, t, leaves);
+    }
     if (_landMoments.cranes(day, weather) case final flock?) {
       _weatherArt.craneFlock(canvas, view, _moments.middle, flock);
     }
@@ -1298,6 +1318,23 @@ class RoagGame extends Game {
         visible: visible,
       )) {
         (rows[row(v.y)] ??= []).add(v);
+      }
+    }
+    if (_landMoments.herd(day, _sky) case final herd?) {
+      final lane = _sightLane(
+        1,
+        (i) => !terrain.ground[i].water && !town.storeys.containsKey(i),
+      );
+      if (lane != null) {
+        for (final v in reindeer(
+          terrain,
+          lane,
+          clock,
+          herd,
+          built: town.storeys.containsKey,
+        )) {
+          if (visible(v.x, v.y)) (rows[row(v.y)] ??= []).add(v);
+        }
       }
     }
     for (final v in _fieldLife(season)) {
@@ -2015,6 +2052,37 @@ class RoagGame extends Game {
     canvas.drawPicture(_trails!);
   }
 
+  // the lane a herd or a pod takes: found once a day, so building nearby
+  // doesn't move them.
+  Lane? _lane;
+  int? _laneDay;
+  Lane? _sightLane(int half, bool Function(int i) free) {
+    if (_laneDay == day.floor()) return _lane;
+    _laneDay = day.floor();
+    return _lane = openLane(
+      terrain,
+      _moments.middle,
+      free,
+      half: half,
+      least: 18,
+    );
+  }
+
+  // desert flowers, painted when they open and dropped when they close.
+  ui.Image? _bloom;
+  void _drawBloom(ui.Canvas canvas, double amount) {
+    if (amount <= 0) {
+      _bloom?.dispose();
+      _bloom = null;
+      return;
+    }
+    canvas.drawImage(
+      _bloom ??= _weatherArt.paintBloom(atlas),
+      ui.Offset.zero,
+      _faded(amount),
+    );
+  }
+
   List<Visitor> _fieldLife(Seasons season) {
     final fields = _fields, land = residents.land;
     if (fields == null || land == null || land.near.isEmpty) return const [];
@@ -2090,7 +2158,21 @@ class RoagGame extends Game {
         // drawn in code: the pack has no deer with antlers.
         final horn = ui.Paint()..color = ui.Color.fromRGBO(92, 62, 38, v.alpha);
         final hx = v.facing > 0 ? x - 4 : x + 2;
-        for (final (dx, dy) in const [(0, 0), (-1, -1), (1, -1), (1, -2)]) {
+        // a reindeer's spread wide and high (29).
+        final branches = landscape == Landscape.tundra
+            ? const [
+                (0, 0),
+                (0, -1),
+                (-1, -2),
+                (-2, -3),
+                (-2, -4),
+                (1, -2),
+                (2, -3),
+                (2, -4),
+                (3, -2),
+              ]
+            : const [(0, 0), (-1, -1), (1, -1), (1, -2)];
+        for (final (dx, dy) in branches) {
           canvas.drawRect(
             ui.Rect.fromLTWH(hx + dx * v.facing, y - 13 + dy, 1, 1),
             horn,

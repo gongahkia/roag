@@ -100,3 +100,38 @@ List<Visitor> seasonalLife({
   }
   return out;
 }
+
+/// reindeer crossing the tundra along a [lane] (29), calves among them.
+List<Visitor> reindeer(
+  Terrain terrain,
+  Lane lane,
+  double clock,
+  (double, double) m, {
+  required bool Function(int cell) built,
+}) {
+  const count = 22, gap = 13.0;
+  final out = <Visitor>[];
+  for (var k = 0; k < count; k++) {
+    final h = hash(terrain.seed, k, 985), calf = k > 3 && h % 4 == 0;
+    final (x, edge) = along(lane, m.$1, k * gap + h % 9, gap * count);
+    final y = lane.y + (h >> 4) % 5 * 6 - 12;
+    final cell = (y ~/ cellPixels) * terrain.width + x ~/ cellPixels;
+    if (edge <= 0 || built(cell)) continue;
+    // an easy walk: each step lifts it a little.
+    final step = math.sin(clock * 6 + k * 1.9) > .2 ? 1 : 0;
+    out.add(
+      Visitor(
+        x,
+        y - step,
+        sprite: 'yard-llama',
+        tint: const [0xffb08a63, 0xff94704c, 0xffcbb392][(h >> 8) % 3],
+        size: calf ? 8 : 12,
+        facing: -1, // it looks left on the sheet
+        alpha: edge * m.$2,
+        antlers: !calf,
+        shadow: true,
+      ),
+    );
+  }
+  return out;
+}

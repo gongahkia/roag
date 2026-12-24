@@ -386,7 +386,9 @@ boardwalks, both addressed); nothing since has been played on real devices.
 
 - **First, for a fresh session on a new machine:** read this file and
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
-  repo root (expect 237 passing).
+  repo root (expect 238 passing).
+- **Rare sights everywhere built, not merged** (DESIGN.md §29, branch
+  `feat/rare-sights`): a once-a-year sight for each of the seven older lands.
 - **Speed pass** (DESIGN.md §28), live since 24 December 2026: rain and snow draw much faster, with no visible change.
 - **Milestone 27 is built** (DESIGN.md §27) and live since 24 December 2026:
   seasonal rice, field work, and new skies and lights

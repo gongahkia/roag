@@ -32,6 +32,13 @@ class LandMoments {
     final seasons = switch (land) {
       Landscape.terracedHills => const [2, 0],
       Landscape.mistyMarsh => const [1, 0, 2],
+      Landscape.temperate => const [1, 2],
+      Landscape.tundra => const [3, 0, 2],
+      Landscape.desert => const [0, 1],
+      Landscape.mushroomForest => const [2, 1, 0],
+      Landscape.crystalHighlands => const [3, 0, 2],
+      Landscape.autumnWoodland => const [2],
+      Landscape.tropicalCoast => const [1, 0, 2],
       _ => [h % 4, (h + 1) % 4],
     };
     for (final s in seasons) {
@@ -45,10 +52,19 @@ class LandMoments {
           continue;
         }
         final sky = Weather(seed, day + .75, land);
-        if (sky.rain + sky.snow + sky.fog < .3) return day;
+        if (sky.rain + sky.snow + sky.fog < .3 && _suits(day, sky)) return day;
       }
     }
     return null;
+  }
+
+  // some sights need more than a dry evening.
+  bool _suits(int day, Weather sky) {
+    if (land == Landscape.temperate) return sky.cloud < .5;
+    if (land != Landscape.desert && land != Landscape.tundra) return true;
+    final morning = Weather(seed, day + .45, land);
+    return morning.rain + morning.snow + morning.fog + morning.dust < .3 &&
+        (land == Landscape.tundra || sky.dust < .3);
   }
 
   double _rareNight(double day, Weather sky) {
