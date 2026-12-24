@@ -1441,10 +1441,6 @@
    40,
    19
   ],
-  "wild-column": [
-   3,
-   26
-  ],
   "wild-column-broken": [
    3,
    27
@@ -1461,45 +1457,9 @@
    3,
    47
   ],
-  "wild-ribs": [
-   38,
-   3
-  ],
-  "wild-jaw": [
-   38,
-   6
-  ],
-  "wild-tusk": [
-   38,
-   7
-  ],
-  "wild-statue": [
-   24,
-   27
-  ],
-  "wild-monolith": [
-   39,
-   6
-  ],
-  "wild-iron-fence": [
-   21,
-   26
-  ],
   "wild-iron-broken": [
    21,
    30
-  ],
-  "wild-tower-top": [
-   1,
-   50
-  ],
-  "wild-tower-wall": [
-   2,
-   50
-  ],
-  "wild-tower-foot": [
-   3,
-   50
   ],
   "wild-vine-a": [
    8,
@@ -1508,14 +1468,6 @@
   "wild-vine-b": [
    9,
    24
-  ],
-  "wild-ship-stern": [
-   24,
-   33
-  ],
-  "wild-geode": [
-   22,
-   0
   ]
  },
  "masks": [
