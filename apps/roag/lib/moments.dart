@@ -295,13 +295,6 @@ extension MomentArt on WeatherArt {
   }
 
   void _glow(Canvas canvas, Offset c, double radius, int rgb, double alpha) {
-    _momentPaint
-      ..color = const Color(0xffffffff)
-      ..shader = Gradient.radial(c, radius, [
-        Color(rgb).withValues(alpha: alpha),
-        Color(rgb).withValues(alpha: 0),
-      ]);
-    canvas.drawCircle(c, radius, _momentPaint);
-    _momentPaint.shader = null;
+    _orb(canvas, c.dx, c.dy, radius, radius, rgb, alpha, BlendMode.srcOver);
   }
 }

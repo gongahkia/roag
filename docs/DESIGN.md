@@ -2188,3 +2188,33 @@ Mac while it was busy; median milliseconds a frame):
 | Ember Isle, 88 homes, rain | 17.5 | 18.4 |
 | The rare sights | – | 14–16 |
 | Phone-sized screen, fog or sunset | – | 8–9 |
+
+## 28 · Speed pass
+
+The slowest scenes were rain and snow, above all zoomed right out. Nothing is
+meant to look different.
+
+- Rain streaks and snowflakes go to the canvas in one call per frame (two for
+  snow, one per flake size) instead of one call each.
+- Fireflies, spores, glints and the lights of 27 share one gradient per colour
+  (`_orb`) instead of making a new one each time.
+- An open umbrella is drawn once per colour and side, then reused.
+- Cloud shadows and firefly glows take some strength from the colour last left
+  on the shared `_paint`. Rain and snow therefore put that colour back when
+  they finish. Take care when changing anything that draws with `_paint`.
+- **Check:** the weather was rendered with the old and new code, alone and in
+  sequence, at three zooms. The largest difference in a colour channel was 10 of
+  255, on a few edge pixels of snowflakes.
+
+Median milliseconds a frame (24 December 2026, headless Chrome at 1500×1000 on
+the owner's Mac while it was busy; one run each, so rough):
+
+| Scene | Before | After |
+|---|---|---|
+| Ember Isle, rain | 19.9 | 14.4 |
+| Ember Isle, rain, zoomed right out | 56.4 | 30.2 |
+| Kettle Isle, snow, zoomed right out | 36.8 | 19.2 |
+| Mistmere, night, zoomed right out | 24.4 | 23.7 |
+
+Still slow when zoomed right out: rain on the island (steam) and marsh nights.
+Both draw many soft shapes that each have their own size and strength.

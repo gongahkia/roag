@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui';
 
 import 'celebrations.dart' show Celebrations;
@@ -191,6 +192,8 @@ class Weather {
   double get dim => 1 - .16 * cloud - .06 * rain - .04 * snow;
 }
 
+typedef _Tile = (int, int, double, double);
+
 /// weather and ambient motion stay in world space as the camera moves.
 class WeatherArt {
   WeatherArt(this.terrain);
@@ -201,14 +204,70 @@ class WeatherArt {
   int _h(int a, int b, int c) => hash(terrain.seed, a, b, c);
 
   // world-anchored tiles, so particles do not slide as the camera moves.
-  Iterable<(int, int, double, double)> _tiles(Rect view, double size) sync* {
+  // Kept while the view stays over the same tiles, as most frames ask again.
+  final _tileLists = <(int, int, int, int, double), List<_Tile>>{};
+  List<_Tile> _tiles(Rect view, double size) {
     final x0 = (view.left / size).floor(), x1 = (view.right / size).ceil();
     final y0 = (view.top / size).floor() - 1, y1 = (view.bottom / size).ceil();
-    for (var ty = y0; ty <= y1; ty++) {
-      for (var tx = x0; tx <= x1; tx++) {
-        yield (tx, ty, tx * size, ty * size);
-      }
+    if (_tileLists.length > 40) _tileLists.clear();
+    return _tileLists[(x0, x1, y0, y1, size)] ??= [
+      for (var ty = y0; ty <= y1; ty++)
+        for (var tx = x0; tx <= x1; tx++) (tx, ty, tx * size, ty * size),
+    ];
+  }
+
+  // drops and flakes of one colour go to the canvas in a single call (28).
+  var _batch = Float32List(1024);
+  int _batched = 0;
+  void _add(double x, double y) {
+    if (_batched + 2 > _batch.length) {
+      _batch = Float32List(_batch.length * 2)..setAll(0, _batch);
     }
+    _batch[_batched++] = x;
+    _batch[_batched++] = y;
+  }
+
+  void _drawBatch(Canvas canvas, PointMode mode, double width, Color color) {
+    if (_batched > 0) {
+      canvas.drawRawPoints(
+        mode,
+        Float32List.sublistView(_batch, 0, _batched),
+        _pointPaint
+          ..strokeWidth = width
+          ..color = color,
+      );
+    }
+    _batched = 0;
+  }
+
+  final _pointPaint = Paint()..style = PaintingStyle.stroke;
+
+  // one gradient for each colour of light, moved and scaled into place.
+  static final _orbs = <int, Paint>{};
+  void _orb(
+    Canvas canvas,
+    double x,
+    double y,
+    double rx,
+    double ry,
+    int rgb,
+    double alpha, [
+    BlendMode mode = BlendMode.plus,
+  ]) {
+    final paint = _orbs[rgb] ??= Paint()
+      ..shader = Gradient.radial(Offset.zero, 1, [
+        Color(rgb),
+        Color(rgb & 0x00ffffff),
+      ]);
+    paint
+      ..blendMode = mode
+      ..color = Color.fromRGBO(255, 255, 255, alpha.clamp(0.0, 1.0));
+    canvas
+      ..save()
+      ..translate(x, y)
+      ..scale(rx, ry)
+      ..drawCircle(Offset.zero, 1, paint)
+      ..restore();
   }
 
   // small reflections below ice, jetties and boats.
@@ -358,14 +417,26 @@ class WeatherArt {
     if (amount <= 0) return;
     const size = 48.0;
     final count = (amount * 9).round();
-    _paint.color = const Color.fromRGBO(200, 220, 240, .55);
-    for (final (tx, ty, x, y) in _tiles(view, size)) {
+    final tiles = _tiles(view, size);
+    for (final (tx, ty, x, y) in tiles) {
       for (var k = 0; k < count; k++) {
         final h = _h(tx, ty, 10 + k);
         final fall = (t * 90 + (h >> 8) % 1000) % size;
-        final px = x + h % 48 - fall * .3, py = y + fall;
-        canvas.drawRect(Rect.fromLTWH(px, py, 1, 4), _paint);
+        final px = x + h % 48 - fall * .3 + .5, py = y + fall;
+        _add(px, py);
+        _add(px, py + 4);
       }
+    }
+    _drawBatch(
+      canvas,
+      PointMode.lines,
+      1,
+      const Color.fromRGBO(200, 220, 240, .55),
+    );
+    _paint
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = .6;
+    for (final (tx, ty, x, y) in tiles) {
       // ripples on water.
       for (var k = 0; k < 2; k++) {
         final phase = t * 1.3 + _h(tx, ty, 30 + k) % 100 / 100;
@@ -374,10 +445,7 @@ class WeatherArt {
         final px = x + h % 48, py = y + (h >> 8) % 48;
         final cx = (px / 12).floor(), cy = (py / 12).floor();
         if (!terrain.inside(cx, cy) || !terrain.at(cx, cy).water) continue;
-        _paint
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = .6
-          ..color = Color.fromRGBO(220, 235, 245, .7 * (1 - p) * amount);
+        _paint.color = Color.fromRGBO(220, 235, 245, .7 * (1 - p) * amount);
         canvas.drawOval(
           Rect.fromCenter(
             center: Offset(px, py),
@@ -386,11 +454,12 @@ class WeatherArt {
           ),
           _paint,
         );
-        _paint
-          ..style = PaintingStyle.fill
-          ..color = const Color.fromRGBO(200, 220, 240, .55);
       }
     }
+    // cloud shadows take their strength from the colour left here.
+    _paint
+      ..style = PaintingStyle.fill
+      ..color = const Color.fromRGBO(200, 220, 240, .55);
   }
 
   /// falling snowflakes that sway as they drop.
@@ -398,19 +467,21 @@ class WeatherArt {
     if (amount <= 0) return;
     const size = 48.0;
     final count = (amount * 7).round();
-    _paint.color = const Color(0xeef6f9fc);
-    for (final (tx, ty, x, y) in _tiles(view, size)) {
-      for (var k = 0; k < count; k++) {
-        final h = _h(tx, ty, 50 + k);
-        final fall = (t * 14 + (h >> 8) % 1000) % size;
-        final sway = math.sin(t * 1.5 + h % 7) * 2.5;
-        final s = h % 5 == 0 ? 2.0 : 1.0;
-        canvas.drawRect(
-          Rect.fromLTWH(x + h % 48 + sway, y + fall, s, s),
-          _paint,
-        );
+    for (final s in const [1.0, 2.0]) {
+      for (final (tx, ty, x, y) in _tiles(view, size)) {
+        for (var k = 0; k < count; k++) {
+          final h = _h(tx, ty, 50 + k);
+          if ((h % 5 == 0) != (s == 2)) continue;
+          final fall = (t * 14 + (h >> 8) % 1000) % size;
+          final sway = math.sin(t * 1.5 + h % 7) * 2.5;
+          final top = y + fall, left = x + h % 48 + sway + s / 2;
+          _add(left, top);
+          _add(left, top + s);
+        }
       }
+      _drawBatch(canvas, PointMode.lines, s, const Color(0xeef6f9fc));
     }
+    _paint.color = const Color(0xeef6f9fc); // as in rain, for the clouds.
   }
 
   // low, wind-blown ribbons of sand, fading into the next half-day.
@@ -543,14 +614,11 @@ class WeatherArt {
       final (r, gr, b) = terrain.landscape == Landscape.mushroomForest
           ? (215, 170, 255)
           : (220, 255, 120);
-      _paint.shader = Gradient.radial(Offset(px, py), 4, [
-        Color.fromRGBO(r, gr, b, .35 * a),
-        Color.fromRGBO(r, gr, b, 0),
-      ]);
-      canvas.drawCircle(Offset(px, py), 4, _paint);
-      _paint
-        ..shader = null
-        ..color = Color.fromRGBO(r, gr, b, a);
+      final rgb = 0xff000000 | r << 16 | gr << 8 | b;
+      // each glow is softened by the strength of the spark before it.
+      final glow = .35 * a * _paint.color.a;
+      _orb(canvas, px, py, 4, 4, rgb, glow, BlendMode.srcOver);
+      _paint.color = Color.fromRGBO(r, gr, b, a);
       canvas.drawRect(
         Rect.fromLTWH(px.floorToDouble(), py.floorToDouble(), 1, 1),
         _paint,

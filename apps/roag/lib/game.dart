@@ -1389,6 +1389,11 @@ class RoagGame extends Game {
     return alpha == 1 ? _tints[(tint, mode)] ??= make() : make();
   }
 
+  // a sprite in its own colours, at some strength.
+  final _fade = ui.Paint()..filterQuality = ui.FilterQuality.none;
+  ui.Paint _faded(double alpha) =>
+      _fade..color = ui.Color.fromRGBO(0, 0, 0, alpha);
+
   void _drawSprite(
     ui.Canvas canvas,
     String name,
@@ -1462,9 +1467,7 @@ class RoagGame extends Game {
         x + p.facing * (rod ? 6 : 4),
         y + bob - 2,
         p.facing,
-        ui.Paint()
-          ..filterQuality = ui.FilterQuality.none
-          ..color = ui.Color.fromRGBO(0, 0, 0, p.alpha),
+        _faded(p.alpha),
         rod ? 0 : p.alpha,
         rod ? 12 : 8,
       );
@@ -1488,8 +1491,35 @@ class RoagGame extends Game {
       0xff5c8a4c,
       0xff8a5a9c,
     ];
-    final a = p.alpha * ((residents.wet - .25) * 5).clamp(0, 1);
-    final base = ui.Color(colours[hash(p.home, p.slot, 972) % colours.length]);
+    final a = p.alpha * ((residents.wet - .25) * 5).clamp(0.0, 1.0);
+    final pick = hash(p.home, p.slot, 972) % colours.length;
+    // fully open, each colour is drawn once and kept.
+    if (a == 1) {
+      final kept = _umbrellas[pick * 2 + (p.facing > 0 ? 1 : 0)] ??= () {
+        final recorder = ui.PictureRecorder();
+        _paintUmbrella(ui.Canvas(recorder), colours[pick], 1, p.facing, 0, 0);
+        return recorder.endRecording();
+      }();
+      canvas
+        ..save()
+        ..translate(x, y)
+        ..drawPicture(kept)
+        ..restore();
+      return;
+    }
+    _paintUmbrella(canvas, colours[pick], a, p.facing, x, y);
+  }
+
+  final _umbrellas = <int, ui.Picture>{};
+  void _paintUmbrella(
+    ui.Canvas canvas,
+    int rgb,
+    double a,
+    int facing,
+    double x,
+    double y,
+  ) {
+    final base = ui.Color(rgb);
     final dark = ui.Paint()..color = ui.Color.fromRGBO(27, 23, 22, .8 * a);
     final cloth = ui.Paint()..color = base.withValues(alpha: a);
     final light = ui.Paint()
@@ -1500,7 +1530,7 @@ class RoagGame extends Game {
       )!.withValues(alpha: a);
     void bar(double dx, double dy, double w, double h, ui.Paint c) =>
         canvas.drawRect(ui.Rect.fromLTWH(x + dx, y + dy, w, h), c);
-    bar(p.facing * 4.0, -13, 1, 8, dark); // the handle
+    bar(facing * 4.0, -13, 1, 8, dark); // the handle
     bar(-4, -18, 9, 1, dark);
     bar(-6, -17, 13, 1, dark);
     bar(-7, -16, 15, 3, dark);
@@ -2194,9 +2224,7 @@ class RoagGame extends Game {
         behind,
         back,
         a.facing,
-        ui.Paint()
-          ..filterQuality = ui.FilterQuality.none
-          ..color = ui.Color.fromRGBO(0, 0, 0, a.alpha),
+        _faded(a.alpha),
         a.alpha,
       );
     }
@@ -2216,15 +2244,15 @@ class RoagGame extends Game {
         Critter.rabbit || Critter.cart || Critter.rider => -a.facing,
         _ => a.facing,
       },
-      ui.Paint()
-        ..filterQuality = ui.FilterQuality.none
-        ..colorFilter = butterfly
-            ? const ui.ColorFilter.mode(
+      butterfly
+          ? (ui.Paint()
+              ..filterQuality = ui.FilterQuality.none
+              ..colorFilter = const ui.ColorFilter.mode(
                 ui.Color(0xffffd27b),
                 ui.BlendMode.srcIn,
               )
-            : null
-        ..color = ui.Color.fromRGBO(0, 0, 0, a.alpha),
+              ..color = ui.Color.fromRGBO(0, 0, 0, a.alpha))
+          : _faded(a.alpha),
       a.alpha,
       butterfly
           ? 6

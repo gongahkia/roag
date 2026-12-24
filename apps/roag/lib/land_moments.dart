@@ -103,34 +103,6 @@ class LandMoments {
 }
 
 extension LandArt on WeatherArt {
-  // one gradient for each colour of light, moved and scaled into place.
-  static final _orbs = <int, Paint>{};
-  void _orb(
-    Canvas canvas,
-    double x,
-    double y,
-    double rx,
-    double ry,
-    int rgb,
-    double alpha, [
-    BlendMode mode = BlendMode.plus,
-  ]) {
-    final paint = _orbs[rgb] ??= Paint()
-      ..shader = Gradient.radial(Offset.zero, 1, [
-        Color(rgb),
-        Color(rgb & 0x00ffffff),
-      ]);
-    paint
-      ..blendMode = mode
-      ..color = Color.fromRGBO(255, 255, 255, alpha.clamp(0.0, 1.0));
-    canvas
-      ..save()
-      ..translate(x, y)
-      ..scale(rx, ry)
-      ..drawCircle(Offset.zero, 1, paint)
-      ..restore();
-  }
-
   bool _wetAt(double x, double y) {
     final u = (x / 12).floor(), v = (y / 12).floor();
     if (!terrain.inside(u, v)) return false;
