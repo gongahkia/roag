@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'details.dart';
+import 'high_life.dart';
 import 'rng.dart';
 import 'terrain.dart';
 
@@ -412,6 +413,11 @@ class Growth {
           : 0;
       if (stage > 0) items.add(Detail(Kind.patina, x, y, variant: stage));
     }
+    growRooftops(
+      details,
+      items.add,
+      (age, delay) => _after(age, delay, reached),
+    );
   }
 
   final double day;

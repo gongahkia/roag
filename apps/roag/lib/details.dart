@@ -43,6 +43,7 @@ enum Kind {
   walkway,
   doorstep,
   patina, // how old houses age, by landscape (21a, 23a)
+  rooftop, // what stands on a roof (33)
 }
 
 bool groundLayer(Kind k) =>

@@ -14,6 +14,7 @@ import 'details.dart';
 import 'growth.dart';
 import 'harbour.dart';
 import 'harbour_art.dart';
+import 'high_life.dart';
 import 'land_life.dart';
 import 'landmark_art.dart';
 import 'landmarks.dart';
@@ -39,6 +40,7 @@ import 'wild_art.dart';
 import 'wild_places.dart';
 
 part 'festival_art.dart';
+part 'high_draw.dart';
 part 'pastime_art.dart';
 part 'wader_art.dart';
 
@@ -166,6 +168,7 @@ class RoagGame extends Game {
   // what is on screen now: layout details plus everything grown by [day].
   var _shown = <int, Detail>{};
   var _items = <Detail>[];
+  HighLife? _high; // life on roofs and balconies (33)
   var _alpha = <int, double>{}; // detail key -> opacity, for paths
   double _nextChange = double.infinity;
   final _pathSince = <int, double>{}; // cell -> day it became a path
@@ -823,6 +826,7 @@ class RoagGame extends Game {
     _born.removeWhere((k, _) => !shown.containsKey(k));
     _shown = shown;
     _items = items;
+    _high = HighLife(details, items);
     _alpha = alpha;
     _lap('refresh.items');
     _nextChange = math.min(
@@ -1232,6 +1236,7 @@ class RoagGame extends Game {
       );
       _harbour.lanternLights(canvas, view, clock, season.snow);
       canvas.drawPicture(_lights!);
+      if (zoom >= 2) _drawWindowShapes(canvas, view);
       canvas.restore();
     }
     _weatherArt
@@ -1339,7 +1344,7 @@ class RoagGame extends Game {
     for (final m in _moving.values) {
       (edits[m.y] ??= []).add(m);
     }
-    final rows = <int, List<Object>>{};
+    final rows = <int, List<Object>>{}, ups = <int, List<High>>{};
     int row(double y) => ((y - 1) / cellPixels).floor();
     for (final p in residents.people) {
       final x = p.x + p.dx, y = p.y + p.dy;
@@ -1355,6 +1360,22 @@ class RoagGame extends Game {
     }
     for (final b in _booths(fest)) {
       if (visible(b.x, b.y)) (rows[row(b.y)] ??= []).add(b);
+    }
+    // far out they would be specks, so roofs stay empty.
+    if (_high case final high? when zoom >= 1.5) {
+      for (final m in high.now(
+        clock: clock,
+        night: night,
+        fair: _sky.rain < .2 && _sky.snow < .2,
+        cold: season.winter > .5,
+        visible: (x, y) =>
+            x >= view.left - 6 &&
+            x <= view.right + 6 &&
+            y >= view.top - 4 &&
+            y <= view.bottom + 14,
+      )) {
+        (ups[m.row] ??= []).add(m);
+      }
     }
     for (final v in _seasonalLife(season, night)) {
       if (visible(v.x, v.y)) (rows[row(v.y)] ??= []).add(v);
@@ -1421,6 +1442,9 @@ class RoagGame extends Game {
           final t = m.kind == Landmark.windmill ? clock + _blown : clock;
           m.draw(canvas, atlas, t, day);
         }
+      }
+      for (final m in ups[y] ?? const <High>[]) {
+        _drawHigh(canvas, m);
       }
       for (final m in edits[y] ?? const <BlockMotion>[]) {
         m.draw(canvas, atlas, town, details.layout, clock, season.snow);

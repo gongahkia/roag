@@ -2330,3 +2330,30 @@ picked together, with 33 and 34.
 - **Art.** Columns, vines, gates, corals, mushrooms, reeds and the shrine's hall
   are Urizen sprites. Rocks, stonework, trunks, crowns, the hull, bones,
   bamboo and water are drawn in code.
+
+## 33. Life up high
+
+Roofs, balconies and lit windows have life of their own. It all follows from
+the layout, each building's age and the clock, so nothing is simulated or
+saved, and older towns gain it too.
+
+- **Roofs** fill in over three to ten days. Among houses of two storeys or more
+  that nothing in front hides, about one in six gets a deck and one in six a
+  single piece. Planted step-down roofs are furnished in two cases out of
+  three. Landmarks, grand buildings and roofs with a chimney are left alone.
+- **Each land furnishes its own way:** beehives and awnings (temperate),
+  braziers and logs (tundra), awnings and pots (desert), glowing jars
+  (mushroom), telescopes (crystal), pumpkins (woodland), reclining chairs
+  (coast), drying reeds (marsh), tea and paper lanterns (hills), strung peppers
+  (island). A third of them dry washing in the land's own colours. Single
+  pieces include weathervanes, wind towers, nests and carp streamers.
+- **People** step out on balconies, sit on terraces and cross walkways in fine
+  weather, never more than fourteen in view.
+- **Birds** circle and settle in each land's plumage, and a **cat** walks along
+  level roofs.
+- **Windows:** after dark a shape now and then passes behind a lit window. It
+  only takes light away, so it never shows through a building in front.
+
+People, birds and cats draw from zoom 1.5 and window shapes from zoom 2; further
+out they would be specks. Drawn in code: decks, furniture, washing, birds and
+window shapes. From the pack: people, cats, and some pots and plants.

@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'details.dart';
+import 'high_art.dart';
 import 'landmark_art.dart';
 import 'landmarks.dart';
 import 'rng.dart';
@@ -577,6 +578,19 @@ void drawDetail(
               : flowers.$2,
         );
       }
+    case Kind.rooftop:
+      final h = town?.heightAt(d.x, d.y) ?? 0;
+      if (h == 0) return;
+      drawRooftop(
+        canvas,
+        atlas,
+        land,
+        left,
+        top + _c - (town?.lift(d.x, d.y) ?? 0) - (h + 1) * _c,
+        hash(d.x, d.y, 37),
+        d.variant,
+        look.season.snow,
+      );
     case Kind.patina:
       final h = town?.heightAt(d.x, d.y) ?? 0;
       if (h == 0) return;
