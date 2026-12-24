@@ -2379,3 +2379,9 @@ or saved. Change the layout and they change with it.
   second and third cart pull a hay wagon and a covered carriage.
 - **Art.** The rails, engine, carriages, wagons and cyclist are Urizen sprites.
   The tram, cable car, halts, bridges and end-on carriages are drawn in code.
+
+**Speed of 32 to 34**, against the build before them, on the owner's Mac in the
+app's own browser, median build plus raster per frame: a 140-home town close up
+12.6 to 13.3 ms; at phone size 4.5 to 5.0 ms; zoomed out 12.4 to 13.7 ms (level
+in headless Chrome). The slowest frame while placing blocks went from about 130
+to 140 ms. The pane was hidden, so treat these as comparisons only.

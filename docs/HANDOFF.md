@@ -328,6 +328,8 @@ systems: no needs, jobs, inventories, money or goals.
 | `architecture.dart`, `complexes.dart` | House tiles, shared roofs, and multi-row wings (12a) |
 | `landmarks.dart` | Row patterns to landmarks, and aqueducts |
 | `districts.dart` | Neighbourhoods (12b) |
+| `wild_places.dart` | Where the wild places stand, from the terrain alone (32) |
+| `transit.dart` | Railway, tram and cable routes, and where each car is by the clock (34) |
 | `public_spaces.dart` | Squares, parks, promenades and fields |
 | `harbour.dart` | Boat routes and trips |
 | `growth.dart` | Growth as a function of the day |
@@ -337,7 +339,7 @@ systems: no needs, jobs, inventories, money or goals.
 | File | What it holds |
 |---|---|
 | `scene.dart` | Rows recorded into pictures: buildings, shadows, lights; `SceneCache` keeps unchanged rows, ground and reflections, and bakes images for zoomed-out views and building tiles for zoomed-in ones |
-| `house_art.dart`, `landmark_art.dart`, `harbour_art.dart`, `detail_art.dart` | Code-drawn art on top of the sprites |
+| `house_art.dart`, `landmark_art.dart`, `harbour_art.dart`, `detail_art.dart`, `wild_art.dart`, `high_art.dart`, `transit_art.dart` | Code-drawn art on top of the sprites |
 | `daylight.dart`, `seasons.dart`, `snow.dart`, `weather.dart`, `atmosphere.dart`, `moments.dart` | Light, season, snow, sky and occasional moments, each driven by the day |
 
 **Life**
@@ -347,6 +349,8 @@ systems: no needs, jobs, inventories, money or goals.
 | `residents.dart` | People, pets, ducks and yard animals |
 | `street_life.dart` | Visits, visual occupations, neighbourhood outings (12c.1), places at a celebration (12c.2) and wildlife |
 | `celebrations.dart`, `festival_art.dart` | The season's celebration and the land's own night: evening, venue, kind, lights and stalls (12c.2, 25a) |
+| `high_life.dart`, `high_draw.dart` | What stands on roofs, and who is up there (33) |
+| `transit_draw.dart` | Trains, trams and cabins in the frame loop (34) |
 | `markets.dart` | Market mornings: days, stalls and buyers' places (25b) |
 | `wader_art.dart` | Code-drawn herons, cranes, frogs and salamanders (25d-25f) |
 
@@ -386,7 +390,11 @@ boardwalks, both addressed); nothing since has been played on real devices.
 
 - **First, for a fresh session on a new machine:** read this file and
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
-  repo root (expect 257 passing).
+  repo root (expect 271 passing).
+- **Wild places, life up high and getting about** (DESIGN.md §32 to §34),
+  built on `feat/wild-places`, not merged: thirty sights in the empty land;
+  decks, people, birds, cats and window shapes; a railway, tram and cable car.
+  Nothing new is saved. Not yet tried on a real phone.
 - **Pastime sounds** (DESIGN.md §31), live since 24 December 2026: drums, a
   cooking fire and a punt pole, approved by ear.
 - **Local pastimes** (DESIGN.md §30), live since 24 December 2026: two for
