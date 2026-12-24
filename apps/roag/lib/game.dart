@@ -36,6 +36,7 @@ import 'town.dart';
 import 'weather.dart';
 
 part 'festival_art.dart';
+part 'pastime_art.dart';
 part 'wader_art.dart';
 
 /// The calm builder's world view. Input arrives from the widget layer.
@@ -1224,9 +1225,10 @@ class RoagGame extends Game {
       _fireGlow(canvas, _heart(fest!), 30, fest.strength, night);
     }
     for (final o in residents.tables) {
-      if (o.kind == Share.story && o.alpha > 0) {
+      if (o.lit && o.alpha > 0) {
         _fireGlow(canvas, ui.Offset(o.x, o.y), 24, o.alpha, night);
       }
+      if (o.kind == Share.jars && o.alpha > 0) _jarLight(canvas, o, night);
     }
     _weatherArt
       ..rainbow(canvas, _moments.middle, weather.bow * (1 - night))
@@ -1269,6 +1271,7 @@ class RoagGame extends Game {
     double night, [
     Celebration? fest,
   ]) {
+    _clearDay = (1 - night) * (1 - _sky.rain) * (1 - .7 * _sky.fog);
     // cool grey against daytime snow, pale smoke after dark.
     final smoke = ui.Color.lerp(
       const ui.Color(0x80809199),
@@ -1291,13 +1294,16 @@ class RoagGame extends Game {
     final rows = <int, List<Object>>{};
     int row(double y) => ((y - 1) / cellPixels).floor();
     for (final p in residents.people) {
-      if (p.alpha > 0 && visible(p.x, p.y)) (rows[row(p.y)] ??= []).add(p);
+      final x = p.x + p.dx, y = p.y + p.dy;
+      if (p.alpha > 0 && visible(x, y)) (rows[row(y)] ??= []).add(p);
     }
     for (final a in residents.animals) {
       if (a.alpha > 0 && visible(a.x, a.y)) (rows[row(a.y)] ??= []).add(a);
     }
     for (final o in residents.tables) {
-      if (o.alpha > 0 && visible(o.x, o.y)) (rows[row(o.y)] ??= []).add(o);
+      if (o.alpha > 0 && visible(o.x + o.drift, o.y)) {
+        (rows[row(o.y)] ??= []).add(o);
+      }
     }
     for (final b in _booths(fest)) {
       if (visible(b.x, b.y)) (rows[row(b.y)] ??= []).add(b);
@@ -1384,10 +1390,21 @@ class RoagGame extends Game {
         continue;
       }
       double at(Object m) => switch (m) {
-        Person() => m.y,
+        Person() => m.y + m.dy,
         Animal() => m.y,
-        // a blanket lies under everyone.
-        Table() => m.kind == Share.picnic ? m.y - 9 : m.y - 1,
+        // a blanket lies under everyone; a heap of leaves half hides them.
+        Table() => switch (m.kind) {
+          Share.picnic ||
+          Share.bowls ||
+          Share.pebbles ||
+          Share.tea ||
+          Share.prism ||
+          Share.gems ||
+          Share.punt ||
+          Share.spring => m.y - 9,
+          Share.leaves => m.y,
+          _ => m.y - 1,
+        },
         _Booth() => m.y - .5,
         _ => (m as Visitor).y,
       };
@@ -1408,10 +1425,12 @@ class RoagGame extends Game {
       }
       if (fest != null) _drawGarlands(canvas, y, fest.strength);
     }
+    _drawAloft(canvas, view);
   }
 
   final _plain = ui.Paint();
   double _daylightNight = 0; // how dark it is, for the festival lights
+  double _clearDay = 1; // how much sun there is, for the prism
   final _shadow = ui.Paint()..color = const ui.Color(0x40000000);
   final _outline = SpriteAtlas.outlinePaint(1);
   ui.Paint _outlineFor(double alpha) =>
@@ -1463,7 +1482,22 @@ class RoagGame extends Game {
   }
 
   void _drawPerson(ui.Canvas canvas, Person p) {
-    final x = p.x.roundToDouble(), y = p.y.roundToDouble();
+    final x = (p.x + p.dx).roundToDouble();
+    final y = (p.y + p.dy).roundToDouble();
+    if (p.sink > 0) {
+      // up to the waist in warm water.
+      canvas
+        ..save()
+        ..clipRect(ui.Rect.fromLTWH(x - 12, y - 24, 24, 24))
+        ..translate(0, p.sink.roundToDouble());
+      _drawFigure(canvas, p, x, y);
+      canvas.restore();
+      return;
+    }
+    _drawFigure(canvas, p, x, y);
+  }
+
+  void _drawFigure(ui.Canvas canvas, Person p, double x, double y) {
     if (p.child) return _drawChild(canvas, p, x, y);
     final dance =
         p.doing == Doing.celebrate &&
@@ -1471,11 +1505,12 @@ class RoagGame extends Game {
         (clock * 2.5 + p.home % 7 / 7).floor().isOdd;
     final bob = (p.doing == Doing.walk && (p.stride / 3).floor().isOdd) || dance
         ? -1
-        : 0;
+        : -p.hop.round();
     final bend =
         p.doing == Doing.sit ||
         p.doing == Doing.bask ||
-        p.doing == Doing.share ||
+        (p.table?.sits ?? false) ||
+        p.table?.kind == Share.gems && (p.table!.age + p.slot) % 2.6 < 1.4 ||
         ((p.doing == Doing.farm || p.doing == Doing.work) && p.wait % 2 < .55);
     _shadow.color = ui.Color.fromRGBO(0, 0, 0, .25 * p.alpha);
     canvas.drawOval(ui.Rect.fromLTWH(x - 3.5, y - 1.5, 7, 2.5), _shadow);
@@ -1704,12 +1739,16 @@ class RoagGame extends Game {
         }
       case Share.story:
         _drawSprite(canvas, 'campfire', x, y + 1, 1, paint, a, 10);
+      default:
+        _drawPastime(canvas, o, paint);
     }
   }
 
   // the small figure out of the pack's family tile, at its own size.
   void _drawChild(ui.Canvas canvas, Person p, double x, double y) {
-    final hop = p.doing == Doing.walk && (p.stride / 3).floor().isOdd ? 1 : 0;
+    final hop = p.doing == Doing.walk && (p.stride / 3).floor().isOdd
+        ? 1
+        : p.hop.round();
     _shadow.color = ui.Color.fromRGBO(0, 0, 0, .22 * p.alpha);
     canvas.drawOval(ui.Rect.fromLTWH(x - 2.5, y - 1.5, 5, 2), _shadow);
     final tile = atlas['folk-family'];

@@ -43,7 +43,8 @@ void main() {
       containsAll([Landmark.warehouse, Landmark.market]),
     );
     final seen = <Doing>{}, carried = <String>{};
-    for (var k = 0; k < 4000; k++) {
+    // long enough that chance can't leave a crate at the door (30).
+    for (var k = 0; k < 12000; k++) {
       residents.update(.1, .2);
       final occupied = <int>{};
       for (final p in residents.people) {

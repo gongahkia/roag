@@ -386,7 +386,9 @@ boardwalks, both addressed); nothing since has been played on real devices.
 
 - **First, for a fresh session on a new machine:** read this file and
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
-  repo root (expect 238 passing).
+  repo root (expect 251 passing).
+- **Local pastimes built, not merged** (DESIGN.md §30, branch
+  `feat/local-pastimes`): two for each land, and a faster rare forest glow.
 - **Rare sights everywhere** (DESIGN.md §29), live since 24 December 2026: a
   once-a-year sight for each of the seven older lands.
 - **Speed pass** (DESIGN.md §28), live since 24 December 2026: rain and snow draw much faster, with no visible change.

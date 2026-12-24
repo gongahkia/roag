@@ -54,7 +54,10 @@ void main() {
         expect(r.people.where((p) => p.doing == Doing.share), isEmpty);
       }
     }
-    expect(seen, Share.values.toSet());
+    expect(
+      seen,
+      containsAll([Share.picnic, Share.meal, Share.cards, Share.story]),
+    );
     expect(small, greaterThan(0));
   });
 

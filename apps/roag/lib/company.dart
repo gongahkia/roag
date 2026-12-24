@@ -167,7 +167,11 @@ extension on Residents {
       p
         .._table = null
         ..fx = 0
-        ..fy = 0;
+        ..fy = 0
+        ..dx = 0
+        ..dy = 0
+        ..hop = 0
+        ..sink = 0;
     }
     final mate = p._mate, lead = p._lead;
     p
@@ -288,6 +292,7 @@ extension on Residents {
 
   // places for a parasol: open sand by the sea, a short walk from the homes.
   void _beaches(Details details, _Add add) {
+    _openSand = [];
     if (t.landscape == Landscape.tundra) return;
     final w = t.width, sand = <int>{};
     for (final b in town.storeys.keys) {
@@ -330,6 +335,14 @@ extension on Residents {
       used.add(i);
       add(x, y, Doing.bask, side, 'beach-parasol', true);
     }
+    // clear of the parasols.
+    _openSand = [
+      for (final i in sand)
+        if (!used.any(
+          (j) => (i % w - j % w).abs() < 4 && (i ~/ w - j ~/ w).abs() < 3,
+        ))
+          i,
+    ];
     castles = [
       for (final i in used)
         for (final j in [hash(t.seed, i, 985).isEven ? i - 1 : i + 1])

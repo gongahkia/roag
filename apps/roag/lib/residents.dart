@@ -14,6 +14,7 @@ import 'terrain.dart';
 import 'town.dart';
 
 part 'company.dart';
+part 'pastimes.dart';
 part 'street_life.dart';
 part 'together.dart';
 
@@ -79,6 +80,12 @@ class Person {
   _Slot? _slot; // a place at a celebration
   String? _cheer; // what they bring to it
   double fx = 0, fy = 0; // the celebration place, from their own spot
+  // where they are at a pastime, from where they stood (30): along, up, and
+  // how deep in the water.
+  double dx = 0, dy = 0, hop = 0, sink = 0;
+
+  /// what they are sharing, once they are there.
+  Table? get table => doing == Doing.share ? _table : null;
   String? get holding => _slot != null
       ? _cheer
       : _table != null
@@ -163,6 +170,8 @@ class Residents {
 
   /// still water near the homes: ducks, dragonflies and skaters (21b).
   final pond = <int>[];
+  final _banks = <int>[], _sands = <int>[]; // where pastimes can be (30)
+  var _openSand = <int>[];
   LandSites? land; // seasonal life on land (23b)
   // seconds each cell has stayed deeply worn; after three game days beside
   // a road or lane it becomes a lane itself (20c, slowed in 21e).
@@ -341,6 +350,7 @@ class Residents {
 
     _season(day);
     _streetLife(details);
+    _shores(details);
     celebrations = Celebrations(details);
     markets = Markets(details);
     _pitch();

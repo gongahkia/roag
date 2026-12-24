@@ -2246,3 +2246,43 @@ nothing is simulated or saved. `LandMoments.rareDay` picks the day.
 - **Pack sprites:** the whales, the reindeer (the recoloured llama of 23b) and
   some of the flowers. **Drawn in code:** antlers, spray, small blossoms,
   leaves, stars and all the glows.
+
+## 30 · Local pastimes
+
+Each land has two pastimes of its own, on top of the shared picnics, meals,
+cards and stories (23d). They work the same way: a few free neighbours gather,
+stay 25 to 45 seconds and wander off. There are no routines and nothing is
+saved. `pastimes.dart` holds the rules and `pastime_art.dart` the drawing.
+
+| Land | Pastimes |
+|---|---|
+| Temperate | Lawn bowls · toy boats on a lake |
+| Tundra | Ice fishing · snowball fights (both only when snow lies) |
+| Desert | Flying a hawk · a pebble game in the sand |
+| Mushroom forest | Soup from one big pot · catching glowing specks in jars at dusk |
+| Crystal highlands | Rainbows through a prism · hunting for gems |
+| Autumn woodland | Jumping in leaf piles · roasting chestnuts |
+| Tropical coast | Beach ball · drums at dusk |
+| Misty marsh | Punting · frog races |
+| Terraced hills | Kite flying · tea outdoors |
+| Volcanic island | Soaking in a hot spring · cooking on warm ground |
+
+- **How often.** When someone has an idea, it is a local one about half the
+  time, in place of a usual one. The limit on gatherings at once is unchanged,
+  so streets are no busier.
+- **Where.** On open ground clear of fields, gardens, paddocks and market
+  stalls. Toy boats, ice fishing, punting and bathing need a lake near the
+  homes, and beach ball needs sand, so towns without them never see those.
+- **Moving about.** Nobody's real position changes: `Person.dx`, `dy`, `hop` and
+  `sink` only shift where they are drawn. Punts and baths finish before anyone
+  leaves, even in the rain, so nobody jumps back to the bank.
+- **Pack sprites:** toy boats, bucket, fires, mugs, jars, prism, gems, teapot,
+  cups, cooking pot, rods and hawk. **Drawn in code:** kites, balls, bowls,
+  snowballs, punts, drums, frogs, leaf piles, soup pot, pan, mats and steam.
+- **No new sounds.** The drums are silent.
+- **Speed.** Two big towns took the same time per frame as before (about 4 to
+  5 ms). Kites and jars in full swing added nothing measurable.
+
+The mushroom forest's rare glow (29) is now drawn in one call. Zoomed right
+out it adds under 1 ms a frame, where it used to add about 2.5 ms on the same
+Mac.
