@@ -164,6 +164,79 @@ class _WebSound implements Sound {
     source.start();
   }
 
+  @override
+  void hit(String name, double at, {double gain = 1, double rate = 1}) {
+    final ctx = _ctx, out = _sounds;
+    if (ctx == null || out == null || _muted) return;
+    // a puff of noise through a filter: up fast, then dying away.
+    void puff(
+      String type,
+      double hz,
+      double level,
+      double rise,
+      double fall, {
+      double q = .7,
+      double? to,
+    }) {
+      final amp = _gain(out);
+      amp.gain
+        ..setValueAtTime(0, at)
+        ..linearRampToValueAtTime(level * gain, at + rise)
+        ..setTargetAtTime(0, at + rise, fall);
+      final band = ctx.createBiquadFilter()
+        ..type = type
+        ..connect(amp);
+      band.Q.value = q;
+      band.frequency.setValueAtTime(hz * rate, at);
+      if (to != null) {
+        band.frequency.exponentialRampToValueAtTime(
+          to * rate,
+          at + rise + fall,
+        );
+      }
+      ctx.createBufferSource()
+        ..buffer = _noise
+        ..loop = true
+        ..connect(band)
+        ..start(at, _random.nextDouble())
+        ..stop(at + rise + fall * 6);
+    }
+
+    void drop(double from, double to, double level, double fall, double when) {
+      final amp = _gain(out);
+      amp.gain
+        ..setValueAtTime(0, when)
+        ..linearRampToValueAtTime(level * gain, when + .004)
+        ..setTargetAtTime(0, when + .005, fall);
+      final o = _osc('sine', from * rate, amp);
+      o.frequency
+        ..setValueAtTime(from * rate, when)
+        ..exponentialRampToValueAtTime(to * rate, when + fall);
+      o
+        ..start(when)
+        ..stop(when + fall * 7);
+    }
+
+    switch (name) {
+      case 'drum': // a palm on a low skin
+        drop(128, 92, .17, .13, at);
+        puff('lowpass', 700, .03, .003, .02);
+      case 'drumhi': // fingers on a smaller one
+        drop(236, 188, .085, .07, at);
+        puff('bandpass', 1400, .025, .002, .014);
+      case 'ember': // the fire's low breath
+        puff('lowpass', 420, .03, .5, .4);
+      case 'crackle':
+        puff('bandpass', 2300, .3, .001, .008, q: 1.4);
+      case 'splash': // the pole goes in, and a few drops follow
+        puff('bandpass', 900, .16, .05, .14, to: 420);
+        for (var k = 0; k < 3; k++) {
+          final hz = 620 + _random.nextDouble() * 500;
+          drop(hz, hz * 1.5, .024, .03, at + .16 + k * .09);
+        }
+    }
+  }
+
   // a far-off jungle bird (24a): a falling whistle, a rising trill or a
   // low, slow coo. Made here, so there is nothing more to download.
   void _call(double now, double gain, double rate) {

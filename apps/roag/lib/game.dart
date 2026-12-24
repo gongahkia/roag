@@ -27,6 +27,7 @@ import 'scene.dart';
 import 'seasonal_life.dart';
 import 'seasons.dart';
 import 'snow.dart';
+import 'pastime_sound.dart';
 import 'sound.dart';
 import 'sprites.dart';
 import 'street_music.dart';
@@ -67,6 +68,8 @@ class RoagGame extends Game {
   double _mixAt = 0, _pathSoundAt = -9, _waveAt = 2, _birdAt = 9, _sfxAt = 0;
   late final _street = StreetMusic(seed);
   Busker? _busker; // the street musician in earshot
+  final _pastimeSound = PastimeSound();
+  bool _drumming = false; // hand drums are being heard
   int _sfxCount = 0;
   final _random = math.Random();
 
@@ -475,12 +478,54 @@ class RoagGame extends Game {
     }
     for (final (n, at, seconds) in _street.due(
       now,
-      _busker,
+      _drumming ? null : _busker,
       last: _player.last,
       quiet: _player.quiet(now),
     )) {
       sound.note(n, at, seconds);
     }
+  }
+
+  // the sounds of whatever pastime is nearest the middle of the view (31).
+  void _playPastimes() {
+    final now = sound.time;
+    if (!ambient || now < 0) return;
+    final o = _findPastime();
+    // drums keep out of the music's way, and fade before a piece begins.
+    var drums = 1.0;
+    if (music && sound.musicVolume > 0) {
+      if (_player.playingAt(now) || _street.playingAt(now)) {
+        drums = 0;
+      } else {
+        drums = (_player.quiet(now) / 4).clamp(0.0, 1.0);
+      }
+    }
+    _drumming = o?.kind == Share.drums && drums > 0;
+    for (final h in _pastimeSound.due(now, o, drums: drums)) {
+      sound.hit(h.clip, h.at, gain: h.gain, rate: h.rate);
+    }
+  }
+
+  Earshot? _findPastime() {
+    if (zoom < 2) return null; // too far off to hear
+    Earshot? best;
+    var nearest = 1.0;
+    for (final o in residents.tables) {
+      if (!PastimeSound.audible.contains(o.kind)) continue;
+      if (o.age <= 0 || o.guests.isEmpty) continue;
+      final dx = (o.x + o.drift - camera.x).abs() * 2 * zoom / screen.x;
+      final dy = (o.y - camera.y).abs() * 2 * zoom / screen.y;
+      final away = math.max(dx, dy);
+      if (away >= nearest) continue;
+      nearest = away;
+      best = (
+        key: hash(o.cell, o.kind.index),
+        kind: o.kind,
+        age: o.age,
+        level: (1 - .7 * away) * (.55 + .45 * ((zoom - 2) / 3).clamp(0, 1)),
+      );
+    }
+    return best;
   }
 
   // the musician nearest the middle of the view. Whoever is already playing
@@ -817,6 +862,7 @@ class RoagGame extends Game {
     _lap('refresh');
     _mix();
     _playMusic();
+    _playPastimes();
     _lap('audio');
     final sky = _sky;
     _blown += dt * sky.wind * 1.6;

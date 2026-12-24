@@ -386,7 +386,9 @@ boardwalks, both addressed); nothing since has been played on real devices.
 
 - **First, for a fresh session on a new machine:** read this file and
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
-  repo root (expect 251 passing).
+  repo root (expect 257 passing).
+- **Pastime sounds built, not merged** (DESIGN.md §31, branch
+  `feat/pastime-sounds`): drums, a cooking fire and a punt pole, approved by ear.
 - **Local pastimes** (DESIGN.md §30), live since 24 December 2026: two for
   each land, and a faster rare forest glow.
 - **Rare sights everywhere** (DESIGN.md §29), live since 24 December 2026: a

@@ -240,7 +240,7 @@ extension on RoagGame {
           bar(dx - 3, dy - 6, 6, 6, _ink);
           bar(dx - 2, dy - 4, 4, 3, _bright[k * 2]);
           bar(dx - 3, dy - 6, 6, 2, 0xfff0dcb4);
-          final beat = (t * 2.4 + k * .5) % 1;
+          final beat = (t * PastimeSound.beats + k * .5) % 1;
           if (t > 0 && beat < .3) {
             bar(dx - 4, dy - 8 - beat * 6, 1, 1, 0xfffff0c8, .8);
             bar(dx + 3, dy - 8 - beat * 6, 1, 1, 0xfffff0c8, .8);
@@ -258,7 +258,7 @@ extension on RoagGame {
         if (o.ease == 1 && o.guests.isNotEmpty) {
           final p = o.guests.first;
           final hx = p.x + p.dx - x + p.facing * -4;
-          final lean = math.sin(t * 1.6) * 2;
+          final lean = math.sin(t * PastimeSound.stroke) * 2;
           for (var k = 0; k < 18; k++) {
             bar(
               (hx - p.facing * (lean * k / 18)).roundToDouble(),

@@ -2279,10 +2279,27 @@ saved. `pastimes.dart` holds the rules and `pastime_art.dart` the drawing.
 - **Pack sprites:** toy boats, bucket, fires, mugs, jars, prism, gems, teapot,
   cups, cooking pot, rods and hawk. **Drawn in code:** kites, balls, bowls,
   snowballs, punts, drums, frogs, leaf piles, soup pot, pan, mats and steam.
-- **No new sounds.** The drums are silent.
+- **Sounds** came later, in 31.
 - **Speed.** Two big towns took the same time per frame as before (about 4 to
   5 ms). Kites and jars in full swing added nothing measurable.
 
 The mushroom forest's rare glow (29) is now drawn in one call. Zoomed right
 out it adds under 1 ms a frame, where it used to add about 2.5 ms on the same
 Mac.
+
+## 31 · Pastime sounds
+
+Three quiet sounds for the local pastimes (30). The owner approved them by ear.
+
+- **Drums at dusk** (coast): a low and a high hand drum in an eight-beat
+  pattern that turns round every fourth bar. They play only between pieces of
+  music and street tunes, and fade out before the next piece. No street tune
+  starts over them.
+- **Cooking fire** (soup and chestnuts): uneven crackles over a low breath.
+- **Punt pole** (marsh): a soft splash and a few drops at each stroke.
+- **In time with the picture.** `PastimeSound` works from the pastime's own
+  clock, and the drawing uses the same beat and stroke. Nothing plays while
+  paused.
+- **Only the nearest is heard,** softer from further off and silent when zoomed
+  far out. They follow the sound volume, not the music volume.
+- Made with Web Audio (`Sound.hit`), so there is nothing more to download.
