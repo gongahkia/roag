@@ -167,7 +167,7 @@ systems: no needs, jobs, inventories, money or goals.
 - **State at the end of 20 December 2026.** Milestones 0–19d, 16b, 20a–c
   and 21a–e are done and pushed to `origin/main`; all 175 tests passed at
   21e (`8ab269e1`). On 22 December 2026 the owner had 20, 21,
-  20d and then 22 deployed: **the live site is `e217e062`** (22, plus all of 23 to 26, smoother big towns, the trackpad fix,
+  20d and then 22 deployed: **the live site is `52c8942f`** (22, plus all of 23 to 27, smoother big towns, the trackpad fix,
   night boats on small lakes and opening before the whole map is painted, plus
   Undo and Redo kept clear of Menu on phones, plus early downloads in
   `web/index.html`, plus recorded sounds in Safari and narrow
@@ -387,8 +387,8 @@ boardwalks, both addressed); nothing since has been played on real devices.
 - **First, for a fresh session on a new machine:** read this file and
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
   repo root (expect 237 passing).
-- **Milestone 27 is built, not merged** (DESIGN.md §27, branch
-  `feat/new-land-moments`): seasonal rice, field work, and new skies and lights
+- **Milestone 27 is built** (DESIGN.md §27) and live since 24 December 2026:
+  seasonal rice, field work, and new skies and lights
   for the marsh, hills and island. The owner doesn't want simulated "daily
   lives" for residents, as it would be hard to keep fast; don't offer it.
 - **Milestone 26 is built** (DESIGN.md §26) and live since 24 December 2026:
