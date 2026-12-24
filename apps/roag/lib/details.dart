@@ -7,6 +7,7 @@ import 'rng.dart';
 import 'scene.dart' show TownLayout;
 import 'terrain.dart';
 import 'town.dart';
+import 'transit.dart';
 import 'wild_places.dart';
 
 part 'districts.dart';
@@ -44,13 +45,16 @@ enum Kind {
   doorstep,
   patina, // how old houses age, by landscape (21a, 23a)
   rooftop, // what stands on a roof (33)
+  rail, // a cell of railway or tram track (34)
+  station, // a railway halt, two cells wide
 }
 
 bool groundLayer(Kind k) =>
     k.index <= Kind.pier.index ||
     k == Kind.square ||
     k == Kind.park ||
-    k == Kind.promenade;
+    k == Kind.promenade ||
+    k == Kind.rail;
 
 /// one thing that grew out of the town's layout. [key] stays the same while
 /// the thing is still there, so it can fade in once and out once.
@@ -549,6 +553,7 @@ class Details {
       }
     }
 
+    _transit(open);
     for (final d in items) {
       byKey[d.key] = d;
     }
@@ -573,6 +578,41 @@ class Details {
   final items = <Detail>[];
   final byKey = <int, Detail>{};
 
+  /// the railway to a far hamlet and the tram, if there are any (34).
+  Track? railway, tram;
+  final rails = <int>{}; // cells the railway keeps clear
+
+  void _transit(bool Function(int, int) open) {
+    final t = town.terrain, w = t.width;
+    railway = layRailway(this, open);
+    tram = findTram(this);
+    void lay(Track line, int extra) {
+      for (var k = 0; k < line.cells.length; k++) {
+        final i = line.cells[k];
+        final wet = t.ground[i] == Ground.river ? railBridge : 0;
+        items.add(
+          Detail(
+            Kind.rail,
+            i % w,
+            i ~/ w,
+            variant: extra == 0 ? 0 : 1,
+            mask: line.sides(k) | extra | wet,
+          ),
+        );
+      }
+    }
+
+    if (railway case final line?) {
+      rails.addAll(line.cells);
+      for (final s in line.stations) {
+        rails.addAll([s, s + 1]);
+        items.add(Detail(Kind.station, s % w, s ~/ w));
+      }
+      lay(line, 0);
+    }
+    if (tram case final line?) lay(line, railStreet);
+  }
+
   /// what the town has left standing out in the wild (32).
   late final wild = standingWild(this);
 
@@ -581,6 +621,7 @@ class Details {
       paths.containsKey(i) ||
       gardens.contains(i) ||
       yards.contains(i) ||
+      rails.contains(i) ||
       spaces.containsKey(i);
 
   // links every doorstep into one network: repeatedly grow the cheapest route
@@ -629,7 +670,7 @@ class Details {
     // all is already settled by the layout's reach).
     final span = Float64List(n);
     final prev = Int32List(n)..fillRange(0, n, -1);
-    final heap = _Heap();
+    final heap = CellHeap();
     void join(int i) {
       tree[i] = 1;
       dist[i] = 0;
@@ -836,7 +877,7 @@ int _bits(int m) {
 int _freeSide(int mask) => mask & 1 != 0 && mask & 16 == 0 ? -1 : 1;
 
 // min-heap of (cell, priority), ties broken by cell index.
-class _Heap {
+class CellHeap {
   final _cells = <int>[];
   final _keys = <double>[];
   bool get isNotEmpty => _cells.isNotEmpty;

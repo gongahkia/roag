@@ -35,6 +35,8 @@ import 'street_music.dart';
 import 'terrain.dart';
 import 'terrain_image.dart';
 import 'town.dart';
+import 'transit.dart';
+import 'transit_art.dart';
 import 'weather.dart';
 import 'wild_art.dart';
 import 'wild_places.dart';
@@ -42,6 +44,7 @@ import 'wild_places.dart';
 part 'festival_art.dart';
 part 'high_draw.dart';
 part 'pastime_art.dart';
+part 'transit_draw.dart';
 part 'wader_art.dart';
 
 /// The calm builder's world view. Input arrives from the widget layer.
@@ -169,6 +172,7 @@ class RoagGame extends Game {
   var _shown = <int, Detail>{};
   var _items = <Detail>[];
   HighLife? _high; // life on roofs and balconies (33)
+  Transit? _transit; // trains, trams and cable cars (34)
   var _alpha = <int, double>{}; // detail key -> opacity, for paths
   double _nextChange = double.infinity;
   final _pathSince = <int, double>{}; // cell -> day it became a path
@@ -827,6 +831,7 @@ class RoagGame extends Game {
     _shown = shown;
     _items = items;
     _high = HighLife(details, items);
+    _transit = Transit(details);
     _alpha = alpha;
     _lap('refresh.items');
     _nextChange = math.min(
@@ -1238,6 +1243,7 @@ class RoagGame extends Game {
       canvas.drawPicture(_lights!);
       if (zoom >= 2) _drawWindowShapes(canvas, view);
       canvas.restore();
+      _transitLights(canvas, view, night);
     }
     _weatherArt
       ..ashSunset(canvas, view.intersect(world), t, pink)
@@ -1377,6 +1383,9 @@ class RoagGame extends Game {
         (ups[m.row] ??= []).add(m);
       }
     }
+    for (final c in _traffic(visible)) {
+      (rows[row(c.y)] ??= []).add(c);
+    }
     for (final v in _seasonalLife(season, night)) {
       if (visible(v.x, v.y)) (rows[row(v.y)] ??= []).add(v);
     }
@@ -1481,6 +1490,7 @@ class RoagGame extends Game {
           _ => m.y - 1,
         },
         _Booth() => m.y - .5,
+        _Car() => m.y,
         _ => (m as Visitor).y,
       };
       movers.sort((a, b) => at(a).compareTo(at(b)));
@@ -1494,12 +1504,15 @@ class RoagGame extends Game {
             _drawTable(canvas, m);
           case _Booth():
             _drawBooth(canvas, m);
+          case _Car():
+            m.draw(canvas);
           case Visitor():
             _drawVisitor(canvas, m);
         }
       }
       if (fest != null) _drawGarlands(canvas, y, fest.strength);
     }
+    _drawCables(canvas, view, season.snow);
     _drawAloft(canvas, view);
   }
 
@@ -1557,8 +1570,10 @@ class RoagGame extends Game {
   }
 
   void _drawPerson(ui.Canvas canvas, Person p) {
+    // out of the tram's way, then back.
+    final aside = _transit?.aside(p.x, p.y, clock) ?? 0;
     final x = (p.x + p.dx).roundToDouble();
-    final y = (p.y + p.dy).roundToDouble();
+    final y = (p.y + p.dy + aside).roundToDouble();
     if (p.sink > 0) {
       // up to the waist in warm water.
       canvas
@@ -2416,7 +2431,8 @@ class RoagGame extends Game {
       canvas.drawOval(ui.Rect.fromLTWH(behind - 5, back - 1.5, 10, 2), _shadow);
       _drawSprite(
         canvas,
-        'works-wagon',
+        const ['works-wagon', 'wagon-hay', 'carriage', 'wagon-crates'][a.look %
+            4],
         behind,
         back,
         a.facing,
@@ -2457,6 +2473,22 @@ class RoagGame extends Game {
           : 12,
       butterfly && math.sin(phase * 15) < 0 ? 2 : null,
     );
+    if (a.kind == Critter.cyclist) {
+      // the cyclist's own colour, above the wheels.
+      final tile = atlas[a.sprite];
+      canvas.save();
+      if (a.facing < 0) {
+        canvas.translate(x * 2, 0);
+        canvas.scale(-1, 1);
+      }
+      canvas.drawImageRect(
+        atlas.image,
+        ui.Rect.fromLTWH(tile.left, tile.top, 12, 8),
+        ui.Rect.fromLTWH(x - 6, y - 12, 12, 8),
+        _tinted(highCoats[a.look * 2 % 6], a.alpha, ui.BlendMode.srcIn),
+      );
+      canvas.restore();
+    }
     if (a.kind == Critter.rider) {
       // the rider's own part of the tile, so they stand out from the horse.
       final tile = atlas[a.sprite], right = a.facing > 0;

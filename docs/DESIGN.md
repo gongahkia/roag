@@ -2357,3 +2357,25 @@ saved, and older towns gain it too.
 People, birds and cats draw from zoom 1.5 and window shapes from zoom 2; further
 out they would be specks. Drawn in code: decks, furniture, washing, birds and
 window shapes. From the pack: people, cats, and some pots and plants.
+
+## 34. Getting about
+
+Larger towns grow ways to get about. Where each one runs follows from the
+blocks, and where each car is follows from the clock, so nothing is simulated
+or saved. Change the layout and they change with it.
+
+- **Railway.** One small train between the main town and the furthest hamlet it
+  can reach, for towns of forty buildings or more with a hamlet of at least two
+  doors 14 to 60 cells away. The line has few bends, crosses roads and rivers
+  square on, and keeps off gardens, yards and wild places. Each end has a halt
+  that nothing in front hides. The train waits 24 seconds at each.
+- **Tram.** One tram on the longest straight east-west street, if that is at
+  least fourteen cells long in a town of fifty buildings. People step aside.
+- **Cable car.** Two cabins between two towers of four storeys or more, 9 to 34
+  cells apart, with only low roofs between. One line, or two from 160 buildings.
+  Windmills never carry one. Cabins follow the land: baskets, gems, paper
+  lanterns, spotted caps.
+- **On the roads.** Cyclists by day, except in the tundra, desert and marsh. A
+  second and third cart pull a hay wagon and a covered carriage.
+- **Art.** The rails, engine, carriages, wagons and cyclist are Urizen sprites.
+  The tram, cable car, halts, bridges and end-on carriages are drawn in code.

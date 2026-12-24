@@ -32,1440 +32,1496 @@
    99,
    1
   ],
-  "cat": [
+  "carriage": [
    113,
+   1
+  ],
+  "cat": [
+   127,
    1
   ],
   "civic-bell": [
-   127,
+   141,
    1
   ],
   "coast-banana": [
-   141,
+   155,
    1
   ],
   "coast-coconut": [
-   155,
+   169,
    1
   ],
   "coast-coral": [
-   169,
+   183,
    1
   ],
   "coast-elephant": [
-   183,
+   197,
    1
   ],
   "coast-pearl": [
-   197,
+   211,
    1
   ],
   "cobble-a": [
-   211,
+   225,
    1
   ],
   "cobble-b": [
-   225,
+   239,
    1
   ],
   "cottage0": [
-   239,
+   253,
    1
   ],
   "cottage1": [
-   253,
+   267,
    1
   ],
   "cottage2": [
-   267,
+   281,
    1
   ],
   "cottage3": [
-   281,
+   295,
    1
   ],
   "cottage4": [
-   295,
+   309,
    1
   ],
   "cottage5": [
-   309,
+   323,
    1
   ],
   "cottage6": [
-   323,
+   337,
    1
   ],
   "council-house": [
-   337,
+   351,
    1
   ],
   "court-shrub": [
-   351,
+   365,
    1
   ],
   "court-well": [
-   365,
+   379,
    1
   ],
   "craft-chimney": [
-   379,
+   393,
    1
   ],
   "craft-hanging-sign": [
-   393,
+   407,
    1
   ],
   "craft-sign": [
-   407,
+   421,
+   1
+  ],
+  "cyclist": [
+   435,
    1
   ],
   "dirt": [
-   421,
-   1
+   1,
+   15
   ],
   "easel": [
-   435,
-   1
+   15,
+   15
   ],
   "ember-berries": [
-   1,
+   29,
    15
   ],
   "ember-brazier": [
-   15,
+   43,
    15
   ],
   "ember-peak": [
-   29,
+   57,
    15
   ],
   "ember-pepper": [
-   43,
+   71,
    15
   ],
   "ember-torch": [
-   57,
+   85,
    15
   ],
   "farm-cabbage": [
-   71,
+   99,
    15
   ],
   "farm-carrot": [
-   85,
+   113,
    15
   ],
   "farm-corn": [
-   99,
+   127,
    15
   ],
   "farm-hay": [
-   113,
+   141,
    15
   ],
   "farm-scarecrow": [
-   127,
+   155,
    15
   ],
   "farm-sprouts": [
-   141,
+   169,
    15
   ],
   "farm-trough": [
-   155,
+   183,
    15
   ],
   "ferry-barrel": [
-   169,
+   197,
    15
   ],
   "ferry-crate": [
-   183,
+   211,
    15
   ],
   "fishing-rod": [
-   197,
+   225,
    15
   ],
   "fishing-skiff": [
-   211,
+   239,
    15
   ],
   "flower-pot": [
-   225,
+   253,
    15
   ],
   "folk-family": [
-   239,
+   267,
    15
   ],
   "folk-r00-c104": [
-   253,
+   281,
    15
   ],
   "folk-r00-c105": [
-   267,
+   295,
    15
   ],
   "folk-r00-c106": [
-   281,
+   309,
    15
   ],
   "folk-r00-c107": [
-   295,
+   323,
    15
   ],
   "folk-r00-c108": [
-   309,
+   337,
    15
   ],
   "folk-r00-c109": [
-   323,
+   351,
    15
   ],
   "folk-r00-c110": [
-   337,
+   365,
    15
   ],
   "folk-r00-c111": [
-   351,
+   379,
    15
   ],
   "folk-r00-c112": [
-   365,
+   393,
    15
   ],
   "folk-r00-c113": [
-   379,
+   407,
    15
   ],
   "folk-r00-c114": [
-   393,
+   421,
    15
   ],
   "folk-r00-c115": [
-   407,
+   435,
    15
   ],
   "folk-r00-c116": [
-   421,
-   15
+   1,
+   29
   ],
   "folk-r00-c117": [
-   435,
-   15
+   15,
+   29
   ],
   "folk-r00-c118": [
-   1,
+   29,
    29
   ],
   "folk-r00-c119": [
-   15,
+   43,
    29
   ],
   "folk-r00-c120": [
-   29,
+   57,
    29
   ],
   "folk-r00-c121": [
-   43,
+   71,
    29
   ],
   "folk-r00-c122": [
-   57,
+   85,
    29
   ],
   "folk-r00-c123": [
-   71,
+   99,
    29
   ],
   "folk-r00-c124": [
-   85,
+   113,
    29
   ],
   "folk-r00-c125": [
-   99,
+   127,
    29
   ],
   "folk-r00-c126": [
-   113,
+   141,
    29
   ],
   "folk-r00-c127": [
-   127,
+   155,
    29
   ],
   "folk-r00-c128": [
-   141,
+   169,
    29
   ],
   "folk-r00-c129": [
-   155,
+   183,
    29
   ],
   "folk-r00-c130": [
-   169,
+   197,
    29
   ],
   "folk-r00-c131": [
-   183,
+   211,
    29
   ],
   "folk-r00-c132": [
-   197,
+   225,
    29
   ],
   "folk-r00-c133": [
-   211,
+   239,
    29
   ],
   "folk-r01-c104": [
-   225,
+   253,
    29
   ],
   "folk-r01-c105": [
-   239,
+   267,
    29
   ],
   "folk-r01-c106": [
-   253,
+   281,
    29
   ],
   "folk-r01-c107": [
-   267,
+   295,
    29
   ],
   "folk-r01-c108": [
-   281,
+   309,
    29
   ],
   "folk-r01-c109": [
-   295,
+   323,
    29
   ],
   "folk-r01-c110": [
-   309,
+   337,
    29
   ],
   "folk-r01-c111": [
-   323,
+   351,
    29
   ],
   "folk-r01-c112": [
-   337,
+   365,
    29
   ],
   "folk-r01-c113": [
-   351,
+   379,
    29
   ],
   "folk-r01-c114": [
-   365,
+   393,
    29
   ],
   "folk-r01-c115": [
-   379,
+   407,
    29
   ],
   "folk-r01-c116": [
-   393,
+   421,
    29
   ],
   "folk-r01-c117": [
-   407,
+   435,
    29
   ],
   "folk-r01-c118": [
-   421,
-   29
+   1,
+   43
   ],
   "folk-r01-c119": [
-   435,
-   29
+   15,
+   43
   ],
   "folk-r01-c120": [
-   1,
+   29,
    43
   ],
   "folk-r01-c121": [
-   15,
+   43,
    43
   ],
   "folk-r01-c122": [
-   29,
+   57,
    43
   ],
   "folk-r01-c123": [
-   43,
+   71,
    43
   ],
   "folk-r01-c124": [
-   57,
+   85,
    43
   ],
   "folk-r01-c125": [
-   71,
+   99,
    43
   ],
   "folk-r01-c126": [
-   85,
+   113,
    43
   ],
   "folk-r01-c127": [
-   99,
+   127,
    43
   ],
   "folk-r01-c128": [
-   113,
+   141,
    43
   ],
   "folk-r01-c129": [
-   127,
+   155,
    43
   ],
   "folk-r01-c130": [
-   141,
+   169,
    43
   ],
   "folk-r01-c131": [
-   155,
+   183,
    43
   ],
   "folk-r01-c132": [
-   169,
+   197,
    43
   ],
   "folk-r01-c133": [
-   183,
+   211,
    43
   ],
   "footbridge-ew": [
-   197,
+   225,
    43
   ],
   "footbridge-ns": [
-   211,
+   239,
    43
   ],
   "garden-table": [
-   225,
+   253,
    43
   ],
   "gate-sign": [
-   239,
+   267,
    43
   ],
   "grass0": [
-   253,
+   281,
    43
   ],
   "grass1": [
-   267,
+   295,
    43
   ],
   "habitat-bent-tree": [
-   281,
+   309,
    43
   ],
   "habitat-broad-leaf": [
-   295,
+   323,
    43
   ],
   "habitat-dolphin-fish": [
-   309,
+   337,
    43
   ],
   "habitat-duck": [
-   323,
+   351,
    43
   ],
   "habitat-flowering-sprig": [
-   337,
+   365,
    43
   ],
   "habitat-grass-a": [
-   351,
+   379,
    43
   ],
   "habitat-grass-b": [
-   365,
+   393,
    43
   ],
   "habitat-grass-c": [
-   379,
+   407,
    43
   ],
   "habitat-leafy-flower": [
-   393,
+   421,
    43
   ],
   "habitat-leafy-shoot": [
-   407,
+   435,
    43
   ],
   "habitat-palm-a": [
-   421,
-   43
+   1,
+   57
   ],
   "habitat-palm-b": [
-   435,
-   43
+   15,
+   57
   ],
   "habitat-red-flower": [
-   1,
+   29,
    57
   ],
   "habitat-rounded-shrub": [
-   15,
+   43,
    57
   ],
   "habitat-tree": [
-   29,
+   57,
    57
   ],
   "habitat-violet-flower": [
-   43,
+   71,
    57
   ],
   "habitat-wild-grass": [
-   57,
+   85,
    57
   ],
   "hamlet-axe": [
-   71,
+   99,
    57
   ],
   "hamlet-bucket": [
-   85,
+   113,
    57
   ],
   "hamlet-net": [
-   99,
+   127,
    57
   ],
   "hamlet-rope": [
-   113,
+   141,
    57
   ],
   "hamlet-sack": [
-   127,
+   155,
    57
   ],
   "hamlet-saw": [
-   141,
+   169,
    57
   ],
   "hills-gate": [
-   155,
+   183,
    57
   ],
   "hills-noodles": [
-   169,
+   197,
    57
   ],
   "hills-radish": [
-   183,
+   211,
    57
   ],
   "hills-rice": [
-   197,
+   225,
    57
   ],
   "hills-temple": [
-   211,
+   239,
    57
   ],
   "initiative-pilot-boat": [
-   225,
+   253,
    57
   ],
   "interior-door": [
-   239,
+   267,
    57
   ],
   "interior-wall": [
-   253,
+   281,
    57
   ],
   "interior-window": [
-   267,
+   295,
    57
   ],
   "land-acorn": [
-   281,
+   309,
    57
   ],
   "land-apple": [
-   295,
+   323,
    57
   ],
   "land-bear": [
-   309,
+   337,
    57
   ],
   "land-orange": [
-   323,
+   351,
    57
   ],
   "land-pumpkin": [
-   337,
+   365,
    57
   ],
   "land-snail": [
-   351,
+   379,
    57
   ],
   "land-tortoise": [
-   365,
+   393,
    57
   ],
   "land-unicorn": [
-   379,
+   407,
    57
   ],
   "long-table": [
-   393,
+   421,
    57
   ],
   "market-basket": [
-   407,
+   435,
    57
   ],
   "market-canopy": [
-   421,
-   57
+   1,
+   71
   ],
   "marsh-cranberry": [
-   435,
-   57
+   15,
+   71
   ],
   "marsh-cress": [
-   1,
+   29,
    71
   ],
   "marsh-shrimp": [
-   15,
+   43,
    71
   ],
   "mushroom": [
-   29,
+   57,
    71
   ],
   "music-bellhouse": [
-   43,
+   71,
    71
   ],
   "oak": [
-   57,
+   85,
    71
   ],
   "oak-winter": [
-   71,
+   99,
    71
   ],
   "polar-pines": [
-   85,
+   113,
+   71
+  ],
+  "rail-coach": [
+   127,
+   71
+  ],
+  "rail-engine": [
+   141,
+   71
+  ],
+  "rail-engine-back": [
+   155,
+   71
+  ],
+  "rail-ew": [
+   169,
+   71
+  ],
+  "rail-ne": [
+   183,
+   71
+  ],
+  "rail-ns": [
+   197,
+   71
+  ],
+  "rail-nw": [
+   211,
+   71
+  ],
+  "rail-se": [
+   225,
+   71
+  ],
+  "rail-sw": [
+   239,
+   71
+  ],
+  "rail-tender": [
+   253,
    71
   ],
   "reading-lantern": [
-   99,
+   267,
    71
   ],
   "rider": [
-   113,
+   281,
    71
   ],
   "road-ew-a": [
-   127,
+   295,
    71
   ],
   "road-ew-b": [
-   141,
+   309,
    71
   ],
   "road-ne": [
-   155,
+   323,
    71
   ],
   "road-ns-a": [
-   169,
+   337,
    71
   ],
   "road-ns-b": [
-   183,
+   351,
    71
   ],
   "road-nse": [
-   197,
+   365,
    71
   ],
   "road-nsw": [
-   211,
+   379,
    71
   ],
   "road-nswe": [
-   225,
+   393,
    71
   ],
   "road-nw": [
-   239,
+   407,
    71
   ],
   "road-nwe": [
-   253,
+   421,
    71
   ],
   "road-se": [
-   267,
+   435,
    71
   ],
   "road-sw": [
-   281,
-   71
+   1,
+   85
   ],
   "road-swe": [
-   295,
-   71
+   15,
+   85
   ],
   "row-house-left": [
-   309,
-   71
+   29,
+   85
   ],
   "row-house-right": [
-   323,
-   71
+   43,
+   85
   ],
   "sea-whale": [
-   337,
-   71
+   57,
+   85
   ],
   "season-flowers": [
-   351,
-   71
+   71,
+   85
   ],
   "shore-bend": [
-   365,
-   71
+   85,
+   85
   ],
   "shore-cane": [
-   379,
-   71
+   99,
+   85
   ],
   "shore-corner": [
-   393,
-   71
+   113,
+   85
   ],
   "shore-crab": [
-   407,
-   71
+   127,
+   85
   ],
   "shore-waterlily": [
-   421,
-   71
+   141,
+   85
   ],
   "shore-willow": [
-   435,
-   71
+   155,
+   85
   ],
   "signpost": [
-   1,
+   169,
    85
   ],
   "site-anchor": [
-   15,
+   183,
    85
   ],
   "site-bee": [
-   29,
+   197,
    85
   ],
   "site-bottle": [
-   43,
+   211,
    85
   ],
   "site-flask": [
-   57,
+   225,
    85
   ],
   "site-frame": [
-   71,
+   239,
    85
   ],
   "site-honey": [
-   85,
+   253,
    85
   ],
   "site-jar": [
-   99,
+   267,
    85
   ],
   "site-necklace": [
-   113,
+   281,
    85
   ],
   "site-pot": [
-   127,
+   295,
    85
   ],
   "site-ring": [
-   141,
+   309,
    85
   ],
   "site-teacup": [
-   155,
+   323,
    85
   ],
   "site-teapot": [
-   169,
+   337,
    85
   ],
   "site-vase": [
-   183,
+   351,
    85
   ],
   "site-wool": [
-   197,
+   365,
    85
   ],
   "site-yarn": [
-   211,
+   379,
    85
   ],
   "spruce": [
-   225,
+   393,
    85
   ],
   "streetlamp-a": [
-   239,
+   407,
    85
   ],
   "streetlamp-b": [
-   253,
+   421,
    85
   ],
   "swamp-ground": [
-   267,
+   435,
    85
   ],
   "tex-desert": [
-   281,
-   85
+   1,
+   99
   ],
   "tex-dirt": [
-   295,
-   85
+   15,
+   99
   ],
   "tex-dune": [
-   309,
-   85
+   29,
+   99
   ],
   "tex-grass-a": [
-   323,
-   85
+   43,
+   99
   ],
   "tex-grass-b": [
-   337,
-   85
+   57,
+   99
   ],
   "tex-gravel": [
-   351,
-   85
+   71,
+   99
   ],
   "tex-grit": [
-   365,
-   85
+   85,
+   99
   ],
   "tex-leaves": [
-   379,
-   85
+   99,
+   99
   ],
   "tex-sand": [
-   393,
-   85
+   113,
+   99
   ],
   "tex-stones": [
-   407,
-   85
+   127,
+   99
   ],
   "tex-wave-a": [
-   421,
-   85
+   141,
+   99
   ],
   "tex-wave-b": [
-   435,
-   85
+   155,
+   99
   ],
   "town-fountain": [
-   1,
+   169,
    99
   ],
   "vegetables": [
-   15,
+   183,
    99
   ],
   "village-awning": [
-   29,
+   197,
    99
   ],
   "village-balloons": [
-   43,
+   211,
    99
   ],
   "village-clock": [
-   57,
+   225,
    99
   ],
   "village-cross": [
-   71,
+   239,
    99
   ],
   "village-sailboat": [
-   85,
+   253,
    99
   ],
   "village-tower": [
-   99,
+   267,
    99
   ],
   "village-watch": [
-   113,
+   281,
    99
   ],
   "village-wheat": [
-   127,
+   295,
    99
   ],
   "village-wheel": [
-   141,
+   309,
+   99
+  ],
+  "wagon-crates": [
+   323,
+   99
+  ],
+  "wagon-hay": [
+   337,
    99
   ],
   "wall-r01-c000": [
-   155,
+   351,
    99
   ],
   "wall-r01-c001": [
-   169,
+   365,
    99
   ],
   "wall-r01-c002": [
-   183,
+   379,
    99
   ],
   "wall-r01-c003": [
-   197,
+   393,
    99
   ],
   "wall-r01-c004": [
-   211,
+   407,
    99
   ],
   "wall-r01-c005": [
-   225,
+   421,
    99
   ],
   "wall-r01-c006": [
-   239,
+   435,
    99
   ],
   "wall-r01-c007": [
-   253,
-   99
+   1,
+   113
   ],
   "wall-r01-c008": [
-   267,
-   99
+   15,
+   113
   ],
   "wall-r01-c009": [
-   281,
-   99
+   29,
+   113
   ],
   "wall-r01-c010": [
-   295,
-   99
+   43,
+   113
   ],
   "wall-r01-c011": [
-   309,
-   99
+   57,
+   113
   ],
   "wall-r01-c012": [
-   323,
-   99
+   71,
+   113
   ],
   "wall-r01-c013": [
-   337,
-   99
+   85,
+   113
   ],
   "wall-r01-c014": [
-   351,
-   99
+   99,
+   113
   ],
   "wall-r01-c015": [
-   365,
-   99
+   113,
+   113
   ],
   "wall-r01-c016": [
-   379,
-   99
+   127,
+   113
   ],
   "wall-r01-c017": [
-   393,
-   99
+   141,
+   113
   ],
   "wall-r01-c018": [
-   407,
-   99
+   155,
+   113
   ],
   "wall-r01-c019": [
-   421,
-   99
+   169,
+   113
   ],
   "wall-r01-c020": [
-   435,
-   99
+   183,
+   113
   ],
   "wall-r02-c000": [
-   1,
+   197,
    113
   ],
   "wall-r02-c001": [
-   15,
+   211,
    113
   ],
   "wall-r02-c002": [
-   29,
+   225,
    113
   ],
   "wall-r02-c003": [
-   43,
+   239,
    113
   ],
   "wall-r02-c004": [
-   57,
+   253,
    113
   ],
   "wall-r02-c005": [
-   71,
+   267,
    113
   ],
   "wall-r02-c006": [
-   85,
+   281,
    113
   ],
   "wall-r02-c007": [
-   99,
+   295,
    113
   ],
   "wall-r02-c019": [
-   113,
+   309,
    113
   ],
   "wall-r02-c020": [
-   127,
+   323,
    113
   ],
   "wall-r03-c000": [
-   141,
+   337,
    113
   ],
   "wall-r03-c001": [
-   155,
+   351,
    113
   ],
   "wall-r03-c002": [
-   169,
+   365,
    113
   ],
   "wall-r03-c003": [
-   183,
+   379,
    113
   ],
   "wall-r03-c004": [
-   197,
+   393,
    113
   ],
   "wall-r03-c005": [
-   211,
+   407,
    113
   ],
   "wall-r03-c006": [
-   225,
+   421,
    113
   ],
   "wall-r03-c007": [
-   239,
+   435,
    113
   ],
   "wall-r03-c008": [
-   253,
-   113
+   1,
+   127
   ],
   "wall-r03-c009": [
-   267,
-   113
+   15,
+   127
   ],
   "wall-r03-c010": [
-   281,
-   113
+   29,
+   127
   ],
   "wall-r03-c011": [
-   295,
-   113
+   43,
+   127
   ],
   "wall-r03-c012": [
-   309,
-   113
+   57,
+   127
   ],
   "wall-r03-c013": [
-   323,
-   113
+   71,
+   127
   ],
   "wall-r03-c014": [
-   337,
-   113
+   85,
+   127
   ],
   "wall-r03-c015": [
-   351,
-   113
+   99,
+   127
   ],
   "wall-r03-c016": [
-   365,
-   113
+   113,
+   127
   ],
   "wall-r03-c017": [
-   379,
-   113
+   127,
+   127
   ],
   "wall-r03-c018": [
-   393,
-   113
+   141,
+   127
   ],
   "wall-r03-c019": [
-   407,
-   113
+   155,
+   127
   ],
   "wall-r03-c020": [
-   421,
-   113
+   169,
+   127
   ],
   "wall-r04-c000": [
-   435,
-   113
+   183,
+   127
   ],
   "wall-r04-c001": [
-   1,
+   197,
    127
   ],
   "wall-r04-c002": [
-   15,
+   211,
    127
   ],
   "wall-r04-c003": [
-   29,
+   225,
    127
   ],
   "wall-r04-c004": [
-   43,
+   239,
    127
   ],
   "wall-r04-c005": [
-   57,
+   253,
    127
   ],
   "wall-r04-c006": [
-   71,
+   267,
    127
   ],
   "wall-r04-c007": [
-   85,
+   281,
    127
   ],
   "wall-r04-c008": [
-   99,
+   295,
    127
   ],
   "wall-r04-c009": [
-   113,
+   309,
    127
   ],
   "wall-r04-c010": [
-   127,
+   323,
    127
   ],
   "wall-r04-c013": [
-   141,
+   337,
    127
   ],
   "wall-r04-c014": [
-   155,
+   351,
    127
   ],
   "wall-r04-c015": [
-   169,
+   365,
    127
   ],
   "water": [
-   183,
+   379,
    127
   ],
   "weaver-house": [
-   197,
+   393,
    127
   ],
   "wild-butterfly": [
-   211,
+   407,
    127
   ],
   "wild-cactus": [
-   225,
+   421,
    127
   ],
   "wild-column-broken": [
-   239,
+   435,
    127
   ],
   "wild-column-foot": [
-   253,
-   127
+   1,
+   141
   ],
   "wild-column-shaft": [
-   267,
-   127
+   15,
+   141
   ],
   "wild-column-top": [
-   281,
-   127
+   29,
+   141
   ],
   "wild-crystal": [
-   295,
-   127
+   43,
+   141
   ],
   "wild-crystal-edge": [
-   309,
-   127
+   57,
+   141
   ],
   "wild-hawk": [
-   323,
-   127
+   71,
+   141
   ],
   "wild-iron-broken": [
-   337,
-   127
+   85,
+   141
   ],
   "wild-mushrooms": [
-   351,
-   127
+   99,
+   141
   ],
   "wild-rabbit": [
-   365,
-   127
+   113,
+   141
   ],
   "wild-vine-a": [
-   379,
-   127
+   127,
+   141
   ],
   "wild-vine-b": [
-   393,
-   127
+   141,
+   141
   ],
   "winter-sparkles": [
-   407,
-   127
+   155,
+   141
   ],
   "wood-boar": [
-   421,
-   127
+   169,
+   141
   ],
   "wood-poplar": [
-   435,
-   127
+   183,
+   141
   ],
   "works-boiler": [
-   1,
+   197,
    141
   ],
   "works-buckler": [
-   15,
-   141
-  ],
-  "works-bust": [
-   29,
-   141
-  ],
-  "works-cog": [
-   43,
-   141
-  ],
-  "works-grapes": [
-   57,
-   141
-  ],
-  "works-hearth": [
-   71,
-   141
-  ],
-  "works-logs": [
-   85,
-   141
-  ],
-  "works-mountain": [
-   99,
-   141
-  ],
-  "works-tub": [
-   113,
-   141
-  ],
-  "works-wagon": [
-   127,
-   141
-  ],
-  "workshop-anvil": [
-   141,
-   141
-  ],
-  "workshop-banner": [
-   155,
-   141
-  ],
-  "workshop-bookcase": [
-   169,
-   141
-  ],
-  "workshop-bread": [
-   183,
-   141
-  ],
-  "workshop-flame": [
-   197,
-   141
-  ],
-  "workshop-harp": [
    211,
    141
   ],
-  "workshop-lute": [
+  "works-bust": [
    225,
    141
   ],
-  "workshop-mug": [
+  "works-cog": [
    239,
    141
   ],
-  "workshop-open-book": [
+  "works-grapes": [
    253,
    141
   ],
-  "workshop-scroll": [
+  "works-hearth": [
    267,
    141
   ],
-  "workshop-shield": [
+  "works-logs": [
    281,
    141
   ],
-  "world-cave": [
+  "works-mountain": [
    295,
    141
   ],
-  "world-gem": [
+  "works-tub": [
    309,
    141
   ],
-  "world-globe": [
+  "works-wagon": [
    323,
    141
   ],
-  "world-prism": [
+  "workshop-anvil": [
    337,
    141
   ],
-  "world-star": [
+  "workshop-banner": [
    351,
    141
   ],
-  "world-stars": [
+  "workshop-bookcase": [
    365,
    141
   ],
-  "world-telescope": [
+  "workshop-bread": [
    379,
    141
   ],
-  "yard-arch": [
+  "workshop-flame": [
    393,
    141
   ],
-  "yard-chicken": [
+  "workshop-harp": [
    407,
    141
   ],
-  "yard-cow": [
+  "workshop-lute": [
    421,
    141
   ],
-  "yard-dog": [
+  "workshop-mug": [
    435,
    141
   ],
-  "yard-fence": [
+  "workshop-open-book": [
    1,
    155
   ],
-  "yard-goat": [
+  "workshop-scroll": [
    15,
    155
   ],
-  "yard-hen": [
+  "workshop-shield": [
    29,
    155
   ],
-  "yard-horse": [
+  "world-cave": [
    43,
    155
   ],
-  "yard-llama": [
+  "world-gem": [
    57,
    155
   ],
-  "yard-paving-blocks": [
+  "world-globe": [
    71,
    155
   ],
-  "yard-paving-boards": [
+  "world-prism": [
    85,
    155
   ],
-  "yard-paving-brick": [
+  "world-star": [
    99,
    155
   ],
-  "yard-paving-diamond": [
+  "world-stars": [
    113,
    155
   ],
-  "yard-paving-flags": [
+  "world-telescope": [
    127,
    155
   ],
-  "yard-paving-planks": [
+  "yard-arch": [
    141,
    155
   ],
-  "yard-paving-shell": [
+  "yard-chicken": [
    155,
    155
   ],
-  "yard-paving-slabs": [
+  "yard-cow": [
    169,
    155
   ],
-  "yard-paving-weave": [
+  "yard-dog": [
    183,
    155
   ],
-  "yard-pig": [
+  "yard-fence": [
    197,
+   155
+  ],
+  "yard-goat": [
+   211,
+   155
+  ],
+  "yard-hen": [
+   225,
+   155
+  ],
+  "yard-horse": [
+   239,
+   155
+  ],
+  "yard-llama": [
+   253,
+   155
+  ],
+  "yard-paving-blocks": [
+   267,
+   155
+  ],
+  "yard-paving-boards": [
+   281,
+   155
+  ],
+  "yard-paving-brick": [
+   295,
+   155
+  ],
+  "yard-paving-diamond": [
+   309,
+   155
+  ],
+  "yard-paving-flags": [
+   323,
+   155
+  ],
+  "yard-paving-planks": [
+   337,
+   155
+  ],
+  "yard-paving-shell": [
+   351,
+   155
+  ],
+  "yard-paving-slabs": [
+   365,
+   155
+  ],
+  "yard-paving-weave": [
+   379,
+   155
+  ],
+  "yard-pig": [
+   393,
    155
   ]
  },

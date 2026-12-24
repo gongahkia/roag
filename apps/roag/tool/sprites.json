@@ -1468,6 +1468,62 @@
   "wild-vine-b": [
    9,
    24
+  ],
+  "rail-ew": [
+   2,
+   52
+  ],
+  "rail-ns": [
+   2,
+   53
+  ],
+  "rail-sw": [
+   2,
+   58
+  ],
+  "rail-nw": [
+   2,
+   59
+  ],
+  "rail-se": [
+   2,
+   60
+  ],
+  "rail-ne": [
+   2,
+   61
+  ],
+  "rail-coach": [
+   2,
+   72
+  ],
+  "rail-tender": [
+   2,
+   73
+  ],
+  "rail-engine-back": [
+   2,
+   74
+  ],
+  "rail-engine": [
+   2,
+   75
+  ],
+  "wagon-hay": [
+   29,
+   29
+  ],
+  "wagon-crates": [
+   29,
+   30
+  ],
+  "carriage": [
+   29,
+   31
+  ],
+  "cyclist": [
+   44,
+   112
   ]
  },
  "masks": [

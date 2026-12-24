@@ -106,7 +106,7 @@ class Person {
   bool get pitchfork => doing == Doing.tend || _stop?.activity == Doing.farm;
 }
 
-enum Critter { pet, duck, yard, rabbit, crab, butterfly, cart, rider }
+enum Critter { pet, duck, yard, rabbit, crab, butterfly, cart, rider, cyclist }
 
 /// an animal, anchored to a habitat or free to wander.
 class Animal {
@@ -119,6 +119,7 @@ class Animal {
   double alpha = 0;
   double hop = 0;
   bool gone = false;
+  int look = 0; // which wagon, or whose bicycle
   int heading = -1, trip = 0; // carts: last direction, links left to go
 }
 
@@ -521,7 +522,8 @@ class Residents {
     final carts = roads.length < 30 ? 0 : math.min(3, structures ~/ 20);
     _resize(Critter.cart, carts, (k) {
       final cell = roads[hash(t.seed, k, 90) % roads.length];
-      return Animal(Critter.cart, 'yard-horse', cell, _cx(cell), _cy(cell));
+      return Animal(Critter.cart, 'yard-horse', cell, _cx(cell), _cy(cell))
+        ..look = k;
     });
 
     // travellers on horseback pass along the same roads by day (23c).
@@ -529,6 +531,17 @@ class Residents {
     _resize(Critter.rider, riders, (k) {
       final cell = roads[hash(t.seed, k, 960) % roads.length];
       return Animal(Critter.rider, 'rider', cell, _cx(cell), _cy(cell));
+    });
+
+    // and cyclists, where the ground is firm enough for wheels (34).
+    final wheels = switch (t.landscape) {
+      Landscape.tundra || Landscape.desert || Landscape.mistyMarsh => 0,
+      _ => roads.length < 60 ? 0 : math.min(2, structures ~/ 25),
+    };
+    _resize(Critter.cyclist, wheels, (k) {
+      final cell = roads[hash(t.seed, k, 1420) % roads.length];
+      return Animal(Critter.cyclist, 'cyclist', cell, _cx(cell), _cy(cell))
+        ..look = k;
     });
 
     // sample habitats around the town once for all the roaming animals.
@@ -969,7 +982,8 @@ class Residents {
       final hidden =
           a.gone ||
           (a.kind == Critter.butterfly && !_butterflies) ||
-          (a.kind == Critter.rider && (_f < .08 || _f >= .7));
+          ((a.kind == Critter.rider || a.kind == Critter.cyclist) &&
+              (_f < .08 || _f >= .7));
       a.alpha = (a.alpha + (hidden ? -fade : fade)).clamp(0, 1);
       if (dt > 0 && !hidden) _animal(a, dt);
     }
@@ -1213,6 +1227,7 @@ class Residents {
       Critter.butterfly => 4.0,
       Critter.cart => 7.0,
       Critter.rider => 14.0,
+      Critter.cyclist => 17.0,
     };
     final dx = a.tx - a.x, dy = a.ty - a.y, len = math.sqrt(dx * dx + dy * dy);
     if (len > .2) {
@@ -1268,7 +1283,7 @@ class Residents {
           ..tx = _cx(cell) + rng.nextDouble() * 4 - 2
           ..ty = _cy(cell) + rng.nextDouble() * 2 - 1
           ..wait = rng.nextDouble() < .4 ? 4 + rng.nextDouble() * 8 : .3;
-      case Critter.cart || Critter.rider:
+      case Critter.cart || Critter.rider || Critter.cyclist:
         _cart(a);
       case Critter.duck:
         final x = a.cell % w + rng.nextInt(3) - 1;

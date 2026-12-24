@@ -9,6 +9,7 @@ import 'seasons.dart';
 import 'sprites.dart';
 import 'terrain.dart';
 import 'town.dart';
+import 'transit_art.dart';
 
 const _c = 12.0;
 const _wood = Color(0xff9a7048), _woodDark = Color(0xff6e4e32);
@@ -578,6 +579,10 @@ void drawDetail(
               : flowers.$2,
         );
       }
+    case Kind.rail:
+      drawRail(canvas, atlas, left, top, d.mask, look.season.snow);
+    case Kind.station:
+      drawStation(canvas, land, left, top, look.season.snow);
     case Kind.rooftop:
       final h = town?.heightAt(d.x, d.y) ?? 0;
       if (h == 0) return;
