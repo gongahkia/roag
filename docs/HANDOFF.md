@@ -167,7 +167,7 @@ systems: no needs, jobs, inventories, money or goals.
 - **State at the end of 20 December 2026.** Milestones 0–19d, 16b, 20a–c
   and 21a–e are done and pushed to `origin/main`; all 175 tests passed at
   21e (`8ab269e1`). On 22 December 2026 the owner had 20, 21,
-  20d and then 22 deployed: **the live site is `8bd75daf`** (22, plus all of 23 to 27, the speed pass, the rare sights, local pastimes and their sounds, smoother big towns, the trackpad fix,
+  20d and then 22 deployed: **the live site is `8462f163`** (22, plus all of 23 to 27, the speed pass, wild places, life up high, getting about, the rare sights, local pastimes and their sounds, smoother big towns, the trackpad fix,
   night boats on small lakes and opening before the whole map is painted, plus
   Undo and Redo kept clear of Menu on phones, plus early downloads in
   `web/index.html`, plus recorded sounds in Safari and narrow
@@ -392,7 +392,7 @@ boardwalks, both addressed); nothing since has been played on real devices.
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
   repo root (expect 271 passing).
 - **Wild places, life up high and getting about** (DESIGN.md §32 to §34),
-  built on `feat/wild-places`, not merged: thirty sights in the empty land;
+  live since 24 December 2026: thirty sights in the empty land;
   decks, people, birds, cats and window shapes; a railway, tram and cable car.
   Nothing new is saved. Not yet tried on a real phone.
 - **Pastime sounds** (DESIGN.md §31), live since 24 December 2026: drums, a
