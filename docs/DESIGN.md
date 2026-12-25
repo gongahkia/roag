@@ -10,8 +10,8 @@ Update it as work lands.
   original work: it does not copy Townscaper's look, names or content.
 - **Platform.** Browser first, built with Flutter and Flame, deployed to GitHub
   Pages at `/roag/`.
-- **What stays from Settlement.** The Urizen sprite sheets, the asset catalogue and
-  name map, the fonts, the asset tools, and the serve, release and Pages tooling.
+- **What stays from Settlement.** The Urizen sprite sheet, and the serve, release and
+  Pages tooling.
   Everything else in Settlement is removed.
 - **Controls.**
   - Left click places one block.
@@ -34,6 +34,8 @@ Update it as work lands.
   priority. A full day lasts about 2–3 real minutes (default 2.5). Settings let the
   player pause time or slow it down or speed it up.
 - **Name.** The game stays ROAG.
+- **Declined later.** Share links, removing the first-play controls hint, and
+  simulated daily routines for residents.
 - **Music.** Generated lo-fi loops first. If they do not work out, use tracks
   from OpenGameArt.
 
@@ -44,8 +46,7 @@ Update it as work lands.
 - No official per-tile names exist for the v2.0 sheet.
   - The itch page and devlogs list only themes.
   - The GitHub metadata dates from 2021 and describes older separate sheets.
-- `assets/reference/urizen-names.json` matches 1,017 tiles to those older author
-  labels by exact pixels. We extend it with our own mapping.
+- `apps/roag/tool/sprites.json` holds our own names for the tiles we use.
 - **Useful for the game:**
   - Wall pieces with doors and windows in brick, plank and stone.
   - About 20 single-tile house icons, plus trees, plants, flowers, fences,
@@ -252,7 +253,6 @@ Update it as work lands.
 - **Seed.** Random on each load for now; `?seed=N` in the URL picks one. Saves
   come in milestone 7.
 - **Dev aids.**
-  - `tool/preview_terrain.dart` writes raw terrain for offline previews.
   - `tool/screenshot.mjs` captures the running build in headless Chromium.
     `WHEEL=dy` sends one zoom step first.
 - **Known cost.** Painting takes about 1.5 s in JavaScript (about 0.5 s on the

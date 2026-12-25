@@ -2,7 +2,7 @@
 
 A calm town builder with no goals, made with Flutter and Flame. It runs in the browser at https://gabrielongzm.com/roag/.
 
-Read [docs/HANDOFF.md](docs/HANDOFF.md) for how to work here and what's next. [docs/DESIGN.md](docs/DESIGN.md) has the rules and art for each milestone. It's long, so read only the sections you need.
+Read [docs/DEVELOPING.md](docs/DEVELOPING.md) for how to run, check and ship it. [docs/DESIGN.md](docs/DESIGN.md) has the rules and art for each milestone. It's long, so read only the sections you need.
 
 ## Design rules
 
@@ -35,5 +35,5 @@ Merge, push and deploy only when asked. When asked, do all of it without checkin
 1. Merge the branch to `main`, push, and wait for `game.yml` to pass on that commit.
 2. Deploy with `gh workflow run pages.yml --ref main`. It fails unless `game.yml` passed on the same commit, so deploy before pushing anything else.
 3. Check the live site loads the new version.
-4. Record the deploy in `docs/HANDOFF.md`, push that, and delete the merged branch.
+4. Delete the merged branch.
 5. Suggest what to do next.

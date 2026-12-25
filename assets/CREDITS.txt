@@ -1,28 +1,13 @@
-Regolith imported asset credits
+ROAG art and font credits
 
-Godot node icons
-Author: pixel-boy
-Source and CC0 declaration: https://pixel-boy.itch.io/icon-godot-node
-
-Urizen 1Bit Tileset v2.0 and free 2-bit showcase
+Urizen 1Bit Tileset v2.0
 Author: vurmux
 Source and CC0 declaration: https://vurmux.itch.io/urizen-onebit-tileset
+The download has no license file; the page above states the license. The sheet
+in urizen/ is unmodified. apps/roag/tool/sprites.py packs the tiles the game uses.
 
-The ZIP files did not contain license documents. These source references record
-where each publisher states the license. Original artwork and filenames are
-preserved; contact sheets and enlarged inspection panels are generated previews.
+Fonts (apps/roag/assets/fonts, licenses alongside)
+Pixeloid Sans, SIL Open Font License 1.1
+MEK Sans, see LICENSE-MEKSans.txt
 
-Sprite-reference metadata
-Historical Urizen author labels/properties were matched to the downloaded atlas
-by visible RGB artwork, with transparent and near-black background normalized.
-Source revision: 28b1e60cf8fa2f15622537f6df0290e2ac890d5f
-Source: https://github.com/vurmux/urizen/tree/28b1e60cf8fa2f15622537f6df0290e2ac890d5f/urizen/data/tilesets
-The individual tileset directories contain CC0 licenses. No dungeon-generation
-library code is imported. Match evidence is in reference/urizen-names.json.
-Regolith usage suggestions and uncertain visual labels are local documentation,
-not author-provided meanings or active runtime sprite bindings.
-
-Native UI text fonts (separate from gameplay sprites)
-BigBlue TerminalPlus by VileR (2015), CC BY-SA 4.0; see fonts/LICENSE-BigBlue-Terminal.txt.
-Source Code Pro Regular by Adobe (2023), SIL Open Font License 1.1; see fonts/LICENSE-SourceCodePro.md.
-Source fonts are unmodified; tools/build_ui_fonts.py produces the cached text glyphs.
+Sounds: see apps/roag/web/audio/CREDITS.txt

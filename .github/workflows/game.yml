@@ -2,9 +2,9 @@ name: ROAG browser checks
 on:
   push:
     branches: [main]
-    paths: ['apps/roag/**', '.github/workflows/game.yml', '.github/workflows/pages.yml', 'assets/urizen/**', 'tools/asset_catalog.py']
+    paths: ['apps/roag/**', '.github/workflows/game.yml', '.github/workflows/pages.yml', 'assets/urizen/**']
   pull_request:
-    paths: ['apps/roag/**', '.github/workflows/game.yml', '.github/workflows/pages.yml', 'assets/urizen/**', 'tools/asset_catalog.py']
+    paths: ['apps/roag/**', '.github/workflows/game.yml', '.github/workflows/pages.yml', 'assets/urizen/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,7 +27,7 @@ jobs:
           cache: true
       - run: flutter pub get --enforce-lockfile
       - run: python3 -B tool/sprites.py --check
-      - run: dart format --output=none --set-exit-if-changed lib test tool
+      - run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze
       - run: flutter test
       - name: Build self-contained browser release

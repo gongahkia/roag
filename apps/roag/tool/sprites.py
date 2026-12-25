@@ -9,15 +9,84 @@ Source pixels are copied unchanged; RGB <= 8 on every channel becomes transparen
 import hashlib
 import json
 from pathlib import Path
+import struct
 import sys
+import zlib
 
 APP = Path(__file__).resolve().parents[1]
 ROOT = APP.parents[1]
-sys.path.insert(0, str(ROOT / 'tools'))
-from asset_catalog import Png, encode_rgba_png  # noqa: E402
 
 TILE, PITCH, COLUMNS = 12, 14, 32  # 1px transparent border around each tile
 OUT = APP / 'assets/sprites'
+
+
+class Png:
+    def __init__(self, path):
+        data = path if isinstance(path, bytes) else Path(path).read_bytes()
+        path = '<PNG bytes>' if isinstance(path, bytes) else path
+        if data[:8] != b'\x89PNG\r\n\x1a\n':
+            raise ValueError(f'Not a PNG: {path}')
+        offset, compressed, header = 8, [], None
+        while offset < len(data):
+            length = struct.unpack_from('>I', data, offset)[0]
+            kind = data[offset + 4:offset + 8]
+            payload = data[offset + 8:offset + 8 + length]
+            expected_crc = struct.unpack_from('>I', data, offset + 8 + length)[0]
+            if zlib.crc32(kind + payload) != expected_crc:
+                raise ValueError(f'PNG chunk checksum mismatch: {path}')
+            if kind == b'IHDR':
+                header = struct.unpack('>IIBBBBB', payload)
+            elif kind == b'IDAT':
+                compressed.append(payload)
+            offset += length + 12
+            if kind == b'IEND':
+                break
+        if header is None or header[2:] != (8, 6, 0, 0, 0):
+            raise ValueError(f'Expected non-interlaced 8-bit RGBA PNG: {path}')
+        self.width, self.height = header[:2]
+        stride = self.width * 4
+        raw = zlib.decompress(b''.join(compressed))
+        if len(raw) != (stride + 1) * self.height:
+            raise ValueError(f'PNG decoded size mismatch: {path}')
+        self.rgba = bytearray(stride * self.height)
+        previous = bytearray(stride)
+        for y in range(self.height):
+            position = y * (stride + 1)
+            filter_type = raw[position]
+            row = bytearray(raw[position + 1:position + 1 + stride])
+            if filter_type not in range(5):
+                raise ValueError(f'Unknown PNG row filter: {path}')
+            if filter_type:
+                for i, value in enumerate(row):
+                    left = row[i - 4] if i >= 4 else 0
+                    above = previous[i]
+                    diagonal = previous[i - 4] if i >= 4 else 0
+                    if filter_type == 1:
+                        prediction = left
+                    elif filter_type == 2:
+                        prediction = above
+                    elif filter_type == 3:
+                        prediction = (left + above) // 2
+                    else:
+                        p = left + above - diagonal
+                        pa, pb, pc = abs(p - left), abs(p - above), abs(p - diagonal)
+                        prediction = left if pa <= pb and pa <= pc else above if pb <= pc else diagonal
+                    row[i] = (value + prediction) & 255
+            self.rgba[y * stride:(y + 1) * stride] = row
+            previous = row
+
+
+def encode_rgba_png(width, height, rgba):
+    if width <= 0 or height <= 0 or len(rgba) != width * height * 4:
+        raise ValueError('RGBA dimensions and byte length differ')
+
+    def chunk(kind, payload):
+        return struct.pack('>I', len(payload)) + kind + payload + struct.pack('>I', zlib.crc32(kind + payload))
+
+    stride = width * 4
+    scanlines = b''.join(b'\x00' + rgba[y * stride:(y + 1) * stride] for y in range(height))
+    return (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 8, 6, 0, 0, 0))
+            + chunk(b'IDAT', zlib.compress(scanlines, 9)) + chunk(b'IEND', b''))
 
 
 def build():
