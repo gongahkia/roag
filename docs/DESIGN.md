@@ -2369,6 +2369,9 @@ or saved. Change the layout and they change with it.
   doors 14 to 60 cells away. The line has few bends, crosses roads and rivers
   square on, and keeps off gardens, yards and wild places. Each end has a halt
   that nothing in front hides. The train waits 24 seconds at each.
+  People, carts, cyclists and animals stop short of the track while it comes
+  and passes, and nobody lingers on it. Lines start at the town's edge, so few
+  cross a road; most of those who wait are cutting across open ground.
 - **Tram.** One tram on the longest straight east-west street, if that is at
   least fourteen cells long in a town of fifty buildings. People step aside.
 - **Cable car.** Two cabins between two towers of four storeys or more, 9 to 34

@@ -878,6 +878,9 @@ class RoagGame extends Game {
     final sky = _sky;
     _blown += dt * sky.wind * 1.6;
     residents
+      ..transit = _transit
+      ..clock = clock
+      ..pace = speeds[speedIndex]
       ..wet = sky.rain
       ..fine = (1 - sky.rain - sky.fog - sky.snow - sky.cloud).clamp(0.0, 1.0);
     residents.update(

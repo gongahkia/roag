@@ -390,7 +390,7 @@ boardwalks, both addressed); nothing since has been played on real devices.
 
 - **First, for a fresh session on a new machine:** read this file and
   `docs/DESIGN.md`, install Flutter exactly 3.50.0, run `make test` from the
-  repo root (expect 271 passing).
+  repo root (expect 272 passing).
 - **Wild places, life up high and getting about** (DESIGN.md §32 to §34),
   live since 24 December 2026: thirty sights in the empty land;
   decks, people, birds, cats and window shapes; a railway, tram and cable car.

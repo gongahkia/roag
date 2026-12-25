@@ -148,7 +148,7 @@ extension on Residents {
     if (!clear(tx, ty)) tx = p.x;
     final dx = tx - q.x, dy = ty - q.y, len = math.sqrt(dx * dx + dy * dy);
     final move = math.min(len, Residents.walkSpeed * 1.5 * dt);
-    if (len > .01) {
+    if (len > .01 && !_held(q.x, q.y, tx, ty)) {
       var x = q.x + dx / len * move, y = q.y + dy / len * move;
       if (!clear(x, y)) (x, y) = (p.x, p.y); // round a tight corner
       q

@@ -2,6 +2,8 @@ import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roag/details.dart';
+import 'package:roag/growth.dart';
+import 'package:roag/residents.dart';
 import 'package:roag/sprites.dart';
 import 'package:roag/terrain.dart';
 import 'package:roag/town.dart';
@@ -101,6 +103,56 @@ void main() {
     expect(transit.aside(x, from.y, 10).abs(), greaterThan(4));
     expect(transit.aside(x + 60, from.y, 10), 0);
     expect(transit.aside(x, from.y + 30, 10), 0);
+  });
+
+  test('nobody is on the track where the train is', () {
+    // a line laid straight through the streets, which the town itself avoids.
+    final t = Terrain(36);
+    t.ground.fillRange(0, t.ground.length, Ground.meadow);
+    t.props.clear();
+    final town = Town(t)..now = 20;
+    for (var y = 20; y < 62; y += 6) {
+      for (var x = 20; x < 64; x += 3) {
+        if (x != 41) house(town, x, y, 1);
+      }
+    }
+    final d = Details(town);
+    final line = Track([for (var y = 16; y < 66; y++) t.index(41, y)], t.width);
+    d
+      ..railway = line
+      ..rails.addAll(line.cells);
+    final transit = Transit(d);
+    final crossings = line.cells.where(d.paths.containsKey);
+    expect(crossings, isNotEmpty);
+    for (final pace in const [.5, 1.0, 4.0]) {
+      final r = Residents(town)
+        ..sync(d, Growth(d, 20).items, 20)
+        ..transit = transit
+        ..pace = pace;
+      const dt = 1 / 30;
+      var on = 0, hit = 0;
+      for (var c = 0.0; c < 400; c += dt) {
+        r
+          ..clock = c
+          ..update(dt * pace, dt, 20.4);
+        final at = transit.train(c).at;
+        for (final (x, y, seen) in [
+          for (final p in r.people) (p.x, p.y, p.alpha > 0),
+          for (final a in r.animals)
+            if (a.kind == Critter.cart || a.kind == Critter.cyclist)
+              (a.x, a.y, a.alpha > 0),
+        ]) {
+          if (!seen) continue;
+          final cell = t.index(x ~/ 12, (y - 1) ~/ 12);
+          final k = transit.rails[cell];
+          if (k == null) continue;
+          on++;
+          if ((k + 1) * 12 > at && k * 12 < at + Transit.cars * 12) hit++;
+        }
+      }
+      expect(on, greaterThan(0), reason: 'someone crosses at $pace');
+      expect(hit, 0, reason: 'at $pace, of $on');
+    }
   });
 
   test('every piece draws in every land', () async {

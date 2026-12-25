@@ -176,7 +176,12 @@ Track? layRailway(Details d, bool Function(int x, int y) open) {
               clear = town.heightAt(x + k, y + f) <= f - 1;
             }
           }
-          if (!clear) continue;
+          // a waiting train is a carriage longer than its halt: not over a road.
+          if (!clear ||
+              d.paths.containsKey(i - 1) ||
+              d.paths.containsKey(i + 4)) {
+            continue;
+          }
           best = cost;
           found = i;
         }
@@ -402,6 +407,18 @@ class Transit {
     wait: 24,
     phase: hash01(_seed, 1400),
   );
+
+  /// the stretch of track the train covers from [clock] until [ahead] seconds
+  /// later, in pixels along the railway.
+  (double, double) sweep(double clock, double ahead) {
+    final a = train(clock).at, b = train(clock + ahead).at;
+    return (math.min(a, b), math.max(a, b) + cars * coach);
+  }
+
+  /// where each cell of the railway comes along it.
+  late final rails = {
+    for (final (k, c) in (railway?.cells ?? const <int>[]).indexed) c: k,
+  };
 
   static const tramLong = 24.0;
   ({double at, bool moving, bool back}) tramAt(double clock) => shuttle(

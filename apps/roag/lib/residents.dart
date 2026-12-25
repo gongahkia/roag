@@ -12,6 +12,7 @@ import 'scene.dart' show TownLayout;
 import 'seasons.dart';
 import 'terrain.dart';
 import 'town.dart';
+import 'transit.dart';
 
 part 'company.dart';
 part 'pastimes.dart';
@@ -213,6 +214,25 @@ class Residents {
   var _pitches = <_Stop>[]; // places to sell or shop on a market morning
   Details? _details;
 
+  /// the town's railway, the real clock its train runs by, and how many times
+  /// faster than that people move (34).
+  Transit? transit;
+  double clock = 0, pace = 1;
+  (double, double)? _onFoot, _onWheels; // track to keep clear of just now
+
+  // whether going from ([x], [y]) towards ([tx], [ty]) would step onto the
+  // railway as the train comes. Anyone already on it carries on across.
+  bool _held(double x, double y, double tx, double ty, [bool wheels = false]) {
+    final sweep = wheels ? _onWheels : _onFoot;
+    if (sweep == null) return false;
+    final dx = tx - x, dy = ty - y, len = math.sqrt(dx * dx + dy * dy);
+    if (len < .01) return false;
+    final rails = transit!.rails, near = wheels ? 7 : 4;
+    final k = rails[_cellAt(x + dx / len * near, y + dy / len * near)];
+    if (k == null || rails.containsKey(_cellAt(x, y))) return false;
+    return (k + 1) * 12 > sweep.$1 - 3 && k * 12 < sweep.$2 + 3;
+  }
+
   Terrain get t => town.terrain;
 
   // ducks keep to lakes and the shallows, and to deep water beside buildings.
@@ -274,7 +294,11 @@ class Residents {
       _cost[i] = double.infinity;
     }
 
-    _paths = details.paths.keys.toList()..sort();
+    // nobody stops on a level crossing.
+    _paths = [
+      for (final c in details.paths.keys)
+        if (!details.rails.contains(c)) c,
+    ]..sort();
     // a lane or a building over a trail takes its place.
     for (final i in _worn.toList()) {
       if (details.paths.containsKey(i) || town.storeys.containsKey(i)) {
@@ -930,6 +954,10 @@ class Residents {
   void update(double dt, double fade, [double? day]) {
     if (_details == null) return;
     if (day != null) _season(day);
+    final line = transit?.railway == null ? null : transit;
+    // long enough to be across before it comes: a cart is longer and slower.
+    _onFoot = line?.sweep(clock, 2.8 / pace);
+    _onWheels = line?.sweep(clock, 5 / pace);
     final closed = (markets?.at(_day) ?? 0) == 0;
     if (dt > 0) _countOut();
     // a festival has begun, or will soon, and has places left.
@@ -1121,6 +1149,7 @@ class Residents {
     final hurry = p.umbrella ? 1 : 1 + .6 * wet.clamp(0, 1);
     final move = walkSpeed * pace * dt * hurry;
     if (dx.abs() > .3) p.facing = dx > 0 ? 1 : -1;
+    if (_held(p.x, p.y, tx, ty)) return;
     p.stride += move;
     if (len <= move) {
       p
@@ -1148,6 +1177,7 @@ class Residents {
     final byCell = <int, Person>{};
     for (final p in walking) {
       final c = _cellAt(p.x, p.y);
+      if (_details?.rails.contains(c) ?? false) continue;
       final other = byCell[c];
       if (other == null) {
         byCell[c] = p;
@@ -1231,6 +1261,10 @@ class Residents {
     };
     final dx = a.tx - a.x, dy = a.ty - a.y, len = math.sqrt(dx * dx + dy * dy);
     if (len > .2) {
+      if (a.kind != Critter.butterfly &&
+          _held(a.x, a.y, a.tx, a.ty, a.kind == Critter.cart)) {
+        return;
+      }
       final move = math.min(len, speed * dt);
       a
         ..x += dx / len * move
